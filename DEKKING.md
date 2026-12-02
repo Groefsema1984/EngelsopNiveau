@@ -1,6 +1,6 @@
 # Dekking: ERK, kerndoelen en eindtermen Engels
 
-Automatisch gemaakt met `node tools/dekking.js`. **310 leerdoelen**, 49 leesteksten. Lezen en Grammatica en schrijven beginnen op niveau 3.
+Automatisch gemaakt met `node tools/dekking.js`. **329 leerdoelen**, 49 leesteksten. Lezen en Grammatica en schrijven beginnen op niveau 3.
 
 ## Leerdoelen per niveau en domein
 
@@ -8,16 +8,16 @@ Automatisch gemaakt met `node tools/dekking.js`. **310 leerdoelen**, 49 leesteks
 |---|---|---|---|---|---|---|---|
 | 1 | pre-A1 | 3 | 6 | 0 | 0 | 3 | 12 |
 | 2 | pre-A1 | 3 | 8 | 0 | 0 | 3 | 14 |
-| 3 | A1− | 3 | 6 | 3 | 5 | 3 | 20 |
-| 4 | A1− | 3 | 9 | 5 | 6 | 3 | 26 |
-| 5 | A1 | 3 | 10 | 5 | 6 | 4 | 28 |
-| 6 | A1 | 3 | 11 | 6 | 7 | 4 | 31 |
-| 7 | A1+ | 3 | 13 | 6 | 5 | 4 | 31 |
-| 8 | A2− | 3 | 13 | 6 | 6 | 4 | 32 |
-| 9 | A2 | 3 | 13 | 5 | 5 | 4 | 30 |
-| 10 | B1 | 3 | 13 | 5 | 5 | 4 | 30 |
-| 11 | B2 | 3 | 10 | 6 | 5 | 4 | 28 |
-| 12 | C1 | 3 | 10 | 6 | 5 | 4 | 28 |
+| 3 | A1− | 3 | 6 | 3 | 6 | 3 | 21 |
+| 4 | A1− | 3 | 9 | 5 | 8 | 3 | 28 |
+| 5 | A1 | 3 | 10 | 5 | 8 | 4 | 30 |
+| 6 | A1 | 3 | 11 | 6 | 9 | 4 | 33 |
+| 7 | A1+ | 3 | 13 | 6 | 7 | 4 | 33 |
+| 8 | A2− | 3 | 13 | 6 | 8 | 4 | 34 |
+| 9 | A2 | 3 | 13 | 5 | 7 | 4 | 32 |
+| 10 | B1 | 3 | 13 | 5 | 7 | 4 | 32 |
+| 11 | B2 | 3 | 10 | 6 | 7 | 4 | 30 |
+| 12 | C1 | 3 | 10 | 6 | 7 | 4 | 30 |
 
 ## Onderdelen per niveau
 
@@ -43,8 +43,8 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Lezen: Signaalwoorden en verwijzingen | Eindterm leesvaardigheid: verbanden, signaalwoorden |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Doel, mening en argumenten | Eindterm leesvaardigheid: doel, mening, argumentatie, toon |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Fictie en literatuur | Literatuur en fictie (eindterm havo/vwo, SE) |  |  |  |  |  | 1 | 1 | 1 | – | – | 1 | 1 |
-| Grammatica: Werkwoordstijden | ERK schrijven: grammaticale correctheid (tijden) |  |  | 1 | 2 | 3 | 2 | 2 | 2 | 3 | 2 | 1 | 1 |
-| Grammatica: Zinsbouw en vragen | ERK schrijven: zinsbouw en vragen |  |  | 1 | 1 | 1 | 1 | 1 | – | 1 | 1 | 2 | 1 |
+| Grammatica: Werkwoordstijden | ERK schrijven: grammaticale correctheid (tijden) |  |  | 2 | 3 | 4 | 3 | 3 | 3 | 4 | 3 | 2 | 2 |
+| Grammatica: Zinsbouw en vragen | ERK schrijven: zinsbouw en vragen |  |  | 1 | 2 | 2 | 2 | 2 | 1 | 2 | 2 | 3 | 2 |
 | Grammatica: Lidwoorden, meervoud en voornaamwoorden | ERK schrijven: lidwoorden, meervoud, voornaamwoorden |  |  | 2 | 1 | – | 1 | – | 1 | – | – |  |  |
 | Grammatica: Bijvoeglijk naamwoord en bijwoord | ERK schrijven: bijvoeglijk naamwoord en bijwoord |  |  |  |  |  | 1 | – | 1 |  |  |  |  |
 | Grammatica: Spelling | ERK schrijven: spelling |  |  | 1 | 1 | 1 | 1 | 1 |  |  |  |  |  |
@@ -55,7 +55,7 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Spreken: Spreken en presenteren | ERK spreken: monoloog en presentatie |  |  |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Spreken: Taal en cultuur | Kerndoel onderbouw / eindterm: taal en cultuur |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
-Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen terug in een breder leerdoel (bijvoorbeeld spelling in de woordenschat en in de saboteur).
+Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen terug in een breder leerdoel (bijvoorbeeld spelling in de woordenschat en in de saboteur).
 
 ## Niveau 1 · pre-A1 · Hello! Eerste woordjes
 
@@ -151,6 +151,7 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Meervoud: -s, -es en uitzonderingen _(Lidwoorden, meervoud en voornaamwoorden)_
 - Woorden in de goede volgorde _(Zinsbouw en vragen)_
 - Bekende woorden schrijven _(Spelling)_
+- Tik de foute vorm aan: am, is, are, has, have _(Werkwoordstijden)_
 
 **Spreken en gesprekken**
 
@@ -194,6 +195,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Vragen met is, are, can en do _(Zinsbouw en vragen)_
 - Getallen en dagen schrijven _(Spelling)_
 - Vind de fout in het briefje _(Schrijven)_
+- Tik de foute vorm aan: present simple en can _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 
@@ -238,6 +241,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - there is, there are, some en any _(Zinsbouw en vragen)_
 - Lastige woorden _(Spelling)_
 - Een kort berichtje schrijven _(Schrijven)_
+- Tik de foute vorm aan: present simple en continuous _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 
@@ -286,6 +291,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - me, him, her, us, them _(Lidwoorden, meervoud en voornaamwoorden)_
 - Werkwoordsvormen schrijven _(Spelling)_
 - Een e-mail of verslagje schrijven _(Schrijven)_
+- Tik de foute vorm aan: past simple _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 
@@ -334,6 +341,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Vraagwoorden: who, what, where, when, why, how _(Zinsbouw en vragen)_
 - Woorden die hetzelfde klinken _(Spelling)_
 - Een informele e-mail schrijven _(Schrijven)_
+- Tik de foute vorm aan: tijden in de brugklas _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 
@@ -383,6 +392,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Bijvoeglijk naamwoord of bijwoord: quick of quickly? _(Bijvoeglijk naamwoord en bijwoord)_
 - Vind de fout in de tekst _(Schrijven)_
 - Een berichtje of korte recensie schrijven _(Schrijven)_
+- Tik de foute vorm aan: present perfect of past simple? _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 
@@ -430,6 +441,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - must, have to, should, mustn't, don't have to _(Werkwoordstijden)_
 - who, which, that, where, whose _(Zinsbouw en vragen)_
 - Een formele e-mail: informatie vragen of klagen _(Schrijven)_
+- Tik de foute vorm aan: passive, used to en -ing _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 
@@ -477,6 +490,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - -ing of to? (enjoy doing, want to do) _(Werkwoordstijden)_
 - Verbeter de tekst _(Schrijven)_
 - Je mening onderbouwen in een korte tekst _(Schrijven)_
+- Tik de foute vorm aan: if-zinnen, past perfect en wish _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 
@@ -522,6 +537,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Verbindingswoorden: although, despite, whereas, unless _(Zinsbouw en vragen)_
 - Redigeer een alinea uit een betoog _(Schrijven)_
 - Een betoog en een formele brief _(Schrijven)_
+- Tik de foute vorm aan: congruentie en lastige constructies _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 
@@ -567,6 +584,8 @@ Aantal gaten: 20. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Lastige grammatica op C1-niveau _(Werkwoordstijden)_
 - Redigeer een academische alinea _(Schrijven)_
 - Een essay op C1-niveau _(Schrijven)_
+- Tik de foute vorm aan: formeel en geavanceerd Engels _(Werkwoordstijden)_
+- Bouw de zin _(Zinsbouw en vragen)_
 
 **Spreken en gesprekken**
 

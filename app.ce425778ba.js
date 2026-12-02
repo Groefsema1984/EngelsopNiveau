@@ -37,7 +37,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'df8a6f4325';
+const BOUW = 'ce425778ba';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -3000,8 +3000,187 @@ TEKSTE(12,{titel:'The myth of multitasking',tekst:['We like to think we can do s
   ['letterlijk','Wat gebeurt er volgens de tekst bij elke wisseling van taak?','Het brein heeft tijd nodig en er ontstaan meer fouten.','Het brein wordt sneller.','Er gebeurt niets bijzonders.','Je vergeet de eerste taak helemaal.'],
   ['kritisch','Waarom noemt de schrijver de conclusie [[uncomfortable]]?','Omdat onze cultuur juist waardeert dat je druk bezig bent.','Omdat multitasken pijn doet.','Omdat het onderzoek slecht was.','Omdat de schrijver zelf multitaskt.']]});
 
+// Engels op Niveau © 2026 Op Niveau. Meer afwisseling in de vraagvormen bij Grammatica en schrijven:
+// - "Tik de fout aan": in een Engelse zin staat één foute werkwoordsvorm; de leerling tikt hem aan (niveau 3-12).
+// - "Bouw de zin": woordgroepen in de goede volgorde zetten (niveau 4-12; niveau 3 heeft G3.zinnen al).
+// Elk leerdoel kan ook als meerkeuze verschijnen (welk woord klopt niet / wat komt eerst), zodat de motor kan blijven wisselen.
+
+// aantikken in het Engels: de zin en de opties krijgen lang="en", de uitleg mag [[Engels]] bevatten
+function TE(def,regels){
+  const ld=T(def,regels);
+  ld.foutZoek=true;   // na een fout: "Dit klopt niet: …" in plaats van "Het goede antwoord is …"
+  ld.vraag=v=>`Welk woord klopt niet?<br>${E('<i>'+esc(v.zin)+'</i>')}`;   // meerkeuzevorm; bij aantikken staat de opdracht in tik.vraag
+  // de uitleg (met de goede zin) komt één keer, via goedUitleg; niet nog eens als feedback bij de fout
+  const o=ld.opties; ld.opties=v=>o(v).map(x=>[E(esc(x[0])),x[1],'',x[3]]);
+  const t=ld.tik; ld.tik=v=>{ const x=t(v); x.uitleg=''; return x };
+  ld.goedUitleg=v=>enM(v.uitleg);
+  return ld;
+}
+const TIK_OPDRACHT='Tik het woord aan dat niet klopt.';
+function tikEN(niv,naam,uitleg,regels){
+  TE({id:`G${niv}.foutwoord`,niv,dom:'G',sub:'werkwoorden',naam,tag:'vorm',uitleg},regels.map(r=>TIK_OPDRACHT+'|'+r));
+}
+function bouwEN(niv,naam,uitleg,regels){
+  VGE({id:`G${niv}.bouw`,niv,dom:'G',sub:'zinsbouw',naam,tag:'zinsbouw',uitleg},regels.map(r=>'Bouw de zin: zet de delen in de goede volgorde.|'+r));
+}
+
+// ---------- niveau 3 (groep 5) ----------
+tikEN(3,'Tik de foute vorm aan: am, is, are, has, have','Bij [[I]] hoort [[am]]. Bij [[he, she, it]] en één ding hoort [[is]] en [[has]]. Bij [[you, we, they]] en meer dingen hoort [[are]] en [[have]].',[
+  'I *is* nine years old.|Bij [[I]] hoort [[am]]: [[I am nine years old.]]|vorm',
+  'My cat *are* black.|Eén kat: [[is]]. [[My cat is black.]]|vorm',
+  'We *is* in the garden.|Bij [[we]] hoort [[are]]: [[We are in the garden.]]|vorm',
+  'She *have* a red bike.|Bij [[she]] hoort [[has]]: [[She has a red bike.]]|s3',
+  'They *has* two dogs.|Bij [[they]] hoort [[have]]: [[They have two dogs.]]|vorm',
+  'Tom *are* my best friend.|Tom is één persoon: [[is]]. [[Tom is my best friend.]]|vorm']);
+
+// ---------- niveau 4 (groep 6) ----------
+tikEN(4,'Tik de foute vorm aan: present simple en can','Bij [[he, she, it]] krijgt het werkwoord een -s: [[she plays]]. Na [[can]] en na [[do/does]] staat het hele werkwoord zonder -s: [[she can swim]], [[do you like]].',[
+  'He *play* football every day.|Bij [[he]] krijgt het werkwoord een -s: [[He plays football every day.]]|s3',
+  'My mum *like* pizza.|My mum = she, dus -s: [[My mum likes pizza.]]|s3',
+  'I *likes* apples.|Bij [[I]] geen -s: [[I like apples.]]|s3',
+  'She can *swims* very well.|Na [[can]] komt het hele werkwoord zonder -s: [[She can swim very well.]]|vorm',
+  'There *is* three books on the table.|Drie boeken = meer dingen: [[There are three books on the table.]]|vorm',
+  'Do you *likes* music?|Na [[do]] geen -s: [[Do you like music?]]|s3']);
+bouwEN(4,'Bouw de zin','Een Engelse zin: eerst wie het doet, dan het werkwoord, dan de rest: [[She + can swim + very well]]. Een vraag begint met [[Do]], [[Can]] of een vraagwoord: [[Do you like pizza?]]',[
+  'Do # you # like # pizza?',
+  'She # can swim # very well',
+  'My dad # works # in # a hospital',
+  'There are # two cats # in # the garden|ook=2,3,0,1',
+  'Can # I # have # some water?',
+  'What # is # your # name?']);
+
+// ---------- niveau 5 (groep 7) ----------
+tikEN(5,'Tik de foute vorm aan: present simple en continuous','Iets wat je vaak of altijd doet: present simple ([[she plays]], [[she doesn\'t play]]). Iets wat nu bezig is: [[am/is/are + -ing]] ([[she is playing]]). Na [[does]] en [[doesn\'t]] komt het hele werkwoord zonder -s.',[
+  'Look! The baby is *sleep*.|Nu bezig: [[is + -ing]]. [[The baby is sleeping.]]|tijd',
+  'She *don\'t* like fish.|Bij [[she]] hoort [[doesn\'t]]: [[She doesn\'t like fish.]]|s3',
+  'He doesn\'t *plays* tennis.|Na [[doesn\'t]] geen -s: [[He doesn\'t play tennis.]]|s3',
+  'Listen! They are *sing* a song.|Nu bezig: [[are + -ing]]. [[They are singing a song.]]|tijd',
+  'My brother *go* to school by bus.|My brother = he, dus [[goes]]: [[My brother goes to school by bus.]]|s3',
+  'Does she *has* a phone?|Na [[does]] het hele werkwoord: [[Does she have a phone?]]|s3']);
+bouwEN(5,'Bouw de zin','Vragen in de present simple maak je met [[do/does]]: [[Where + do + you + live?]] Een ontkenning met [[don\'t/doesn\'t]]: [[She + doesn\'t + like + tomatoes]].',[
+  'She # doesn\'t # like # tomatoes',
+  'Where # do # you # live?',
+  'They # are playing # football # in the park',
+  'What time # do # you # get up?',
+  'My brother # is # taller # than me',
+  'Does # your sister # speak # English?']);
+
+// ---------- niveau 6 (groep 8) ----------
+tikEN(6,'Tik de foute vorm aan: past simple','Voor iets wat voorbij is (gisteren, vorige week): past simple. Regelmatig: -ed ([[watched]]). Onregelmatig: leren ([[go → went]], [[buy → bought]]). Na [[did]] en [[didn\'t]] komt het hele werkwoord: [[Did you see…?]]',[
+  'Yesterday I *go* to the beach.|Yesterday = voorbij: [[went]]. [[Yesterday I went to the beach.]]|tijd',
+  'We *watch* a film last night.|Last night = voorbij: [[We watched a film last night.]]|tijd',
+  'She *buyed* a new bag.|[[buy]] is onregelmatig: [[bought]]. [[She bought a new bag.]]|vorm',
+  'Did you *saw* the match?|Na [[did]] het hele werkwoord: [[Did you see the match?]]|vorm',
+  'He didn\'t *came* to school.|Na [[didn\'t]] het hele werkwoord: [[He didn\'t come to school.]]|vorm',
+  'Last summer they *swimmed* in the lake.|[[swim]] is onregelmatig: [[swam]]. [[Last summer they swam in the lake.]]|vorm']);
+bouwEN(6,'Bouw de zin','In de past simple maak je vragen met [[did]]: [[Did + you + see + the film?]] Na [[did]] komt het hele werkwoord. Een tijd zoals [[last Sunday]] mag achteraan of vooraan.',[
+  'We # went # to the zoo # last Sunday|ook=3,0,1,2',
+  'Did # you # see # the film?',
+  'She # bought # a new # jacket',
+  'Where # did # they # go?',
+  'I # didn\'t # do # my homework',
+  'What # did # you # have # for lunch?']);
+
+// ---------- niveau 7 (klas 1) ----------
+tikEN(7,'Tik de foute vorm aan: tijden in de brugklas','Was je ergens mee bezig? [[was/were + -ing]]. Ervaring of resultaat: [[have/has + voltooid deelwoord]] ([[have eaten]], [[has gone]]). Na [[will]] komt het hele werkwoord zonder [[to]].',[
+  'We were *play* football when it started to rain.|Bezig in het verleden: [[were playing]].|tijd',
+  'Have you ever *eat* sushi?|Na [[have]] komt het voltooid deelwoord: [[Have you ever eaten sushi?]]|vorm',
+  'They didn\'t *went* to the party.|Na [[didn\'t]] het hele werkwoord: [[They didn\'t go to the party.]]|vorm',
+  'She has *went* home.|Voltooid deelwoord van [[go]] is [[gone]]: [[She has gone home.]]|vorm',
+  'It will *to* rain tomorrow.|Na [[will]] geen [[to]]: [[It will rain tomorrow.]]|vorm',
+  'She *is* born in 2012.|Geboren worden is voorbij: [[She was born in 2012.]]|tijd']);
+bouwEN(7,'Bouw de zin','Present perfect: [[have/has + (ever/never) + voltooid deelwoord]]: [[Have you ever been to London?]] Past continuous: [[was/were + -ing]]. Een tijd of bijzin mag vaak ook vooraan.',[
+  'I # was walking # home # when it started to rain|ook=3,0,1,2',
+  'Have # you # ever # been # to London?',
+  'She # has # never # eaten # sushi',
+  'It # is going to # rain # tomorrow|ook=3,0,1,2',
+  'How long # does # the journey # take?',
+  'We # will # help # you']);
+
+// ---------- niveau 8 (klas 2) ----------
+tikEN(8,'Tik de foute vorm aan: present perfect of past simple?','Staat er een afgelopen tijdstip ([[yesterday, last year, ago, in 2019]])? Dan past simple, geen [[have/has]]. Met [[since]] of [[for]] voor iets wat nog doorloopt: present perfect ([[I have lived here since 2015]]). Na [[if]] geen [[will]].',[
+  'I *live* here since 2015.|[[since]] en het loopt nog door: present perfect. [[I have lived here since 2015.]]|tijd',
+  'She *has* finished her homework an hour ago.|[[an hour ago]] is een afgelopen tijdstip: [[She finished her homework an hour ago.]]|tijd',
+  'We *have* visited London last year.|[[last year]] is voorbij: [[We visited London last year.]]|tijd',
+  'If it *will* rain, we will stay at home.|Na [[if]] geen [[will]]: [[If it rains, we will stay at home.]]|tijd',
+  'He has never *flew* in a plane.|Voltooid deelwoord van [[fly]] is [[flown]]: [[He has never flown in a plane.]]|vorm',
+  'I *am knowing* the answer.|[[know]] gebruik je niet met -ing: [[I know the answer.]]|tijd']);
+bouwEN(8,'Bouw de zin','Present perfect met [[for]] (een periode) of [[since]] (een beginpunt): [[I + have lived + here + for ten years]]. Overtreffende trap: [[the best player]]. Advies: [[should + hele werkwoord]].',[
+  'I # have lived # here # for ten years',
+  'She # is # the best # player # in the team',
+  'How many # countries # have # you # visited?',
+  'He # has just # finished # his homework',
+  'You # should # wear # a helmet',
+  'If it rains, # we # will stay # at home']);
+
+// ---------- niveau 9 (klas 3, A2) ----------
+tikEN(9,'Tik de foute vorm aan: passive, used to en -ing','Lijdende vorm: [[be + voltooid deelwoord]] ([[was built]], [[is spoken]]). Vroeger wel, nu niet meer: [[used to]]. Na [[good at]], [[enjoy]] en [[look forward to]] komt de -ing-vorm.',[
+  'The museum was *build* in 1890.|Lijdende vorm: [[was + built]]. [[The museum was built in 1890.]]|vorm',
+  'English *speaks* in many countries.|Het Engels spreekt niet zelf: lijdende vorm. [[English is spoken in many countries.]]|vorm',
+  'I *use* to play the piano when I was young.|Vroeger: [[used to]]. [[I used to play the piano.]]|vorm',
+  'She is good at *swim*.|Na [[good at]] de -ing-vorm: [[She is good at swimming.]]|vorm',
+  'I look forward to *meet* you.|Na [[look forward to]] de -ing-vorm: [[I look forward to meeting you.]]|vorm',
+  'He enjoys *to read* comics.|Na [[enjoy]] de -ing-vorm: [[He enjoys reading comics.]]|vorm']);
+bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: [[The bridge + was built + in 1890]]. In een beleefde, ingesloten vraag staat de gewone woordvolgorde: [[Could you tell me where the station is?]]',[
+  'The bridge # was built # in 1890',
+  'I # used to # live # in Spain',
+  'She # is # interested # in # photography',
+  'Football # is played # all over # the world',
+  'He # enjoys # playing # the guitar',
+  'Could # you # tell me # where # the station is?']);
+
+// ---------- niveau 10 (eind vmbo kader en mavo, B1) ----------
+tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnlijk of onwerkelijk: [[If I had…, I would…]] (geen [[would]] na [[if]]). Eerder in het verleden: [[had + voltooid deelwoord]]. Na [[I wish]] een stap terug in de tijd: [[I wish I could…]]',[
+  'If I *would* have more time, I would learn Spanish.|Na [[if]] geen [[would]]: [[If I had more time, I would learn Spanish.]]|tijd',
+  'When I got to the station, the train *has* left.|Eerder in het verleden: [[had left]].|tijd',
+  'I wish I *can* speak French.|Na [[I wish]]: [[could]]. [[I wish I could speak French.]]|tijd',
+  'The letter was *wrote* by my grandmother.|Voltooid deelwoord: [[written]]. [[The letter was written by my grandmother.]]|vorm',
+  'You mustn\'t *to* shout in the library.|Na [[mustn\'t]] geen [[to]]: [[You mustn\'t shout.]]|vorm',
+  'If he *studied* harder, he would have passed the test.|Onwerkelijk verleden: [[If he had studied harder, he would have passed.]]|tijd']);
+bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
+  'If I had more money, # I # would # travel # the world',
+  'She # told me # that # she # was tired',
+  'The film # had already # started # when we arrived',
+  'I wish # I # could # speak # Japanese',
+  'He # asked me # where # I lived',
+  'You # don\'t have to # come # if you don\'t want to']);
+
+// ---------- niveau 11 (eind havo, B2) ----------
+tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkwoord past bij de kern van het onderwerp: [[The number of students has…]], [[Everybody has…]]. Na [[It\'s time]] en [[I\'d rather (you)]] volgt de verleden tijd. Na [[deny]] de -ing-vorm. Na [[Hardly]] vooraan volgt inversie: [[Hardly had I…]]',[
+  'The number of students *have* increased this year.|De kern is [[the number]] (enkelvoud): [[has increased]].|vorm',
+  'Everybody *have* a role to play.|[[Everybody]] is enkelvoud: [[Everybody has a role to play.]]|vorm',
+  'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] de verleden tijd: [[I\'d rather you didn\'t tell anyone.]]|tijd',
+  'It\'s time we *go* home.|Na [[It\'s time we]] de verleden tijd: [[It\'s time we went home.]]|tijd',
+  'He denied *to steal* the money.|Na [[deny]] de -ing-vorm: [[He denied stealing the money.]]|vorm',
+  'Hardly *I had* arrived when it started to rain.|Na [[Hardly]] vooraan: inversie. [[Hardly had I arrived when…]]|zinsbouw']);
+bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([[Hardly, Not only, Never]]), dan volgt inversie: [[Hardly + had + we + arrived]]. Vergelijkende constructie: [[The more…, the better…]]. [[Neither… nor…]] verbindt twee onderwerpen.',[
+  'Hardly # had # we # arrived # when the storm began',
+  'Not only # is # she # clever, # she is also kind',
+  'The more # you # practise, # the better # you get',
+  'It # is # high time # we left',
+  'Neither # my brother # nor # my sister # likes # spiders',
+  'She # is used to # working # late']);
+
+// ---------- niveau 12 (eind vwo, C1) ----------
+tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een voorwaardelijke zin: [[Had I known…]] (= [[If I had known]]). Na [[Little]] of [[Under no circumstances]] vooraan: inversie met een hulpwerkwoord. [[Be used to]] + -ing. Een deelwoordzin: [[Having finished…]]',[
+  'Had I *knew* about the problem, I would have helped.|Na [[had]] het voltooid deelwoord: [[Had I known…]]|vorm',
+  'Little *he knew* what was waiting for him.|Na [[Little]] vooraan: inversie. [[Little did he know…]]|zinsbouw',
+  'I would sooner you *have* asked me first.|Na [[I would sooner you]] (over het verleden): [[had asked]].|tijd',
+  'Under no circumstances *you should* open this door.|Na [[Under no circumstances]]: inversie. [[Under no circumstances should you open this door.]]|zinsbouw',
+  'She is used to *work* late.|Na [[be used to]] de -ing-vorm: [[She is used to working late.]]|vorm',
+  'Having *finish* the report, he went home.|Deelwoordzin: [[Having finished the report, he went home.]]|vorm']);
+bouwEN(12,'Bouw de zin','Formele inversie: [[Had I known…]], [[Were the government to…]], [[Little did he know…]], [[Not until…did we…]], [[Only then did she…]]. Het hulpwerkwoord staat dan vóór het onderwerp.',[
+  'Had I # known # about the delay, # I would have # taken # the train',
+  'Little # did # he # know # what was waiting for him',
+  'Under no circumstances # should # you # open # this door',
+  'Were # the government # to raise taxes, # many people # would protest',
+  'Not until # the next morning # did # we # realise # our mistake',
+  'Only then # did # she # understand # the problem']);
+
 // ===== Slot van de vragenbank: van alle Engelse leesteksten leerdoelen maken (per niveau per leesvaardigheid) =====
 leesLeerdoelenEN();
+// uitleg van elk leerdoel: [[Engels]] wordt lang="en" (ook bij fabrieken die dat zelf niet doen, zoals volgorde en saboteur)
+LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitleg=enM(l.uitleg) });
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de
@@ -3416,7 +3595,7 @@ function toonFeedback(it,res){
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
     const zf=res.zeker===true?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
-    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
+    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>${LD[it.ld].foutZoek?'Dit klopt niet: ':'Het goede antwoord is '}<b>${esc(res.juist)}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1';
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
