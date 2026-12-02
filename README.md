@@ -26,13 +26,17 @@ De ERK-eindniveaus per leerweg en vaardigheid staan in `src/core.js` (`ERK_DOEL`
 ## Bestanden en commando's
 - **App:** `index.html` met de app-code in `app.<bouwcode>.js`, allebei gebouwd uit `src/` met `python3 src/build.py` (commit ze samen).
 - **Vragenbank:** `src/inhoud/` (`b1-engels.js` = vraagfabrieken voor Engels, `e01`–`e07` = inhoud per niveau, 310 leerdoelen, 49 Engelse teksten).
-- **Server:** `server/Code.gs` (eigen Google Apps Script + eigen Google Sheet; zie [HANDLEIDING-DOCENT.md](HANDLEIDING-DOCENT.md)).
+- **Schoolserver (later):** `server/Code.gs` (Google Apps Script + Sheet; nu niet in gebruik, zie hieronder).
 - **Controle van alle opgaven:** `node tools/controleer.js` (300 varianten per leerdoel en vorm).
 - **Dekking kerndoelen, ERK en eindtermen:** `node tools/dekking.js` maakt [DEKKING.md](DEKKING.md).
 - **Tests:** `node tools/servertest.js`, `node tools/beveiligingstest.js`; met `python3 -m http.server 8765` ook `apptest.js`,
   `installtest.js`, `xsstest.js`, `contacttest.js` en `voorpaginatest.js`.
 - **Automatisch:** de controles draaien bij elke push op GitHub (`.github/workflows/controle.yml`).
 - **Generale repetitie:** [TESTLIJST.md](TESTLIJST.md) · **Onderbouwing:** [VERANTWOORDING.md](VERANTWOORDING.md) · **Google Play:** `play/`.
+
+**Opslag:** thuis (ouderaccount) bewaart de app de voortgang in de ouderomgeving van Op Niveau (Supabase, EU; pakket of extra `engels`,
+zie `platform/` in RekenenopNiveau). Er is (nog) geen aparte schoolserver: schoolaccounts en het docentendashboard voor Engels komen later.
+`server/Code.gs` blijft als basis daarvoor in de repo, maar wordt nu niet gebruikt.
 
 Live: `https://engelsopniveau.nl/` (GitHub Pages, `CNAME`); `engels-op-niveau.nl` stuurt door.
 Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). De server-URL zet je bij het bouwen:

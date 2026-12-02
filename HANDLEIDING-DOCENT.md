@@ -44,8 +44,9 @@ Klik op **Docent** en vul uw docentcode in. U ziet per klas niveau en domeinscor
 schrijven, Spreken), de hardnekkigste fouten, denkfouten per categorie (bijv. "-s vergeten bij he/she/it", "valse vriend",
 "letterlijk vertaald"), signalen, de analyse van de vragen, opdrachten voor de klas en de terugblik van vandaag met **Op het bord**.
 
-## De server installeren (eenmalig, ongeveer 10 minuten)
-Engels op Niveau heeft een **eigen** Google Sheet en Apps Script, los van Rekenen en Taal op Niveau.
+## De schoolserver installeren (later)
+Op dit moment werkt Engels op Niveau thuis via de ouderomgeving (Supabase); schoolaccounts en het docentendashboard komen later.
+De stappen hieronder zijn alleen nodig als de school-opslag via een eigen Google Sheet en Apps Script gaat lopen, los van Rekenen en Taal.
 1. Maak een nieuwe Google Sheet "Engels op Niveau – resultaten". Kies Extensies › Apps Script.
 2. Plak de inhoud van `server/Code.gs` in het script en sla op.
 3. Projectinstellingen › Scripteigenschappen: voeg `DOCENT_CODE` toe met een eigen code en `MASTER_CODE` met de master-ontwikkelaarscode
