@@ -31,6 +31,7 @@ De ERK-eindniveaus per leerweg en vaardigheid staan in `src/core.js` (`ERK_DOEL`
 - **Dekking kerndoelen, ERK en eindtermen:** `node tools/dekking.js` maakt [DEKKING.md](DEKKING.md).
 - **Tests:** `node tools/servertest.js`, `node tools/beveiligingstest.js`; met `python3 -m http.server 8765` ook `apptest.js`,
   `installtest.js`, `xsstest.js`, `contacttest.js` en `voorpaginatest.js`.
+- **Afbeeldingen:** `node tools/schermafbeeldingen.js` (voorpagina, manifest, Google Play, uit de echte app) en `node tools/deelbeelden.js` (og-afbeelding en feature graphic, in de huisstijl).
 - **Automatisch:** de controles draaien bij elke push op GitHub (`.github/workflows/controle.yml`).
 - **Generale repetitie:** [TESTLIJST.md](TESTLIJST.md) · **Onderbouwing:** [VERANTWOORDING.md](VERANTWOORDING.md) · **Google Play:** `play/`.
 
