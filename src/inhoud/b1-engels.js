@@ -28,9 +28,11 @@ function EN(ld,optEN){
 
 // ---------- meerkeuze en open, Engels ----------
 // PE: meerkeuze. regel: 'vraag|goed|fout§feedback|…|uitleg:…' (zoals P). def.opdracht staat boven de vraag.
-function PE(def,regels){ const ld=P(Object.assign({},def,{vraag:v=>`${def.opdracht?def.opdracht+'<br>':''}${enM(v.vraag)}`}),regels); return EN(ld,def.optEN) }
+const punt=s=>/[.!?…]$/.test(s)?s:s+'.';   // zin netjes met één punt afsluiten
+const opdrEN=(def,v)=>`${def.opdracht&&def.opdracht!==v.vraag?def.opdracht+'<br>':''}${enM(v.vraag)}`;   // opdracht niet herhalen als de regel dezelfde vraag heeft
+function PE(def,regels){ const ld=P(Object.assign({},def,{vraag:v=>opdrEN(def,v)}),regels); return EN(ld,def.optEN) }
 // POE: meerkeuze én zelf typen (het goede antwoord is het getypte antwoord)
-function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>`${def.opdracht?def.opdracht+'<br>':''}${enM(v.vraag)}`}),regels); return EN(ld,def.optEN!==false) }
+function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>opdrEN(def,v)}),regels); return EN(ld,def.optEN!==false) }
 
 // ---------- woordenschat ----------
 // regel: 'woord|betekenis in het Nederlands|voorbeeldzin met ~|plaatje (emoji)|synoniem|tegenstelling'
@@ -136,7 +138,7 @@ function nazeggen(niv,thema,naam,regels){
     dictee:v=>v.e.en,
     zeg:v=>({opdracht:'🎧 Luister en zeg het na in het Engels.',toon:niv>=3?v.e.en:'',nl:`Het betekent: ${esc(v.e.nl)}`,horen:v.e.en,doel:v.e.en,ook:v.e.ook}),
     vraag:()=>'🎧 Luister. Wat betekent dit?',
-    opties:v=>[[esc(v.e.nl),true]].concat(v.f.map(x=>[esc(x.nl),false,niv<=2?`Luister nog een keer. Het betekent: ${esc(v.e.nl)}.`:`Je hoorde ${E(esc(v.e.en))}: ${esc(v.e.nl)}.`,'luisteren'])),
+    opties:v=>[[esc(v.e.nl),true]].concat(v.f.map(x=>[esc(x.nl),false,niv<=2?`Luister nog een keer. Het betekent: ${punt(esc(v.e.nl))}`:`Je hoorde: ${E(esc(v.e.en))} Dat betekent: ${punt(esc(v.e.nl))}`,'luisteren'])),
     goedUitleg:v=>niv<=2?`Het betekent: ${esc(v.e.nl)}`:`${E(esc(v.e.en))} = ${esc(v.e.nl)}`});
 }
 

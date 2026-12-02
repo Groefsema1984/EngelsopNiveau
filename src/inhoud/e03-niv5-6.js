@@ -162,7 +162,7 @@ woordenEN(6,'natuur','Natuur en milieu',[
   'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|🛟||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
 woordenEN(6,'media','Telefoon, internet en media',[
   'screen|scherm|Don\'t look at a ~ before bed.|📱','download|downloaden|You can ~ the app for free.|⬇️','password|wachtwoord|Never share your ~.|🔑','message|bericht|I sent you a ~.|💬',
-  'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
+  'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|I ~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
   'follower|volger|He has a thousand ~s.|👥','news|nieuws|I watch the ~ every evening.|📰']);
 
 // ---------- Niveau 6: luisteren ----------
