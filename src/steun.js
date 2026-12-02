@@ -1,0 +1,168 @@
+// ===== Taalsteun: voorlezen (Nederlands én Engels), uitspraak en een woordenlijst met grammaticabegrippen =====
+// Voorlezen helpt leerlingen met dyslexie en jonge leerlingen. De app leest Nederlandse tekst met een Nederlandse stem
+// (nl-NL) en Engelse tekst met een Britse stem (en-GB, besluit 2-12-2026). Engelse tekst staat in de app altijd in een
+// element met lang="en"; zo weet het voorlezen welke stem het moet gebruiken (ook schermlezers gebruiken dit).
+// Bij leesopgaven leest de app de Engelse leestekst niet voor: daar is het zelf lezen de oefening.
+const WOORDEN = {
+  'present simple':'De gewone tegenwoordige tijd: iets wat altijd, vaak of nooit gebeurt. I play, she plays (bij he/she/it een -s).',
+  'present continuous':'Iets wat nu, op dit moment bezig is: am/is/are + -ing. I am reading.',
+  'past simple':'De verleden tijd voor iets wat afgelopen is, vaak met een tijdstip (yesterday, in 2020): I walked, I went.',
+  'present perfect':'have/has + voltooid deelwoord. Iets uit het verleden dat nu nog belangrijk is of nog doorloopt: I have lived here for ten years.',
+  'past continuous':'was/were + -ing: iets was bezig toen er iets anders gebeurde. I was cooking when the phone rang.',
+  'past perfect':'had + voltooid deelwoord: iets gebeurde vóór iets anders in het verleden. When I arrived, the film had started.',
+  'future':'De toekomende tijd: will (voorspelling, besluit nu), going to (plan of duidelijk teken) of present continuous (afspraak).',
+  'voltooid deelwoord':'De derde vorm van het werkwoord (past participle): walked, gone, seen. Na have/has en in de lijdende vorm.',
+  'onregelmatig werkwoord':'Een werkwoord dat de verleden tijd niet met -ed maakt: go – went – gone. Die moet je leren.',
+  'hulpwerkwoord':'Een werkwoord dat helpt bij een ander werkwoord: do, does, did, have, be, will, can, must.',
+  'lidwoord':'a, an en the. a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).',
+  'bijvoeglijk naamwoord':'Een woord dat iets zegt over een zelfstandig naamwoord: a big house. In het Engels krijgt het nooit een extra -e.',
+  'bijwoord':'Een woord dat iets zegt over een werkwoord: she runs quickly. Vaak bijvoeglijk naamwoord + -ly.',
+  'trappen van vergelijking':'Groot, groter, grootst: big, bigger, biggest. Lange woorden met more en most: more beautiful.',
+  'bezittelijk voornaamwoord':'my, your, his, her, its, our, their: zegt van wie iets is.',
+  'betrekkelijk voornaamwoord':'who (mensen), which (dingen), that (allebei), whose (van wie): the girl who lives next door.',
+  'voorzetsel':'Een woordje als in, on, at, under, with. Vaak anders dan in het Nederlands: at night, on Monday, in July.',
+  'lijdende vorm':'De passive: be + voltooid deelwoord. The book was written by Roald Dahl.',
+  'voorwaardelijke zin':'Een zin met if. If it rains, I will stay home. If I were rich, I would travel.',
+  'indirecte rede':'Vertellen wat iemand zei, zonder aanhalingstekens. She said that she was tired.',
+  'vraagzin':'In het Engels heb je bij de meeste werkwoorden do/does/did nodig: Do you like pizza? Where does he live?',
+  'signaalwoord':'Een woord dat het verband laat zien: however (tegenstelling), because (reden), therefore (gevolg), for example (voorbeeld), moreover (aanvulling).',
+  'hoofdgedachte':'Het belangrijkste wat de schrijver in de tekst wil zeggen, in één zin.',
+  'valse vriend':'Een Engels woord dat lijkt op een Nederlands woord, maar iets anders betekent: become = worden, eventually = uiteindelijk.',
+  'collocatie':'Woorden die vast bij elkaar horen: make a mistake, do your homework, take a photo.',
+  'register':'Hoe formeel je taal is: informeel (Hi Tom!) of formeel (Dear Sir or Madam).',
+  'tekstdoel':'Waarom iemand de tekst schreef: informeren, overtuigen, amuseren of instrueren.',
+  'standpunt':'De mening die de schrijver verdedigt.',
+  'ironie':'Iets zeggen en het tegenovergestelde bedoelen. "Great weather," zei hij, terwijl het stortregende.',
+};
+const WOORD_RE = new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
+function woordenMarkeren(root){
+  if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('button,abbr,.term,svg,input,select,textarea,script,[lang="en"]')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const gehad=new Set();
+  nodes.forEach(n=>{ const m=n.nodeValue.match(WOORD_RE); if(!m) return; const k=m[1].toLowerCase().replace(/\s+/g,' '); if(gehad.has(k)||!WOORDEN[k]) return; gehad.add(k);
+    const r=document.createRange(); r.setStart(n,m.index); r.setEnd(n,m.index+m[1].length);
+    const s=document.createElement('button'); s.type='button'; s.className='term'; s.textContent=m[1]; s.title=WOORDEN[k]; s.onclick=e=>{ e.preventDefault(); toonWoord(k) }; r.deleteContents(); r.insertNode(s) });
+}
+function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
+// voorlezen met de stemmen van het apparaat: Nederlands (nl-NL) voor de uitleg, Brits Engels (en-GB) voor alles met lang="en".
+// De serverstem (ElevenLabs) van de andere apps is Nederlands; die staat hier uit. Engels leest het apparaat voor met een Britse stem.
+let STEM={uit:true,audio:null,bezig:false,actief:false};
+// stukken tekst met hun taal, in leesvolgorde
+function voorleesStukken(){
+  const el=document.querySelector('#qbody'); if(!el) return [];
+  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen').forEach(x=>x.remove());
+  if(Q&&Q.it&&Q.it.dom==='L') kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
+  kloon.querySelectorAll('.optie,.sabstap,li').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.?!]?$/,'. '); if(en) sp.setAttribute('lang','en'); o.append(sp) });
+  kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
+  const stukken=[]; const w=document.createTreeWalker(kloon,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){ const n=w.currentNode; const taal=(n.parentElement&&n.parentElement.closest('[lang]')&&n.parentElement.closest('[lang]').getAttribute('lang')==='en')?'en':'nl';
+    const t=n.nodeValue.replace(/…+|_{2,}/g,taal==='en'?' blank ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
+    const l=stukken[stukken.length-1]; if(l&&l.taal===taal) l.t+=t; else stukken.push({taal,t}) }
+  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
+}
+function voorleesTekst(){ return voorleesStukken().map(x=>x.t).join(' ') }
+function stopVoorlezen(){ try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
+const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
+// dictee en luisterfragmenten: altijd Engels, rustig tempo
+function spreek(t,taal='en'){ stopVoorlezen(); apparaatStukken([{taal,t}],Math.min(t.length>120?.9:.85,leesTempo())) }
+function voorlezen(){
+  if(bezigMetVoorlezen()){ stopVoorlezen(); return }
+  const st=voorleesStukken(); if(!st.length) return;
+  apparaatStukken(st);
+}
+const STEM_SLEUTEL='eon-stem';
+// ----- stemmen van het apparaat: punten per stem, de beste Nederlandse (nl-NL) en de beste Britse (en-GB) -----
+const STEM_VL=/belg|vlaams|flemish|ellen|arnaud|dena\b/i;
+function stemScore(v,taal){
+  const lang=String(v.lang||'').replace('_','-').toLowerCase(), naam=String(v.name||'');
+  let p=10;
+  if(taal==='en'){
+    if(!/^en/.test(lang)&&!/english/i.test(naam)) return -1;
+    if(lang==='en-gb') p+=100; else if(lang==='en-us') p+=50; else p+=30;
+    if(/natural|online|neural|premium|enhanced|verbeterd/i.test(naam)) p+=25;
+    if(/google uk english|google/i.test(naam)) p+=20;
+    if(/sonia|libby|ryan|daniel|serena|kate|arthur|martha|oliver|stephanie/i.test(naam)) p+=8;
+    return p;
+  }
+  if(!/^nl/.test(lang)&&!/dutch|nederlands/i.test(naam)) return -1;
+  if(lang==='nl-nl') p+=100; else if(lang!=='nl-be') p+=40;
+  if(lang==='nl-be'||STEM_VL.test(naam)) p-=8;     // Vlaams: alleen als er niets anders is
+  if(/natural|online|neural|premium|enhanced|verbeterd/i.test(naam)) p+=25;     // Edge/Safari: de mooiere stemmen
+  if(/google/i.test(naam)) p+=20;                                               // Chrome en Chromebook: "Google Nederlands"
+  if(/xander|claire|fenna|colette|maarten|laura|frank|hanna|ruben/i.test(naam)) p+=8;
+  return p;
+}
+let _stemmen={};
+function besteStem(taal='nl'){
+  if(!('speechSynthesis' in window)) return null;
+  const lijst=speechSynthesis.getVoices()||[]; if(!lijst.length) return null;
+  let beste=null, top=-1; lijst.forEach(v=>{ const p=stemScore(v,taal); if(p>top){ top=p; beste=v } });
+  _stemmen[taal]=top>=0?beste:null; return _stemmen[taal];
+}
+function stemmenKlaar(){
+  return new Promise(ok=>{
+    if(!('speechSynthesis' in window)) return ok(false);
+    if(speechSynthesis.getVoices().length){ besteStem('nl'); besteStem('en'); return ok(true) }
+    let klaar=false; const af=()=>{ if(klaar) return; klaar=true; besteStem('nl'); besteStem('en'); ok(true) };
+    try{ speechSynthesis.addEventListener('voiceschanged',af,{once:true}) }catch(e){}
+    setTimeout(af,1200);
+  });
+}
+try{ if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged',()=>{ _stemmen={}; besteStem('nl'); besteStem('en') }) } }catch(e){}
+// tempo: groep 3–4 (niveau 1–2) het rustigst, daarna iets sneller. Met de knop 🐢 kan het nog langzamer.
+const leesLangzaam=()=>{ try{ if(typeof S!=='undefined'&&S&&S.leesLangzaam!==undefined) return !!S.leesLangzaam; return localStorage.getItem(STEM_SLEUTEL+'-langzaam')==='1' }catch(e){ return false } };
+function zetLeesLangzaam(aan){
+  try{ if(typeof S!=='undefined'&&S){ S.leesLangzaam=aan; bewaar(false) } }catch(e){}
+  try{ localStorage.setItem(STEM_SLEUTEL+'-langzaam',aan?'1':'0') }catch(e){}
+  const b=document.getElementById('tempoKnop'); if(b){ b.textContent=aan?'🐢 Langzaam':'🐇 Gewoon tempo'; b.classList.toggle('aan',aan) }
+  if(bezigMetVoorlezen()){ stopVoorlezen(); setTimeout(()=>{ try{ voorlezen() }catch(e){} },150) }
+}
+function leesNiveau(){ try{ if(typeof Q!=='undefined'&&Q&&Q.it&&Q.it.niv) return Q.it.niv; if(typeof S!=='undefined'&&S&&S.niv) return S.niv }catch(e){} return 6 }
+function leesTempo(){ const n=leesNiveau(); const t=n<=2?.75:n<=4?.85:n<=8?.95:1; return leesLangzaam()?Math.round(t*.8*100)/100:t }
+function zinnen(t){ return String(t).replace(/([.!?])\s+/g,'$1\n').split('\n').map(z=>z.trim()).filter(Boolean) }   // alleen bij punt + spatie: 1.000 blijft heel
+function apparaatStukken(stukken,tempo){
+  if(!('speechSynthesis' in window)){ melding('Voorlezen werkt niet in deze browser.'); return }
+  const s=window.speechSynthesis; s.cancel();
+  const r=tempo||leesTempo();
+  STEM.bezig=true;
+  stemmenKlaar().then(()=>{
+    if(!STEM.bezig) return;   // intussen gestopt
+    STEM.bezig=false;
+    // zin voor zin: geeft een korte rustpauze en voorkomt dat Chrome lange teksten halverwege afbreekt
+    stukken.forEach(x=>{ const stem=_stemmen[x.taal]||null; zinnen(x.t).forEach(z=>{ const u=new SpeechSynthesisUtterance(z); u.lang=stem?stem.lang:(x.taal==='en'?'en-GB':'nl-NL'); if(stem) try{ u.voice=stem }catch(e){} u.rate=x.taal==='en'?r:Math.max(r,.9); u.pitch=1; s.speak(u) }) });
+  });
+}
+const apparaatStem=(t,tempo,taal='nl')=>apparaatStukken([{taal,t}],tempo);
+async function stemSleutel(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('roos|'+t)); return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('') }
+async function stemRoos(t){
+  if(STEM.uit||!serverModus()||t.length>400||!window.crypto||!crypto.subtle) return false;
+  try{
+    const k=await stemSleutel(t), url='https://stem.engelsopniveau.local/'+k; let blob=null, cache=null;
+    try{ cache=await caches.open('eon-stem'); const hit=await cache.match(url); if(hit) blob=await hit.blob() }catch(e){}
+    if(!blob){
+      const j=await fetch(DATA_ENDPOINT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({actie:'tts',tekst:t})}).then(r=>r.json());
+      if(!j.ok||!j.audio){ if(j.uit||j.op||/Onbekende actie/i.test(j.fout||'')){ STEM.uit=true; if(j.uit){ STEM.actief=false; try{ localStorage.removeItem('eon-stem-actief') }catch(e){} } } return false }
+      const bin=atob(j.audio), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      blob=new Blob([u8],{type:j.mime||'audio/mpeg'});
+      try{ if(cache) await cache.put(url,new Response(blob.slice(0),{headers:{'Content-Type':blob.type}})) }catch(e){}
+    }
+    if(!STEM.bezig) return true;   // intussen gestopt
+    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; try{ a.preservesPitch=true; a.playbackRate=roosTempo() }catch(e){} a.onended=()=>{ STEM.bezig=false; STEM.audio=null };
+    await a.play(); if(!STEM.actief){ STEM.actief=true; try{ localStorage.setItem('eon-stem-actief','1') }catch(e){} } return true;
+  }catch(e){ return false }
+}
+// ----- docent: voorleesstem aan/uit en verbruik -----
+async function docStem(aan){
+  if(DOC.data&&DOC.data.lokaal){ melding('Dit werkt alleen met de server.'); return }
+  try{ DOC.stem=await api('steminstelling',Object.assign({docentcode:DOC.code},aan===undefined?{}:{aan})); if(aan!==undefined){ STEM.uit=!aan } go('docentStem') }
+  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+}
+SCHERMEN.docentStem=function(){
+  const s=DOC.stem||{}; const pct=s.max?Math.round(100*s.gebruikt/s.max):0;
+  return `<div class="wrap smal"><div class="top"><h1>Voorleesstem</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button></div><div class="kaart">
+   <p style="margin-top:0">Status: <b>${!s.ingesteld?'nog niet ingesteld':s.aan?'aan (stem van ElevenLabs)':'uit (stem van het apparaat)'}</b></p>
+   ${s.ingesteld?`<p>Verbruik deze maand: <b>${s.gebruikt} van ${s.max}</b> tekens (${pct}%).</p>${balk(pct,'var(--knop)')}<p class="zacht klein">Is het maximum bereikt, dan leest de app voor met de stem van het apparaat. Een zin die al eens is voorgelezen, kost op hetzelfde apparaat geen tekens meer.</p>`:
+   `<p class="zacht">Vul in Apps Script bij Projectinstellingen › Scripteigenschappen <b>ELEVENLABS_KEY</b> en <b>ELEVENLABS_VOICE</b> in en implementeer opnieuw.</p>`}
+   ${s.fout?`<p class="zacht klein">Laatste melding van ElevenLabs: ${esc(s.fout)}</p>`:''}
+   <div class="voet" style="justify-content:flex-start">${s.ingesteld?(s.aan?`<button class="knop zacht" onclick="docStem(false)">Stem uitzetten</button>`:`<button class="knop" onclick="docStem(true)">Stem aanzetten</button>`):''}<button class="knop zacht" onclick="docStem()">Vernieuwen</button></div></div></div>`;
+};

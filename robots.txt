@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /server/
+Disallow: /tools/
+Disallow: /play/
+
+Sitemap: https://engelsopniveau.nl/sitemap.xml

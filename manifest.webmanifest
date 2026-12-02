@@ -1,0 +1,78 @@
+{
+  "id": "./",
+  "name": "Engels op Niveau",
+  "short_name": "Engels op Niveau",
+  "description": "Adaptief Engels oefenen: luisteren, woordenschat, lezen, grammatica en spreken, van groep 3 tot vwo-eindniveau (ERK pre-A1 tot C1).",
+  "lang": "nl",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#0C1D48",
+  "theme_color": "#0C1D48",
+  "categories": [
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/breed-1.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Welkomstscherm"
+    },
+    {
+      "src": "screenshots/breed-2.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Oefenen op je eigen niveau"
+    },
+    {
+      "src": "screenshots/smal-1.jpg",
+      "sizes": "412x915",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Welkomstscherm"
+    },
+    {
+      "src": "screenshots/smal-2.jpg",
+      "sizes": "412x915",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Oefenen op je eigen niveau"
+    }
+  ]
+}

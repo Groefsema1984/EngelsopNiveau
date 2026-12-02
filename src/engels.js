@@ -1,0 +1,107 @@
+// ===== Engels op Niveau: spreken met de microfoon (vorm 'zeg') en de ERK-meter per vaardigheid =====
+// Spreken: de leerling hoort een Engelse zin of woord, drukt op de microfoon en zegt het na (of geeft antwoord).
+// De spraakherkenning van de browser (Chrome, Edge, Safari) zet het gesprokene om in tekst; de app vergelijkt die tekst
+// met wat er gezegd moest worden. Let op privacy: in Chrome gaat de audio naar de spraakdienst van Google.
+// Daarom (besluit 2-12-2026): thuis staat de microfoon aan, op school staat hij uit tot de school hem aanzet
+// (klasinstelling 'microfoon' in het docentendashboard). De leerling kan hem zelf altijd uitzetten.
+// Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze (wat betekent het / wat zeg je terug).
+const Spraak = (typeof window!=='undefined')&&(window.SpeechRecognition||window.webkitSpeechRecognition)||null;
+const spraakKan = () => !!Spraak;
+function micToegestaan(){
+  if(typeof S==='undefined'||!S) return false;
+  if(S.micUit) return false;                                         // leerling of ouder zette hem uit
+  if(S.klasinst&&S.klasinst.microfoon!==undefined) return !!S.klasinst.microfoon;   // de school beslist
+  if(S.gezin||S.demo||!S.id||DEV) return true;                      // thuis (ouderaccount), demo, testmodus: aan
+  return false;                                                      // schoolaccount zonder instelling: uit
+}
+const micAan = () => spraakKan()&&micToegestaan();
+function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven als meerkeuze.'); if(scherm==='account') go('account') }
+
+// woorden vergelijken: hoeveel woorden van de doelzin zitten (in volgorde) in wat de herkenning hoorde?
+const ENGELS_GETAL={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','20':'twenty'};
+function zegNorm(s){
+  return String(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/<[^>]+>/g,' ')
+    .replace(/\b(\d+)\b/g,(m,x)=>ENGELS_GETAL[x]||x)
+    .replace(/\b(i'm)\b/g,'i am').replace(/\b(you're)\b/g,'you are').replace(/\b(it's)\b/g,'it is').replace(/\b(he's)\b/g,'he is').replace(/\b(she's)\b/g,'she is')
+    .replace(/\b(don't)\b/g,'do not').replace(/\b(doesn't)\b/g,'does not').replace(/\b(can't)\b/g,'cannot').replace(/\bcan not\b/g,'cannot').replace(/\b(what's)\b/g,'what is').replace(/\b(let's)\b/g,'let us').replace(/\b(i'd)\b/g,'i would').replace(/\b(that's)\b/g,'that is').replace(/\b(isn't)\b/g,'is not')
+    .replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function zegScore(gehoord,doel){
+  const a=zegNorm(gehoord).split(' ').filter(Boolean), b=zegNorm(doel).split(' ').filter(Boolean); if(!b.length) return 0;
+  // langste gemeenschappelijke deelrij (volgorde telt mee, een woord erbij of eraf mag)
+  const d=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+  return d[a.length][b.length]/b.length;
+}
+const ZEG_GRENS = .75;   // 75% van de woorden goed herkend = goed (de herkenning maakt zelf ook fouten)
+
+// het leerdoel krijgt de vorm 'zeg' als het een zeg-functie heeft en de microfoon aan staat
+const _vormenEngels=vormen;
+let _geenZeg=false;
+vormen=function(ld){ const v=_vormenEngels(ld); if(ld.zeg&&micAan()&&!_geenZeg) v.push('zeg','zeg','zeg'); return v };
+const _maakItemEngels=maakItem;
+maakItem=function(id,opt={}){
+  const ld=LD[id];
+  if(opt.vorm==='zeg'&&(!ld.zeg||!micAan())) opt=Object.assign({},opt,{vorm:ld.opties?'mc':undefined});
+  // in de instaptoets en de niveautoets: geen microfoon (dan meerkeuze), want daar moet het voor iedereen gelijk zijn
+  _geenZeg=['toets','instap'].includes(opt.bron); let it; try{ it=_maakItemEngels(id,opt) } finally { _geenZeg=false }
+  if(it.vorm==='zeg'){ it.zeg=ld.zeg(it.v); it.dictee=it.zeg.horen||''; }
+  return it;
+};
+TREDE_LABEL.zeg='Zeg het in het Engels';
+const _itemHtmlEngels=itemHtml;
+itemHtml=function(it){
+  if(it.vorm!=='zeg') return _itemHtmlEngels(it);
+  const z=it.zeg;
+  return `${tekstBlok(it)}<div class="vraag">${z.opdracht}</div>${z.toon?`<div class="zegdoel" lang="en">${esc(z.toon)}</div>`:''}${z.nl?`<p class="zacht">${z.nl}</p>`:''}${dicteeKnop(it)}
+    <div class="zegblok"><button type="button" class="knop groot zegknop" id="zegKnop" onclick="zegStart()">🎤 Druk en spreek</button>
+    <p class="zacht klein" id="zegStatus">Druk op de knop en zeg het hardop in het Engels.</p><div id="zegGehoord" class="zeggehoord" lang="en"></div>
+    <button type="button" class="knop zacht klein" onclick="zegOverslaan()">Ik kan nu niet praten</button></div>`;
+};
+let zegHerkenner=null;
+function zegStart(){
+  if(!Q||Q.klaar||!Spraak) return;
+  try{ stopVoorlezen() }catch(e){}
+  try{ if(zegHerkenner) zegHerkenner.abort() }catch(e){}
+  const r=new Spraak(); zegHerkenner=r; r.lang='en-GB'; r.interimResults=false; r.maxAlternatives=5; r.continuous=false;
+  const knop=$('#zegKnop'), st=$('#zegStatus'); if(knop){ knop.disabled=true; knop.textContent='🎙️ Ik luister…' } if(st) st.textContent='Spreek nu.';
+  r.onresult=e=>{ const alts=[...e.results[0]].map(x=>x.transcript); Q.zegAlts=alts; Q.zegTekst=alts[0]||'';
+    const g=$('#zegGehoord'); if(g) g.textContent='Ik hoorde: "'+Q.zegTekst+'"'; if(st) st.textContent='Klopt dit? Kies Zeker of Gok. Of druk nog een keer op de microfoon.' };
+  r.onerror=e=>{ if(st) st.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'De microfoon mag niet gebruikt worden. Kies "Ik kan nu niet praten".':e.error==='no-speech'?'Ik hoorde niets. Probeer het nog een keer, iets harder.':'Dat lukte niet. Probeer het nog een keer.';
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; bewaar(false) } };
+  r.onend=()=>{ if(knop){ knop.disabled=false; knop.textContent=Q&&Q.zegTekst?'🎤 Nog een keer':'🎤 Druk en spreek' } };
+  try{ r.start() }catch(e){ if(st) st.textContent='Dat lukte niet. Probeer het nog een keer.' }
+}
+function zegOverslaan(){ if(!Q||Q.klaar) return; const it=Q.it; const nieuw=maakItem(it.ld,{seed:it.seed,trede:it.trede,bron:it.bron,vorm:LD[it.ld].opties?'mc':(LD[it.ld].antw?'open':undefined)}); Q={it:nieuw,keuze:null,klaar:false,start:Date.now()};
+  if(SES&&SES.blok&&SES.blok[SES.bi]===it) SES.blok[SES.bi]=nieuw; if(SES&&SES.items&&SES.items[SES.i]===it) SES.items[SES.i]=nieuw; go('quiz') }
+const _heeftAntwoordEngels=heeftAntwoord;
+heeftAntwoord=function(){ if(Q&&Q.it&&Q.it.vorm==='zeg') return !!Q.zegTekst; return _heeftAntwoordEngels() };
+const _nakijkEngels=nakijk;
+nakijk=function(){
+  const it=Q.it; if(it.vorm!=='zeg') return _nakijkEngels();
+  const z=it.zeg, doelen=[z.doel].concat(z.ook||[]);
+  const beste=Math.max(...(Q.zegAlts||[Q.zegTekst]).map(a=>Math.max(...doelen.map(d=>zegScore(a,d)))));
+  const goed=beste>=ZEG_GRENS-1e-9;
+  if(goed){ S.zegGoed=(S.zegGoed||0)+1 }
+  return {goed,gegeven:Q.zegTekst,juist:z.doel,fb:goed?'':`Ik hoorde "${esc(Q.zegTekst)}". Het moest zijn: <b lang="en">${esc(z.doel)}</b>. Luister nog een keer en let op elk woord.`,mis:goed?'':'uitspraak'};
+};
+
+// ----- ERK-meter: per vaardigheid het geschatte ERK-niveau en het doel van de eigen leerweg -----
+const ERK_VOLGORDE = ['pre-A1','A1−','A1','A1+','A2−','A2','A2+','B1','B1+','B2','B2+','C1'];
+// geschat niveau in een domein: het hoogste niveau (tot en met het huidige) waarop het domein beheerst is (80%) of een diploma heeft
+function domNiveauSchatting(dom){
+  if(!S||!S.niv) return 0; let best=0;
+  for(let n=1;n<=Math.max(S.niv,S.max||0);n++){ const d=DOM[dom]; if(n<(d.vanaf||1)) continue; if(S.diplomas[n]||domB(n,dom)>=DREMPEL) best=n }
+  if(!best&&S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[dom]) best=Math.max(0,S.plaatsing.profiel[dom]-1);
+  return best;
+}
+function erkVanNiveau(n){ return n<=0?'–':NIVEAUS[Math.min(12,n)-1].erk }
+function leerwegVan(klas){ const t=schooltypeVan(klas); return t?t.id:'basisschool' }
+function erkKaart(){
+  try{
+    const lw=leerwegVan(S.klas), doel=ERK_DOEL[lw]; const t=schooltypeVan(S.klas);
+    const rijen=ERK_VAARDIGHEDEN.map(v=>{ const n=domNiveauSchatting(v.dom); const dn=ERK_NIV[doel[v.id]]||12; const p=Math.max(0,Math.min(100,Math.round(100*n/dn)));
+      return `<div class="minirij erkrij" title="${esc(v.naam)}: nu ${erkVanNiveau(n)}, doel ${doel[v.id]}"><span>${esc(v.naam)}</span>${balk(p,DOM[v.dom].k)}<b>${erkVanNiveau(n)}<small> / ${doel[v.id]}</small></b></div>` }).join('');
+    return `<div class="kaart"><h3 class="kaartkop">ERK-meter</h3><p class="zacht klein" style="margin:0 0 8px">Waar je nu staat en wat ${t?'het eindexamen '+esc(t.naam):'de basisschool'} vraagt (doel achter de streep).</p>${rijen}<p class="zacht klein" style="margin:8px 0 0">Een schatting op basis van je oefenresultaten, geen officiële uitslag.</p></div>`;
+  }catch(e){ return '' }
+}
