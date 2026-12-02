@@ -1,7 +1,3 @@
+# Nog niet gelanceerd: niet indexeren. Bij lancering terugzetten naar Allow: / met de Sitemap-regel.
 User-agent: *
-Allow: /
-Disallow: /server/
-Disallow: /tools/
-Disallow: /play/
-
-Sitemap: https://engelsopniveau.nl/sitemap.xml
+Disallow: /
