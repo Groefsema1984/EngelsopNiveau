@@ -3,6 +3,7 @@
 ADMIT_ENJOY_VB | denied to steal | He denied to steal the money.
 ADMIT_ENJOY_VB | to meet | I look forward to meet you.
 ADMIT_ENJOY_VB | used to work | She is used to work late.
+ADVERB_WORD_ORDER | Never | Never I have seen such a beautiful sunset.
 AFKO_PUNT | Mr | 1Dear Mr Jones,
 AFKO_PUNT | Mr | Informeel: Hi …, Love / Best wishes. Formeel: Dear Sir or Madam / Dear Mr …, Yours faithfully / Kind regards, geen afkortingen.
 AFKO_PUNT | Mr | Welk nadeel noemt Mr Brooks?
@@ -73,6 +74,7 @@ MORFOLOGIK_RULE_EN_GB | Wonderlab | Opening hours: daily 10.00 – 18.00 (closed
 MORFOLOGIK_RULE_EN_GB | buyed | She buyed a new bag.
 MORFOLOGIK_RULE_EN_GB | ing-vorm | Lijdende vorm: be + voltooid deelwoord (was built, is spoken). Vroeger wel, nu niet meer: used to. Na good at, enjoy en look forward to komt de -ing-vorm.
 MORFOLOGIK_RULE_EN_GB | ing-vorm | Present simple: gewoontes en feiten (every day, usually, often, never): She plays tennis on Mondays. Present continuous: nu bezig of tijdelijk (now, at the mome
+MORFOLOGIK_RULE_EN_GB | readed | Kies uit: have read · have readed · read yesterday
 MORFOLOGIK_RULE_EN_GB | st | When in eternal lines to time thou grow'st:
 MORFOLOGIK_RULE_NL_NL | Als-zinnen | Als-zinnen (first en second conditional)
 MORFOLOGIK_RULE_NL_NL | Contact© | Engels op NiveauEén adaptieve leerlijn Engels zonder klasgrenzen, van groep 3 tot vwo-eindniveau (ERK pre-A1 tot C1).Contact© 2026 Op Niveau · Alle rechten voor
@@ -96,6 +98,9 @@ MORFOLOGIK_RULE_NL_NL | Wonderlab | Een gezin met een kind van 9 wil naar Wonder
 MORFOLOGIK_RULE_NL_NL | Wonderlab | een kaartje kopen voor Wonderlab
 MORFOLOGIK_RULE_NL_NL | af-schrijf-controleer | Kijk-zeg-dek af-schrijf-controleer. Laat lastige woorden in een eigen woordenlijstje verzamelen en wekelijks herhalen in de flits.
 MORFOLOGIK_RULE_NL_NL | au-klank | Het is house. De au-klank schrijf je hier als ou, en er komt een e achter.
+MORFOLOGIK_RULE_NL_NL | cates | Kies uit: cat · cates · cats
+MORFOLOGIK_RULE_NL_NL | childes | Kies uit: childes · children · childs
+MORFOLOGIK_RULE_NL_NL | childs | Kies uit: childes · children · childs
 MORFOLOGIK_RULE_NL_NL | color | In deze app leer je Brits-Engels, maar Amerikaans-Engels is ook goed. Sommige woorden verschillen: flat / apartment, biscuit / cookie, holiday / vacation, footb
 MORFOLOGIK_RULE_NL_NL | deelwoordzin | Inversie in een voorwaardelijke zin: Had I known… (= If I had known). Na Little of Under no circumstances vooraan: inversie met een hulpwerkwoord. Be used to + 
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
@@ -113,6 +118,7 @@ MORFOLOGIK_RULE_NL_NL | kijken-zeggen-afdekken-schrijven-controleren | Laat last
 MORFOLOGIK_RULE_NL_NL | koorlezen | Tip: oefen de vaste zinnetjes klassikaal hardop (koorlezen) en daarna in tweetallen.
 MORFOLOGIK_RULE_NL_NL | ly | quiet + ly: quietly.
 MORFOLOGIK_RULE_NL_NL | meerkeuze | Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven als meerkeuze.
+MORFOLOGIK_RULE_NL_NL | mices | Kies uit: mice · mices · mouses
 MORFOLOGIK_RULE_NL_NL | nee-vraag | Een ja/nee-vraag begin je met een hulpwerkwoord: Is she…? Are you…? Can he…? Heeft de zin geen hulpwerkwoord? Dan begin je met Do (of Does bij he/she/it): Do yo
 MORFOLOGIK_RULE_NL_NL | nee-vraag | Het is geen ja/nee-vraag.
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
