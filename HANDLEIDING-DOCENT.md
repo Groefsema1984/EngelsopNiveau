@@ -39,14 +39,21 @@ komen in de foutenbank en keren gespreid terug; beheerste onderdelen komen terug
 leerdoelen (bijvoorbeeld present simple en present continuous). Bij meerkeuze telt een goed antwoord minder zwaar (gokkans); een leerdoel
 met een open vorm geldt pas als beheerst na een goed zelf getypt of gezegd antwoord.
 
+## Inloggen op school
+- **Leerlingen** loggen in met de inlogcode op hun kaartje (Inloggen › Ik heb een inlogcode). Op elk apparaat komen ze terug bij hun eigen voortgang.
+  Op de server staat alleen hun nummer in de klas; een naam die ze in de app kiezen, blijft op het apparaat.
+- **Kaartjes en klassen** maakt de schoolbeheerder in het schoolportaal van Op Niveau (`school.html`): klas toevoegen, aantal leerlingen,
+  kaartjes printen. Een code is maar één keer te zien; kwijt? Maak een nieuwe (de oude werkt dan niet meer, de voortgang blijft).
+- **Leerkrachten** worden door de schoolbeheerder uitgenodigd met hun e-mailadres en de klassen die ze mogen zien.
+
 ## Docentenscherm
-Klik op **Docent** en vul uw docentcode in. U ziet per klas niveau en domeinscores (Luisteren, Woordenschat, Lezen, Grammatica en
+Klik op **Docent** en log in met uw e-mailadres: u krijgt een code per e-mail, een wachtwoord is niet nodig. U ziet alleen uw eigen klassen. U ziet per klas niveau en domeinscores (Luisteren, Woordenschat, Lezen, Grammatica en
 schrijven, Spreken), de hardnekkigste fouten, denkfouten per categorie (bijv. "-s vergeten bij he/she/it", "valse vriend",
 "letterlijk vertaald"), signalen, de analyse van de vragen, opdrachten voor de klas en de terugblik van vandaag met **Op het bord**.
 
-## De schoolserver installeren (later)
-Op dit moment werkt Engels op Niveau thuis via de ouderomgeving (Supabase); schoolaccounts en het docentendashboard komen later.
-De stappen hieronder zijn alleen nodig als de school-opslag via een eigen Google Sheet en Apps Script gaat lopen, los van Rekenen en Taal.
+## Oude schoolserver (niet meer nodig)
+Scholen lopen via het platform van Op Niveau (zie hierboven). De stappen hieronder horen bij de oude opzet met een eigen Google Sheet
+en Apps Script en zijn alleen nog ter informatie.
 1. Maak een nieuwe Google Sheet "Engels op Niveau – resultaten". Kies Extensies › Apps Script.
 2. Plak de inhoud van `server/Code.gs` in het script en sla op.
 3. Projectinstellingen › Scripteigenschappen: voeg `DOCENT_CODE` toe met een eigen code en `MASTER_CODE` met de master-ontwikkelaarscode
