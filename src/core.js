@@ -190,11 +190,17 @@ let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', d
 const SERVER_MIN = 3;
 // welke server: docentacties altijd naar de eigen server, leerlingacties naar die van het ouderaccount als dat gekoppeld is
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
-async function api(actie,data,url){
-  let r; try{ r=await fetch(url||serverUrl(data),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+async function api(actie,data,url,opnieuw){
+  // leerkracht van een school (school.js): ingelogd met een Supabase-account in plaats van een docentcode
+  const sch=typeof viaSchool==='function'&&viaSchool(data);
+  const kop={'Content-Type':'text/plain;charset=utf-8'}; if(sch) kop.Authorization='Bearer '+DOC.token;
+  const body=Object.assign({actie},data); if(sch) delete body.docentcode;
+  let r; try{ r=await fetch(sch?schoolUrl():url||serverUrl(data),{method:'POST',headers:kop,body:JSON.stringify(body)}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
   try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
+  if(sch&&r.status===401&&!opnieuw&&await docentVernieuwToken()) return api(actie,data,url,true);
+  if(sch&&r.status===401){ docentUitloggen(); throw new Error('Log opnieuw in.') }
   serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout');
   // docentenscherm: gegevens die (deels) door leerlingen zijn ingevuld, kunnen nooit HTML of script worden
   return data&&data.docentcode!==undefined?ontsmet(j):j;
@@ -221,10 +227,12 @@ async function sync(){
   const upd=S.upd, metStaat=upd!==laatstVerstuurd();
   try{
     // gezin: naam en groep beheert de ouder in het portaal; de stand van het abonnement hoort niet in de staat
-    const uit=()=>S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
-    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{}));
-    if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
-    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin) Object.assign(S,bew) }
+    // school: de naam blijft op het apparaat; het klassenoverzicht krijgt een kleine samenvatting
+    const uit=()=>S.school?Object.assign({},S,{naam:'',eigenNaam:undefined,school:undefined,klasinst:undefined}):S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
+    const extra=()=>S.school&&typeof samenvattingRij==='function'?{samenvatting:samenvattingRij()}:{};
+    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?Object.assign({staat:uit()},extra()):{}));
+    if(j.vraagStaat) j=await api('sync2',Object.assign({id:S.id,code:S.code,staat:uit(),events:[]},extra()));
+    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang,school:S.school,eigenNaam:S.eigenNaam}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin||bew.school) Object.assign(S,bew) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
     if(j.klasinst) S.klasinst=j.klasinst;
