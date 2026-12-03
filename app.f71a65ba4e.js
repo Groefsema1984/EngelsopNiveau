@@ -37,7 +37,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8d96a9dbae';
+const BOUW = 'f71a65ba4e';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1678,25 +1678,33 @@ TEKSTE(4,{titel:'The school trip',tekst:['On Friday, class 6 goes on a school tr
   ['letterlijk','Hoe laat vertrekt de bus?','om 9 uur','om 3 uur','om 8 uur','om 10 uur'],
   ['letterlijk','Wat moet je meenemen?','eten, drinken en een jas','geld en een boek','een fiets','een zwembroek'],
   ['afleiden','Waarom moet je een jas meenemen?','Het kan gaan regenen.','Het is koud in de bus.','De dierentuin is binnen.','Het is winter.'],
-  ['hoofdzaak','Wat voor tekst is dit?','een briefje met informatie over een schoolreisje','een verhaal over dieren','een reclame voor een dierentuin','een gedicht']]});
+  ['hoofdzaak','Wat voor tekst is dit?','een briefje met informatie over een schoolreisje','een verhaal over dieren','een reclame voor een dierentuin','een gedicht'],
+  ['verbanden','Lees: [[Don\'t forget your coat: it can rain!]] Welk Nederlands woord past op de plek van de dubbele punt?','want','maar','dus','of'],
+  ['kritisch','Waarom is deze tekst geschreven?','om informatie te geven over het schoolreisje','om een grap te vertellen','om reclame te maken voor de dierentuin','om te klagen over de bus']]});
 TEKSTE(4,{titel:'My best friend',tekst:['My best friend is Jake. He is eleven, like me. He has short black hair and brown eyes. Jake is very funny. He always tells jokes. We both like football, but Jake does not like swimming. He thinks the water is too cold!'],vragen:[
   ['letterlijk','Hoe oud is Jake?','11','10','12','9'],
   ['letterlijk','Wat voor haar heeft Jake?','kort, zwart haar','lang, zwart haar','kort, bruin haar','blond haar'],
   ['afleiden','Waarom is Jake grappig?','Hij vertelt altijd moppen.','Hij doet gekke dansjes.','Hij heeft grappig haar.','Hij valt vaak.'],
   ['letterlijk','Waarom houdt Jake niet van zwemmen?','Het water is te koud.','Hij kan niet zwemmen.','Het zwembad is ver.','Hij is bang.'],
   ['verbanden','Lees: [[We both like football, but Jake does not like swimming.]] Wat betekent [[but]]?','maar','en','want','dus'],
-  ['hoofdzaak','Waar gaat de tekst vooral over?','over de beste vriend van de schrijver','over voetbal','over zwemmen','over moppen tappen']]});
+  ['hoofdzaak','Waar gaat de tekst vooral over?','over de beste vriend van de schrijver','over voetbal','over zwemmen','over moppen tappen'],
+  ['verbanden','Lees: [[Jake is very funny. He always tells jokes.]] Over wie gaat [[He]]?','over Jake','over de schrijver','over een leraar','over een hond'],
+  ['kritisch','Wat vindt de schrijver van Jake?','Jake is heel grappig.','Jake is saai.','Jake is gemeen.','Dat staat er niet.'],
+  ['kritisch','Lees: [[He thinks the water is too cold!]] Wat is dit?','een mening van Jake','een feit dat je kunt meten','een regel van het zwembad','een vraag']]});
 TEKSTE(4,{titel:'Rules at the swimming pool',tekst:['Welcome to Splash Pool! Please read our rules.','1. Take a shower before you swim. 2. Don\'t run! The floor is wet. 3. Children under eight must swim with an adult. 4. No food in the water. Have fun!'],vragen:[
   ['letterlijk','Wat moet je doen voordat je gaat zwemmen?','douchen','eten','rennen','je jas uitdoen'],
   ['afleiden','Waarom mag je niet rennen?','De vloer is nat, je kunt uitglijden.','Het zwembad is klein.','Je moet stil zijn.','Rennen is te moeilijk.'],
   ['letterlijk','Wie moet met een volwassene zwemmen?','kinderen onder de acht jaar','alle kinderen','kinderen boven de acht','niemand'],
   ['hoofdzaak','Waar gaat deze tekst over?','de regels van een zwembad','een zwemwedstrijd','zwemles','een dag op het strand'],
-  ['kritisch','Waarom staat deze tekst bij het zwembad?','om te vertellen wat je wel en niet mag','om je aan het lachen te maken','om een verhaal te vertellen','om reclame te maken voor eten']]});
+  ['kritisch','Waarom staat deze tekst bij het zwembad?','om te vertellen wat je wel en niet mag','om je aan het lachen te maken','om een verhaal te vertellen','om reclame te maken voor eten'],
+  ['verbanden','Lees: [[Don\'t run! The floor is wet.]] Wat vertelt de tweede zin?','de reden: de vloer is nat','een tegenstelling','een voorbeeld','een nieuwe regel']]});
 TEKSTE(4,{titel:'A message from Mum',tekst:['Hi Lily! I am at work until six. There is pasta in the fridge. Please walk the dog after school and do your homework. Dad is home at five. Love, Mum xx'],vragen:[
   ['letterlijk','Tot hoe laat werkt mama?','tot 6 uur','tot 5 uur','tot 3 uur','tot 8 uur'],
   ['letterlijk','Waar staat de pasta?','in de koelkast','op tafel','in de oven','in de kast'],
   ['afleiden','Wie komt er het eerst thuis van de ouders?','papa','mama','oma','niemand'],
-  ['hoofdzaak','Waarom schrijft mama dit briefje?','Ze vertelt Lily wat ze moet doen na school.','Ze is boos op Lily.','Ze nodigt Lily uit voor een feest.','Ze vraagt Lily om pasta te koken.']]});
+  ['hoofdzaak','Waarom schrijft mama dit briefje?','Ze vertelt Lily wat ze moet doen na school.','Ze is boos op Lily.','Ze nodigt Lily uit voor een feest.','Ze vraagt Lily om pasta te koken.'],
+  ['verbanden','Lees: [[Please walk the dog after school and do your homework.]] Wat betekent [[and]]?','en','maar','want','of'],
+  ['kritisch','Welk woord laat zien dat mama het vriendelijk vraagt?','[[Please]]','[[fridge]]','[[work]]','[[dog]]']]});
 
 // ---------- Niveau 4: grammatica en schrijven ----------
 PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',opdracht:'Kies of schrijf <b>have</b> of <b>has</b>.',
@@ -2877,14 +2885,18 @@ TEKSTE(12,{titel:'The tyranny of the algorithm',tekst:['There was a time when th
   ['afleiden','Wat bedoelt de schrijver met [[friction]] in alinea 3?','het ongemak van kennismaken met muziek die je in eerste instantie niet bevalt','ruzie tussen vrienden over muziek','technische problemen bij streaming','de kosten van een abonnement'],
   ['afleiden','Wat bedoelt de schrijver met [[our tastes are not so much discovered as reinforced]]?','We ontdekken weinig nieuws; onze bestaande voorkeur wordt alleen versterkt.','We ontdekken steeds nieuwe muziek.','Onze smaak wordt zwakker.','We ontdekken onze smaak pas later in ons leven.'],
   ['verbanden','Wat is de functie van alinea 4?','Een tegengeluid en een herformulering van de kernvraag.','Een samenvatting van alinea 1 tot en met 3.','Een extra argument voor de kritiek.','Een historisch overzicht.'],
-  ['kritisch','Welke conclusie past het best bij de tekst?','Of algoritmes onze smaak verarmen, hangt af van hoe actief we zelf zoeken.','Algoritmes zijn schadelijk en moeten verboden worden.','Radio was beter dan streaming.','Streaminggebruikers luisteren naar minder artiesten.']]});
+  ['kritisch','Welke conclusie past het best bij de tekst?','Of algoritmes onze smaak verarmen, hangt af van hoe actief we zelf zoeken.','Algoritmes zijn schadelijk en moeten verboden worden.','Radio was beter dan streaming.','Streaminggebruikers luisteren naar minder artiesten.'],
+  ['letterlijk','Wat houden streamingdiensten volgens alinea 1 bij?','elke keer dat je een nummer overslaat of opnieuw afspeelt','de recensies van muziekcritici','de verkoop in platenzaken','wat dj\'s op de radio draaien'],
+  ['letterlijk','Wat stellen sommige onderzoekers volgens alinea 4 vast?','Streaminggebruikers luisteren naar meer verschillende artiesten dan radioluisteraars vroeger.','Streaminggebruikers luisteren minder vaak naar muziek.','Radioluisteraars hadden een bredere smaak.','Algoritmes kiezen beter dan dj\'s.']]});
 TEKSTE(12,{titel:'In praise of the generalist',tekst:['From an early age, we are told that the route to success is specialisation. Choose your subject, focus relentlessly, and you will outpace those who dabble. The story of Tiger Woods, who was swinging a golf club before he could walk, is often held up as proof.','Yet for every Tiger Woods there is a Roger Federer, who played squash, basketball, skateboarding and football before settling on tennis in his teens. A growing body of research suggests that Federer\'s path is in fact the more common one among top performers in many fields. Broad early experience, it seems, helps people discover what they are good at and develop skills that transfer across domains.','The argument extends beyond sport. In a world of rapid technological change, the narrow expert risks being overtaken by events, while the generalist, who can connect ideas from different disciplines, may be better equipped to solve novel problems. It is no coincidence, proponents say, that many breakthrough inventions came from people working outside their original field.','None of this is to dismiss expertise. Surgeons and pilots, after all, should be specialists. The point is rather that we may have made a fetish of early specialisation, pushing children into narrow channels before they have had the chance to find out where their talents lie.'],vragen:[
   ['hoofdzaak','Wat is de hoofdgedachte van de tekst?','Brede ervaring kan minstens zo waardevol zijn als vroege specialisatie.','Specialisatie is de enige weg naar succes.','Sporters moeten meerdere sporten beoefenen.','Experts zijn overbodig geworden.'],
   ['verbanden','Wat is de functie van het voorbeeld van Roger Federer ten opzichte van Tiger Woods?','Het is een tegenvoorbeeld.','Het is een extra voorbeeld van hetzelfde.','Het is een samenvatting.','Het is een oorzaak.'],
   ['afleiden','Wat bedoelt de schrijver met [[the narrow expert risks being overtaken by events]]?','Specialistische kennis kan snel verouderen door veranderingen.','Experts worden ingehaald door snellere collega\'s.','Experts missen belangrijke evenementen.','Experts zijn te druk.'],
   ['verbanden','Wat is de functie van alinea 4?','een nuancering die het eigen standpunt afbakent','een nieuw argument voor specialisatie','een samenvatting zonder nieuwe informatie','een oproep om alle experts te ontslaan'],
   ['kritisch','Wat bedoelt de schrijver met [[we may have made a fetish of early specialisation]]?','We hebben vroege specialisatie overdreven belangrijk gemaakt.','We hebben specialisatie verboden.','We weten niet wat specialisatie is.','We specialiseren te laat.'],
-  ['afleiden','Welke opvatting zou de schrijver het meest steunen?','Laat kinderen eerst breed kennismaken met verschillende activiteiten.','Laat kinderen zo vroeg mogelijk één sport kiezen.','Schaf topsportopleidingen af.','Laat alleen volwassenen specialiseren in de geneeskunde.']]});
+  ['afleiden','Welke opvatting zou de schrijver het meest steunen?','Laat kinderen eerst breed kennismaken met verschillende activiteiten.','Laat kinderen zo vroeg mogelijk één sport kiezen.','Schaf topsportopleidingen af.','Laat alleen volwassenen specialiseren in de geneeskunde.'],
+  ['letterlijk','Welke sporten deed Roger Federer volgens de tekst voordat hij voor tennis koos?','squash, basketbal, skateboarden en voetbal','golf en zwemmen','alleen voetbal','hockey en rugby'],
+  ['letterlijk','Welke beroepen moeten volgens de schrijver wel specialisten zijn?','chirurgen en piloten','sporters en musici','uitvinders en onderzoekers','leraren en journalisten']]});
 TEKSTE(12,{titel:'Sonnet 18 (William Shakespeare, 1609)',fictie:true,tekst:['Shall I compare thee to a summer\'s day?<br>Thou art more lovely and more temperate:<br>Rough winds do shake the darling buds of May,<br>And summer\'s lease hath all too short a date;','[…]<br>But thy eternal summer shall not fade,<br>Nor lose possession of that fair thou ow\'st;<br>Nor shall Death brag thou wander\'st in his shade,<br>When in eternal lines to time thou grow\'st:<br>So long as men can breathe or eyes can see,<br>So long lives this, and this gives life to thee.'],vragen:[
   ['letterlijk','Waarmee vergelijkt de dichter de geliefde?','met een zomerdag','met de wind','met een bloem in de winter','met de dood'],
   ['afleiden','Wat bedoelt de dichter met [[summer\'s lease hath all too short a date]]?','De zomer duurt maar kort.','De zomer is te warm.','Je moet de zomer huren.','De zomer begint te laat.'],
@@ -2897,7 +2909,8 @@ TEKSTE(12,{titel:'Letters: Why we must protect local newspapers',tekst:['Sir, Yo
   ['letterlijk','Welk gevolg van het sluiten van lokale kranten noemt de schrijver?','Gemeenten moeten meer betalen om te lenen en minder mensen stemmen.','Meer mensen lezen landelijke kranten.','Journalisten verhuizen naar de stad.','De BBC wordt populairder.'],
   ['verbanden','Wat is de functie van alinea 3?','Een tegenargument noemen en weerleggen.','Een nieuw voorbeeld uit de VS geven.','De conclusie van het hoofdartikel herhalen.','Uitleggen wat de BBC is.'],
   ['afleiden','Waarom noemt de schrijver de BBC?','als bewijs dat publieke financiering en onafhankelijkheid samen kunnen gaan','als voorbeeld van een lokale krant','omdat ze er zelf werkt','om de BBC te bekritiseren'],
-  ['kritisch','Wat is de toon van de brief?','zakelijk en overtuigend','sarcastisch','wanhopig','luchtig en grappig']]});
+  ['kritisch','Wat is de toon van de brief?','zakelijk en overtuigend','sarcastisch','wanhopig','luchtig en grappig'],
+  ['letterlijk','Hoe lang is de BBC volgens de schrijver al grotendeels onafhankelijk?','ongeveer een eeuw','ongeveer tien jaar','sinds 12 maart','ongeveer vijftig jaar']]});
 
 // ---------- Niveau 12: grammatica en schrijven ----------
 PG({id:'G12.inversie',niv:12,dom:'G',sub:'zinsbouw',naam:'Inversie en nadruk',opdracht:'Welke zin is correct?',

@@ -186,25 +186,33 @@ TEKSTE(4,{titel:'The school trip',tekst:['On Friday, class 6 goes on a school tr
   ['letterlijk','Hoe laat vertrekt de bus?','om 9 uur','om 3 uur','om 8 uur','om 10 uur'],
   ['letterlijk','Wat moet je meenemen?','eten, drinken en een jas','geld en een boek','een fiets','een zwembroek'],
   ['afleiden','Waarom moet je een jas meenemen?','Het kan gaan regenen.','Het is koud in de bus.','De dierentuin is binnen.','Het is winter.'],
-  ['hoofdzaak','Wat voor tekst is dit?','een briefje met informatie over een schoolreisje','een verhaal over dieren','een reclame voor een dierentuin','een gedicht']]});
+  ['hoofdzaak','Wat voor tekst is dit?','een briefje met informatie over een schoolreisje','een verhaal over dieren','een reclame voor een dierentuin','een gedicht'],
+  ['verbanden','Lees: [[Don\'t forget your coat: it can rain!]] Welk Nederlands woord past op de plek van de dubbele punt?','want','maar','dus','of'],
+  ['kritisch','Waarom is deze tekst geschreven?','om informatie te geven over het schoolreisje','om een grap te vertellen','om reclame te maken voor de dierentuin','om te klagen over de bus']]});
 TEKSTE(4,{titel:'My best friend',tekst:['My best friend is Jake. He is eleven, like me. He has short black hair and brown eyes. Jake is very funny. He always tells jokes. We both like football, but Jake does not like swimming. He thinks the water is too cold!'],vragen:[
   ['letterlijk','Hoe oud is Jake?','11','10','12','9'],
   ['letterlijk','Wat voor haar heeft Jake?','kort, zwart haar','lang, zwart haar','kort, bruin haar','blond haar'],
   ['afleiden','Waarom is Jake grappig?','Hij vertelt altijd moppen.','Hij doet gekke dansjes.','Hij heeft grappig haar.','Hij valt vaak.'],
   ['letterlijk','Waarom houdt Jake niet van zwemmen?','Het water is te koud.','Hij kan niet zwemmen.','Het zwembad is ver.','Hij is bang.'],
   ['verbanden','Lees: [[We both like football, but Jake does not like swimming.]] Wat betekent [[but]]?','maar','en','want','dus'],
-  ['hoofdzaak','Waar gaat de tekst vooral over?','over de beste vriend van de schrijver','over voetbal','over zwemmen','over moppen tappen']]});
+  ['hoofdzaak','Waar gaat de tekst vooral over?','over de beste vriend van de schrijver','over voetbal','over zwemmen','over moppen tappen'],
+  ['verbanden','Lees: [[Jake is very funny. He always tells jokes.]] Over wie gaat [[He]]?','over Jake','over de schrijver','over een leraar','over een hond'],
+  ['kritisch','Wat vindt de schrijver van Jake?','Jake is heel grappig.','Jake is saai.','Jake is gemeen.','Dat staat er niet.'],
+  ['kritisch','Lees: [[He thinks the water is too cold!]] Wat is dit?','een mening van Jake','een feit dat je kunt meten','een regel van het zwembad','een vraag']]});
 TEKSTE(4,{titel:'Rules at the swimming pool',tekst:['Welcome to Splash Pool! Please read our rules.','1. Take a shower before you swim. 2. Don\'t run! The floor is wet. 3. Children under eight must swim with an adult. 4. No food in the water. Have fun!'],vragen:[
   ['letterlijk','Wat moet je doen voordat je gaat zwemmen?','douchen','eten','rennen','je jas uitdoen'],
   ['afleiden','Waarom mag je niet rennen?','De vloer is nat, je kunt uitglijden.','Het zwembad is klein.','Je moet stil zijn.','Rennen is te moeilijk.'],
   ['letterlijk','Wie moet met een volwassene zwemmen?','kinderen onder de acht jaar','alle kinderen','kinderen boven de acht','niemand'],
   ['hoofdzaak','Waar gaat deze tekst over?','de regels van een zwembad','een zwemwedstrijd','zwemles','een dag op het strand'],
-  ['kritisch','Waarom staat deze tekst bij het zwembad?','om te vertellen wat je wel en niet mag','om je aan het lachen te maken','om een verhaal te vertellen','om reclame te maken voor eten']]});
+  ['kritisch','Waarom staat deze tekst bij het zwembad?','om te vertellen wat je wel en niet mag','om je aan het lachen te maken','om een verhaal te vertellen','om reclame te maken voor eten'],
+  ['verbanden','Lees: [[Don\'t run! The floor is wet.]] Wat vertelt de tweede zin?','de reden: de vloer is nat','een tegenstelling','een voorbeeld','een nieuwe regel']]});
 TEKSTE(4,{titel:'A message from Mum',tekst:['Hi Lily! I am at work until six. There is pasta in the fridge. Please walk the dog after school and do your homework. Dad is home at five. Love, Mum xx'],vragen:[
   ['letterlijk','Tot hoe laat werkt mama?','tot 6 uur','tot 5 uur','tot 3 uur','tot 8 uur'],
   ['letterlijk','Waar staat de pasta?','in de koelkast','op tafel','in de oven','in de kast'],
   ['afleiden','Wie komt er het eerst thuis van de ouders?','papa','mama','oma','niemand'],
-  ['hoofdzaak','Waarom schrijft mama dit briefje?','Ze vertelt Lily wat ze moet doen na school.','Ze is boos op Lily.','Ze nodigt Lily uit voor een feest.','Ze vraagt Lily om pasta te koken.']]});
+  ['hoofdzaak','Waarom schrijft mama dit briefje?','Ze vertelt Lily wat ze moet doen na school.','Ze is boos op Lily.','Ze nodigt Lily uit voor een feest.','Ze vraagt Lily om pasta te koken.'],
+  ['verbanden','Lees: [[Please walk the dog after school and do your homework.]] Wat betekent [[and]]?','en','maar','want','of'],
+  ['kritisch','Welk woord laat zien dat mama het vriendelijk vraagt?','[[Please]]','[[fridge]]','[[work]]','[[dog]]']]});
 
 // ---------- Niveau 4: grammatica en schrijven ----------
 PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',opdracht:'Kies of schrijf <b>have</b> of <b>has</b>.',
