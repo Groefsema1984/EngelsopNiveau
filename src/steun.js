@@ -32,7 +32,7 @@ const WOORDEN = {
   'register':'Hoe formeel je taal is: informeel (Hi Tom!) of formeel (Dear Sir or Madam).',
   'tekstdoel':'Waarom iemand de tekst schreef: informeren, overtuigen, amuseren of instrueren.',
   'standpunt':'De mening die de schrijver verdedigt.',
-  'ironie':'Iets zeggen en het tegenovergestelde bedoelen. "Great weather," zei hij, terwijl het stortregende.',
+  'ironie':'Iets zeggen en het tegenovergestelde bedoelen. "Great weather", zei hij, terwijl het stortregende.',
 };
 const WOORD_RE = new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
 function woordenMarkeren(root){

@@ -274,7 +274,7 @@ zegEN({id:'M4.situaties',niv:4,dom:'M',sub:'situaties',naam:'Boodschappen doen e
 PE({id:'M4.cultuur',niv:4,dom:'M',sub:'cultuur',naam:'Engeland en andere Engelstalige landen',opdracht:'Wat weet je over landen waar ze Engels spreken?',
   uitleg:'Engels is de taal van onder meer het Verenigd Koninkrijk (Engeland, Schotland, Wales en Noord-Ierland), Ierland, de Verenigde Staten, Canada, Australië en Nieuw-Zeeland. In elk land zijn eigen gewoontes.'},[
   'Wat is de hoofdstad van Engeland?|Londen|Manchester|Liverpool|Dublin§Dublin is de hoofdstad van Ierland.',
-  'Met welk geld betaal je in Engeland?|met ponden (£)|met euro\'s (€)§In het Verenigd Koninkrijk gebruiken ze de pond.|met dollars ($)§Dollars gebruiken ze onder meer in Amerika.|met kronen',
+  'Met welk geld betaal je in Engeland?|met ponden (£)|met euro\'s (€)§In het Verenigd Koninkrijk gebruiken ze het pond.|met dollars ($)§Dollars gebruiken ze onder meer in Amerika.|met kronen',
   'Aan welke kant van de weg rijden auto\'s in Engeland?|links|rechts§In Engeland rijden ze links: kijk eerst naar rechts als je oversteekt.|in het midden|dat mag iedereen zelf kiezen',
   'Wat is een bekend Engels gerecht?|fish and chips|hutspot|spaghetti|sushi',
   'Wat is de [[Union Jack]]?|de vlag van het Verenigd Koninkrijk|een Engelse koning|een bekende popband|een soort taart',

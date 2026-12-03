@@ -116,7 +116,7 @@ spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die
   'write|~ your name here.|rite,wright,writ|Je hoort de w niet: w-r-i-t-e.',
   'knee|I hurt my ~.|nee,kne,knie|Je hoort de k niet: k-n-e-e.',
   'Wednesday|We have art on ~.|Wensday,Wednesdag,wednesday|Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.',
-  'favourite|Blue is my ~ colour.|favorite,favourit,faveourite|Brits Engels: favourite, met ou. (Amerikaans: favorite.)']);
+  'favourite|Blue is my ~ colour.|favorite,favourit,faveourite|Brits-Engels: favourite, met ou. (Amerikaans: favorite.)']);
 V3E({id:'G5.schrijven',niv:5,dom:'G',sub:'schrijven',naam:'Een kort berichtje schrijven',
   uitleg:'Een goed berichtje: begin met een groet ([[Hi …, Dear …]]), schrijf in hele zinnen wat je wilt zeggen, beantwoord de vraag en sluit af ([[See you, Love, Bye]]). Let op hoofdletters bij namen en I.'},[
   'Je vriend Jake vraagt: [[Can you come to my party on Saturday?]] Je kunt helaas niet, want je gaat naar je oma.|Hi Jake, thanks for the invitation! Sorry, I can\'t come. I am visiting my grandma on Saturday. Have a great party!|Hi Jake, sorry I can\'t come. Bye!§Het is kort, maar je zegt niet waarom je niet kunt.|i go grandma saturday no party§Geen groet, geen hele zinnen, geen hoofdletters.|Groet de ander en bedank voor de uitnodiging.;Zeg duidelijk dat je niet kunt en waarom.;Sluit vriendelijk af.',
@@ -299,11 +299,11 @@ PE({id:'M6.presenteren',niv:6,dom:'M',sub:'presenteren',naam:'Een korte presenta
   'Je wilt je tweede punt aankondigen. Wat zeg je?|@Secondly, I\'d like to tell you about…|@In conclusion…§Daarmee begin je de afsluiting.|@Goodbye!§Dan stop je ineens.|@Good morning, everyone.§Daarmee begin je.',
   'Iemand stelt een vraag die je niet verstaat. Wat zeg je?|@Sorry, could you repeat the question, please?|@No questions, thank you.§Er is wel een vraag.|@Good question! Goodbye!§Je beantwoordt de vraag niet.|@I don\'t like questions.§Dat is onbeleefd.',
   'Je wilt laten zien dat je bij een plaatje bent. Wat zeg je?|@As you can see in this picture…|@As you can hear in this picture…§Een plaatje kun je niet horen.|@This is the end.§Dan stop je.|@Listen to the picture.§Een plaatje kun je niet horen.']);
-PE({id:'M6.cultuur',niv:6,dom:'M',sub:'cultuur',naam:'Brits en Amerikaans Engels',opdracht:'Brits of Amerikaans?',
-  uitleg:'In deze app leer je Brits Engels, maar Amerikaans Engels is ook goed. Sommige woorden verschillen: [[flat / apartment]], [[biscuit / cookie]], [[holiday / vacation]], [[football / soccer]], [[mum / mom]], [[colour / color]].'},[
+PE({id:'M6.cultuur',niv:6,dom:'M',sub:'cultuur',naam:'Brits- en Amerikaans-Engels',opdracht:'Brits of Amerikaans?',
+  uitleg:'In deze app leer je Brits-Engels, maar Amerikaans-Engels is ook goed. Sommige woorden verschillen: [[flat / apartment]], [[biscuit / cookie]], [[holiday / vacation]], [[football / soccer]], [[mum / mom]], [[colour / color]].'},[
   'Een Brit zegt [[flat]]. Wat zegt een Amerikaan?|@apartment|@house§Huis is in beide landen house.|@room|@floor',
   'Een Amerikaan zegt [[cookie]]. Wat zegt een Brit meestal?|@biscuit|@cake|@bread|@sweet',
   'Een Brit gaat op [[holiday]]. Wat zegt een Amerikaan?|@vacation|@trip around|@weekend|@journey',
   'Hoe noemen Amerikanen voetbal meestal?|@soccer|@football§Football is in Amerika een ander spel (American football).|@footy|@rugby',
-  'Welk woord is Brits Engels?|@colour|@color§Dat is de Amerikaanse spelling.|@coulor|@colr',
+  'Welk woord is Brits-Engels?|@colour|@color§Dat is de Amerikaanse spelling.|@coulor|@colr',
   'Een Amerikaan zegt [[fries]]. Wat zegt een Brit?|@chips|@crisps§Crisps zijn chips uit een zak.|@potatoes|@frites']);

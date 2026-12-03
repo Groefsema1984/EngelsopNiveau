@@ -128,7 +128,7 @@ function woordenschat(niv,regels){
   const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg)).slice(0,n).map(x=>x[veld]);
   const gat=e=>e.zin.replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
   L({id:`W${niv}.betekenis`,niv,dom:'W',sub:'betekenis',naam:'Wat betekent het woord?',flits:true,
-    uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Strepen eerst weg wat zeker niet kan.',
+    uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Streep eerst weg wat zeker niet kan.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'bet')} },
     vraag:v=>`Wat betekent <b>${esc(v.e.w)}</b>?`,
     opties:v=>[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${v.e.w}" betekent: ${v.e.bet}.`,'woord'])),

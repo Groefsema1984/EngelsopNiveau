@@ -37,7 +37,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd56f00d3a9';
+const BOUW = '87996f29c8';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -933,7 +933,7 @@ function woordenschat(niv,regels){
   const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e[veld]&&x[veld]!==e.syn&&x[veld]!==e.teg)).slice(0,n).map(x=>x[veld]);
   const gat=e=>e.zin.replace('~',`<span class="gat">${esc(e.w[0])}…</span>`);
   L({id:`W${niv}.betekenis`,niv,dom:'W',sub:'betekenis',naam:'Wat betekent het woord?',flits:true,
-    uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Strepen eerst weg wat zeker niet kan.',
+    uitleg:'Lees het woord en denk aan een zin waarin je het gebruikt. Kies dan de betekenis die in die zin past. Twijfel je? Streep eerst weg wat zeker niet kan.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'bet')} },
     vraag:v=>`Wat betekent <b>${esc(v.e.w)}</b>?`,
     opties:v=>[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${v.e.w}" betekent: ${v.e.bet}.`,'woord'])),
@@ -1747,7 +1747,7 @@ zegEN({id:'M4.situaties',niv:4,dom:'M',sub:'situaties',naam:'Boodschappen doen e
 PE({id:'M4.cultuur',niv:4,dom:'M',sub:'cultuur',naam:'Engeland en andere Engelstalige landen',opdracht:'Wat weet je over landen waar ze Engels spreken?',
   uitleg:'Engels is de taal van onder meer het Verenigd Koninkrijk (Engeland, Schotland, Wales en Noord-Ierland), Ierland, de Verenigde Staten, Canada, Australië en Nieuw-Zeeland. In elk land zijn eigen gewoontes.'},[
   'Wat is de hoofdstad van Engeland?|Londen|Manchester|Liverpool|Dublin§Dublin is de hoofdstad van Ierland.',
-  'Met welk geld betaal je in Engeland?|met ponden (£)|met euro\'s (€)§In het Verenigd Koninkrijk gebruiken ze de pond.|met dollars ($)§Dollars gebruiken ze onder meer in Amerika.|met kronen',
+  'Met welk geld betaal je in Engeland?|met ponden (£)|met euro\'s (€)§In het Verenigd Koninkrijk gebruiken ze het pond.|met dollars ($)§Dollars gebruiken ze onder meer in Amerika.|met kronen',
   'Aan welke kant van de weg rijden auto\'s in Engeland?|links|rechts§In Engeland rijden ze links: kijk eerst naar rechts als je oversteekt.|in het midden|dat mag iedereen zelf kiezen',
   'Wat is een bekend Engels gerecht?|fish and chips|hutspot|spaghetti|sushi',
   'Wat is de [[Union Jack]]?|de vlag van het Verenigd Koninkrijk|een Engelse koning|een bekende popband|een soort taart',
@@ -1872,7 +1872,7 @@ spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die
   'write|~ your name here.|rite,wright,writ|Je hoort de w niet: w-r-i-t-e.',
   'knee|I hurt my ~.|nee,kne,knie|Je hoort de k niet: k-n-e-e.',
   'Wednesday|We have art on ~.|Wensday,Wednesdag,wednesday|Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.',
-  'favourite|Blue is my ~ colour.|favorite,favourit,faveourite|Brits Engels: favourite, met ou. (Amerikaans: favorite.)']);
+  'favourite|Blue is my ~ colour.|favorite,favourit,faveourite|Brits-Engels: favourite, met ou. (Amerikaans: favorite.)']);
 V3E({id:'G5.schrijven',niv:5,dom:'G',sub:'schrijven',naam:'Een kort berichtje schrijven',
   uitleg:'Een goed berichtje: begin met een groet ([[Hi …, Dear …]]), schrijf in hele zinnen wat je wilt zeggen, beantwoord de vraag en sluit af ([[See you, Love, Bye]]). Let op hoofdletters bij namen en I.'},[
   'Je vriend Jake vraagt: [[Can you come to my party on Saturday?]] Je kunt helaas niet, want je gaat naar je oma.|Hi Jake, thanks for the invitation! Sorry, I can\'t come. I am visiting my grandma on Saturday. Have a great party!|Hi Jake, sorry I can\'t come. Bye!§Het is kort, maar je zegt niet waarom je niet kunt.|i go grandma saturday no party§Geen groet, geen hele zinnen, geen hoofdletters.|Groet de ander en bedank voor de uitnodiging.;Zeg duidelijk dat je niet kunt en waarom.;Sluit vriendelijk af.',
@@ -2055,13 +2055,13 @@ PE({id:'M6.presenteren',niv:6,dom:'M',sub:'presenteren',naam:'Een korte presenta
   'Je wilt je tweede punt aankondigen. Wat zeg je?|@Secondly, I\'d like to tell you about…|@In conclusion…§Daarmee begin je de afsluiting.|@Goodbye!§Dan stop je ineens.|@Good morning, everyone.§Daarmee begin je.',
   'Iemand stelt een vraag die je niet verstaat. Wat zeg je?|@Sorry, could you repeat the question, please?|@No questions, thank you.§Er is wel een vraag.|@Good question! Goodbye!§Je beantwoordt de vraag niet.|@I don\'t like questions.§Dat is onbeleefd.',
   'Je wilt laten zien dat je bij een plaatje bent. Wat zeg je?|@As you can see in this picture…|@As you can hear in this picture…§Een plaatje kun je niet horen.|@This is the end.§Dan stop je.|@Listen to the picture.§Een plaatje kun je niet horen.']);
-PE({id:'M6.cultuur',niv:6,dom:'M',sub:'cultuur',naam:'Brits en Amerikaans Engels',opdracht:'Brits of Amerikaans?',
-  uitleg:'In deze app leer je Brits Engels, maar Amerikaans Engels is ook goed. Sommige woorden verschillen: [[flat / apartment]], [[biscuit / cookie]], [[holiday / vacation]], [[football / soccer]], [[mum / mom]], [[colour / color]].'},[
+PE({id:'M6.cultuur',niv:6,dom:'M',sub:'cultuur',naam:'Brits- en Amerikaans-Engels',opdracht:'Brits of Amerikaans?',
+  uitleg:'In deze app leer je Brits-Engels, maar Amerikaans-Engels is ook goed. Sommige woorden verschillen: [[flat / apartment]], [[biscuit / cookie]], [[holiday / vacation]], [[football / soccer]], [[mum / mom]], [[colour / color]].'},[
   'Een Brit zegt [[flat]]. Wat zegt een Amerikaan?|@apartment|@house§Huis is in beide landen house.|@room|@floor',
   'Een Amerikaan zegt [[cookie]]. Wat zegt een Brit meestal?|@biscuit|@cake|@bread|@sweet',
   'Een Brit gaat op [[holiday]]. Wat zegt een Amerikaan?|@vacation|@trip around|@weekend|@journey',
   'Hoe noemen Amerikanen voetbal meestal?|@soccer|@football§Football is in Amerika een ander spel (American football).|@footy|@rugby',
-  'Welk woord is Brits Engels?|@colour|@color§Dat is de Amerikaanse spelling.|@coulor|@colr',
+  'Welk woord is Brits-Engels?|@colour|@color§Dat is de Amerikaanse spelling.|@coulor|@colr',
   'Een Amerikaan zegt [[fries]]. Wat zegt een Brit?|@chips|@crisps§Crisps zijn chips uit een zak.|@potatoes|@frites']);
 
 // ===== Niveau 7 en 8 (onderbouw vo, A1+ en A2−): kerndoelen onderbouw =====
@@ -2508,7 +2508,7 @@ PE({id:'M9.cultuur',niv:9,dom:'M',sub:'cultuur',naam:'Het Verenigd Koninkrijk, I
   uitleg:'Het Verenigd Koninkrijk bestaat uit Engeland, Schotland, Wales en Noord-Ierland. Ierland is een apart land met de euro. Australië en Nieuw-Zeeland horen bij het [[Commonwealth]], een samenwerkingsverband van landen die vroeger bij het Britse Rijk hoorden.'},[
   'Welke landen vormen samen het Verenigd Koninkrijk?|Engeland, Schotland, Wales en Noord-Ierland|Engeland, Schotland en Ierland§Ierland (de republiek) is een apart land.|Engeland en Wales|Engeland, Ierland en Australië',
   'Wat is de hoofdstad van Schotland?|Edinburgh|Glasgow§Glasgow is de grootste stad, niet de hoofdstad.|Dublin|Cardiff',
-  'Met welk geld betaal je in Ierland?|de euro|de pond§De pond gebruik je in het Verenigd Koninkrijk, ook in Noord-Ierland.|de dollar|de Ierse kroon',
+  'Met welk geld betaal je in Ierland?|de euro|het pond§Het pond gebruik je in het Verenigd Koninkrijk, ook in Noord-Ierland.|de dollar|de Ierse kroon',
   'Wat is het [[Commonwealth]]?|een samenwerking van landen die vroeger bij het Britse Rijk hoorden|een Engelse voetbalclub|het Britse parlement|een bank in Londen',
   'Wat is bijzonder aan de seizoenen in Australië?|Het is zomer als het bij ons winter is.|Het is er altijd winter.|Er zijn geen seizoenen.|Ze hebben acht seizoenen.',
   'Welke taal spreken veel mensen in Wales naast Engels?|Welsh|Gaelic§Gaelic spreekt men vooral in Schotland en Ierland.|Frans|Schots']);
@@ -2586,7 +2586,7 @@ TEKSTE(10,{titel:'Why we should all eat less sugar',tekst:['The average British 
   ['hoofdzaak','Wat is de functie van de laatste alinea?','tips geven als oplossing','een nieuw probleem noemen','de cijfers herhalen','een tegenargument geven']]});
 TEKSTE(10,{titel:'Job advert: Summer staff wanted',tekst:['Sunny Bay Holiday Park is looking for friendly and energetic staff for the summer season (June – September).','Positions: kids\' club assistant, café staff, reception. Requirements: minimum age 18; good English; experience with customers is an advantage but not essential. For the kids\' club you need a first aid certificate (we can provide training).','We offer: £11.50 per hour, free accommodation on the park, staff discounts and a great team! To apply, send your CV and a short cover letter to jobs@sunnybay.co.uk before 15 April.'],vragen:[
   ['letterlijk','Wat heb je extra nodig voor de kinderclub?','een EHBO-diploma','een rijbewijs','ervaring als leraar','een diploma horeca'],
-  ['afleiden','Lisa is 18, spreekt goed Engels, maar heeft nooit met klanten gewerkt. Kan ze solliciteren?','Ja, ervaring is een voordeel maar niet verplicht.','Nee, ervaring is verplicht.','Nee, ze moet 21 zijn.','Alleen als ze een EHBO-diploma heeft.'],
+  ['afleiden','Lisa is 18, spreekt goed Engels, maar heeft nooit met klanten gewerkt. Kan ze solliciteren?','Ja, ervaring is een voordeel, maar niet verplicht.','Nee, ervaring is verplicht.','Nee, ze moet 21 zijn.','Alleen als ze een EHBO-diploma heeft.'],
   ['letterlijk','Wat krijgen medewerkers naast het loon?','gratis verblijf, personeelskorting','gratis maaltijden en een auto','een bonus aan het eind','vrije toegang tot alle pretparken'],
   ['afleiden','Wat moet je meesturen met je sollicitatie?','je cv en een korte motivatiebrief','alleen je EHBO-diploma','een foto en je cijferlijst','niets, je belt gewoon'],
   ['kritisch','Wat wil het vakantiepark met deze tekst bereiken?','dat geschikte mensen gaan solliciteren','dat gezinnen een vakantie boeken','dat medewerkers langer blijven','dat kinderen naar de kinderclub komen']]});
@@ -3603,6 +3603,7 @@ function toonFeedback(it,res){
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel') fb.insertAdjacentHTML('beforeend','<p class="zacht klein">Geen zorgen: je oefent dit onderdeel straks nog eens met tussenstappen.</p>');
   }
+  try{ meldKnop(it,res) }catch(e){}
   try{ woordenMarkeren(fb) }catch(e){}
   fb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -3825,7 +3826,7 @@ naRender=function(){
 const SJ_KEY='engniveau-sjablonen';
 let SJ=(()=>{ try{ const x=JSON.parse(localStorage.getItem(SJ_KEY)||'null'); if(x&&x.blok) return x }catch(e){} return {blok:[],sterk:[],t:0} })();
 const sjKey = (ld,vorm) => ld+'|'+vorm;
-const sjGeblokkeerd = k => SJ.blok.includes(k);
+const sjGeblokkeerd = k => (SJ.blok.includes(k)&&!VRIJGEGEVEN.includes(k))||UITGEZET.includes(k);
 // welke vormen mag maakItem kiezen? geblokkeerde eruit (behalve als er dan niets overblijft), sterke dubbel
 function sjabloonFilter(ld,vs){
   const ok=vs.filter(v=>!sjGeblokkeerd(sjKey(ld.id,v))); const l=ok.length?ok:vs;
@@ -3834,7 +3835,7 @@ function sjabloonFilter(ld,vs){
 async function haalSjablonen(){
   if(!serverModus()||demoModus) return;
   if(Date.now()-(SJ.t||0)<6*36e5) return;          // hooguit eens per 6 uur
-  try{ const j=await api('sjablonen',{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
+  try{ const j=await api('sjablonen',S&&S.gezin?{id:S.id,code:S.code}:{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
 }
 // is de leerling sterk op dit onderdeel? (voor de discriminatie: maken sterke leerlingen hem vaker goed?)
 const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPEL);
@@ -3842,6 +3843,63 @@ function itemEvent(it,res,skip=false){
   if(!it||!S||['spiegel','herhaal'].includes(it.bron)) return;   // die zijn gekozen op zwakte: geen eerlijke meting
   const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
   event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it)});
+}
+
+// ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
+// 1. Onder de feedback staat "Klopt deze vraag niet?". Een melding gaat als event mee met de gewone opslag.
+// 2. De server zet een vraag automatisch uit als twee of meer kinderen hem melden, en een opgavesjabloon als de
+//    cijfers slecht zijn (bijna iedereen fout, vaak overgeslagen, sterke leerlingen fout). De app haalt die lijst op.
+// 3. Elke maand komt er een rapport (kwaliteit/rapporten/ in de repo rekentrainer). Claude kijkt elke twijfelvraag na,
+//    vervangt hem door een betere en zet hem tot die tijd hieronder vast uit.
+// Sleutels: 'leerdoel|vorm' (een hele opgavesjabloon) of 'vq:…' (één vraag, zie vraagCode).
+const UITGEZET = [
+];
+// door de maandcontrole nagekeken en in orde bevonden: niet meer automatisch uitzetten
+const VRIJGEGEVEN = [
+];
+// vaste code per vraag: vraagtekst + goed antwoord (de vraagtekst alleen is vaak gelijk, bv. "Welke zin is goed?")
+function vraagCode(it){
+  const goed=it&&it.opties?((it.opties.find(o=>o.goed)||{}).t||''):(it&&it.antw!=null?it.antw:'');
+  const t=String((it&&it.vraag||'')+'|'+goed).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  let h=2166136261; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619) }
+  return 'vq:'+(h>>>0).toString(36);
+}
+const GEMELD_KEY=SJ_KEY+'-gemeld';
+let GEMELD=(()=>{ try{ return JSON.parse(localStorage.getItem(GEMELD_KEY)||'[]') }catch(e){ return [] } })();
+function vraagUit(it){ const c=vraagCode(it); return !VRIJGEGEVEN.includes(c)&&(UITGEZET.includes(c)||SJ.blok.includes(c)||GEMELD.includes(c)) }
+// maakItem: een uitgezette vraag niet tonen, maar een andere uit hetzelfde leerdoel
+if(typeof maakItem==='function'){
+  const maakItemOrigineel=maakItem;
+  maakItem=function(ldId,opt={}){
+    let it=maakItemOrigineel(ldId,opt);
+    for(let i=1;i<=12&&vraagUit(it);i++) it=maakItemOrigineel(ldId,Object.assign({},opt,{seed:(opt.seed||it.seed||1)+i*7919}));
+    return it;
+  };
+}
+let MELD=null;
+const MELD_REDENEN=[['antwoord','Het goede antwoord klopt niet'],['meer','Er zijn meer goede antwoorden'],['onduidelijk','De vraag is onduidelijk'],['taal','Er staat een taalfout in']];
+function meldKnop(it,res){
+  MELD=null; const fb=$('#qfb');
+  if(!fb||!it||!S||!S.id||S.demo||demoModus||!serverModus()) return;
+  MELD={it,res};
+  fb.insertAdjacentHTML('beforeend',`<div id="meldVak" style="margin-top:10px"><button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button></div>`);
+}
+function meldOpen(){
+  const vak=$('#meldVak'); if(!vak||!MELD) return;
+  vak.innerHTML=`<div class="kaart" style="padding:14px"><b>Wat klopt er niet?</b>
+    ${MELD_REDENEN.map(([k,t],i)=>`<label style="display:block;margin-top:8px"><input type="radio" name="meldReden" value="${k}"${i?'':' checked'}> ${t}</label>`).join('')}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
+}
+function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
+const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+function meldStuur(){
+  if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
+  const vc=vraagCode(it);
+  event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
+    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(res&&res.gegeven,120),goed:!!(res&&res.goed)});
+  if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
+  MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
 
 // ===== Gespreide herhaling, zichtbaar voor de leerling =====
@@ -4270,7 +4328,7 @@ const WOORDEN = {
   'register':'Hoe formeel je taal is: informeel (Hi Tom!) of formeel (Dear Sir or Madam).',
   'tekstdoel':'Waarom iemand de tekst schreef: informeren, overtuigen, amuseren of instrueren.',
   'standpunt':'De mening die de schrijver verdedigt.',
-  'ironie':'Iets zeggen en het tegenovergestelde bedoelen. "Great weather," zei hij, terwijl het stortregende.',
+  'ironie':'Iets zeggen en het tegenovergestelde bedoelen. "Great weather", zei hij, terwijl het stortregende.',
 };
 const WOORD_RE = new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
 function woordenMarkeren(root){
