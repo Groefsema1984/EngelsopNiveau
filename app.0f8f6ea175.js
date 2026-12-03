@@ -37,7 +37,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5bd1312ff3';
+const BOUW = '0f8f6ea175';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -906,7 +906,7 @@ function SB(def,regels){
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     vraag:v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="nr">${i+1}</span>${esc(z)}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`,
-    opties:v=>v.zinnen.map((z,i)=>[`Zin ${i+1}`,i===v.fout,i===v.fout?'':'Deze zin is goed. '+v.uitleg,v.tag||def.tag||'']),
+    opties:v=>v.zinnen.map((z,i)=>[`Zin ${i+1}`,i===v.fout,i===v.fout?'':'Deze zin is goed. Tip voor de foute zin: '+v.uitleg,v.tag||def.tag||'']),
     sab:v=>({intro:v.intro,stappen:v.zinnen.map(esc),fout:v.fout,juist:v.juist,alt:sabAlt(v),vrij:!!def.vrij,fw:v.fw,vraag:def.vrij?`Herschrijf "${v.fw}" zodat het goed is.`:`Hoe moet "${v.fw}" wel?`,uitleg:v.uitleg,goed:v.goed,tag:v.tag||def.tag||''}),
     goedUitleg:v=>`Het moet zijn: <b>${esc(v.juist)}</b>. ${v.uitleg}`
   },def,{pool}));
@@ -928,7 +928,7 @@ function V3(def,regels){
     gen:r=>Object.assign({},r.pick(pool)),
     tekst:v=>v.tekst?`<p>${v.tekst}</p>`:'',
     vraag:v=>`${v.vraag} Welk antwoord is het best?`,
-    opties:v=>[[esc(v.goed),true],[esc(v.bijna),false,'Dit antwoord is bijna goed. '+(v.bfb||v.kijk[0]),'stijl'],[esc(v.fout),false,'Dit antwoord voldoet niet. '+(v.ffb||v.kijk.join(' ')),'stijl']],
+    opties:v=>[[esc(v.goed),true],[esc(v.bijna),false,'Dit antwoord is nog niet goed genoeg. '+(v.bfb||v.kijk[0]),'stijl'],[esc(v.fout),false,'Dit antwoord voldoet niet. '+(v.ffb||v.kijk.join(' ')),'stijl']],
     v3:v=>({vraag:v.vraag,goed:esc(v.goed),bijna:esc(v.bijna),fout:esc(v.fout),kijkwijzer:v.kijk}),
     goedUitleg:v=>v.kijk.join(' ')
   },def,{pool}));
@@ -984,7 +984,7 @@ function SP(def,cat,regels){
 }
 // in de flits en bij meerkeuze is de vraag: welk woord is goed geschreven? (dictee alleen bij open)
 const _maakItemSp=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&ld.sub==='spelling'&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
 
 // ---------- werkwoordspelling: werkwoorden met hun vormen, zinnen worden gebouwd ----------
 // regel: 'hele werkwoord|stam|verleden tijd (enkelvoud)|voltooid deelwoord|hulpwerkwoord h/z|aanvulling|bijvoeglijk: zelfst. naamwoord'
@@ -1141,9 +1141,11 @@ function EN(ld,optEN){
 
 // ---------- meerkeuze en open, Engels ----------
 // PE: meerkeuze. regel: 'vraag|goed|fout§feedback|…|uitleg:…' (zoals P). def.opdracht staat boven de vraag.
-function PE(def,regels){ const ld=P(Object.assign({},def,{vraag:v=>`${def.opdracht?def.opdracht+'<br>':''}${enM(v.vraag)}`}),regels); return EN(ld,def.optEN) }
+const punt=s=>/[.!?…]$/.test(s)?s:s+'.';   // zin netjes met één punt afsluiten
+const opdrEN=(def,v)=>`${def.opdracht&&def.opdracht!==v.vraag?def.opdracht+'<br>':''}${enM(v.vraag)}`;   // opdracht niet herhalen als de regel dezelfde vraag heeft
+function PE(def,regels){ const ld=P(Object.assign({},def,{vraag:v=>opdrEN(def,v)}),regels); return EN(ld,def.optEN) }
 // POE: meerkeuze én zelf typen (het goede antwoord is het getypte antwoord)
-function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>`${def.opdracht?def.opdracht+'<br>':''}${enM(v.vraag)}`}),regels); return EN(ld,def.optEN!==false) }
+function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>opdrEN(def,v)}),regels); return EN(ld,def.optEN!==false) }
 
 // ---------- woordenschat ----------
 // regel: 'woord|betekenis in het Nederlands|voorbeeldzin met ~|plaatje (emoji)|synoniem|tegenstelling'
@@ -1249,7 +1251,7 @@ function nazeggen(niv,thema,naam,regels){
     dictee:v=>v.e.en,
     zeg:v=>({opdracht:'🎧 Luister en zeg het na in het Engels.',toon:niv>=3?v.e.en:'',nl:`Het betekent: ${esc(v.e.nl)}`,horen:v.e.en,doel:v.e.en,ook:v.e.ook}),
     vraag:()=>'🎧 Luister. Wat betekent dit?',
-    opties:v=>[[esc(v.e.nl),true]].concat(v.f.map(x=>[esc(x.nl),false,niv<=2?`Luister nog een keer. Het betekent: ${esc(v.e.nl)}.`:`Je hoorde ${E(esc(v.e.en))}: ${esc(v.e.nl)}.`,'luisteren'])),
+    opties:v=>[[esc(v.e.nl),true]].concat(v.f.map(x=>[esc(x.nl),false,niv<=2?`Luister nog een keer. Het betekent: ${punt(esc(v.e.nl))}`:`Je hoorde: ${E(esc(v.e.en))} Dat betekent: ${punt(esc(v.e.nl))}`,'luisteren'])),
     goedUitleg:v=>niv<=2?`Het betekent: ${esc(v.e.nl)}`:`${E(esc(v.e.en))} = ${esc(v.e.nl)}`});
 }
 
@@ -1924,7 +1926,7 @@ woordenEN(6,'natuur','Natuur en milieu',[
   'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|🛟||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
 woordenEN(6,'media','Telefoon, internet en media',[
   'screen|scherm|Don\'t look at a ~ before bed.|📱','download|downloaden|You can ~ the app for free.|⬇️','password|wachtwoord|Never share your ~.|🔑','message|bericht|I sent you a ~.|💬',
-  'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
+  'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|I ~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
   'follower|volger|He has a thousand ~s.|👥','news|nieuws|I watch the ~ every evening.|📰']);
 
 // ---------- Niveau 6: luisteren ----------
@@ -2088,7 +2090,7 @@ woordenEN(7,'sport','Sport en wedstrijden',[
   'win|winnen|I hope we ~ today.|🏆|beat|lose','lose|verliezen|Nobody likes to ~.|😞||win','fit|fit, in vorm|Swimming keeps you ~.|💪|healthy|unfit','champion|kampioen|She is the national ~.|🥇|winner|',
   'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🩹','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|']);
 PG({id:'W7.valkuilen',niv:7,dom:'W',sub:'valkuilen',naam:'Valse vrienden: lijkt Nederlands, betekent iets anders',opdracht:'Wat betekent het vetgedrukte woord?',
-  uitleg:'Sommige Engelse woorden lijken op Nederlandse woorden, maar betekenen iets anders. Dat zijn <b>valse vrienden</b>. Bekende: [[brave]] = dapper (niet braaf), [[also]] = ook (niet alsof), [[become]] = worden (niet bekomen), [[map]] = landkaart (niet map), [[kind]] = aardig.'},[
+  uitleg:'Sommige Engelse woorden lijken op Nederlandse woorden, maar betekenen iets anders. Dat zijn <b>valse vrienden</b>. Bekende: [[brave]] = dapper (niet braaf), [[also]] = ook (niet alsof), [[become]] = worden (niet bekomen), [[map]] = landkaart (niet: een map voor papieren), [[kind]] = aardig.'},[
   '@The firefighter was very <b>brave</b>.|dapper|braaf§Valse vriend! brave betekent dapper. Braaf is well-behaved.|bang|boos',
   '@I <b>also</b> like pizza.|ook|alsof§Valse vriend! also betekent ook.|altijd|alleen',
   '@I want to <b>become</b> a doctor.|worden|bekomen§Valse vriend! become betekent worden.|bekijken|beginnen',
