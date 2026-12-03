@@ -26,7 +26,8 @@ De ERK-eindniveaus per leerweg en vaardigheid staan in `src/core.js` (`ERK_DOEL`
 ## Bestanden en commando's
 - **App:** `index.html` met de app-code in `app.<bouwcode>.js`, allebei gebouwd uit `src/` met `python3 src/build.py` (commit ze samen).
 - **Vragenbank:** `src/inhoud/` (`b1-engels.js` = vraagfabrieken voor Engels, `e01`–`e07` = inhoud per niveau, `e08` = extra vraagvormen (fout aantikken, zin bouwen), 329 leerdoelen, 49 Engelse teksten).
-- **Schoolserver (later):** `server/Code.gs` (Google Apps Script + Sheet; nu niet in gebruik, zie hieronder).
+- **Op school:** `src/school.js` (inloggen met inlogcode, leerkracht met e-mail en code, via de functie `school` op het platform van Op Niveau). Staat uit tot de lancering (`SCHOOL_AAN`).
+- **Oude schoolserver:** `server/Code.gs` (Google Apps Script + Sheet; niet in gebruik, scholen lopen via het platform).
 - **Controle van alle opgaven:** `node tools/controleer.js` (300 varianten per leerdoel en vorm).
 - **Dekking kerndoelen, ERK en eindtermen:** `node tools/dekking.js` maakt [DEKKING.md](DEKKING.md).
 - **Tests:** `node tools/servertest.js`, `node tools/beveiligingstest.js`; met `python3 -m http.server 8765` ook `apptest.js`,
@@ -36,8 +37,11 @@ De ERK-eindniveaus per leerweg en vaardigheid staan in `src/core.js` (`ERK_DOEL`
 - **Generale repetitie:** [TESTLIJST.md](TESTLIJST.md) · **Onderbouwing:** [VERANTWOORDING.md](VERANTWOORDING.md) · **Google Play:** `play/`.
 
 **Opslag:** thuis (ouderaccount) bewaart de app de voortgang in de ouderomgeving van Op Niveau (Supabase, EU; pakket of extra `engels`,
-zie `platform/` in RekenenopNiveau). Er is (nog) geen aparte schoolserver: schoolaccounts en het docentendashboard voor Engels komen later.
-`server/Code.gs` blijft als basis daarvoor in de repo, maar wordt nu niet gebruikt.
+zie `platform/` in RekenenopNiveau). Op school gaat het via hetzelfde platform (functie `school`, schoolportaal `school.html` op de site):
+de school maakt klassen en inlogkaartjes, leerkrachten zien alleen hun eigen klassen, op de server staat van een leerling alleen een nummer.
+Aanzetten bij de lancering: functie `school` uitrollen (live-workflow in RekenenopNiveau) en `SCHOOL_AAN` in `src/school.js` op `true`.
+Test: `node platform/tests/schoolapptest.mjs engels` in RekenenopNiveau, met deze app op poort 8765.
+`server/Code.gs` blijft in de repo, maar wordt niet gebruikt.
 
 Live: `https://engelsopniveau.nl/` (GitHub Pages, `CNAME`); `engels-op-niveau.nl` stuurt door.
 Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). De server-URL zet je bij het bouwen:
