@@ -15,7 +15,6 @@
 <meta name="theme-color" content="#0C1D48">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="huisstijl/op-niveau.css">
 <link rel="preload" href="huisstijl/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="huisstijl/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -35,16 +34,17 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Startscherm van Engels op Niveau">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://rekenenopniveau.nl/#op-niveau", "name": "Op Niveau", "url": "https://rekenenopniveau.nl/", "logo": "https://engelsopniveau.nl/icon-512.png", "email": "info@rekenenopniveau.nl", "sameAs": ["https://engelsopniveau.nl/"]}, {"@type": "WebSite", "@id": "https://engelsopniveau.nl/#website", "url": "https://engelsopniveau.nl/", "name": "Engels op Niveau", "inLanguage": "nl-NL", "publisher": {"@id": "https://rekenenopniveau.nl/#op-niveau"}}, {"@type": "WebApplication", "@id": "https://engelsopniveau.nl/#app", "name": "Engels op Niveau", "url": "https://engelsopniveau.nl/", "description": "Online Engels oefenen op het eigen niveau van je kind: luisteren, woordenschat, lezen, grammatica en spreken, van groep 3 tot het eindexamen vwo. Uitleg bij elke fout, met ERK-niveaus van pre-A1 tot C1.", "applicationCategory": "EducationalApplication", "operatingSystem": "Alle (werkt in de browser, ook op Chromebook en iPad)", "inLanguage": "nl-NL", "educationalLevel": "Groep 3 tot en met vwo 6 (ERK pre-A1 tot en met C1)", "about": "Engels: luisteren, woordenschat, leesvaardigheid, grammatica, schrijven en spreken", "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "parent"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}], "image": "https://engelsopniveau.nl/og-afbeelding.jpg", "publisher": {"@id": "https://rekenenopniveau.nl/#op-niveau"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://op-niveau.nl/#organisatie", "name": "Op Niveau", "url": "https://op-niveau.nl/", "logo": "https://engelsopniveau.nl/icon-512.png", "email": "info@op-niveau.nl", "sameAs": ["https://rekenenopniveau.nl/", "https://taal-op-niveau.nl/", "https://topoopniveau.nl/", "https://typenopniveau.nl/", "https://engelsopniveau.nl/"]}, {"@type": "WebSite", "@id": "https://engelsopniveau.nl/#website", "url": "https://engelsopniveau.nl/", "name": "Engels op Niveau", "inLanguage": "nl-NL", "publisher": {"@id": "https://op-niveau.nl/#organisatie"}}, {"@type": "WebApplication", "@id": "https://engelsopniveau.nl/#app", "name": "Engels op Niveau", "url": "https://engelsopniveau.nl/", "description": "Online Engels oefenen op het eigen niveau van je kind: luisteren, woordenschat, lezen, grammatica en spreken, van groep 3 tot het eindexamen vwo. Uitleg bij elke fout, met ERK-niveaus van pre-A1 tot C1.", "applicationCategory": "EducationalApplication", "operatingSystem": "Alle (werkt in de browser, ook op Chromebook en iPad)", "inLanguage": "nl-NL", "educationalLevel": "Groep 3 tot en met vwo 6 (ERK pre-A1 tot en met C1)", "about": "Engels: luisteren, woordenschat, leesvaardigheid, grammatica, schrijven en spreken", "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "parent"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}], "image": "https://engelsopniveau.nl/og-afbeelding.jpg", "publisher": {"@id": "https://op-niveau.nl/#organisatie"}}]}</script>
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="icon" href="huisstijl/logo/png/icoon-32.png" sizes="32x32" type="image/png">
 <style>
 /*CSS*/
 </style>
 </head>
-<body>
-<header class="topnav on-raster"><div class="rij1">
- <button class="logo" onclick="if(S&&S.niv&&scherm!=='quiz')go('home')" aria-label="Naar het dashboard"><img class="woordmerk" src="huisstijl/logo/woordmerk-engels-licht.svg" alt="Engels op Niveau" width="220" height="40"><span class="vak">Luisteren · woorden · lezen · grammatica · spreken</span></button>
+<body data-vak="engels">
+<header class="topnav"><div class="rij1">
+ <button class="logo" onclick="if(scherm!=='quiz')go(S&&S.naam?(S.niv?'home':'instapIntro'):'welkom')" aria-label="Naar de beginpagina"><img class="woordmerk" src="huisstijl/logo/woordmerk-engels-licht.svg" alt="Engels op Niveau" width="249" height="64"><span class="vak">Luisteren · woorden · lezen · grammatica</span></button>
+ <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav>
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>

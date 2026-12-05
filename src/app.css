@@ -349,6 +349,22 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .vpnavlink{font-weight:700;color:var(--ink);text-decoration:none;font-size:15px}
 .vpnavlink:hover{color:var(--knop)}
 .vpinlogknop{text-decoration:none;min-width:110px}
+/* kop voor bezoekers zoals op-niveau.nl: logo, De apps, Zo werkt het, Prijzen, Voor scholen, rechts Inloggen + Aanmelden */
+.opmenu{display:flex;gap:2px;flex-wrap:wrap;margin-left:12px}
+.opmenu:empty{display:none}
+.topnav .rij2:has(.menu:empty){display:none}
+.opmenu a{border-radius:999px;padding:8px 14px;font:700 16px var(--kop);color:#DCE3F5;white-space:nowrap;text-decoration:none}
+.opmenu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.topnav .rij1:has(.opmenu:not(:empty)) .logo .vak{display:none}
+.topnav .vpnavlink{color:#fff;font:700 16px var(--kop)}
+.topnav .knop.vpinlogknop{background:var(--oranje);color:#1B1206}
+.topnav .rechts{gap:22px}
+/* voettekst zoals op-niveau.nl: logo, © 2026 Op Niveau, rechts Prijzen, Contact, Privacy, Voorwaarden */
+.voettekst .in{align-items:center}
+.voetlinks{display:flex;flex-wrap:wrap;gap:6px 26px;margin-left:auto}
+.voetlinks a{color:#DCE3F5;font-size:16px}
+@media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
+@media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 9px;font-size:14px}.topnav .rechts{gap:8px}.topnav .vpnavlink{font-size:15px}.topnav .knop.vpinlogknop{min-width:0;padding:8px 12px;font-size:14px;letter-spacing:0}.topnav .rij1 .logo .woordmerk{height:34px}.topnav .rij1{gap:8px}.voetlinks{margin-left:0;gap:6px 18px}}
 .vpheld.held{min-height:520px}
 .vp{display:block}
 .vpblok{padding:64px 0}
@@ -388,26 +404,28 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .vptegel h3{margin:6px 0 4px}
 .vptegel p{margin:0 0 16px;font-size:15px;flex:1}
 @media (max-width:900px){.vpladder{grid-template-columns:repeat(6,1fr)}.vpheld.held{min-height:420px}}
-@media (max-width:560px){.vpblok{padding:44px 0}.vpin{padding:0 16px}.vpladder{grid-template-columns:repeat(4,1fr)}.vpnavlink{display:none}.vplead{font-size:17px}}
+@media (max-width:560px){.vpblok{padding:44px 0}.vpin{padding:0 16px}.vpladder{grid-template-columns:repeat(4,1fr)}.vplead{font-size:17px}}
 body.th-nacht .vpgrijs{background:var(--kaart)}
-
-/* ===== Huisstijl Op Niveau: donkerblauwe bovenbanner met woordmerk, kleur alleen in banner en onderbanner ===== */
-.topnav{background-color:#0C1D48;border-bottom:0;color:#fff;position:sticky}
-.topnav .rij1,.topnav .rij2{position:relative;z-index:1}
-.topnav .woordmerk{height:36px;width:auto;display:block}
-.topnav .rij2{border-top:1px solid rgba(255,255,255,.10)}
-.topnav .menu button{color:#C9D2EA}
-.topnav .menu button:hover{background:rgba(255,255,255,.08);color:#fff}
-.topnav .menu button.aan{background:#fff;color:#0C1D48}
-.topnav .profiel{border-color:#A98BF0;color:#fff}
-.topnav .avatar{background:#A98BF0;color:#0C1D48}
-.topnav .ikoonknop{background:#F28C28;color:#0C1D48}
-.voettekst{border-top:3px solid;border-image:linear-gradient(90deg,#F28C28 0 25%,#22B8A7 0 50%,#7B55D6 0 75%,#F7C948 0) 1}
-@media (max-width:560px){.topnav .woordmerk{height:30px}}
-.topnav .logo .vak{color:#C9D2EA;border-left-color:rgba(255,255,255,.2)}
-@media (max-width:900px){.topnav .logo .vak{display:none}}
-.topnav .vpnavlink{color:#C9D2EA}.topnav .vpnavlink:hover{color:#fff}
-.topnav .vpinlogknop{background:#F28C28;color:#0C1D48;border-color:#F28C28}
+/* vaste opbouw vakpagina (format A, 2-12) */
+.vpactie{background:var(--oranje,#F28C28);color:#1B1206;text-decoration:none}
+.vpfilmblok{max-width:960px}
+.vpvideo{margin:0;padding:0;overflow:hidden}
+.vpvideo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0C1D48}
+.vpvideo figcaption{padding:12px 18px;color:var(--zacht);font-size:15px}
+.vponderdelen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.vponderdeel{border-top:4px solid var(--acc,var(--knop))}
+.vponderdeel p{margin:0;color:var(--zacht);font-size:16px}
+.vpicoon svg{color:var(--knop)}
+.vpstartblok{display:flex;gap:22px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.vpstartblok>div:first-child{flex:1 1 420px;min-width:0}
+.vpstartblok h2{margin-top:6px}
+.vpstartblok p{color:var(--zacht);margin:0;max-width:680px}
+.vpstartblok .vprij{margin-top:0}
+.vpzussen{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.vpzuskaart{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--lijn)}
+.vpzuskaart[data-vak="rekenen"]{border-top-color:#C8651A}.vpzuskaart[data-vak="taal"]{border-top-color:#127F76}.vpzuskaart[data-vak="topo"]{border-top-color:#9A6B00}.vpzuskaart[data-vak="typen"]{border-top-color:#B23A6E}
+.vpzuskaart h3{margin:2px 0}.vpzuskaart p{margin:0 0 6px;color:var(--zacht)}.vpzuskaart b{color:var(--knop)}
+.vpzuskaart:hover{border-color:var(--knop)}
 /* zin verbeteren: hele zin overtypen → breed invulvak */
 #qbody:has(.breedvak) .reken.taalin{display:block;width:100%;max-width:none}
 #qbody:has(.breedvak) .taalin input{width:100%;max-width:none;box-sizing:border-box}
@@ -419,3 +437,37 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
 .on-sociaal svg{display:block;width:18px;height:18px}
 @media print{.on-sociaal{display:none}}
+
+/* ===== Bovenkant gelijk aan op-niveau.nl (3-12): kop en hero één doorlopend raster, zelfde maten en letters ===== */
+.topnav .rij1,.menu,.vpheld .in{max-width:1120px}
+.topnav .rij1,.menu{padding-left:max(16px,24px);padding-right:max(16px,24px)}
+.vpheld.held{min-height:0}
+.vpheld .in{padding:28px 24px 52px}
+.vpheld h1{font:800 clamp(30px,4.6vw,48px)/1.15 var(--kop);letter-spacing:normal;max-width:19ch;margin:6px 0 14px}
+.vpheld p{font-size:17.9px;line-height:1.6;max-width:56ch;margin:0 0 22px}
+.vpheld .heldknoppen{display:flex;gap:11px;flex-wrap:wrap}
+.vpheld .heldknoppen .knop{font-size:16px;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
+/* de golvende pijl klein rechtsonder, zoals op op-niveau.nl */
+.vpheld.foto::after{inset:auto -20px -30px auto;width:min(38%,420px);height:auto;aspect-ratio:2/1;background:url(huisstijl/logo/golfpijl.svg) right bottom/100% auto no-repeat;opacity:.95}
+/* kop en hero lopen naadloos in elkaar over: zelfde raster en kleurverloop (maten gezet door vpNaad() in voorpagina.js) */
+body.vpnaad:not(.schoolthema) .topnav{background-size:44px 44px,44px 44px,100% calc(var(--kopH) + var(--heldH))!important;background-repeat:repeat,repeat,no-repeat!important}
+body.vpnaad:not(.schoolthema) .topnav .rij2{border-top-color:transparent}
+body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% calc(var(--kopH) + var(--heldH))!important;background-position:0 calc(-1 * var(--kopH)),0 calc(-1 * var(--kopH)),0 calc(-1 * var(--kopH))!important;background-repeat:repeat,repeat,no-repeat!important}
+@media (max-width:560px){.vpheld .in{padding:22px 16px 46px}.topnav .rij1,.menu{padding-left:16px;padding-right:16px}}
+/* voettekst zoals Topo op Niveau: links zonder streep eronder, zelfde breedte en maten */
+.voettekst{color:#AEB8D6}
+.voettekst .in{max-width:1120px;gap:1rem 2rem;padding:16px 24px calc(22px + env(safe-area-inset-bottom))}
+.voettekst .voetmerk{height:34px}
+.voetlinks a{text-decoration:none}
+.voetlinks a:hover{text-decoration:underline;color:#fff}
+@media (max-width:560px){.voettekst .in{padding-left:16px;padding-right:16px}}
+@media (min-width:641px){.opmenu a{font-size:14.4px;padding:6px 13px}}
+
+/* Voor ouders: staafjes per dag en groeilijn */
+.og-kop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.og-wissel{display:inline-flex;border:1px solid var(--lijn);border-radius:999px;overflow:hidden}
+.og-knop{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:5px 14px;cursor:pointer;min-height:32px}
+.og-knop.aan{background:var(--knop);color:#fff;font-weight:700}
+.og-staaf{width:100%;max-width:420px;height:auto;display:block}
+.og-groei{width:100%;height:auto;display:block;margin-top:6px}
+.og-as{font-size:11px;fill:var(--zacht)}

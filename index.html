@@ -15,7 +15,6 @@
 <meta name="theme-color" content="#0C1D48">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="huisstijl/op-niveau.css">
 <link rel="preload" href="huisstijl/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="huisstijl/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -35,7 +34,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Startscherm van Engels op Niveau">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://rekenenopniveau.nl/#op-niveau", "name": "Op Niveau", "url": "https://rekenenopniveau.nl/", "logo": "https://engelsopniveau.nl/icon-512.png", "email": "info@rekenenopniveau.nl", "sameAs": ["https://engelsopniveau.nl/"]}, {"@type": "WebSite", "@id": "https://engelsopniveau.nl/#website", "url": "https://engelsopniveau.nl/", "name": "Engels op Niveau", "inLanguage": "nl-NL", "publisher": {"@id": "https://rekenenopniveau.nl/#op-niveau"}}, {"@type": "WebApplication", "@id": "https://engelsopniveau.nl/#app", "name": "Engels op Niveau", "url": "https://engelsopniveau.nl/", "description": "Online Engels oefenen op het eigen niveau van je kind: luisteren, woordenschat, lezen, grammatica en spreken, van groep 3 tot het eindexamen vwo. Uitleg bij elke fout, met ERK-niveaus van pre-A1 tot C1.", "applicationCategory": "EducationalApplication", "operatingSystem": "Alle (werkt in de browser, ook op Chromebook en iPad)", "inLanguage": "nl-NL", "educationalLevel": "Groep 3 tot en met vwo 6 (ERK pre-A1 tot en met C1)", "about": "Engels: luisteren, woordenschat, leesvaardigheid, grammatica, schrijven en spreken", "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "parent"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}], "image": "https://engelsopniveau.nl/og-afbeelding.jpg", "publisher": {"@id": "https://rekenenopniveau.nl/#op-niveau"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://op-niveau.nl/#organisatie", "name": "Op Niveau", "url": "https://op-niveau.nl/", "logo": "https://engelsopniveau.nl/icon-512.png", "email": "info@op-niveau.nl", "sameAs": ["https://rekenenopniveau.nl/", "https://taal-op-niveau.nl/", "https://topoopniveau.nl/", "https://typenopniveau.nl/", "https://engelsopniveau.nl/"]}, {"@type": "WebSite", "@id": "https://engelsopniveau.nl/#website", "url": "https://engelsopniveau.nl/", "name": "Engels op Niveau", "inLanguage": "nl-NL", "publisher": {"@id": "https://op-niveau.nl/#organisatie"}}, {"@type": "WebApplication", "@id": "https://engelsopniveau.nl/#app", "name": "Engels op Niveau", "url": "https://engelsopniveau.nl/", "description": "Online Engels oefenen op het eigen niveau van je kind: luisteren, woordenschat, lezen, grammatica en spreken, van groep 3 tot het eindexamen vwo. Uitleg bij elke fout, met ERK-niveaus van pre-A1 tot C1.", "applicationCategory": "EducationalApplication", "operatingSystem": "Alle (werkt in de browser, ook op Chromebook en iPad)", "inLanguage": "nl-NL", "educationalLevel": "Groep 3 tot en met vwo 6 (ERK pre-A1 tot en met C1)", "about": "Engels: luisteren, woordenschat, leesvaardigheid, grammatica, schrijven en spreken", "audience": [{"@type": "EducationalAudience", "educationalRole": "student"}, {"@type": "EducationalAudience", "educationalRole": "parent"}, {"@type": "EducationalAudience", "educationalRole": "teacher"}], "image": "https://engelsopniveau.nl/og-afbeelding.jpg", "publisher": {"@id": "https://op-niveau.nl/#organisatie"}}]}</script>
 <link rel="icon" href="huisstijl/logo/icoon.svg" type="image/svg+xml">
 <link rel="icon" href="huisstijl/logo/png/icoon-32.png" sizes="32x32" type="image/png">
 <style>
@@ -658,6 +657,22 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .vpnavlink{font-weight:700;color:var(--ink);text-decoration:none;font-size:15px}
 .vpnavlink:hover{color:var(--knop)}
 .vpinlogknop{text-decoration:none;min-width:110px}
+/* kop voor bezoekers zoals op-niveau.nl: logo, De apps, Zo werkt het, Prijzen, Voor scholen, rechts Inloggen + Aanmelden */
+.opmenu{display:flex;gap:2px;flex-wrap:wrap;margin-left:12px}
+.opmenu:empty{display:none}
+.topnav .rij2:has(.menu:empty){display:none}
+.opmenu a{border-radius:999px;padding:8px 14px;font:700 16px var(--kop);color:#DCE3F5;white-space:nowrap;text-decoration:none}
+.opmenu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.topnav .rij1:has(.opmenu:not(:empty)) .logo .vak{display:none}
+.topnav .vpnavlink{color:#fff;font:700 16px var(--kop)}
+.topnav .knop.vpinlogknop{background:var(--oranje);color:#1B1206}
+.topnav .rechts{gap:22px}
+/* voettekst zoals op-niveau.nl: logo, © 2026 Op Niveau, rechts Prijzen, Contact, Privacy, Voorwaarden */
+.voettekst .in{align-items:center}
+.voetlinks{display:flex;flex-wrap:wrap;gap:6px 26px;margin-left:auto}
+.voetlinks a{color:#DCE3F5;font-size:16px}
+@media (max-width:900px){.topnav .rij1{flex-wrap:wrap}.opmenu{order:3;width:100%;margin-left:-14px}}
+@media (max-width:640px){.opmenu{margin-left:-9px}.opmenu a{padding:6px 9px;font-size:14px}.topnav .rechts{gap:8px}.topnav .vpnavlink{font-size:15px}.topnav .knop.vpinlogknop{min-width:0;padding:8px 12px;font-size:14px;letter-spacing:0}.topnav .rij1 .logo .woordmerk{height:34px}.topnav .rij1{gap:8px}.voetlinks{margin-left:0;gap:6px 18px}}
 .vpheld.held{min-height:520px}
 .vp{display:block}
 .vpblok{padding:64px 0}
@@ -697,26 +712,28 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .vptegel h3{margin:6px 0 4px}
 .vptegel p{margin:0 0 16px;font-size:15px;flex:1}
 @media (max-width:900px){.vpladder{grid-template-columns:repeat(6,1fr)}.vpheld.held{min-height:420px}}
-@media (max-width:560px){.vpblok{padding:44px 0}.vpin{padding:0 16px}.vpladder{grid-template-columns:repeat(4,1fr)}.vpnavlink{display:none}.vplead{font-size:17px}}
+@media (max-width:560px){.vpblok{padding:44px 0}.vpin{padding:0 16px}.vpladder{grid-template-columns:repeat(4,1fr)}.vplead{font-size:17px}}
 body.th-nacht .vpgrijs{background:var(--kaart)}
-
-/* ===== Huisstijl Op Niveau: donkerblauwe bovenbanner met woordmerk, kleur alleen in banner en onderbanner ===== */
-.topnav{background-color:#0C1D48;border-bottom:0;color:#fff;position:sticky}
-.topnav .rij1,.topnav .rij2{position:relative;z-index:1}
-.topnav .woordmerk{height:36px;width:auto;display:block}
-.topnav .rij2{border-top:1px solid rgba(255,255,255,.10)}
-.topnav .menu button{color:#C9D2EA}
-.topnav .menu button:hover{background:rgba(255,255,255,.08);color:#fff}
-.topnav .menu button.aan{background:#fff;color:#0C1D48}
-.topnav .profiel{border-color:#A98BF0;color:#fff}
-.topnav .avatar{background:#A98BF0;color:#0C1D48}
-.topnav .ikoonknop{background:#F28C28;color:#0C1D48}
-.voettekst{border-top:3px solid;border-image:linear-gradient(90deg,#F28C28 0 25%,#22B8A7 0 50%,#7B55D6 0 75%,#F7C948 0) 1}
-@media (max-width:560px){.topnav .woordmerk{height:30px}}
-.topnav .logo .vak{color:#C9D2EA;border-left-color:rgba(255,255,255,.2)}
-@media (max-width:900px){.topnav .logo .vak{display:none}}
-.topnav .vpnavlink{color:#C9D2EA}.topnav .vpnavlink:hover{color:#fff}
-.topnav .vpinlogknop{background:#F28C28;color:#0C1D48;border-color:#F28C28}
+/* vaste opbouw vakpagina (format A, 2-12) */
+.vpactie{background:var(--oranje,#F28C28);color:#1B1206;text-decoration:none}
+.vpfilmblok{max-width:960px}
+.vpvideo{margin:0;padding:0;overflow:hidden}
+.vpvideo video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0C1D48}
+.vpvideo figcaption{padding:12px 18px;color:var(--zacht);font-size:15px}
+.vponderdelen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.vponderdeel{border-top:4px solid var(--acc,var(--knop))}
+.vponderdeel p{margin:0;color:var(--zacht);font-size:16px}
+.vpicoon svg{color:var(--knop)}
+.vpstartblok{display:flex;gap:22px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.vpstartblok>div:first-child{flex:1 1 420px;min-width:0}
+.vpstartblok h2{margin-top:6px}
+.vpstartblok p{color:var(--zacht);margin:0;max-width:680px}
+.vpstartblok .vprij{margin-top:0}
+.vpzussen{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.vpzuskaart{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--lijn)}
+.vpzuskaart[data-vak="rekenen"]{border-top-color:#C8651A}.vpzuskaart[data-vak="taal"]{border-top-color:#127F76}.vpzuskaart[data-vak="topo"]{border-top-color:#9A6B00}.vpzuskaart[data-vak="typen"]{border-top-color:#B23A6E}
+.vpzuskaart h3{margin:2px 0}.vpzuskaart p{margin:0 0 6px;color:var(--zacht)}.vpzuskaart b{color:var(--knop)}
+.vpzuskaart:hover{border-color:var(--knop)}
 /* zin verbeteren: hele zin overtypen → breed invulvak */
 #qbody:has(.breedvak) .reken.taalin{display:block;width:100%;max-width:none}
 #qbody:has(.breedvak) .taalin input{width:100%;max-width:none;box-sizing:border-box}
@@ -729,15 +746,122 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .on-sociaal svg{display:block;width:18px;height:18px}
 @media print{.on-sociaal{display:none}}
 
+/* ===== Bovenkant gelijk aan op-niveau.nl (3-12): kop en hero één doorlopend raster, zelfde maten en letters ===== */
+.topnav .rij1,.menu,.vpheld .in{max-width:1120px}
+.topnav .rij1,.menu{padding-left:max(16px,24px);padding-right:max(16px,24px)}
+.vpheld.held{min-height:0}
+.vpheld .in{padding:28px 24px 52px}
+.vpheld h1{font:800 clamp(30px,4.6vw,48px)/1.15 var(--kop);letter-spacing:normal;max-width:19ch;margin:6px 0 14px}
+.vpheld p{font-size:17.9px;line-height:1.6;max-width:56ch;margin:0 0 22px}
+.vpheld .heldknoppen{display:flex;gap:11px;flex-wrap:wrap}
+.vpheld .heldknoppen .knop{font-size:16px;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
+/* de golvende pijl klein rechtsonder, zoals op op-niveau.nl */
+.vpheld.foto::after{inset:auto -20px -30px auto;width:min(38%,420px);height:auto;aspect-ratio:2/1;background:url(huisstijl/logo/golfpijl.svg) right bottom/100% auto no-repeat;opacity:.95}
+/* kop en hero lopen naadloos in elkaar over: zelfde raster en kleurverloop (maten gezet door vpNaad() in voorpagina.js) */
+body.vpnaad:not(.schoolthema) .topnav{background-size:44px 44px,44px 44px,100% calc(var(--kopH) + var(--heldH))!important;background-repeat:repeat,repeat,no-repeat!important}
+body.vpnaad:not(.schoolthema) .topnav .rij2{border-top-color:transparent}
+body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% calc(var(--kopH) + var(--heldH))!important;background-position:0 calc(-1 * var(--kopH)),0 calc(-1 * var(--kopH)),0 calc(-1 * var(--kopH))!important;background-repeat:repeat,repeat,no-repeat!important}
+@media (max-width:560px){.vpheld .in{padding:22px 16px 46px}.topnav .rij1,.menu{padding-left:16px;padding-right:16px}}
+/* voettekst zoals Topo op Niveau: links zonder streep eronder, zelfde breedte en maten */
+.voettekst{color:#AEB8D6}
+.voettekst .in{max-width:1120px;gap:1rem 2rem;padding:16px 24px calc(22px + env(safe-area-inset-bottom))}
+.voettekst .voetmerk{height:34px}
+.voetlinks a{text-decoration:none}
+.voetlinks a:hover{text-decoration:underline;color:#fff}
+@media (max-width:560px){.voettekst .in{padding-left:16px;padding-right:16px}}
+@media (min-width:641px){.opmenu a{font-size:14.4px;padding:6px 13px}}
+
+/* Voor ouders: staafjes per dag en groeilijn */
+.og-kop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.og-wissel{display:inline-flex;border:1px solid var(--lijn);border-radius:999px;overflow:hidden}
+.og-knop{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:5px 14px;cursor:pointer;min-height:32px}
+.og-knop.aan{background:var(--knop);color:#fff;font-weight:700}
+.og-staaf{width:100%;max-width:420px;height:auto;display:block}
+.og-groei{width:100%;height:auto;display:block;margin-top:6px}
+.og-as{font-size:11px;fill:var(--zacht)}
+
+/* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
+   Zelfde bestand als in Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
+   Lettertypen en logo's staan in huisstijl/ (kopie van het huisstijlpakket). Schoolthema's (schoolthema.js) gaan hier boven. */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(huisstijl/fonts/montserrat-latin.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-style:normal;font-weight:300 700;font-display:swap;src:url(huisstijl/fonts/lexend-latin.woff2) format('woff2')}
+:root{--navy:#0C1D48;--navy2:#16307A;--oranje:#F28C28;--geel:#F7C948;--bannertekst:#C9D2EA;
+  --bg:#F5F6F9;--kaart:#fff;--ink:#17213C;--zacht:#5B6478;--lijn:#E2E5EC;--donker:#0C1D48;--goed:#2E8B57;--fout:#C2453D;
+  --acc:#F28C28;--knop:#B4570F;--vak:#C8651A;--vakbanner:#F28C28;
+  --kop:"Montserrat","Helvetica Neue",Helvetica,Arial,sans-serif;--tekst:"Lexend",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --raster:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%)}
+body[data-vak=engels]{--vak:#6544B8;--vakbanner:#A98BF0;--acc:#A98BF0;--knop:#6544B8}
+body.th-nacht{--bg:#0E1530;--kaart:#151E3D;--ink:#E8EBF3;--zacht:#A3ABC0;--lijn:#26304D;--donker:#0A1330;--knop:#F28C28;--vak:var(--vakbanner)}
+body.th-nacht[data-vak=engels]{--knop:#A98BF0}
+html,body{font-family:var(--tekst)}
+
+/* ---------- bovenbanner ---------- */
+.topnav{background:var(--raster);background-size:44px 44px,44px 44px,auto;border-bottom:0;color:#fff}
+.topnav .logo .woordmerk{height:44px;width:auto;display:block}
+.topnav .logo .vak{color:var(--bannertekst);border-left-color:rgba(255,255,255,.25)}
+.topnav .logo .lw b{color:#fff}
+.topnav .logo .lw b i{color:var(--vakbanner)}
+.topnav .logo .lw small{color:var(--bannertekst)}
+.topnav .rij2{border-top:1px solid rgba(255,255,255,.12)}
+.menu button{color:#DCE3F5;font-family:var(--kop);font-weight:700;font-size:15px}
+.menu button:hover{background:rgba(255,255,255,.08)}
+.menu button.aan,body.th-nacht .menu button.aan{background:rgba(255,255,255,.16);color:#fff}
+.topnav .profiel{border-color:rgba(255,255,255,.45);color:#fff}
+.topnav .profiel .avatar{background:var(--oranje);color:#1B1206}
+.topnav .knop.zacht,.topnav .knop.rand{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.topnav a{color:#DCE3F5}
+/* tijdens het oefenen: smalle balk */
+body[data-scherm=quiz] .topnav .rij1{min-height:52px;padding-top:6px;padding-bottom:6px}
+body[data-scherm=quiz] .topnav{background:var(--navy)}
+body[data-scherm=quiz] .topnav .logo .woordmerk{height:34px}
+body[data-scherm=quiz] .topnav .logo .vak{display:none}
+
+/* ---------- koppen: geen foto's meer, maar nachtblauw met de golvende pijl ---------- */
+.foto{background-color:var(--navy)!important;background-image:var(--raster)!important;background-size:44px 44px,44px 44px,auto!important}
+/* kop in de app: effen donkerblauw vlak, het raster (streepjes) alleen in de bovenbalk; zelfde in Topo en Typen op Niveau (4-12) */
+.niveaukop.foto,.paginakop.foto{background-image:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%)!important;background-size:auto!important}
+.foto::after{inset:auto 0 0 auto;width:min(42%,480px);height:100%;background:url(huisstijl/logo/golfpijl.svg) right -18px bottom -26px/100% auto no-repeat;opacity:.95}
+.paginakop.foto::after,.paginakop::after{width:min(38%,320px);background:url(huisstijl/logo/golfpijl.svg) right -12px bottom -18px/100% auto no-repeat}
+.foto .eyebrow,.held .eyebrow,.niveaukop .eyebrow{color:var(--geel)}
+.foto p{color:var(--bannertekst);opacity:1}
+.foto .knop:not(.zacht):not(.rand):not(.filmknop){background:var(--oranje);color:#1B1206}
+.foto .knop.zacht{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.held h1,.niveaukop h1{text-transform:none;letter-spacing:-.01em}
+.paneel{background:rgba(255,255,255,.08)}
+.ladder span.nu{background:var(--oranje);color:#1B1206;box-shadow:0 0 0 2px #fff}
+body.rustig .foto::after{display:none}
+body.rustig .foto{background-image:none!important}
+@media (max-width:700px){.foto::after{opacity:.35;width:80%}}
+
+/* ---------- rustige lesomgeving ---------- */
+.knop{border-radius:10px;font-family:var(--kop);letter-spacing:.01em}
+.knop.groot{text-transform:none;letter-spacing:.01em}
+.eyebrow,.kaartkop,.dkkop h3{font-family:var(--kop)}
+
+/* ---------- onderbanner ---------- */
+.voettekst{background:var(--navy);color:#AEB8D6}
+.voettekst::before{content:"";display:block;height:14px;background:url(huisstijl/logo/draad.svg) center/100% 100% no-repeat}
+.voettekst .voetmerk{height:32px;width:auto;display:block}
+
+/* ---------- scholen houden hun eigen kleur in de banner ---------- */
+body.schoolthema .topnav{background:var(--school)}
+body.schoolthema .foto::after{inset:0;width:auto;height:auto;opacity:1}
+body.schoolthema .voettekst::before{background:linear-gradient(90deg,var(--p1) 0 25%,var(--p2) 25% 50%,var(--p3) 50% 75%,var(--p4) 75%);height:6px}
+.aplijst button{font:600 13.5px/1.35 var(--tekst);text-transform:none;letter-spacing:0;overflow-wrap:normal}
+body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
+.knop.filmknop{display:inline-block;text-align:center}
+.niveaukop .niveautitel{color:#fff;font:800 19px/1.5 var(--kop)}
+
 </style>
 </head>
-<body>
-<header class="topnav on-raster"><div class="rij1">
- <button class="logo" onclick="if(S&&S.niv&&scherm!=='quiz')go('home')" aria-label="Naar het dashboard"><img class="woordmerk" src="huisstijl/logo/woordmerk-engels-licht.svg" alt="Engels op Niveau" width="220" height="40"><span class="vak">Luisteren · woorden · lezen · grammatica · spreken</span></button>
+<body data-vak="engels">
+<header class="topnav"><div class="rij1">
+ <button class="logo" onclick="if(scherm!=='quiz')go(S&&S.naam?(S.niv?'home':'instapIntro'):'welkom')" aria-label="Naar de beginpagina"><img class="woordmerk" src="huisstijl/logo/woordmerk-engels-licht.svg" alt="Engels op Niveau" width="249" height="64"><span class="vak">Luisteren · woorden · lezen · grammatica</span></button>
+ <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav>
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.8382d11034.js"></script>
+<script src="app.c7c44b6235.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
