@@ -1,0 +1,43 @@
+# Engels op Niveau: Engelse zinnen opnemen met de stem Aoede (Google Chirp 3 HD).
+# Start: handmatig (Actions > Stem opnemen) of door het getal in tools/stem/start.txt te verhogen en te pushen.
+# Verzamelt alle Engelse zinnen uit de app, neemt alleen nieuwe zinnen op en zet de mp3's in stem/en/ op dezelfde tak.
+# Het geheim GOOGLE_TTS_KEY (alleen voor Cloud Text-to-Speech) zet Sander zelf in de instellingen van de repo.
+name: Stem opnemen
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: 'Hoeveel nieuwe zinnen (leeg = alle)'
+        required: false
+  push:
+    paths: ['tools/stem/start.txt']
+permissions:
+  contents: write
+concurrency: stem-${{ github.ref }}
+jobs:
+  opnemen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Engelse zinnen verzamelen
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          sleep 1
+          node tools/stem/verzamel.js
+      - name: Opnemen
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: node tools/stem/maak.mjs ${{ (github.event.inputs.max && format('--max={0}', github.event.inputs.max)) || (hashFiles('tools/stem/proef') != '' && '--max=40') || '' }}
+      - name: Bewaren op deze tak
+        run: |
+          git config user.name "Op Niveau stem"
+          git config user.email "actions@users.noreply.github.com"
+          git add stem/en tools/stem/zinnen.json
+          git diff --cached --quiet && { echo "Niets nieuws"; exit 0; }
+          git commit -q -m "Stem Aoede: Engelse zinnen opgenomen"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}"
