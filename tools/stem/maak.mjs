@@ -18,13 +18,13 @@ let tekens = 0, fout = 0, metTempo = true;
 async function neemOp(z) {
   const body = { input: { text: z.t }, voice: { languageCode: 'en-GB', name: STEM }, audioConfig: { audioEncoding: 'MP3', sampleRateHertz: 24000 } };
   if (metTempo) body.audioConfig.speakingRate = tempo(z.niv);
-  for (let poging = 1; poging <= 4; poging++) {
+  for (let poging = 1; poging <= 5; poging++) {
     const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': SLEUTEL }, body: JSON.stringify(body) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.audioContent) { fs.writeFileSync(bestand(z.k), Buffer.from(j.audioContent, 'base64')); tekens += z.t.length; return true; }
     const m = (j.error && j.error.message) || r.status;
     if (r.status === 400 && /speaking.?rate/i.test(String(m)) && metTempo) { console.log('Deze stem kent geen tempo-instelling: zonder tempo verder.'); metTempo = false; delete body.audioConfig.speakingRate; continue; }
-    if (r.status === 429 || r.status >= 500) { await new Promise(x => setTimeout(x, 2000 * poging)); continue; }
+    if (r.status === 429 || r.status >= 500) { if (poging === 5) console.log(`✗ "${z.t}": ${m} (te druk, volgende keer opnieuw)`); await new Promise(x => setTimeout(x, 5000 * poging)); continue; }
     console.log(`✗ "${z.t}": ${m}`); if (r.status === 403 || r.status === 401) process.exit(1); break;
   }
   fout++; return false;

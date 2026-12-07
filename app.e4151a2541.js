@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ab14b8a6b8';
+const BOUW = 'e4151a2541';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2315,7 +2315,7 @@ woordenEN(7,'sport','Sport en wedstrijden',[
   'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|🧑‍⚖️','coach|trainer, coach|Our ~ is very strict.|📣',
   'win|winnen|I hope we ~ today.|🏆|beat|lose','lose|verliezen|Nobody likes to ~.|😞||win','fit|fit, in vorm|Swimming keeps you ~.|💪|healthy|unfit','champion|kampioen|She is the national ~.|🥇|winner|',
   'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🩹','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|']);
-PG({id:'W7.valkuilen',niv:7,dom:'W',sub:'valkuilen',naam:'Valse vrienden: lijkt Nederlands, betekent iets anders',opdracht:'Wat betekent het vetgedrukte woord?',
+PG({id:'W7.valkuilen',optEN:false,niv:7,dom:'W',sub:'valkuilen',naam:'Valse vrienden: lijkt Nederlands, betekent iets anders',opdracht:'Wat betekent het vetgedrukte woord?',
   uitleg:'Sommige Engelse woorden lijken op Nederlandse woorden, maar betekenen iets anders. Dat zijn <b>valse vrienden</b>. Bekende: [[brave]] = dapper (niet braaf), [[also]] = ook (niet alsof), [[become]] = worden (niet bekomen), [[map]] = landkaart (niet: een map voor papieren), [[kind]] = aardig.'},[
   '@The firefighter was very <b>brave</b>.|dapper|braaf§Valse vriend! brave betekent dapper. Braaf is well-behaved.|bang|boos',
   '@I <b>also</b> like pizza.|ook|alsof§Valse vriend! also betekent ook.|altijd|alleen',
@@ -2623,7 +2623,7 @@ woordenEN(9,'reizen','Reizen en vervoer',[
   'destination|bestemming|Our final ~ is Rome.|📍','departure|vertrek|The ~ is at 7.30.|🛫||arrival','arrival|aankomst|Check the ~ time on the board.|🛬||departure','delay|vertraging|There is a two-hour ~.|⏳',
   'cancel|afzeggen, annuleren|The flight was ~led because of the storm.|❌||book','book|boeken, reserveren|We ~ed a hotel online.|📅|reserve|cancel','accommodation|accommodatie, verblijf|The price includes ~.|🏨','luggage|bagage|You can take one piece of hand ~.|🧳|baggage|',
   'abroad|in of naar het buitenland|I\'d love to study ~.|🌍||at home','passenger|passagier|All ~s must wear a seat belt.|🧍','sightseeing|bezienswaardigheden bekijken|We spent the day ~.|📸','commute|forenzen, woon-werkverkeer|My ~ takes an hour.|🚆']);
-PG({id:'W9.valkuilen',niv:9,dom:'W',sub:'valkuilen',naam:'Valse vrienden in teksten',opdracht:'Wat betekent het vetgedrukte woord hier?',
+PG({id:'W9.valkuilen',optEN:false,niv:9,dom:'W',sub:'valkuilen',naam:'Valse vrienden in teksten',opdracht:'Wat betekent het vetgedrukte woord hier?',
   uitleg:'Let op valse vrienden in teksten en examens: [[actually]] = eigenlijk, in werkelijkheid (niet actueel); [[eventually]] = uiteindelijk (niet eventueel); [[sympathetic]] = meelevend (niet sympathiek); [[sensible]] = verstandig (niet sensibel); [[cost]] = kosten (niet de kost).'},[
   '@I thought the film would be boring, but <b>actually</b> it was great.|eigenlijk, in werkelijkheid|actueel§Valse vriend! actually betekent eigenlijk.|natuurlijk|eventueel',
   '@After three hours, we <b>eventually</b> found the hotel.|uiteindelijk|eventueel§Valse vriend! eventually betekent uiteindelijk. Eventueel = possibly.|meteen|toevallig',
@@ -2906,7 +2906,7 @@ woordenEN(11,'maatschappij','Maatschappij en politiek',[
   'inequality|ongelijkheid|Income ~ is rising.|⚖️||equality','welfare|welzijn, sociale zekerheid|The ~ state supports people without work.|🤝','immigrant|immigrant|Many ~s came to Britain after the war.|🧳|newcomer|emigrant','policy|beleid|The government changed its ~ on energy.|📑|strategy|',
   'vote|stemmen, stem|Young people should ~ more.|🗳️','legislation|wetgeving|New ~ will protect workers.|📜|laws|','debate|debat, debatteren|The ~ in Parliament lasted hours.|🎙️|discussion|','minority|minderheid|The rights of ~ groups must be protected.|👥||majority',
   'tolerance|verdraagzaamheid|~ is the basis of a free society.|☮️|acceptance|intolerance','privacy|privacy|Social media threaten our ~.|🔒','surveillance|toezicht, bewaking|Cameras increase ~ in public spaces.|📹|monitoring|','sustainable|duurzaam|We need ~ solutions.|🌱|green|unsustainable']);
-PG({id:'W11.idioom',niv:11,dom:'W',sub:'collocaties',naam:'Uitdrukkingen en idioom',opdracht:'Wat betekent de uitdrukking?',
+PG({id:'W11.idioom',optEN:false,niv:11,dom:'W',sub:'collocaties',naam:'Uitdrukkingen en idioom',opdracht:'Wat betekent de uitdrukking?',
   uitleg:'Idiomatische uitdrukkingen kun je niet woord voor woord vertalen. Gebruik de context: wat zou de spreker hier bedoelen? Bekende: [[a piece of cake]] (een fluitje van een cent), [[break the ice]] (het ijs breken), [[under the weather]] (niet lekker), [[once in a blue moon]] (zelden), [[hit the nail on the head]] (de spijker op de kop slaan).'},[
   '@The exam was <b>a piece of cake</b>.|heel makkelijk|heel lekker§Het gaat niet over eten: a piece of cake = heel makkelijk.|een beetje moeilijk|heel kort',
   '@I\'m feeling a bit <b>under the weather</b> today.|niet lekker, een beetje ziek|somber door het slechte weer§Het gaat niet over het weer: je voelt je niet lekker.|erg moe|erg vrolijk',
