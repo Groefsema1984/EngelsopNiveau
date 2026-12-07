@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ea87b5b059';
+const BOUW = '717249229b';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -4088,6 +4088,9 @@ function start(){
   laad();
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   hulpstandToepassen();
+  // Proefversie bekijken (#proef), alleen buiten de echte sites (bijv. een githack-link): een proefleerling op dit
+  // apparaat, er gaat niets naar de server. Op engelsopniveau.nl en op-niveau.nl doet #proef niets.
+  if(location.hash==='#proef'&&!/(^|\.)(engelsopniveau\.nl|engels-op-niveau\.nl|op-niveau\.nl)$/.test(location.hostname)){ S=nieuweStaat(); Object.assign(S,{id:'PROEF-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'PROEF',naam:'Proef',demo:true,demoTot:Date.now()+30*864e5}); bewaar(false); try{ history.replaceState(null,'',location.pathname) }catch(e){} return go('klasKiezen') }
   if(location.hash==='#docent') return go('docentLogin');
   if(gezinOpstart()) return;
   if(location.hash==='#installeren') return go('installeren');

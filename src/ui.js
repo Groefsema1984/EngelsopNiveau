@@ -391,6 +391,9 @@ function start(){
   laad();
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   hulpstandToepassen();
+  // Proefversie bekijken (#proef), alleen buiten de echte sites (bijv. een githack-link): een proefleerling op dit
+  // apparaat, er gaat niets naar de server. Op engelsopniveau.nl en op-niveau.nl doet #proef niets.
+  if(location.hash==='#proef'&&!/(^|\.)(engelsopniveau\.nl|engels-op-niveau\.nl|op-niveau\.nl)$/.test(location.hostname)){ S=nieuweStaat(); Object.assign(S,{id:'PROEF-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'PROEF',naam:'Proef',demo:true,demoTot:Date.now()+30*864e5}); bewaar(false); try{ history.replaceState(null,'',location.pathname) }catch(e){} return go('klasKiezen') }
   if(location.hash==='#docent') return go('docentLogin');
   if(gezinOpstart()) return;
   if(location.hash==='#installeren') return go('installeren');
