@@ -32,6 +32,10 @@ const antwTekst = (ld,v,x=ld.antw?ld.antw(v):'') => String(x);
 // stap in een uitwerking: [tekst, invulwaarde]
 const st = (t,x=null) => [t,x];
 
+// Groep 3 t/m 6 (niveau 1-4) typen nog geen Engels: herkennen, aantikken, slepen en koppelen wel. Zelf Engelse woorden
+// typen komt pas vanaf groep 7 (niveau 5). Reden: in groep 3-6 automatiseren kinderen nog de Nederlandse spelling,
+// en Engelse woordbeelden zelf schrijven zit pas in de kerndoelen voor eind groep 8.
+const geenTypen = ld => !!(ld && ld.niv<=4 && ld.opties);
 // welke vraagvormen kan dit leerdoel op trede 3 (zelf doen)?
 function vormen(ld){
   const v=[];
@@ -39,7 +43,10 @@ function vormen(ld){
   if(ld.antw) v.push('open','open');
   if(ld.sab) v.push('sab'); if(ld.volg) v.push('volgorde'); if(ld.tik) v.push('tik','tik');
   if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
-  return v;
+  let u=geenTypen(ld)?v.filter(x=>x!=='open'):v;
+  // De Saboteur (foute zin zoeken en verbeteren) pas vanaf de brugklas en niet in de dyslexiemodus, als er een andere vorm is
+  if((ld.niv<7||(typeof leesSteun==='function'&&leesSteun()))&&u.some(x=>x!=='sab')) u=u.filter(x=>x!=='sab');
+  return u;
 }
 
 // ---------- tekst vergelijken ----------
@@ -67,6 +74,7 @@ function maakItem(ldId,opt={}){
     else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
+  if(geenTypen(ld)&&(vorm==='open'||vorm==='faded2')) vorm='mc';   // groep 3-6: niet typen
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
   it.vraag = ld.vraag?ld.vraag(v):'';
   it.tekst = ld.tekst?ld.tekst(v):'';
@@ -197,6 +205,8 @@ function nakijk(){
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
+      // dyslexiemodus: bij Lezen en Woordenschat telt een kleine spelfout (één letter) niet mee; bij Spelling en Grammatica wel
+      if(!goed&&!mis&&leesSteun()&&['L','W','K'].includes(it.dom)&&normTekst(it.antw).length>=5&&bijnaGoed(gegeven,it.antw)){ goed=true; fb=''; Q.spelHint=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.` }
       break; }
     case 'mc': case 'faded1': {
       const l=it.vorm==='mc'?it.opties:it.check.opties; const o=l[Q.keuze]; goed=o.goed; gegeven=zonderHtml(o.t);

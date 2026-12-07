@@ -238,6 +238,7 @@ async function sync(){
     if(j.vraagStaat) j=await api('sync2',Object.assign({id:S.id,code:S.code,staat:uit(),events:[]},extra()));
     if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang,school:S.school,eigenNaam:S.eigenNaam}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin||bew.school) Object.assign(S,bew) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
+    if(j.steun&&S&&S.gezin&&typeof steunVanServer==='function') steunVanServer(j.steun);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
     if(j.klasinst) S.klasinst=j.klasinst;
     const klaar=new Set(j.verwerkt||[]); zetOutbox(outbox().filter(e=>!klaar.has(e.eid)));

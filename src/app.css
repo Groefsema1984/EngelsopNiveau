@@ -446,7 +446,7 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .vpheld h1{font:800 clamp(30px,4.6vw,48px)/1.15 var(--kop);letter-spacing:normal;max-width:19ch;margin:6px 0 14px}
 .vpheld p{font-size:17.9px;line-height:1.6;max-width:56ch;margin:0 0 22px}
 .vpheld .heldknoppen{display:flex;gap:11px;flex-wrap:wrap}
-.vpheld .heldknoppen .knop{font-size:16px;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
+.vpheld .heldknoppen .knop{font-size:16px;text-decoration:none;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
 /* de golvende pijl klein rechtsonder, zoals op op-niveau.nl */
 .vpheld.foto::after{inset:auto -20px -30px auto;width:min(38%,420px);height:auto;aspect-ratio:2/1;background:url(huisstijl/logo/golfpijl.svg) right bottom/100% auto no-repeat;opacity:.95}
 /* kop en hero lopen naadloos in elkaar over: zelfde raster en kleurverloop (maten gezet door vpNaad() in voorpagina.js) */
@@ -471,3 +471,21 @@ body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% c
 .og-staaf{width:100%;max-width:420px;height:auto;display:block}
 .og-groei{width:100%;height:auto;display:block;margin-top:6px}
 .og-as{font-size:11px;fill:var(--zacht)}
+
+/* Slimme Start op de voorpagina */
+.vpslim{margin-top:22px;border-left:6px solid #F28C28}
+.vpslimkop{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.vpslimkop h3{margin:2px 0 0}
+.vpslimic{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:14px;background:#FDEBD8;color:#C8651A}
+.vpslim ul{margin:10px 0;padding-left:1.2rem}
+.vpslim li{margin:6px 0}
+.vpslim p{margin:8px 0}
+/* ===== Dyslexiemodus en dyscalculiemodus (hulpstand.js) ===== */
+/* Dyslexiemodus: meer ruimte tussen letters, woorden en regels (onderzoek: ruimte helpt een beetje, een speciaal lettertype niet) */
+body.leessteun .vraag,body.leessteun #qbody,body.leessteun #qbody p,body.leessteun .optie,body.leessteun .stappen li,body.leessteun #qfb{letter-spacing:.05em;word-spacing:.18em;line-height:1.85}
+body.leessteun #qbody{font-size:1.08em}
+.steunkaart .steunblok{margin:10px 0 4px}
+.steunkaart .steunvink{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:1.05em}
+.steunkaart .steunvink input{width:22px;height:22px;accent-color:var(--knop)}
+.steunkaart ul{margin:4px 0 0 30px;padding:0}
+.vpslimey{color:#C8651A}

@@ -3,7 +3,8 @@
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
 // 1) Zelf typen: grammaticavragen met een open plek (___). De mogelijke antwoorden staan erbij als hint, omdat
 //    er buiten de opties soms nog een goed antwoord is (who/that). Spelling telt mee, zoals bij een toets Engels.
-// 2) Zin verbeteren: bij "Welke zin is goed?" ziet de leerling een foute zin en typt hem goed over (vanaf Niveau 3).
+// 2) Zin verbeteren: bij "Welke zin is goed?" ziet de leerling een foute zin en typt hem goed over. Pas vanaf Niveau 7
+//    (brugklas) en niet in de dyslexiemodus: jonge en dyslectische leerlingen onthouden een fout woordbeeld soms juist.
 // 3) Koppelen: valse vrienden, idioom, Brits/Amerikaans en synoniemen/tegenstellingen.
 // Gesprekssituaties (spreken), lezen en luisteren blijven meerkeuze: daar kies je de passende reactie of het antwoord uit een tekst.
 (function(){
@@ -31,7 +32,7 @@
     }
     // 2) zin verbeteren
     const zin=pool.filter(q=>ZIN_VRAAG.test(kaal(q.vraag))&&kaal(q.goed).length<=90&&bijnaZin(q));
-    if(ld.niv>=3&&zin.length>=4&&zin.length>=pool.length/2){
+    if(ld.niv>=7&&zin.length>=4&&zin.length>=pool.length/2){
       ld.verbeter=true; ld.hoofd=true; ld.leesteken=true;
       ld.openOk=v=>ZIN_VRAAG.test(kaal(v.vraag))&&!!bijnaZin(v);
       ld.antw=v=>kaal(v.goed); ld.alt=v=>varianten(kaal(v.goed));
@@ -59,7 +60,7 @@
   // open vorm bij een vraag die er niet geschikt voor is → meerkeuze met hetzelfde zaadje; hint en foute zin in beeld
   const _maakItemVorm=maakItem;
   maakItem=function(id,opt={}){ let it=_maakItemVorm(id,opt); const ld=LD[id];
-    if(ld&&ld.openOk&&(it.vorm==='open'||it.vorm==='faded2')&&!ld.openOk(it.v)) it=_maakItemVorm(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
+    if(ld&&ld.openOk&&(it.vorm==='open'||it.vorm==='faded2')&&(!ld.openOk(it.v)||(ld.verbeter&&typeof leesSteun==='function'&&leesSteun()))) it=_maakItemVorm(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
     if(ld&&ld.typGat&&it.vorm==='open'){ const keus=[kaal(it.v.goed)].concat(it.v.fout.map(f=>kaal(f[0]))).sort((a,b)=>a.localeCompare(b,'en'));
       it.vraag=`Typ het goede antwoord.<br>${String(it.vraag).replace(/^Kies [^<]*<br>/,'')}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
     if(ld&&ld.verbeter&&it.vorm==='open') it.vraag=`Deze zin bevat een fout. Typ de zin goed over.<span class="breedvak"></span><br><i>${E(esc(bijnaZin(it.v)))}</i>`;

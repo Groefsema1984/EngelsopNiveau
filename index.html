@@ -754,7 +754,7 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .vpheld h1{font:800 clamp(30px,4.6vw,48px)/1.15 var(--kop);letter-spacing:normal;max-width:19ch;margin:6px 0 14px}
 .vpheld p{font-size:17.9px;line-height:1.6;max-width:56ch;margin:0 0 22px}
 .vpheld .heldknoppen{display:flex;gap:11px;flex-wrap:wrap}
-.vpheld .heldknoppen .knop{font-size:16px;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
+.vpheld .heldknoppen .knop{font-size:16px;text-decoration:none;padding:12px 20px;min-height:0;width:auto;line-height:1.2;text-transform:none;letter-spacing:normal}
 /* de golvende pijl klein rechtsonder, zoals op op-niveau.nl */
 .vpheld.foto::after{inset:auto -20px -30px auto;width:min(38%,420px);height:auto;aspect-ratio:2/1;background:url(huisstijl/logo/golfpijl.svg) right bottom/100% auto no-repeat;opacity:.95}
 /* kop en hero lopen naadloos in elkaar over: zelfde raster en kleurverloop (maten gezet door vpNaad() in voorpagina.js) */
@@ -779,6 +779,24 @@ body.vpnaad:not(.schoolthema) .vpheld{background-size:44px 44px,44px 44px,100% c
 .og-staaf{width:100%;max-width:420px;height:auto;display:block}
 .og-groei{width:100%;height:auto;display:block;margin-top:6px}
 .og-as{font-size:11px;fill:var(--zacht)}
+
+/* Slimme Start op de voorpagina */
+.vpslim{margin-top:22px;border-left:6px solid #F28C28}
+.vpslimkop{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.vpslimkop h3{margin:2px 0 0}
+.vpslimic{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:14px;background:#FDEBD8;color:#C8651A}
+.vpslim ul{margin:10px 0;padding-left:1.2rem}
+.vpslim li{margin:6px 0}
+.vpslim p{margin:8px 0}
+/* ===== Dyslexiemodus en dyscalculiemodus (hulpstand.js) ===== */
+/* Dyslexiemodus: meer ruimte tussen letters, woorden en regels (onderzoek: ruimte helpt een beetje, een speciaal lettertype niet) */
+body.leessteun .vraag,body.leessteun #qbody,body.leessteun #qbody p,body.leessteun .optie,body.leessteun .stappen li,body.leessteun #qfb{letter-spacing:.05em;word-spacing:.18em;line-height:1.85}
+body.leessteun #qbody{font-size:1.08em}
+.steunkaart .steunblok{margin:10px 0 4px}
+.steunkaart .steunvink{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:1.05em}
+.steunkaart .steunvink input{width:22px;height:22px;accent-color:var(--knop)}
+.steunkaart ul{margin:4px 0 0 30px;padding:0}
+.vpslimey{color:#C8651A}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand als in Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -824,7 +842,7 @@ body[data-scherm=quiz] .topnav .logo .vak{display:none}
 .paginakop.foto::after,.paginakop::after{width:min(38%,320px);background:url(huisstijl/logo/golfpijl.svg) right -12px bottom -18px/100% auto no-repeat}
 .foto .eyebrow,.held .eyebrow,.niveaukop .eyebrow{color:var(--geel)}
 .foto p{color:var(--bannertekst);opacity:1}
-.foto .knop:not(.zacht):not(.rand):not(.filmknop){background:var(--oranje);color:#1B1206}
+.foto .knop:not(.zacht):not(.rand):not(.filmknop):not(.demoknop){background:var(--oranje);color:#1B1206}
 .foto .knop.zacht{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .held h1,.niveaukop h1{text-transform:none;letter-spacing:-.01em}
 .paneel{background:rgba(255,255,255,.08)}
@@ -851,6 +869,10 @@ body.schoolthema .voettekst::before{background:linear-gradient(90deg,var(--p1) 0
 body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
 .knop.filmknop{display:inline-block;text-align:center}
 .niveaukop .niveautitel{color:#fff;font:800 19px/1.5 var(--kop)}
+/* Heldknoppen in de kleuren van de golfpijl: demo turkoois, filmpje paars */
+.knop.demoknop{display:inline-block;text-align:center;background:#22B8A7;border:2px solid #22B8A7;color:#0C1D48}
+.knop.filmknop.paarsknop{background:#7B55D6;border-color:#7B55D6;color:#fff}
+.knop.demoknop:hover,.knop.filmknop.paarsknop:hover{filter:brightness(1.08)}
 
 </style>
 </head>
@@ -861,7 +883,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.c7c44b6235.js"></script>
+<script src="app.ea87b5b059.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
