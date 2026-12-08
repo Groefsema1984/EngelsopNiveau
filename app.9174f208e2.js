@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e4151a2541';
+const BOUW = '9174f208e2';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -4971,6 +4971,8 @@ function opnamesLaden(){
   return OPNAME.laden;
 }
 try{ if(typeof fetch==='function'&&typeof location!=='undefined'&&/^https?:/.test(location.protocol)) setTimeout(opnamesLaden,1500) }catch(e){}
+// testlink via raw.githack.com: die stuurt mp3's door naar een ander adres; daar haalt de app ze dan van jsDelivr (zelfde commit)
+const OPNAME_MAP=(()=>{ try{ const m=location.hostname==='raw.githack.com'&&location.pathname.match(/^\/([^/]+)\/([^/]+)\/([^/]+)\//); if(m) return `https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/stem/en/` }catch(e){} return 'stem/en/' })();
 const heeftOpname=z=>!!(OPNAME.lijst&&OPNAME.lijst.has(zinSleutel(z)));
 // iPhone/iPad: geluid mag pas na een tik. Tijdens de tik zelf het audio-element even laten spelen (stil), dan mag het daarna ook.
 function ontgrendelAudio(){
@@ -4982,7 +4984,7 @@ function speelOpname(z){
     let af=false; const k=x=>{ if(af) return; af=true; OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
     try{ const a=OPNAME.el||(OPNAME.el=new Audio()); STEM.audio=a;
       a.onended=()=>k(true); a.onerror=()=>k(false);
-      a.src='stem/en/'+zinSleutel(z)+'.mp3';
+      a.src=OPNAME_MAP+zinSleutel(z)+'.mp3';
       const r=leesLangzaam()?.85:1; try{ a.preservesPitch=true; a.defaultPlaybackRate=r; a.playbackRate=r }catch(e){}
       const p=a.play(); if(p&&p.catch) p.catch(()=>k(false));
     }catch(e){ k(false) }
