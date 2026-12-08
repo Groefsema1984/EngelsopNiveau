@@ -1,22 +1,23 @@
-// Engels op Niveau © 2026 Op Niveau. Neemt alle Engelse zinnen op met de stem Aoede (Google Chirp 3 HD, Brits Engels).
+// Engels op Niveau © 2026 Op Niveau. Neemt alle zinnen op met de stem Aoede (Google Chirp 3 HD): --taal=en (Brits Engels, standaard) of --taal=nl.
 // Leest tools/stem/zinnen.json (maak die eerst met tools/stem/verzamel.js) en maakt alleen zinnen die nog geen opname hebben.
 // Schrijft stem/en/<sleutel>.mp3 en stem/en/index.json (de lijst die de app gebruikt). Opnames die niet meer nodig zijn, gaan weg.
 // Sleutel: omgevingsvariabele GOOGLE_TTS_KEY (staat als geheim in GitHub, nooit in de code).
 // Gebruik: GOOGLE_TTS_KEY=... node tools/stem/maak.mjs [--max=50]   (--max: alleen de eerste zoveel nieuwe zinnen, om te proberen)
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const HIER = path.dirname(fileURLToPath(import.meta.url)), MAP = path.join(HIER, '..', '..', 'stem', 'en');
-const STEM = 'en-GB-Chirp3-HD-Aoede', SLEUTEL = process.env.GOOGLE_TTS_KEY;
+const TAAL = (process.argv.find(a => a.startsWith('--taal=')) || '--taal=en').slice(7);
+const HIER = path.dirname(fileURLToPath(import.meta.url)), MAP = path.join(HIER, '..', '..', 'stem', TAAL);
+const STEM = TAAL === 'nl' ? 'nl-NL-Chirp3-HD-Aoede' : 'en-GB-Chirp3-HD-Aoede', SLEUTEL = process.env.GOOGLE_TTS_KEY;
 const MAX = Number((process.argv.find(a => a.startsWith('--max=')) || '').slice(6)) || Infinity;
 // groep 3-4 (niveau 1-2) het rustigst, groep 5-6 iets rustiger, daarna bijna gewoon tempo
-const tempo = niv => niv <= 2 ? 0.8 : niv <= 4 ? 0.88 : 0.95;
+const tempo = niv => TAAL === 'nl' ? (niv <= 4 ? 0.9 : 1) : niv <= 2 ? 0.8 : niv <= 4 ? 0.88 : 0.95;
 if (!SLEUTEL) { console.error('GOOGLE_TTS_KEY ontbreekt'); process.exit(1); }
-const zinnen = JSON.parse(fs.readFileSync(path.join(HIER, 'zinnen.json'), 'utf8'));
+const zinnen = JSON.parse(fs.readFileSync(path.join(HIER, TAAL === 'nl' ? 'zinnen-nl.json' : 'zinnen.json'), 'utf8'));
 fs.mkdirSync(MAP, { recursive: true });
 const bestand = k => path.join(MAP, k + '.mp3');
 const nieuw = zinnen.filter(z => !fs.existsSync(bestand(z.k))).slice(0, MAX);
 let tekens = 0, fout = 0, metTempo = true;
 async function neemOp(z) {
-  const body = { input: { text: z.t }, voice: { languageCode: 'en-GB', name: STEM }, audioConfig: { audioEncoding: 'MP3', sampleRateHertz: 24000 } };
+  const body = { input: { text: z.t }, voice: { languageCode: TAAL === 'nl' ? 'nl-NL' : 'en-GB', name: STEM }, audioConfig: { audioEncoding: 'MP3', sampleRateHertz: 24000 } };
   if (metTempo) body.audioConfig.speakingRate = tempo(z.niv);
   for (let poging = 1; poging <= 5; poging++) {
     const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': SLEUTEL }, body: JSON.stringify(body) });

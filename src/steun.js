@@ -53,12 +53,13 @@ function voorleesStukken(el,dom){
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen').forEach(x=>x.remove());
   if(dom==='L') kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
+  kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(' '));   // losse woorden van één zin: met spaties
   kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.?!]?$/,'. '); if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
   const stukken=[]; const w=document.createTreeWalker(kloon,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode; const taal=(n.parentElement&&n.parentElement.closest('[lang]')&&n.parentElement.closest('[lang]').getAttribute('lang')==='en')?'en':'nl';
-    const t=n.nodeValue.replace(/…+|_{2,}/g,taal==='en'?' blank ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
+    const t=n.nodeValue.replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|_{2,}/g,taal==='en'?' blank ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
     const l=stukken[stukken.length-1]; if(l&&l.taal===taal) l.t+=t; else stukken.push({taal,t}) }
   return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
 }
@@ -72,11 +73,11 @@ function voorlezen(){
   const st=voorleesStukken(); if(!st.length) return;
   ontgrendelAudio(); speelStukken(st);
 }
-// ----- opgenomen Engelse stem: Google Chirp 3 HD, stem Aoede (Brits Engels) -----
-// Elke Engelse zin uit de opgaven is vooraf opgenomen als stem/en/<sleutel>.mp3 (tools/stem/). De sleutel komt uit de zin zelf.
-// Zinnen zonder opname en alle Nederlandse uitleg leest het apparaat voor, zoals eerst. Zonder internet ook.
+// ----- opgenomen stem: Google Chirp 3 HD, stem Aoede (Brits Engels en Nederlands) -----
+// Elke zin uit de opgaven is vooraf opgenomen als stem/en/<sleutel>.mp3 of stem/nl/<sleutel>.mp3 (tools/stem/). De sleutel komt uit de zin zelf.
+// Zinnen zonder opname leest het apparaat voor, zoals eerst. Zonder internet ook.
 // Groep 3 t/m 6 (niveau 1-4) is rustiger opgenomen. Er gaat niets naar een server: de app haalt alleen vaste geluidsbestanden op.
-const OPNAME={lijst:null,laden:null,el:null,beurt:0,klaar:null};
+const OPNAME={lijst:null,laden:null,el:null,beurt:0,klaar:null};   // lijst: {en:Set, nl:Set}
 function zinSleutel(z){
   z=String(z).replace(/\s+/g,' ').trim(); let a=0xdeadbeef,b=0x41c6ce57;
   for(let i=0;i<z.length;i++){ const c=z.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677) }
@@ -85,24 +86,25 @@ function zinSleutel(z){
 }
 function opnamesLaden(){
   if(OPNAME.laden) return OPNAME.laden;
-  OPNAME.laden=fetch('stem/en/index.json').then(r=>r.ok?r.json():null).then(j=>{ OPNAME.lijst=new Set(j&&Array.isArray(j.k)?j.k:[]) }).catch(()=>{ OPNAME.lijst=new Set(); OPNAME.laden=null });
+  const een=t=>fetch('stem/'+t+'/index.json').then(r=>r.ok?r.json():null).then(j=>new Set(j&&Array.isArray(j.k)?j.k:[])).catch(()=>null);
+  OPNAME.laden=Promise.all([een('en'),een('nl')]).then(([en,nl])=>{ OPNAME.lijst={en:en||new Set(),nl:nl||new Set()}; if(!en||!nl) OPNAME.laden=null });
   return OPNAME.laden;
 }
 try{ if(typeof fetch==='function'&&typeof location!=='undefined'&&/^https?:/.test(location.protocol)) setTimeout(opnamesLaden,1500) }catch(e){}
 // testlink via raw.githack.com: die stuurt mp3's door naar een ander adres; daar haalt de app ze dan van jsDelivr (zelfde commit)
-const OPNAME_MAP=(()=>{ try{ const m=location.hostname==='raw.githack.com'&&location.pathname.match(/^\/([^/]+)\/([^/]+)\/([^/]+)\//); if(m) return `https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/stem/en/` }catch(e){} return 'stem/en/' })();
-const heeftOpname=z=>!!(OPNAME.lijst&&OPNAME.lijst.has(zinSleutel(z)));
+const OPNAME_MAP=(()=>{ try{ const m=location.hostname==='raw.githack.com'&&location.pathname.match(/^\/([^/]+)\/([^/]+)\/([^/]+)\//); if(m) return `https://cdn.jsdelivr.net/gh/${m[1]}/${m[2]}@${m[3]}/stem/` }catch(e){} return 'stem/' })();
+const heeftOpname=(z,taal='en')=>!!(OPNAME.lijst&&OPNAME.lijst[taal]&&OPNAME.lijst[taal].has(zinSleutel(z)));
 // iPhone/iPad: geluid mag pas na een tik. Tijdens de tik zelf het audio-element even laten spelen (stil), dan mag het daarna ook.
 function ontgrendelAudio(){
   try{ if(OPNAME.el||typeof Audio==='undefined') return; const a=new Audio(); OPNAME.el=a;
     a.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA'; const p=a.play(); if(p&&p.catch) p.catch(()=>{}) }catch(e){}
 }
-function speelOpname(z){
+function speelOpname(z,taal='en'){
   return new Promise(klaar=>{
     let af=false; const k=x=>{ if(af) return; af=true; OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
     try{ const a=OPNAME.el||(OPNAME.el=new Audio()); STEM.audio=a;
       a.onended=()=>k(true); a.onerror=()=>k(false);
-      a.src=OPNAME_MAP+zinSleutel(z)+'.mp3';
+      a.src=OPNAME_MAP+taal+'/'+zinSleutel(z)+'.mp3';
       const r=leesLangzaam()?.85:1; try{ a.preservesPitch=true; a.defaultPlaybackRate=r; a.playbackRate=r }catch(e){}
       const p=a.play(); if(p&&p.catch) p.catch(()=>k(false));
     }catch(e){ k(false) }
@@ -122,11 +124,11 @@ function speelStukken(stukken,tempo){
   const beurt=++OPNAME.beurt; STEM.bezig=true;
   opnamesLaden().then(async()=>{
     if(beurt!==OPNAME.beurt) return;
-    if(!stukken.some(x=>x.taal==='en'&&zinnen(x.t).some(heeftOpname))){ STEM.bezig=false; return apparaatStukken(stukken,tempo) }
+    if(!stukken.some(x=>zinnen(x.t).some(z=>heeftOpname(z,x.taal)))){ STEM.bezig=false; return apparaatStukken(stukken,tempo) }
     const r=tempo||leesTempo(); await stemmenKlaar(); try{ speechSynthesis.cancel() }catch(e){}
     for(const x of stukken) for(const z of zinnen(x.t)){
       if(beurt!==OPNAME.beurt) return;
-      if(x.taal==='en'&&heeftOpname(z)&&await speelOpname(z)) continue;
+      if(heeftOpname(z,x.taal)&&await speelOpname(z,x.taal)) continue;
       if(beurt!==OPNAME.beurt) return;
       await zegApparaat(z,x.taal,r);
     }
