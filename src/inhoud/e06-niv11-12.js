@@ -170,7 +170,7 @@ PG({id:'W12.nuance',niv:12,dom:'W',sub:'betekenis',naam:'Nuance en precieze woor
   '@Are you ___ that I\'m lying?|implying|inferring§Infer = afleiden (de luisteraar). Suggereren = imply.|insisting§Insisting = aandringen.',
   '@From his silence, I ___ that he was upset.|inferred|implied§Imply = suggereren (de spreker). Afleiden = infer.|referred§Refer = verwijzen.',
   '@A judge must be ___: she should not favour either side.|disinterested|uninterested§Uninterested = niet geïnteresseerd. Onpartijdig = disinterested.|interesting§Dat past niet.',
-  '@I can\'t work with these ___ interruptions!|continual|continuous§Continuous = zonder onderbreking. Steeds weer = continual.|continuing§Dat is minder precies.',
+  '@I can\'t work with these ___ interruptions!|continual|continuous§Continuous = zonder onderbreking. Steeds weer = continual.|continuation§Dat is een zelfstandig naamwoord, geen bijvoeglijk naamwoord.',
   '@It\'s not about the money; it\'s a matter of ___.|principle|principal§Principal = voornaamste of directeur. Principe = principle.|principality§Principality = vorstendom.',
   '@The ___ reason for the delay was a lack of staff.|principal|principle§Principle = principe. Voornaamste = principal.|primal§Primal = oer-, primitief.']);
 
