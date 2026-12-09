@@ -82,7 +82,7 @@ function woordenEN(niv,thema,naam,regels){
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort: leer het woordbeeld.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
-    vraag:v=>`Hoe zeg je <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
+    vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     antw:v=>v.e.w, alt:v=>ookGoed(v.e),
     fouten:v=>v.f.map(x=>[x,`${x} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord']),
