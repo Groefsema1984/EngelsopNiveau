@@ -12,9 +12,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await c.route(/script\.google\.com/,async r=>{ if(!serverAan) return r.abort(); const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   await c.route(/unsplash/,r=>r.abort());
   await p.goto(APP); await p.waitForTimeout(400);
-  ok(await p.locator('text=Bekijk hoe het werkt').count()===0,'nog geen demofilmknop zolang er geen filmpje is');
+  // Engels heeft nog geen eigen filmpje: zodra VP.film er is, hier weer controleren dat het op de voorpagina staat.
   // contact via de voettekst
-  await p.click('footer >> text=Contact'); await p.waitForTimeout(300);
+  ok(await p.locator('footer a[href="https://op-niveau.nl/contact.html"]').count()===1,'Contact in de voettekst gaat naar op-niveau.nl');
+  await p.evaluate(()=>go('contact')); await p.waitForTimeout(300);
   ok(await p.locator('#contactForm').count()===1,'contactformulier via de voettekst');
   await p.click('#cKnop'); ok(await p.locator('#contactForm').count()===1&&!bladen.Contact,'leeg formulier wordt niet verstuurd');
   await p.selectOption('#cRol','ouder'); await p.fill('#cNaam','Petra de Vries'); await p.fill('#cMail','petra@voorbeeld.nl'); await p.fill('#cOnderwerp','Aanmelden');

@@ -1,6 +1,6 @@
 # Dekking: ERK, kerndoelen en eindtermen Engels
 
-Automatisch gemaakt met `node tools/dekking.js`. **329 leerdoelen**, 49 leesteksten. Lezen en Grammatica en schrijven beginnen op niveau 3.
+Automatisch gemaakt met `node tools/dekking.js`. **387 leerdoelen**, 65 leesteksten. Lezen en Grammatica en schrijven beginnen op niveau 3.
 
 ## Leerdoelen per niveau en domein
 
@@ -8,12 +8,12 @@ Automatisch gemaakt met `node tools/dekking.js`. **329 leerdoelen**, 49 leesteks
 |---|---|---|---|---|---|---|---|
 | 1 | pre-A1 | 3 | 6 | 0 | 0 | 3 | 12 |
 | 2 | pre-A1 | 3 | 8 | 0 | 0 | 3 | 14 |
-| 3 | A1− | 3 | 6 | 3 | 6 | 3 | 21 |
-| 4 | A1− | 3 | 9 | 5 | 8 | 3 | 28 |
-| 5 | A1 | 3 | 10 | 5 | 8 | 4 | 30 |
-| 6 | A1 | 3 | 11 | 6 | 9 | 4 | 33 |
-| 7 | A1+ | 3 | 13 | 6 | 7 | 4 | 33 |
-| 8 | A2− | 3 | 13 | 6 | 8 | 4 | 34 |
+| 3 | A1− | 3 | 12 | 3 | 6 | 3 | 27 |
+| 4 | A1− | 3 | 18 | 5 | 8 | 3 | 37 |
+| 5 | A1 | 3 | 20 | 6 | 8 | 4 | 41 |
+| 6 | A1 | 3 | 21 | 6 | 9 | 4 | 43 |
+| 7 | A1+ | 3 | 23 | 6 | 7 | 4 | 43 |
+| 8 | A2− | 3 | 25 | 6 | 8 | 4 | 46 |
 | 9 | A2 | 3 | 13 | 5 | 7 | 4 | 32 |
 | 10 | B1 | 3 | 13 | 5 | 7 | 4 | 32 |
 | 11 | B2 | 3 | 10 | 6 | 7 | 4 | 30 |
@@ -30,10 +30,10 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Luisteren: Verhalen en dialogen | ERK luisteren: gesprekken, verhalen, interviews (eindterm luistervaardigheid) | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Luisteren: Informatie zoeken | ERK luisteren: informatie uit berichten en media |  | 1 | 1 | – | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Luisteren: Bedoeling en toon | ERK luisteren: bedoeling, houding en toon (eindtermen havo/vwo) |  |  |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| Woorden: Woordbetekenis | ERK bereik woordenschat (kerndoel po: woorden herkennen) | 3 | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 3 |
-| Woorden: Zelf het Engelse woord | ERK productieve woordenschat |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2 |
-| Woorden: Woord in de zin | Woordenschat in context | 3 | 4 |  | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2 |
-| Woorden: Synoniemen en tegenstellingen | Woordenschat: synoniemen en tegenstellingen |  |  |  |  | 1 | 2 | 3 | 3 | 3 | 3 | 2 | 2 |
+| Woorden: Woordbetekenis | ERK bereik woordenschat (kerndoel po: woorden herkennen) | 3 | 4 | 6 | 6 | 6 | 6 | 6 | 6 | 3 | 3 | 2 | 3 |
+| Woorden: Zelf het Engelse woord | ERK productieve woordenschat |  |  | 6 | 6 | 6 | 6 | 6 | 6 | 3 | 3 | 2 | 2 |
+| Woorden: Woord in de zin | Woordenschat in context | 3 | 4 |  | 6 | 6 | 6 | 6 | 6 | 3 | 3 | 2 | 2 |
+| Woorden: Synoniemen en tegenstellingen | Woordenschat: synoniemen en tegenstellingen |  |  |  |  | 2 | 3 | 4 | 6 | 3 | 3 | 2 | 2 |
 | Woorden: Vaste combinaties en idioom | Woordenschat: vaste combinaties, phrasal verbs, idioom, register |  |  |  |  |  |  |  | 1 | – | 1 | 1 | 1 |
 | Woorden: Valse vrienden | Woordenschat: valse vrienden |  |  |  |  |  |  | 1 | – | 1 | – | 1 |  |
 | Lezen: Woorden en zinnen lezen | ERK lezen: woorden en korte zinnen |  |  | 1 |  |  |  |  |  |  |  |  |  |
@@ -42,7 +42,7 @@ Aantal leerdoelen per onderdeel en niveau. **–** = geen leerdoel, terwijl het 
 | Lezen: Hoofdgedachte en opbouw | Eindterm leesvaardigheid: hoofdgedachte, functie van tekstdelen |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Signaalwoorden en verwijzingen | Eindterm leesvaardigheid: verbanden, signaalwoorden |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | Lezen: Doel, mening en argumenten | Eindterm leesvaardigheid: doel, mening, argumentatie, toon |  |  |  | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| Lezen: Fictie en literatuur | Literatuur en fictie (eindterm havo/vwo, SE) |  |  |  |  |  | 1 | 1 | 1 | – | – | 1 | 1 |
+| Lezen: Fictie en literatuur | Literatuur en fictie (eindterm havo/vwo, SE) |  |  |  |  | 1 | 1 | 1 | 1 | – | – | 1 | 1 |
 | Grammatica: Werkwoordstijden | ERK schrijven: grammaticale correctheid (tijden) |  |  | 2 | 3 | 4 | 3 | 3 | 3 | 4 | 3 | 2 | 2 |
 | Grammatica: Zinsbouw en vragen | ERK schrijven: zinsbouw en vragen |  |  | 1 | 2 | 2 | 2 | 2 | 1 | 2 | 2 | 3 | 2 |
 | Grammatica: Lidwoorden, meervoud en voornaamwoorden | ERK schrijven: lidwoorden, meervoud, voornaamwoorden |  |  | 2 | 1 | – | 1 | – | 1 | – | – |  |  |
@@ -137,6 +137,12 @@ Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Dagen en weer: zeg het in het Engels _(Zelf het Engelse woord)_
 - Sport en spel: wat betekent het? _(Woordbetekenis)_
 - Sport en spel: zeg het in het Engels _(Zelf het Engelse woord)_
+- De maanden van het jaar: wat betekent het? _(Woordbetekenis)_
+- De maanden van het jaar: zeg het in het Engels _(Zelf het Engelse woord)_
+- Mijn hoofd en lijf: wat betekent het? _(Woordbetekenis)_
+- Mijn hoofd en lijf: zeg het in het Engels _(Zelf het Engelse woord)_
+- Speelgoed en buiten spelen: wat betekent het? _(Woordbetekenis)_
+- Speelgoed en buiten spelen: zeg het in het Engels _(Zelf het Engelse woord)_
 
 **Lezen**
 
@@ -178,6 +184,15 @@ Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Vrije tijd: wat betekent het? _(Woordbetekenis)_
 - Vrije tijd: zeg het in het Engels _(Zelf het Engelse woord)_
 - Vrije tijd: het goede woord in de zin _(Woord in de zin)_
+- Getallen tot honderd: wat betekent het? _(Woordbetekenis)_
+- Getallen tot honderd: zeg het in het Engels _(Zelf het Engelse woord)_
+- Getallen tot honderd: het goede woord in de zin _(Woord in de zin)_
+- Vervoer: wat betekent het? _(Woordbetekenis)_
+- Vervoer: zeg het in het Engels _(Zelf het Engelse woord)_
+- Vervoer: het goede woord in de zin _(Woord in de zin)_
+- In de dierentuin: wat betekent het? _(Woordbetekenis)_
+- In de dierentuin: zeg het in het Engels _(Zelf het Engelse woord)_
+- In de dierentuin: het goede woord in de zin _(Woord in de zin)_
 
 **Lezen**
 
@@ -224,6 +239,16 @@ Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Gezondheid en lichaam: wat betekent het? _(Woordbetekenis)_
 - Gezondheid en lichaam: zeg het in het Engels _(Zelf het Engelse woord)_
 - Gezondheid en lichaam: het goede woord in de zin _(Woord in de zin)_
+- Feest vieren: wat betekent het? _(Woordbetekenis)_
+- Feest vieren: zeg het in het Engels _(Zelf het Engelse woord)_
+- Feest vieren: het goede woord in de zin _(Woord in de zin)_
+- In de winkel: wat betekent het? _(Woordbetekenis)_
+- In de winkel: zeg het in het Engels _(Zelf het Engelse woord)_
+- In de winkel: het goede woord in de zin _(Woord in de zin)_
+- Hoe is iemand?: wat betekent het? _(Woordbetekenis)_
+- Hoe is iemand?: zeg het in het Engels _(Zelf het Engelse woord)_
+- Hoe is iemand?: het goede woord in de zin _(Woord in de zin)_
+- Hoe is iemand?: hetzelfde of het tegenovergestelde _(Synoniemen en tegenstellingen)_
 
 **Lezen**
 
@@ -232,6 +257,7 @@ Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Onderwerp, hoofdgedachte en opbouw _(Hoofdgedachte en opbouw)_
 - Signaalwoorden en verwijswoorden _(Signaalwoorden en verwijzingen)_
 - Doel, mening en argumenten _(Doel, mening en argumenten)_
+- Verhalen, gedichten en literatuur _(Fictie en literatuur)_
 
 **Grammatica en schrijven**
 
@@ -272,6 +298,16 @@ Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Telefoon, internet en media: wat betekent het? _(Woordbetekenis)_
 - Telefoon, internet en media: zeg het in het Engels _(Zelf het Engelse woord)_
 - Telefoon, internet en media: het goede woord in de zin _(Woord in de zin)_
+- Wonen en klusjes: wat betekent het? _(Woordbetekenis)_
+- Wonen en klusjes: zeg het in het Engels _(Zelf het Engelse woord)_
+- Wonen en klusjes: het goede woord in de zin _(Woord in de zin)_
+- Wonen en klusjes: hetzelfde of het tegenovergestelde _(Synoniemen en tegenstellingen)_
+- Seizoenen en weerbericht: wat betekent het? _(Woordbetekenis)_
+- Seizoenen en weerbericht: zeg het in het Engels _(Zelf het Engelse woord)_
+- Seizoenen en weerbericht: het goede woord in de zin _(Woord in de zin)_
+- Vrienden en ruzie: wat betekent het? _(Woordbetekenis)_
+- Vrienden en ruzie: zeg het in het Engels _(Zelf het Engelse woord)_
+- Vrienden en ruzie: het goede woord in de zin _(Woord in de zin)_
 
 **Lezen**
 
@@ -299,7 +335,7 @@ Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Op vakantie: kaartjes, hotel en hulp vragen _(Gesprekken in situaties)_
 - Je mening geven en reageren _(Reageren in een gesprek)_
 - Een korte presentatie houden _(Spreken en presenteren)_
-- Brits en Amerikaans Engels _(Taal en cultuur)_
+- Brits- en Amerikaans-Engels _(Taal en cultuur)_
 
 ## Niveau 7 · A1+ · Brugklas
 
@@ -324,6 +360,16 @@ Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Sport en wedstrijden: het goede woord in de zin _(Woord in de zin)_
 - Sport en wedstrijden: hetzelfde of het tegenovergestelde _(Synoniemen en tegenstellingen)_
 - Valse vrienden: lijkt Nederlands, betekent iets anders _(Valse vrienden)_
+- Stad en platteland: wat betekent het? _(Woordbetekenis)_
+- Stad en platteland: zeg het in het Engels _(Zelf het Engelse woord)_
+- Stad en platteland: het goede woord in de zin _(Woord in de zin)_
+- Kleding en uiterlijk: wat betekent het? _(Woordbetekenis)_
+- Kleding en uiterlijk: zeg het in het Engels _(Zelf het Engelse woord)_
+- Kleding en uiterlijk: het goede woord in de zin _(Woord in de zin)_
+- Kleding en uiterlijk: hetzelfde of het tegenovergestelde _(Synoniemen en tegenstellingen)_
+- Wilde dieren en natuur: wat betekent het? _(Woordbetekenis)_
+- Wilde dieren en natuur: zeg het in het Engels _(Zelf het Engelse woord)_
+- Wilde dieren en natuur: het goede woord in de zin _(Woord in de zin)_
 
 **Lezen**
 
@@ -374,6 +420,18 @@ Aantal gaten: 19. Een gat hoeft geen probleem te zijn: veel onderdelen komen ter
 - Gezond leven: het goede woord in de zin _(Woord in de zin)_
 - Gezond leven: hetzelfde of het tegenovergestelde _(Synoniemen en tegenstellingen)_
 - make of do? take, have en catch _(Vaste combinaties en idioom)_
+- Geld en zakgeld: wat betekent het? _(Woordbetekenis)_
+- Geld en zakgeld: zeg het in het Engels _(Zelf het Engelse woord)_
+- Geld en zakgeld: het goede woord in de zin _(Woord in de zin)_
+- Geld en zakgeld: hetzelfde of het tegenovergestelde _(Synoniemen en tegenstellingen)_
+- Praten en overleggen: wat betekent het? _(Woordbetekenis)_
+- Praten en overleggen: zeg het in het Engels _(Zelf het Engelse woord)_
+- Praten en overleggen: het goede woord in de zin _(Woord in de zin)_
+- Praten en overleggen: hetzelfde of het tegenovergestelde _(Synoniemen en tegenstellingen)_
+- Avontuur en spanning: wat betekent het? _(Woordbetekenis)_
+- Avontuur en spanning: zeg het in het Engels _(Zelf het Engelse woord)_
+- Avontuur en spanning: het goede woord in de zin _(Woord in de zin)_
+- Avontuur en spanning: hetzelfde of het tegenovergestelde _(Synoniemen en tegenstellingen)_
 
 **Lezen**
 

@@ -45,7 +45,7 @@ function verwerk(it,res){
   else if(res.zeker===false) w=res.goed?GEWICHT.t3gg:GEWICHT.t3gf;
   else w=res.goed?GEWICHT.t3zg:GEWICHT.t3zf;
   if(it.trede===1&&!res.goed) w=0;                 // checkvraag fout: geen straf, wel extra uitleg
-  if(res.goed&&it.vorm==='mc'&&it.trede===3&&ld.antw) w*=MC_FACTOR;   // er bestaat ook een open vorm: meerkeuze telt minder   // gokkans
+  if(res.goed&&it.vorm==='mc'&&it.trede===3&&ld.antw&&!geenTypen(ld)) w*=MC_FACTOR;   // er bestaat ook een open vorm: meerkeuze telt minder   // gokkans
   if(x.n===0&&x.og===undefined) x.og=0;
   if(res.goed&&!res.metHint&&it.trede===3&&['open','sab','tik','volgorde'].includes(it.vorm)) x.og=(x.og||0)+1;
   x.b = rondaf(x.b + w*((res.goed?100:0)-x.b),1);

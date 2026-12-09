@@ -22,6 +22,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url);
+  // losse pagina's, zoals de zoekpagina's (/spelling-oefenen/), gewoon van het netwerk: alleen de app zelf hoort als ./index.html in de cache
+  if (r.mode === 'navigate' && url.origin === location.origin && !/^\/(index\.html)?$/.test(url.pathname)) return;
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
   if (r.mode === 'navigate' || (url.origin === location.origin)) {
     const sleutel = r.mode === 'navigate' ? './index.html' : r;

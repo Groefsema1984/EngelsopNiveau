@@ -49,7 +49,11 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/afwisseltest.js
+          node tools/steuntest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js
           node tools/voorpaginatest.js
+          node tools/terugtest.js
+          node tools/winkelapptest.js
+          node tools/typentest.js

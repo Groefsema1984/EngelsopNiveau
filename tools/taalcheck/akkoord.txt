@@ -27,7 +27,9 @@ BETEKENT_HEEFT | was built | In 1889: verleden tijd, was built.
 BETEKENT_HEEFT | was built | Lijdende vorm: onderwerp + be + voltooid deelwoord: The bridge + was built + in 1890. In een beleefde, ingesloten vraag staat de gewone woordvolgorde: Could you
 BETEKENT_HEEFT | wordt past | Present perfect wordt past perfect.
 BE_PART_AGREEMENT_2 | eat | Have you ever eat sushi?
+COMMA_COMPOUND_SENTENCE_2 |  and | 2The good news first: the game looks fantastic. The planets are colourful and the music is exciting. The missions are varied, too: one moment you are racing thr
 COMMA_COMPOUND_SENTENCE_2 |  and | I watched "The Lost City" last weekend. In my opinion, it is one of the best adventure films of the year. The story is exciting and the actors are really funny.
+COMMA_COMPOUND_SENTENCE_2 |  and | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 CONDITIONAL_CLAUSE | will rain | If it will rain, we will stay at home.
 CONDITIONAL_CLAUSE | would have | If I would have more time, I would learn Spanish.
 DE_THE | de | Ontkennen in de present simple: I / you / we / they don't + werkwoord, he / she / it doesn't + werkwoord. Na doesn't komt het werkwoord zonder -s: She doesn't l
@@ -38,17 +40,24 @@ DE_WKW3EP | de past | Past continuous (was / were + -ing): iets was bezig in het
 DID_BASEFORM | likes | Ontkennen in de present simple: I / you / we / they don't + werkwoord, he / she / it doesn't + werkwoord. Na doesn't komt het werkwoord zonder -s: She doesn't l
 DID_PAST | saw | Did you saw the match?
 DT_DT | an a | He started an a… as an electrician.
+DT_DT | the a | Our old toys are in the a….
+DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 EE | ee | Het is green. De lange ie-klank schrijf je hier als ee.
 EEN_PAAR_DOET | Een paar woorden zijn | Meestal zet je -s achter het woord: cat → cats. Na s, sh, ch, x: -es (box → boxes). Medeklinker + y wordt -ies (baby → babies). Een paar woorden zijn anders: ch
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
+EN_A_VS_AN | A | A s… has no legs.
+EN_A_VS_AN | A | A s… lives in the sea.
 EN_A_VS_AN | a | 2I have a orange cat.
+EN_A_VS_AN | a | Can you keep a s…?
 EN_A_VS_AN | a | Don't look at a s… before bed.
 EN_A_VS_AN | a | I ate too much cake. Now I have a s….
 EN_A_VS_AN | a | I sent you a m….
 EN_A_VS_AN | a | Kies a of an.
+EN_A_VS_AN | a | My uncle rides a m….
 EN_A_VS_AN | a | Na a of an komt één ding, geen meervoud.
 EN_A_VS_AN | a | Speel "I spy" met a en an: I spy an apple, a cup…
+EN_A_VS_AN | a | The shoes were broken, so I asked for a r….
 EN_A_VS_AN | an | Na a of an komt één ding, geen meervoud.
 EN_A_VS_AN | an | a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
 EN_A_VS_AN | an | a, an en the. a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
@@ -58,17 +67,22 @@ HAVE_PART_AGREEMENT | flew | He has never flew in a plane.
 HAVE_PART_AGREEMENT | knew | Had I knew about the problem, I would have helped.
 HAVE_PART_AGREEMENT | went | She has went home.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 HE_VERB_AGR | do | She don't like fish.
 HE_VERB_AGR | have | She have a red bike.
 IETS_KLEINS | closes | Gewoon -s: closes.
 IETS_KLEINS | uniforms | Je vriend zegt: I think school uniforms are a great idea. Je bent het niet met hem eens en geeft een reden.
 IS_VBZ | is has | Bezit is has got.
+I_A | a | I a… with you. It's a great idea.
+I_IF | I | I a… with you. It's a great idea.
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je uitleg in het Nederlands, met de regel en een voorbeeld erbij. Daarna komt meteen een vergelijkbare opgave.
 MD_BASEFORM | stopped | 3If the work would stopped at six, we could have slept.
 MD_BASEFORM | swims | She can swims very well.
 MD_BASEFORM | swims | can = kan / kunnen, can't (cannot) = kan niet. Na can komt het hele werkwoord, zonder to en zonder -s: She can swim (niet: can swims, can to swim).
+MORFOLOGIK_RULE_EN_GB | Starfall | 4Overall, Starfall is a lot of fun, especially if you like space and puzzles. I give it four stars out of five.
+MORFOLOGIK_RULE_EN_GB | Starfall | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 MORFOLOGIK_RULE_EN_GB | Wonderlab | Don't miss: the Space Zone, where you can see a real rocket, and Wonderlab, our interactive gallery for children aged 7 to 14 (tickets £10). Café on the ground 
 MORFOLOGIK_RULE_EN_GB | Wonderlab | Opening hours: daily 10.00 – 18.00 (closed 24–26 December). Entry is free, but some special exhibitions cost £12.,Don't miss: the Space Zone, where you can see 
 MORFOLOGIK_RULE_EN_GB | buyed | She buyed a new bag.
@@ -90,6 +104,8 @@ MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
+MORFOLOGIK_RULE_NL_NL | Starfall | Review: Starfall (video game)
+MORFOLOGIK_RULE_NL_NL | Starfall | Wat is de opdracht van de speler in Starfall?
 MORFOLOGIK_RULE_NL_NL | Thx | Dit antwoord is nog niet goed genoeg. Te informeel (Hi, Thx, I'm) en te weinig informatie.
 MORFOLOGIK_RULE_NL_NL | Wed-nes-day | Het is Wednesday. Je hoort de d niet, maar schrijft hem wel: Wed-nes-day.
 MORFOLOGIK_RULE_NL_NL | Wed-nes-day | Het is Wednesday. Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.
@@ -104,6 +120,7 @@ MORFOLOGIK_RULE_NL_NL | childs | Kies uit: childes · children · childs
 MORFOLOGIK_RULE_NL_NL | color | In deze app leer je Brits-Engels, maar Amerikaans-Engels is ook goed. Sommige woorden verschillen: flat / apartment, biscuit / cookie, holiday / vacation, footb
 MORFOLOGIK_RULE_NL_NL | deelwoordzin | Inversie in een voorwaardelijke zin: Had I known… (= If I had known). Na Little of Under no circumstances vooraan: inversie met een hulpwerkwoord. Be used to + 
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
+MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Twaalf niveaus, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo (ERK pre-A1 tot C1). In groep 3 en 4 luistert en spreekt uw kind alleen. In gro
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | gh | Het is eight. e-i-g-h-t: de gh hoor je niet.
 MORFOLOGIK_RULE_NL_NL | gl | Examentraining mavo (gl/tl)
@@ -123,6 +140,7 @@ MORFOLOGIK_RULE_NL_NL | nee-vraag | Een ja/nee-vraag begin je met een hulpwerkwo
 MORFOLOGIK_RULE_NL_NL | nee-vraag | Het is geen ja/nee-vraag.
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
+MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 MORFOLOGIK_RULE_NL_NL | ou | Het is house. De au-klank schrijf je hier als ou, en er komt een e achter.
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
@@ -149,6 +167,8 @@ NL_SIMPLE_REPLACE_ITS | its | my (mijn), your (jouw / jullie), his (zijn, van ee
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer mag je NIET met een opblaasbeest zwemmen?
 NL_SIMPLE_REPLACE_MUST_HAVE | must have | Het gaat om het verleden: must have.
 NL_SIMPLE_REPLACE_NIET_TE | NIET te | Wat hoef je NIET te hebben?
+NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
+NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
 NL_SIMPLE_REPLACE_SIT | sit | Present continuous gebruik je voor iets wat nu, op dit moment, bezig is (now, at the moment, look!, listen!). Vorm: am / is / are + werkwoord + -ing: She is rea
@@ -162,13 +182,21 @@ NL_SIMPLE_REPLACE___ | …. | Bij uitleggen en beschrijven: begin met het belang
 NL_SIMPLE_REPLACE___ | …. | Cars cause air p….
 NL_SIMPLE_REPLACE___ | …. | Change is i….
 NL_SIMPLE_REPLACE___ | …. | Het werkwoord past bij de kern van het onderwerp: The number of students has…, Everybody has…. Na It's time en I'd rather (you) volgt de verleden tijd. Na deny 
+NL_SIMPLE_REPLACE___ | …. | In London we take the u….
 NL_SIMPLE_REPLACE___ | …. | In formeel Engels kun je nadruk leggen door een ontkennend of beperkend woord vooraan te zetten. Dan volgt inversie (hulpwerkwoord vóór het onderwerp): Never ha
+NL_SIMPLE_REPLACE___ | …. | It is cold in w….
+NL_SIMPLE_REPLACE___ | …. | My brother is l…. He stays in bed all day.
+NL_SIMPLE_REPLACE___ | …. | My neighbour is very k…. She always helps me.
 NL_SIMPLE_REPLACE___ | …. | Parents worry about s….
+NL_SIMPLE_REPLACE___ | …. | She is wearing silver e….
 NL_SIMPLE_REPLACE___ | …. | Social media threaten our p….
 NL_SIMPLE_REPLACE___ | …. | The ending was really e….
+NL_SIMPLE_REPLACE___ | …. | This bike is too e….
 NL_SIMPLE_REPLACE___ | …. | We do experiments in s….
+NL_SIMPLE_REPLACE___ | …. | We go to London by t….
 NL_SIMPLE_REPLACE___ | …. | We must protect the e….
 NL_SIMPLE_REPLACE___ | …. | We play outside during the b….
+NL_SIMPLE_REPLACE___ | …. | We swam in the r….
 NL_SIMPLE_REPLACE____DE | 18 de | In het VK beginnen kinderen met 4 of 5 jaar op de primary school. Met 11 gaan ze naar de secondary school, waar ze vaak een uniform dragen. Op hun 16e doen ze e
 NL_SPACE_IN_COMPOUND_FAST_FOOD | fast food | Schrijf een conclusie bij een betoog over: Should fast food advertising be banned? Welk antwoord is het best?
 NON_STANDARD_WORD | a…s | The author a…s that tax should be higher.
@@ -200,23 +228,27 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This has both advantages and disadvanta
 SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This matters because taste has always developed through friction: the song you hated at first and grew to love, the album a friend insisted you hear. By removi
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Experts | 4Experts say the four-day week is not a magic solution. "It can work," says researcher Emily Morton, "but only if schools think carefully about what students do
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Yours | 4Yours faithfully, Dr Helen Marsh, Professor of Media Studies
+SPACE_BETWEEN_NUMBER_AND_WORD | 5Questions | 5Questions? Reply to this message or ask Jamie at the reception.
 STAM_ZONDER_IK | Na help | Na help (werkwoord) gebruik je me.
 STAM_ZONDER_IK | als delete | Welk woord betekent ongeveer hetzelfde als delete?
 STAM_ZONDER_IK | als relax | Welk woord betekent ongeveer hetzelfde als relax?
 STAM_ZONDER_IK | betekent cancel | Wat betekent cancel?
 STAM_ZONDER_IK | betekent relax | Wat betekent relax?
 STAM_ZONDER_IK | betekent search | Wat betekent search?
+STAM_ZONDER_IK | betekent train | Wat betekent train?
 STAM_ZONDER_IK | betekent win | Wat betekent win?
 STAM_ZONDER_IK | is red | This is Tom. ___ bike is red.
 STAM_ZONDER_IK | van cancel | Wat is het tegenovergestelde van cancel?
 T | t | Het is listen. Je hoort de t niet, maar hij staat er wel: lis-ten.
 T | t | Het is writing. De e valt weg, de t blijft enkel: writing.
 T | t | The t… worked well.
+T | t | We go to London by t….
 THERE_S_MANY | There is three books | There is three books on the table.
 THE_FALL_SEASON | the summer season | 1Sunny Bay Holiday Park is looking for friendly and energetic staff for the summer season (June – September).
 THE_SENT_END | an. | Kies a of an.
 THE_SENT_END | the. | a, an en the. a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
 USE_TO_VERB | use to | I use to play the piano when I was young.
+WEEKDAGEN_MAANDEN | April | Wat betekent April?
 WEEKDAGEN_MAANDEN | December | Opening hours: daily 10.00 – 18.00 (closed 24–26 December). Entry is free, but some special exhibitions cost £12.
 WEEKDAGEN_MAANDEN | Donderdag | Je hoorde: Thursday the third of three. Dat betekent: Donderdag de derde van drie.
 WIJ_LOOP | We is | We is in the garden.
