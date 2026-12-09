@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f938ff3451';
+const BOUW = 'f951162e72';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1459,12 +1459,13 @@ function luisterEN(niv,sub,naam,fragmenten,extra={}){
 }
 // korte zinnen of opdrachten horen en het plaatje of de betekenis kiezen. regel: 'Engelse zin|goed|fout|fout|fout'
 function luisterZinnen(niv,sub,naam,regels,extra={}){
-  const pool=regels.map(x=>{ const [zin,...rest]=x.split('|'); return Object.assign({zin:zin.trim()},parseMC('vraag|'+rest.join('|'))) });
+  // regel mag na de zin een eigen vraag hebben: 'Engelse zin|?Hoeveel snoepjes zijn er?|goed|fout…' (eenduidiger dan "Wat hoor je?")
+  const pool=regels.map(x=>{ const [zin,...rest]=x.split('|'); const vr=rest[0]&&rest[0].trim().charAt(0)==='?'?rest.shift().trim().slice(1):''; return Object.assign({zin:zin.trim(),vr},parseMC('vraag|'+rest.join('|'))) });
   return EN(L(Object.assign({id:`K${niv}.${sub}`,niv,dom:'K',sub,naam,
     uitleg:niv<=4?LUISTERUITLEG_EN.laag:LUISTERUITLEG_EN.midden,
     gen:r=>Object.assign({},r.pick(pool)),
     dictee:v=>v.zin,
-    vraag:()=>extra.opdracht||'🎧 Luister. Wat hoort erbij?',
+    vraag:v=>v&&v.vr?'🎧 Luister. '+v.vr:(extra.opdracht||'🎧 Luister. Wat hoort erbij?'),
     opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1]||'Luister nog een keer.',f[2]||'luisteren'])),
     goedUitleg:v=>(v.uitleg?enM(v.uitleg)+' ':'')+(niv>=3?`Je hoorde: ${E(esc(v.zin))}`:''),
     pool},extra)));
@@ -1676,21 +1677,21 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Colour the apple red.|🍎 de appel rood kleuren|🍏 de appel groen kleuren|🍎 een appel tekenen|🍌 de banaan geel kleuren',
   'Point to the door.|👉🚪 naar de deur wijzen|👉🪟 naar het raam wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(2,'informatie','Hoeveel en welke?',[
-  'I have twelve pencils.|12 potloden|2 potloden|20 potloden|11 potloden',
-  'There are eleven children.|11 kinderen|7 kinderen|12 kinderen|1 kind',
-  'Sam is eight years old.|8 jaar|6 jaar|18 jaar|9 jaar',
-  'My bag is blue.|🔵 blauw|🔴 rood|🟢 groen|⚫ zwart',
-  'I have two brothers.|2 broers|2 zussen|3 broers|1 broer',
-  'My shoes are black.|⚫ zwart|🟤 bruin|⚪ wit|🔵 blauw',
-  'I like bananas.|🍌 bananen|🍎 appels|🍞 brood|🧀 kaas',
-  'Twenty sweets for the class!|20 snoepjes|12 snoepjes|2 snoepjes|10 snoepjes'],{opdracht:'🎧 Luister goed. Wat hoor je?'});
+  'I have twelve pencils.|?Hoeveel potloden heeft de spreker?|12 potloden|2 potloden|20 potloden|11 potloden',
+  'There are eleven children.|?Hoeveel kinderen zijn er?|11 kinderen|7 kinderen|12 kinderen|1 kind',
+  'Sam is eight years old.|?Hoe oud is Sam?|8 jaar|6 jaar|18 jaar|9 jaar',
+  'My bag is blue.|?Welke kleur heeft de tas?|🔵 blauw|🔴 rood|🟢 groen|⚫ zwart',
+  'I have two brothers.|?Hoeveel broers of zussen heeft de spreker?|2 broers|2 zussen|3 broers|1 broer',
+  'My shoes are black.|?Welke kleur hebben de schoenen?|⚫ zwart|🟤 bruin|⚪ wit|🔵 blauw',
+  'I like bananas.|?Wat vindt de spreker lekker?|🍌 bananen|🍎 appels|🍞 brood|🧀 kaas',
+  'Twenty sweets for the class!|?Hoeveel snoepjes zijn er voor de klas?|20 snoepjes|12 snoepjes|2 snoepjes|10 snoepjes'],{opdracht:'🎧 Luister goed. Wat hoor je?'});
 luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
   {titel:'Lunch met Ben',soort:'verhaaltje',tekst:'This is Ben. Ben is hungry. He has bread with cheese and an apple. He drinks milk. Yummy!',
    vragen:['Wat heeft Ben op zijn brood?|🧀 kaas|🥚 een ei|🍫 chocola|🍓 jam','Wat drinkt Ben?|🥛 melk|💧 water|🧃 sap|🍵 thee','Hoe voelt Ben zich eerst?|🍽️ hij heeft honger|😴 hij is moe|😢 hij is verdrietig|🥶 hij heeft het koud']},
   {titel:'De familie van Lisa',soort:'verhaaltje',tekst:'Hi, I am Lisa. I have a sister and a brother. My sister is a baby. My brother is ten. My grandma lives with us.',
    vragen:['Hoeveel broers heeft Lisa?|1 broer|2 broers|3 broers|geen broers','Wie is nog een baby?|👶 de zus van Lisa|👦 de broer van Lisa|👵 oma|👧 Lisa zelf','Wie woont er ook bij Lisa thuis?|👵 oma|👴 opa|🐶 een hond|👩 een tante']},
   {titel:'Het is koud',soort:'verhaaltje',tekst:'Brrr, it is cold today! Put on your coat. Put on your hat and your scarf. My scarf is red.',
-   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Wat moet je NIET aandoen?|🩳 een korte broek|🧥 een jas|🎩 een muts|🧣 een sjaal']}]);
+   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een jas|🎩 een muts|🧣 een sjaal']}]);
 
 // ---------- Niveau 2: spreken ----------
 nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[
@@ -1727,23 +1728,23 @@ woordenEN(3,'sport','Sport en spel',[
 
 // ---------- Niveau 3: luisteren ----------
 luisterZinnen(3,'woorden','Weer en dagen',[
-  'It is sunny today.|☀️ zonnig|🌧️ regen|❄️ sneeuw|🌬️ veel wind',
-  'It is raining.|🌧️ het regent|☀️ de zon schijnt|❄️ het sneeuwt|☁️ het is bewolkt',
-  'Look, it is snowing!|❄️ het sneeuwt|🌧️ het regent|☀️ het is zonnig|🌬️ het waait',
-  'It is very windy.|🌬️ het waait hard|☀️ het is warm|❄️ het sneeuwt|🌧️ het regent',
-  'Today is Monday.|maandag|zondag|woensdag|zaterdag',
-  'See you on Friday!|vrijdag|maandag|zaterdag|donderdag',
-  'My birthday is on Sunday.|zondag|zaterdag|maandag|dinsdag',
-  'We have swimming on Tuesday.|dinsdag|donderdag|woensdag|zaterdag'],{opdracht:'🎧 Luister. Wat hoor je?'});
+  'It is sunny today.|?Wat voor weer is het?|☀️ zonnig|🌧️ regen|❄️ sneeuw|🌬️ veel wind',
+  'It is raining.|?Wat voor weer is het?|🌧️ het regent|☀️ de zon schijnt|❄️ het sneeuwt|☁️ het is bewolkt',
+  'Look, it is snowing!|?Wat voor weer is het?|❄️ het sneeuwt|🌧️ het regent|☀️ het is zonnig|🌬️ het waait',
+  'It is very windy.|?Wat voor weer is het?|🌬️ het waait hard|☀️ het is warm|❄️ het sneeuwt|🌧️ het regent',
+  'Today is Monday.|?Welke dag is het vandaag?|maandag|zondag|woensdag|zaterdag',
+  'See you on Friday!|?Op welke dag zien ze elkaar?|vrijdag|maandag|zaterdag|donderdag',
+  'My birthday is on Sunday.|?Op welke dag is de spreker jarig?|zondag|zaterdag|maandag|dinsdag',
+  'We have swimming on Tuesday.|?Op welke dag is er zwemles?|dinsdag|donderdag|woensdag|zaterdag'],{opdracht:'🎧 Luister. Wat hoor je?'});
 luisterZinnen(3,'informatie','Getallen en tijd',[
-  'I am eleven years old.|11|7|12|17',
-  'It is three o\'clock.|🕒 3 uur|🕗 8 uur|🕐 1 uur|🕕 6 uur',
-  'There are thirty children in my class.|30|13|20|33',
-  'My phone number is two, five, nine.|2-5-9|2-9-5|5-2-9|2-5-1',
-  'The bus comes at eight o\'clock.|🕗 8 uur|🕒 3 uur|🕙 10 uur|🕓 4 uur',
-  'I have fifteen books.|15|50|5|16',
-  'It costs four pounds.|£4|£14|£40|£2',
-  'School starts at half past eight.|half negen|half acht|negen uur|acht uur'],{opdracht:'🎧 Luister goed. Welk getal of welke tijd hoor je?'});
+  'I am eleven years old.|?Hoe oud is de spreker?|11|7|12|17',
+  'It is three o\'clock.|?Hoe laat is het?|🕒 3 uur|🕗 8 uur|🕐 1 uur|🕕 6 uur',
+  'There are thirty children in my class.|?Hoeveel kinderen zitten er in de klas?|30|13|20|33',
+  'My phone number is two, five, nine.|?Welke cijfers hoor je in het telefoonnummer?|2-5-9|2-9-5|5-2-9|2-5-1',
+  'The bus comes at eight o\'clock.|?Hoe laat komt de bus?|🕗 8 uur|🕒 3 uur|🕙 10 uur|🕓 4 uur',
+  'I have fifteen books.|?Hoeveel boeken heeft de spreker?|15|50|5|16',
+  'It costs four pounds.|?Hoeveel kost het?|£4|£14|£40|£2',
+  'School starts at half past eight.|?Hoe laat begint de school?|half negen|half acht|negen uur|acht uur'],{opdracht:'🎧 Luister goed. Welk getal of welke tijd hoor je?'});
 luisterEN(3,'verhaal','Korte gesprekjes',[
   {titel:'In de klas',soort:'gesprekje',tekst:'Teacher: Good morning, class! Children: Good morning, Miss Brown! Teacher: Today we have a new girl. Her name is Sofia. She is from Spain. Sofia: Hello, everybody!',
    vragen:['Hoe heet de juf?|Miss Brown|Miss Green|Sofia|Miss Spain','Wie is nieuw in de klas?|een meisje, Sofia|een jongen, Sam|een nieuwe juf|een hond','Waar komt Sofia vandaan?|uit Spanje|uit Engeland|uit Nederland|uit Amerika']},
@@ -1876,10 +1877,10 @@ luisterZinnen(4,'opdrachten','De weg vragen en wijzen',[
   'Turn left at the shop.|⬅️ bij de winkel linksaf|➡️ bij de winkel rechtsaf|⬆️ rechtdoor bij de winkel|⬅️ bij de brug linksaf',
   'Go straight on.|⬆️ rechtdoor|⬅️ linksaf|➡️ rechtsaf|🔄 omkeren',
   'Turn right at the bridge.|➡️ bij de brug rechtsaf|⬅️ bij de brug linksaf|➡️ bij de winkel rechtsaf|⬆️ over de brug rechtdoor',
-  'The library is next to the station.|📚 naast het station|📚 tegenover het station|📚 achter het station|📚 in het station',
-  'The bus stop is in front of the school.|🚏 voor de school|🚏 achter de school|🚏 naast de school|🚏 in de school',
+  'The library is next to the station.|?Waar is de bibliotheek?|📚 naast het station|📚 tegenover het station|📚 achter het station|📚 in het station',
+  'The bus stop is in front of the school.|?Waar is de bushalte?|🚏 voor de school|🚏 achter de school|🚏 naast de school|🚏 in de school',
   'Cross the street at the traffic lights.|🚦 oversteken bij het stoplicht|🚦 wachten bij het stoplicht|🚶 langs de straat lopen|🚏 bij de bushalte wachten',
-  'It is the second street on the left.|de tweede straat links|de eerste straat links|de tweede straat rechts|de laatste straat links'],{opdracht:'🎧 Luister. Waar moet je heen?'});
+  'It is the second street on the left.|?Welke straat moet je nemen?|de tweede straat links|de eerste straat links|de tweede straat rechts|de laatste straat links'],{opdracht:'🎧 Luister. Waar moet je heen?'});
 luisterEN(4,'verhaal','Gesprekken in de winkel en thuis',[
   {titel:'In de bakkerij',soort:'gesprek',tekst:'Shop assistant: Hello, can I help you? Boy: Yes, please. Can I have two rolls and a chocolate cake? Shop assistant: Here you are. That\'s five pounds, please. Boy: Here you are. Thank you! Shop assistant: Thank you. Bye!',
    vragen:['Wat koopt de jongen?|twee broodjes en een chocoladetaart|een brood en een taart|twee taarten|chocola en melk','Hoeveel moet hij betalen?|£5|£2|£15|£50','Waar zijn ze?|in een bakkerij|op school|in een restaurant|in de bibliotheek']},
@@ -2035,13 +2036,13 @@ luisterEN(5,'verhaal','Gesprekken over vrije tijd en school',[
   {titel:'Een verjaardagscadeau',soort:'gesprek',tekst:'Tom: It\'s Emma\'s birthday on Saturday. What can we buy her? Sara: She loves reading. What about a book? Tom: She has lots of books. She wants a new phone case. Sara: OK, that\'s a good idea, and it\'s not expensive.',
    vragen:['Wanneer is Emma jarig?|zaterdag|zondag|vandaag|vrijdag','Waarom kopen ze geen boek?|Emma heeft al veel boeken.|Boeken zijn te duur.|Emma leest niet graag.|De winkel is dicht.','Wat kopen ze uiteindelijk?|een telefoonhoesje|een boek|een nieuwe telefoon|een spel']}]);
 luisterZinnen(5,'informatie','Omroepberichten',[
-  'The train to London leaves from platform three.|Perron 3, naar Londen|Perron 13, naar Londen|Perron 3, uit Londen|Perron 2, naar Londen',
-  'The museum is closed on Mondays.|op maandag dicht|op maandag open|op zondag dicht|elke dag open',
-  'Flight BA 204 to Amsterdam is delayed.|De vlucht naar Amsterdam heeft vertraging.|De vlucht naar Amsterdam is geannuleerd.|De vlucht vertrekt nu.|De vlucht komt uit Amsterdam.',
-  'Tickets cost six pounds for children and ten pounds for adults.|kinderen £6, volwassenen £10|kinderen £10, volwassenen £6|iedereen £6|kinderen £16',
-  'The swimming pool opens at seven in the morning.|om 7 uur \'s ochtends|om 7 uur \'s avonds|om 11 uur \'s ochtends|om 17 uur',
-  'Please do not leave your bags alone.|Laat je tassen niet alleen staan.|Neem geen tassen mee.|Zet je tas hier neer.|Je tas is gevonden.',
-  'The shop closes in fifteen minutes.|De winkel gaat over een kwartier dicht.|De winkel gaat over 50 minuten dicht.|De winkel is 15 minuten open.|De winkel gaat over een kwartier open.'],{opdracht:'🎧 Luister naar het bericht. Wat hoor je?'});
+  'The train to London leaves from platform three.|?Van welk perron gaat de trein, en waarheen?|Perron 3, naar Londen|Perron 13, naar Londen|Perron 3, uit Londen|Perron 2, naar Londen',
+  'The museum is closed on Mondays.|?Wanneer is het museum dicht?|op maandag dicht|op maandag open|op zondag dicht|elke dag open',
+  'Flight BA 204 to Amsterdam is delayed.|?Wat is er met de vlucht naar Amsterdam?|De vlucht naar Amsterdam heeft vertraging.|De vlucht naar Amsterdam is geannuleerd.|De vlucht vertrekt nu.|De vlucht komt uit Amsterdam.',
+  'Tickets cost six pounds for children and ten pounds for adults.|?Wat kosten de kaartjes?|kinderen £6, volwassenen £10|kinderen £10, volwassenen £6|iedereen £6|kinderen £16',
+  'The swimming pool opens at seven in the morning.|?Hoe laat gaat het zwembad open?|om 7 uur \'s ochtends|om 7 uur \'s avonds|om 11 uur \'s ochtends|om 17 uur',
+  'Please do not leave your bags alone.|?Wat wordt er gevraagd?|Laat je tassen niet alleen staan.|Neem geen tassen mee.|Zet je tas hier neer.|Je tas is gevonden.',
+  'The shop closes in fifteen minutes.|?Wanneer gaat de winkel dicht?|De winkel gaat over een kwartier dicht.|De winkel gaat over 50 minuten dicht.|De winkel is 15 minuten open.|De winkel gaat over een kwartier open.'],{opdracht:'🎧 Luister naar het bericht. Wat hoor je?'});
 luisterZinnen(5,'opdrachten','Een recept volgen',[
   'First, wash your hands.|eerst je handen wassen|eerst de oven aanzetten|eerst de groente snijden|eerst de tafel dekken',
   'Cut the tomatoes into small pieces.|de tomaten in kleine stukjes snijden|de tomaten wassen|de tomaten koken|de tomaten in grote stukken snijden',
@@ -2190,20 +2191,20 @@ luisterEN(6,'verhaal','Verhalen en gesprekken',[
   {titel:'Een schoolproject over plastic',soort:'presentatie',tekst:'Good morning, everyone. Our project is about plastic in the sea. Every year, millions of tonnes of plastic end up in the ocean. Fish and birds eat it, and they get ill. So what can you do? Use a reusable water bottle, say no to plastic bags and always recycle. Thank you for listening!',
    vragen:['Waar gaat het project over?|plastic in de zee|vissen in de rivier|vogels in de stad|recyclen van papier','Wat gebeurt er met vissen en vogels?|Ze eten het plastic en worden ziek.|Ze bouwen er nesten van.|Ze zwemmen weg.|Ze worden groter.','Wat is één van de tips?|een hervulbare waterfles gebruiken|minder vis eten|niet meer naar het strand gaan|plastic tassen kopen']}]);
 luisterZinnen(6,'bedoeling','Hoe bedoelt iemand het?',[
-  'Oh no! I\'ve lost my keys again!|Hij baalt.|Hij is blij.|Hij is verbaasd over een cadeau.|Hij is moe.',
-  'Wow! Is this for me? Thank you so much!|Ze is blij verrast.|Ze is boos.|Ze verveelt zich.|Ze is bang.',
-  'Could you turn the music down, please? I\'m trying to sleep.|Hij vraagt beleefd om zachter te doen.|Hij wil dat de muziek harder gaat.|Hij vraagt welke muziek het is.|Hij zegt dat hij de muziek mooi vindt.',
-  'Why don\'t we go swimming? It\'s so hot!|Ze doet een voorstel.|Ze klaagt over het zwembad.|Ze geeft een bevel.|Ze vraagt de weg.',
-  'Don\'t touch that! It\'s very hot!|Ze waarschuwt.|Ze nodigt uit.|Ze bedankt.|Ze vraagt om hulp.',
-  'I\'m afraid we don\'t have any tickets left.|De kaartjes zijn op.|Er zijn nog genoeg kaartjes.|Hij is bang.|De kaartjes zijn gratis.',
-  'Well done! You did a great job!|Ze geeft een compliment.|Ze is teleurgesteld.|Ze geeft een waarschuwing.|Ze stelt een vraag.'],{opdracht:'🎧 Luister. Wat bedoelt de spreker?'});
+  'Oh no! I\'ve lost my keys again!|?Hoe voelt de spreker zich?|Hij baalt.|Hij is blij.|Hij is verbaasd over een cadeau.|Hij is moe.',
+  'Wow! Is this for me? Thank you so much!|?Hoe voelt de spreker zich?|Ze is blij verrast.|Ze is boos.|Ze verveelt zich.|Ze is bang.',
+  'Could you turn the music down, please? I\'m trying to sleep.|?Wat vraagt de spreker?|Hij vraagt beleefd om zachter te doen.|Hij wil dat de muziek harder gaat.|Hij vraagt welke muziek het is.|Hij zegt dat hij de muziek mooi vindt.',
+  'Why don\'t we go swimming? It\'s so hot!|?Wat doet de spreker?|Ze doet een voorstel.|Ze klaagt over het zwembad.|Ze geeft een bevel.|Ze vraagt de weg.',
+  'Don\'t touch that! It\'s very hot!|?Wat doet de spreker?|Ze waarschuwt.|Ze nodigt uit.|Ze bedankt.|Ze vraagt om hulp.',
+  'I\'m afraid we don\'t have any tickets left.|?Wat zegt de spreker over de kaartjes?|De kaartjes zijn op.|Er zijn nog genoeg kaartjes.|Hij is bang.|De kaartjes zijn gratis.',
+  'Well done! You did a great job!|?Wat doet de spreker?|Ze geeft een compliment.|Ze is teleurgesteld.|Ze geeft een waarschuwing.|Ze stelt een vraag.'],{opdracht:'🎧 Luister. Wat bedoelt de spreker?'});
 luisterZinnen(6,'informatie','Weerbericht en tijden',[
-  'Tomorrow will be cloudy in the morning, with sunshine in the afternoon.|\'s ochtends bewolkt, \'s middags zon|de hele dag zon|\'s ochtends zon, \'s middags regen|de hele dag bewolkt',
-  'Temperatures will drop to minus two tonight.|Vannacht wordt het min 2 graden.|Vannacht wordt het 2 graden.|Vannacht wordt het min 12 graden.|Morgen wordt het 2 graden.',
-  'Heavy rain is expected in Scotland this weekend.|Dit weekend veel regen in Schotland.|Dit weekend zon in Schotland.|Vandaag regen in Engeland.|Dit weekend sneeuw in Schotland.',
-  'The concert starts at a quarter to eight.|kwart voor acht|kwart over acht|half acht|kwart voor zeven',
-  'The next bus leaves in twenty minutes.|over twintig minuten|over twaalf minuten|over twee minuten|over een uur',
-  'Our shop is open from nine till half past five.|van 9 tot half 6|van 9 tot 5|van half 9 tot 5|van 9 tot half 5'],{opdracht:'🎧 Luister. Wat hoor je?'});
+  'Tomorrow will be cloudy in the morning, with sunshine in the afternoon.|?Wat voor weer wordt het morgen?|\'s ochtends bewolkt, \'s middags zon|de hele dag zon|\'s ochtends zon, \'s middags regen|de hele dag bewolkt',
+  'Temperatures will drop to minus two tonight.|?Hoe koud wordt het vannacht?|Vannacht wordt het min 2 graden.|Vannacht wordt het 2 graden.|Vannacht wordt het min 12 graden.|Morgen wordt het 2 graden.',
+  'Heavy rain is expected in Scotland this weekend.|?Wat voor weer wordt er verwacht, en waar?|Dit weekend veel regen in Schotland.|Dit weekend zon in Schotland.|Vandaag regen in Engeland.|Dit weekend sneeuw in Schotland.',
+  'The concert starts at a quarter to eight.|?Hoe laat begint het concert?|kwart voor acht|kwart over acht|half acht|kwart voor zeven',
+  'The next bus leaves in twenty minutes.|?Wanneer gaat de volgende bus?|over twintig minuten|over twaalf minuten|over twee minuten|over een uur',
+  'Our shop is open from nine till half past five.|?Wanneer is de winkel open?|van 9 tot half 6|van 9 tot 5|van half 9 tot 5|van 9 tot half 5'],{opdracht:'🎧 Luister. Wat hoor je?'});
 
 // ---------- Niveau 6: lezen ----------
 TEKSTE(6,{titel:'Kids and screen time',tekst:['Most children in Britain spend more than three hours a day looking at a screen. They watch videos, play games and chat with friends. Is that a problem?','Doctors say that too much screen time can be bad for your eyes and your sleep. The blue light from a phone makes it harder to fall asleep. That is why they advise turning off all screens one hour before bedtime.','However, screens are not all bad. You can learn a lot online, and video calls help you stay in touch with friends and family who live far away. The most important thing, experts say, is balance: play outside, read a book and meet your friends in real life too.'],vragen:[
@@ -2382,7 +2383,7 @@ luisterZinnen(7,'bedoeling','Wat wil de spreker?',[
   'You should wear a helmet when you ride your bike.|Ze geeft een advies.|Ze vraagt om hulp.|Ze maakt een grapje.|Ze bedankt iemand.',
   'Could you do me a favour and feed my cat this weekend?|Hij vraagt om een gunst.|Hij biedt hulp aan.|Hij geeft een compliment.|Hij weigert iets.',
   'Shall I carry that bag for you?|Hij biedt hulp aan.|Hij vraagt om hulp.|Hij klaagt over de tas.|Hij weigert te helpen.',
-  'This is the third time this week that you\'re late!|Ze is geïrriteerd.|Ze is blij.|Ze maakt een compliment.|Ze is verrast.',
+  'This is the third time this week that you\'re late!|?Hoe voelt de spreker zich?|Ze is geïrriteerd.|Ze is blij.|Ze maakt een compliment.|Ze is verrast.',
   'I\'m afraid I can\'t come. I have to babysit my little brother.|Ze slaat een uitnodiging af.|Ze neemt een uitnodiging aan.|Ze is bang.|Ze vraagt om hulp.'],{opdracht:'🎧 Luister. Wat doet de spreker?'});
 
 // ---------- Niveau 7: lezen ----------
@@ -2525,7 +2526,7 @@ PG({id:'W8.collocaties',niv:8,dom:'W',sub:'collocaties',naam:'make of do? take, 
 luisterEN(8,'verhaal','Gesprekken en verhalen',[
   {titel:'Een bijbaantje',soort:'sollicitatiegesprek',tekst:'Manager: So, why do you want to work at our café, Emily? Emily: Well, I love making coffee and I enjoy talking to people. I also need some money because I want to go to France next summer. Manager: Have you got any experience? Emily: Not in a café, but I help at my aunt\'s bakery every Saturday. Manager: Good. Can you work on Sunday mornings, from eight till one? Emily: Yes, that\'s fine.',
    vragen:['Waarom wil Emily geld verdienen?|Ze wil volgende zomer naar Frankrijk.|Ze wil een nieuwe telefoon.|Ze wil een koffiezetapparaat kopen.|Ze moet haar tante terugbetalen.','Welke ervaring heeft Emily?|Ze helpt op zaterdag in de bakkerij van haar tante.|Ze werkte al in een café.|Ze heeft geen ervaring.|Ze werkte in een restaurant in Frankrijk.','Wanneer gaat Emily werken?|op zondagochtend van acht tot één|op zaterdag de hele dag|elke avond|op zondagmiddag']},
-  {titel:'De verkeerde trein',soort:'verhaal',tekst:'Last month I travelled to Edinburgh to visit my cousin. I was so busy texting my friends that I got on the wrong train. After half an hour I looked out of the window and realised we were going south, not north! I got off at the next station and had to wait two hours for a train back. In the end, I arrived in Edinburgh at midnight instead of six o\'clock. My cousin still laughs about it.',
+  {titel:'De verkeerde trein',soort:'verhaal',tekst:'Last month I travelled to Edinburgh to visit my cousin. I was so busy texting my friends that I got on the wrong train. After half an hour I looked out of the window and realised we were going south, not north! I got off at the next station and had to wait two hours for a train back. In the end, I arrived in Edinburgh at midnight instead of six o\'clock in the evening. My cousin still laughs about it.',
    vragen:['Waarom stapte de verteller in de verkeerde trein?|Hij was druk met berichtjes sturen.|Het bord gaf de verkeerde trein aan.|Hij was in slaap gevallen.|De conducteur stuurde hem verkeerd.','Hoe merkte hij dat het fout ging?|Hij zag dat de trein naar het zuiden reed.|Zijn neef belde hem.|De conducteur controleerde zijn kaartje.|De trein stopte in Londen.','Hoeveel later kwam hij aan dan gepland?|zes uur later|twee uur later|een halfuur later|een dag later']},
   {titel:'Te veel stress?',soort:'radio-interview',tekst:'Presenter: Many teenagers feel stressed about exams. Dr Patel, what\'s your advice? Dr Patel: First, make a realistic plan and start early, so you don\'t have to study everything the night before. Second, take regular breaks: after forty minutes of studying, go for a short walk. And finally, don\'t forget to sleep! Your brain needs sleep to remember what you\'ve learned.',
    vragen:['Over welk probleem gaat het interview?|stress bij tieners door examens|te weinig slaap bij volwassenen|te veel huiswerk op de basisschool|tieners die niet willen sporten','Wat is het eerste advies?|een realistische planning maken en op tijd beginnen|de avond van tevoren alles leren|veel koffie drinken|samen met vrienden leren','Waarom is slaap belangrijk, volgens Dr Patel?|Je hersenen hebben slaap nodig om te onthouden wat je leerde.|Dan heb je minder honger.|Dan word je sneller.|Dan kun je \'s nachts leren.']}]);
@@ -2837,7 +2838,7 @@ luisterEN(10,'verhaal','Interviews en gesprekken',[
   {titel:'Debat op school',soort:'discussie',tekst:'Chair: The motion is: \'Homework should be banned.\' Priya, you\'re for the motion. Priya: Yes. Students already spend seven hours a day at school. Homework causes stress and takes away time for sport, family and rest. Chair: Tom, you disagree. Tom: I do. Homework helps you practise what you learned, and it teaches you to plan your own time, which you\'ll need at university. However, I agree that some teachers give far too much. Chair: So you\'d prefer less homework, not none? Tom: Exactly.',
    vragen:['Wat is Priya\'s standpunt?|Huiswerk moet worden afgeschaft.|Huiswerk moet worden verdubbeld.|Leraren moeten minder lesgeven.|Leerlingen moeten langer op school blijven.','Welk argument noemt Tom VOOR huiswerk?|Je leert je eigen tijd te plannen.|Je hebt dan minder stress.|Je hebt meer tijd voor sport.|Leraren willen het.','Waar zijn Priya en Tom het (een beetje) over eens?|Sommige leraren geven te veel huiswerk.|Huiswerk moet helemaal weg.|Leerlingen zitten te kort op school.|Huiswerk is goed voor je planning.']},
   {titel:'Nieuws: vrijwilligers ruimen strand op',soort:'nieuwsbericht',tekst:'More than two thousand volunteers spent their Saturday cleaning beaches along the coast of Cornwall. In just four hours they collected over three tonnes of rubbish, most of it plastic. Organiser Jenny Cole said she was amazed by the number of young people who joined. "This shows that the next generation really cares," she said. However, she warned that clean-ups alone are not enough: "We need to stop the plastic before it reaches the sea."',
-   vragen:['Hoeveel afval werd er verzameld?|meer dan drie ton|meer dan tweeduizend kilo plastic flessen|vier ton|dertig ton','Wat verbaasde Jenny Cole?|het aantal jongeren dat meedeed|de hoeveelheid plastic|het mooie weer|dat er zo weinig mensen kwamen','Wat is volgens Jenny echt nodig?|voorkomen dat plastic in zee komt|meer strandschoonmaakdagen|meer vrijwilligers|strenger toezicht op stranden']}]);
+   vragen:['Hoeveel afval werd er verzameld?|meer dan drie ton|meer dan tweeduizend ton|vier ton|dertig ton','Wat verbaasde Jenny Cole?|het aantal jongeren dat meedeed|de hoeveelheid plastic|het mooie weer|dat er zo weinig mensen kwamen','Wat is volgens Jenny echt nodig?|voorkomen dat plastic in zee komt|meer strandschoonmaakdagen|meer vrijwilligers|strenger toezicht op stranden']}]);
 luisterZinnen(10,'bedoeling','Houding en mening van de spreker',[
   'To be honest, I\'m not entirely convinced that this plan will work.|De spreker twijfelt aan het plan.|De spreker is enthousiast over het plan.|De spreker heeft het plan bedacht.|De spreker is boos op de bedenker.',
   'I couldn\'t agree more. That\'s exactly what I was thinking.|De spreker is het er helemaal mee eens.|De spreker is het er helemaal niet mee eens.|De spreker begrijpt het niet.|De spreker twijfelt.',

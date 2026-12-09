@@ -17,23 +17,23 @@ woordenEN(3,'sport','Sport en spel',[
 
 // ---------- Niveau 3: luisteren ----------
 luisterZinnen(3,'woorden','Weer en dagen',[
-  'It is sunny today.|☀️ zonnig|🌧️ regen|❄️ sneeuw|🌬️ veel wind',
-  'It is raining.|🌧️ het regent|☀️ de zon schijnt|❄️ het sneeuwt|☁️ het is bewolkt',
-  'Look, it is snowing!|❄️ het sneeuwt|🌧️ het regent|☀️ het is zonnig|🌬️ het waait',
-  'It is very windy.|🌬️ het waait hard|☀️ het is warm|❄️ het sneeuwt|🌧️ het regent',
-  'Today is Monday.|maandag|zondag|woensdag|zaterdag',
-  'See you on Friday!|vrijdag|maandag|zaterdag|donderdag',
-  'My birthday is on Sunday.|zondag|zaterdag|maandag|dinsdag',
-  'We have swimming on Tuesday.|dinsdag|donderdag|woensdag|zaterdag'],{opdracht:'🎧 Luister. Wat hoor je?'});
+  'It is sunny today.|?Wat voor weer is het?|☀️ zonnig|🌧️ regen|❄️ sneeuw|🌬️ veel wind',
+  'It is raining.|?Wat voor weer is het?|🌧️ het regent|☀️ de zon schijnt|❄️ het sneeuwt|☁️ het is bewolkt',
+  'Look, it is snowing!|?Wat voor weer is het?|❄️ het sneeuwt|🌧️ het regent|☀️ het is zonnig|🌬️ het waait',
+  'It is very windy.|?Wat voor weer is het?|🌬️ het waait hard|☀️ het is warm|❄️ het sneeuwt|🌧️ het regent',
+  'Today is Monday.|?Welke dag is het vandaag?|maandag|zondag|woensdag|zaterdag',
+  'See you on Friday!|?Op welke dag zien ze elkaar?|vrijdag|maandag|zaterdag|donderdag',
+  'My birthday is on Sunday.|?Op welke dag is de spreker jarig?|zondag|zaterdag|maandag|dinsdag',
+  'We have swimming on Tuesday.|?Op welke dag is er zwemles?|dinsdag|donderdag|woensdag|zaterdag'],{opdracht:'🎧 Luister. Wat hoor je?'});
 luisterZinnen(3,'informatie','Getallen en tijd',[
-  'I am eleven years old.|11|7|12|17',
-  'It is three o\'clock.|🕒 3 uur|🕗 8 uur|🕐 1 uur|🕕 6 uur',
-  'There are thirty children in my class.|30|13|20|33',
-  'My phone number is two, five, nine.|2-5-9|2-9-5|5-2-9|2-5-1',
-  'The bus comes at eight o\'clock.|🕗 8 uur|🕒 3 uur|🕙 10 uur|🕓 4 uur',
-  'I have fifteen books.|15|50|5|16',
-  'It costs four pounds.|£4|£14|£40|£2',
-  'School starts at half past eight.|half negen|half acht|negen uur|acht uur'],{opdracht:'🎧 Luister goed. Welk getal of welke tijd hoor je?'});
+  'I am eleven years old.|?Hoe oud is de spreker?|11|7|12|17',
+  'It is three o\'clock.|?Hoe laat is het?|🕒 3 uur|🕗 8 uur|🕐 1 uur|🕕 6 uur',
+  'There are thirty children in my class.|?Hoeveel kinderen zitten er in de klas?|30|13|20|33',
+  'My phone number is two, five, nine.|?Welke cijfers hoor je in het telefoonnummer?|2-5-9|2-9-5|5-2-9|2-5-1',
+  'The bus comes at eight o\'clock.|?Hoe laat komt de bus?|🕗 8 uur|🕒 3 uur|🕙 10 uur|🕓 4 uur',
+  'I have fifteen books.|?Hoeveel boeken heeft de spreker?|15|50|5|16',
+  'It costs four pounds.|?Hoeveel kost het?|£4|£14|£40|£2',
+  'School starts at half past eight.|?Hoe laat begint de school?|half negen|half acht|negen uur|acht uur'],{opdracht:'🎧 Luister goed. Welk getal of welke tijd hoor je?'});
 luisterEN(3,'verhaal','Korte gesprekjes',[
   {titel:'In de klas',soort:'gesprekje',tekst:'Teacher: Good morning, class! Children: Good morning, Miss Brown! Teacher: Today we have a new girl. Her name is Sofia. She is from Spain. Sofia: Hello, everybody!',
    vragen:['Hoe heet de juf?|Miss Brown|Miss Green|Sofia|Miss Spain','Wie is nieuw in de klas?|een meisje, Sofia|een jongen, Sam|een nieuwe juf|een hond','Waar komt Sofia vandaan?|uit Spanje|uit Engeland|uit Nederland|uit Amerika']},
@@ -166,10 +166,10 @@ luisterZinnen(4,'opdrachten','De weg vragen en wijzen',[
   'Turn left at the shop.|⬅️ bij de winkel linksaf|➡️ bij de winkel rechtsaf|⬆️ rechtdoor bij de winkel|⬅️ bij de brug linksaf',
   'Go straight on.|⬆️ rechtdoor|⬅️ linksaf|➡️ rechtsaf|🔄 omkeren',
   'Turn right at the bridge.|➡️ bij de brug rechtsaf|⬅️ bij de brug linksaf|➡️ bij de winkel rechtsaf|⬆️ over de brug rechtdoor',
-  'The library is next to the station.|📚 naast het station|📚 tegenover het station|📚 achter het station|📚 in het station',
-  'The bus stop is in front of the school.|🚏 voor de school|🚏 achter de school|🚏 naast de school|🚏 in de school',
+  'The library is next to the station.|?Waar is de bibliotheek?|📚 naast het station|📚 tegenover het station|📚 achter het station|📚 in het station',
+  'The bus stop is in front of the school.|?Waar is de bushalte?|🚏 voor de school|🚏 achter de school|🚏 naast de school|🚏 in de school',
   'Cross the street at the traffic lights.|🚦 oversteken bij het stoplicht|🚦 wachten bij het stoplicht|🚶 langs de straat lopen|🚏 bij de bushalte wachten',
-  'It is the second street on the left.|de tweede straat links|de eerste straat links|de tweede straat rechts|de laatste straat links'],{opdracht:'🎧 Luister. Waar moet je heen?'});
+  'It is the second street on the left.|?Welke straat moet je nemen?|de tweede straat links|de eerste straat links|de tweede straat rechts|de laatste straat links'],{opdracht:'🎧 Luister. Waar moet je heen?'});
 luisterEN(4,'verhaal','Gesprekken in de winkel en thuis',[
   {titel:'In de bakkerij',soort:'gesprek',tekst:'Shop assistant: Hello, can I help you? Boy: Yes, please. Can I have two rolls and a chocolate cake? Shop assistant: Here you are. That\'s five pounds, please. Boy: Here you are. Thank you! Shop assistant: Thank you. Bye!',
    vragen:['Wat koopt de jongen?|twee broodjes en een chocoladetaart|een brood en een taart|twee taarten|chocola en melk','Hoeveel moet hij betalen?|£5|£2|£15|£50','Waar zijn ze?|in een bakkerij|op school|in een restaurant|in de bibliotheek']},

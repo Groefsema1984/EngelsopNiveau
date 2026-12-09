@@ -88,21 +88,21 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Colour the apple red.|🍎 de appel rood kleuren|🍏 de appel groen kleuren|🍎 een appel tekenen|🍌 de banaan geel kleuren',
   'Point to the door.|👉🚪 naar de deur wijzen|👉🪟 naar het raam wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(2,'informatie','Hoeveel en welke?',[
-  'I have twelve pencils.|12 potloden|2 potloden|20 potloden|11 potloden',
-  'There are eleven children.|11 kinderen|7 kinderen|12 kinderen|1 kind',
-  'Sam is eight years old.|8 jaar|6 jaar|18 jaar|9 jaar',
-  'My bag is blue.|🔵 blauw|🔴 rood|🟢 groen|⚫ zwart',
-  'I have two brothers.|2 broers|2 zussen|3 broers|1 broer',
-  'My shoes are black.|⚫ zwart|🟤 bruin|⚪ wit|🔵 blauw',
-  'I like bananas.|🍌 bananen|🍎 appels|🍞 brood|🧀 kaas',
-  'Twenty sweets for the class!|20 snoepjes|12 snoepjes|2 snoepjes|10 snoepjes'],{opdracht:'🎧 Luister goed. Wat hoor je?'});
+  'I have twelve pencils.|?Hoeveel potloden heeft de spreker?|12 potloden|2 potloden|20 potloden|11 potloden',
+  'There are eleven children.|?Hoeveel kinderen zijn er?|11 kinderen|7 kinderen|12 kinderen|1 kind',
+  'Sam is eight years old.|?Hoe oud is Sam?|8 jaar|6 jaar|18 jaar|9 jaar',
+  'My bag is blue.|?Welke kleur heeft de tas?|🔵 blauw|🔴 rood|🟢 groen|⚫ zwart',
+  'I have two brothers.|?Hoeveel broers of zussen heeft de spreker?|2 broers|2 zussen|3 broers|1 broer',
+  'My shoes are black.|?Welke kleur hebben de schoenen?|⚫ zwart|🟤 bruin|⚪ wit|🔵 blauw',
+  'I like bananas.|?Wat vindt de spreker lekker?|🍌 bananen|🍎 appels|🍞 brood|🧀 kaas',
+  'Twenty sweets for the class!|?Hoeveel snoepjes zijn er voor de klas?|20 snoepjes|12 snoepjes|2 snoepjes|10 snoepjes'],{opdracht:'🎧 Luister goed. Wat hoor je?'});
 luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
   {titel:'Lunch met Ben',soort:'verhaaltje',tekst:'This is Ben. Ben is hungry. He has bread with cheese and an apple. He drinks milk. Yummy!',
    vragen:['Wat heeft Ben op zijn brood?|🧀 kaas|🥚 een ei|🍫 chocola|🍓 jam','Wat drinkt Ben?|🥛 melk|💧 water|🧃 sap|🍵 thee','Hoe voelt Ben zich eerst?|🍽️ hij heeft honger|😴 hij is moe|😢 hij is verdrietig|🥶 hij heeft het koud']},
   {titel:'De familie van Lisa',soort:'verhaaltje',tekst:'Hi, I am Lisa. I have a sister and a brother. My sister is a baby. My brother is ten. My grandma lives with us.',
    vragen:['Hoeveel broers heeft Lisa?|1 broer|2 broers|3 broers|geen broers','Wie is nog een baby?|👶 de zus van Lisa|👦 de broer van Lisa|👵 oma|👧 Lisa zelf','Wie woont er ook bij Lisa thuis?|👵 oma|👴 opa|🐶 een hond|👩 een tante']},
   {titel:'Het is koud',soort:'verhaaltje',tekst:'Brrr, it is cold today! Put on your coat. Put on your hat and your scarf. My scarf is red.',
-   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Wat moet je NIET aandoen?|🩳 een korte broek|🧥 een jas|🎩 een muts|🧣 een sjaal']}]);
+   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een jas|🎩 een muts|🧣 een sjaal']}]);
 
 // ---------- Niveau 2: spreken ----------
 nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[

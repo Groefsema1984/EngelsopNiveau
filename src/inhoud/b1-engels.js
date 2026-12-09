@@ -128,12 +128,13 @@ function luisterEN(niv,sub,naam,fragmenten,extra={}){
 }
 // korte zinnen of opdrachten horen en het plaatje of de betekenis kiezen. regel: 'Engelse zin|goed|fout|fout|fout'
 function luisterZinnen(niv,sub,naam,regels,extra={}){
-  const pool=regels.map(x=>{ const [zin,...rest]=x.split('|'); return Object.assign({zin:zin.trim()},parseMC('vraag|'+rest.join('|'))) });
+  // regel mag na de zin een eigen vraag hebben: 'Engelse zin|?Hoeveel snoepjes zijn er?|goed|fout…' (eenduidiger dan "Wat hoor je?")
+  const pool=regels.map(x=>{ const [zin,...rest]=x.split('|'); const vr=rest[0]&&rest[0].trim().charAt(0)==='?'?rest.shift().trim().slice(1):''; return Object.assign({zin:zin.trim(),vr},parseMC('vraag|'+rest.join('|'))) });
   return EN(L(Object.assign({id:`K${niv}.${sub}`,niv,dom:'K',sub,naam,
     uitleg:niv<=4?LUISTERUITLEG_EN.laag:LUISTERUITLEG_EN.midden,
     gen:r=>Object.assign({},r.pick(pool)),
     dictee:v=>v.zin,
-    vraag:()=>extra.opdracht||'🎧 Luister. Wat hoort erbij?',
+    vraag:v=>v&&v.vr?'🎧 Luister. '+v.vr:(extra.opdracht||'🎧 Luister. Wat hoort erbij?'),
     opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1]||'Luister nog een keer.',f[2]||'luisteren'])),
     goedUitleg:v=>(v.uitleg?enM(v.uitleg)+' ':'')+(niv>=3?`Je hoorde: ${E(esc(v.zin))}`:''),
     pool},extra)));
