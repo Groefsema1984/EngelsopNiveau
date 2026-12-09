@@ -11,6 +11,8 @@ AGREEMENT_SENT_START | have | The number of students have increased this year.
 AGREEMENT_SENT_START | is | My brothers is meervoud: are.
 AM_I | am | 1I am writing to apply for the position of sales assistant.
 AM_I | am | 2I am writing to complain about the noise from your building site.
+AM_I | am | Kies uit: 'll · am going to · going to
+AM_I | am | Kies uit: am going to · going to · is going to
 AM_I | am | am going to
 AN | an | Voor een woord dat begint met een klinkerklank (a, e, i, o, u) zet je an: an apple, an egg. Anders a: a dog, a banana. Het gaat om de klank: an hour (de h hoor 
 AN | an | ice begint met een klinkerklank: an ice cream.

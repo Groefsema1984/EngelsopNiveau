@@ -103,11 +103,11 @@ PG({id:'G5.thereis',niv:5,dom:'G',sub:'zinsbouw',naam:'there is, there are, some
   uitleg:'[[There is]] (er is) bij één ding, [[there are]] (er zijn) bij meer dingen. [[some]] gebruik je in een gewone zin, [[any]] in vragen en ontkenningen: [[There are some apples. Are there any apples? There aren\'t any apples.]]'},[
   '@___ a cat in the garden.|There is|There are§Een kat is één dier: there is.|It is§Er is = there is.',
   '@___ three books on the table.|There are|There is§Drie boeken is meervoud: there are.|They are§Er zijn = there are.',
-  '@Is there ___ milk in the fridge?|any|some§In een vraag gebruik je meestal any.|a§Milk kun je niet tellen: any.',
+  '@There isn\'t ___ milk in the fridge.|any|some§In een ontkennende zin (isn\'t) gebruik je any.|a§Milk kun je niet tellen, en na isn\'t gebruik je any.',
   '@There aren\'t ___ chairs in the room.|any|some§In een ontkenning gebruik je any.|no§Aren\'t + no is dubbel ontkennend.',
   '@I would like ___ water, please.|some|any§In een gewone zin (en een aanbod of verzoek) gebruik je some.|a§Water kun je niet tellen.',
   '@___ two bathrooms in our house.|There are|There is§Twee badkamers is meervoud.|Has§In het Engels: there are.',
-  '@Are there ___ good films on TV tonight?|any|some§In een vraag gebruik je meestal any.|a§Films is meervoud.']);
+  '@There aren\'t ___ good films on TV tonight.|any|some§In een ontkennende zin (aren\'t) gebruik je any.|a§Films is meervoud, en na aren\'t gebruik je any.']);
 spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die je niet hoort ([[knee, write, listen]]) of klanken die je op verschillende manieren schrijft ([[because, beautiful, people]]). Leer het woordbeeld: kijk, zeg, dek af, schrijf, controleer.",[
   'because|I stay home ~ I am ill.|becouse,becaus,beacause|be-cause: de au schrijf je als au.',
   'beautiful|What a ~ day!|beatiful,beautifull,butiful|beau-ti-ful: met eau en één l.',

@@ -63,6 +63,51 @@
     if(ld&&ld.openOk&&(it.vorm==='open'||it.vorm==='faded2')&&(!ld.openOk(it.v)||(ld.verbeter&&typeof leesSteun==='function'&&leesSteun()))) it=_maakItemVorm(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
     if(ld&&ld.typGat&&it.vorm==='open'){ const keus=[kaal(it.v.goed)].concat(it.v.fout.map(f=>kaal(f[0]))).sort((a,b)=>a.localeCompare(b,'en'));
       it.vraag=`Typ het goede antwoord.<br>${String(it.vraag).replace(/^Kies [^<]*<br>/,'')}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
+    // ook bij andere typvragen met een open plek zonder hint tussen haakjes (bv. 'I promise I ___ tell anyone.'):
+    // zonder keuzes passen er vaak meer woorden (won't, will, can't…). De keuzes staan erbij, typen blijft de oefening.
+    else if(ld&&!ld.dictee&&it.vorm==='open'&&it.v&&it.v.goed!=null&&Array.isArray(it.v.fout)&&it.v.fout.length&&/___/.test(String(it.vraag))&&!/___\s*\(/.test(String(it.vraag))&&!/Kies uit:/.test(String(it.vraag))){
+      const keus=[...new Set([kaal(it.v.goed)].concat(it.v.fout.map(f=>kaal(f[0]))))].sort((a,b)=>a.localeCompare(b,'en'));
+      it.vraag=`${String(it.vraag)}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
     if(ld&&ld.verbeter&&it.vorm==='open') it.vraag=`Deze zin bevat een fout. Typ de zin goed over.<span class="breedvak"></span><br><i>${E(esc(bijnaZin(it.v)))}</i>`;
     return it };
+})();
+
+// ===== Ook goed bij zelf typen: Amerikaanse spelling en gangbare andere woorden (besluit 2-12-2026) =====
+// Brits Engels is de standaard, maar een Amerikaans woord of Amerikaanse spelling rekenen we niet fout.
+// Niet bij de spellingsdictees: daar oefen je juist de Britse spelling van het woord dat je hoort.
+(function(){
+  const ANDERS={ maths:['math'], headteacher:['head teacher','head','principal'], sofa:['couch','settee'], bike:['bicycle'], football:['soccer'],
+    shop:['store'], 'police officer':['policeman','policewoman'], 'shop assistant':['sales assistant','salesperson'], firefighter:['fireman','firewoman'],
+    vet:['veterinarian'], 'watch TV':['watch television'], underground:['tube','subway'], plane:['aeroplane','airplane'], motorbike:['motorcycle'],
+    lorry:['truck'], holiday:['vacation'], luggage:['baggage'], rubbish:['garbage','trash'], flat:['apartment'], autumn:['fall'], attic:['loft'],
+    hoover:['vacuum'], 'tidy up':['tidy','clean up'], 'do the dishes':['wash up','do the washing-up'], jumper:['sweater','pullover'],
+    trainers:['sneakers'], pavement:['sidewalk'], crossroads:['crossing','junction','intersection'], 'town hall':['city hall'], harbour:['port'],
+    'pocket money':['allowance'], wallet:['purse'], queue:['line'], present:['gift'], biscuit:['cookie'], 'skipping rope':['jump rope'],
+    sandpit:['sandbox'], 'teddy bear':['teddy'], 'go shopping':['shop'], cook:['chef'], 'stomach ache':['stomachache','tummy ache'],
+    ill:['sick'], test:['exam'], mark:['grade'], pupil:['student'], canteen:['cafeteria'], 'bus stop':['bus station'] };
+  // per woord, voorzichtig: alleen bekende Britse uitgangen (colour, organise, centre, catalogue, travelled, defence…)
+  const GEEN_OUR=/^(four|your|hour|tour|pour|flour|sour|detour|devour|contour|our)$/;
+  const GEEN_ISE=/(practise|advise|exercise|surprise|promise|rise|wise|noise|raise|praise|despise|compromise|advertise|televise|supervise|revise|improvise|enterprise|expertise|premise|disguise|devise|cruise|paradise|concise|precise|treatise|chemise|demise|reprise|incise|excise)$/;
+  const LL=/^(travel|cancel|label|model|level|fuel|signal|quarrel|marvel|dial|total|counsel|channel|tunnel|shovel|jewel)l(ed|ing|er|ers)$/;
+  const amWoord=w=>{ const o=[]; const k=w.toLowerCase();
+    if(/our(s|ed|ing|ite|ites|able|ful)?$/.test(k)&&!GEEN_OUR.test(k.replace(/(s|ed|ing|ite|ites|able|ful)$/,''))&&k.length>4) o.push(w.replace(/our(s|ed|ing|ite|ites|able|ful)?$/,'or$1'));
+    const st=k.replace(/(s|d)$/,''); if(/[a-z]{3,}is(e|es|ed|ing|ation|ations)$/.test(k)&&!GEEN_ISE.test(k.replace(/(s|d|ing)$/,'').replace(/ing$/,'e'))&&!GEEN_ISE.test(st)) o.push(w.replace(/is(e|es|ed|ing|ation|ations)$/,'iz$1'));
+    if(/(cen|thea|lit|met|kilomet|centimet|millimet|fib)re(s)?$/.test(k)) o.push(w.replace(/re(s)?$/,'er$1'));
+    if(/(catal|dial|monol|anal)ogue(s)?$/.test(k)) o.push(w.replace(/ogue(s)?$/,'og$1'));
+    if(LL.test(k)) o.push(w.replace(/l(ed|ing|er|ers)$/,'$1'));
+    if(/^(defence|offence|licence|pretence)$/.test(k)) o.push(w.replace(/ce$/,'se'));
+    if(/^practise(s|d)?$/.test(k)) o.push(w.replace('practise','practice'));
+    if(/^grey/.test(k)) o.push(w.replace(/^grey/i,'gray')); if(/^tyres?$/.test(k)) o.push(w.replace(/^tyre/,'tire'));
+    if(/^programmes?$/.test(k)) o.push(w.replace('programme','program')); if(k==='mum') o.push('mom'); if(k==='aeroplane') o.push('airplane');
+    return o };
+  const amVormen=t=>{ const ws=t.split(' '); const out=new Set(); ws.forEach((w,i)=>amWoord(w).forEach(x=>{ const c=ws.slice(); c[i]=x; out.add(c.join(' ')) })); return [...out] };
+  for(const ld of LDS){
+    if(!ld.antw||ld.sub==='spelling'||!(ld.dom==='W'||ld.dom==='G')) continue;
+    const oud=ld.alt;
+    ld.alt=function(v){ const basis=[ld.antw(v)].concat(oud?oud(v):[]).map(x=>String(x));
+      const extra=[]; basis.forEach(b=>{ if(ld.sub==='vertalen') (ANDERS[b]||[]).forEach(x=>extra.push(x));
+        if(!/\s/.test(b)||b.split(' ').length<=3) extra.push(...amVormen(b)) });
+      const fout=new Set((ld.fouten?ld.fouten(v):[]).map(f=>String(f[0]).toLowerCase()));
+      return [...new Set(basis.slice(1).concat(extra))].filter(x=>x&&!fout.has(x.toLowerCase())) };
+  }
 })();

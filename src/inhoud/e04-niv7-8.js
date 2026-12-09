@@ -146,7 +146,7 @@ zegEN({id:'M7.reageren',niv:7,dom:'M',sub:'reageren',naam:'Uitnodigingen aanneme
 PE({id:'M7.cultuur',niv:7,dom:'M',sub:'cultuur',naam:'Naar school in het Verenigd Koninkrijk',opdracht:'Wat weet je over scholen in het Verenigd Koninkrijk?',
   uitleg:'In het VK beginnen kinderen met 4 of 5 jaar op de [[primary school]]. Met 11 gaan ze naar de [[secondary school]], waar ze vaak een uniform dragen. Op hun 16e doen ze examens ([[GCSEs]]), en met 18 de [[A levels]] voor de universiteit.'},[
   'Wat dragen de meeste Britse leerlingen naar school?|een schooluniform|wat ze zelf willen|een sportpak|een hoed',
-  'Hoe heet de brugklas in Engeland?|Year 7|Grade 1§Grade gebruiken ze in Amerika.|Form 1|Class A',
+  'Hoe heet de brugklas in Engeland?|Year 7|Grade 1§Grade gebruiken ze in Amerika.|Group 8§Groep 8 is de laatste klas van de Nederlandse basisschool.|Class A',
   'Welke examens doen Britse leerlingen rond hun 16e?|GCSEs|A levels§Die doen ze rond hun 18e.|SATs|het eindexamen vwo',
   'Wat is een [[boarding school]]?|een school waar leerlingen ook wonen en slapen|een school op een schip|een school voor surfen|een school zonder leraren',
   'Hoe noemen Britse leerlingen de pauze?|break|holiday|lunchtime only|free period',

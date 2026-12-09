@@ -40,9 +40,18 @@ function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>opdrEN(def,
 // Vanaf niveau 3: betekenis (Engels → Nederlands), zelf het Engelse woord (Nederlands → Engels), woord in de zin,
 // en vanaf niveau 6 synoniemen en tegenstellingen.
 function parseWoordEN(x){ const [w,bet,zin,pic,syn,teg]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,pic,syn,teg} }
+// alle synoniemparen uit alle woordlijsten: een synoniem uit een ander thema is ook geen foute keuze (rubbish ≈ waste)
+const SYN_EN={}; const synEN=(a,b)=>{ (SYN_EN[a]=SYN_EN[a]||new Set()).add(b); (SYN_EN[b]=SYN_EN[b]||new Set()).add(a) };
+const synVan=w=>SYN_EN[w]||new Set();
 function woordenEN(niv,thema,naam,regels){
   const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`;
-  const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e.w)).slice(0,n).map(x=>x[veld]);
+  lijst.forEach(e=>{ if(e.syn) synEN(e.w,e.syn) });
+  // betekenisdelen ('wedstrijd, competitie' -> ['wedstrijd','competitie']): woorden die een betekenis delen zijn geen foute keuze
+  const delen=e=>e.bet.split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const deeltBet=(a,b)=>{ const p=delen(a); return delen(b).some(x=>p.includes(x)) };
+  const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e.w&&!deeltBet(x,e)&&x.w!==e.syn&&x.syn!==e.w&&!synVan(e.w).has(x.w))).slice(0,n).map(x=>x[veld]);
+  // ook goed bij zelf typen: het synoniem en woorden uit de lijst met dezelfde betekenis
+  const ookGoed=e=>[...new Set([e.syn].concat(lijst.filter(x=>x!==e&&x.w!==e.w&&deeltBet(x,e)).map(x=>x.w)).filter(x=>x&&x!==e.w))];
   const plaatje=e=>`<span class="plaatje" aria-hidden="true">${e.pic||''}</span> ${esc(e.bet)}`;
   if(niv<=2){
     L({id:id+'.horen',niv,dom:'W',sub:'betekenis',naam:`${naam}: luister en kies`,
@@ -75,21 +84,23 @@ function woordenEN(niv,thema,naam,regels){
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Hoe zeg je <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
-    antw:v=>v.e.w, alt:v=>v.e.syn&&niv>=7?[]:[],
+    antw:v=>v.e.w, alt:v=>ookGoed(v.e),
     fouten:v=>v.f.map(x=>[x,`${x} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord']),
     goedUitleg:v=>v.e.zin?E(esc(v.e.zin.replace('~',v.e.w))):''});
   const metZin=lijst.filter(x=>x.zin&&x.zin.includes('~'));
   if(niv>=4&&metZin.length>=4) L({id:id+'.context',niv,dom:'W',sub:'context',naam:`${naam}: het goede woord in de zin`,
-    uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter staat er al.',
+    uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter en de Nederlandse betekenis staan er al.',
     gen:r=>{ const e=r.pick(metZin); return {e,f:anderen(r,e,'w')} },
-    vraag:v=>`Welk woord past op de open plek?<br>${E(esc(v.e.zin).replace('~',`<span class="gat">${esc(v.e.w[0])}…</span>`))}`,
+    // de Nederlandse betekenis erbij: anders passen vaak meer woorden (I a… with you: agree, am, …)
+    vraag:v=>`Welk Engels woord past op de open plek? Het betekent: <b>${esc(v.e.bet)}</b>.<br>${E(esc(v.e.zin).replace('~',`<span class="gat">${esc(v.e.w[0])}…</span>`))}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord'])),
-    antw:v=>v.e.w, fouten:v=>v.f.map(x=>[x,`${x} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord']),
+    antw:v=>v.e.w, alt:v=>ookGoed(v.e).filter(x=>x[0].toLowerCase()===v.e.w[0].toLowerCase()&&!/\s/.test(x)===!/\s/.test(v.e.w)),
+    fouten:v=>v.f.map(x=>[x,`${x} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${E(esc(v.e.w))} = ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(niv>=5&&rel.length>=4) L({id:id+'.relaties',niv,dom:'W',sub:'relaties',naam:`${naam}: hetzelfde of het tegenovergestelde`,flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin: klopt de zin nog, of zegt hij nu het omgekeerde?',
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg); return {e,soort,f:r.shuffle([...new Set(pool)]).slice(0,3)} },
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!(soort==='syn'&&synVan(e.syn).has(x))); return {e,soort,f:r.shuffle([...new Set(pool)]).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     opties:v=>[[E(esc(v.e[v.soort])),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}. ${E(esc(x))} past daar niet bij.`,'woord'])),
     goedUitleg:v=>`${E(esc(v.e.w))} (${esc(v.e.bet)}) ${v.soort==='syn'?'≈':'↔'} ${E(esc(v.e[v.soort]))}`});

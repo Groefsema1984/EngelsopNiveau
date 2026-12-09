@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '500bec2eb1';
+const BOUW = '3e7726cc27';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1371,9 +1371,18 @@ function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>opdrEN(def,
 // Vanaf niveau 3: betekenis (Engels → Nederlands), zelf het Engelse woord (Nederlands → Engels), woord in de zin,
 // en vanaf niveau 6 synoniemen en tegenstellingen.
 function parseWoordEN(x){ const [w,bet,zin,pic,syn,teg]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,pic,syn,teg} }
+// alle synoniemparen uit alle woordlijsten: een synoniem uit een ander thema is ook geen foute keuze (rubbish ≈ waste)
+const SYN_EN={}; const synEN=(a,b)=>{ (SYN_EN[a]=SYN_EN[a]||new Set()).add(b); (SYN_EN[b]=SYN_EN[b]||new Set()).add(a) };
+const synVan=w=>SYN_EN[w]||new Set();
 function woordenEN(niv,thema,naam,regels){
   const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`;
-  const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e.w)).slice(0,n).map(x=>x[veld]);
+  lijst.forEach(e=>{ if(e.syn) synEN(e.w,e.syn) });
+  // betekenisdelen ('wedstrijd, competitie' -> ['wedstrijd','competitie']): woorden die een betekenis delen zijn geen foute keuze
+  const delen=e=>e.bet.split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const deeltBet=(a,b)=>{ const p=delen(a); return delen(b).some(x=>p.includes(x)) };
+  const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e.w&&!deeltBet(x,e)&&x.w!==e.syn&&x.syn!==e.w&&!synVan(e.w).has(x.w))).slice(0,n).map(x=>x[veld]);
+  // ook goed bij zelf typen: het synoniem en woorden uit de lijst met dezelfde betekenis
+  const ookGoed=e=>[...new Set([e.syn].concat(lijst.filter(x=>x!==e&&x.w!==e.w&&deeltBet(x,e)).map(x=>x.w)).filter(x=>x&&x!==e.w))];
   const plaatje=e=>`<span class="plaatje" aria-hidden="true">${e.pic||''}</span> ${esc(e.bet)}`;
   if(niv<=2){
     L({id:id+'.horen',niv,dom:'W',sub:'betekenis',naam:`${naam}: luister en kies`,
@@ -1406,21 +1415,23 @@ function woordenEN(niv,thema,naam,regels){
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Hoe zeg je <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
-    antw:v=>v.e.w, alt:v=>v.e.syn&&niv>=7?[]:[],
+    antw:v=>v.e.w, alt:v=>ookGoed(v.e),
     fouten:v=>v.f.map(x=>[x,`${x} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord']),
     goedUitleg:v=>v.e.zin?E(esc(v.e.zin.replace('~',v.e.w))):''});
   const metZin=lijst.filter(x=>x.zin&&x.zin.includes('~'));
   if(niv>=4&&metZin.length>=4) L({id:id+'.context',niv,dom:'W',sub:'context',naam:`${naam}: het goede woord in de zin`,
-    uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter staat er al.',
+    uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter en de Nederlandse betekenis staan er al.',
     gen:r=>{ const e=r.pick(metZin); return {e,f:anderen(r,e,'w')} },
-    vraag:v=>`Welk woord past op de open plek?<br>${E(esc(v.e.zin).replace('~',`<span class="gat">${esc(v.e.w[0])}…</span>`))}`,
+    // de Nederlandse betekenis erbij: anders passen vaak meer woorden (I a… with you: agree, am, …)
+    vraag:v=>`Welk Engels woord past op de open plek? Het betekent: <b>${esc(v.e.bet)}</b>.<br>${E(esc(v.e.zin).replace('~',`<span class="gat">${esc(v.e.w[0])}…</span>`))}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord'])),
-    antw:v=>v.e.w, fouten:v=>v.f.map(x=>[x,`${x} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord']),
+    antw:v=>v.e.w, alt:v=>ookGoed(v.e).filter(x=>x[0].toLowerCase()===v.e.w[0].toLowerCase()&&!/\s/.test(x)===!/\s/.test(v.e.w)),
+    fouten:v=>v.f.map(x=>[x,`${x} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${E(esc(v.e.w))} = ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(niv>=5&&rel.length>=4) L({id:id+'.relaties',niv,dom:'W',sub:'relaties',naam:`${naam}: hetzelfde of het tegenovergestelde`,flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin: klopt de zin nog, of zegt hij nu het omgekeerde?',
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg); return {e,soort,f:r.shuffle([...new Set(pool)]).slice(0,3)} },
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!(soort==='syn'&&synVan(e.syn).has(x))); return {e,soort,f:r.shuffle([...new Set(pool)]).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     opties:v=>[[E(esc(v.e[v.soort])),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}. ${E(esc(x))} past daar niet bij.`,'woord'])),
     goedUitleg:v=>`${E(esc(v.e.w))} (${esc(v.e.bet)}) ${v.soort==='syn'?'≈':'↔'} ${E(esc(v.e[v.soort]))}`});
@@ -2102,11 +2113,11 @@ PG({id:'G5.thereis',niv:5,dom:'G',sub:'zinsbouw',naam:'there is, there are, some
   uitleg:'[[There is]] (er is) bij één ding, [[there are]] (er zijn) bij meer dingen. [[some]] gebruik je in een gewone zin, [[any]] in vragen en ontkenningen: [[There are some apples. Are there any apples? There aren\'t any apples.]]'},[
   '@___ a cat in the garden.|There is|There are§Een kat is één dier: there is.|It is§Er is = there is.',
   '@___ three books on the table.|There are|There is§Drie boeken is meervoud: there are.|They are§Er zijn = there are.',
-  '@Is there ___ milk in the fridge?|any|some§In een vraag gebruik je meestal any.|a§Milk kun je niet tellen: any.',
+  '@There isn\'t ___ milk in the fridge.|any|some§In een ontkennende zin (isn\'t) gebruik je any.|a§Milk kun je niet tellen, en na isn\'t gebruik je any.',
   '@There aren\'t ___ chairs in the room.|any|some§In een ontkenning gebruik je any.|no§Aren\'t + no is dubbel ontkennend.',
   '@I would like ___ water, please.|some|any§In een gewone zin (en een aanbod of verzoek) gebruik je some.|a§Water kun je niet tellen.',
   '@___ two bathrooms in our house.|There are|There is§Twee badkamers is meervoud.|Has§In het Engels: there are.',
-  '@Are there ___ good films on TV tonight?|any|some§In een vraag gebruik je meestal any.|a§Films is meervoud.']);
+  '@There aren\'t ___ good films on TV tonight.|any|some§In een ontkennende zin (aren\'t) gebruik je any.|a§Films is meervoud, en na aren\'t gebruik je any.']);
 spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die je niet hoort ([[knee, write, listen]]) of klanken die je op verschillende manieren schrijft ([[because, beautiful, people]]). Leer het woordbeeld: kijk, zeg, dek af, schrijf, controleer.",[
   'because|I stay home ~ I am ill.|becouse,becaus,beacause|be-cause: de au schrijf je als au.',
   'beautiful|What a ~ day!|beatiful,beautifull,butiful|beau-ti-ful: met eau en één l.',
@@ -2470,7 +2481,7 @@ zegEN({id:'M7.reageren',niv:7,dom:'M',sub:'reageren',naam:'Uitnodigingen aanneme
 PE({id:'M7.cultuur',niv:7,dom:'M',sub:'cultuur',naam:'Naar school in het Verenigd Koninkrijk',opdracht:'Wat weet je over scholen in het Verenigd Koninkrijk?',
   uitleg:'In het VK beginnen kinderen met 4 of 5 jaar op de [[primary school]]. Met 11 gaan ze naar de [[secondary school]], waar ze vaak een uniform dragen. Op hun 16e doen ze examens ([[GCSEs]]), en met 18 de [[A levels]] voor de universiteit.'},[
   'Wat dragen de meeste Britse leerlingen naar school?|een schooluniform|wat ze zelf willen|een sportpak|een hoed',
-  'Hoe heet de brugklas in Engeland?|Year 7|Grade 1§Grade gebruiken ze in Amerika.|Form 1|Class A',
+  'Hoe heet de brugklas in Engeland?|Year 7|Grade 1§Grade gebruiken ze in Amerika.|Group 8§Groep 8 is de laatste klas van de Nederlandse basisschool.|Class A',
   'Welke examens doen Britse leerlingen rond hun 16e?|GCSEs|A levels§Die doen ze rond hun 18e.|SATs|het eindexamen vwo',
   'Wat is een [[boarding school]]?|een school waar leerlingen ook wonen en slapen|een school op een schip|een school voor surfen|een school zonder leraren',
   'Hoe noemen Britse leerlingen de pauze?|break|holiday|lunchtime only|free period',
@@ -2731,7 +2742,7 @@ PGO({id:'G9.perfect',niv:9,dom:'G',sub:'werkwoorden',naam:'Present perfect: have
   uitleg:'<b>Present perfect</b> ([[have / has + voltooid deelwoord]]): iets in het verleden dat nu nog belangrijk is, ervaringen ([[ever, never]]) en net gebeurd ([[just, already, yet]]). Je noemt géén precies moment in het verleden: [[I have seen that film]] (maar: [[I saw it yesterday]]).'},[
   '@Have you ever ___ (be) to London?|been|was§Na have komt het voltooid deelwoord: been.|be§Na have komt het voltooid deelwoord.',
   '@I ___ (never / eat) sushi.|have never eaten|never ate§Een ervaring zonder tijdstip: present perfect.|has never eaten§Bij I: have.',
-  '@She ___ (just / finish) her homework.|has just finished|just finished§Met just (net) gebruik je meestal de present perfect.|have just finished§Bij she: has.',
+  '@We ___ (know) each other since we were five.|have known|knew§Met since (sinds) en iets wat nog steeds zo is: present perfect.|are knowing§Know gebruik je niet in de -ing-vorm, en bij since hoort de present perfect.',
   '@We ___ (already / see) this film.|have already seen|already saw§Met already gebruik je de present perfect.|have already saw§Na have: seen, niet saw.',
   '@___ you finished yet?|Have|Did§Met yet en finished: present perfect, dus Have.|Has§Bij you: Have.',
   '@My parents ___ (live) in this house since 2010.|have lived|live§Met since (sinds) en tot nu: present perfect.|lived§Ze wonen er nog steeds: present perfect.',
@@ -2910,9 +2921,9 @@ V3E({id:'G10.schrijven',niv:10,dom:'G',sub:'schrijven',naam:'Je mening onderbouw
 // ---------- Niveau 10: spreken ----------
 zegEN({id:'M10.situaties',niv:10,dom:'M',sub:'situaties',naam:'Een sollicitatiegesprek',opdracht:'Wat zeg je?'},[
   'De interviewer vraagt: [[Could you tell me a bit about yourself?]]|I\'m seventeen, I\'m in my final year at school and I enjoy working with people. / Sure. I\'m a student and I work in a café on Saturdays.|Yes, I could.§Je vertelt niets over jezelf.|What do you want to know?§Dat is ontwijkend.|I\'m fine, thank you.§Dat is een antwoord op How are you?',
-  'De interviewer vraagt: [[Why do you want this job?]]|Because I love working with children and I\'d like to gain more experience. / I\'m interested in this job because I enjoy helping people.|Because I need money.§Dat is eerlijk, maar laat geen motivatie voor de baan zien.|I don\'t know, my mum said I should.§Dat maakt geen goede indruk.|Yes, I want it.§Je legt niet uit waarom.',
-  'De interviewer vraagt: [[What is your greatest weakness?]]|Sometimes I\'m a bit too perfectionist, but I\'m learning to manage my time better. / I can be impatient, but I\'m working on it.|I don\'t have any weaknesses.§Dat komt arrogant over.|I\'m always late and I hate working.§Dat maakt een slechte indruk.|My weakness is football.§Dat begrijpt niemand.',
-  'Aan het eind vraagt de interviewer: [[Do you have any questions for us?]]|Yes, what would a typical working day look like? / Could you tell me more about the training?|No.§Een vraag stellen laat interesse zien.|How much holiday do I get?§Dat is niet de beste eerste vraag.|Did I get the job?§Dat vraag je niet in het gesprek.',
+  'De interviewer vraagt: [[Why do you want this job?]]|Because I love working with children and I\'d like to gain more experience. / I\'m interested in this job because I enjoy helping people.|I saw the job online yesterday.§Je vertelt waar je de vacature zag, niet waarom je de baan wilt.|I\'m fine, thank you.§Dat is een antwoord op How are you?|Yes, I want it.§Je legt niet uit waarom.',
+  'De interviewer vraagt: [[What is your greatest weakness?]]|Sometimes I\'m a bit too perfectionist, but I\'m learning to manage my time better. / I can be impatient, but I\'m working on it.|My greatest strength is that I work hard.§Je noemt een sterke kant, maar de vraag gaat over een zwakke kant.|Yes, I am.§Dat is geen antwoord op een vraag met what.|My weakness is football.§Dat begrijpt niemand: zo beantwoord je de vraag niet.',
+  'Aan het eind vraagt de interviewer: [[Do you have any questions for us?]]|Yes, what would a typical working day look like? / Could you tell me more about the training?|No.§Een vraag stellen laat interesse zien.|Yes, I have.§Je zegt dat je een vraag hebt, maar je stelt hem niet.|Did I get the job?§Dat vraag je niet in het gesprek.',
   'Je wilt aan het eind bedanken.|Thank you for your time. I look forward to hearing from you. / Thank you for the interview.|Bye!§Te informeel.|Please give me the job.§Dat is te opdringerig.|See you tomorrow at work!§Je hebt de baan nog niet.']);
 zegEN({id:'M10.reageren',niv:10,dom:'M',sub:'reageren',naam:'Argumenteren en overtuigen',opdracht:'Wat zeg je?'},[
   'Je wilt een tegenargument geven.|I see your point, but on the other hand, it is very expensive. / That\'s true, but have you considered the costs?|You are completely wrong.§Dat is niet overtuigend en onbeleefd.|I agree with everything.§Dat is geen tegenargument.|Whatever.§Dat is onbeleefd.',
@@ -3106,7 +3117,7 @@ PG({id:'W12.nuance',niv:12,dom:'W',sub:'betekenis',naam:'Nuance en precieze woor
   '@Are you ___ that I\'m lying?|implying|inferring§Infer = afleiden (de luisteraar). Suggereren = imply.|insisting§Insisting = aandringen.',
   '@From his silence, I ___ that he was upset.|inferred|implied§Imply = suggereren (de spreker). Afleiden = infer.|referred§Refer = verwijzen.',
   '@A judge must be ___: she should not favour either side.|disinterested|uninterested§Uninterested = niet geïnteresseerd. Onpartijdig = disinterested.|interesting§Dat past niet.',
-  '@I can\'t work with these ___ interruptions!|continual|continuous§Continuous = zonder onderbreking. Steeds weer = continual.|continuing§Dat is minder precies.',
+  '@I can\'t work with these ___ interruptions!|continual|continuous§Continuous = zonder onderbreking. Steeds weer = continual.|continuation§Dat is een zelfstandig naamwoord, geen bijvoeglijk naamwoord.',
   '@It\'s not about the money; it\'s a matter of ___.|principle|principal§Principal = voornaamste of directeur. Principe = principle.|principality§Principality = vorstendom.',
   '@The ___ reason for the delay was a lack of staff.|principal|principle§Principle = principe. Voornaamste = principal.|primal§Primal = oer-, primitief.']);
 
@@ -3726,8 +3737,53 @@ TEKSTE(8,{titel:'The last match',fictie:true,tekst:['Two minutes to go, and the 
     if(ld&&ld.openOk&&(it.vorm==='open'||it.vorm==='faded2')&&(!ld.openOk(it.v)||(ld.verbeter&&typeof leesSteun==='function'&&leesSteun()))) it=_maakItemVorm(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
     if(ld&&ld.typGat&&it.vorm==='open'){ const keus=[kaal(it.v.goed)].concat(it.v.fout.map(f=>kaal(f[0]))).sort((a,b)=>a.localeCompare(b,'en'));
       it.vraag=`Typ het goede antwoord.<br>${String(it.vraag).replace(/^Kies [^<]*<br>/,'')}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
+    // ook bij andere typvragen met een open plek zonder hint tussen haakjes (bv. 'I promise I ___ tell anyone.'):
+    // zonder keuzes passen er vaak meer woorden (won't, will, can't…). De keuzes staan erbij, typen blijft de oefening.
+    else if(ld&&!ld.dictee&&it.vorm==='open'&&it.v&&it.v.goed!=null&&Array.isArray(it.v.fout)&&it.v.fout.length&&/___/.test(String(it.vraag))&&!/___\s*\(/.test(String(it.vraag))&&!/Kies uit:/.test(String(it.vraag))){
+      const keus=[...new Set([kaal(it.v.goed)].concat(it.v.fout.map(f=>kaal(f[0]))))].sort((a,b)=>a.localeCompare(b,'en'));
+      it.vraag=`${String(it.vraag)}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
     if(ld&&ld.verbeter&&it.vorm==='open') it.vraag=`Deze zin bevat een fout. Typ de zin goed over.<span class="breedvak"></span><br><i>${E(esc(bijnaZin(it.v)))}</i>`;
     return it };
+})();
+
+// ===== Ook goed bij zelf typen: Amerikaanse spelling en gangbare andere woorden (besluit 2-12-2026) =====
+// Brits Engels is de standaard, maar een Amerikaans woord of Amerikaanse spelling rekenen we niet fout.
+// Niet bij de spellingsdictees: daar oefen je juist de Britse spelling van het woord dat je hoort.
+(function(){
+  const ANDERS={ maths:['math'], headteacher:['head teacher','head','principal'], sofa:['couch','settee'], bike:['bicycle'], football:['soccer'],
+    shop:['store'], 'police officer':['policeman','policewoman'], 'shop assistant':['sales assistant','salesperson'], firefighter:['fireman','firewoman'],
+    vet:['veterinarian'], 'watch TV':['watch television'], underground:['tube','subway'], plane:['aeroplane','airplane'], motorbike:['motorcycle'],
+    lorry:['truck'], holiday:['vacation'], luggage:['baggage'], rubbish:['garbage','trash'], flat:['apartment'], autumn:['fall'], attic:['loft'],
+    hoover:['vacuum'], 'tidy up':['tidy','clean up'], 'do the dishes':['wash up','do the washing-up'], jumper:['sweater','pullover'],
+    trainers:['sneakers'], pavement:['sidewalk'], crossroads:['crossing','junction','intersection'], 'town hall':['city hall'], harbour:['port'],
+    'pocket money':['allowance'], wallet:['purse'], queue:['line'], present:['gift'], biscuit:['cookie'], 'skipping rope':['jump rope'],
+    sandpit:['sandbox'], 'teddy bear':['teddy'], 'go shopping':['shop'], cook:['chef'], 'stomach ache':['stomachache','tummy ache'],
+    ill:['sick'], test:['exam'], mark:['grade'], pupil:['student'], canteen:['cafeteria'], 'bus stop':['bus station'] };
+  // per woord, voorzichtig: alleen bekende Britse uitgangen (colour, organise, centre, catalogue, travelled, defence…)
+  const GEEN_OUR=/^(four|your|hour|tour|pour|flour|sour|detour|devour|contour|our)$/;
+  const GEEN_ISE=/(practise|advise|exercise|surprise|promise|rise|wise|noise|raise|praise|despise|compromise|advertise|televise|supervise|revise|improvise|enterprise|expertise|premise|disguise|devise|cruise|paradise|concise|precise|treatise|chemise|demise|reprise|incise|excise)$/;
+  const LL=/^(travel|cancel|label|model|level|fuel|signal|quarrel|marvel|dial|total|counsel|channel|tunnel|shovel|jewel)l(ed|ing|er|ers)$/;
+  const amWoord=w=>{ const o=[]; const k=w.toLowerCase();
+    if(/our(s|ed|ing|ite|ites|able|ful)?$/.test(k)&&!GEEN_OUR.test(k.replace(/(s|ed|ing|ite|ites|able|ful)$/,''))&&k.length>4) o.push(w.replace(/our(s|ed|ing|ite|ites|able|ful)?$/,'or$1'));
+    const st=k.replace(/(s|d)$/,''); if(/[a-z]{3,}is(e|es|ed|ing|ation|ations)$/.test(k)&&!GEEN_ISE.test(k.replace(/(s|d|ing)$/,'').replace(/ing$/,'e'))&&!GEEN_ISE.test(st)) o.push(w.replace(/is(e|es|ed|ing|ation|ations)$/,'iz$1'));
+    if(/(cen|thea|lit|met|kilomet|centimet|millimet|fib)re(s)?$/.test(k)) o.push(w.replace(/re(s)?$/,'er$1'));
+    if(/(catal|dial|monol|anal)ogue(s)?$/.test(k)) o.push(w.replace(/ogue(s)?$/,'og$1'));
+    if(LL.test(k)) o.push(w.replace(/l(ed|ing|er|ers)$/,'$1'));
+    if(/^(defence|offence|licence|pretence)$/.test(k)) o.push(w.replace(/ce$/,'se'));
+    if(/^practise(s|d)?$/.test(k)) o.push(w.replace('practise','practice'));
+    if(/^grey/.test(k)) o.push(w.replace(/^grey/i,'gray')); if(/^tyres?$/.test(k)) o.push(w.replace(/^tyre/,'tire'));
+    if(/^programmes?$/.test(k)) o.push(w.replace('programme','program')); if(k==='mum') o.push('mom'); if(k==='aeroplane') o.push('airplane');
+    return o };
+  const amVormen=t=>{ const ws=t.split(' '); const out=new Set(); ws.forEach((w,i)=>amWoord(w).forEach(x=>{ const c=ws.slice(); c[i]=x; out.add(c.join(' ')) })); return [...out] };
+  for(const ld of LDS){
+    if(!ld.antw||ld.sub==='spelling'||!(ld.dom==='W'||ld.dom==='G')) continue;
+    const oud=ld.alt;
+    ld.alt=function(v){ const basis=[ld.antw(v)].concat(oud?oud(v):[]).map(x=>String(x));
+      const extra=[]; basis.forEach(b=>{ if(ld.sub==='vertalen') (ANDERS[b]||[]).forEach(x=>extra.push(x));
+        if(!/\s/.test(b)||b.split(' ').length<=3) extra.push(...amVormen(b)) });
+      const fout=new Set((ld.fouten?ld.fouten(v):[]).map(f=>String(f[0]).toLowerCase()));
+      return [...new Set(basis.slice(1).concat(extra))].filter(x=>x&&!fout.has(x.toLowerCase())) };
+  }
 })();
 
 // ===== Slot van de vragenbank: van alle Engelse leesteksten leerdoelen maken (per niveau per leesvaardigheid) =====
