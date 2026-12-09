@@ -64,10 +64,30 @@ function voorleesStukken(el,dom){
   return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
 }
 function voorleesTekst(){ return voorleesStukken().map(x=>x.t).join(' ') }
-function stopVoorlezen(){ OPNAME.beurt++; try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ if(OPNAME.klaar) OPNAME.klaar(false) }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
+function stopVoorlezen(){ try{ if(typeof LBALK!=='undefined'&&LBALK.aan) luisterStop(false) }catch(e){} OPNAME.beurt++; try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ if(OPNAME.klaar) OPNAME.klaar(false) }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
 // dictee en luisterfragmenten: altijd Engels, rustig tempo
-function spreek(t,taal='en'){ stopVoorlezen(); ontgrendelAudio(); speelStukken([{taal,t}],Math.min(t.length>120?.9:.85,leesTempo())) }
+function spreek(t,taal='en'){ stopVoorlezen(); ontgrendelAudio(); speelStukken([{taal,t}],Math.min(t.length>120?.9:.85,leesTempo()),true) }
+// ----- luisterbalk: loopt mee met de stem, zodat je ziet hoe lang het fragment nog duurt (Sander 9-12) -----
+// Voortgang = gesproken tekens / alle tekens; binnen een zin met de opname (currentTime/duration) of een schatting bij de apparaatstem.
+const LBALK={aan:false,tot:1,klaar:0,zin:0,frac:0,raf:0,bron:null};
+function luisterBalk(p){
+  const els=document.querySelectorAll('.luisterbalk'); if(!els.length) return;
+  const w=Math.max(0,Math.min(1,p));
+  els.forEach(b=>{ b.classList.toggle('aan',LBALK.aan); const s=b.firstElementChild; if(s) s.style.width=(w*100).toFixed(1)+'%'; b.setAttribute('aria-valuenow',String(Math.round(w*100))) });
+}
+function luisterTik(){
+  cancelAnimationFrame(LBALK.raf); if(!LBALK.aan) return;
+  let f=LBALK.frac; const b=LBALK.bron;
+  if(b&&b.audio&&b.audio.duration>0&&isFinite(b.audio.duration)) f=Math.min(1,b.audio.currentTime/b.audio.duration);
+  else if(b&&b.start) f=Math.min(.97,(performance.now()-b.start)/b.duur);
+  LBALK.frac=f; luisterBalk((LBALK.klaar+LBALK.zin*f)/LBALK.tot);
+  LBALK.raf=requestAnimationFrame(luisterTik);
+}
+function luisterStart(tot){ LBALK.aan=true; LBALK.tot=Math.max(1,tot); LBALK.klaar=0; LBALK.zin=0; LBALK.frac=0; LBALK.bron=null; luisterBalk(0); luisterTik() }
+function luisterZin(len,bron){ LBALK.zin=len; LBALK.frac=0; LBALK.bron=bron }
+function luisterZinKlaar(){ LBALK.klaar+=LBALK.zin; LBALK.zin=0; LBALK.frac=0; LBALK.bron=null }
+function luisterStop(af){ cancelAnimationFrame(LBALK.raf); if(af) luisterBalk(1); LBALK.aan=false; setTimeout(()=>{ if(!LBALK.aan) luisterBalk(af?1:0) },af?600:0) }
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
   const st=voorleesStukken(); if(!st.length) return;
@@ -102,7 +122,7 @@ function ontgrendelAudio(){
 function speelOpname(z,taal='en'){
   return new Promise(klaar=>{
     let af=false; const k=x=>{ if(af) return; af=true; OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
-    try{ const a=OPNAME.el||(OPNAME.el=new Audio()); STEM.audio=a;
+    try{ const a=OPNAME.el||(OPNAME.el=new Audio()); STEM.audio=a; if(LBALK.aan&&LBALK.bron) LBALK.bron.audio=a;
       a.onended=()=>k(true); a.onerror=()=>k(false);
       a.src=OPNAME_MAP+taal+'/'+zinSleutel(z)+'.mp3';
       const r=leesLangzaam()?.85:1; try{ a.preservesPitch=true; a.defaultPlaybackRate=r; a.playbackRate=r }catch(e){}
@@ -116,23 +136,29 @@ function zegApparaat(z,taal,r){
     let af=false; const k=x=>{ if(af) return; af=true; clearTimeout(t); OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
     const t=setTimeout(()=>k(true),4000+z.length*150);   // sommige browsers melden het einde niet
     const stem=_stemmen[taal]||null; const u=new SpeechSynthesisUtterance(z); u.lang=stem?stem.lang:(taal==='en'?'en-GB':'nl-NL'); if(stem) try{ u.voice=stem }catch(e){}
-    u.rate=taal==='en'?r:Math.max(r,.9); u.pitch=1; u.onend=()=>k(true); u.onerror=()=>k(false); speechSynthesis.speak(u);
+    u.rate=taal==='en'?r:Math.max(r,.9); u.pitch=1; if(LBALK.aan&&LBALK.bron){ LBALK.bron.start=performance.now(); LBALK.bron.duur=Math.max(600,z.length*70/u.rate) } u.onend=()=>k(true); u.onerror=()=>k(false); speechSynthesis.speak(u);
   });
 }
 // alles achter elkaar: Engelse zinnen met opname via de opname, de rest met de stem van het apparaat
-function speelStukken(stukken,tempo){
+function speelStukken(stukken,tempo,balk){
   const beurt=++OPNAME.beurt; STEM.bezig=true;
   opnamesLaden().then(async()=>{
     if(beurt!==OPNAME.beurt) return;
-    if(!stukken.some(x=>zinnen(x.t).some(z=>heeftOpname(z,x.taal)))){ STEM.bezig=false; return apparaatStukken(stukken,tempo) }
+    const metOpname=stukken.some(x=>zinnen(x.t).some(z=>heeftOpname(z,x.taal)));
+    if(!metOpname&&!balk){ STEM.bezig=false; return apparaatStukken(stukken,tempo) }
     const r=tempo||leesTempo(); await stemmenKlaar(); try{ speechSynthesis.cancel() }catch(e){}
+    if(beurt!==OPNAME.beurt) return;
+    if(balk) luisterStart(stukken.reduce((n,x)=>n+zinnen(x.t).reduce((m,z)=>m+z.length,0),0));
     for(const x of stukken) for(const z of zinnen(x.t)){
       if(beurt!==OPNAME.beurt) return;
-      if(heeftOpname(z,x.taal)&&await speelOpname(z,x.taal)) continue;
+      if(balk) luisterZin(z.length,{});
+      if(heeftOpname(z,x.taal)&&await speelOpname(z,x.taal)){ if(balk) luisterZinKlaar(); continue }
       if(beurt!==OPNAME.beurt) return;
+      if(balk) luisterZin(z.length,{});
       await zegApparaat(z,x.taal,r);
+      if(balk) luisterZinKlaar();
     }
-    if(beurt===OPNAME.beurt){ STEM.bezig=false; STEM.audio=null }
+    if(beurt===OPNAME.beurt){ STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(true) }
   });
 }
 const STEM_SLEUTEL='eon-stem';
