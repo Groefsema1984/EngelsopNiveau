@@ -630,6 +630,11 @@ body[data-fase="midden"] .leestekst{font-size:20px}
 .tikwoord.fout{border-color:var(--fout);background:color-mix(in srgb,var(--fout) 10%,var(--kaart))}
 .taalin input{font-size:22px;letter-spacing:.3px;width:min(520px,100%)}
 .dicteeknop{margin:4px 0 12px}
+/* luisterbalk: loopt mee met de stem (hoe lang duurt het fragment nog?) */
+.luisterbalk{height:8px;max-width:420px;margin:-4px 0 14px;border-radius:99px;background:var(--lijn);overflow:hidden;opacity:.55;transition:opacity .3s}
+.luisterbalk.aan{opacity:1}
+.luisterbalk>span{display:block;height:100%;width:0;border-radius:inherit;background:var(--acc)}
+@media (prefers-reduced-motion:reduce){.luisterbalk{transition:none}}
 .regelkaart ul{margin:6px 0 0;padding-left:20px;line-height:1.5}
 .regelkaart li{margin-bottom:8px}
 .fitvraag{font-size:clamp(22px,3.4vw,32px);font-weight:700;letter-spacing:0;font-variant-numeric:normal}
@@ -882,7 +887,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.3e7726cc27.js"></script>
+<script src="app.6f3d16f8b9.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

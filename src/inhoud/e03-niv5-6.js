@@ -25,13 +25,13 @@ luisterEN(5,'verhaal','Gesprekken over vrije tijd en school',[
   {titel:'Een verjaardagscadeau',soort:'gesprek',tekst:'Tom: It\'s Emma\'s birthday on Saturday. What can we buy her? Sara: She loves reading. What about a book? Tom: She has lots of books. She wants a new phone case. Sara: OK, that\'s a good idea, and it\'s not expensive.',
    vragen:['Wanneer is Emma jarig?|zaterdag|zondag|vandaag|vrijdag','Waarom kopen ze geen boek?|Emma heeft al veel boeken.|Boeken zijn te duur.|Emma leest niet graag.|De winkel is dicht.','Wat kopen ze uiteindelijk?|een telefoonhoesje|een boek|een nieuwe telefoon|een spel']}]);
 luisterZinnen(5,'informatie','Omroepberichten',[
-  'The train to London leaves from platform three.|Perron 3, naar Londen|Perron 13, naar Londen|Perron 3, uit Londen|Perron 2, naar Londen',
-  'The museum is closed on Mondays.|op maandag dicht|op maandag open|op zondag dicht|elke dag open',
-  'Flight BA 204 to Amsterdam is delayed.|De vlucht naar Amsterdam heeft vertraging.|De vlucht naar Amsterdam is geannuleerd.|De vlucht vertrekt nu.|De vlucht komt uit Amsterdam.',
-  'Tickets cost six pounds for children and ten pounds for adults.|kinderen £6, volwassenen £10|kinderen £10, volwassenen £6|iedereen £6|kinderen £16',
-  'The swimming pool opens at seven in the morning.|om 7 uur \'s ochtends|om 7 uur \'s avonds|om 11 uur \'s ochtends|om 17 uur',
-  'Please do not leave your bags alone.|Laat je tassen niet alleen staan.|Neem geen tassen mee.|Zet je tas hier neer.|Je tas is gevonden.',
-  'The shop closes in fifteen minutes.|De winkel gaat over een kwartier dicht.|De winkel gaat over 50 minuten dicht.|De winkel is 15 minuten open.|De winkel gaat over een kwartier open.'],{opdracht:'🎧 Luister naar het bericht. Wat hoor je?'});
+  'The train to London leaves from platform three.|?Van welk perron gaat de trein, en waarheen?|Perron 3, naar Londen|Perron 13, naar Londen|Perron 3, uit Londen|Perron 2, naar Londen',
+  'The museum is closed on Mondays.|?Wanneer is het museum dicht?|op maandag dicht|op maandag open|op zondag dicht|elke dag open',
+  'Flight BA 204 to Amsterdam is delayed.|?Wat is er met de vlucht naar Amsterdam?|De vlucht naar Amsterdam heeft vertraging.|De vlucht naar Amsterdam is geannuleerd.|De vlucht vertrekt nu.|De vlucht komt uit Amsterdam.',
+  'Tickets cost six pounds for children and ten pounds for adults.|?Wat kosten de kaartjes?|kinderen £6, volwassenen £10|kinderen £10, volwassenen £6|iedereen £6|kinderen £16',
+  'The swimming pool opens at seven in the morning.|?Hoe laat gaat het zwembad open?|om 7 uur \'s ochtends|om 7 uur \'s avonds|om 11 uur \'s ochtends|om 17 uur',
+  'Please do not leave your bags alone.|?Wat wordt er gevraagd?|Laat je tassen niet alleen staan.|Neem geen tassen mee.|Zet je tas hier neer.|Je tas is gevonden.',
+  'The shop closes in fifteen minutes.|?Wanneer gaat de winkel dicht?|De winkel gaat over een kwartier dicht.|De winkel gaat over 50 minuten dicht.|De winkel is 15 minuten open.|De winkel gaat over een kwartier open.'],{opdracht:'🎧 Luister naar het bericht. Wat hoor je?'});
 luisterZinnen(5,'opdrachten','Een recept volgen',[
   'First, wash your hands.|eerst je handen wassen|eerst de oven aanzetten|eerst de groente snijden|eerst de tafel dekken',
   'Cut the tomatoes into small pieces.|de tomaten in kleine stukjes snijden|de tomaten wassen|de tomaten koken|de tomaten in grote stukken snijden',
@@ -180,20 +180,20 @@ luisterEN(6,'verhaal','Verhalen en gesprekken',[
   {titel:'Een schoolproject over plastic',soort:'presentatie',tekst:'Good morning, everyone. Our project is about plastic in the sea. Every year, millions of tonnes of plastic end up in the ocean. Fish and birds eat it, and they get ill. So what can you do? Use a reusable water bottle, say no to plastic bags and always recycle. Thank you for listening!',
    vragen:['Waar gaat het project over?|plastic in de zee|vissen in de rivier|vogels in de stad|recyclen van papier','Wat gebeurt er met vissen en vogels?|Ze eten het plastic en worden ziek.|Ze bouwen er nesten van.|Ze zwemmen weg.|Ze worden groter.','Wat is één van de tips?|een hervulbare waterfles gebruiken|minder vis eten|niet meer naar het strand gaan|plastic tassen kopen']}]);
 luisterZinnen(6,'bedoeling','Hoe bedoelt iemand het?',[
-  'Oh no! I\'ve lost my keys again!|Hij baalt.|Hij is blij.|Hij is verbaasd over een cadeau.|Hij is moe.',
-  'Wow! Is this for me? Thank you so much!|Ze is blij verrast.|Ze is boos.|Ze verveelt zich.|Ze is bang.',
-  'Could you turn the music down, please? I\'m trying to sleep.|Hij vraagt beleefd om zachter te doen.|Hij wil dat de muziek harder gaat.|Hij vraagt welke muziek het is.|Hij zegt dat hij de muziek mooi vindt.',
-  'Why don\'t we go swimming? It\'s so hot!|Ze doet een voorstel.|Ze klaagt over het zwembad.|Ze geeft een bevel.|Ze vraagt de weg.',
-  'Don\'t touch that! It\'s very hot!|Ze waarschuwt.|Ze nodigt uit.|Ze bedankt.|Ze vraagt om hulp.',
-  'I\'m afraid we don\'t have any tickets left.|De kaartjes zijn op.|Er zijn nog genoeg kaartjes.|Hij is bang.|De kaartjes zijn gratis.',
-  'Well done! You did a great job!|Ze geeft een compliment.|Ze is teleurgesteld.|Ze geeft een waarschuwing.|Ze stelt een vraag.'],{opdracht:'🎧 Luister. Wat bedoelt de spreker?'});
+  'Oh no! I\'ve lost my keys again!|?Hoe voelt de spreker zich?|Hij baalt.|Hij is blij.|Hij is verbaasd over een cadeau.|Hij is moe.',
+  'Wow! Is this for me? Thank you so much!|?Hoe voelt de spreker zich?|Ze is blij verrast.|Ze is boos.|Ze verveelt zich.|Ze is bang.',
+  'Could you turn the music down, please? I\'m trying to sleep.|?Wat vraagt de spreker?|Hij vraagt beleefd om zachter te doen.|Hij wil dat de muziek harder gaat.|Hij vraagt welke muziek het is.|Hij zegt dat hij de muziek mooi vindt.',
+  'Why don\'t we go swimming? It\'s so hot!|?Wat doet de spreker?|Ze doet een voorstel.|Ze klaagt over het zwembad.|Ze geeft een bevel.|Ze vraagt de weg.',
+  'Don\'t touch that! It\'s very hot!|?Wat doet de spreker?|Ze waarschuwt.|Ze nodigt uit.|Ze bedankt.|Ze vraagt om hulp.',
+  'I\'m afraid we don\'t have any tickets left.|?Wat zegt de spreker over de kaartjes?|De kaartjes zijn op.|Er zijn nog genoeg kaartjes.|Hij is bang.|De kaartjes zijn gratis.',
+  'Well done! You did a great job!|?Wat doet de spreker?|Ze geeft een compliment.|Ze is teleurgesteld.|Ze geeft een waarschuwing.|Ze stelt een vraag.'],{opdracht:'🎧 Luister. Wat bedoelt de spreker?'});
 luisterZinnen(6,'informatie','Weerbericht en tijden',[
-  'Tomorrow will be cloudy in the morning, with sunshine in the afternoon.|\'s ochtends bewolkt, \'s middags zon|de hele dag zon|\'s ochtends zon, \'s middags regen|de hele dag bewolkt',
-  'Temperatures will drop to minus two tonight.|Vannacht wordt het min 2 graden.|Vannacht wordt het 2 graden.|Vannacht wordt het min 12 graden.|Morgen wordt het 2 graden.',
-  'Heavy rain is expected in Scotland this weekend.|Dit weekend veel regen in Schotland.|Dit weekend zon in Schotland.|Vandaag regen in Engeland.|Dit weekend sneeuw in Schotland.',
-  'The concert starts at a quarter to eight.|kwart voor acht|kwart over acht|half acht|kwart voor zeven',
-  'The next bus leaves in twenty minutes.|over twintig minuten|over twaalf minuten|over twee minuten|over een uur',
-  'Our shop is open from nine till half past five.|van 9 tot half 6|van 9 tot 5|van half 9 tot 5|van 9 tot half 5'],{opdracht:'🎧 Luister. Wat hoor je?'});
+  'Tomorrow will be cloudy in the morning, with sunshine in the afternoon.|?Wat voor weer wordt het morgen?|\'s ochtends bewolkt, \'s middags zon|de hele dag zon|\'s ochtends zon, \'s middags regen|de hele dag bewolkt',
+  'Temperatures will drop to minus two tonight.|?Hoe koud wordt het vannacht?|Vannacht wordt het min 2 graden.|Vannacht wordt het 2 graden.|Vannacht wordt het min 12 graden.|Morgen wordt het 2 graden.',
+  'Heavy rain is expected in Scotland this weekend.|?Wat voor weer wordt er verwacht, en waar?|Dit weekend veel regen in Schotland.|Dit weekend zon in Schotland.|Vandaag regen in Engeland.|Dit weekend sneeuw in Schotland.',
+  'The concert starts at a quarter to eight.|?Hoe laat begint het concert?|kwart voor acht|kwart over acht|half acht|kwart voor zeven',
+  'The next bus leaves in twenty minutes.|?Wanneer gaat de volgende bus?|over twintig minuten|over twaalf minuten|over twee minuten|over een uur',
+  'Our shop is open from nine till half past five.|?Wanneer is de winkel open?|van 9 tot half 6|van 9 tot 5|van half 9 tot 5|van 9 tot half 5'],{opdracht:'🎧 Luister. Wat hoor je?'});
 
 // ---------- Niveau 6: lezen ----------
 TEKSTE(6,{titel:'Kids and screen time',tekst:['Most children in Britain spend more than three hours a day looking at a screen. They watch videos, play games and chat with friends. Is that a problem?','Doctors say that too much screen time can be bad for your eyes and your sleep. The blue light from a phone makes it harder to fall asleep. That is why they advise turning off all screens one hour before bedtime.','However, screens are not all bad. You can learn a lot online, and video calls help you stay in touch with friends and family who live far away. The most important thing, experts say, is balance: play outside, read a book and meet your friends in real life too.'],vragen:[

@@ -82,7 +82,7 @@ function woordenEN(niv,thema,naam,regels){
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort: leer het woordbeeld.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
-    vraag:v=>`Hoe zeg je <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
+    vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     antw:v=>v.e.w, alt:v=>ookGoed(v.e),
     fouten:v=>v.f.map(x=>[x,`${x} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord']),
@@ -128,12 +128,13 @@ function luisterEN(niv,sub,naam,fragmenten,extra={}){
 }
 // korte zinnen of opdrachten horen en het plaatje of de betekenis kiezen. regel: 'Engelse zin|goed|fout|fout|fout'
 function luisterZinnen(niv,sub,naam,regels,extra={}){
-  const pool=regels.map(x=>{ const [zin,...rest]=x.split('|'); return Object.assign({zin:zin.trim()},parseMC('vraag|'+rest.join('|'))) });
+  // regel mag na de zin een eigen vraag hebben: 'Engelse zin|?Hoeveel snoepjes zijn er?|goed|fout…' (eenduidiger dan "Wat hoor je?")
+  const pool=regels.map(x=>{ const [zin,...rest]=x.split('|'); const vr=rest[0]&&rest[0].trim().charAt(0)==='?'?rest.shift().trim().slice(1):''; return Object.assign({zin:zin.trim(),vr},parseMC('vraag|'+rest.join('|'))) });
   return EN(L(Object.assign({id:`K${niv}.${sub}`,niv,dom:'K',sub,naam,
     uitleg:niv<=4?LUISTERUITLEG_EN.laag:LUISTERUITLEG_EN.midden,
     gen:r=>Object.assign({},r.pick(pool)),
     dictee:v=>v.zin,
-    vraag:()=>extra.opdracht||'🎧 Luister. Wat hoort erbij?',
+    vraag:v=>v&&v.vr?'🎧 Luister. '+v.vr:(extra.opdracht||'🎧 Luister. Wat hoort erbij?'),
     opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1]||'Luister nog een keer.',f[2]||'luisteren'])),
     goedUitleg:v=>(v.uitleg?enM(v.uitleg)+' ':'')+(niv>=3?`Je hoorde: ${E(esc(v.zin))}`:''),
     pool},extra)));
