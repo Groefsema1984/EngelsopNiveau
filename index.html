@@ -838,6 +838,65 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .ltspreker{color:#1b8fb0}
 .lttip{margin:14px 0;border-left:5px solid #F7C948}.lttip p{margin:6px 0 0}
 .ltvoor{margin-left:8px;padding:4px 10px;min-height:0;vertical-align:middle}
+/* ---------- woordtrainer (woordtrainer.js) ---------- */
+.wtkaart{margin-top:12px;border-top:4px solid #c8651a}
+.wtwoord{font:800 34px/1.2 var(--kop);margin:10px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wtbet{font-size:22px;font-weight:700;margin:4px 0 10px}
+.wtzin{font-size:18px;background:var(--bg);border-radius:8px;padding:10px 14px}
+.wtvraag{font:700 20px/1.4 var(--kop);margin:4px 0 10px}
+.wtstart .cijfers{display:flex;gap:28px;flex-wrap:wrap}.wtstart .cijfers small{display:block;color:var(--zacht)}
+
+/* gesprekken en spreekkaarten (gesprek.js) */
+.gsplog{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.gspbel{max-width:82%;padding:10px 14px;border-radius:16px;line-height:1.45}
+.gspbel b{display:block;font-size:13px;opacity:.75;margin-bottom:2px}
+.gspp{align-self:flex-start;background:#eef6fa;border:1px solid #cfe5ef;border-bottom-left-radius:4px}
+.gspj{align-self:flex-end;background:#fdf0e3;border:1px solid #f3d3b3;border-bottom-right-radius:4px}
+.gspdoel{font-size:20px;font-weight:700;margin:6px 0 12px}
+.gspkeuzes{display:flex;flex-direction:column;gap:8px}
+.gspkeuzes .optie{text-align:left}
+.gspkeuzes .optie.fout{border-color:#c0392b;background:#fbeceb;opacity:.7}
+.gspvoortgang{font-size:13px;opacity:.7;margin-top:6px}
+.sktijd{font-size:56px;font-weight:800;line-height:1;margin:12px 0 4px}.sktijd small{display:block;font-size:14px;font-weight:400;opacity:.7}
+.skvink{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}.skvink input{margin-top:4px;width:20px;height:20px}
+@media (prefers-color-scheme:dark){.gspp{background:#1d3440;border-color:#2c4b5a}.gspj{background:#3d2a18;border-color:#5a3d22}}
+
+/* schrijfopdrachten (schrijven.js) */
+.schrbericht{background:#eef6fa;border-left:4px solid #1b8fb0;padding:10px 14px;border-radius:8px;margin:10px 0;font-style:italic}
+.schrplaatjes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.schrplaatjes div{text-align:center;border:1px solid var(--lijn,#ddd);border-radius:12px;padding:10px}
+.schrplaatjes span{font-size:44px;display:block}.schrplaatjes small{display:block;font-size:13px;margin-top:4px}
+.schrtekst{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.55;padding:12px;border-radius:10px;border:2px solid var(--lijn,#ccd);resize:vertical}
+.schrteller{font-size:14px;margin:6px 0;font-weight:700}.schrteller.te-kort{color:#b0661b}.schrteller.te-lang{color:#c0392b}.schrteller.goed{color:#1f9d6b}
+.schrhulp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.schrhulp .chip{border:1px solid var(--lijn,#ccd);background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.schrstat{margin:6px 0}.schrstat.goed{color:#1f7a55}.schrstat.let{color:#9a4f12}.schrstat small{display:block;opacity:.8;margin-left:18px}
+.schrnaast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.schrlees{line-height:1.6;margin-top:6px}
+@media (max-width:640px){.schrnaast{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){.schrbericht{background:#1d3440}.schrstat.goed{color:#6fd3a6}.schrstat.let{color:#f0b27a}}
+
+/* examentraining en literatuur (examen.js) */
+.exnaast{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+.extekst{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;line-height:1.6}
+.extekst .nr{display:inline-block;min-width:1.6em;font-weight:800;color:var(--knop);margin-right:4px}
+@media (max-width:820px){.exnaast{grid-template-columns:1fr}.extekst{position:static;max-height:none}}
+.litzin{font-style:italic;font-size:18px;border-left:4px solid var(--knop);margin:14px 0 4px;padding:4px 12px}
+.ldlijst{list-style:none;padding:0}.ldlijst li{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--lijn,#e3e6ee)}.ldlijst small{flex-basis:100%;opacity:.75}
+.ldlijst .knop{margin-left:auto}
+.invoer{display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));background:var(--kaart);color:var(--ink);margin-bottom:6px}
+/* kijken en luisteren: de plek, de personen en wat je ziet */
+.kjtoneel{position:relative;margin:14px 0 6px;padding:16px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,#1b8fb0 12%,var(--kaart)),var(--kaart));border:1px solid var(--lijn);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;overflow:hidden}
+.kjplek{position:absolute;right:10px;top:4px;font-size:64px;opacity:.18;pointer-events:none}
+.kjpersonen{display:flex;flex-wrap:wrap;gap:12px}
+.kjpersoon{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:12px;transition:transform .2s,background .2s}
+.kjgezicht{font-size:42px;line-height:1}
+.kjnaam{font-size:12px;font-weight:600;color:var(--zacht)}
+.kjpersoon.spreekt{transform:translateY(-3px) scale(1.1);background:color-mix(in srgb,#1b8fb0 18%,transparent)}
+.kjpersoon.spreekt .kjnaam{color:var(--ink)}
+.kjinfo{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.kjbord{background:#14213d;color:#ffd166;border-radius:10px;padding:10px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;min-width:180px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.kjbord b{display:block;color:#fff;letter-spacing:.06em;font-size:12px;margin-bottom:4px}
+.kjbord span{display:block}
+@media (max-width:560px){.kjtoneel{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.kjpersoon{transition:none}.kjpersoon.spreekt{transform:none}}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand als in Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -924,7 +983,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.423665ff51.js"></script>
+<script src="app.fd76eff1f5.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

@@ -9,7 +9,7 @@ function TE(def,regels){
   ld.foutZoek=true;   // na een fout: "Dit klopt niet: …" in plaats van "Het goede antwoord is …"
   ld.vraag=v=>`Welk woord klopt niet?<br>${E('<i>'+esc(v.zin)+'</i>')}`;   // meerkeuzevorm; bij aantikken staat de opdracht in tik.vraag
   // de uitleg (met de goede zin) komt één keer, via goedUitleg; niet nog eens als feedback bij de fout
-  const o=ld.opties; ld.opties=v=>o(v).map(x=>[E(esc(x[0])),x[1],'',x[3]]);
+  const o=ld.opties; ld.opties=v=>o(v).map(x=>[E(esc(x[0])),x[1],x[1]?'':`Dit woord klopt wel: ${E(esc(x[0]))}.`,x[3]]);   // per foute keuze: dit woord is in orde
   const t=ld.tik; ld.tik=v=>{ const x=t(v); x.uitleg=''; x.en=true; return x };
   ld.goedUitleg=v=>enM(v.uitleg);
   return ld;

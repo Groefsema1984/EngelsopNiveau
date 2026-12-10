@@ -105,3 +105,24 @@ function erkKaart(){
     return `<div class="kaart"><h3 class="kaartkop">ERK-meter</h3><p class="zacht klein" style="margin:0 0 8px">Waar je nu staat en wat ${t?'het eindexamen '+esc(t.naam):'de basisschool'} vraagt (doel achter de streep).</p>${rijen}<p class="zacht klein" style="margin:8px 0 0">Een schatting op basis van je oefenresultaten, geen officiële uitslag.</p></div>`;
   }catch(e){ return '' }
 }
+// ===== Engels-kolommen voor het leerlingdossier (thread Platform): alleen getallen, geen namen, geen teksten, geen opnames =====
+// Bron: de anonieme voortgang S (gesynchroniseerd zoals altijd). Elke kolom: aantal gedaan en gemiddelde beste score (0-100).
+function engelsDossier(s){
+  s=s||(typeof S!=='undefined'?S:null); if(!s) return null;
+  const sam=o=>{ const v=Object.values(o&&typeof o==='object'?o:{}).filter(x=>x&&typeof x.b==='number'); return {n:v.length,gem:v.length?Math.round(v.reduce((a,x)=>a+x.b,0)/v.length):null} };
+  const laatste=soort=>{ const t=(s.toetsen||[]).filter(x=>x.soort===soort).slice(-1)[0]; return t?{id:t.examen,pct:t.totaal,niv:t.niveau,tijd:t.tijd}:null };
+  return {vak:'engels',luistertoets:laatste('Luistertoets'),kijktoets:laatste('Kijktoets'),gesprekken:sam(s.gesp),schrijven:sam(s.schrijf),examentraining:sam(s.examtr),leesdossier:+s.leesdossier||0};
+}
+// platte vorm voor de server (afspraak met thread Platform, schoonVak in regels.js): vak.x = {lt,kt,gs,gsg,sc,scg,ex,exg,ld}, gehele getallen
+function engelsDossierX(s){
+  const d=engelsDossier(s); if(!d) return null;
+  const g=(v,max)=>Math.max(0,Math.min(max,Math.round(+v||0))), x={};
+  if(d.luistertoets) x.lt=g(d.luistertoets.pct,100);
+  if(d.kijktoets) x.kt=g(d.kijktoets.pct,100);
+  [['gs','gesprekken'],['sc','schrijven'],['ex','examentraining']].forEach(([k,n])=>{ const o=d[n]; if(o.n){ x[k]=g(o.n,999); x[k+'g']=g(o.gem,100) } });
+  if(d.leesdossier) x.ld=g(d.leesdossier,999);
+  return Object.keys(x).length?x:null;
+}
+// opnvak.js (gedeeld met de andere vakken) blijft ongewijzigd: Engels voegt x toe aan het vak-object dat sync2 meestuurt
+setTimeout(()=>{ try{ if(typeof opnDossierVak!=='function'||opnDossierVak._engels) return; const oud=opnDossierVak;
+  opnDossierVak=function(){ const v=oud(); if(v){ const x=engelsDossierX(); if(x) v.x=x } return v }; opnDossierVak._engels=true }catch(e){} },0);

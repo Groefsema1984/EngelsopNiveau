@@ -192,33 +192,33 @@ TEKSTE(4,{titel:'The school trip',tekst:['On Friday, class 6 goes on a school tr
   ['letterlijk','Hoe laat vertrekt de bus?','om 9 uur','om 3 uur','om 8 uur','om 10 uur'],
   ['letterlijk','Wat moet je meenemen?','eten, drinken en een jas','geld en een boek','een fiets','een zwembroek'],
   ['afleiden','Waarom moet je een jas meenemen?','Het kan gaan regenen.','Het is koud in de bus.','De dierentuin is binnen.','Het is winter.'],
-  ['hoofdzaak','Wat voor tekst is dit?','een briefje met informatie over een schoolreisje','een verhaal over dieren','een reclame voor een dierentuin','een gedicht'],
-  ['verbanden','Lees: [[Don\'t forget your coat: it can rain!]] Welk Nederlands woord past op de plek van de dubbele punt?','want','maar','dus','of'],
-  ['kritisch','Waarom is deze tekst geschreven?','om informatie te geven over het schoolreisje','om een grap te vertellen','om reclame te maken voor de dierentuin','om te klagen over de bus']]});
+  ['hoofdzaak','Wat voor tekst is dit?','een briefje met informatie over een schoolreisje','een verhaal over dieren§Er komen geen dieren in voor als hoofdpersoon; het briefje vertelt wat je moet weten voor het reisje.','een reclame voor een dierentuin§Een reclame wil je iets laten kopen. Dit briefje vertelt alleen hoe laat de bus gaat en wat je meeneemt.','een gedicht§Een gedicht heeft vaak rijm en korte regels. Dit is een briefje met informatie.'],
+  ['verbanden','Lees: [[Don\'t forget your coat: it can rain!]] Welk Nederlands woord past op de plek van de dubbele punt?','want','maar§Maar geeft een tegenstelling. Hier geeft de tweede helft de reden: het kan regenen.','dus§Dus geeft een gevolg. Het kan regenen is de reden om je jas mee te nemen, niet het gevolg.','of§Of geeft een keuze. Hier wordt niets gekozen; de tweede helft is de reden.'],
+  ['kritisch','Waarom is deze tekst geschreven?','om informatie te geven over het schoolreisje','om een grap te vertellen§Er staat geen grap in de tekst; het is informatie voor de leerlingen.','om reclame te maken voor de dierentuin§De dierentuin wordt niet aangeprezen; de tekst vertelt wat je moet weten.','om te klagen over de bus§Er wordt niet geklaagd; de bus wordt alleen genoemd met de vertrektijd.']]});
 TEKSTE(4,{titel:'My best friend',tekst:['My best friend is Jake. He is eleven, like me. He has short black hair and brown eyes. Jake is very funny. He always tells jokes. We both like football, but Jake does not like swimming. He thinks the water is too cold!'],vragen:[
   ['letterlijk','Hoe oud is Jake?','11','10','12','9'],
   ['letterlijk','Wat voor haar heeft Jake?','kort, zwart haar','lang, zwart haar','kort, bruin haar','blond haar'],
   ['afleiden','Waarom is Jake grappig?','Hij vertelt altijd moppen.','Hij doet gekke dansjes.','Hij heeft grappig haar.','Hij valt vaak.'],
   ['letterlijk','Waarom houdt Jake niet van zwemmen?','Het water is te koud.','Hij kan niet zwemmen.','Het zwembad is ver.','Hij is bang.'],
-  ['verbanden','Lees: [[We both like football, but Jake does not like swimming.]] Wat betekent [[but]]?','maar','en','want','dus'],
-  ['hoofdzaak','Waar gaat de tekst vooral over?','over de beste vriend van de schrijver','over voetbal','over zwemmen','over moppen tappen'],
-  ['verbanden','Lees: [[Jake is very funny. He always tells jokes.]] Over wie gaat [[He]]?','over Jake','over de schrijver','over een leraar','over een hond'],
-  ['kritisch','Wat vindt de schrijver van Jake?','Jake is heel grappig.','Jake is saai.','Jake is gemeen.','Dat staat er niet.'],
-  ['kritisch','Lees: [[He thinks the water is too cold!]] Wat is dit?','een mening van Jake','een feit dat je kunt meten','een regel van het zwembad','een vraag']]});
+  ['verbanden','Lees: [[We both like football, but Jake does not like swimming.]] Wat betekent [[but]]?','maar','en§En is and. But betekent maar.','want§Want is because. But betekent maar.','dus§Dus is so. But betekent maar.'],
+  ['hoofdzaak','Waar gaat de tekst vooral over?','over de beste vriend van de schrijver','over voetbal§Voetbal wordt maar in één zin genoemd. De hele tekst gaat over Jake.','over zwemmen§Zwemmen is maar een detail. De tekst gaat over Jake, de beste vriend.','over moppen tappen§Jake vertelt wel grapjes, maar dat is een detail over Jake.'],
+  ['verbanden','Lees: [[Jake is very funny. He always tells jokes.]] Over wie gaat [[He]]?','over Jake','over de schrijver§De schrijver zegt I en me. He gaat over Jake, die in de zin ervoor staat.','over een leraar§Er komt geen leraar in de tekst voor. Kijk naar de zin ervoor: Jake.','over een hond§Er komt geen hond in de tekst voor. He verwijst naar Jake.'],
+  ['kritisch','Wat vindt de schrijver van Jake?','Jake is heel grappig.','Jake is saai.§Er staat juist dat Jake heel grappig is (very funny).','Jake is gemeen.§Nergens staat dat Jake gemeen is. Er staat dat hij grappig is.','Dat staat er niet.§Het staat er wel: Jake is very funny.'],
+  ['kritisch','Lees: [[He thinks the water is too cold!]] Wat is dit?','een mening van Jake','een feit dat je kunt meten§Hoe koud het water is, kun je meten. Maar dat het te koud is, vindt Jake: dat is een mening.','een regel van het zwembad§Het is geen regel; het is wat Jake vindt (He thinks).','een vraag§Er staat geen vraagteken. Het is wat Jake denkt.']]});
 TEKSTE(4,{titel:'Rules at the swimming pool',tekst:['Welcome to Splash Pool! Please read our rules.','1. Take a shower before you swim. 2. Don\'t run! The floor is wet. 3. Children under eight must swim with an adult. 4. No food in the water. Have fun!'],vragen:[
   ['letterlijk','Wat moet je doen voordat je gaat zwemmen?','douchen','eten','rennen','je jas uitdoen'],
   ['afleiden','Waarom mag je niet rennen?','De vloer is nat, je kunt uitglijden.','Het zwembad is klein.','Je moet stil zijn.','Rennen is te moeilijk.'],
   ['letterlijk','Wie moet met een volwassene zwemmen?','kinderen onder de acht jaar','alle kinderen','kinderen boven de acht','niemand'],
-  ['hoofdzaak','Waar gaat deze tekst over?','de regels van een zwembad','een zwemwedstrijd','zwemles','een dag op het strand'],
-  ['kritisch','Waarom staat deze tekst bij het zwembad?','om te vertellen wat je wel en niet mag','om je aan het lachen te maken','om een verhaal te vertellen','om reclame te maken voor eten'],
-  ['verbanden','Lees: [[Don\'t run! The floor is wet.]] Wat vertelt de tweede zin?','de reden: de vloer is nat','een tegenstelling','een voorbeeld','een nieuwe regel']]});
+  ['hoofdzaak','Waar gaat deze tekst over?','de regels van een zwembad','een zwemwedstrijd§Er wordt niet gezwommen voor een prijs. Het zijn regels.','zwemles§De tekst geeft geen les, maar regels voor iedereen in het zwembad.','een dag op het strand§Het gaat om een zwembad (Splash Pool), niet om het strand.'],
+  ['kritisch','Waarom staat deze tekst bij het zwembad?','om te vertellen wat je wel en niet mag','om je aan het lachen te maken§Er staat geen grap in. Het zijn regels voor iedereen.','om een verhaal te vertellen§Er is geen hoofdpersoon of verhaal; het is een lijstje regels.','om reclame te maken voor eten§Er wordt geen eten aangeprezen. Er staat juist: No food in the water.'],
+  ['verbanden','Lees: [[Don\'t run! The floor is wet.]] Wat vertelt de tweede zin?','de reden: de vloer is nat','een tegenstelling§Er staat geen maar of but. De tweede zin legt uit waarom je niet mag rennen.','een voorbeeld§De vloer is nat is geen voorbeeld, maar de reden.','een nieuwe regel§Het is geen nieuwe regel; het is de reden van de regel ervoor.']]});
 TEKSTE(4,{titel:'A message from Mum',tekst:['Hi Lily! I am at work until six. There is pasta in the fridge. Please walk the dog after school and do your homework. Dad is home at five. Love, Mum xx'],vragen:[
   ['letterlijk','Tot hoe laat werkt mama?','tot 6 uur','tot 5 uur','tot 3 uur','tot 8 uur'],
   ['letterlijk','Waar staat de pasta?','in de koelkast','op tafel','in de oven','in de kast'],
   ['afleiden','Wie komt er het eerst thuis van de ouders?','papa','mama','oma','niemand'],
-  ['hoofdzaak','Waarom schrijft mama dit briefje?','Ze vertelt Lily wat ze moet doen na school.','Ze is boos op Lily.','Ze nodigt Lily uit voor een feest.','Ze vraagt Lily om pasta te koken.'],
-  ['verbanden','Lees: [[Please walk the dog after school and do your homework.]] Wat betekent [[and]]?','en','maar','want','of'],
-  ['kritisch','Welk woord laat zien dat mama het vriendelijk vraagt?','[[Please]]','[[fridge]]','[[work]]','[[dog]]']]});
+  ['hoofdzaak','Waarom schrijft mama dit briefje?','Ze vertelt Lily wat ze moet doen na school.','Ze is boos op Lily.§Mama is niet boos; ze schrijft Love, Mum xx.','Ze nodigt Lily uit voor een feest.§Er staat niets over een feest. Mama vertelt wat Lily moet doen.','Ze vraagt Lily om pasta te koken.§De pasta staat al in de koelkast; Lily hoeft niet te koken.'],
+  ['verbanden','Lees: [[Please walk the dog after school and do your homework.]] Wat betekent [[and]]?','en','maar§Maar is but. And betekent en.','want§Want is because. And betekent en.','of§Of is or. And betekent en.'],
+  ['kritisch','Welk woord laat zien dat mama het vriendelijk vraagt?','[[Please]]','[[fridge]]§Fridge (koelkast) zegt niets over hoe vriendelijk mama het vraagt.','[[work]]§Work (werk) zegt waar mama is, niet hoe ze het vraagt.','[[dog]]§Dog (hond) zegt waar het over gaat, niet hoe vriendelijk het gevraagd wordt.']]});
 
 // ---------- Niveau 4: grammatica en schrijven ----------
 PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',opdracht:'Kies of schrijf <b>have</b> of <b>has</b>.',
@@ -290,10 +290,10 @@ zegEN({id:'M4.situaties',niv:4,dom:'M',sub:'situaties',naam:'Boodschappen doen e
   'Iemand vraagt de weg naar het museum, maar je weet het niet.|Sorry, I don\'t know. / I\'m sorry, I don\'t know.|Yes, I know.§Je weet het juist niet.|Go left.§Je weet de weg niet, dus wijs geen kant aan.|The museum is nice.§Je beantwoordt de vraag niet.']);
 PE({id:'M4.cultuur',niv:4,dom:'M',sub:'cultuur',naam:'Engeland en andere Engelstalige landen',opdracht:'Wat weet je over landen waar ze Engels spreken?',
   uitleg:'Engels is de taal van onder meer het Verenigd Koninkrijk (Engeland, Schotland, Wales en Noord-Ierland), Ierland, de Verenigde Staten, Canada, Australië en Nieuw-Zeeland. In elk land zijn eigen gewoontes.'},[
-  'Wat is de hoofdstad van Engeland?|Londen|Manchester|Liverpool|Dublin§Dublin is de hoofdstad van Ierland.',
-  'Met welk geld betaal je in Engeland?|met ponden (£)|met euro\'s (€)§In het Verenigd Koninkrijk gebruiken ze het pond.|met dollars ($)§Dollars gebruiken ze onder meer in Amerika.|met kronen',
-  'Aan welke kant van de weg rijden auto\'s in Engeland?|links|rechts§In Engeland rijden ze links: kijk eerst naar rechts als je oversteekt.|in het midden|dat mag iedereen zelf kiezen',
-  'Wat is een bekend Engels gerecht?|fish and chips|hutspot|spaghetti|sushi',
-  'Wat is de [[Union Jack]]?|de vlag van het Verenigd Koninkrijk|een Engelse koning|een bekende popband|een soort taart',
-  'Welke kleur hebben de bekende dubbeldekkerbussen in Londen?|rood|geel|blauw|groen',
-  'In welk land spreken ze ook Engels?|Australië|Spanje|Frankrijk|Italië']);
+  'Wat is de hoofdstad van Engeland?|Londen|Manchester§Manchester is een grote stad in het noorden van Engeland, maar niet de hoofdstad.|Liverpool§Liverpool is een havenstad in het noorden van Engeland, maar niet de hoofdstad.|Dublin§Dublin is de hoofdstad van Ierland.',
+  'Met welk geld betaal je in Engeland?|met ponden (£)|met euro\'s (€)§In het Verenigd Koninkrijk gebruiken ze het pond.|met dollars ($)§Dollars gebruiken ze onder meer in Amerika.|met kronen§Kronen gebruiken ze onder meer in Denemarken en Zweden.',
+  'Aan welke kant van de weg rijden auto\'s in Engeland?|links|rechts§In Engeland rijden ze links: kijk eerst naar rechts als je oversteekt.|in het midden§Er rijden geen auto\'s in het midden. In Engeland rijden ze links.|dat mag iedereen zelf kiezen§Dat mag niet: in Engeland rijdt iedereen links.',
+  'Wat is een bekend Engels gerecht?|fish and chips|hutspot§Hutspot is een Nederlands gerecht.|spaghetti§Spaghetti komt uit Italië.|sushi§Sushi komt uit Japan.',
+  'Wat is de [[Union Jack]]?|de vlag van het Verenigd Koninkrijk|een Engelse koning§Union Jack is de bijnaam van de vlag, geen koning.|een bekende popband§Het is geen band, maar de vlag van het Verenigd Koninkrijk.|een soort taart§Het is geen taart, maar de vlag van het Verenigd Koninkrijk.',
+  'Welke kleur hebben de bekende dubbeldekkerbussen in Londen?|rood|geel§De bekende bussen in Londen zijn rood.|blauw§De bekende bussen in Londen zijn rood.|groen§De bekende bussen in Londen zijn rood.',
+  'In welk land spreken ze ook Engels?|Australië|Spanje§In Spanje spreken ze Spaans.|Frankrijk§In Frankrijk spreken ze Frans.|Italië§In Italië spreken ze Italiaans.']);

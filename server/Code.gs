@@ -471,7 +471,7 @@ function verwerkEvents_(r, events) {
       ok.push(eid);
     } else if (ev.t === 'toets') {
       const p = ev.perDomein || {};
-      tRij.push([eid, tijd, r.id, r.naam, r.klas, ['Instaptoets', 'Oefentoets', 'Voormeting', 'Nameting'].indexOf(ev.soort) >= 0 ? (ev.soort + (ev.examen ? ' ' + ev.examen : '')) : 'Niveautoets', num_(ev.niveau), num_(ev.poging), num_(ev.totaal),
+      tRij.push([eid, tijd, r.id, r.naam, r.klas, ['Instaptoets', 'Oefentoets', 'Luistertoets', 'Voormeting', 'Nameting'].indexOf(ev.soort) >= 0 ? (ev.soort + (ev.examen ? ' ' + ev.examen : '')) : 'Niveautoets', num_(ev.niveau), num_(ev.poging), num_(ev.totaal),
       ].concat(DOMEIN_IDS.map(function (d) { return num_(p[d]); }), [ev.geslaagd ? 'ja' : 'nee', num_(ev.duurMin),
         (ev.terug || []).map(function (k) { return DOMEINEN[k] || k; }).join(', ')]));
       ok.push(eid);
