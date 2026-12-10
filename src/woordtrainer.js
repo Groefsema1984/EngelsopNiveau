@@ -20,7 +20,21 @@ const wtStaat=()=>{ if(!S.wt||typeof S.wt!=='object') S.wt={}; return S.wt };
 const wtGekend=w=>{ const x=(S&&S.wt||{})[w.toLowerCase()]; return x&&x[0]>=3 };
 // woorden die nu aan de beurt zijn: eerst herhalen, dan nieuw (laagste niveau eerst, op volgorde van de thema's)
 function wtTeHerhalen(){ const st=wtStaat(), d=wtDag(); return wtAlle().filter(e=>{ const x=st[e.w.toLowerCase()]; return x&&x[0]<6&&x[1]<=d }) }
-function wtNieuweWoorden(){ const st=wtStaat(), max=Math.max(3,S.niv||3); return wtAlle().filter(e=>!st[e.w.toLowerCase()]&&e.niv<=max) }
+function wtNieuweWoorden(){ const st=wtStaat(), max=Math.max(3,S.niv||3), ex=wtExLijst();
+  // woorden uit een examentekst die je net las, komen eerst (ook als ze boven je niveau liggen)
+  const voor=ex.map(k=>wtAlle().find(e=>e.w.toLowerCase()===k)).filter(e=>e&&!st[e.w.toLowerCase()]);
+  return voor.concat(wtAlle().filter(e=>!st[e.w.toLowerCase()]&&e.niv<=max&&!ex.includes(e.w.toLowerCase()))) }
+// Examenwoorden: S.wtEx = lijst woorden (kleine letters) die na een examentekst klaarstaan. Alleen woorden, geen namen.
+function wtExLijst(){ if(!Array.isArray(S.wtEx)) S.wtEx=[]; const st=wtStaat(); S.wtEx=S.wtEx.filter(k=>!st[k]); return S.wtEx }
+function wtExThema(titel){ return (typeof WT_THEMAS!=='undefined'?WT_THEMAS:[]).find(t=>t.tekst===titel) }
+// zet tot n nieuwe woorden uit de woordenlijst bij deze examentekst klaar; geeft de woorden terug
+function wtExKlaarzetten(titel,n){
+  const th=wtExThema(titel); if(!th) return [];
+  const st=wtStaat(), ex=wtExLijst(), uit=[];
+  th.w.forEach(r=>{ const w=r.split('|')[0].trim(), k=w.toLowerCase(), e=wtAlle().find(x=>x.w.toLowerCase()===k);
+    if(uit.length<n&&e&&e.thema===th.naam&&!st[k]&&!ex.includes(k)){ ex.push(k); uit.push(e) } });
+  return uit;
+}
 function wtTelling(){
   const st=wtStaat(), banden={};
   wtAlle().forEach(e=>{ const b=banden[e.band]=banden[e.band]||{n:0,gekend:0,bezig:0}; b.n++; const x=st[e.w.toLowerCase()]; if(x&&x[0]>=3) b.gekend++; else if(x) b.bezig++ });

@@ -12,11 +12,11 @@ const EX_TIP={letterlijk:'Zoek eerst het kernwoord uit de vraag op in de tekst e
  verbanden:'Let op signaalwoorden (however, moreover, therefore, yet) aan het begin van een alinea. Vraag je af: wat doet deze alinea ten opzichte van de vorige?',
  kritisch:'Let op woorden die een mening laten zien (should, I believe, unfortunately). Kijk of de schrijver ook een tegenargument noemt.',
  fictie:'Let op wat personages doen en zeggen, niet alleen op wat de verteller zegt. Vraag je af: waarom eindigt het verhaal zo?'};
-const EX_NIVEAUS=[{niv:10,naam:'vmbo-gt/mavo en havo 3',ref:'B1'},{niv:11,naam:'havo 4-5',ref:'B2'},{niv:12,naam:'vwo 5-6',ref:'C1'}];
+const EX_NIVEAUS=[{niv:9,naam:'vmbo-basis en vmbo-kader',ref:'A2'},{niv:10,naam:'vmbo-gt/mavo en havo 3',ref:'B1'},{niv:11,naam:'havo 4-5',ref:'B2'},{niv:12,naam:'vwo 5-6',ref:'C1'}];
 const exTeksten=niv=>(typeof TEKSTEN_EN!=='undefined'?TEKSTEN_EN:[]).filter(t=>t.examen&&t.niv===niv);
 const exStaat=()=>{ if(!S.examtr||typeof S.examtr!=='object') S.examtr={}; return S.examtr };
 function exVraag(q){ const [s,vraag,goed,...fout]=q; return {s,vraag,opts:[{t:goed,goed:true,fb:''}].concat(fout.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const [t,fb]=x.split('§'); return {t,goed:false,fb:fb||''} }))} }
-function exVoorNiveau(){ const n=S&&S.niv||10; return n<=10?10:n===11?11:12 }
+function exVoorNiveau(){ const n=S&&S.niv||10; return n<=9?9:n===10?10:n===11?11:12 }
 
 // ----- overzicht -----
 SCHERMEN.examen=function(){
@@ -35,6 +35,7 @@ SCHERMEN.examen=function(){
     <li>Let op signaalwoorden: however (maar), moreover (bovendien), therefore (daarom), yet (toch).</li>
     <li>Streep antwoorden weg die niet in de tekst staan of te stellig zijn (always, never, all).</li>
     <li>Op het examen heb je ongeveer 3 minuten per vraag. Blijf niet te lang bij één vraag.</li></ol></div>
+   <div class="kaart"><h3 class="kaartkop">🔊 Voorlezen</h3><p class="klein">Bij elke examentekst kun je de hele tekst, één alinea of één vraag laten voorlezen. Heb je dyslexie? Vraag op school of je op het echte examen voorleessoftware mag gebruiken. Oefen er dan nu al mee, dan ben je eraan gewend.</p></div>
    ${EX_NIVEAUS.filter(e=>e.niv>=Math.min(eigen,10)).map(blok).join('')}
    <div class="voet" style="justify-content:flex-start;margin-top:14px"><button class="knop zacht" onclick="go('literatuur')">Literatuur en leesdossier</button></div></div>`;
 };
@@ -54,17 +55,30 @@ function exKies(ti,qi,i){
   EX.antw[k]=i; if(EX.modus==='oefen') EX.klaar[k]=true;
   const el=document.getElementById('exq-'+k); if(el) el.outerHTML=exVraagHtml(ti,qi);
 }
+// ----- voorlezen (ook voor leerlingen met dyslexie): hele tekst, één alinea of één vraag, met de Aoede-stem en de meeloopbalk -----
+function exTekstHtml(t,ti){
+  const nr=t.tekst.length>2;
+  return `<div class="exlees-rij nietvoorlezen"><button type="button" class="knop zacht klein" onclick="exLees('ext-${ti}')">🔊 Lees de hele tekst voor</button><button type="button" class="knop zacht klein" onclick="stopVoorlezen()">■ Stop</button></div>
+   <div class="luisterbalk" role="progressbar" aria-label="Voorlezen" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+   <div lang="en" id="ext-${ti}"><h4>${esc(t.titel)}</h4>${t.tekst.map((a,i)=>`<p id="exa-${ti}-${i}" lang="en">${nr?`<span class="nr nietvoorlezen">${i+1}</span>`:''}${a} <button type="button" class="exlees nietvoorlezen" aria-label="Lees alinea ${i+1} voor" onclick="exLees('exa-${ti}-${i}')">🔊</button></p>`).join('')}</div>${t.bron?`<p class="zacht klein">${esc(t.bron)}</p>`:''}`;
+}
+function exLees(id){
+  const el=document.getElementById(id); if(!el) return;
+  if(typeof bezigMetVoorlezen==='function'&&bezigMetVoorlezen()&&EX&&EX.leest===id){ stopVoorlezen(); EX.leest=null; return }
+  stopVoorlezen(); const st=voorleesStukken(el,''); if(!st.length) return;
+  if(EX) EX.leest=id; try{ ontgrendelAudio() }catch(e){} speelStukken(st,undefined,true);
+}
 function exVraagHtml(ti,qi){
   const v=EX.vragen[ti][qi], k=exSl(ti,qi), a=EX.antw[k], na=EX.modus==='oefen'&&EX.klaar[k]||EX.na;
   const gekozen=a!=null?v.opts[a]:null;
-  return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><p>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
+  return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><button type="button" class="exlees nietvoorlezen" aria-label="Lees deze vraag voor" onclick="exLees('exq-${k}')">🔊</button><p>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
    <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${'ABCD'[pos]}</span><span>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
    ${na&&gekozen?`<div class="fb ${gekozen.goed?'goed':'fout'}">${gekozen.goed?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gekozen.fb)} Het goede antwoord: <b>${esc(v.opts[0].t.replace(/[.?!]$/,''))}</b>.`} <small>${esc(EX_SOORT[v.s]||'')}</small></div>`:''}</li>`;
 }
 function exVolgende(){
   if(!EX) return; const ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>EX.antw[exSl(ti,qi)]==null).length;
   if(open&&EX.modus==='examen'&&!confirm(`Je hebt nog ${open} vraag${open>1?'en':''} open. Toch verder?`)) return;
-  if(ti+1<EX.teksten.length){ EX.ti++; go('exTekst') } else exKlaar();
+  try{ stopVoorlezen() }catch(e){} if(ti+1<EX.teksten.length){ EX.ti++; go('exTekst') } else exKlaar();
 }
 function exKlaar(){
   const per={}; let goed=0,n=0;
@@ -72,18 +86,21 @@ function exKlaar(){
   EX.uitslag={goed,n,totaal:Math.round(100*goed/Math.max(1,n)),per}; EX.na=true;
   try{ const st=exStaat(), sl=(id,b)=>{ const o=st[id]; st[id]={u:Date.now(),b:Math.max(b,o&&o.b||0)} };
     EX.teksten.forEach((t,ti)=>{ const g=EX.vragen[ti].filter((v,qi)=>{ const a=EX.antw[exSl(ti,qi)]; return a!=null&&v.opts[a].goed }).length; sl(t.id,Math.round(100*g/EX.vragen[ti].length)) });
-    if(EX.modus==='examen') sl('examen'+EX.niv,EX.uitslag.totaal); bewaar() }catch(e){}
+    if(EX.modus==='examen') sl('examen'+EX.niv,EX.uitslag.totaal);
+    // examenwoorden: per tekst tot 10 woorden klaarzetten in Woorden leren (bij een oefenexamen samen hooguit 20)
+    EX.woorden=[]; if(typeof wtExKlaarzetten==='function') EX.teksten.forEach(t=>{ const n=Math.min(10,20-EX.woorden.length); if(n>0) EX.woorden=EX.woorden.concat(wtExKlaarzetten(t.titel,n)) });
+    bewaar() }catch(e){}
   go('exUitslag');
 }
-function exStoppen(){ EX=null; go('examen') }
+function exStoppen(){ try{ stopVoorlezen() }catch(e){} EX=null; go('examen') }
 SCHERMEN.exTekst=function(){
   if(!EX) return SCHERMEN.examen();
   const t=EX.teksten[EX.ti], ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>EX.antw[exSl(ti,qi)]==null).length;
   const klaarOefen=EX.modus==='oefen'&&!open;
   return `<div class="wrap"><div class="top"><button class="terug" onclick="exStoppen()">← Stoppen</button><h1>${EX.modus==='examen'?`Oefenexamen · tekst ${ti+1} van ${EX.teksten.length}`:'Examentekst oefenen'}</h1></div>
    ${EX.modus==='examen'&&ti===0?`<p class="zacht">Richttijd: ongeveer ${EX.minuten} minuten voor de ${EX.vragen.reduce((n,v)=>n+v.length,0)} vragen. Je ziet pas aan het eind wat goed was.</p>`:''}
-   <div class="exnaast"><div class="kaart extekst">${tekstHtmlEN(t,true)}</div>
-    <div class="kaart"><span class="eyebrow">Vragen</span><ol class="ltvragen">${EX.vragen[ti].map((v,qi)=>exVraagHtml(ti,qi)).join('')}</ol>
+   <div class="exnaast"><div class="kaart extekst">${exTekstHtml(t,ti)}</div>
+    <div class="kaart"><span class="eyebrow">Vragen</span> <span class="zacht klein nietvoorlezen">Tik op 🔊 bij een vraag om hem te laten voorlezen.</span><ol class="ltvragen">${EX.vragen[ti].map((v,qi)=>exVraagHtml(ti,qi)).join('')}</ol>
      <div class="voet" style="justify-content:flex-start">${EX.modus==='oefen'?(klaarOefen?`<button class="knop" onclick="exKlaar()">Klaar</button>`:`<p class="zacht klein">Kies bij elke vraag een antwoord. Je ziet meteen of het goed is.</p>`):`<button class="knop" onclick="exVolgende()">${ti+1<EX.teksten.length?'Volgende tekst':'Inleveren'}</button>`}</div></div></div></div>`;
 };
 SCHERMEN.exUitslag=function(){
@@ -94,6 +111,7 @@ SCHERMEN.exUitslag=function(){
    <div style="text-align:left;margin:16px auto;max-width:460px"><span class="eyebrow">Per soort vraag</span>${Object.keys(u.per).map(s=>{ const p=Math.round(100*u.per[s][0]/u.per[s][1]); return `<div class="minirij"><span>${esc(EX_SOORT[s]||s)}</span>${balk(p,'#1b8fb0')}<b>${u.per[s][0]}/${u.per[s][1]}</b></div>` }).join('')}</div>
    ${zwak.length?`<div class="kaart lttip" style="text-align:left"><b>Zo word je beter</b>${zwak.slice(0,2).map(s=>`<p class="klein"><b>${esc(EX_SOORT[s]||s)}:</b> ${esc(EX_TIP[s]||'')}</p>`).join('')}</div>`:''}
    <p class="zacht klein">Een oefening, geen cijfer. Op het echte examen tellen ook de normering en de andere teksten mee.</p>
+   ${EX.woorden&&EX.woorden.length?`<div class="kaart exwoorden" style="text-align:left"><b>${EX.woorden.length} woorden uit ${EX.teksten.length>1?'deze teksten':'deze tekst'} staan klaar</b><p class="klein">Ze komen als eerste nieuwe woorden in Woorden leren. Zo leer je de woorden die je net in de tekst tegenkwam.</p><p class="klein" lang="en">${EX.woorden.map(e=>`<b>${esc(e.w)}</b> <span class="zacht" lang="nl">${esc(e.bet)}</span>`).join(' · ')}</p><button class="knop zacht" onclick="EX=null;go('woorden')">Leer deze woorden</button></div>`:''}
    <div class="voet" style="justify-content:center;flex-wrap:wrap">${EX.modus==='examen'?`<button class="knop" onclick="EX.ti=0;go('exTerug')">Bekijk alle vragen met uitleg</button>`:''}<button class="knop zacht" onclick="EX=null;go('examen')">Naar de examentraining</button></div></div></div>`;
 };
 SCHERMEN.exTerug=function(){
