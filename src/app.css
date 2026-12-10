@@ -590,3 +590,5 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .kjbord span{display:block}
 @media (max-width:560px){.kjtoneel{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.kjpersoon{transition:none}.kjpersoon.spreekt{transform:none}}
+body.leessteun .kjbord{font-family:inherit;letter-spacing:.05em;word-spacing:.18em;line-height:1.85;font-size:15px}
+body.leessteun .ltv,body.leessteun .ltvragen .optie{letter-spacing:.05em;word-spacing:.18em;line-height:1.85}
