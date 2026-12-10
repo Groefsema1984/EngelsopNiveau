@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b434f8ac00';
+const BOUW = '423665ff51';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -3683,6 +3683,261 @@ TEKSTE(8,{titel:'The last match',fictie:true,tekst:['Two minutes to go, and the 
   ['verbanden','[[He hesitated for a split second. Then he passed the ball.]] Waarom zijn deze zinnen zo kort?','om de spanning van het moment te laten voelen','omdat de schrijver haast had','omdat het niet belangrijk is','om het verhaal grappig te maken'],
   ['hoofdzaak','Wat is het thema van het verhaal?','samen winnen is belangrijker dan zelf de held zijn','voetbal is een gevaarlijke sport','vaders moeten stil zijn langs de lijn','scouts zijn oneerlijk']]});
 
+// ===== Kijk- en luistertoetsen per leerjaar (Sander 10-12-2026, stap 1 van "Engels volledig") =====
+// Opgezet zoals de kijk- en luistertoetsen van Cito (schoolexamen vo) en de luisterdelen van Cambridge (Key, Preliminary, First):
+// fragmenten met één of meer sprekers, elk fragment hoor je twee keer, vooraf lees je de vragen.
+// Verschillende stemmen en accenten (Brits, Amerikaans, Australisch, Indiaas Engels): kerndoel 34A (taalvariëteiten, Engels als wereldtaal).
+// Alleen gegevens (geen andere code nodig): tools/stem/luistertoets.mjs leest dit bestand om alle regels op te nemen.
+//
+// toets:     {id, naam, voor, klassen:[S.klas-patronen], niv, ref, taal (taal van de vragen), tempo (spreektempo opname), fragmenten}
+// fragment:  {titel, beeld, situatie (Nederlands), wie:{Naam:stemcode}, tekst:'Naam: regel\nNaam: regel', vragen}
+// vraag:     {v, o:[goed, fout, fout(, fout)], s:vaardigheid, u:uitleg}  of open: {v, a:[goede antwoorden], s, u}
+// vaardigheid: detail (informatie), getal (getallen, tijden, prijzen), hoofd (waar gaat het over), bedoeling (mening, gevoel, toon), afleiden (combineren, niet letterlijk)
+const LT_STEMMEN = {
+  gbV:'en-GB-Chirp3-HD-Aoede', gbV2:'en-GB-Chirp3-HD-Kore', gbM:'en-GB-Chirp3-HD-Charon', gbM2:'en-GB-Chirp3-HD-Puck',
+  usV:'en-US-Chirp3-HD-Leda', usM:'en-US-Chirp3-HD-Fenrir', auV:'en-AU-Chirp3-HD-Zephyr', auM:'en-AU-Chirp3-HD-Orus',
+  inV:'en-IN-Chirp3-HD-Despina', inM:'en-IN-Chirp3-HD-Iapetus'
+};
+const LT_ACCENT = {gb:'Brits Engels', us:'Amerikaans Engels', au:'Australisch Engels', in:'Indiaas Engels'};
+const LT_VAARDIGHEDEN = {
+  detail:{naam:'Informatie opzoeken',tip:'Lees vooraf de vraag en onthoud de sleutelwoorden. Let op: vaak hoor je eerst een fout antwoord en daarna het goede ("No, wait…", "Actually…").'},
+  getal:{naam:'Getallen, tijden en prijzen',tip:'Schrijf getallen en tijden meteen op terwijl je luistert. Let op het verschil tussen fifteen (15) en fifty (50), en reken zo nodig na (twee kaartjes van 8 pond = 16 pond).'},
+  hoofd:{naam:'Waar gaat het over?',tip:'Let niet alleen op één zin. Vraag je na het eerste luisteren af: wat is het onderwerp van het hele fragment? Het begin en het eind helpen vaak.'},
+  bedoeling:{naam:'Mening, gevoel en toon',tip:'Let op hoe iemand iets zegt en op woorden als actually, I\'m afraid, to be honest, I still don\'t… Die laten zien wat iemand echt vindt.'},
+  afleiden:{naam:'Combineren en afleiden',tip:'Het antwoord staat niet letterlijk in de tekst. Combineer twee dingen die je hoort, of bedenk wat de spreker bedoelt.'}
+};
+const LUISTERTOETSEN = [
+// ---------- groep 3 en 4 (pre-A1): kort, plaatjes kiezen ----------
+{id:'g34',naam:'Luisterspel groep 3 en 4',voor:'Groep 3 en 4',klassen:['groep 3','groep 4'],niv:2,ref:'pre-A1',taal:'nl',tempo:.8,fragmenten:[
+ {titel:'Mijn lievelingskleur',beeld:'🎨',situatie:'Tom vertelt over kleuren.',wie:{Tom:'gbM2'},tekst:"Tom: Hello! I'm Tom. I like red and blue. But my favourite colour is green.",
+  vragen:[{v:'Wat is de lievelingskleur van Tom?',o:['🟩 groen','🟥 rood','🟦 blauw'],s:'detail',u:'Tom zegt: my favourite colour is green. Rood en blauw vindt hij ook leuk, maar groen is zijn lievelingskleur.'}]},
+ {titel:'Mijn huisdier',beeld:'🐾',situatie:'Lily vertelt over haar huisdier.',wie:{Lily:'gbV'},tekst:"Lily: I have a pet. It is small and white. It is not a cat. It is a rabbit!",
+  vragen:[{v:'Welk huisdier heeft Lily?',o:['🐰 een konijn','🐱 een kat','🐶 een hond'],s:'detail',u:'It is not a cat. It is a rabbit: het is geen kat, het is een konijn.'}]},
+ {titel:'Tellen',beeld:'🍎',situatie:'De juf telt appels.',wie:{Teacher:'gbV2'},tekst:"Teacher: How many apples? One, two, three, four, five. Five apples!",
+  vragen:[{v:'Hoeveel appels zijn er?',o:['5','4','3'],s:'getal',u:'De juf telt tot five: vijf appels.'}]},
+ {titel:'Honger',beeld:'🍌',situatie:'Mama vraagt of Sam honger heeft.',wie:{Mum:'gbV2',Sam:'gbM2'},tekst:"Mum: Sam, are you hungry? Do you want a banana?\nSam: No, thank you. Can I have an apple, please?\nMum: Yes, here you are.",
+  vragen:[{v:'Wat krijgt Sam?',o:['🍎 een appel','🍌 een banaan','🥪 een boterham'],s:'detail',u:'Sam wil geen banaan (No, thank you). Hij vraagt om een appel: Can I have an apple, please?'}]},
+ {titel:'Het weer',beeld:'🌤️',situatie:'Papa kijkt naar buiten.',wie:{Dad:'gbM'},tekst:"Dad: Look outside, Lily. It isn't raining today. The sun is shining! Let's go to the park.",
+  vragen:[{v:'Wat voor weer is het?',o:['☀️ de zon schijnt','🌧️ het regent','❄️ het sneeuwt'],s:'detail',u:'It isn\'t raining: het regent niet. The sun is shining: de zon schijnt.'}]},
+ {titel:'Mijn verjaardag',beeld:'🎂',situatie:'Ben is jarig.',wie:{Ben:'gbM2'},tekst:"Ben: Hi! I'm Ben. Today is my birthday. I am seven years old!",
+  vragen:[{v:'Hoe oud is Ben?',o:['7','6','8'],s:'getal',u:'I am seven years old: ik ben zeven jaar.'}]},
+ {titel:'Naar buiten',beeld:'🧥',situatie:'De juf zegt wat je moet aandoen.',wie:{Teacher:'gbV'},tekst:"Teacher: Put on your coat, please. And your hat. It's cold outside.",
+  vragen:[{v:'Wat moet je aandoen?',o:['🧥 je jas en je muts','👟 je schoenen','🧤 je handschoenen'],s:'detail',u:'Coat is jas en hat is muts.'}]},
+ {titel:'In de dierentuin',beeld:'🦓',situatie:'Een meisje ziet een dier in de dierentuin.',wie:{Girl:'gbV'},tekst:"Girl: At the zoo I see a big grey animal. It has big ears and a long nose. What is it?",
+  vragen:[{v:'Welk dier ziet het meisje?',o:['🐘 een olifant','🦒 een giraf','🦁 een leeuw'],s:'afleiden',u:'Een groot grijs dier met grote oren en een lange neus: een olifant. Het woord elephant hoor je niet, je moet het zelf bedenken.'}]}
+]},
+// ---------- groep 5 (A1−) ----------
+{id:'g5',naam:'Luistertoets groep 5',voor:'Groep 5',klassen:['groep 5'],niv:3,ref:'A1−',taal:'nl',tempo:.85,fragmenten:[
+ {titel:'Een nieuwe klasgenoot',beeld:'🏫',situatie:'Kim praat met een nieuwe jongen in de klas.',wie:{Kim:'gbV',Ravi:'inM'},tekst:"Kim: Hi! Are you new in our class?\nRavi: Yes, I am. My name is Ravi.\nKim: Nice to meet you, Ravi. I'm Kim. Where are you from?\nRavi: I'm from India. But now I live in the Netherlands.\nKim: Cool! Do you like football?\nRavi: Yes, I love football. And cricket!",
+  vragen:[{v:'Waar komt Ravi vandaan?',o:['uit India','uit Nederland','uit Engeland'],s:'detail',u:'I\'m from India: hij komt uit India. Nu woont hij in Nederland (now I live in the Netherlands).'},
+   {v:'Welke sport vindt Ravi leuk, naast voetbal?',o:['cricket','tennis','hockey'],s:'detail',u:'Ravi zegt: I love football. And cricket!'}]},
+ {titel:'Bij de ijswinkel',beeld:'🍦',situatie:'Een meisje koopt ijs.',wie:{Shopkeeper:'gbM',Girl:'gbV2'},tekst:"Shopkeeper: Hello. Can I help you?\nGirl: Yes, please. Two ice creams, please.\nShopkeeper: Chocolate or strawberry?\nGirl: One chocolate and one strawberry, please.\nShopkeeper: That's four pounds, please.",
+  vragen:[{v:'Hoeveel ijsjes koopt het meisje?',o:['2','1','4'],s:'getal',u:'Two ice creams: twee ijsjes, één chocolade en één aardbei.'},
+   {v:'Hoeveel moet ze betalen?',o:['4 pond','2 pond','14 pond'],s:'getal',u:'That\'s four pounds: vier pond.'}]},
+ {titel:'Tom zijn week',beeld:'📅',situatie:'Mama vertelt wat Tom deze week doet.',wie:{Mum:'gbV2'},tekst:"Mum: Tom, on Monday you have swimming. On Wednesday you go to Grandma. And on Saturday you have football.",
+  vragen:[{v:'Wanneer gaat Tom naar oma?',o:['woensdag','maandag','zaterdag'],s:'detail',u:'On Wednesday you go to Grandma: op woensdag. Maandag is zwemmen, zaterdag voetbal.'}]},
+ {titel:'Waar is Max?',beeld:'🐕',situatie:'Een jongen zoekt zijn hond.',wie:{Boy:'gbM2'},tekst:"Boy: Help! I can't find my dog. His name is Max. He is brown with white ears. He is small.",
+  vragen:[{v:'Hoe ziet Max eruit?',o:['bruin met witte oren','wit met bruine oren','zwart en groot'],s:'detail',u:'He is brown with white ears: bruin met witte oren. En hij is klein (small).'}]},
+ {titel:'Wat eten we?',beeld:'🍝',situatie:'Papa vraagt wat Emma wil eten.',wie:{Dad:'gbM',Emma:'gbV'},tekst:"Dad: What do you want for dinner, Emma? Pizza or pasta?\nEmma: Pizza! No, wait. We had pizza on Friday. Pasta, please.",
+  vragen:[{v:'Wat gaat Emma eten?',o:['pasta','pizza','patat'],s:'detail',u:'Eerst zegt Emma pizza, maar dan: No, wait. Pasta, please. Let op: het laatste antwoord telt.'}]},
+ {titel:'Naar het museum',beeld:'🚌',situatie:'De juf vertelt over het uitje van morgen.',wie:{Teacher:'gbV2'},tekst:"Teacher: Listen, class. Tomorrow we go to the museum. The bus leaves at nine o'clock. Please be at school at half past eight.",
+  vragen:[{v:'Waar gaat de klas morgen naartoe?',o:['naar het museum','naar de dierentuin','naar het zwembad'],s:'hoofd',u:'Tomorrow we go to the museum.'},
+   {v:'Hoe laat moeten de kinderen op school zijn?',o:['half negen','negen uur','acht uur'],s:'getal',u:'Be at school at half past eight: half negen. Om negen uur vertrekt de bus.'}]}
+]},
+// ---------- groep 6 (A1−) ----------
+{id:'g6',naam:'Luistertoets groep 6',voor:'Groep 6',klassen:['groep 6'],niv:4,ref:'A1−',taal:'nl',tempo:.88,fragmenten:[
+ {titel:'Oma belt',beeld:'📞',situatie:'Sophie is jarig. Oma belt haar op.',wie:{Grandma:'gbV2',Sophie:'gbV'},tekst:"Grandma: Hello, Sophie! Happy birthday, darling!\nSophie: Thank you, Grandma!\nGrandma: What did you get for your birthday?\nSophie: I got a new bike from Mum and Dad. It's blue. And a book from my brother.\nGrandma: Lovely! Are you having a party?\nSophie: Yes, on Saturday. Six friends are coming.",
+  vragen:[{v:'Wat kreeg Sophie van haar ouders?',o:['een fiets','een boek','een feestje'],s:'detail',u:'A new bike from Mum and Dad. Het boek kreeg ze van haar broer.'},
+   {v:'Hoeveel vrienden komen er op het feest?',o:['6','7','10'],s:'getal',u:'Six friends are coming: zes vrienden.'}]},
+ {titel:'De weg vragen',beeld:'🧭',situatie:'Een jongen vraagt de weg naar de bibliotheek.',wie:{Boy:'gbM2',Woman:'gbV2'},tekst:"Boy: Excuse me, where is the library?\nWoman: The library? Go straight on and take the second street on the left. It's next to the bank.",
+  vragen:[{v:'Welke straat moet hij in?',o:['de tweede straat links','de eerste straat links','de tweede straat rechts'],s:'detail',u:'Take the second street on the left: de tweede straat links.'},
+   {v:'Waar staat de bibliotheek?',o:['naast de bank','tegenover de bank','naast de school'],s:'detail',u:'It\'s next to the bank: naast de bank.'}]},
+ {titel:'Het weerbericht',beeld:'🌦️',situatie:'Je hoort het weerbericht op de radio.',wie:{Radio:'gbM'},tekst:"Radio: Good morning! Here is the weather for today. In the morning it's cloudy. In the afternoon it's going to rain, so take an umbrella. Tomorrow will be sunny and warm.",
+  vragen:[{v:'Wat moet je vandaag meenemen?',o:['een paraplu','een zonnebril','een muts'],s:'detail',u:'Take an umbrella: neem een paraplu mee, want het gaat regenen.'},
+   {v:'Hoe is het weer morgen?',o:['zonnig en warm','bewolkt','regenachtig'],s:'detail',u:'Tomorrow will be sunny and warm. Bewolkt (cloudy) is het vanochtend.'}]},
+ {titel:'Na school',beeld:'🎸',situatie:'De juf vraagt Jack wat hij na school doet.',wie:{Teacher:'gbV',Jack:'gbM2'},tekst:"Teacher: Jack, what do you do after school?\nJack: On Tuesday I go swimming, and on Thursday I play the guitar. I don't like football.",
+  vragen:[{v:'Wat doet Jack op donderdag?',o:['gitaar spelen','zwemmen','voetballen'],s:'detail',u:'On Thursday I play the guitar. Zwemmen doet hij op dinsdag en voetbal vindt hij niet leuk.'}]},
+ {titel:'Boodschappen',beeld:'🛒',situatie:'Mama vraagt of haar kind boodschappen wil doen.',wie:{Mum:'gbV2'},tekst:"Mum: Can you go to the shop for me? We need milk, eggs and bread. Oh, wait. We've got bread. Just milk and eggs, please.",
+  vragen:[{v:'Wat moet het kind kopen?',o:['melk en eieren','melk, eieren en brood','brood en eieren'],s:'detail',u:'Eerst noemt mama ook brood, maar dan: We\'ve got bread. Just milk and eggs: alleen melk en eieren.'}]},
+ {titel:'Van wie is dit?',beeld:'✏️',situatie:'De juf heeft een etui gevonden.',wie:{Teacher:'gbV',Girl:'gbV2'},tekst:"Teacher: Whose pencil case is this? It's green and it has stars on it.\nGirl: It's mine! Thank you, Miss.",
+  vragen:[{v:'Hoe ziet de etui eruit?',o:['groen met sterren','groen met strepen','blauw met sterren'],s:'detail',u:'It\'s green and it has stars on it: groen met sterren.'}]}
+]},
+// ---------- groep 7 (A1) ----------
+{id:'g7',naam:'Luistertoets groep 7',voor:'Groep 7',klassen:['groep 7'],niv:5,ref:'A1',taal:'nl',tempo:.9,fragmenten:[
+ {titel:'Naar de bioscoop',beeld:'🎬',situatie:'Noah en Mia maken een afspraak.',wie:{Noah:'gbM2',Mia:'gbV'},tekst:"Noah: Hi Mia, do you want to go to the cinema on Saturday?\nMia: Saturday? I can't. I'm visiting my cousin. What about Sunday?\nNoah: Sunday is fine. The film starts at four o'clock.\nMia: Great. Shall we meet at the cinema at half past three?\nNoah: OK, see you then!",
+  vragen:[{v:'Op welke dag gaan ze naar de bioscoop?',o:['zondag','zaterdag','vrijdag'],s:'detail',u:'Op zaterdag kan Mia niet. What about Sunday? Sunday is fine.'},
+   {v:'Hoe laat begint de film? Typ de tijd, bijvoorbeeld 2:00.',a:['4:00','4.00','16:00','16.00','4','16','4 uur','vier uur'],s:'getal',u:'The film starts at four o\'clock: om vier uur. Om half vier spreken ze af.'},
+   {v:'Waar spreken ze af?',o:['bij de bioscoop','bij Mia thuis','op het station'],s:'detail',u:'Shall we meet at the cinema: bij de bioscoop.'}]},
+ {titel:'Vakantie in Spanje',beeld:'🏖️',situatie:'Ella uit Amerika vertelt over haar vakantie.',wie:{Ella:'usV'},tekst:"Ella: Last summer we went to Spain. We stayed in a small hotel near the beach. Every day I swam in the sea. The food was great, but my little brother only ate fries! On the last day it rained, so we went to a museum.",
+  vragen:[{v:'Wat at haar broertje?',o:['alleen patat','alleen pizza','alleen vis'],s:'detail',u:'My little brother only ate fries. Fries is Amerikaans Engels voor patat (in Brits Engels: chips).'},
+   {v:'Wat deden ze op de laatste dag?',o:['ze gingen naar een museum','ze zwommen in zee','ze gingen naar het strand'],s:'detail',u:'On the last day it rained, so we went to a museum.'}]},
+ {titel:'Een mededeling op school',beeld:'📢',situatie:'De directeur doet een mededeling.',wie:{Headteacher:'gbM'},tekst:"Headteacher: Good morning, everyone. This is an announcement. Today there is no PE in the gym. The gym is closed, because there is water on the floor. PE is in the playground today. Please bring your trainers.",
+  vragen:[{v:'Waarom is de gymzaal dicht?',o:['er ligt water op de vloer','het is er te koud','er is een feest'],s:'detail',u:'Because there is water on the floor.'},
+   {v:'Waar is de gymles vandaag?',o:['op het schoolplein','in de gymzaal','in het klaslokaal'],s:'detail',u:'PE is in the playground today. Playground is schoolplein.'}]},
+ {titel:'In de kledingwinkel',beeld:'👕',situatie:'Een jongen koopt een T-shirt.',wie:{Boy:'gbM2',Assistant:'gbV2'},tekst:"Boy: Excuse me, how much is this T-shirt?\nAssistant: The blue one is twelve pounds. The black one is fifteen.\nBoy: I'll take the blue one, please. Do you have it in medium?\nAssistant: Yes, here you are.",
+  vragen:[{v:'Welk T-shirt koopt de jongen?',o:['het blauwe','het zwarte','het witte'],s:'detail',u:'I\'ll take the blue one: het blauwe.'},
+   {v:'Hoeveel pond kost dat T-shirt? Typ het getal.',a:['12','twelve','twaalf'],s:'getal',u:'The blue one is twelve pounds. Het zwarte kost 15 pond.'}]},
+ {titel:'Wist je dat?',beeld:'🐨',situatie:'Je hoort een stukje uit een kinderradioprogramma uit Australië.',wie:{Presenter:'auV'},tekst:"Presenter: Did you know? Koalas live in Australia. They sleep for about twenty hours a day! They eat the leaves of eucalyptus trees. Koalas are not bears. They carry their babies in a pouch, just like kangaroos.",
+  vragen:[{v:'Hoeveel uur per dag slapen koala\'s ongeveer?',o:['20','12','2'],s:'getal',u:'About twenty hours a day: ongeveer twintig uur.'},
+   {v:'Wat is waar over koala\'s?',o:['ze dragen hun baby in een buidel','het zijn beren','ze eten vis'],s:'detail',u:'They carry their babies in a pouch: in een buidel, net als kangoeroes. Koalas are not bears: het zijn geen beren.'}]}
+]},
+// ---------- groep 8 (A1, eind basisschool) ----------
+{id:'g8',naam:'Luistertoets groep 8',voor:'Groep 8 · eind basisschool',klassen:['groep 8'],niv:6,ref:'A1',taal:'nl',tempo:.92,fragmenten:[
+ {titel:'Open dag',beeld:'🏫',situatie:'Sam is op de open dag van een school in Engeland. Grace leidt hem rond.',wie:{Grace:'gbV2',Sam:'gbM2'},tekst:"Grace: Welcome to Northfield School. I'm Grace, I'm in Year 9. Let me show you around.\nSam: Thanks! How many students are there?\nGrace: About eight hundred. And there are fifty teachers.\nSam: Wow. What's your favourite subject?\nGrace: Science. We have a new lab with twenty computers. But I'm not very good at maths.",
+  vragen:[{v:'Hoeveel leerlingen heeft de school ongeveer?',o:['800','50','20'],s:'getal',u:'About eight hundred: ongeveer achthonderd. Vijftig is het aantal leraren.'},
+   {v:'Wat is het lievelingsvak van Grace?',o:['science (natuurwetenschappen)','wiskunde','informatica'],s:'detail',u:'My favourite subject? Science. In wiskunde (maths) is ze juist niet zo goed.'}]},
+ {titel:'Op het station',beeld:'🚆',situatie:'Je hoort een omroepbericht op een station.',wie:{Announcer:'gbM'},tekst:"Announcer: The train to Manchester, leaving at ten fifteen from platform three, will now leave from platform five. The train is delayed. It will now leave at ten thirty. We are sorry for the delay.",
+  vragen:[{v:'Van welk perron vertrekt de trein nu? Typ het getal.',a:['5','five','vijf'],s:'getal',u:'Will now leave from platform five. Perron 3 was het oude perron.'},
+   {v:'Hoe laat vertrekt de trein nu?',o:['10.30 uur','10.15 uur','10.50 uur'],s:'getal',u:'It will now leave at ten thirty: 10.30 uur.'}]},
+ {titel:'In het restaurant',beeld:'🍕',situatie:'Een meisje bestelt eten in een restaurant in Amerika.',wie:{Waiter:'usM',Girl:'gbV'},tekst:"Waiter: Hi there! Are you ready to order?\nGirl: Yes. Can I have a cheese pizza, please?\nWaiter: Sure. Anything to drink?\nGirl: An orange juice, please.\nWaiter: Small or large pizza?\nGirl: Small, please. I'm not very hungry.",
+  vragen:[{v:'Welke pizza bestelt ze?',o:['een kleine kaaspizza','een grote kaaspizza','een kleine pizza met ham'],s:'detail',u:'A cheese pizza, en daarna: Small, please.'},
+   {v:'Waarom kiest ze een kleine pizza?',o:['ze heeft niet zo veel honger','die is goedkoper','ze moet snel weg'],s:'detail',u:'I\'m not very hungry: ik heb niet zo veel honger.'}]},
+ {titel:'Een voicemail',beeld:'📱',situatie:'Jake spreekt een bericht in voor zijn vriend Oliver.',wie:{Jake:'gbM2'},tekst:"Jake: Hi Oliver, it's Jake. It's about our history project. I can't come to your house tomorrow, because I have to go to the dentist. Can we work on it on Thursday after school? Call me back, OK? Bye!",
+  vragen:[{v:'Waarom belt Jake?',o:['om de afspraak te verzetten','om Oliver uit te nodigen voor een feest','om te vragen wat het huiswerk is'],s:'hoofd',u:'Jake kan morgen niet en vraagt of het donderdag kan: hij wil de afspraak verzetten.'},
+   {v:'Waarom kan Jake morgen niet?',o:['hij moet naar de tandarts','hij moet trainen','hij is ziek'],s:'detail',u:'Because I have to go to the dentist: de tandarts.'}]},
+ {titel:'Green Kids',beeld:'🌍',situatie:'Priya uit India presenteert een podcast voor kinderen.',wie:{Priya:'inV'},tekst:"Priya: Hello, I'm Priya and this is Green Kids. Did you know that a plastic bottle takes about four hundred and fifty years to break down? That's a long time! So here are two tips. First, take your own bottle to school. Second, put plastic in the right bin. Small things can make a big difference.",
+  vragen:[{v:'Waar gaat deze podcast vooral over?',o:['minder plastic weggooien','genoeg water drinken op school','hoe je een fles maakt'],s:'hoofd',u:'Priya vertelt hoe lang plastic blijft liggen en geeft tips: neem je eigen fles mee en gooi plastic in de goede bak.'},
+   {v:'Hoe lang duurt het voordat een plastic fles is vergaan?',o:['ongeveer 450 jaar','ongeveer 45 jaar','ongeveer 4 jaar'],s:'getal',u:'About four hundred and fifty years: ongeveer 450 jaar.'}]},
+ {titel:'Jonge kampioen',beeld:'🏊',situatie:'Een interviewer praat met een jonge zwemkampioen uit Australië.',wie:{Interviewer:'gbV',Swimmer:'auM'},tekst:"Interviewer: You're only fourteen and you're a swimming champion. How often do you train?\nSwimmer: Six days a week. I get up at five o'clock every morning.\nInterviewer: Five o'clock! Isn't that hard?\nSwimmer: Sometimes, yes. Especially in winter. But I love swimming, so it's worth it.",
+  vragen:[{v:'Hoe vaak traint de zwemmer?',o:['zes dagen per week','vijf dagen per week','elke dag'],s:'getal',u:'Six days a week. Om vijf uur staat hij op.'},
+   {v:'Wat vindt hij van het vroege opstaan?',o:['soms moeilijk, maar het is het waard','helemaal niet moeilijk','zo vervelend dat hij wil stoppen'],s:'bedoeling',u:'Sometimes, yes (soms moeilijk), but I love swimming, so it\'s worth it: het is het waard.'}]}
+]},
+// ---------- klas 1 (A1+) ----------
+{id:'k1',naam:'Luistertoets klas 1',voor:'Klas 1 (brugklas)',klassen:['klas 1'],niv:7,ref:'A1+',taal:'nl',tempo:.95,fragmenten:[
+ {titel:'Schoolkamp',beeld:'🏕️',situatie:'De mentor vertelt over het schoolkamp.',wie:{Teacher:'gbM'},tekst:"Teacher: Right, listen carefully. Next week is our school camp. We leave on Monday at eight in the morning and we come back on Wednesday afternoon. You need to bring a sleeping bag, warm clothes and good walking shoes. Mobile phones are allowed, but only in the evening. Oh, and don't forget your raincoat.\nTeacher: The weather forecast isn't great.",
+  vragen:[{v:'Wanneer komen ze terug van kamp?',o:['woensdagmiddag','maandagochtend','woensdagochtend'],s:'detail',u:'We come back on Wednesday afternoon. Maandagochtend vertrekken ze.'},
+   {v:'Wanneer mogen ze hun telefoon gebruiken?',o:['alleen \'s avonds','de hele dag','helemaal niet'],s:'detail',u:'Mobile phones are allowed, but only in the evening.'},
+   {v:'Waarom moeten ze een regenjas meenemen?',o:['de weersverwachting is niet goed','ze gaan zwemmen','het staat op de lijst van school'],s:'detail',u:'The weather forecast isn\'t great: de weersverwachting is niet goed.'}]},
+ {titel:'Vast in een game',beeld:'🎮',situatie:'Finn en Tyler praten over een game.',wie:{Finn:'gbM2',Tyler:'usM'},tekst:"Finn: Did you finish the new level yet?\nTyler: No way. I've tried it like twenty times.\nFinn: You need to find the key first. It's behind the waterfall.\nTyler: Behind the waterfall? Seriously? I never looked there!\nFinn: Everyone misses it. Don't worry.",
+  vragen:[{v:'Wat is het probleem van Tyler?',o:['hij komt niet verder in een level','zijn spel is kapot','hij heeft geen tijd om te gamen'],s:'hoofd',u:'Tyler heeft het level al twintig keer geprobeerd en is het nog niet uitgespeeld.'},
+   {v:'Waar ligt de sleutel?',o:['achter de waterval','onder de brug','in een grot'],s:'detail',u:'It\'s behind the waterfall.'}]},
+ {titel:'Bij de dokter',beeld:'🩺',situatie:'Emma is bij de dokter.',wie:{Doctor:'gbV2',Emma:'gbV'},tekst:"Doctor: So, what's the problem?\nEmma: I've got a sore throat and a headache. And I feel really tired.\nDoctor: How long have you had it?\nEmma: Since Sunday. So, three days.\nDoctor: Let me have a look. It's not serious, it's just a cold. Drink lots of water and stay at home for a day or two.",
+  vragen:[{v:'Hoeveel dagen is Emma al ziek? Typ het getal.',a:['3','drie','three'],s:'getal',u:'Since Sunday. So, three days: drie dagen.'},
+   {v:'Wat zegt de dokter?',o:['het is gewoon een verkoudheid','ze moet medicijnen halen','ze moet naar het ziekenhuis'],s:'hoofd',u:'It\'s not serious, it\'s just a cold: een verkoudheid.'},
+   {v:'Wat moet Emma doen?',o:['veel water drinken en een dag of twee thuisblijven','morgen weer naar school gaan','een week in bed blijven'],s:'detail',u:'Drink lots of water and stay at home for a day or two.'}]},
+ {titel:'Adventure World',beeld:'🎢',situatie:'Je hoort een reclame voor een pretpark in Australië.',wie:{Advert:'auV'},tekst:"Advert: Come to Adventure World this summer! We have more than thirty rides, a water park and a big new rollercoaster called The Dragon. Tickets cost twenty-five dollars for adults and fifteen dollars for children under twelve. On Fridays, children get in free! Adventure World.\nAdvert: Open every day from nine till six.",
+  vragen:[{v:'Een kind van tien gaat op maandag naar het park. Hoeveel dollar kost zijn kaartje? Typ het getal.',a:['15','fifteen','vijftien'],s:'afleiden',u:'Kinderen onder de twaalf betalen fifteen dollars. Gratis is alleen op vrijdag, dus op maandag kost het 15 dollar.'},
+   {v:'Op welke dag mogen kinderen gratis naar binnen?',o:['op vrijdag','op zondag','elke dag na zes uur'],s:'detail',u:'On Fridays, children get in free.'}]},
+ {titel:'In de dierentuin van Londen',beeld:'🐧',situatie:'Een gids praat tegen een groep leerlingen.',wie:{Guide:'gbM2'},tekst:"Guide: OK everyone, welcome to London Zoo. We'll start with the penguins, because it's feeding time at eleven. After that you have free time until one o'clock. Please meet me at the main gate at one. The shop is next to the café, if you want to buy something.",
+  vragen:[{v:'Waarom beginnen ze bij de pinguïns?',o:['de pinguïns krijgen om elf uur eten','die zijn het dichtstbij','het gaat straks regenen'],s:'detail',u:'Because it\'s feeding time at eleven: om elf uur krijgen ze eten.'},
+   {v:'Waar moet de groep om één uur zijn?',o:['bij de hoofdingang','bij het café','bij de winkel'],s:'detail',u:'Please meet me at the main gate at one: de hoofdingang. De winkel is naast het café.'}]}
+]},
+// ---------- klas 2 (A2−) ----------
+{id:'k2',naam:'Luistertoets klas 2',voor:'Klas 2',klassen:['klas 2'],niv:8,ref:'A2−',taal:'nl',tempo:.97,fragmenten:[
+ {titel:'Lokaal nieuws',beeld:'📻',situatie:'Je hoort het lokale nieuws op de radio.',wie:{Newsreader:'gbV2'},tekst:"Newsreader: And now the local news. The new skate park in Riverside Park opens this Saturday. The mayor will open it at eleven a.m., and there will be free lessons for beginners all afternoon. The park was designed by local teenagers.\nNewsreader: Last year they asked the council for a safe place to skate, and the council said yes.",
+  vragen:[{v:'Waar gaat dit nieuwsbericht over?',o:['de opening van een skatepark','een wedstrijd skateboarden','geldproblemen van de gemeente'],s:'hoofd',u:'Het hele bericht gaat over het nieuwe skatepark dat zaterdag opengaat.'},
+   {v:'Wie heeft het skatepark ontworpen?',o:['jongeren uit de buurt','de burgemeester','de gemeente'],s:'detail',u:'The park was designed by local teenagers. De burgemeester opent het park.'},
+   {v:'Wat is er zaterdagmiddag te doen?',o:['gratis lessen voor beginners','een wedstrijd','een concert'],s:'detail',u:'Free lessons for beginners all afternoon.'}]},
+ {titel:'Het feest van Liam',beeld:'🎉',situatie:'Liam belt met zijn vriendin Zoe.',wie:{Liam:'gbM2',Zoe:'usV'},tekst:"Liam: Hey Zoe, are you still coming to my party on Friday?\nZoe: About that... I'm really sorry, but my parents are taking us to my aunt's in Scotland this weekend. We're leaving on Friday afternoon.\nLiam: Oh no! That's a shame.\nZoe: I know. But I could come over on Thursday and help you get ready? I'm good at decorating.\nLiam: That would be great, actually. Thanks!",
+  vragen:[{v:'Waarom kan Zoe niet naar het feest?',o:['ze gaat met haar familie naar Schotland','ze moet oppassen','ze is ziek'],s:'detail',u:'My parents are taking us to my aunt\'s in Scotland this weekend.'},
+   {v:'Wat stelt Zoe voor?',o:['op donderdag helpen met versieren','op zaterdag langskomen','een cadeautje opsturen'],s:'detail',u:'I could come over on Thursday and help you get ready. I\'m good at decorating.'},
+   {v:'Hoe reageert Liam op haar voorstel?',o:['blij','teleurgesteld','boos'],s:'bedoeling',u:'That would be great, actually. Thanks! Eerst is hij teleurgesteld (That\'s a shame), maar op het voorstel reageert hij blij.'}]},
+ {titel:'Een proef bij scheikunde',beeld:'🧪',situatie:'De docent geeft uitleg voor een proef.',wie:{Teacher:'gbM'},tekst:"Teacher: Before we start the experiment, a few safety rules. Always wear your safety glasses. Tie back long hair. Don't touch anything until I tell you. And if something breaks, don't pick it up yourself. Just tell me. Right. First, fill the beaker with fifty millilitres of water.",
+  vragen:[{v:'Wat moet je doen als er iets kapotgaat?',o:['het tegen de docent zeggen','het zelf opruimen','het in de prullenbak gooien'],s:'detail',u:'Don\'t pick it up yourself. Just tell me: zeg het tegen de docent.'},
+   {v:'Hoeveel milliliter water moet er in het bekerglas? Typ het getal.',a:['50','fifty','vijftig'],s:'getal',u:'Fifty millilitres: vijftig. Let op het verschil met fifteen (15).'}]},
+ {titel:'Een eerlijke vinder',beeld:'👛',situatie:'Je hoort een vlog van een jongen uit Australië.',wie:{Vlogger:'auM'},tekst:"Vlogger: G'day everyone! Today I want to tell you about something that happened last week. I was on the bus to school and I saw a wallet on the seat. There was a hundred dollars in it! And an ID card. So after school I took it to the police station. Two days later the owner called me.\nVlogger: She was so happy that she gave me a reward: free tickets to the football final!",
+  vragen:[{v:'Wat deed hij met de portemonnee?',o:['hij bracht hem naar de politie','hij hield het geld zelf','hij gaf hem aan de buschauffeur'],s:'detail',u:'After school I took it to the police station.'},
+   {v:'Wat kreeg hij als beloning?',o:['kaartjes voor de voetbalfinale','honderd dollar','een nieuwe portemonnee'],s:'detail',u:'A reward: free tickets to the football final. De honderd dollar zat in de portemonnee.'}]},
+ {titel:'Uitwisseling',beeld:'🚲',situatie:'Een interviewer praat met Arjun, een uitwisselingsleerling uit India.',wie:{Interviewer:'gbV',Arjun:'inM'},tekst:"Interviewer: Arjun, you've been in the Netherlands for three months now. What do you think of it?\nArjun: I like it a lot. Everybody cycles, even in the rain! That was strange at first.\nInterviewer: And what about school?\nArjun: School is more relaxed here. Students call their teachers by their first name. In India we never do that.\nInterviewer: What do you miss most?\nArjun: My grandmother's cooking, definitely.",
+  vragen:[{v:'Wat vond Arjun eerst vreemd?',o:['dat iedereen fietst, ook als het regent','dat het eten zo anders is','dat de school zo groot is'],s:'detail',u:'Everybody cycles, even in the rain! That was strange at first.'},
+   {v:'Wat is volgens Arjun anders op een Nederlandse school?',o:['leerlingen noemen docenten bij hun voornaam','er is geen huiswerk','de lessen duren langer'],s:'detail',u:'Students call their teachers by their first name. In India we never do that.'},
+   {v:'Wat mist Arjun het meest?',o:['het eten van zijn oma','zijn vrienden','het warme weer'],s:'detail',u:'My grandmother\'s cooking: het eten dat zijn oma kookt.'}]}
+]},
+// ---------- klas 3 en examen vmbo basis (A2) ----------
+{id:'a2',naam:'Luistertoets A2',voor:'Klas 3 · examen vmbo basis',klassen:['klas 3','klas 4 vmbo-bb'],niv:9,ref:'A2',taal:'nl',tempo:1,fragmenten:[
+ {titel:'Fietsen huren',beeld:'🚲',situatie:'Een toerist wil fietsen huren.',wie:{Customer:'gbM2',Staff:'gbV2'},tekst:"Customer: Hi, I'd like to rent two bikes for the afternoon.\nStaff: Sure. It's eight pounds per bike for half a day, or twelve for a full day.\nCustomer: Half a day is fine. Do we need helmets?\nStaff: They're not required, but we recommend them. They're free.\nCustomer: Great, we'll take them. Can we bring the bikes back at six?\nStaff: I'm afraid we close at half past five.\nCustomer: OK, then we'll be back by five.",
+  vragen:[{v:'Hoeveel pond betaalt de klant in totaal voor de fietsen? Typ het getal.',a:['16','sixteen','zestien'],s:'afleiden',u:'Twee fietsen voor een halve dag: 2 × 8 pond = 16 pond. De helmen zijn gratis.'},
+   {v:'Wat zegt de medewerker over helmen?',o:['ze zijn niet verplicht, maar wel aan te raden','ze zijn verplicht','ze kosten extra'],s:'detail',u:'They\'re not required, but we recommend them. They\'re free.'},
+   {v:'Hoe laat brengt de klant de fietsen terug?',o:['uiterlijk om vijf uur','om zes uur','om half zes'],s:'detail',u:'We close at half past five, dus de klant zegt: we\'ll be back by five.'}]},
+ {titel:'Op het vliegveld',beeld:'✈️',situatie:'Je hoort een omroepbericht op een vliegveld.',wie:{Announcer:'gbV'},tekst:"Announcer: Attention please. This is an announcement for passengers on flight BA 432 to Amsterdam. Due to bad weather, this flight has been delayed by approximately forty-five minutes. Boarding will now begin at gate twelve at fourteen twenty. Passengers are kindly asked to remain in the waiting area.\nAnnouncer: We apologise for any inconvenience.",
+  vragen:[{v:'Waarom heeft de vlucht vertraging?',o:['door slecht weer','door een staking','door een technisch probleem'],s:'detail',u:'Due to bad weather: door slecht weer.'},
+   {v:'Hoeveel vertraging heeft de vlucht ongeveer?',o:['45 minuten','14 minuten','20 minuten'],s:'getal',u:'Delayed by approximately forty-five minutes.'},
+   {v:'Bij welke gate begint het instappen? Typ het nummer.',a:['12','twelve','twaalf'],s:'getal',u:'Boarding will now begin at gate twelve.'}]},
+ {titel:'Een zomerbaantje',beeld:'☕',situatie:'Noah heeft een sollicitatiegesprek voor een baantje in een café.',wie:{Manager:'usV',Noah:'gbM2'},tekst:"Manager: So, Noah, why do you want to work at our café this summer?\nNoah: Well, I'd like to earn some money for a school trip. And I enjoy working with people.\nManager: Have you got any experience?\nNoah: Not in a café, but I've worked at my uncle's market stall every Saturday for a year.\nManager: That's useful. Are you available in August?\nNoah: Yes, except for the first week. We're on holiday then.",
+  vragen:[{v:'Waarom wil Noah deze baan?',o:['hij spaart voor een schoolreis','hij wil later kok worden','zijn oom werkt er ook'],s:'detail',u:'I\'d like to earn some money for a school trip.'},
+   {v:'Welke werkervaring heeft Noah?',o:['hij helpt op de marktkraam van zijn oom','hij heeft al eens in een café gewerkt','hij heeft nog nooit gewerkt'],s:'detail',u:'Not in a café, but I\'ve worked at my uncle\'s market stall.'},
+   {v:'Wanneer kan Noah niet werken?',o:['in de eerste week van augustus','op zaterdag','in juli'],s:'detail',u:'Available in August? Yes, except for the first week.'}]},
+ {titel:'Oude telefoons',beeld:'📱',situatie:'Een radiomaker interviewt de oprichter van een goed doel uit Australië.',wie:{Interviewer:'gbM',Founder:'auV'},tekst:"Interviewer: Your organisation collects old phones. Why?\nFounder: Most people have one or two old phones in a drawer at home. They contain valuable metals, like gold. We recycle them and use the money to buy laptops for schools in poor areas.\nInterviewer: How many phones have you collected so far?\nFounder: Last year about twelve thousand. This year we hope to reach twenty thousand.",
+  vragen:[{v:'Wat doet de organisatie met het geld van de oude telefoons?',o:['laptops kopen voor scholen in arme gebieden','nieuwe telefoons verkopen','goud kopen'],s:'hoofd',u:'We recycle them and use the money to buy laptops for schools in poor areas.'},
+   {v:'Hoeveel telefoons verzamelden ze vorig jaar?',o:['ongeveer 12.000','ongeveer 20.000','ongeveer 2.000'],s:'getal',u:'Last year about twelve thousand. Twintigduizend is het doel voor dit jaar.'}]},
+ {titel:'Telefoonverbod',beeld:'📵',situatie:'Amy en Jayden praten over een nieuwe schoolregel.',wie:{Amy:'gbV',Jayden:'usM'},tekst:"Amy: Did you hear? From next month, phones are banned at school. Even during breaks.\nJayden: Yeah, I think it's ridiculous. What if my mum needs to reach me?\nAmy: She can just call the school office. Honestly, I think it's a good idea. At break everyone's just staring at their screens. Nobody talks anymore.\nJayden: Maybe. But I still don't like it.",
+  vragen:[{v:'Wat vindt Amy van het telefoonverbod?',o:['een goed idee','belachelijk','dat zegt ze niet'],s:'bedoeling',u:'Honestly, I think it\'s a good idea. Belachelijk (ridiculous) vindt Jayden het.'},
+   {v:'Welk argument tegen het verbod noemt Jayden?',o:['zijn moeder moet hem kunnen bereiken','hij heeft zijn telefoon nodig voor huiswerk','telefoons zijn duur'],s:'detail',u:'What if my mum needs to reach me?'},
+   {v:'Is Jayden aan het eind van mening veranderd?',o:['nee, hij vindt het nog steeds niet goed','ja, hij is het nu eens met Amy','dat kun je niet weten'],s:'bedoeling',u:'Maybe. But I still don\'t like it: hij vindt het nog steeds niet leuk.'}]}
+]},
+// ---------- B1: vmbo kader en mavo (Cambridge B1 Preliminary-stijl, vragen in het Engels) ----------
+{id:'b1',naam:'Listening test B1',voor:'Examen vmbo kader en mavo · klas 3 havo/vwo',klassen:['klas 4 vmbo-kb','klas 3 mavo','klas 4 mavo','klas 3 havo','klas 3 vwo'],niv:10,ref:'B1',taal:'en',tempo:1,fragmenten:[
+ {titel:'Audio tour',beeld:'🏛️',situatie:'Je hoort het begin van een audiotour in een museum.',wie:{Guide:'gbM2'},tekst:"Guide: Welcome to the Museum of Science. Your tour starts on the ground floor, where you'll find our space exhibition. Don't miss the real piece of moon rock in the centre of the room. On the first floor there's an interactive area about the human body.\nGuide: Please note that the first floor is closed until twelve today for cleaning, so we suggest you visit the second floor, the history of flight, first. Photos are allowed everywhere, but without flash.",
+  vragen:[{v:'What can visitors see on the ground floor?',o:['a piece of moon rock','the history of flight','an area about the human body'],s:'detail',u:'On the ground floor: the space exhibition with a real piece of moon rock.'},
+   {v:'Why should visitors go to the second floor first?',o:['The first floor is closed until twelve.','It is the most popular floor.','There is a special tour there at eleven.'],s:'detail',u:'The first floor is closed until twelve today for cleaning.'},
+   {v:'What does the guide say about photos?',o:['They are allowed, but without flash.','They are not allowed on the first floor.','They are only allowed in the space exhibition.'],s:'detail',u:'Photos are allowed everywhere, but without flash.'}]},
+ {titel:'Booking a campsite',beeld:'⛺',situatie:'Iemand belt een camping om een plek te reserveren.',wie:{Receptionist:'gbV2',Caller:'inM'},tekst:"Receptionist: Good morning, Hilltop Campsite. How can I help?\nCaller: Hi, I'd like to book a place for a tent from the fourteenth to the eighteenth of July.\nReceptionist: Let me check... I'm afraid we're fully booked on the night of the fourteenth. Could you come a day later?\nCaller: Hmm. Yes, that should be OK.\nReceptionist: Lovely. It's twenty pounds a night. Can I have your name?\nCaller: It's Kapoor. K-A-P-O-O-R.",
+  vragen:[{v:'On which date will the caller arrive now?',o:['15 July','14 July','18 July'],s:'getal',u:'The campsite is full on the fourteenth, so the caller comes a day later: the fifteenth.'},
+   {v:'Write the caller\'s surname.',a:['kapoor'],s:'detail',u:'The caller spells it: K-A-P-O-O-R.'},
+   {v:'How much will the caller pay in total? Write the number of pounds.',a:['60','sixty'],s:'afleiden',u:'From the fifteenth to the eighteenth is three nights. 3 × £20 = £60.'}]},
+ {titel:'Science news',beeld:'😴',situatie:'Je hoort een nieuwsbericht op een Amerikaanse radiozender.',wie:{Reporter:'usV'},tekst:"Reporter: In science news today: researchers in Los Angeles have found that teenage athletes who sleep less than eight hours a night are almost twice as likely to get injured during sports. The study followed more than a hundred high school athletes for nearly two years.\nReporter: Doctors say teenagers need eight to ten hours of sleep a night. Some experts now want schools to start later in the morning, so that students can sleep longer.",
+  vragen:[{v:'What is the main finding of the study?',o:['Teenagers who sleep too little get injured more often.','Sport helps teenagers to sleep better.','Most athletes sleep more than eight hours.'],s:'hoofd',u:'Teenage athletes who sleep less than eight hours a night are almost twice as likely to get injured.'},
+   {v:'What do some experts want?',o:['Schools should start later in the morning.','Students should do less sport.','Athletes should train in the evening.'],s:'detail',u:'Some experts now want schools to start later in the morning, so that students can sleep longer.'}]},
+ {titel:'After this year',beeld:'🎨',situatie:'Chloe en Ethan praten over wat Ethan na dit schooljaar gaat doen.',wie:{Chloe:'auV',Ethan:'gbM2'},tekst:"Chloe: So, have you decided what to do after this year?\nEthan: Not really. My parents want me to do business studies, but I'm more interested in something creative, like design.\nChloe: Why don't you do both? There's a course in marketing and design at the college in town.\nEthan: Really? I didn't know that. But isn't it really hard to get in?\nChloe: You have to show a portfolio, but your drawings are amazing. I'm sure you'd get in.",
+  vragen:[{v:'What is Ethan most interested in?',o:['design','business studies','marketing'],s:'detail',u:'I\'m more interested in something creative, like design. Business studies is what his parents want.'},
+   {v:'What is Ethan worried about?',o:['that it is difficult to be accepted on the course','that the course is too expensive','that his parents will be angry'],s:'detail',u:'Isn\'t it really hard to get in?'},
+   {v:'How does Chloe feel about Ethan\'s chances?',o:['She is sure he will be accepted.','She thinks he should practise more.','She doesn\'t know.'],s:'bedoeling',u:'Your drawings are amazing. I\'m sure you\'d get in.'}]},
+ {titel:'The old camera',beeld:'📷',situatie:'Je hoort een kort verhaal.',wie:{Narrator:'gbV2'},tekst:"Narrator: When Maya's grandfather gave her his old camera, she wasn't impressed. It was heavy, it had no screen, and you had to wait a week to see your photos. But one grey afternoon, she took it to the beach, just for fun. When the photos came back, she couldn't stop looking at them.\nNarrator: They weren't perfect, but they felt real. Now Maya never leaves home without it.",
+  vragen:[{v:'How did Maya feel about the camera at first?',o:['She was not impressed.','She was very excited.','She was afraid of breaking it.'],s:'bedoeling',u:'She wasn\'t impressed: ze vond er eerst niet veel aan.'},
+   {v:'Why does Maya like the photos?',o:['They feel real.','They are perfect.','They are very colourful.'],s:'detail',u:'They weren\'t perfect, but they felt real.'}]}
+]},
+// ---------- B2: havo (Cambridge B2 First-stijl) ----------
+{id:'b2',naam:'Listening test B2',voor:'Examen havo · klas 4 vwo',klassen:['klas 4 havo','klas 5 havo','klas 4 vwo'],niv:11,ref:'B2',taal:'en',tempo:1,fragmenten:[
+ {titel:'Fast fashion',beeld:'👗',situatie:'Een podcastmaker interviewt een onderzoeker over kleding.',wie:{Host:'gbV',Expert:'usM'},tekst:"Host: Today I'm talking to Dr Mark Ellis, who studies the fashion industry. Mark, how big is the problem of fast fashion?\nExpert: Huge. The average person buys about sixty per cent more clothing than fifteen years ago, but keeps each item for half as long. And most of it ends up in landfill.\nHost: Isn't recycling the answer?\nExpert: That's what many people think. But less than one per cent of clothing is actually recycled into new clothes. The fibres are often mixed, which makes it very difficult. So recycling sounds good, but it isn't really solving the problem.\nHost: So what should consumers do?\nExpert: Buy less, and buy better. Repair things. Second-hand is great. The most sustainable piece of clothing is the one that's already in your wardrobe.",
+  vragen:[{v:'According to Dr Ellis, what has changed in the last fifteen years?',o:['People buy more clothes and keep them for a shorter time.','Clothes have become much more expensive.','More clothing is being recycled.'],s:'detail',u:'People buy about sixty per cent more clothing, but keep each item for half as long.'},
+   {v:'Why is it difficult to recycle clothes?',o:['The fibres are often mixed.','There are not enough recycling factories.','People do not want to wear recycled clothes.'],s:'detail',u:'The fibres are often mixed, which makes it very difficult.'},
+   {v:'What is Dr Ellis\'s opinion of recycling clothes?',o:['It does not really solve the problem.','It is the best solution.','It is too expensive for most people.'],s:'bedoeling',u:'Recycling sounds good, but it isn\'t really solving the problem.'},
+   {v:'What does Dr Ellis mean by "the most sustainable piece of clothing is the one that\'s already in your wardrobe"?',o:['It is best to keep wearing what you already own.','You should only buy clothes that last a long time.','Old clothes are more fashionable than new ones.'],s:'afleiden',u:'He means that not buying anything new is the most sustainable choice: wear what you have.'}]},
+ {titel:'Why we put things off',beeld:'⏳',situatie:'Je hoort een fragment uit een lezing over uitstelgedrag.',wie:{Speaker:'gbM2'},tekst:"Speaker: Most people think procrastination is about being lazy, or about bad time management. But research suggests something different. We usually put things off because the task makes us feel bad: bored, anxious or insecure. Delaying it gives us short-term relief.\nSpeaker: The problem is that the bad feeling comes back later, and often it's stronger. So what helps? One effective trick is to make the first step ridiculously small. Don't plan to write your essay. Plan to write one sentence. Once you've started, continuing is much easier.",
+  vragen:[{v:'According to the speaker, why do people procrastinate?',o:['to avoid an unpleasant feeling','because they are lazy','because they are bad at planning'],s:'hoofd',u:'We usually put things off because the task makes us feel bad. Laziness and time management are what most people think, but the speaker says research suggests something different.'},
+   {v:'What is the problem with delaying a task?',o:['The bad feeling returns, often stronger.','You will get a lower grade.','You forget what you had to do.'],s:'detail',u:'The bad feeling comes back later, and often it\'s stronger.'},
+   {v:'What advice does the speaker give?',o:['Start with a very small first step.','Make a detailed plan for the whole task.','Work for several hours without a break.'],s:'detail',u:'Make the first step ridiculously small: plan to write one sentence.'}]},
+ {titel:'Votes at sixteen',beeld:'🗳️',situatie:'Je hoort een stukje uit een discussieprogramma.',wie:{Presenter:'gbM',Sarah:'gbV2',Ravi:'inM'},tekst:"Presenter: Should sixteen-year-olds be allowed to vote? Sarah, you're in favour.\nSarah: Absolutely. At sixteen you can work and pay taxes. And decisions about the climate and education affect young people the most, so they should have a say.\nPresenter: Ravi, you disagree.\nRavi: I do, but not because I think teenagers aren't smart enough. My worry is that many sixteen-year-olds get very little political education at school. I'd rather improve that first, and then lower the voting age.",
+  vragen:[{v:'Which argument does Sarah use?',o:['Sixteen-year-olds can already work and pay taxes.','Teenagers are better informed than adults.','Many other countries already allow it.'],s:'detail',u:'At sixteen you can work and pay taxes.'},
+   {v:'Why is Ravi against voting at sixteen at the moment?',o:['Many teenagers get too little political education.','He thinks teenagers are not smart enough.','He thinks young people are not interested in politics.'],s:'detail',u:'My worry is that many sixteen-year-olds get very little political education. He says explicitly that it is not because teenagers aren\'t smart enough.'},
+   {v:'Which statement best describes Ravi\'s position?',o:['He could support it in the future.','He will never support it.','He completely agrees with Sarah.'],s:'afleiden',u:'I\'d rather improve that first, and then lower the voting age. So he could support it later.'}]},
+ {titel:'Internet from space',beeld:'🛰️',situatie:'Je hoort een nieuwsbericht uit Australië.',wie:{Reporter:'auM'},tekst:"Reporter: A private space company has successfully launched a satellite that will provide internet to remote areas of the Australian outback. The satellite, about the size of a small car, was launched from New Zealand early this morning.\nReporter: Until now, farmers in these areas have depended on slow and expensive connections. The company says the service will be available from March, at a price similar to city broadband.\nReporter: Critics, however, point out that thousands of similar satellites are making the night sky harder to study for astronomers.",
+  vragen:[{v:'What is the purpose of the satellite?',o:['to provide internet to remote areas','to study the night sky','to help farmers predict the weather'],s:'hoofd',u:'A satellite that will provide internet to remote areas of the Australian outback.'},
+   {v:'What concern do the critics raise?',o:['Satellites make the night sky harder to study for astronomers.','The service will be too expensive for farmers.','The launch was dangerous.'],s:'detail',u:'Thousands of similar satellites are making the night sky harder to study for astronomers.'}]}
+]},
+// ---------- C1: vwo (Cambridge C1 Advanced-stijl) ----------
+{id:'c1',naam:'Listening test C1',voor:'Examen vwo',klassen:['klas 5 vwo','klas 6 vwo'],niv:12,ref:'C1',taal:'en',tempo:1,fragmenten:[
+ {titel:'Language and thought',beeld:'🧠',situatie:'Je hoort een fragment uit een college over taal en denken.',wie:{Lecturer:'gbV2'},tekst:"Lecturer: There is an old and rather appealing idea that the language you speak determines how you think. In its strong form, the idea is almost certainly wrong: speakers of languages without a word for a particular colour can still perceive that colour perfectly well.\nLecturer: Yet a weaker version has gained considerable support. Speakers of Kuuk Thaayorre, an Aboriginal language, describe locations using compass directions rather than left and right. Remarkably, they stay oriented even indoors, in unfamiliar buildings.\nLecturer: So language may not imprison thought, but it does seem to train our attention.",
+  vragen:[{v:'What does the lecturer say about the strong form of the idea?',o:['It is almost certainly wrong.','It has gained considerable support.','It has never been tested.'],s:'detail',u:'In its strong form, the idea is almost certainly wrong. It is the weaker version that has gained support.'},
+   {v:'What does the example of Kuuk Thaayorre illustrate?',o:['Language can shape what speakers pay attention to.','Some languages have no words for colours.','Aboriginal languages are difficult to learn.'],s:'afleiden',u:'Because their language uses compass directions, speakers keep track of directions all the time: language trains attention.'},
+   {v:'Which sentence best summarises the lecturer\'s conclusion?',o:['Language influences thought, but does not determine it.','Language determines how we think.','Language has no effect on thought.'],s:'hoofd',u:'Language may not imprison thought, but it does seem to train our attention.'}]},
+ {titel:'The four-day week',beeld:'🗓️',situatie:'Een Amerikaanse radiomaker interviewt een Britse econoom.',wie:{Host:'usV',Professor:'gbM'},tekst:"Host: Several companies have been experimenting with a four-day working week. Professor Hughes, are the results as positive as the headlines suggest?\nProfessor: Partly. Most companies in the trials reported that productivity stayed the same, and staff were noticeably less stressed. That's significant. But we should be careful. The companies that volunteered were, almost by definition, the ones that expected it to work.\nHost: So the results might be too optimistic?\nProfessor: Exactly. And it's far easier to compress the week in an office than in a hospital or a school, where someone simply has to be there.\nHost: Would you recommend it?\nProfessor: For some sectors, cautiously, yes. As a universal policy, not yet.",
+  vragen:[{v:'Why does the professor warn against being too positive?',o:['The companies in the trials were likely to expect success.','Productivity went down in most companies.','Staff did not enjoy the shorter week.'],s:'afleiden',u:'The companies that volunteered were the ones that expected it to work: the group was not representative.'},
+   {v:'What problem does he mention about hospitals and schools?',o:['Staff need to be present, so the week is harder to shorten.','They cannot afford a shorter week.','Their staff are already less stressed.'],s:'detail',u:'In a hospital or a school someone simply has to be there.'},
+   {v:'What is his overall position?',o:['He supports it for some sectors, but not for everyone yet.','He is completely against it.','He thinks every company should introduce it now.'],s:'bedoeling',u:'For some sectors, cautiously, yes. As a universal policy, not yet.'}]},
+ {titel:'The best music ever',beeld:'🎵',situatie:'Je hoort een column op een Australische radiozender.',wie:{Columnist:'auV'},tekst:"Columnist: Every generation, it seems, believes that the music of its youth was the last truly great music. My grandfather was convinced that nothing worthwhile had been recorded after 1965. My father dates the decline to roughly 1990.\nColumnist: And I, naturally, know with complete certainty that music peaked around the year I turned seventeen. Psychologists have a rather unflattering explanation. We are most emotionally receptive between about twelve and twenty-two, so the songs of those years become tied to our most intense memories.\nColumnist: In other words, it isn't the music that got worse. We just got older.",
+  vragen:[{v:'What is the tone when the columnist says she knows "with complete certainty" when music peaked?',o:['ironic','angry','sad'],s:'bedoeling',u:'She does exactly what she has just described in her grandfather and father, and she knows it: she is being ironic.'},
+   {v:'According to psychologists, why do people prefer the music of their youth?',o:['It is linked to intense memories from an emotional period.','Music really was better in the past.','Young people listen to more music than adults.'],s:'detail',u:'The songs of those years become tied to our most intense memories.'},
+   {v:'What is the main point of the column?',o:['Our preference for older music says more about us than about the music.','Music has become worse since 1990.','Every generation should listen to more modern music.'],s:'hoofd',u:'It isn\'t the music that got worse. We just got older.'}]},
+ {titel:'Who owns the past?',beeld:'🏺',situatie:'Je hoort een fragment uit een discussie over musea.',wie:{Moderator:'gbM2',Sharma:'inV'},tekst:"Moderator: Should museums return objects that were taken during colonial times? Dr Sharma?\nSharma: In many cases, yes. These objects were often taken by force, and for the communities they came from, they aren't just art. They're part of their history and identity.\nModerator: Critics say the objects are safer in large Western museums.\nSharma: That argument was perhaps understandable fifty years ago. Today, frankly, it's rather patronising. Many countries have excellent museums of their own. And the question isn't really about safety. It's about who has the right to decide.",
+  vragen:[{v:'Why does Dr Sharma think many objects should be returned?',o:['They are part of the history and identity of the communities.','Western museums do not have enough space.','The objects are not safe in Western museums.'],s:'detail',u:'For the communities they came from, they are part of their history and identity.'},
+   {v:'How does Dr Sharma view the argument about safety?',o:['She finds it outdated and patronising.','She finds it convincing.','She thinks it has never been reasonable.'],s:'bedoeling',u:'Perhaps understandable fifty years ago. Today it\'s rather patronising: outdated, but not "never reasonable".'},
+   {v:'According to Dr Sharma, what is the real question?',o:['who has the right to decide','which museum is the safest','how much the objects are worth'],s:'detail',u:'It\'s about who has the right to decide.'}]}
+]}
+];
+// regels van een fragment: [{naam, stem, t}] (de sprekersnaam staat vóór de dubbele punt)
+function ltRegels(f){
+  return String(f.tekst).split('\n').map(r=>{ const m=r.match(/^([A-Za-z][\w ]*?):\s*(.+)$/); const naam=m?m[1]:Object.keys(f.wie)[0]; return {naam,stem:f.wie[naam]||Object.values(f.wie)[0],t:(m?m[2]:r).replace(/\s+/g,' ').trim()} }).filter(r=>r.t);
+}
+// sleutel van een opgenomen regel: stem + tempo + tekst (zelfde hash als zinSleutel in src/steun.js)
+function ltHash(z){
+  z=String(z); let a=0xdeadbeef,b=0x41c6ce57;
+  for(let i=0;i<z.length;i++){ const c=z.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677) }
+  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909); b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
+  return (b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0');
+}
+const ltSleutel=(stem,tempo,t)=>ltHash(LT_STEMMEN[stem]+'|'+tempo+'|'+t);
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
@@ -4051,9 +4306,9 @@ function menu(){
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!(typeof SCHOOL!=='undefined'&&SCHOOL)?OPEN_MENU():'';
   if(!S||!S.naam){ m.innerHTML=''; return }
   if(!S.niv){ m.innerHTML=''; return }
-  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
+  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
-  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
+  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
     `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;
 }
 function profiel(){
@@ -4144,6 +4399,7 @@ home(){
       <div class="kaart"><h3 class="kaartkop">Verder werken</h3>
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
         <button class="verder" onclick="startFit()"><b>Woordflits · 2 minuten</b><small>Engelse woorden en vormen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
+        <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
       ${erkKaart()}
@@ -5955,6 +6211,240 @@ eindeToets=function(){
    <p class="zacht">${SES.antw.length} opgaven in ${t.duurMin} minuten.</p>
    <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:''}<button class="knop zacht" onclick="go('oefentoets')">Naar oefentoetsen</button></div></div></div>`});
 };
+
+// ===== Kijk- en luistertoetsen per leerjaar: scherm, afspelen met meerdere stemmen en nakijken =====
+// Inhoud: src/inhoud/f1-luistertoetsen.js. Twee manieren:
+//  - Toets: zoals op school en bij Cambridge. Eerst de vragen lezen, dan hoor je het fragment twee keer, met een korte pauze ertussen.
+//    Pas aan het eind zie je wat goed en fout was.
+//  - Oefenen: zo vaak luisteren als je wilt, eventueel langzamer, en na elk fragment meteen nakijken met de tekst erbij.
+// Elke regel is vooraf opgenomen met de stem van de spreker (stem/lt/, tools/stem/luistertoets.mjs). Ontbreekt een opname,
+// dan de stem Aoede van de server (zelfde als bij het voorlezen) en als laatste de stem van het apparaat.
+const LTO={lijst:null,laden:null};
+function ltOpnamesLaden(){
+  if(LTO.laden) return LTO.laden;
+  if(typeof fetch!=='function'||!/^https?:/.test(location.protocol)){ LTO.lijst=new Set(); return LTO.laden=Promise.resolve() }
+  LTO.laden=fetch(OPNAME_MAP+'lt/index.json').then(r=>r.ok?r.json():null).then(j=>{ LTO.lijst=new Set(j&&Array.isArray(j.k)?j.k:[]) }).catch(()=>{ LTO.lijst=new Set(); LTO.laden=null });
+  return LTO.laden;
+}
+let LT=null;
+const LT_PAUZE=5;   // seconden tussen de eerste en de tweede keer
+const ltWacht=ms=>new Promise(ok=>setTimeout(ok,ms));
+const ltVragen=t=>t.fragmenten.reduce((n,f)=>n+f.vragen.length,0);
+const ltAccenten=t=>[...new Set(t.fragmenten.flatMap(f=>Object.values(f.wie).map(s=>s.slice(0,2))))].map(a=>LT_ACCENT[a]);
+// geschatte duur in minuten: twee keer luisteren, de vragen lezen en beantwoorden
+function ltMinuten(t){ const tekens=t.fragmenten.reduce((n,f)=>n+ltRegels(f).reduce((m,r)=>m+r.t.length,0),0); return Math.max(5,Math.round((2*tekens/(14*t.tempo)+t.fragmenten.length*(LT_PAUZE+15)+ltVragen(t)*20)/60)) }
+// de toets die bij de klas past: eerst een exacte klas, dan het begin ("klas 3" past bij "klas 3 vmbo-kb"), anders het niveau
+function ltVoorKlas(klas,niv){
+  const k=String(klas||'');
+  return LUISTERTOETSEN.find(t=>t.klassen.includes(k))||LUISTERTOETSEN.find(t=>t.klassen.some(p=>k.startsWith(p+' ')))||
+    (niv?LUISTERTOETSEN.slice().sort((a,b)=>Math.abs(a.niv-niv)-Math.abs(b.niv-niv))[0]:null);
+}
+const ltLaatste=id=>((typeof S!=='undefined'&&S&&S.toetsen)||[]).filter(t=>t.soort==='Luistertoets'&&t.examen===id).slice(-1)[0];
+function ltKaart(t,eigen){
+  const l=ltLaatste(t.id);
+  return `<div class="kaart ltkaart${eigen?' eigen':''}"><span class="eyebrow" style="color:var(--knop)">${esc(t.voor)} · ${esc(t.ref)}</span><h2 style="margin:6px 0">${esc(t.naam)}</h2>
+   <p class="zacht klein" style="margin:0 0 6px">${t.fragmenten.length} fragmenten · ${ltVragen(t)} vragen · ongeveer ${ltMinuten(t)} minuten${t.taal==='en'?' · vragen in het Engels':''}</p>
+   <p class="klein" style="margin:0">Stemmen: ${ltAccenten(t).map(esc).join(', ')}${l?` · vorige keer <b>${l.totaal}%</b> (${datumKort(l.tijd)})`:''}</p>
+   <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="ltStart('${t.id}','toets')">Start de toets</button><button class="knop zacht" onclick="ltStart('${t.id}','oefen')">Oefenen</button></div></div>`;
+}
+SCHERMEN.luistertoets=function(){
+  const eigen=S?ltVoorKlas(S.klas,S.niv):null; const rest=LUISTERTOETSEN.filter(t=>t!==eigen);
+  return `<div class="wrap smal"><div class="top"><h1>Luistertoetsen</h1></div>
+   <p>Zoals de kijk- en luistertoetsen op de middelbare school en de luisterdelen van Cambridge: je hoort gesprekken, berichten, interviews en verhalen in het Engels, met verschillende stemmen en accenten. Bij elke toets hoort een ERK-niveau.</p>
+   <div class="kaart ltuitleg"><div><b>🎧 Toets</b><p class="klein">Eerst lees je de vragen. Daarna hoor je het fragment twee keer. Aan het eind zie je je score en wat je kunt verbeteren.</p></div><div><b>🔁 Oefenen</b><p class="klein">Luister zo vaak als je wilt, ook langzamer. Na elk fragment kijk je meteen na en lees je wat er gezegd werd.</p></div></div>
+   ${eigen?`<h2 class="sectie">Voor jouw klas</h2>${ltKaart(eigen,true)}`:''}
+   <h2 class="sectie">Basisschool</h2>${rest.filter(t=>t.niv<=6).map(t=>ltKaart(t)).join('')}
+   <h2 class="sectie">Voortgezet onderwijs</h2>${rest.filter(t=>t.niv>6).map(t=>ltKaart(t)).join('')}
+   <p class="zacht klein">De toetsen zijn in de stijl van Cito en Cambridge gemaakt door Op Niveau. Het zijn geen officiële Cito- of Cambridge-toetsen. Wij rekenen met 70% goed als indicatie voor het niveau.</p></div>`;
+};
+function ltStart(id,modus){
+  const t=LUISTERTOETSEN.find(x=>x.id===id); if(!t) return;
+  try{ ontgrendelAudio() }catch(e){}
+  const volg={}; t.fragmenten.forEach((f,fi)=>f.vragen.forEach((q,qi)=>{ if(q.o) volg[fi+'-'+qi]=shuffle(q.o.map((_,i)=>i)) }));
+  LT={t,modus,fi:0,antw:{},nagekeken:{},volg,fase:'lezen',keer:0,timer:0,start:Date.now(),langzaam:false};
+  ltOpnamesLaden(); go('ltFragment');
+}
+const ltSleutelQ=(fi,qi)=>fi+'-'+qi;
+function ltNorm(x){ return String(x==null?'':x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[£$€]/g,'').replace(/,/g,'.').replace(/:/g,'.').replace(/[^a-z0-9. ]/g,' ').replace(/\s+/g,' ').trim().replace(/\.$/,'') }
+function ltGoed(q,a){ if(a==null||a==='') return false; if(q.o) return a===0; const n=ltNorm(a); return q.a.some(x=>ltNorm(x)===n) }
+const ltNaam=(f,naam)=>`<b class="ltspreker">${esc(naam)}</b>`;
+function ltTranscript(f){ const b=[]; ltRegels(f).forEach(r=>{ const l=b[b.length-1]; if(l&&l.naam===r.naam) l.t+=' '+r.t; else b.push({naam:r.naam,t:r.t}) }); return `<div class="lttekst" lang="en">${b.map(r=>`<p>${ltNaam(f,r.naam)} ${esc(r.t)}</p>`).join('')}</div>` }
+function ltVraagHtml(fi,qi,q,t,na){
+  const k=ltSleutelQ(fi,qi), a=LT.antw[k], en=t.taal==='en'?' lang="en"':'';
+  const goed=na?ltGoed(q,a):null;
+  const voor=t.taal==='nl'&&t.niv<=4&&!na?` <button type="button" class="knop zacht klein ltvoor" onclick="ltLeesVraag(${fi},${qi})" aria-label="Lees de vraag voor">🔊</button>`:'';
+  let h=`<li class="ltvraag${na?(goed?' goed':' fout'):''}" id="ltq-${k}"><p class="ltv"${en}>${esc(q.v)}${voor}</p>`;
+  if(q.o){ h+=`<div class="opties">${LT.volg[k].map((i,pos)=>{ const cls=na?(i===0?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="ltKies('${k}',${i})"><span class="l">${'ABCD'[pos]}</span><span${en}>${esc(q.o[i])}</span></button>` }).join('')}</div>` }
+  else h+=`<input type="text" id="lti-${k}" class="ltopen${na?(goed?' goed':' fout'):''}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord" value="${esc(a||'')}" ${na?'disabled':''} oninput="LT.antw['${k}']=this.value">`;
+  if(na) h+=`<div class="fb ${goed?'goed':'fout'}">${goed?'✓ Goed. ':`✗ ${q.o?'':`Goed antwoord: <b>${esc(q.a[0])}</b>. `}`}${esc(q.u)}</div>`;
+  return h+'</li>';
+}
+SCHERMEN.ltFragment=function(){
+  if(!LT) return SCHERMEN.luistertoets();
+  const t=LT.t, fi=LT.fi, f=t.fragmenten[fi], na=!!LT.nagekeken[fi], laatste=fi===t.fragmenten.length-1;
+  const sprekers=Object.entries(f.wie).map(([n,s])=>`<span class="chip klein">${esc(n)} · ${esc(LT_ACCENT[s.slice(0,2)])}</span>`).join(' ');
+  const knoppen=LT.modus==='oefen'
+    ? (na?`<button class="knop" onclick="ltVolgende()">${laatste?'Bekijk je uitslag':'Volgende fragment'}</button>`:`<button class="knop" onclick="ltNakijken()">Kijk na</button>`)
+    : `<button class="knop" id="ltVerder" onclick="ltVolgende()" ${LT.fase==='klaar'?'':'disabled'}>${laatste?'Lever in':'Volgende fragment'}</button>`;
+  return `<div class="wrap smal" id="ltScherm"><div class="top"><button class="terug" onclick="ltStoppen()">← Stoppen</button><h1>${esc(t.naam)}</h1><span class="chip">${LT.modus==='oefen'?'Oefenen':'Toets'} · fragment ${fi+1} van ${t.fragmenten.length}</span></div>
+   <div class="kaart ltfragment"><div class="ltkop"><span class="ltbeeld" aria-hidden="true">${f.beeld}</span><div><span class="eyebrow" style="color:var(--knop)">${esc(f.titel)}</span><p class="ltsituatie">${esc(f.situatie)}</p><div class="ltsprekers">${sprekers}</div></div></div>
+    <p class="ltstatus" id="ltStatus" aria-live="polite"></p>
+    <div class="luisterbalk" role="progressbar" aria-label="Fragment" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    <div class="ltbedien" id="ltBedien"></div>
+    <ol class="ltvragen">${f.vragen.map((q,qi)=>ltVraagHtml(fi,qi,q,t,na)).join('')}</ol>
+    ${na?`<details class="ltdetails" open><summary>Lees wat je hoorde</summary>${ltTranscript(f)}</details>${ltTips(f)}`:''}
+    <div class="voet">${knoppen}</div></div></div>`;
+};
+function ltTips(f){
+  const fout=[...new Set(f.vragen.filter((q,qi)=>!ltGoed(q,LT.antw[ltSleutelQ(LT.fi,qi)])).map(q=>q.s))];
+  return fout.length?`<div class="kaart lttip"><b>Tip voor de volgende keer</b>${fout.map(s=>`<p class="klein"><b>${esc(LT_VAARDIGHEDEN[s].naam)}:</b> ${esc(LT_VAARDIGHEDEN[s].tip)}</p>`).join('')}</div>`:'';
+}
+// groep 3 t/m 6: de vraag en de antwoorden voorlezen (Nederlands), niet terwijl het fragment speelt
+function ltLeesVraag(fi,qi){
+  if(!LT||/^speel/.test(LT.fase)) return; const q=LT.t.fragmenten[fi].vragen[qi], k=ltSleutelQ(fi,qi);
+  const opties=q.o?LT.volg[k].map(i=>q.o[i].replace(/\p{Extended_Pictographic}\uFE0F?/gu,'').trim()):[];
+  try{ ontgrendelAudio() }catch(e){} stopVoorlezen(); speelStukken([{taal:'nl',t:q.v+(opties.length?' '+opties.join('. ')+'.':'')}]);
+}
+function ltKies(k,i){
+  if(!LT||LT.nagekeken[LT.fi]) return; LT.antw[k]=i;
+  const li=document.getElementById('ltq-'+k); if(!li) return;
+  li.querySelectorAll('.optie').forEach((b,pos)=>b.classList.toggle('kies',LT.volg[k][pos]===i));
+}
+// status en knoppen bij het fragment (zonder het scherm opnieuw te tekenen, dan loopt het geluid door)
+function ltToon(){
+  if(!LT||scherm!=='ltFragment') return;
+  const st=document.getElementById('ltStatus'), bd=document.getElementById('ltBedien'), vk=document.getElementById('ltVerder');
+  const f=LT.fase, oefen=LT.modus==='oefen', n=LT.t.fragmenten[LT.fi].vragen.length;
+  const tekst={lezen:`📖 Lees eerst ${n===1?'de vraag':`de ${n} vragen`}.${oefen?'':` Het fragment start over <b id="ltTel">${LT.tel||''}</b> seconden.`}`,
+    speel1:oefen?'🎧 Luister…':'🎧 Je hoort het fragment. (1e keer)',pauze:`⏸ Je hoort het fragment nog een keer over <b id="ltTel">${LT.tel||''}</b> seconden.`,
+    speel2:'🎧 Je hoort het fragment nog een keer. (2e keer)',klaar:oefen?'Beantwoord de vragen. Je mag het fragment zo vaak beluisteren als je wilt.':'Je hebt het fragment twee keer gehoord. Controleer je antwoorden.'}[f]||'';
+  if(st) st.innerHTML=tekst;
+  if(bd){
+    if(oefen&&!LT.nagekeken[LT.fi]) bd.innerHTML=(f==='speel1'?`<button class="knop zacht klein" onclick="ltStopLuisteren()">⏹ Stop</button>`:`<button class="knop klein" onclick="ltLuister()">▶ ${f==='lezen'?'Start het fragment':'Luister nog eens'}</button>`)+
+      `<button class="knop zacht klein${LT.langzaam?' aan':''}" onclick="LT.langzaam=!LT.langzaam;ltToon()">${LT.langzaam?'🐢 Langzaam':'🐇 Gewoon tempo'}</button>`;
+    else if(oefen) bd.innerHTML=`<button class="knop zacht klein" onclick="ltLuister()">▶ Luister nog eens</button>`;
+    else bd.innerHTML=f==='lezen'?`<button class="knop klein" onclick="ltNuStarten()">Ik heb de vragen gelezen</button>`:'';
+  }
+  if(vk) vk.disabled=f!=='klaar';
+}
+function ltFragmentGeladen(){
+  if(!LT) return;
+  clearInterval(LT.timer); LT.fase=LT.nagekeken[LT.fi]?'klaar':'lezen'; LT.keer=0;
+  if(LT.modus==='toets'){
+    const n=LT.t.fragmenten[LT.fi].vragen.length; LT.tel=Math.min(30,Math.max(10,n*(LT.t.niv<=4?6:8)));
+    LT.timer=setInterval(()=>{ if(!LT||scherm!=='ltFragment'){ clearInterval(LT&&LT.timer); return } LT.tel--; const el=document.getElementById('ltTel'); if(el) el.textContent=LT.tel; if(LT.tel<=0) ltNuStarten() },1000);
+  }
+  ltToon();
+}
+function ltNuStarten(){ if(!LT||LT.fase!=='lezen') return; clearInterval(LT.timer); try{ ontgrendelAudio() }catch(e){} ltRonde(1) }
+async function ltRonde(keer){
+  if(!LT) return; const mijn=LT; LT.fase=keer===1?'speel1':'speel2'; ltToon();
+  const ok=await ltSpeelFragment(LT.t.fragmenten[LT.fi]);
+  if(LT!==mijn||scherm!=='ltFragment'||!ok) return;
+  if(LT.modus==='oefen'||keer===2){ LT.fase='klaar'; ltToon(); return }
+  LT.fase='pauze'; LT.tel=LT_PAUZE; ltToon();
+  LT.timer=setInterval(()=>{ if(LT!==mijn||scherm!=='ltFragment'){ clearInterval(mijn.timer); return } LT.tel--; const el=document.getElementById('ltTel'); if(el) el.textContent=LT.tel; if(LT.tel<=0){ clearInterval(LT.timer); ltRonde(2) } },1000);
+}
+// oefenen: zo vaak luisteren als je wilt
+function ltLuister(){ if(!LT||LT.modus!=='oefen') return; stopVoorlezen(); try{ ontgrendelAudio() }catch(e){} ltRonde(1) }
+function ltStopLuisteren(){ stopVoorlezen(); if(LT){ LT.fase='klaar'; ltToon() } }
+function ltNakijken(){
+  if(!LT) return; const f=LT.t.fragmenten[LT.fi];
+  const leeg=f.vragen.filter((q,qi)=>{ const a=LT.antw[ltSleutelQ(LT.fi,qi)]; return a==null||a==='' }).length;
+  if(leeg&&!LT.leegGemeld){ LT.leegGemeld=true; melding(`Je hebt ${leeg===1?'een vraag':leeg+' vragen'} nog niet beantwoord. Tik nog een keer op Kijk na om toch na te kijken.`); return }
+  LT.leegGemeld=false; stopVoorlezen(); LT.nagekeken[LT.fi]=true; go('ltFragment');
+}
+function ltVolgende(){
+  if(!LT) return;
+  if(LT.modus==='toets'&&LT.fase!=='klaar') return;
+  stopVoorlezen(); clearInterval(LT.timer);
+  if(LT.fi<LT.t.fragmenten.length-1){ LT.fi++; LT.leegGemeld=false; go('ltFragment'); return }
+  ltKlaar();
+}
+function ltStoppen(){ stopVoorlezen(); if(LT) clearInterval(LT.timer); LT=null; go('luistertoets') }
+// ----- afspelen: regel voor regel met de stem van de spreker -----
+function ltSpeelUrl(src,rate){
+  return new Promise(klaar=>{
+    let af=false; const k=x=>{ if(af) return; af=true; OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
+    try{ const a=OPNAME.el||(OPNAME.el=new Audio()); STEM.audio=a; if(LBALK.aan&&LBALK.bron) LBALK.bron.audio=a;
+      a.onended=()=>k(true); a.onerror=()=>k(false); a.src=src;
+      try{ a.preservesPitch=true; a.defaultPlaybackRate=rate; a.playbackRate=rate }catch(e){}
+      const p=a.play(); if(p&&p.catch) p.catch(()=>k(false));
+    }catch(e){ k(false) }
+  });
+}
+const LT_MAN=new Set(['gbM','gbM2','usM','auM','inM']);
+function ltApparaat(r,rate){
+  return new Promise(klaar=>{
+    if(typeof speechSynthesis==='undefined') return klaar(false);
+    let af=false; const k=x=>{ if(af) return; af=true; clearTimeout(tm); OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
+    const tm=setTimeout(()=>k(true),4000+r.t.length*150);
+    const lang=(LT_STEMMEN[r.stem]||'en-GB').slice(0,5), u=new SpeechSynthesisUtterance(r.t);
+    const v=(speechSynthesis.getVoices()||[]).filter(x=>String(x.lang).replace('_','-')===lang); u.lang=lang;
+    if(v.length) try{ u.voice=v[LT_MAN.has(r.stem)?v.length-1:0] }catch(e){} else if(_stemmen.en) try{ u.voice=_stemmen.en }catch(e){}
+    u.rate=rate; u.pitch=LT_MAN.has(r.stem)?.8:1.1;
+    if(LBALK.aan&&LBALK.bron){ LBALK.bron.start=performance.now(); LBALK.bron.duur=Math.max(600,r.t.length*70/rate) }
+    u.onend=()=>k(true); u.onerror=()=>k(false); speechSynthesis.speak(u);
+  });
+}
+async function ltSpeelFragment(f){
+  const beurt=++OPNAME.beurt; STEM.bezig=true;
+  const regels=ltRegels(f), tempo=LT.t.tempo, traag=LT.modus==='oefen'&&LT.langzaam?.85:1;
+  luisterStart(regels.reduce((n,r)=>n+r.t.length,0));
+  if(window.LT_TEST_SNEL){ await ltWacht(30); luisterStop(true); STEM.bezig=false; return beurt===OPNAME.beurt }
+  await ltOpnamesLaden(); if(beurt!==OPNAME.beurt) return false;
+  for(let i=0;i<regels.length;i++){
+    const r=regels[i]; if(i) await ltWacht(regels[i-1].naam!==r.naam?450:200);
+    if(beurt!==OPNAME.beurt) return false;
+    luisterZin(r.t.length,{});
+    const k=ltSleutel(r.stem,tempo,r.t); let ok=false;
+    if(LTO.lijst&&LTO.lijst.has(k)) ok=await ltSpeelUrl(OPNAME_MAP+'lt/'+k+'.mp3',traag);
+    if(beurt!==OPNAME.beurt) return false;
+    if(!ok){ const url=await aoedeServer(r.t,'en'); if(beurt!==OPNAME.beurt) return false; if(url){ luisterZin(r.t.length,{}); ok=await ltSpeelUrl(url,tempo*traag) } }
+    if(beurt!==OPNAME.beurt) return false;
+    if(!ok){ luisterZin(r.t.length,{}); await ltApparaat(r,tempo*traag*.95) }
+    if(beurt!==OPNAME.beurt) return false;
+    luisterZinKlaar();
+  }
+  STEM.bezig=false; STEM.audio=null; luisterStop(true); return true;
+}
+// ----- uitslag -----
+function ltKlaar(){
+  const t=LT.t, per={}; let goed=0, n=0;
+  t.fragmenten.forEach((f,fi)=>f.vragen.forEach((q,qi)=>{ const g=ltGoed(q,LT.antw[ltSleutelQ(fi,qi)]); n++; if(g) goed++; per[q.s]=per[q.s]||[0,0]; per[q.s][1]++; if(g) per[q.s][0]++ }));
+  const totaal=Math.round(100*goed/Math.max(1,n)); const perV={}; Object.keys(per).forEach(s=>perV[s]=Math.round(100*per[s][0]/per[s][1]));
+  LT.uitslag={totaal,goed,n,perV};
+  try{ if(typeof S!=='undefined'&&S&&S.naam){ const r={eid:eid(),tijd:Date.now(),soort:'Luistertoets',examen:t.id,niveau:t.niv,totaal,perDomein:{K:totaal},perVaardigheid:perV,modus:LT.modus,geslaagd:totaal>=70,duurMin:Math.round((Date.now()-LT.start)/60000),terug:[]};
+    S.toetsen=(S.toetsen||[]).concat([r]); event(Object.assign({t:'toets'},r)); bewaar() } }catch(e){}
+  go('ltUitslag');
+}
+SCHERMEN.ltUitslag=function(){
+  if(!LT||!LT.uitslag) return SCHERMEN.luistertoets();
+  const t=LT.t, u=LT.uitslag, i=LUISTERTOETSEN.indexOf(t), hoger=LUISTERTOETSEN[i+1], lager=LUISTERTOETSEN[i-1];
+  const zwak=Object.keys(u.perV).filter(s=>u.perV[s]<70).sort((a,b)=>u.perV[a]-u.perV[b]);
+  const kop=u.totaal>=85?`Sterk! Luisteren op ${t.ref}-niveau gaat je goed af.`:u.totaal>=70?`Goed. Je luistert op ${t.ref}-niveau.`:u.totaal>=50?`Bijna. Op ${t.ref}-niveau valt nog wat te winnen.`:`Dit niveau is nog pittig. Oefen eerst een niveau lager.`;
+  return `<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">${esc(t.naam)} · ${esc(t.ref)}${LT.modus==='oefen'?' · oefenen':''}</span>
+   <div class="cijfer ${u.totaal>=70?'vold':''}">${u.totaal}%</div><h2>${esc(kop)}</h2><p class="zacht">${u.goed} van de ${u.n} vragen goed.</p>
+   <div style="text-align:left;margin:16px auto;max-width:440px"><span class="eyebrow">Per vaardigheid</span>${Object.keys(u.perV).map(s=>`<div class="minirij"><span>${esc(LT_VAARDIGHEDEN[s].naam)}</span>${balk(u.perV[s],'#1b8fb0')}<b>${u.perV[s]}%</b></div>`).join('')}</div>
+   ${zwak.length?`<div class="kaart lttip" style="text-align:left"><b>Zo word je beter</b>${zwak.slice(0,2).map(s=>`<p class="klein"><b>${esc(LT_VAARDIGHEDEN[s].naam)}:</b> ${esc(LT_VAARDIGHEDEN[s].tip)}</p>`).join('')}</div>`:''}
+   <p class="zacht klein">Een indicatie: wij rekenen met 70% goed voor het ERK-niveau. Het is geen officiële Cito- of Cambridge-uitslag.</p>
+   <div class="voet" style="justify-content:center;flex-wrap:wrap">${LT.modus==='toets'?`<button class="knop" onclick="go('ltTerugkijk')">Bekijk antwoorden en tekst</button>`:''}${u.totaal>=80&&hoger?`<button class="knop zacht" onclick="ltStart('${hoger.id}','toets')">Probeer ${esc(hoger.ref)}</button>`:''}${u.totaal<50&&lager?`<button class="knop zacht" onclick="ltStart('${lager.id}','oefen')">Oefen ${esc(lager.ref)}</button>`:''}<button class="knop zacht" onclick="LT=null;go('luistertoets')">Naar de luistertoetsen</button></div></div></div>`;
+};
+// na de toets: alle vragen met het goede antwoord, de uitleg en de tekst
+SCHERMEN.ltTerugkijk=function(){
+  if(!LT) return SCHERMEN.luistertoets();
+  const t=LT.t;
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('ltUitslag')">← Uitslag</button><h1>Antwoorden</h1></div>
+   ${t.fragmenten.map((f,fi)=>`<div class="kaart ltfragment" style="margin-top:14px"><div class="ltkop"><span class="ltbeeld" aria-hidden="true">${f.beeld}</span><div><span class="eyebrow" style="color:var(--knop)">${fi+1}. ${esc(f.titel)}</span><p class="ltsituatie">${esc(f.situatie)}</p></div></div>
+     <ol class="ltvragen">${f.vragen.map((q,qi)=>ltVraagHtml(fi,qi,q,t,true)).join('')}</ol>
+     <details class="ltdetails"><summary>Lees wat je hoorde</summary>${ltTranscript(f)}</details>
+     <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="ltLuisterTerug(${fi})">▶ Luister nog eens</button></div></div>`).join('')}
+   <div class="voet" style="justify-content:center"><button class="knop" onclick="LT=null;go('luistertoets')">Naar de luistertoetsen</button></div></div>`;
+};
+function ltLuisterTerug(fi){ if(!LT) return; stopVoorlezen(); try{ ontgrendelAudio() }catch(e){} const oud=LT.modus; LT.modus='oefen'; ltSpeelFragment(LT.t.fragmenten[fi]).then(()=>{ if(LT) LT.modus=oud }) }
+// na het tekenen van het fragmentscherm: lezen, aftellen en afspelen starten
+const _ltGo=go;
+go=function(naam,p){ _ltGo(naam,p); if(naam==='ltFragment') ltFragmentGeladen() };
 
 // ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere opgaven) met rapportage =====
 // De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,
