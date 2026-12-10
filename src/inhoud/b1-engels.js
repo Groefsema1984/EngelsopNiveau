@@ -43,8 +43,9 @@ function parseWoordEN(x){ const [w,bet,zin,pic,syn,teg]=x.split('|').map(y=>(y||
 // alle synoniemparen uit alle woordlijsten: een synoniem uit een ander thema is ook geen foute keuze (rubbish ≈ waste)
 const SYN_EN={}; const synEN=(a,b)=>{ (SYN_EN[a]=SYN_EN[a]||new Set()).add(b); (SYN_EN[b]=SYN_EN[b]||new Set()).add(a) };
 const synVan=w=>SYN_EN[w]||new Set();
+const WT_BESTAAND=[];   // alle woordlijsten van de leerdoelen, ook voor de woordtrainer (woordtrainer.js)
 function woordenEN(niv,thema,naam,regels){
-  const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`;
+  const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`; WT_BESTAAND.push({niv,thema,naam,lijst});
   lijst.forEach(e=>{ if(e.syn) synEN(e.w,e.syn) });
   // betekenisdelen ('wedstrijd, competitie' -> ['wedstrijd','competitie']): woorden die een betekenis delen zijn geen foute keuze
   const delen=e=>e.bet.split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);

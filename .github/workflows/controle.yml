@@ -57,4 +57,5 @@ jobs:
           node tools/terugtest.js
           node tools/winkelapptest.js
           node tools/luistertoetstest.js
+          node tools/woordtrainertest.js
           node tools/typentest.js

@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '423665ff51';
+const BOUW = '6cc3cfffd8';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1384,8 +1384,9 @@ function parseWoordEN(x){ const [w,bet,zin,pic,syn,teg]=x.split('|').map(y=>(y||
 // alle synoniemparen uit alle woordlijsten: een synoniem uit een ander thema is ook geen foute keuze (rubbish ≈ waste)
 const SYN_EN={}; const synEN=(a,b)=>{ (SYN_EN[a]=SYN_EN[a]||new Set()).add(b); (SYN_EN[b]=SYN_EN[b]||new Set()).add(a) };
 const synVan=w=>SYN_EN[w]||new Set();
+const WT_BESTAAND=[];   // alle woordlijsten van de leerdoelen, ook voor de woordtrainer (woordtrainer.js)
 function woordenEN(niv,thema,naam,regels){
-  const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`;
+  const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`; WT_BESTAAND.push({niv,thema,naam,lijst});
   lijst.forEach(e=>{ if(e.syn) synEN(e.w,e.syn) });
   // betekenisdelen ('wedstrijd, competitie' -> ['wedstrijd','competitie']): woorden die een betekenis delen zijn geen foute keuze
   const delen=e=>e.bet.split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
@@ -3683,6 +3684,95 @@ TEKSTE(8,{titel:'The last match',fictie:true,tekst:['Two minutes to go, and the 
   ['verbanden','[[He hesitated for a split second. Then he passed the ball.]] Waarom zijn deze zinnen zo kort?','om de spanning van het moment te laten voelen','omdat de schrijver haast had','omdat het niet belangrijk is','om het verhaal grappig te maken'],
   ['hoofdzaak','Wat is het thema van het verhaal?','samen winnen is belangrijker dan zelf de held zijn','voetbal is een gevaarlijke sport','vaders moeten stil zijn langs de lijn','scouts zijn oneerlijk']]});
 
+// ===== Engels voor Nederlanders: de valkuilen waar Nederlandstalige leerlingen het vaakst in trappen (stap 2, 10-12-2026) =====
+// Bron: de fouten van Nederlandstalige leerlingen in het Cambridge Learner Corpus (voorzetsels, present perfect en verleden tijd,
+// verwarde woordparen, spelling), aangevuld met bekende overdracht uit het Nederlands (woordvolgorde, do-vragen, -ing).
+// Elke foute keuze heeft eigen uitleg: welke Nederlandse gewoonte erachter zit en hoe het in het Engels moet.
+PE({id:'G6.nl-vragen',niv:6,dom:'G',sub:'zinsbouw',naam:'Engels voor Nederlanders: vragen en ontkennen met do',optEN:true,opdracht:'Welke zin is goed Engels?',
+  uitleg:'In het Nederlands zet je het werkwoord vooraan: "Speel jij voetbal?" In het Engels heb je bij de meeste werkwoorden do of does nodig: [[Do you play football?]] Ontkennen gaat ook met do: [[I don\'t like fish.]] Alleen bij be, can, have got en must hoeft het niet.'},[
+  'Welke vraag is goed?|Do you like pizza?|Like you pizza?§Zo zeg je het in het Nederlands (Vind jij…). In het Engels begint de vraag met Do.|You like pizza?§Zonder Do is het geen nette vraag. Zet Do vooraan.',
+  'Welke vraag is goed?|Does she live in Leeds?|Lives she in Leeds?§Werkwoord vooraan is Nederlands. Engels: Does she live…?|Does she lives in Leeds?§Na does staat het werkwoord zonder -s: live.',
+  'Welke zin is goed?|I don\'t like fish.|I like not fish.§Not achter het werkwoord is Nederlands (Ik lust geen…). In het Engels: don\'t + werkwoord.|I not like fish.§Je hebt don\'t nodig: I don\'t like fish.',
+  'Welke zin is goed?|He doesn\'t play tennis.|He plays not tennis.§In het Engels ontken je met doesn\'t + werkwoord: he doesn\'t play.|He doesn\'t plays tennis.§Na doesn\'t geen -s meer: play.',
+  'Welke vraag is goed?|Where do you live?|Where live you?§Dat is de Nederlandse volgorde (Waar woon jij?). Engels: Where do you live?|Where you live?§Je mist do: Where do you live?',
+  'Welke vraag is goed?|What did you do yesterday?|What did you yesterday?§Je mist het hoofdwerkwoord do: What did you do?|What do you did yesterday?§Did is al de verleden tijd. Daarna komt het hele werkwoord: did you do.',
+  'Welke vraag is goed?|Can you swim?|Do you can swim?§Bij can gebruik je geen do. Zet can vooraan: Can you swim?|Can you to swim?§Na can komt het werkwoord zonder to.',
+  'Welke vraag is goed?|Are you hungry?|Do you are hungry?§Bij be (am, is, are) gebruik je geen do. Zet are vooraan: Are you hungry?|Have you hungry?§Honger hebben is in het Engels be hungry: Are you hungry?',
+  'Welke zin is goed?|I didn\'t see him.|I saw him not.§Zo zou je het in het Nederlands zeggen. Engels: didn\'t + werkwoord.|I didn\'t saw him.§Na didn\'t komt het hele werkwoord: see, niet saw.',
+  'Welke vraag is goed?|How old are you?|How old have you?§Je leeftijd heb je niet in het Engels, je bent het: How old are you?|How much years are you?§Zo vraag je niet naar leeftijd. Gebruik How old are you?'
+]);
+PE({id:'G7.nl-woordvolgorde',niv:7,dom:'G',sub:'zinsbouw',naam:'Engels voor Nederlanders: woordvolgorde',optEN:true,opdracht:'Welke zin is goed Engels?',
+  uitleg:'In het Nederlands schuift het werkwoord naar voren als de zin met iets anders begint: "Morgen ga ik naar Londen." In het Engels blijft de volgorde onderwerp + werkwoord: [[Tomorrow I am going to London.]] En de tijd staat meestal achteraan: [[I play football on Saturday.]]'},[
+  'Welke zin is goed?|Yesterday I went to the cinema.|Yesterday went I to the cinema.§Dit is de Nederlandse volgorde (Gisteren ging ik). In het Engels: eerst I, dan went.|I went yesterday to the cinema.§Yesterday staat niet tussen werkwoord en plaats. Zet hem vooraan of achteraan.',
+  'Welke zin is goed?|On Saturday we play football.|On Saturday play we football.§Na On Saturday blijft de volgorde in het Engels: we play.|On Saturday we football play.§Het werkwoord staat in het Engels niet achteraan. We play football.',
+  'Welke zin is goed?|I think that he is ill.|I think that he ill is.§Achteraan het werkwoord is Nederlandse bijzin-volgorde. Engels: that he is ill.|I think that is he ill.§Na that komt gewoon onderwerp + werkwoord: he is.',
+  'Welke zin is goed?|I often go to the beach.|I go often to the beach.§Woordjes als often, always en never staan vóór het hoofdwerkwoord: I often go.|Often go I to the beach.§Dit is de Nederlandse volgorde. In het Engels: I often go.',
+  'Welke zin is goed?|She is always late.|She always is late.§Bij be staat always erachter: she is always late.|Always she is late.§Always staat bij be achter het werkwoord: she is always late.',
+  'Welke zin is goed?|Because it was raining, we stayed at home.|Because it was raining, stayed we at home.§Na de bijzin blijft de volgorde in het Engels: we stayed.|Because it raining was, we stayed at home.§Het werkwoord staat in het Engels niet achteraan in de bijzin.',
+  'Welke zin is goed?|I have never been to Spain.|I have been never to Spain.§Never staat tussen have en been: I have never been.|I never have been to Spain.§Never staat na have: I have never been.',
+  'Welke zin is goed?|I can speak English very well.|I can very well speak English.§Very well staat achter het voorwerp: speak English very well.|I can speak very well English.§Zet very well achteraan: speak English very well.',
+  'Welke zin is goed?|We go swimming every Sunday.|We go every Sunday swimming.§Tijd achteraan: we go swimming every Sunday.|Every Sunday go we swimming.§Dit is de Nederlandse volgorde. Engels: Every Sunday we go swimming.',
+  'Welke zin is goed?|Do you know where she lives?|Do you know where does she live?§In een vraag binnen een zin gebruik je geen does: where she lives.|Do you know where lives she?§Na where komt gewoon onderwerp + werkwoord: where she lives.'
+]);
+POE({id:'G7.nl-voorzetsels',niv:7,dom:'G',sub:'woordsoorten',naam:'Engels voor Nederlanders: voorzetsels',optEN:true,opdracht:'Welk voorzetsel is goed?',
+  uitleg:'Voorzetsels zijn de grootste valkuil voor Nederlanders: ze lijken op het Nederlands, maar vaak net niet. Leer ze vast met het woord erbij: [[on Monday]], [[in July]], [[at night]], [[good at]], [[afraid of]], [[depend on]], [[listen to]], [[wait for]].'},[
+  'My birthday is ___ Monday.|on|in§In is voor maanden en jaren (in July). Voor dagen gebruik je on.|at§At gebruik je voor tijden (at six). Voor dagen: on Monday.',
+  'School starts ___ September.|in|on§On is voor dagen en datums. Voor maanden: in September.|at§At is voor kloktijden. Voor maanden: in September.',
+  'I don\'t like walking alone ___ night.|at|in§In het Nederlands zeg je \'s nachts of in de nacht, maar in het Engels is het vast: at night.|on§Vaste combinatie: at night.',
+  'She is very good ___ maths.|at|in§Goed in is in het Nederlands in, maar in het Engels good at.|on§Vaste combinatie: good at.',
+  'I\'m afraid ___ spiders.|of|for§Bang voor is in het Engels afraid of.|from§Vaste combinatie: afraid of.',
+  'It depends ___ the weather.|on|of§In het Nederlands afhankelijk van, maar in het Engels depend on.|from§Vaste combinatie: depend on.',
+  'Listen ___ the teacher.|to|at§Luisteren naar is in het Engels listen to.|on§Vaste combinatie: listen to.',
+  'We\'re waiting ___ the bus.|for|on§Wachten op is in het Engels wait for.|at§Wait at gebruik je voor een plek (wait at the bus stop). Wachten op iets: wait for.',
+  'I\'m interested ___ history.|in|for§Geïnteresseerd in is in het Engels ook in: interested in.|on§Vaste combinatie: interested in.',
+  'He arrived ___ the station at ten.|at|on§Aankomen op een plek: arrive at (een gebouw, station) of arrive in (een stad of land).|to§Arrive to bestaat niet. Je zegt arrive at the station.',
+  'This book is different ___ that one.|from|with§Different with is geen vaste combinatie. Gebruik different from.|of§Het Nederlandse anders dan wordt in het Engels different from.',
+  'Thanks ___ your help!|for|of§Bedankt voor is in het Engels thanks for.|to§Thanks to betekent dankzij. Bedankt voor: thanks for.'
+]);
+POE({id:'W8.nl-verwarwoorden',niv:8,dom:'W',sub:'valkuilen',naam:'Engels voor Nederlanders: woorden die je snel verwart',optEN:true,opdracht:'Welk woord past?',
+  uitleg:'Deze woordparen gaan bij Nederlandse leerlingen het vaakst mis: live (wonen, leven) en life (het leven), to en too (ook, te), then (dan, toen) en than (dan bij vergelijken), lend (uitlenen) en borrow (lenen van), make en do, say en tell, learn en teach.'},[
+  'I want to ___ in a big city one day.|live|life§Life is een zelfstandig naamwoord (het leven). Na to komt een werkwoord: live.|lives§Na to komt het werkwoord zonder -s: live.',
+  'She has had an amazing ___.|life|live§Live is een werkwoord (wonen, leven). Het leven is life.|living§Living kan ook, maar bij an amazing hoort het zelfstandig naamwoord life.',
+  'This tea is ___ hot. I can\'t drink it.|too|to§To is naar of te (voor een werkwoord). Te heet is too hot.|two§Two is het getal 2.',
+  'I like pizza, and my sister likes it ___.|too|to§To is naar. Ook is too.|two§Two is het getal 2.',
+  'My brother is taller ___ me.|than|then§Then is dan in de betekenis van daarna of toen. Bij vergelijken gebruik je than.|as§As gebruik je in as tall as. Na een vergrotende trap (bigger, taller) gebruik je than.',
+  'First we had dinner, and ___ we watched a film.|then|than§Than gebruik je alleen bij vergelijken (bigger than). Daarna is then.|that§That is dat of die, niet daarna.',
+  'Can I ___ your pen, please?|borrow|lend§Lend is uitlenen aan iemand. Iets lenen van iemand is borrow.|rent§Rent is huren, met geld.',
+  'Can you ___ me your pen, please?|lend|borrow§Borrow is lenen van iemand. Iets uitlenen aan iemand is lend: lend me your pen.|loan§Loan gebruik je vooral bij geld van een bank.',
+  'Don\'t forget to ___ your homework.|do|make§Huiswerk maken is in het Engels do your homework.|take§Vaste combinatie: do your homework.',
+  'I always ___ mistakes in my spelling.|make|do§Fouten maken is in het Engels make mistakes.|have§Vaste combinatie: make mistakes.',
+  'Can you ___ me the time, please?|tell|say§Na say komt geen persoon direct. Iemand iets vertellen is tell: tell me.|speak§Speak is spreken of praten, niet iemand iets vertellen.',
+  'My mum ___ me how to swim.|taught|learned§Learn is zelf leren. Iemand iets leren is teach (taught).|studied§Study is studeren of leren voor school.',
+  'Be careful, don\'t ___ your keys.|lose|loose§Loose betekent los of wijd (loose trousers). Kwijtraken is lose.|miss§Miss is missen (de bus missen). Kwijtraken is lose.',
+  'Can you ___ the lights off?|turn|make§Het licht uitdoen is turn off.|do§Vaste combinatie: turn off the lights.'
+]);
+PE({id:'G8.nl-perfect',niv:8,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederlanders: since, for en de present perfect',optEN:true,opdracht:'Welke zin is goed Engels?',
+  uitleg:'In het Nederlands zeg je "Ik woon hier al drie jaar". In het Engels gebruik je dan de present perfect, omdat het in het verleden begon en nu nog zo is: [[I have lived here for three years.]] For gebruik je voor een periode (for three years), since voor een beginpunt (since 2020). Gebeurde het op een afgelopen moment (yesterday, in 2019)? Dan de past simple: [[I visited London in 2019.]]'},[
+  'Welke zin is goed?|I have lived here for three years.|I live here for three years.§Nederlands: Ik woon hier al drie jaar. In het Engels zeg je I have lived, want het begon in het verleden en duurt nog.|I lived here since three years.§Bij een periode gebruik je for, niet since. En het duurt nog: have lived.',
+  'Welke zin is goed?|She has been ill since Monday.|She is ill since Monday.§Het begon maandag en duurt nog: has been.|She has been ill for Monday.§Monday is een beginpunt, dus since.',
+  'Welke zin is goed?|We have known each other since 2015.|We know each other since 2015.§Het duurt nog sinds 2015: have known.|We have known each other for 2015.§2015 is een beginpunt: since 2015.',
+  'Welke zin is goed?|I visited London last year.|I have visited London last year.§Last year is een afgelopen tijd. Dan gebruik je de past simple: visited.|I have been visit London last year.§Gebruik de past simple: I visited.',
+  'Welke zin is goed?|Have you ever been to Italy?|Have you ever be to Italy?§Na have komt het voltooid deelwoord: been.|Did you ever be in Italy?§Did + be bestaat zo niet. Vraag je naar ervaringen in je hele leven, dan gebruik je de present perfect: Have you ever been?',
+  'Welke zin is goed?|I have just finished my homework.|I just finish my homework.§Net klaar is present perfect: I have just finished.|I have just finish my homework.§Na have komt het voltooid deelwoord: finished.',
+  'Welke zin is goed?|How long have you had your dog?|How long do you have your dog?§Hoe lang heb je hem al? Het duurt nog, dus have you had.|How long did you have your dog?§Did gebruik je als het voorbij is. Je hebt de hond nog: have you had.',
+  'Welke zin is goed?|He has worked here for two months.|He works here since two months.§Een periode krijgt for, en het duurt nog: has worked.|He has worked here since two months.§Two months is een periode: for two months.',
+  'Welke zin is goed?|I saw that film yesterday.|I have seen that film yesterday.§Yesterday is voorbij: past simple, I saw.|I have saw that film yesterday.§Saw is de verleden tijd. Bij yesterday is het gewoon I saw.',
+  'Welke zin is goed?|We have been friends for ages.|We are friends for ages.§Het duurt al heel lang en nog steeds: have been.|We were friends since ages.§Het duurt nog, dus present perfect, en een periode krijgt for.'
+]);
+PE({id:'G9.nl-ing',niv:9,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederlanders: wanneer wel en geen -ing',optEN:true,opdracht:'Welke zin is goed Engels?',
+  uitleg:'Nederlanders gebruiken -ing vaak te veel. Werkwoorden die een toestand of gevoel uitdrukken (know, like, want, need, understand, believe, belong) krijgen geen -ing: [[I know]], niet I am knowing. Na enjoy, finish, mind en avoid komt wel -ing: [[I enjoy swimming.]] Na want, decide, hope en plan komt to: [[I want to go.]]'},[
+  'Welke zin is goed?|I know the answer.|I am knowing the answer.§Know is een toestand: daar zet je geen -ing achter.|I am know the answer.§Am + know klopt niet. Gewoon: I know.',
+  'Welke zin is goed?|I want to go home.|I want going home.§Na want komt to + werkwoord: want to go.|I am wanting to go home.§Want is een gevoel: geen -ing. I want to go.',
+  'Welke zin is goed?|I enjoy swimming.|I enjoy to swim.§Na enjoy komt een werkwoord met -ing: enjoy swimming.|I enjoy swim.§Na enjoy komt -ing: swimming.',
+  'Welke zin is goed?|This bag belongs to me.|This bag is belonging to me.§Belong (van iemand zijn) is een toestand: geen -ing.|This bag belongs from me.§Van iemand zijn is belong to.',
+  'Welke zin is goed?|Do you mind waiting?|Do you mind to wait?§Na mind komt -ing: mind waiting.|Do you mind wait?§Na mind komt -ing: waiting.',
+  'Welke zin is goed?|I don\'t understand this word.|I am not understanding this word.§Understand is een toestand: geen -ing.|I not understand this word.§Ontkennen met don\'t: I don\'t understand.',
+  'Welke zin is goed?|She has finished reading the book.|She has finished to read the book.§Na finish komt -ing: finished reading.|She has finished read the book.§Na finish komt -ing: reading.',
+  'Welke zin is goed?|We decided to stay at home.|We decided staying at home.§Na decide komt to + werkwoord: decided to stay.|We were deciding stay at home.§Na decide komt to + werkwoord: decided to stay.',
+  'Welke zin is goed?|I need a new phone.|I am needing a new phone.§Need is een toestand: geen -ing.|I need to a new phone.§Na need komt hier gewoon een zelfstandig naamwoord: need a new phone.',
+  'Welke zin is goed?|Look! It is raining.|Look! It rains.§Iets wat nu bezig is: present continuous, it is raining.|Look! It raining.§Je mist is: it is raining.'
+]);
+
 // ===== Kijk- en luistertoetsen per leerjaar (Sander 10-12-2026, stap 1 van "Engels volledig") =====
 // Opgezet zoals de kijk- en luistertoetsen van Cito (schoolexamen vo) en de luisterdelen van Cambridge (Key, Preliminary, First):
 // fragmenten met één of meer sprekers, elk fragment hoor je twee keer, vooraf lees je de vragen.
@@ -3937,6 +4027,338 @@ function ltHash(z){
   return (b>>>0).toString(16).padStart(8,'0')+(a>>>0).toString(16).padStart(8,'0');
 }
 const ltSleutel=(stem,tempo,t)=>ltHash(LT_STEMMEN[stem]+'|'+tempo+'|'+t);
+
+// ===== Woordtrainer: woordenschat naar A2 met slim herhalen per woord (Sander 10-12-2026, stap 2 van "Engels volledig") =====
+// De thema's in de leerdoelen (woordenEN) geven de basis. De woordtrainer voegt daar de woorden aan toe die je nodig hebt voor
+// A1 (eind basisschool) en A2 (Cambridge A2 Key, eind onderbouw): veel werkwoorden, bijvoeglijke naamwoorden, kleine woorden
+// (voorzetsels, bijwoorden, verbindingswoorden) en de onderwerpen van Cambridge A2 Key. Ongeveer 1.500 woorden tot en met A2.
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels). niv = vanaf welk niveau het thema meedoet.
+const WT_THEMAS = [
+// ---------- A1: groep 5 t/m 8 ----------
+{id:'ww1',niv:3,band:'A1',naam:'Werkwoorden 1',w:[
+ 'go|gaan|I ~ to school by bike.','come|komen|Can you ~ to my party?','make|maken|Let\'s ~ a cake.','do|doen|I ~ my homework after dinner.',
+ 'get|krijgen, halen|Can I ~ a glass of water?','see|zien|I can ~ the sea from my window.','look|kijken|~ at this photo!','give|geven|Please ~ me the ball.',
+ 'take|nemen, pakken|~ an apple from the bowl.','put|leggen, zetten|~ your bag on the floor.','say|zeggen|What did you ~?','tell|vertellen|~ me a story, please.',
+ 'ask|vragen|Can I ~ you a question?','answer|antwoorden|Please ~ the question.','know|weten, kennen|I ~ the answer!','think|denken|I ~ it is going to rain.',
+ 'want|willen|I ~ a new bike.','need|nodig hebben|I ~ a pen.','like|leuk vinden|I ~ chocolate.','love|houden van|I ~ my dog.',
+ 'help|helpen|Can you ~ me?','play|spelen|Let\'s ~ outside.','read|lezen|I ~ a book every night.','write|schrijven|~ your name here.',
+ 'listen|luisteren|~ to the teacher.','open|openen, openmaken|~ the door, please.','close|sluiten, dichtdoen|~ your eyes.','sit|zitten|~ down, please.',
+ 'stand|staan|~ up, please.','run|rennen|I ~ very fast.','walk|lopen|We ~ to the park.','jump|springen|Can you ~ over the rope?',
+ 'eat|eten|We ~ at six o\'clock.','drink|drinken|~ some water.','sleep|slapen|I ~ in a big bed.','wash|wassen|~ your hands.',
+ 'buy|kopen|I want to ~ a present.','sing|zingen|Let\'s ~ a song.','swim|zwemmen|I can ~ in the sea.','draw|tekenen|~ a house.']},
+{id:'bn1',niv:4,band:'A1',naam:'Hoe is het? Bijvoeglijke naamwoorden',w:[
+ 'big|groot|An elephant is very ~.','small|klein|A mouse is ~.','long|lang|A snake is ~.','short|kort|My hair is ~.',
+ 'tall|lang (van mensen), hoog|My dad is very ~.','old|oud|My grandpa is ~.','new|nieuw|I have a ~ bike.','young|jong|My sister is too ~ for school.',
+ 'good|goed|This is a ~ book.','bad|slecht|The weather is ~ today.','hot|heet, warm|The soup is very ~.','cold|koud|It is ~ in winter.',
+ 'fast|snel|A cheetah is very ~.','slow|langzaam|A snail is ~.','easy|makkelijk|This test is ~.','difficult|moeilijk|Maths is ~ for me.',
+ 'beautiful|mooi|What a ~ flower!','clean|schoon|My room is ~.','dirty|vies|Your shoes are ~.','full|vol|The bus is ~.',
+ 'empty|leeg|My glass is ~.','heavy|zwaar|This bag is ~.','strong|sterk|My brother is very ~.','quiet|stil, rustig|Be ~ in the library.',
+ 'loud|hard (geluid), luid|The music is too ~.','dark|donker|It is ~ at night.','right|goed, juist|That\'s the ~ answer.','wrong|fout|Sorry, that\'s ~.',
+ 'nice|leuk, aardig|She is very ~.','funny|grappig|That\'s a ~ joke.','kind|aardig, lief|It was ~ of you to help.','hungry|hongerig|I\'m ~. Let\'s eat!',
+ 'thirsty|dorstig|I\'m ~. Can I have a drink?','rich|rijk|He is ~. He has a big house.','poor|arm|They are ~ and have no money.','cheap|goedkoop|This T-shirt is ~.']},
+{id:'waar',niv:4,band:'A1',naam:'Kleine woorden: waar?',w:[
+ 'in|in|The cat is ~ the box.','on|op|The book is ~ the table.','under|onder|The dog is ~ the bed.','behind|achter|The ball is ~ the tree.',
+ 'in front of|voor (de plek)|The bus stops ~ the school.','next to|naast|I sit ~ my friend.','between|tussen|The shop is ~ the bank and the café.','near|dichtbij|I live ~ the park.',
+ 'above|boven|The clock is ~ the door.','inside|binnen|Let\'s play ~. It\'s raining.','outside|buiten|The children are ~.','opposite|tegenover|The bakery is ~ the station.',
+ 'here|hier|Come ~, please.','there|daar|Look over ~!','up|omhoog|Look ~ at the sky.','down|omlaag|Sit ~, please.',
+ 'into|in (naar binnen)|She jumped ~ the pool.','out of|uit|He took a pen ~ his bag.','through|door (doorheen)|We walked ~ the forest.','around|om, rond|We walked ~ the lake.']},
+{id:'wanneer',niv:5,band:'A1',naam:'Kleine woorden: wanneer en hoe vaak?',w:[
+ 'always|altijd|I ~ brush my teeth.','usually|meestal|I ~ walk to school.','often|vaak|We ~ go to the beach.','sometimes|soms|I ~ eat pizza.',
+ 'never|nooit|I ~ drink coffee.','today|vandaag|~ is Monday.','tomorrow|morgen|See you ~!','yesterday|gisteren|~ I was ill.',
+ 'now|nu|Do it ~, please.','soon|binnenkort, gauw|We\'ll be home ~.','later|later|I\'ll call you ~.','early|vroeg|I get up ~.',
+ 'late|laat|Sorry I\'m ~!','before|voor (tijd), voordat|Wash your hands ~ dinner.','after|na|We play football ~ school.','again|opnieuw, weer|Can you say that ~?',
+ 'already|al|I have ~ finished.','still|nog steeds|It is ~ raining.','every day|elke dag|I read ~.','at the weekend|in het weekend|We go swimming ~.']},
+{id:'vraag',niv:5,band:'A1',naam:'Vraagwoorden en verbindingswoorden',w:[
+ 'who|wie|~ is your teacher?','what|wat|~ is your name?','where|waar|~ do you live?','when|wanneer|~ is your birthday?',
+ 'why|waarom|~ are you sad?','how|hoe|~ are you?','which|welke|~ colour do you like?','whose|van wie|~ bag is this?',
+ 'how many|hoeveel (te tellen)|~ brothers have you got?','how much|hoeveel (niet te tellen), hoe duur|~ is this T-shirt?','how old|hoe oud|~ are you?','what time|hoe laat|~ is it?',
+ 'and|en|I like cats ~ dogs.','but|maar|I like tea, ~ I don\'t like coffee.','or|of|Tea ~ coffee?','because|omdat, want|I\'m happy ~ it\'s my birthday.',
+ 'so|dus, zodat|It was cold, ~ I wore a coat.','if|als, indien|~ it rains, we stay inside.','also|ook|I ~ have a sister.','very|heel, erg|It\'s ~ hot today.']},
+{id:'mensen',niv:6,band:'A1',naam:'Mensen om je heen',w:[
+ 'man|man|The ~ is wearing a hat.','woman|vrouw|The ~ is reading a book.','boy|jongen|The ~ is playing football.','girl|meisje|The ~ has long hair.',
+ 'child|kind|Every ~ needs a hug.','children|kinderen|The ~ are in the playground.','baby|baby|The ~ is sleeping.','adult|volwassene|Tickets for an ~ cost ten pounds.',
+ 'teenager|tiener|My cousin is a ~.','people|mensen|Many ~ live in London.','person|persoon|She is a very kind ~.','aunt|tante|My ~ lives in Spain.',
+ 'uncle|oom|My ~ has a farm.','cousin|neef, nicht (kind van oom of tante)|My ~ is coming for dinner.','grandparents|opa en oma|I visit my ~ on Sunday.','twins|tweeling|Tom and Tim are ~.',
+ 'husband|echtgenoot, man|Her ~ is a doctor.','wife|echtgenote, vrouw|His ~ is a teacher.','parents|ouders|My ~ work in an office.','guest|gast|We have a ~ for dinner.']},
+{id:'ww2',niv:6,band:'A1',naam:'Werkwoorden 2',w:[
+ 'begin|beginnen|The film will ~ at eight.','finish|afmaken, eindigen|~ your homework first.','try|proberen|~ again!','use|gebruiken|Can I ~ your pen?',
+ 'find|vinden|I can\'t ~ my keys.','lose|verliezen, kwijtraken|Don\'t ~ your ticket.','win|winnen|I want to ~ the race.','bring|meebrengen|~ a drink to the party.',
+ 'send|sturen|~ me a message.','show|laten zien|~ me your new phone.','learn|leren|I ~ English at school.','teach|lesgeven, leren (aan iemand)|My mum will ~ me to swim.',
+ 'understand|begrijpen|I don\'t ~ this word.','remember|onthouden, zich herinneren|Do you ~ my name?','forget|vergeten|Don\'t ~ your coat!','wait|wachten|~ for me!',
+ 'stay|blijven|~ at home today.','leave|vertrekken, weggaan|The train will ~ at ten.','live|wonen, leven|I ~ in Haarlem.','work|werken|My dad ~s in a hospital.',
+ 'call|bellen, roepen|I\'ll ~ you tonight.','talk|praten|Can we ~ later?','speak|spreken|Do you ~ English?','meet|ontmoeten, afspreken|Let\'s ~ at the station.',
+ 'visit|bezoeken|We ~ Grandma every Sunday.','carry|dragen|Can you ~ this box?','catch|vangen|~ the ball!','throw|gooien|~ the ball to me.',
+ 'cut|snijden, knippen|~ the paper in half.','build|bouwen|Let\'s ~ a sandcastle.','break|breken|Don\'t ~ the glass!','fall|vallen|Be careful, don\'t ~.',
+ 'feel|voelen|I ~ happy today.','hear|horen|Can you ~ the music?','hope|hopen|I ~ you feel better soon.','choose|kiezen|~ a card.',
+ 'pay|betalen|Can I ~ by card?','sell|verkopen|They ~ ice cream here.','cook|koken|My dad likes to ~.','change|veranderen, omkleden|~ your clothes after PE.']}
+];
+
+// ===== Woordtrainer A2 (klas 1 t/m 3, Cambridge A2 Key): onderwerpen en woordsoorten uit de A2-woordenlijst =====
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels).
+WT_THEMAS.push(
+{id:'a2ww1',niv:7,band:'A2',naam:'Werkwoorden A2 (1)',w:[
+ 'agree|het eens zijn|I ~ with you.','allow|toestaan|My parents don\'t ~ phones at dinner.','arrange|regelen, afspreken|Let\'s ~ a meeting for Friday.','believe|geloven|I don\'t ~ you!',
+ 'check|controleren|~ your answers before you hand in the test.','collect|verzamelen, ophalen|I ~ stamps.','compare|vergelijken|~ the two pictures.','complain|klagen|He always ~s about the food.',
+ 'cost|kosten|How much does this ~?','decide|besluiten, beslissen|I can\'t ~ what to wear.','describe|beschrijven|Can you ~ the man you saw?','discover|ontdekken|Scientists ~ new animals every year.',
+ 'enjoy|genieten van, leuk vinden|I ~ reading in bed.','explain|uitleggen|Can you ~ this exercise?','fail|zakken, mislukken|I hope I don\'t ~ the test.','fix|repareren, maken|Can you ~ my bike?',
+ 'follow|volgen|~ me, please.','guess|raden|~ how old I am!','happen|gebeuren|What ~ed yesterday?','hate|haten, een hekel hebben aan|I ~ getting up early.',
+ 'hurry|zich haasten|~ up! The bus is coming.','imagine|zich voorstellen|~ a world without music.','improve|verbeteren|I want to ~ my English.','invite|uitnodigen|I\'d like to ~ you to my party.',
+ 'join|lid worden, meedoen|Do you want to ~ our team?','keep|houden, bewaren|You can ~ the book.','knock|kloppen|~ on the door before you go in.','mean|betekenen, bedoelen|What does this word ~?',
+ 'mind|het erg vinden|Do you ~ if I open the window?','miss|missen|I ~ my friends in the holidays.','move|verhuizen, bewegen|We\'re going to ~ to Utrecht.','notice|opmerken|Did you ~ her new haircut?',
+ 'offer|aanbieden|Can I ~ you a drink?','order|bestellen|Are you ready to ~?','pack|inpakken|~ your suitcase tonight.','plan|plannen|We ~ to go to France.',
+ 'prefer|liever hebben, de voorkeur geven aan|I ~ tea to coffee.','prepare|voorbereiden, klaarmaken|~ for the test.','promise|beloven|I ~ I\'ll be on time.','pull|trekken|~ the door to open it.']},
+{id:'a2ww2',niv:8,band:'A2',naam:'Werkwoorden A2 (2)',w:[
+ 'push|duwen|~ the button.','reach|bereiken|We ~ed the top of the hill.','receive|ontvangen|Did you ~ my email?','recommend|aanraden|Can you ~ a good book?',
+ 'refuse|weigeren|He ~s to eat vegetables.','relax|ontspannen|I ~ in the bath.','rent|huren|We ~ a flat in the city.','repair|repareren|The man will ~ the car.',
+ 'repeat|herhalen|Can you ~ the question, please?','replace|vervangen|~ the old battery.','rescue|redden|The firefighters ~d the cat.','return|terugkomen, teruggeven|Please ~ the book on Monday.',
+ 'save|sparen, redden, opslaan|I ~ my money for a new phone.','search|zoeken|~ the internet for information.','seem|lijken|She ~s happy.','shout|schreeuwen|Don\'t ~ at me!',
+ 'smell|ruiken|This soup ~s good.','solve|oplossen|Can you ~ this puzzle?','spend|uitgeven, doorbrengen|I ~ a lot of money on games.','steal|stelen|Someone tried to ~ my bike.',
+ 'succeed|slagen, lukken|If you work hard, you will ~.','suggest|voorstellen|I ~ we go by train.','surprise|verrassen|Let\'s ~ Mum with breakfast.','taste|proeven, smaken|~ this cake!',
+ 'touch|aanraken|Don\'t ~ the paint. It\'s wet.','turn off|uitzetten|~ the light, please.','turn on|aanzetten|~ the TV.','wake up|wakker worden|I ~ at seven.',
+ 'worry|zich zorgen maken|Don\'t ~. Everything will be fine.','look for|zoeken naar|I\'m ~ing my keys.','look after|zorgen voor, passen op|I ~ my little brother.','find out|ontdekken, uitzoeken|Let\'s ~ what happened.',
+ 'give up|opgeven|Never ~!','get on|instappen|~ the bus here.','get off|uitstappen|~ at the next stop.','set off|vertrekken (op reis)|We ~ early in the morning.',
+ 'take off|uittrekken, opstijgen|~ your shoes, please.','put on|aantrekken|~ your coat. It\'s cold.','grow up|opgroeien|Where did you ~?','pick up|oppakken, ophalen|I\'ll ~ my sister from school.']},
+{id:'a2bn1',niv:7,band:'A2',naam:'Bijvoeglijke naamwoorden A2 (1)',w:[
+ 'afraid|bang|I\'m ~ of spiders.','alone|alleen|She lives ~.','amazing|geweldig, verbazingwekkend|The view is ~!','awful|vreselijk|The food was ~.',
+ 'boring|saai|This film is ~.','bright|fel, helder, slim|The sun is very ~.','careful|voorzichtig|Be ~ with that knife.','comfortable|comfortabel, lekker zittend|This chair is very ~.',
+ 'crowded|druk, vol mensen|The beach was ~.','dangerous|gevaarlijk|Swimming here is ~.','delicious|heerlijk (eten)|This pizza is ~!','different|anders, verschillend|My brother and I are very ~.',
+ 'excellent|uitstekend|Your work is ~.','expensive|duur|This watch is very ~.','famous|beroemd|She is a ~ singer.','foreign|buitenlands|Do you speak a ~ language?',
+ 'free|gratis, vrij|The museum is ~ on Sundays.','friendly|vriendelijk|Our neighbours are very ~.','honest|eerlijk|Please give me an ~ answer.','ill|ziek|I can\'t come. I\'m ~.',
+ 'important|belangrijk|This is an ~ test.','interesting|interessant|What an ~ story!','lazy|lui|Don\'t be ~. Help me!','lonely|eenzaam|He felt ~ in the new town.',
+ 'lucky|gelukkig (bof), geluks-|You\'re ~! You won!','modern|modern|They live in a ~ house.','necessary|nodig, noodzakelijk|Is it ~ to bring a coat?','nervous|zenuwachtig|I\'m ~ about the exam.',
+ 'polite|beleefd|It\'s ~ to say thank you.','possible|mogelijk|Is it ~ to come later?','proud|trots|I\'m ~ of you!','ready|klaar|Are you ~? Let\'s go.',
+ 'safe|veilig|The children are ~ at home.','serious|serieus, ernstig|Is it a ~ problem?','similar|vergelijkbaar, soortgelijk|Our bags are very ~.','special|speciaal, bijzonder|Today is a ~ day.',
+ 'strange|vreemd|I heard a ~ noise.','sure|zeker|Are you ~?','useful|nuttig|This app is very ~.','surprised|verbaasd|I was ~ to see him.']},
+{id:'a2bn2',niv:8,band:'A2',naam:'Bijvoeglijke naamwoorden A2 (2)',w:[
+ 'ancient|oeroud, uit de oudheid|We visited an ~ temple.','annoyed|geïrriteerd|I was ~ because he was late.','brave|dapper|The ~ girl saved the dog.','broken|kapot|My phone is ~.',
+ 'calm|kalm, rustig|Stay ~ and listen.','cheerful|vrolijk|She is always ~.','confident|zelfverzekerd|I feel ~ about the test.','curious|nieuwsgierig|Cats are very ~.',
+ 'disappointed|teleurgesteld|I was ~ with my mark.','embarrassed|beschaamd, gegeneerd|I was so ~ when I fell.','enormous|enorm|They have an ~ garden.','exhausted|uitgeput|After the match I was ~.',
+ 'fair|eerlijk, rechtvaardig|That\'s not ~!','fresh|vers, fris|I love ~ bread.','glad|blij|I\'m ~ you came.','horrible|afschuwelijk|What ~ weather!',
+ 'impatient|ongeduldig|Don\'t be so ~.','impossible|onmogelijk|It\'s ~ to finish this today.','jealous|jaloers|He is ~ of his brother.','local|plaatselijk, uit de buurt|We shop at the ~ market.',
+ 'main|belangrijkste, hoofd-|The ~ road is very busy.','narrow|smal|The street is very ~.','patient|geduldig|Our teacher is very ~.','peaceful|vredig, rustig|The village is very ~.',
+ 'pleasant|aangenaam|We had a ~ evening.','private|privé|This is a ~ beach.','public|openbaar|Take ~ transport.','rare|zeldzaam|This bird is very ~.',
+ 'rude|onbeleefd|It\'s ~ to interrupt.','shy|verlegen|He is too ~ to sing.','silly|dom, gek|Don\'t be ~!','terrible|verschrikkelijk|I had a ~ dream.',
+ 'tiny|piepklein|Look at that ~ mouse!','unusual|ongewoon|That\'s an ~ name.','upset|van streek, overstuur|She was ~ about the news.','wide|breed, wijd|The river is very ~.',
+ 'wonderful|prachtig, geweldig|We had a ~ holiday.','worried|bezorgd, ongerust|I\'m ~ about my cat.','asleep|in slaap|The baby is ~.','awake|wakker|Are you still ~?']},
+{id:'a2klein',niv:8,band:'A2',naam:'Bijwoorden en verbindingswoorden A2',w:[
+ 'actually|eigenlijk, in werkelijkheid|I thought he was ten, but ~ he\'s twelve.','almost|bijna|It\'s ~ midnight.','although|hoewel|~ it was cold, we went swimming.','anyway|hoe dan ook, toch|It rained, but we went out ~.',
+ 'as well|ook|I want an ice cream ~.','at least|tenminste, minstens|It costs ~ fifty pounds.','at last|eindelijk|~! The bus is here.','especially|vooral|I like fruit, ~ apples.',
+ 'even|zelfs|~ my grandma has a smartphone.','finally|ten slotte, uiteindelijk|~, add the sugar.','however|echter|The film was long. ~, it was good.','instead|in plaats daarvan|There was no tea, so I had milk ~.',
+ 'just|net, gewoon, alleen maar|I\'ve ~ arrived.','maybe|misschien|~ we can meet tomorrow.','nearly|bijna|I ~ missed the bus.','only|alleen, maar|I have ~ two euros.',
+ 'perhaps|misschien|~ she is ill.','probably|waarschijnlijk|It will ~ rain later.','quite|vrij, nogal|The test was ~ easy.','rather|nogal, liever|It\'s ~ cold today.',
+ 'really|echt, heel|This is ~ good!','recently|onlangs, de laatste tijd|I\'ve ~ started a new hobby.','suddenly|plotseling|~ the lights went out.','together|samen|Let\'s do it ~.',
+ 'unfortunately|helaas|~, the shop was closed.','unless|tenzij|We\'ll go out, ~ it rains.','until|tot, totdat|Wait here ~ I come back.','while|terwijl|I listen to music ~ I do my homework.',
+ 'yet|al (in vragen), nog (niet)|Have you finished ~?','during|tijdens|Don\'t talk ~ the film.']},
+{id:'a2huis',niv:7,band:'A2',naam:'In en om het huis',w:[
+ 'armchair|leunstoel|Grandpa sleeps in his ~.','blanket|deken|I need an extra ~.','carpet|vloerkleed, vaste vloerbedekking|The ~ is soft.','ceiling|plafond|There\'s a spider on the ~.',
+ 'cupboard|kast (met deurtjes)|The cups are in the ~.','curtains|gordijnen|Close the ~, please.','drawer|la|My socks are in the top ~.','fridge|koelkast|Put the milk in the ~.',
+ 'furniture|meubels|We bought new ~.','hall|hal, gang|Leave your shoes in the ~.','key|sleutel|I can\'t find my ~.','lamp|lamp|Turn on the ~.',
+ 'mirror|spiegel|Look in the ~.','oven|oven|The pizza is in the ~.','pillow|kussen (in bed)|I need a soft ~.','roof|dak|There\'s a cat on the ~.',
+ 'shelf|plank|Put the books on the ~.','sink|gootsteen|Put your plate in the ~.','sofa|bank (om op te zitten)|Let\'s sit on the ~.','stairs|trap|Go up the ~ to my room.',
+ 'towel|handdoek|Can I have a ~?','wall|muur|There\'s a picture on the ~.','washing machine|wasmachine|Put your clothes in the ~.','floor|vloer, verdieping|Don\'t sit on the ~.',
+ 'gate|hek, poort|Close the ~ behind you.','fence|schutting|The dog jumped over the ~.','do the washing-up|de afwas doen|It\'s your turn to ~.','make the bed|het bed opmaken|~ every morning.',
+ 'tidy|netjes|Keep your room ~.','messy|rommelig|Your room is so ~!']},
+{id:'a2eten',niv:7,band:'A2',naam:'Eten en koken A2',w:[
+ 'bake|bakken (in de oven)|Let\'s ~ some cookies.','boil|koken (in water)|~ the eggs for five minutes.','bowl|kom|A ~ of soup, please.','cereal|ontbijtgranen|I have ~ for breakfast.',
+ 'crisps|chips (uit een zak)|A bag of ~, please.','cup|kopje|A ~ of tea, please.','fork|vork|You need a knife and ~.','frozen|bevroren, diepvries-|We have ~ peas.',
+ 'honey|honing|I like ~ on my toast.','jam|jam|Strawberry ~ is my favourite.','knife|mes|Be careful with that ~.','lemon|citroen|A ~ is sour.',
+ 'meal|maaltijd|Breakfast is my favourite ~.','mushroom|paddenstoel, champignon|I don\'t like ~s on my pizza.','onion|ui|~s make me cry.','pepper|peper, paprika|Add salt and ~.',
+ 'plate|bord|Put the food on the ~.','salt|zout|Pass the ~, please.','sauce|saus|Do you want tomato ~?','slice|plak, stuk|A ~ of bread, please.',
+ 'spoon|lepel|I need a ~ for my soup.','sugar|suiker|No ~ in my tea, thanks.','toast|geroosterd brood|I had ~ for breakfast.','vegetarian|vegetarisch, vegetariër|She doesn\'t eat meat. She\'s a ~.',
+ 'snack|tussendoortje|An apple is a healthy ~.','fry|bakken (in de pan)|~ the onions in oil.','recipe|recept|This is my grandma\'s ~.','sweet|zoet, snoepje|This cake is too ~.',
+ 'sour|zuur|Lemons are ~.','spicy|pittig|This curry is very ~.']},
+{id:'a2winkel',niv:7,band:'A2',naam:'Winkelen',w:[
+ 'bargain|koopje|Only five pounds? What a ~!','bill|rekening|Can we have the ~, please?','cash|contant geld|Can I pay in ~?','change|wisselgeld|Here\'s your ~.',
+ 'checkout|kassa|Pay at the ~.','credit card|creditcard|Do you take ~s?','customer|klant|The ~ is always right.','discount|korting|There\'s a 20% ~ today.',
+ 'fitting room|paskamer|The ~ is over there.','queue|rij (wachtenden)|There\'s a long ~ at the till.','receipt|bonnetje|Keep the ~.','refund|geld terug|Can I have a ~?',
+ 'price|prijs|What\'s the ~ of this jacket?','try on|passen (kleding)|Can I ~ these jeans?','shopping centre|winkelcentrum|Let\'s go to the ~.','market|markt|We buy fruit at the ~.',
+ 'label|etiket, label|Read the ~ before you wash it.','pay by card|met de kaart betalen|Can I ~?','fit|passen (de goede maat)|These shoes don\'t ~.','sale|uitverkoop|Everything is half price in the ~.']},
+{id:'a2gezond',niv:8,band:'A2',naam:'Gezondheid A2',w:[
+ 'ache|pijn (zeurend)|I have a stomach ~.','accident|ongeluk|There was an ~ on the road.','ambulance|ambulance|Call an ~!','appointment|afspraak|I have a doctor\'s ~ at three.',
+ 'bandage|verband|The nurse put a ~ on my arm.','blood|bloed|There\'s ~ on your knee.','bone|bot|He broke a ~ in his foot.','cough|hoesten, hoest|I have a bad ~.',
+ 'fever|koorts|She has a high ~.','flu|griep|I\'ve got the ~.','heart|hart|Your ~ beats faster when you run.','hurt|pijn doen, bezeren|My leg ~s.',
+ 'medicine|medicijn|Take this ~ twice a day.','pain|pijn|I have a ~ in my back.','pill|pil|Take one ~ after breakfast.','skin|huid|Protect your ~ from the sun.',
+ 'sore throat|keelpijn|I can\'t talk. I have a ~.','temperature|temperatuur, verhoging|Let me take your ~.','tooth|tand|I lost a ~ yesterday.','sneeze|niezen|Cover your mouth when you ~.',
+ 'a cold|een verkoudheid|I\'ve got ~.','chemist|apotheek, drogist|You can buy that at the ~.','healthy|gezond|Fruit is ~.','unhealthy|ongezond|Too many sweets are ~.',
+ 'fit|fit, in vorm|I go running to stay ~.','injured|gewond|He was ~ in the match.','rest|rust, rusten|You need some ~.','emergency|noodgeval|In an ~, call 112.']},
+{id:'a2reis',niv:8,band:'A2',naam:'Reizen A2',w:[
+ 'abroad|in het buitenland|We go ~ every summer.','airport|vliegveld|We need to be at the ~ at six.','backpack|rugzak|Put your water in your ~.','boarding pass|instapkaart|Show your ~ at the gate.',
+ 'book|reserveren, boeken|I\'d like to ~ a room.','campsite|camping|The ~ is near the lake.','coach|touringcar|We went to Paris by ~.','delay|vertraging|There\'s a ~ of one hour.',
+ 'departure|vertrek|~ time is 10.15.','flight|vlucht|Our ~ leaves at noon.','guidebook|reisgids|Check the ~ for good restaurants.','journey|reis (de tocht)|The ~ takes three hours.',
+ 'luggage|bagage|Don\'t leave your ~ here.','map|kaart (landkaart)|Let\'s look at the ~.','passenger|passagier|The ~s are waiting.','passport|paspoort|Don\'t forget your ~.',
+ 'platform|perron|The train leaves from ~ 4.','reception|receptie|Ask at ~.','return ticket|retourtje|A ~ to London, please.','single ticket|enkele reis|A ~, please.',
+ 'sightseeing|bezienswaardigheden bekijken|We went ~ in Rome.','souvenir|souvenir|I bought a ~ for my mum.','timetable|dienstregeling, rooster|Check the train ~.','tourist|toerist|The city is full of ~s.',
+ 'traffic|verkeer|There\'s a lot of ~ today.','trip|uitstapje, reis|We\'re going on a school ~.','view|uitzicht|What a beautiful ~!','youth hostel|jeugdherberg|We stayed in a ~.',
+ 'suitcase|koffer|My ~ is too heavy.','arrival|aankomst|The ~ time is 14.30.']},
+{id:'a2stad',niv:7,band:'A2',naam:'In de stad A2',w:[
+ 'bridge|brug|Walk over the ~.','building|gebouw|That ~ is very tall.','bus stop|bushalte|Wait at the ~.','car park|parkeerplaats, parkeergarage|The ~ is full.',
+ 'castle|kasteel|We visited an old ~.','corner|hoek|The shop is on the ~.','crossroads|kruispunt|Turn left at the ~.','factory|fabriek|My uncle works in a ~.',
+ 'fountain|fontein|Throw a coin in the ~.','harbour|haven|The boats are in the ~.','pavement|stoep|Walk on the ~.','petrol station|tankstation|We need to stop at a ~.',
+ 'police station|politiebureau|Take the wallet to the ~.','post office|postkantoor|I need stamps from the ~.','square|plein|Let\'s meet in the main ~.','statue|standbeeld|There\'s a ~ in the park.',
+ 'theatre|theater|We saw a play at the ~.','tower|toren|You can see the city from the ~.','traffic lights|stoplicht|Stop at the ~.','town hall|stadhuis|The ~ is in the centre.',
+ 'zebra crossing|zebrapad|Cross at the ~.','turn left|linksaf slaan|~ at the bank.','turn right|rechtsaf slaan|~ after the bridge.','go straight on|rechtdoor gaan|~ until you see the church.']},
+{id:'a2natuur',niv:8,band:'A2',naam:'Natuur en milieu',w:[
+ 'cave|grot|Bats live in this ~.','cliff|klif, steile rots|Don\'t go near the ~.','coast|kust|We drove along the ~.','desert|woestijn|It\'s very dry in the ~.',
+ 'earth|aarde|The ~ goes around the sun.','field|veld, weiland|The cows are in the ~.','hill|heuvel|Let\'s climb the ~.','island|eiland|Texel is an ~.',
+ 'jungle|oerwoud, jungle|Tigers live in the ~.','lake|meer|We swam in the ~.','ocean|oceaan|The Pacific is the biggest ~.','planet|planeet|Mars is a red ~.',
+ 'pollution|vervuiling|Cars cause air ~.','recycle|recyclen|We ~ paper and glass.','rubbish|afval, rommel|Put the ~ in the bin.','soil|grond, aarde|Plants grow in ~.',
+ 'space|ruimte (heelal), plek|Astronauts travel into ~.','sunset|zonsondergang|The ~ was beautiful.','valley|dal|There\'s a village in the ~.','wave|golf (water)|The ~s are big today.',
+ 'wildlife|wilde dieren en planten|We saw a lot of ~ in Africa.','environment|milieu, omgeving|We must protect the ~.','energy|energie|Save ~: turn off the lights.','plastic|plastic|Don\'t use so much ~.',
+ 'climate|klimaat|The ~ is getting warmer.','sky|lucht, hemel|The ~ is blue.','sea|zee|We swam in the ~.','mountain|berg|The ~ is very high.']},
+{id:'a2weer',niv:7,band:'A2',naam:'Het weer A2',w:[
+ 'cloudy|bewolkt|It\'s ~ today.','degree|graad|It\'s twenty ~s.','dry|droog|It will be ~ and sunny.','fog|mist|Drive slowly in the ~.',
+ 'foggy|mistig|It\'s very ~ this morning.','frost|vorst|There was ~ on the car.','ice|ijs|Be careful, there\'s ~ on the road.','lightning|bliksem|I saw ~ in the sky.',
+ 'mild|zacht (weer)|The winter was ~.','rainbow|regenboog|Look, a ~!','shower|bui, douche|There will be some ~s later.','storm|storm|There was a big ~ last night.',
+ 'sunny|zonnig|It\'s a ~ day.','thunder|donder|I\'m afraid of ~.','weather forecast|weerbericht|The ~ says it will rain.','wet|nat|My shoes are ~.',
+ 'windy|winderig|It\'s too ~ to cycle.','heatwave|hittegolf|There\'s a ~ in Spain.','freezing|ijskoud|It\'s ~ outside!','temperature|temperatuur|The ~ is 25 degrees.']},
+{id:'a2werk',niv:8,band:'A2',naam:'Werk en bijbaan',w:[
+ 'apply|solliciteren, aanvragen|I want to ~ for this job.','boss|baas|My ~ is very nice.','career|carrière, loopbaan|She has a great ~.','colleague|collega|My ~s are friendly.',
+ 'company|bedrijf|He works for a big ~.','CV|cv|Send your ~ by email.','employee|werknemer|The shop has ten ~s.','experience|ervaring|Do you have any ~?',
+ 'full-time|voltijd|She works ~.','interview|sollicitatiegesprek, interview|I have a job ~ tomorrow.','manager|manager, leidinggevende|Can I speak to the ~?','office|kantoor|My mum works in an ~.',
+ 'part-time|deeltijd|I have a ~ job.','salary|salaris|The ~ is good.','shift|dienst (werktijd)|My ~ starts at nine.','staff|personeel|The ~ are very helpful.',
+ 'training|opleiding, training|You will get ~ on your first day.','volunteer|vrijwilliger|I\'m a ~ at the animal shelter.','wage|loon|What\'s the ~ per hour?','job|baan|I have a Saturday ~.']},
+{id:'a2tech',niv:7,band:'A2',naam:'Technologie en communicatie',w:[
+ 'app|app|Download the ~.','battery|batterij|My ~ is low.','charger|oplader|Can I borrow your ~?','click|klikken|~ on the link.',
+ 'delete|verwijderen|~ the old photos.','download|downloaden|~ the file.','file|bestand|Save the ~.','headphones|koptelefoon|Use your ~ on the train.',
+ 'keyboard|toetsenbord|My ~ is broken.','laptop|laptop|I do my homework on my ~.','message|bericht|Send me a ~.','online|online|I bought it ~.',
+ 'password|wachtwoord|Never share your ~.','printer|printer|The ~ is out of paper.','search engine|zoekmachine|Use a ~ to find it.','social media|sociale media|I don\'t use ~ much.',
+ 'text|sms\'en, berichtje sturen|~ me when you arrive.','upload|uploaden|~ the video.','website|website|Visit our ~.','wifi|wifi|What\'s the ~ password?',
+ 'log in|inloggen|~ with your username.','link|link|Click the ~.','post|plaatsen, bericht|She ~s a photo every day.','video call|videogesprek|Let\'s have a ~ tonight.',
+ 'device|apparaat|Turn off all ~s.','screenshot|schermafbeelding|Take a ~.','account|account|Make an ~.','attachment|bijlage|Open the ~.']},
+{id:'a2media',niv:7,band:'A2',naam:'Vrije tijd en media A2',w:[
+ 'actor|acteur|He\'s my favourite ~.','audience|publiek|The ~ clapped.','band|band (muziek)|My brother plays in a ~.','cartoon|tekenfilm, cartoon|I watch ~s on Saturday.',
+ 'channel|kanaal, zender|Change the ~.','comedy|komedie|I love a good ~.','concert|concert|We went to a ~.','documentary|documentaire|I watched a ~ about sharks.',
+ 'episode|aflevering|I watched the last ~.','exhibition|tentoonstelling|There\'s an ~ at the museum.','festival|festival|We went to a music ~.','hobby|hobby|My ~ is drawing.',
+ 'magazine|tijdschrift|I read a ~ about football.','novel|roman|She wrote a ~.','photograph|foto|Can I take a ~?','podcast|podcast|I listen to a ~ every morning.',
+ 'poem|gedicht|Write a ~ about winter.','programme|programma|What\'s your favourite TV ~?','series|serie|I love this ~.','singer|zanger, zangeres|She\'s a famous ~.',
+ 'stage|podium|The band is on ~.','comic|stripboek|I read a ~ in bed.','quiz|quiz|Let\'s do a ~.','instrument|instrument|Do you play an ~?']},
+{id:'a2school',niv:7,band:'A2',naam:'School en leren A2',w:[
+ 'absent|afwezig|Tom is ~ today.','break|pauze|We play football at ~.','certificate|certificaat, diploma|I got a swimming ~.','classmate|klasgenoot|My ~ helped me.',
+ 'course|cursus, opleiding|I\'m doing a cooking ~.','dictionary|woordenboek|Look it up in the ~.','essay|opstel|Write an ~ about your holiday.','exam|examen|I have an ~ tomorrow.',
+ 'grade|cijfer, klas (VS)|I got a good ~.','lesson|les|The English ~ starts at nine.','mark|cijfer|What ~ did you get?','mistake|fout|I made a ~.',
+ 'notes|aantekeningen|Take ~ in class.','project|project, werkstuk|We\'re doing a ~ on Japan.','pupil|leerling|There are 25 ~s in my class.','report|rapport, verslag|I got a good ~.',
+ 'revise|leren voor een toets, herhalen|I need to ~ for my test.','subject|vak|Maths is my favourite ~.','term|periode (schooljaar)|The new ~ starts in January.','pass|halen (examen)|I hope I ~ the exam.']},
+{id:'a2mening',niv:8,band:'A2',naam:'Je mening geven',w:[
+ 'I think|ik denk, ik vind|~ it\'s a good idea.','in my opinion|naar mijn mening|~, the book is better than the film.','I agree|ik ben het (ermee) eens|~ with you.','I disagree|ik ben het niet eens|Sorry, ~.',
+ 'I\'m not sure|ik weet het niet zeker|~ it\'s true.','I\'d rather|ik zou liever|~ stay at home.','it depends|dat ligt eraan|Will I come? ~.','to be honest|eerlijk gezegd|~, I didn\'t like it.',
+ 'on the one hand|aan de ene kant|~, it\'s cheap.','on the other hand|aan de andere kant|~, it\'s very slow.','for example|bijvoorbeeld|I like sports, ~ tennis.','that\'s why|daarom|I was ill. ~ I didn\'t come.',
+ 'by the way|trouwens|~, did you see Tom?','of course|natuurlijk|~ you can come!','I don\'t mind|ik vind het niet erg|~ waiting.','I can\'t stand|ik kan niet tegen, ik haat|~ cold weather.',
+ 'I\'m looking forward to|ik verheug me op|~ the holidays.','what do you think|wat vind jij|~ of my new shoes?','I\'m afraid|helaas, ik ben bang dat|~ I can\'t come.','it doesn\'t matter|het maakt niet uit|~. We can go tomorrow.']}
+);
+
+// ===== Woordtrainer A2, deel 2: meer onderwerpen en woordsoorten uit de A2-woordenlijst =====
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels). Woorden die al in een leerdoel staan, slaat de trainer over.
+WT_THEMAS.push(
+{id:'a2kleding',niv:7,band:'A2',naam:'Kleding en accessoires',w:[
+ 'belt|riem|These trousers need a ~.','boots|laarzen|Wear your ~ in the snow.','bracelet|armband|She has a silver ~.','button|knoop|A ~ fell off my shirt.',
+ 'cap|pet|He always wears a baseball ~.','earrings|oorbellen|Those ~ are beautiful.','gloves|handschoenen|Put on your ~. It\'s cold.','handbag|handtas|My mum\'s ~ is red.',
+ 'jumper|trui|This ~ is very warm.','necklace|ketting|She wore a gold ~.','pocket|zak (in kleding)|Put your phone in your ~.','pyjamas|pyjama|I put on my ~.',
+ 'raincoat|regenjas|Take your ~ with you.','ring|ring|He gave her a ~.','sandals|sandalen|I wear ~ in summer.','scarf|sjaal|A warm ~ for winter.',
+ 'skirt|rok|She\'s wearing a blue ~.','suit|pak (kostuum)|Dad wears a ~ to work.','sweatshirt|sweater|I like your ~.','swimsuit|badpak|Don\'t forget your ~.',
+ 'tie|stropdas|Our school uniform has a ~.','tights|panty, maillot|She wears black ~.','wallet|portemonnee|I lost my ~.','zip|rits|The ~ on my coat is broken.',
+ 'fashion|mode|She loves ~.','wear|dragen (kleding)|I ~ glasses.','sleeve|mouw|The ~s are too long.','umbrella|paraplu|Take an ~ with you.',
+ 'glasses|bril|I can\'t read without my ~.','watch|horloge|My ~ is five minutes fast.']},
+{id:'a2sport',niv:7,band:'A2',naam:'Sport A2',w:[
+ 'athlete|atleet|She is a famous ~.','bat|knuppel, slaghout|Hit the ball with the ~.','beat|verslaan|We ~ them 3-1.','competition|wedstrijd, competitie|I won a drawing ~.',
+ 'court|baan (tennis, basketbal)|The tennis ~ is wet.','cycling|wielrennen, fietsen|~ is popular in the Netherlands.','diving|duiken|~ in the sea is great.','goal|doel, doelpunt|What a great ~!',
+ 'goalkeeper|keeper|The ~ caught the ball.','gym|sportschool, gymzaal|I go to the ~ twice a week.','helmet|helm|Always wear a ~ on your bike.','match|wedstrijd|We have a ~ on Saturday.',
+ 'medal|medaille|She won a gold ~.','net|net|The ball hit the ~.','pitch|veld (voetbal, hockey)|The players are on the ~.','race|race, wedstrijd (snelheid)|Who won the ~?',
+ 'racket|racket|I need a new tennis ~.','referee|scheidsrechter|The ~ blew the whistle.','score|scoren, stand|What\'s the ~?','skate|schaatsen, skaten|Can you ~?',
+ 'surfing|surfen|We went ~ in Portugal.','team|team, ploeg|Our ~ won!','sailing|zeilen|~ is fun when it\'s windy.','climbing|klimmen|I go ~ every Friday.',
+ 'fan|fan, supporter|I\'m a big ~ of Ajax.','draw|gelijkspel|The match was a ~: 2-2.','player|speler|He\'s the best ~ in the team.','training|training|We have ~ on Tuesday.',
+ 'whistle|fluitje|The referee blew his ~.','stadium|stadion|The ~ was full.']},
+{id:'a2tijd',niv:7,band:'A2',naam:'Tijd en data',w:[
+ 'century|eeuw|This castle is from the 12th ~.','date|datum, afspraakje|What\'s the ~ today?','decade|decennium (tien jaar)|Prices have doubled in a ~.','fortnight|twee weken|We\'re going away for a ~.',
+ 'half an hour|een half uur|The film starts in ~.','midday|twaalf uur \'s middags|We have lunch at ~.','midnight|middernacht|I went to bed at ~.','moment|moment|Wait a ~, please.',
+ 'quarter|kwart|It\'s a ~ past three.','second|seconde|It only takes a ~.','weekday|doordeweekse dag|The shop is open on ~s.','the day after tomorrow|overmorgen|We leave ~.',
+ 'the day before yesterday|eergisteren|I saw him ~.','ago|geleden|I moved here two years ~.','on time|op tijd (precies)|The train left ~.','in time|op tijd (niet te laat)|We arrived just ~ for the film.',
+ 'at the moment|op dit moment|I\'m busy ~.','nowadays|tegenwoordig|~ everyone has a phone.','once|één keer, eens|I go swimming ~ a week.','twice|twee keer|I\'ve been to London ~.',
+ 'future|toekomst|What do you want to be in the ~?','past|verleden|In the ~, people didn\'t have cars.','calendar|kalender|Write it on the ~.','birthday|verjaardag|When is your ~?',
+ 'clock|klok|The ~ on the wall is wrong.','alarm|wekker, alarm|My ~ goes off at seven.']},
+{id:'a2dieren',niv:7,band:'A2',naam:'Dieren A2',w:[
+ 'bee|bij|A ~ makes honey.','butterfly|vlinder|Look at that beautiful ~!','camel|kameel|A ~ can walk in the desert for days.','crocodile|krokodil|A ~ has big teeth.',
+ 'deer|hert|We saw a ~ in the forest.','dolphin|dolfijn|~s are very clever.','donkey|ezel|The ~ is carrying a bag.','eagle|arend, adelaar|An ~ can see very far.',
+ 'fly|vlieg|There\'s a ~ in my soup!','fox|vos|A ~ has a long tail.','frog|kikker|The ~ jumped into the water.','goat|geit|The ~ eats grass.',
+ 'insect|insect|An ant is an ~.','lamb|lammetje|The ~ is with its mother.','owl|uil|An ~ hunts at night.','parrot|papegaai|Our ~ can talk.',
+ 'penguin|pinguïn|A ~ can\'t fly.','shark|haai|A ~ is a big fish.','spider|spin|There\'s a ~ in the bath.','squirrel|eekhoorn|The ~ is eating a nut.',
+ 'swan|zwaan|A white ~ on the lake.','tortoise|landschildpad|Our ~ is fifty years old.','whale|walvis|The blue ~ is the biggest animal.','wolf|wolf|The ~ lives in the forest.',
+ 'wing|vleugel|The bird hurt its ~.','tail|staart|My dog wags its ~.','feather|veer|A ~ from a bird.','fur|vacht|The cat has soft ~.']},
+{id:'a2landen',niv:8,band:'A2',naam:'Landen en nationaliteiten',w:[
+ 'country|land|Which ~ are you from?','nationality|nationaliteit|What\'s your ~?','Britain|Groot-Brittannië|London is the capital of ~.','British|Brits|She is ~.',
+ 'Scotland|Schotland|Edinburgh is in ~.','Scottish|Schots|He has a ~ accent.','Ireland|Ierland|Dublin is the capital of ~.','Irish|Iers|I love ~ music.',
+ 'Wales|Wales|~ is next to England.','Welsh|Welsh (uit Wales)|~ is a language too.','the USA|de Verenigde Staten|New York is in ~.','American|Amerikaans|My aunt is ~.',
+ 'Germany|Duitsland|Berlin is in ~.','German|Duits|Do you speak ~?','France|Frankrijk|We went camping in ~.','French|Frans|I like ~ bread.',
+ 'Spain|Spanje|It\'s hot in ~.','Spanish|Spaans|~ is spoken in many countries.','Italy|Italië|Rome is in ~.','Italian|Italiaans|I love ~ food.',
+ 'the Netherlands|Nederland|I live in ~.','Dutch|Nederlands|I am ~.','Belgium|België|Brussels is the capital of ~.','Belgian|Belgisch|~ chocolate is famous.',
+ 'China|China|~ has a lot of people.','Chinese|Chinees|She is learning ~.','Japan|Japan|Tokyo is in ~.','Japanese|Japans|~ food is healthy.',
+ 'Turkey|Turkije|Istanbul is in ~.','Turkish|Turks|My neighbour speaks ~.','Poland|Polen|Warsaw is the capital of ~.','Polish|Pools|He is ~.',
+ 'Morocco|Marokko|We went on holiday to ~.','Moroccan|Marokkaans|~ food is delicious.','Europe|Europa|The Netherlands is in ~.','European|Europees|Spain is a ~ country.']},
+{id:'a2beroep',niv:7,band:'A2',naam:'Beroepen A2',w:[
+ 'architect|architect|An ~ designs buildings.','artist|kunstenaar|She is a famous ~.','baker|bakker|The ~ makes bread.','builder|bouwvakker|The ~s are building a new house.',
+ 'butcher|slager|We buy meat at the ~\'s.','cleaner|schoonmaker|The ~ comes on Fridays.','engineer|ingenieur, technicus|My mum is an ~.','firefighter|brandweerman, brandweervrouw|The ~ put out the fire.',
+ 'hairdresser|kapper|I\'m going to the ~.','journalist|journalist|The ~ wrote an article.','lawyer|advocaat|You need a good ~.','mechanic|monteur|The ~ fixed our car.',
+ 'musician|muzikant|He\'s a talented ~.','photographer|fotograaf|The ~ took our picture.','pilot|piloot|The ~ flies the plane.','plumber|loodgieter|Call a ~. The pipe is broken.',
+ 'police officer|politieagent|Ask a ~ for help.','receptionist|receptionist|The ~ gave us the key.','sailor|zeeman|The ~ works on a ship.','secretary|secretaresse|Ask the school ~.',
+ 'soldier|soldaat|My grandfather was a ~.','tour guide|reisleider, gids|The ~ showed us the city.','waiter|ober|The ~ brought our food.','vet|dierenarts|We took the cat to the ~.',
+ 'designer|ontwerper|She\'s a fashion ~.','chef|kok (in een restaurant)|The ~ makes great pasta.','programmer|programmeur|A ~ writes computer code.','postman|postbode|The ~ brings letters.']},
+{id:'a2zn',niv:8,band:'A2',naam:'Belangrijke zelfstandige naamwoorden',w:[
+ 'advice|advies|Can you give me some ~?','chance|kans|This is your last ~.','choice|keuze|You have a ~.','idea|idee|That\'s a great ~!',
+ 'problem|probleem|No ~!','reason|reden|What\'s the ~?','result|resultaat, uitslag|What was the ~ of the match?','rule|regel|Follow the ~s.',
+ 'situation|situatie|It\'s a difficult ~.','solution|oplossing|We need a ~.','success|succes|The party was a big ~.','information|informatie|I need more ~.',
+ 'knowledge|kennis|She has a lot of ~ about animals.','memory|herinnering, geheugen|I have a good ~.','question|vraag|Can I ask a ~?','truth|waarheid|Tell me the ~.',
+ 'voice|stem|She has a beautiful ~.','noise|lawaai, geluid|What\'s that ~?','sound|geluid|I love the ~ of the sea.','shape|vorm|What ~ is it? A circle.',
+ 'difference|verschil|What\'s the ~?','example|voorbeeld|Can you give an ~?','fact|feit|Is that a ~?','joke|grap|Tell me a ~.',
+ 'luck|geluk (toeval)|Good ~ with your exam!','peace|vrede, rust|I want some ~ and quiet.','power|macht, kracht, stroom|There\'s no ~ in the house.','skill|vaardigheid|Swimming is an important ~.',
+ 'habit|gewoonte|Reading is a good ~.','dream|droom|I had a strange ~.','secret|geheim|Can you keep a ~?','plan|plan|What\'s the ~ for today?',
+ 'thing|ding|What\'s that ~?','way|manier, weg|This is the best ~ to do it.','part|deel|This is the best ~ of the film.','place|plek, plaats|This is my favourite ~.']},
+{id:'a2ww3',niv:9,band:'A2',naam:'Werkwoorden A2 (3)',w:[
+ 'add|toevoegen, optellen|~ some salt.','appear|verschijnen|A man ~ed at the door.','avoid|vermijden|~ the busy roads.','bite|bijten|Does your dog ~?',
+ 'blow|blazen, waaien|~ out the candles!','burn|branden, verbranden|Don\'t ~ the toast.','contain|bevatten|This drink ~s a lot of sugar.','continue|doorgaan|~ reading, please.',
+ 'cover|bedekken|~ the pan with a lid.','create|creëren, maken|Let\'s ~ a new game.','cross|oversteken|~ the road carefully.','cry|huilen|Don\'t ~.',
+ 'deliver|bezorgen|They ~ pizza to your house.','depend|afhankelijk zijn (van)|It ~s on the weather.','develop|ontwikkelen|Babies ~ very quickly.','disappear|verdwijnen|My keys have ~ed!',
+ 'drop|laten vallen|Don\'t ~ the eggs!','encourage|aanmoedigen|My parents ~ me to read.','enter|binnengaan|~ the room quietly.','expect|verwachten|I ~ he will come.',
+ 'fill|vullen|~ the glass with water.','hide|verstoppen|~ the present under the bed.','hit|slaan, raken|He ~ the ball very hard.','hold|vasthouden|~ my hand.',
+ 'introduce|voorstellen (aan iemand)|Let me ~ my friend.','kick|schoppen|~ the ball!','laugh|lachen|Everyone ~ed at the joke.','lift|optillen|Can you ~ this box?',
+ 'marry|trouwen met|She wants to ~ him.','measure|meten|~ the table.','mix|mengen|~ the flour and the eggs.','own|bezitten|Do you ~ a car?',
+ 'paint|verven, schilderen|Let\'s ~ the wall blue.','pour|gieten, schenken|~ the milk into the bowl.','pretend|doen alsof|He ~ed to be ill.','print|printen|Can you ~ this for me?',
+ 'realise|beseffen|I didn\'t ~ it was so late.','reduce|verminderen|~ your screen time.','remove|verwijderen, weghalen|~ your shoes, please.','ride|rijden (fiets, paard)|Can you ~ a horse?',
+ 'shake|schudden|~ the bottle.','shine|schijnen|The sun is ~ing.','smile|glimlachen|~ for the photo!','thank|bedanken|I want to ~ you.',
+ 'translate|vertalen|Can you ~ this sentence?','trust|vertrouwen|I ~ you.','vote|stemmen (verkiezing)|Who did you ~ for?','warn|waarschuwen|I ~ed you!',
+ 'waste|verspillen|Don\'t ~ water.','weigh|wegen|How much do you ~?','whisper|fluisteren|Don\'t ~ in class.','wish|wensen|I ~ I could fly.',
+ 'wonder|zich afvragen|I ~ where she is.','wrap|inpakken (cadeau)|Let\'s ~ the presents.','attack|aanvallen|The dog ~ed the cat.','celebrate|vieren|Let\'s ~ your birthday!']},
+{id:'a2bn3',niv:9,band:'A2',naam:'Bijvoeglijke naamwoorden A2 (3)',w:[
+ 'able|in staat|Will you be ~ to come?','active|actief|My grandma is very ~.','available|beschikbaar|Is this seat ~?','basic|basis-, eenvoudig|I know some ~ Spanish.',
+ 'bored|verveeld|I\'m ~. Let\'s do something.','certain|zeker|Are you ~?','clear|duidelijk, helder|Is that ~?','correct|juist, correct|That\'s the ~ answer.',
+ 'cute|schattig|What a ~ puppy!','deep|diep|The lake is very ~.','double|dubbel|I\'d like a ~ room.','electric|elektrisch|We have an ~ car.',
+ 'extra|extra|Can I have an ~ blanket?','false|onwaar, vals|True or ~?','familiar|bekend|Your face looks ~.','fantastic|fantastisch|The concert was ~!',
+ 'final|laatste, finale|This is the ~ question.','flat|plat|The Netherlands is very ~.','frightened|bang|The little boy was ~.','gentle|zacht, voorzichtig|Be ~ with the baby.',
+ 'hard|hard, moeilijk|This bread is ~.','helpful|behulpzaam, nuttig|Thanks, that\'s very ~.','huge|enorm|Their house is ~.','international|internationaal|It\'s an ~ school.',
+ 'likely|waarschijnlijk|It\'s ~ to rain.','low|laag|The bridge is very ~.','national|nationaal|It\'s a ~ holiday.','natural|natuurlijk|Is that her ~ hair colour?',
+ 'noisy|lawaaierig|The classroom is ~.','ordinary|gewoon|It was an ~ day.','perfect|perfect|Your English is ~!','personal|persoonlijk|That\'s a ~ question.',
+ 'positive|positief|Try to stay ~.','negative|negatief|Don\'t be so ~.','pretty|mooi, knap|What a ~ dress!','real|echt|Is that a ~ diamond?',
+ 'responsible|verantwoordelijk|You are ~ for the dog.','round|rond|The table is ~.','sharp|scherp|Be careful, the knife is ~.','simple|eenvoudig|It\'s a ~ question.',
+ 'single|enkel, alleenstaand|A ~ room, please.','soft|zacht|This pillow is very ~.','straight|recht|Draw a ~ line.','thick|dik|This book is very ~.',
+ 'thin|dun|The ice is too ~.','tight|strak|These shoes are too ~.','true|waar|Is it ~?','typical|typisch|This is ~ Dutch weather.',
+ 'weak|zwak|I feel ~ after the flu.','wild|wild|They saw ~ animals.','wooden|houten|A ~ table.','plain|eenvoudig, effen|A ~ white T-shirt.']}
+);
+WT_THEMAS.push(
+{id:'a2hoeveel',niv:8,band:'A2',naam:'Hoeveelheden en kleine woorden',w:[
+ 'a lot of|veel|There are ~ people here.','a few|een paar|I have ~ friends in Spain.','a little|een beetje|Can I have ~ milk?','enough|genoeg|Do we have ~ chairs?',
+ 'half|half, helft|Cut the apple in ~.','both|allebei|~ my brothers play football.','each|elk, ieder|~ student gets a book.','either|een van beide, ook niet|You can have ~ cake.',
+ 'neither|geen van beide|~ answer is correct.','plenty of|genoeg, volop|We have ~ time.','several|verscheidene, een aantal|I\'ve seen that film ~ times.','none|geen (enkele)|~ of my friends came.',
+ 'nobody|niemand|~ was at home.','someone|iemand|~ is at the door.','something|iets|I want to tell you ~.','everything|alles|~ is ready.',
+ 'nothing|niets|There\'s ~ in the fridge.','anywhere|ergens, overal|I can\'t find it ~.','somewhere|ergens|Let\'s go ~ warm.','everywhere|overal|I looked ~.',
+ 'everyone|iedereen|~ likes pizza.','anything|iets, wat dan ook|Do you need ~?','another|nog een, een ander|Can I have ~ biscuit?','other|ander|Where are the ~ children?',
+ 'most|de meeste|~ people have a phone.','less|minder|I want to spend ~ time online.','more|meer|Can I have ~ juice?','too much|te veel|I ate ~.',
+ 'too many|te veel (te tellen)|There are ~ cars in the city.','only one|maar één|There\'s ~ apple left.']},
+{id:'a2sociaal',niv:7,band:'A2',naam:'Zinnetjes voor elke dag',w:[
+ 'Nice to meet you.|Leuk je te ontmoeten.|Hi, I\'m Sam. ~','How are you?|Hoe gaat het?|Hi Emma! ~','Excuse me.|Pardon, neem me niet kwalijk.|~ Where is the station?','I\'m sorry.|Het spijt me.|~ I\'m late.',
+ 'Never mind.|Laat maar, geeft niet.|~, it doesn\'t matter.','Here you are.|Alsjeblieft (bij het geven).|Can I have the salt? ~','You\'re welcome.|Graag gedaan.|Thank you! ~','Good luck!|Succes!|~ with your exam.',
+ 'Well done!|Goed gedaan!|You got a ten? ~','Have fun!|Veel plezier!|~ at the party.','Get well soon.|Beterschap.|You\'re ill? ~','Congratulations!|Gefeliciteerd!|~ on your new baby!',
+ 'See you later.|Tot straks.|Bye! ~','Take care.|Pas goed op jezelf.|Bye, ~!','What\'s wrong?|Wat is er aan de hand?|You look sad. ~','Can you help me?|Kun je me helpen?|~ I can\'t open this.',
+ 'Could you repeat that?|Kunt u dat herhalen?|Sorry, ~','How do you spell it?|Hoe spel je het?|My name is Smith. ~','What does it mean?|Wat betekent het?|I don\'t know this word. ~','Let\'s go!|Kom op, laten we gaan!|Are you ready? ~',
+ 'Cheers!|Proost! Bedankt! (informeel)|~ for your help.','Fine, thanks.|Goed, dank je.|How are you? ~','Bless you!|Gezondheid! (na niezen)|Atishoo! ~','Hurry up!|Schiet op!|~ We\'re late!']}
+);
 
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
@@ -4306,9 +4728,9 @@ function menu(){
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!(typeof SCHOOL!=='undefined'&&SCHOOL)?OPEN_MENU():'';
   if(!S||!S.naam){ m.innerHTML=''; return }
   if(!S.niv){ m.innerHTML=''; return }
-  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['ouders','Ouders'],['account','Account']];
+  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['woorden','Woorden'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
-  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
+  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))||(k==='woorden'&&scherm==='wtKaart')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
     `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;
 }
 function profiel(){
@@ -4399,6 +4821,7 @@ home(){
       <div class="kaart"><h3 class="kaartkop">Verder werken</h3>
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
         <button class="verder" onclick="startFit()"><b>Woordflits · 2 minuten</b><small>Engelse woorden en vormen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
+        ${n>=3?`<button class="verder" onclick="go('woorden')"><b>Woorden leren${typeof wtTeHerhalen==='function'&&wtTeHerhalen().length?` · ${wtTeHerhalen().length} te herhalen`:''}</b><small>Elke dag een korte ronde, met slim herhalen per woord</small><span>›</span></button>`:''}
         <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
@@ -6445,6 +6868,128 @@ function ltLuisterTerug(fi){ if(!LT) return; stopVoorlezen(); try{ ontgrendelAud
 // na het tekenen van het fragmentscherm: lezen, aftellen en afspelen starten
 const _ltGo=go;
 go=function(naam,p){ _ltGo(naam,p); if(naam==='ltFragment') ltFragmentGeladen() };
+
+// ===== Woordtrainer: Engelse woorden leren met slim herhalen per woord (stap 2 van "Engels volledig", 10-12-2026) =====
+// Alle woorden uit de leerdoelen (WT_BESTAAND) plus de extra A1- en A2-woorden (WT_THEMAS, src/inhoud/f2 en f3).
+// Elk woord zit in een vakje (0-6). Goed = een vakje verder en later pas terug (1, 3, 7, 14, 30, 60 dagen); fout = terug naar vakje 1
+// en vandaag nog een keer. Zo herhaal je precies op tijd (gespreid herhalen en jezelf overhoren: de twee sterkste leerstrategieën).
+// Vragen per vakje: eerst herkennen (wat betekent het?), dan zelf het Engelse woord kiezen, daarna zelf typen.
+// Opslag: S.wt = {woord:[vakje, dag waarop het terugkomt]}. Geen namen, alleen woorden en getallen.
+const WT_DAGEN=[0,1,3,7,14,30,60];
+const WT_NIEUW=8, WT_MAX=20;    // per ronde hooguit 8 nieuwe woorden en 20 kaartjes
+const wtDag=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const wtBand=n=>n<=6?'A1':n<=9?'A2':n===10?'B1':n===11?'B2':'C1';
+let _wtAlle=null;
+function wtAlle(){
+  if(_wtAlle) return _wtAlle;
+  const m=new Map(), voeg=(e,niv,thema)=>{ if(!e||!e.w) return; const k=e.w.toLowerCase(); if(m.has(k)) return; m.set(k,{w:e.w,bet:e.bet,zin:e.zin||'',pic:e.pic||'',niv,band:wtBand(niv),thema}) };
+  (typeof WT_BESTAAND!=='undefined'?WT_BESTAAND:[]).slice().sort((a,b)=>a.niv-b.niv).forEach(t=>t.lijst.forEach(e=>voeg(e,Math.max(3,t.niv),t.naam)));
+  (typeof WT_THEMAS!=='undefined'?WT_THEMAS:[]).slice().sort((a,b)=>a.niv-b.niv).forEach(t=>t.w.forEach(r=>{ const [w,bet,zin]=r.split('|').map(x=>(x||'').trim()); voeg({w,bet,zin},t.niv,t.naam) }));
+  return _wtAlle=[...m.values()];
+}
+const wtStaat=()=>{ if(!S.wt||typeof S.wt!=='object') S.wt={}; return S.wt };
+const wtGekend=w=>{ const x=(S&&S.wt||{})[w.toLowerCase()]; return x&&x[0]>=3 };
+// woorden die nu aan de beurt zijn: eerst herhalen, dan nieuw (laagste niveau eerst, op volgorde van de thema's)
+function wtTeHerhalen(){ const st=wtStaat(), d=wtDag(); return wtAlle().filter(e=>{ const x=st[e.w.toLowerCase()]; return x&&x[0]<6&&x[1]<=d }) }
+function wtNieuweWoorden(){ const st=wtStaat(), max=Math.max(3,S.niv||3); return wtAlle().filter(e=>!st[e.w.toLowerCase()]&&e.niv<=max) }
+function wtTelling(){
+  const st=wtStaat(), banden={};
+  wtAlle().forEach(e=>{ const b=banden[e.band]=banden[e.band]||{n:0,gekend:0,bezig:0}; b.n++; const x=st[e.w.toLowerCase()]; if(x&&x[0]>=3) b.gekend++; else if(x) b.bezig++ });
+  return banden;
+}
+SCHERMEN.woorden=function(){
+  if(!S||!S.niv||S.niv<3) return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div><div class="kaart"><p>De woordtrainer begint vanaf groep 5. In groep 3 en 4 leer je woorden door te luisteren en na te zeggen, bij Woordenschat op je dashboard.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
+  const her=wtTeHerhalen().length, nieuw=wtNieuweWoorden().length, banden=wtTelling(), doel=S.niv<=6?'A1':S.niv<=9?'A2':'B1';
+  const rij=b=>{ const x=banden[b]; if(!x) return ''; const p=Math.round(100*x.gekend/x.n); return `<div class="minirij"><span>${b}${b===doel?' · jouw doel':''}</span>${balk(p,'#c8651a')}<b>${x.gekend} / ${x.n}</b></div>` };
+  return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div>
+   <p>Leer de Engelse woorden die je nodig hebt, met slim herhalen: een woord dat je goed weet, komt pas na een paar dagen terug. Een woord dat je fout had, komt vandaag nog een keer.</p>
+   <div class="kaart wtstart"><div class="cijfers"><div><span class="getal">${her}</span><small>te herhalen</small></div><div><span class="getal">${Math.min(nieuw,WT_NIEUW)}</span><small>nieuwe woorden</small></div><div><span class="getal">${Object.values(banden).reduce((n,b)=>n+b.gekend,0)}</span><small>woorden gekend</small></div></div>
+    <div class="voet" style="justify-content:flex-start">${her||nieuw?`<button class="knop groot" onclick="wtStart()">Start een ronde</button>`:`<p class="zacht">Alles gedaan voor vandaag. Morgen komen er weer woorden terug.</p>`}</div></div>
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Hoeveel woorden ken je?</h3>${['A1','A2','B1','B2','C1'].map(rij).join('')}
+    <p class="zacht klein">Een woord telt als gekend als je het drie keer na elkaar goed had, met dagen ertussen. A1 is het niveau van het eind van de basisschool, A2 van Cambridge A2 Key en het eind van de onderbouw.</p></div>
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Zo leer je woorden het best</h3><ul class="klein"><li>Zeg het woord hardop na. Dan onthoud je het beter.</li><li>Bedenk bij elk woord een eigen zinnetje.</li><li>Elke dag een korte ronde werkt beter dan één keer per week heel lang.</li><li>Lijkt het op een Nederlands woord? Kijk goed: soms betekent het iets anders (een valse vriend).</li></ul></div></div>`;
+};
+let WT=null;
+function wtStart(){
+  try{ ontgrendelAudio() }catch(e){}
+  const her=shuffle(wtTeHerhalen()).sort((a,b)=>wtStaat()[a.w.toLowerCase()][0]-wtStaat()[b.w.toLowerCase()][0]).slice(0,WT_MAX);
+  const nieuw=wtNieuweWoorden().slice(0,Math.max(0,Math.min(WT_NIEUW,WT_MAX-her.length)));
+  WT={rij:her.map(e=>({e,nieuw:false})).concat(nieuw.map(e=>({e,nieuw:true,intro:true}))),i:0,goed:0,fout:0,klaar:[],start:Date.now()};
+  // nieuwe woorden door de herhalingen heen, zodat je niet alleen maar nieuw krijgt
+  if(her.length&&nieuw.length){ const r=WT.rij; WT.rij=[]; const h=r.filter(x=>!x.nieuw), n=r.filter(x=>x.nieuw); while(h.length||n.length){ if(h.length) WT.rij.push(h.shift()); if(h.length) WT.rij.push(h.shift()); if(n.length) WT.rij.push(n.shift()) } }
+  if(!WT.rij.length){ melding('Er zijn nu geen woorden te oefenen.'); return }
+  go('wtKaart');
+}
+// soort vraag: nieuw of vakje 0-1 = wat betekent het; vakje 2 = kies het Engelse woord; vakje 3+ = typ het (vanaf groep 7; jonger: kiezen)
+function wtSoort(k){ const x=wtStaat()[k.e.w.toLowerCase()], v=x?x[0]:0; if(v<=1) return (S.niv>=3&&k.e.w.length<=20&&v===1&&Math.random()<.4)?'hoor':'betekenis'; if(v===2||S.niv<5) return 'kies'; return 'typ' }
+function wtAfleiders(e,veld){
+  const deel=x=>x.bet.toLowerCase().split(/,\s*|\s*\/\s*|\s*;\s*/).map(y=>y.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+  const mijn=deel(e), syn=typeof synVan==='function'?synVan(e.w):new Set();
+  const pool=wtAlle().filter(x=>x!==e&&x.w.toLowerCase()!==e.w.toLowerCase()&&!deel(x).some(y=>mijn.includes(y))&&!syn.has(x.w)&&Math.abs(x.niv-e.niv)<=3);
+  const zelfde=pool.filter(x=>x.thema===e.thema), rest=pool.filter(x=>x.thema!==e.thema);
+  const gekozen=shuffle(zelfde).slice(0,2).concat(shuffle(rest)).filter((x,i,a)=>a.findIndex(y=>y[veld]===x[veld])===i&&x[veld]!==e[veld]).slice(0,3);
+  return gekozen.map(x=>x[veld]);
+}
+const wtZin=(e,gat)=>e.zin?esc(e.zin).replace('~',gat?'<span class="gat">…</span>':`<b>${esc(e.w)}</b>`):'';
+SCHERMEN.wtKaart=function(){
+  if(!WT) return SCHERMEN.woorden();
+  const k=WT.rij[WT.i], e=k.e, n=WT.rij.length;
+  const kop=`<div class="wrap smal" id="wtScherm"><div class="top"><button class="terug" onclick="wtStoppen()">← Stoppen</button><h1>Woorden leren</h1><span class="chip">${WT.i+1} van ${n}</span></div>${balk(100*WT.i/n,'#c8651a')}<div class="kaart wtkaart">`;
+  if(k.intro) return kop+`<span class="eyebrow" style="color:#c8651a">Nieuw woord · ${esc(e.band)}</span>
+    <p class="wtwoord" lang="en">${esc(e.w)} <button type="button" class="knop zacht klein" onclick="wtSpreek()" aria-label="Luister">🔊</button></p>
+    <p class="wtbet">${e.pic?`<span aria-hidden="true">${e.pic}</span> `:''}${esc(e.bet)}</p>${e.zin?`<p class="wtzin" lang="en">${wtZin(e)}</p>`:''}
+    <p class="zacht klein">Zeg het woord hardop na. Bedenk er een eigen zinnetje bij.</p>
+    <div class="voet"><button class="knop" id="wtVerder" onclick="wtIntroKlaar()">Ik heb het bekeken</button></div></div></div>`;
+  if(!k.soort){ k.soort=wtSoort(k); k.f=k.soort==='kies'?wtAfleiders(e,'w'):wtAfleiders(e,'bet'); k.volg=shuffle([0,1,2,3].slice(0,k.f.length+1)) }
+  const opties=(goed,f,en)=>`<div class="opties">${k.volg.map((i,pos)=>{ const t=i===0?goed:f[i-1]; return `<button type="button" class="optie" onclick="wtAntwoord(${i})"><span class="l">${'ABCD'[pos]}</span><span${en?' lang="en"':''}>${esc(t)}</span></button>` }).join('')}</div>`;
+  let body='';
+  if(k.soort==='betekenis') body=`<p class="wtvraag">Wat betekent dit woord?</p><p class="wtwoord" lang="en">${esc(e.w)} <button type="button" class="knop zacht klein" onclick="wtSpreek()" aria-label="Luister">🔊</button></p>${e.zin?`<p class="wtzin" lang="en">${wtZin(e)}</p>`:''}${opties(e.bet,k.f)}`;
+  else if(k.soort==='hoor') body=`<p class="wtvraag">🎧 Luister. Wat betekent het woord dat je hoort?</p><p><button type="button" class="knop" onclick="wtSpreek()">🔊 Luister</button></p>${opties(e.bet,k.f)}`;
+  else if(k.soort==='kies') body=`<p class="wtvraag">Welk Engels woord betekent <b>${esc(e.bet)}</b>?</p>${e.zin?`<p class="wtzin" lang="en">${wtZin(e,true)}</p>`:''}${opties(e.w,k.f,true)}`;
+  else body=`<p class="wtvraag">Typ het Engelse woord voor <b>${esc(e.bet)}</b>.</p>${e.zin?`<p class="wtzin" lang="en">${wtZin(e,true)}</p>`:''}
+    <div class="reken"><input type="text" id="wtIn" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Het Engelse woord" placeholder="${esc(e.w[0])}…" onkeydown="if(event.key==='Enter'){event.preventDefault();wtTyp()}"></div>
+    <div class="voet"><button class="knop zacht" onclick="wtTyp(true)">Weet ik niet</button><button class="knop" onclick="wtTyp()">Controleer</button></div>`;
+  return kop+body+`<div id="wtFb"></div></div></div>`;
+};
+function wtSpreek(){ if(!WT) return; try{ spreek(WT.rij[WT.i].e.w) }catch(e){} }
+function wtIntroKlaar(){ const k=WT.rij[WT.i]; k.intro=false; go('wtKaart') }
+const wtNorm=x=>String(x||'').toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/^to /,'').replace(/[.!?]$/,'').trim();
+function wtTyp(weetNiet){
+  const k=WT.rij[WT.i], el=document.getElementById('wtIn'); if(!el||k.af) return;
+  const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
+  const goed=!weetNiet&&a===wtNorm(k.e.w);
+  // dyslexiemodus of één letter verschil bij een lang woord: bijna goed, telt als goed maar laat de spelling zien
+  const bijna=!goed&&!weetNiet&&a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1;
+  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:'');
+  el.disabled=true; el.classList.add(goed||bijna?'goed':'fout');
+}
+function wtAntwoord(i){
+  const k=WT.rij[WT.i]; if(k.af) return;
+  const knoppen=document.querySelectorAll('#wtScherm .optie');
+  knoppen.forEach((b,pos)=>{ b.disabled=true; if(k.volg[pos]===0) b.classList.add('goed'); else if(k.volg[pos]===i) b.classList.add('fout') });
+  wtVerwerk(i===0,'');
+}
+function wtVerwerk(goed,extra){
+  const k=WT.rij[WT.i], e=k.e, st=wtStaat(), sl=e.w.toLowerCase(), oud=st[sl]?st[sl][0]:0; k.af=true;
+  if(goed){ const v=Math.min(6,oud+(k.foutGehad?0:1)); st[sl]=[Math.max(1,v),wtDag()+WT_DAGEN[Math.max(1,v)]]; WT.goed++ }
+  else { st[sl]=[1,wtDag()]; WT.fout++; if(!k.foutGehad){ k.foutGehad=true; WT.rij.push({e,nieuw:false,foutGehad:true}) } }
+  try{ bewaar(false) }catch(x){}
+  const fb=document.getElementById('wtFb');
+  if(fb) fb.innerHTML=`<div class="fb ${goed?'goed':'fout'}">${goed?(extra||'✓ Goed!'):'✗ Nog niet.'} <span lang="en"><b>${esc(e.w)}</b></span> = ${esc(e.bet)}${e.zin?`<br><span class="klein" lang="en">${wtZin(e)}</span>`:''}${goed?'':'<br><span class="klein zacht">Dit woord komt zo nog een keer terug.</span>'}</div>
+    <div class="voet"><button class="knop" id="wtVerder" onclick="wtVolgende()">${WT.i<WT.rij.length-1?'Volgende':'Klaar'}</button></div>`;
+  try{ const v=document.getElementById('wtVerder'); if(v) v.focus() }catch(x){}
+  if(!goed) try{ spreek(e.w) }catch(x){}
+}
+function wtVolgende(){ if(!WT) return; if(WT.i<WT.rij.length-1){ WT.i++; go('wtKaart') } else wtKlaar() }
+function wtStoppen(){ WT=null; try{ bewaar() }catch(e){} go('woorden') }
+function wtKlaar(){
+  const g=WT.goed, f=WT.fout, nieuw=WT.rij.filter(x=>x.nieuw).length, min=Math.max(1,Math.round((Date.now()-WT.start)/60000));
+  try{ S.tijd=(S.tijd||0)+min*60; bewaar(); event({t:'woorden',goed:g,fout:f,nieuw,min}) }catch(e){}
+  WT=null;
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:#c8651a">Woorden leren</span><div class="cijfer vold">${g}</div><h2>${f?`${g} keer goed, ${f} keer nog niet.`:'Alles goed. Top!'}</h2>
+   <p class="zacht">${nieuw?`${nieuw} nieuwe woorden geleerd. `:''}De woorden komen terug op het moment dat je ze bijna zou vergeten.</p>
+   <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('woorden')">Naar de woordtrainer</button>${wtTeHerhalen().length||wtNieuweWoorden().length?`<button class="knop" onclick="wtStart()">Nog een ronde</button>`:''}</div></div></div>`});
+}
 
 // ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere opgaven) met rapportage =====
 // De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,

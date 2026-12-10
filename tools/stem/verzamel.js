@@ -29,6 +29,8 @@ const URL='http://127.0.0.1:8765/index.html', MAX=Number(process.env.MAX||300), 
         }
       }
     }
+    // woordtrainer: elk woord en elke voorbeeldzin (met het woord ingevuld)
+    if(typeof wtAlle==='function') wtAlle().forEach(e=>{ voeg(e.w,e.niv); if(e.zin) voeg(e.zin.replace('~',e.w),e.niv) });
     const sorteer=m=>[...m.values()].sort((a,b)=>a.niv-b.niv||a.t.localeCompare(b.t));
     return {zinnen:sorteer(zinMap),nl:sorteer(nlMap),fout};
   },{MAX,RUST});

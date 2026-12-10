@@ -37,7 +37,10 @@ CONDITIONAL_CLAUSE | would have | If I would have more time, I would learn Spani
 DE_THE | de | Ontkennen in de present simple: I / you / we / they don't + werkwoord, he / she / it doesn't + werkwoord. Na doesn't komt het werkwoord zonder -s: She doesn't l
 DE_WKW3EP | de past | Ago gebruik je met de past simple.
 DE_WKW3EP | de past | Een goede korte tekst: beantwoord wat er gevraagd wordt, schrijf in hele zinnen, gebruik signaalwoorden (and, but, because, then) en kies de goede tijd: over vr
+DE_WKW3EP | de past | Gebruik de past simple: I visited.
 DE_WKW3EP | de past | In de past simple maak je vragen met did: Did + you + see + the film? Na did komt het hele werkwoord. Een tijd zoals last Sunday mag achteraan of vooraan.
+DE_WKW3EP | de past | In het Nederlands zeg je "Ik woon hier al drie jaar". In het Engels gebruik je dan de present perfect, omdat het in het verleden begon en nu nog zo is: I have l
+DE_WKW3EP | de past | Last year is een afgelopen tijd. Dan gebruik je de past simple: visited.
 DE_WKW3EP | de past | Past continuous (was / were + -ing): iets was bezig in het verleden. Past simple: een korte actie die gebeurde. Vaak samen: I was watching TV when the phone ran
 DID_BASEFORM | likes | Ontkennen in de present simple: I / you / we / they don't + werkwoord, he / she / it doesn't + werkwoord. Na doesn't komt het werkwoord zonder -s: She doesn't l
 DID_PAST | saw | Did you saw the match?
@@ -78,6 +81,7 @@ IETS_KLEINS | uniforms | Je vriend zegt: I think school uniforms are a great ide
 IS_VBZ | is has | Bezit is has got.
 I_A | a | I a… with you. It's a great idea.
 I_IF | I | I a… with you. It's a great idea.
+KNOW_NOW | know | I am know the answer.
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je uitleg in het Nederlands, met de regel en een voorbeeld erbij. Daarna komt meteen een vergelijkbare opgave.
 MD_BASEFORM | stopped | 3If the work would stopped at six, we could have slept.
@@ -216,6 +220,7 @@ PASSWORD | password | password past hier niet. Het goede woord betekent: scherm.
 PERFECT_TENSE_SINCE | live | I live here since 2015.
 PERS_PRONOUN_AGREEMENT | is | I is nine years old.
 PERS_PRONOUN_AGREEMENT | is | They is meer dan één: are.
+PROGRESSIVE_VERBS | am knowing | Nederlanders gebruiken -ing vaak te veel. Werkwoorden die een toestand of gevoel uitdrukken (know, like, want, need, understand, believe, belong) krijgen geen -
 PRP_MD_NN | en | Bij he, she, it krijgt het werkwoord een -s: she plays. Na can en na do/does staat het hele werkwoord zonder -s: she can swim, do you like.
 PRP_PAST_PART | ever ridden | ___ you ever ridden a horse?
 PRP_THE | We a | We a… at ten o'clock.
