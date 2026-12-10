@@ -1,6 +1,7 @@
 # Engels op Niveau: Engelse zinnen opnemen met de stem Aoede (Google Chirp 3 HD).
 # Start: handmatig (Actions > Stem opnemen) of door het getal in tools/stem/start.txt te verhogen en te pushen.
 # Verzamelt alle Engelse zinnen uit de app, neemt alleen nieuwe zinnen op en zet de mp3's in stem/en/ op dezelfde tak.
+# De luistertoetsen (meerdere stemmen en accenten) komen in stem/lt/.
 # Het geheim GOOGLE_TTS_KEY (alleen voor Cloud Text-to-Speech) zet Sander zelf in de instellingen van de repo.
 name: Stem opnemen
 on:
@@ -35,6 +36,10 @@ jobs:
         run: |
           node tools/stem/maak.mjs --taal=nl ${{ (github.event.inputs.max && format('--max={0}', github.event.inputs.max)) || (hashFiles('tools/stem/proef') != '' && '--max=40') || '' }}
           node tools/stem/maak.mjs ${{ (github.event.inputs.max && format('--max={0}', github.event.inputs.max)) || (hashFiles('tools/stem/proef') != '' && '--max=40') || '' }}
+      - name: Luistertoetsen opnemen (elke spreker een eigen stem en accent)
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+        run: node tools/stem/luistertoets.mjs
       - name: Bewaren op deze tak
         run: |
           git config user.name "Op Niveau stem"

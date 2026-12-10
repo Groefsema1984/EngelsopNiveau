@@ -510,3 +510,24 @@ details.fout-open>summary::after{content:"▾";margin-left:auto;opacity:.6}
 details.fout-open[open]>summary::after{content:"▴"}
 details.fout-open .foutnr{flex:none;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--fout);color:#fff;font-size:.85rem}
 details.fout-open[open]>summary{margin-bottom:8px}
+/* ---------- luistertoetsen (luistertoets.js) ---------- */
+.ltkaart{margin-top:14px}.ltkaart.eigen{border-left:5px solid var(--knop)}
+.ltuitleg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.ltuitleg p{margin:4px 0 0}
+@media (max-width:560px){.ltuitleg{grid-template-columns:1fr}}
+.ltfragment{border-top:4px solid #1b8fb0}
+.ltkop{display:flex;gap:16px;align-items:flex-start}
+.ltbeeld{font-size:52px;line-height:1;flex:none}
+.ltsituatie{margin:6px 0 8px;font-size:18px}
+.ltsprekers{display:flex;flex-wrap:wrap;gap:6px}.ltsprekers .chip{font-weight:600;font-size:13px;padding:4px 10px}
+.ltstatus{margin:16px 0 8px;font-weight:700;min-height:1.4em}
+.ltbedien{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.ltbedien .knop.aan{border-color:var(--knop)}
+.ltvragen{padding-left:0;list-style:none;counter-reset:ltv;margin:18px 0 0}
+.ltvraag{counter-increment:ltv;padding:14px 0;border-top:1px solid var(--lijn)}
+.ltv{font:700 18px/1.4 var(--kop);margin:0 0 10px}.ltv::before{content:counter(ltv) ". "}
+.ltvraag .fb{margin-top:10px}
+.ltopen{max-width:320px}
+.ltdetails{margin:14px 0}.ltdetails summary{cursor:pointer;font-weight:700}
+.lttekst{background:var(--bg);border-radius:8px;padding:10px 14px;margin-top:8px}.lttekst p{margin:6px 0}
+.ltspreker{color:#1b8fb0}
+.lttip{margin:14px 0;border-left:5px solid #F7C948}.lttip p{margin:6px 0 0}
+.ltvoor{margin-left:8px;padding:4px 10px;min-height:0;vertical-align:middle}

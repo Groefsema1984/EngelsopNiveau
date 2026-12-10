@@ -93,6 +93,8 @@ MORFOLOGIK_RULE_EN_GB | ing-vorm | Present simple: gewoontes en feiten (every da
 MORFOLOGIK_RULE_EN_GB | readed | Kies uit: have read · have readed · read yesterday
 MORFOLOGIK_RULE_EN_GB | st | When in eternal lines to time thou grow'st:
 MORFOLOGIK_RULE_NL_NL | Als-zinnen | Als-zinnen (first en second conditional)
+MORFOLOGIK_RULE_NL_NL | Cambridge-toetsen | De toetsen zijn in de stijl van Cito en Cambridge gemaakt door Op Niveau. Het zijn geen officiële Cito- of Cambridge-toetsen. Wij rekenen met 70% goed als indic
+MORFOLOGIK_RULE_NL_NL | Cambridge-uitslag | Een indicatie: wij rekenen met 70% goed voor het ERK-niveau. Het is geen officiële Cito- of Cambridge-uitslag.
 MORFOLOGIK_RULE_NL_NL | Contact© | Engels op NiveauEén adaptieve leerlijn Engels zonder klasgrenzen, van groep 3 tot vwo-eindniveau (ERK pre-A1 tot C1).Contact© 2026 Op Niveau · Alle rechten voor
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | 3 Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
