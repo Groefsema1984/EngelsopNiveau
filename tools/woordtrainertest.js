@@ -15,11 +15,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     WT_THEMAS.forEach(t=>{ if(ids.has(t.id)) prob.push('dubbele id '+t.id); ids.add(t.id);
       if(!['A1','A2','B1','B2','C1'].includes(t.band)) prob.push(t.id+': onbekende band');
       t.w.forEach(x=>{ const d=x.split('|'); if(d.length!==3) prob.push(t.id+': '+x.slice(0,40)+' heeft geen 3 velden'); else { if(!d[2].includes('~')) prob.push(t.id+': zin zonder ~ bij '+d[0]); if(d[1]!==d[1].trim()||!d[1]) prob.push(t.id+': betekenis leeg bij '+d[0]) }
-        if(/\bhang(en|t)?\b|blijven hangen/i.test(d[1]||'')) prob.push(t.id+': het woord hangen (afspraak: onthouden) bij '+d[0]) }) });
+        if(/\bhang(en|t)?\b|blijven hangen/i.test(d[1]||'')) prob.push(t.id+': het woord hangen (afspraak: onthouden) bij '+d[0])
+        { const m=(d[2]||'').match(/~(ing|ed|ies|es)\b/); if(m&&(/e$/.test(d[0])&&/^(ing|ed)$/.test(m[1])||/y$/.test(d[0])&&m[1]==='ies')) prob.push(t.id+': '+d[0]+' + '+m[1]+' geeft een verkeerde vorm in de zin') }
+        if(/^to /.test(d[0])&&!/^~/.test(d[2]||'')) prob.push(t.id+': '+d[0]+' begint met to (dan klopt de zin niet)') }) });
     const alle=wtAlle(), band=b=>alle.filter(e=>e.band===b).length;
-    return {prob,n:alle.length,tA2:band('A1')+band('A2')};
+    return {prob,n:alle.length,tA2:band('A1')+band('A2'),b1:band('B1'),b2:band('B2')+band('C1')};
   });
   ok(!r.prob.length,'woordlijsten: alle regels compleet'+(r.prob.length?'\n   '+r.prob.slice(0,20).join('\n   '):''));
+  ok(r.b1>=150&&r.b2>=150,`woorden voor havo/vwo: B1 ${r.b1}, B2 en C1 ${r.b2}`);
   ok(r.tA2>=1300,`ruim 1.300 woorden tot en met A2 (${r.tA2}; totaal ${r.n})`);
   // afleiders: nooit een woord met dezelfde betekenis als foute keuze
   r=await p.evaluate(()=>{ const slecht=[]; const deel=x=>x.bet.toLowerCase().split(/,\s*|\s*\/\s*|\s*;\s*/).map(y=>y.replace(/\(.*?\)/g,'').trim());

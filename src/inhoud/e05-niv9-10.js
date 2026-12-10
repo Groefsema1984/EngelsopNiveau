@@ -164,7 +164,7 @@ PG({id:'W10.collocaties',niv:10,dom:'W',sub:'collocaties',naam:'Vaste combinatie
   '@My grandfather ___ up smoking ten years ago.|gave|put§Stoppen met: give up.|looked§Look up = opzoeken.',
   '@Can you look ___ my cat while I\'m on holiday?|after|for§Look for = zoeken. Zorgen voor = look after.|up§Look up = opzoeken.',
   '@I need to find ___ when the train leaves.|out|up§Find out = te weten komen.|over§Vaste combinatie: find out.',
-  '@Don\'t put ___ your homework until tomorrow.|off|on§Put on = aantrekken. Uitstellen = put off.|up§Put up = ophangen.',
+  '@Don\'t put ___ your homework until tomorrow.|off|on§Put on = aantrekken. Uitstellen = put off.|up§Put up = opzetten (een tent) of bevestigen (een plank).',
   '@She ___ down the job offer because the salary was too low.|turned|put§Afwijzen: turn down.|looked§Look down on = neerkijken op.',
   '@You shouldn\'t ___ risks when you\'re driving.|take|make§Risico\'s nemen: take risks.|do§Vaste combinatie: take risks.',
   '@We\'re ___ out of milk. Can you buy some?|running|going§Run out of = opraken.|getting§Vaste combinatie: run out of.']);

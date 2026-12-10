@@ -1,5 +1,7 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
+ADJECTIVE_IN_ATTRIBUTE | few in number | 4Critics are unconvinced by the comparison. Unlike fish, they point out, lunar resources do not replenish themselves, and the most valuable sites, such as crate
+ADJECTIVE_IN_ATTRIBUTE | few in number | In 1967, at the height of the Cold War, the United States and the Soviet Union agreed on something remarkable. The Outer Space Treaty, eventually signed by more
 ADMIT_ENJOY_VB | denied to steal | He denied to steal the money.
 ADMIT_ENJOY_VB | to meet | I look forward to meet you.
 ADMIT_ENJOY_VB | used to work | She is used to work late.
@@ -32,6 +34,8 @@ BETEKENT_HEEFT | was built | Lijdende vorm: onderwerp + be + voltooid deelwoord:
 BETEKENT_HEEFT | wordt past | Present perfect wordt past perfect.
 BE_PART_AGREEMENT_2 | eat | Have you ever eat sushi?
 COMMA_COMPOUND_SENTENCE_2 |  and | 2The good news first: the game looks fantastic. The planets are colourful and the music is exciting. The missions are varied, too: one moment you are racing thr
+COMMA_COMPOUND_SENTENCE_2 |  and | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
+COMMA_COMPOUND_SENTENCE_2 |  and | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
 COMMA_COMPOUND_SENTENCE_2 |  and | I watched "The Lost City" last weekend. In my opinion, it is one of the best adventure films of the year. The story is exciting and the actors are really funny.
 COMMA_COMPOUND_SENTENCE_2 |  and | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 CONDITIONAL_CLAUSE | will rain | If it will rain, we will stay at home.
@@ -85,11 +89,15 @@ IS_VBZ | is has | Bezit is has got.
 I_A | a | I a… with you. It's a great idea.
 I_IF | I | I a… with you. It's a great idea.
 KNOW_NOW | know | I am know the answer.
+LARGE_NUMBER_OF | a large number of | 4The strongest criticism concerns orphanages. Research by child protection organisations has shown that a large number of children in so-called orphanages in so
+LARGE_NUMBER_OF | a large number of | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je uitleg in het Nederlands, met de regel en een voorbeeld erbij. Daarna komt meteen een vergelijkbare opgave.
 MD_BASEFORM | stopped | 3If the work would stopped at six, we could have slept.
 MD_BASEFORM | swims | She can swims very well.
 MD_BASEFORM | swims | can = kan / kunnen, can't (cannot) = kan niet. Na can komt het hele werkwoord, zonder to en zonder -s: She can swim (niet: can swims, can to swim).
+MORFOLOGIK_RULE_EN_GB | Okafor | 9A door opened. A woman with a clipboard looked from one to the other. "Mr Okafor?" The young man stood up, folded his paper and put it in his pocket. At the do
+MORFOLOGIK_RULE_EN_GB | Okafor | The waiting room smelled of new carpet and old coffee. Priya had arrived forty minutes early, which had seemed sensible at home and now seemed ridiculous. She h
 MORFOLOGIK_RULE_EN_GB | Starfall | 4Overall, Starfall is a lot of fun, especially if you like space and puzzles. I give it four stars out of five.
 MORFOLOGIK_RULE_EN_GB | Starfall | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 MORFOLOGIK_RULE_EN_GB | Wonderlab | Don't miss: the Space Zone, where you can see a real rocket, and Wonderlab, our interactive gallery for children aged 7 to 14 (tickets £10). Café on the ground 
@@ -99,6 +107,8 @@ MORFOLOGIK_RULE_EN_GB | ing-vorm | Lijdende vorm: be + voltooid deelwoord (was b
 MORFOLOGIK_RULE_EN_GB | ing-vorm | Present simple: gewoontes en feiten (every day, usually, often, never): She plays tennis on Mondays. Present continuous: nu bezig of tijdelijk (now, at the mome
 MORFOLOGIK_RULE_EN_GB | readed | Kies uit: have read · have readed · read yesterday
 MORFOLOGIK_RULE_EN_GB | st | When in eternal lines to time thou grow'st:
+MORFOLOGIK_RULE_EN_GB | voluntourism | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
+MORFOLOGIK_RULE_EN_GB | voluntourism | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
 MORFOLOGIK_RULE_NL_NL | Als-zinnen | Als-zinnen (first en second conditional)
 MORFOLOGIK_RULE_NL_NL | Cambridge-toetsen | De toetsen zijn in de stijl van Cito en Cambridge gemaakt door Op Niveau. Het zijn geen officiële Cito- of Cambridge-toetsen. Wij rekenen met 70% goed als indic
 MORFOLOGIK_RULE_NL_NL | Cambridge-uitslag | Een indicatie: wij rekenen met 70% goed voor het ERK-niveau. Het is geen officiële Cito- of Cambridge-uitslag.
@@ -142,6 +152,8 @@ MORFOLOGIK_RULE_NL_NL | if-zinnen | Tik de foute vorm aan: if-zinnen, past perfe
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | jamonderzoek | Het jamonderzoek wordt herkenbaar gemaakt met voorbeelden.
+MORFOLOGIK_RULE_NL_NL | jamonderzoek | Waarom noemt de schrijver het jamonderzoek elegant (alinea 6)?
 MORFOLOGIK_RULE_NL_NL | kijken-zeggen-afdekken-schrijven-controleren | Laat lastige woorden kijken-zeggen-afdekken-schrijven-controleren.
 MORFOLOGIK_RULE_NL_NL | koorlezen | Tip: oefen de vaste zinnetjes klassikaal hardop (koorlezen) en daarna in tweetallen.
 MORFOLOGIK_RULE_NL_NL | ly | quiet + ly: quietly.
@@ -162,6 +174,7 @@ MORFOLOGIK_RULE_NL_NL | th | Luister goed naar de Engelse stem. Zeg het daarna h
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
 MORFOLOGIK_RULE_NL_NL | vijfminutenregel | Wat is het idee achter de vijfminutenregel?
 MORFOLOGIK_RULE_NL_NL | vmbo-kb | Voor vmbo-bb en vmbo-kb
+MORFOLOGIK_RULE_NL_NL | voluntourism | Wat bedoelen critici met voluntourism (alinea 2)?
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 NL_CHECKCASE_JR | Jr | Martin Luther King Jr.
@@ -217,12 +230,16 @@ NOOR_NOR | Nor | Nor shall Death brag thou wander'st in his shade,
 NOOR_NOR | nor | Begint een zin met een ontkennend of beperkend woord (Hardly, Not only, Never), dan volgt inversie: Hardly + had + we + arrived. Vergelijkende constructie: The 
 NOOR_NOR | nor | Deze zin is goed. Tip voor de foute zin: Bij neither … nor met enkelvoudige delen: was.
 NOOR_NOR | nor | Lees als een eindredacteur: let op congruentie bij lastige onderwerpen (the number of… is, data are/is, neither… nor), inversie, register en verwijswoorden.
+NOT_SURE_IT_WORKS | sure I | 1Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that c
 NOT_SURE_IT_WORKS | sure I | I see where you're coming from, but I'm not sure I agree.
+NOT_SURE_IT_WORKS | sure I | Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that ca
 PASSWORD | password | password is een ander woord. scherm = screen.
 PASSWORD | password | password past hier niet. Het goede woord betekent: scherm.
 PERFECT_TENSE_SINCE | live | I live here since 2015.
 PERS_PRONOUN_AGREEMENT | is | I is nine years old.
 PERS_PRONOUN_AGREEMENT | is | They is meer dan één: are.
+PLURAL_MODIFIER | skills | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
+PLURAL_MODIFIER | skills | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
 PROGRESSIVE_VERBS | am knowing | Nederlanders gebruiken -ing vaak te veel. Werkwoorden die een toestand of gevoel uitdrukken (know, like, want, need, understand, believe, belong) krijgen geen -
 PRP_MD_NN | en | Bij he, she, it krijgt het werkwoord een -s: she plays. Na can en na do/does staat het hele werkwoord zonder -s: she can swim, do you like.
 PRP_PAST_PART | ever ridden | ___ you ever ridden a horse?
@@ -231,18 +248,29 @@ PRP_VB | she en | Bij he, she en it komt er in de tegenwoordige tijd een -s acht
 PRP_VB | we en | Bij you, we en they gebruik je were: they were, we were.
 SINCE_FOR | since | 2I have worked in a shop since two years.
 SINGULAR_AGREEMENT_SENT_START | are | My cat are black.
+SPACE_BETWEEN_NUMBER_AND_WORD | 2Across | 2Across the room sat another candidate, a young man in a suit that was slightly too big for him. He was mouthing something to himself, and every few seconds he 
+SPACE_BETWEEN_NUMBER_AND_WORD | 2Critics | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Supporters | 2Supporters of return argue that the objects were stolen during a violent military raid, and that keeping them is a continuation of colonial injustice. They als
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Supporters | 2Supporters of the ban say pupils concentrate better in class and talk more with each other during break. "Before the ban, everybody was looking at a screen at 
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Critics | 3Critics argue that such taxes hit poorer families hardest and treat adults like children. Supporters reply that the tax hardly raised prices at all, precisely 
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Critics | 3Critics have called for an independent inquiry.
+SPACE_BETWEEN_NUMBER_AND_WORD | 3Linguists | 3Linguists, unsurprisingly, see it differently. Each language, they argue, is a unique archive. It may contain knowledge about local plants and animals that is 
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Opponents | 3Opponents raise practical concerns. Some claim that "universal museums" allow millions of visitors from around the world to see objects from many cultures side
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Ross | 3Ross describes the wild island beautifully, and Kit is a character you instantly care about. My only criticism is the ending, which feels rushed after such a s
+SPACE_BETWEEN_NUMBER_AND_WORD | 3Supporters | 3Supporters put forward several arguments. The first is a matter of principle: decisions taken today, about climate change, education or housing, will affect yo
 SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This does not mean that we should seek out boredom for its own sake. Chronic boredom, the kind experienced by people in monotonous jobs or isolated circumstanc
 SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This has both advantages and disadvantages.
 SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This matters because taste has always developed through friction: the song you hated at first and grew to love, the album a friend insisted you hear. By removi
+SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This raises a question the treaty's authors did not foresee. If no one may own the Moon, may anyone own what is taken from it? In 2015 the United States passed
+SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics are unconvinced by the comparison. Unlike fish, they point out, lunar resources do not replenish themselves, and the most valuable sites, such as crate
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Experts | 4Experts say the four-day week is not a magic solution. "It can work," says researcher Emily Morton, "but only if schools think carefully about what students do
+SPACE_BETWEEN_NUMBER_AND_WORD | 4Opponents | 4Opponents are not persuaded. Sixteen-year-olds, they argue, are not mature enough to make serious political decisions and may be easily influenced by parents, 
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Yours | 4Yours faithfully, Dr Helen Marsh, Professor of Media Studies
+SPACE_BETWEEN_NUMBER_AND_WORD | 5Attempts | 5Attempts to agree on common rules have produced mixed results. The Artemis Accords, a set of principles drawn up by the United States in 2020, have been signed
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Questions | 5Questions? Reply to this message or ask Jamie at the reception.
+SPACE_BETWEEN_NUMBER_AND_WORD | 5Sceptics | 5Sceptics are not yet convinced. The companies in the trial chose to take part, they argue, so they were probably the kind of organisations where a shorter week
+SPACE_BETWEEN_NUMBER_AND_WORD | 5This | 5This does not mean that "choice overload" is a myth. What it suggests, rather, is that the effect depends heavily on circumstances. People seem most likely to 
+SPACE_BETWEEN_NUMBER_AND_WORD | 5This | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
 STAM_ZONDER_IK | Na help | Na help (werkwoord) gebruik je me.
 STAM_ZONDER_IK | als delete | Welk woord betekent ongeveer hetzelfde als delete?
 STAM_ZONDER_IK | als relax | Welk woord betekent ongeveer hetzelfde als relax?

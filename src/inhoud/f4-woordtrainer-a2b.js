@@ -74,7 +74,7 @@ WT_THEMAS.push(
  'marry|trouwen met|She wants to ~ him.','measure|meten|~ the table.','mix|mengen|~ the flour and the eggs.','own|bezitten|Do you ~ a car?',
  'paint|verven, schilderen|Let\'s ~ the wall blue.','pour|gieten, schenken|~ the milk into the bowl.','pretend|doen alsof|He ~ed to be ill.','print|printen|Can you ~ this for me?',
  'realise|beseffen|I didn\'t ~ it was so late.','reduce|verminderen|~ your screen time.','remove|verwijderen, weghalen|~ your shoes, please.','ride|rijden (fiets, paard)|Can you ~ a horse?',
- 'shake|schudden|~ the bottle.','shine|schijnen|The sun is ~ing.','smile|glimlachen|~ for the photo!','thank|bedanken|I want to ~ you.',
+ 'shake|schudden|~ the bottle.','shine|schijnen|The sun will ~ all day tomorrow.','smile|glimlachen|~ for the photo!','thank|bedanken|I want to ~ you.',
  'translate|vertalen|Can you ~ this sentence?','trust|vertrouwen|I ~ you.','vote|stemmen (verkiezing)|Who did you ~ for?','warn|waarschuwen|I ~ed you!',
  'waste|verspillen|Don\'t ~ water.','weigh|wegen|How much do you ~?','whisper|fluisteren|Don\'t ~ in class.','wish|wensen|I ~ I could fly.',
  'wonder|zich afvragen|I ~ where she is.','wrap|inpakken (cadeau)|Let\'s ~ the presents.','attack|aanvallen|The dog ~ed the cat.','celebrate|vieren|Let\'s ~ your birthday!']},

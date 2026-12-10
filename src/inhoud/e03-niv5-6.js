@@ -215,7 +215,7 @@ TEKSTE(6,{titel:'Welcome to the Science Museum',tekst:['Opening hours: daily 10.
   ['letterlijk','Wat kost een gewone toegang?','niets, het is gratis','£12','£10','£1'],
   ['afleiden','Een gezin met een kind van 9 wil naar Wonderlab. Wat moeten ze doen?','een kaartje kopen voor Wonderlab','niets betalen, het is gratis','eerst naar het café','een kluisje huren'],
   ['kritisch','Waar zou je deze tekst vinden?','op de website of in een folder van het museum','in een sprookjesboek','in een krant bij het sportnieuws','in een kookboek'],
-  ['afleiden','Je wilt niet de hele dag met je jas lopen. Wat kun je doen?','voor £1 een kluisje huren','hem in het café ophangen','niets, jassen mogen niet mee','hem in de Space Zone leggen']]});
+  ['afleiden','Je wilt niet de hele dag met je jas lopen. Wat kun je doen?','voor £1 een kluisje huren','hem in het café over een stoel leggen','niets, jassen mogen niet mee','hem in de Space Zone leggen']]});
 TEKSTE(6,{titel:'A blog: my first week at secondary school',tekst:['Hi everyone! Last week I started at Oakfield Secondary School. I was really nervous on my first day, because I didn\'t know anybody. The building is huge and I got lost three times!','But the teachers were very kind. On Wednesday I joined the drama club and I made two new friends, Priya and Josh. Now I\'m not nervous any more. I\'m actually looking forward to next week!'],vragen:[
   ['letterlijk','Waarom was de schrijver zenuwachtig op de eerste dag?','Hij kende nog niemand.','Hij was te laat.','Hij had zijn huiswerk niet af.','De leraren waren streng.'],
   ['afleiden','Waarom verdwaalde de schrijver drie keer?','Het gebouw is erg groot.','Hij had geen rooster.','Hij was moe.','Zijn vrienden stuurden hem de verkeerde kant op.'],

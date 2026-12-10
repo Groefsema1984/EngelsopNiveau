@@ -19,7 +19,7 @@ const THUISTIP = {
   context:['Vraag bij een onbekend woord eerst: wat zou het betekenen, als je naar de rest van de zin kijkt?',''],
   relaties:['Zoek samen andere woorden voor good of nice: great, lovely, brilliant…',''],
   collocaties:['Let samen op vaste combinaties in series: make a mistake, take a photo, have breakfast.',''],
-  valkuilen:['Maak samen een lijstje "valse vrienden" (brave = dapper, also = ook) en hang het op de koelkast.',''],
+  valkuilen:['Maak samen een lijstje "valse vrienden" (brave = dapper, also = ook) en plak het op de koelkast.',''],
   werkwoorden:['Vraag: gebeurt het nu, gebeurt het vaak, of is het al gebeurd? Dat bepaalt de vorm.','Laat je kind vertellen wat het gisteren deed, in het Engels (past simple).'],
   zinsbouw:['Laat je kind een vraag stellen in het Engels aan tafel: Do you like…? Can you…?',''],
   woordsoorten:['Speel "I spy" met a en an: I spy an apple, a cup…',''],
