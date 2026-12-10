@@ -106,6 +106,9 @@ MD_BASEFORM | swims | She can swims very well.
 MD_BASEFORM | swims | can = kan / kunnen, can't (cannot) = kan niet. Na can komt het hele werkwoord, zonder to en zonder -s: She can swim (niet: can swims, can to swim).
 MORFOLOGIK_RULE_EN_GB | Okafor | 9A door opened. A woman with a clipboard looked from one to the other. "Mr Okafor?" The young man stood up, folded his paper and put it in his pocket. At the do
 MORFOLOGIK_RULE_EN_GB | Okafor | The waiting room smelled of new carpet and old coffee. Priya had arrived forty minutes early, which had seemed sensible at home and now seemed ridiculous. She h
+MORFOLOGIK_RULE_EN_GB | Seaview | 1Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.
+MORFOLOGIK_RULE_EN_GB | Seaview | Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.,We have jo
+MORFOLOGIK_RULE_EN_GB | Seaview | Summer jobs at Seaview Holiday Park
 MORFOLOGIK_RULE_EN_GB | Starfall | 4Overall, Starfall is a lot of fun, especially if you like space and puzzles. I give it four stars out of five.
 MORFOLOGIK_RULE_EN_GB | Starfall | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 MORFOLOGIK_RULE_EN_GB | Wonderlab | Don't miss: the Space Zone, where you can see a real rocket, and Wonderlab, our interactive gallery for children aged 7 to 14 (tickets £10). Café on the ground 
@@ -249,6 +252,7 @@ NOT_SURE_IT_WORKS | sure I | 1Last September, on my sixteenth birthday, I did so
 NOT_SURE_IT_WORKS | sure I | I see where you're coming from, but I'm not sure I agree.
 NOT_SURE_IT_WORKS | sure I | Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that ca
 OBJECTIVE_CASE | over I | Die vertelt over he en she, niet over I.
+OM | om | Rooms zijn hier kamers om te slapen. Daarom staat erachter: find a place to stay.
 PASSWORD | password | password is een ander woord. scherm = screen.
 PASSWORD | password | password past hier niet. Het goede woord betekent: scherm.
 PERFECT_TENSE_SINCE | live | I live here since 2015.
@@ -262,6 +266,8 @@ PRP_PAST_PART | ever ridden | ___ you ever ridden a horse?
 PRP_THE | We a | We a… at ten o'clock.
 PRP_VB | she en | Bij he, she en it komt er in de tegenwoordige tijd een -s achter het werkwoord: she likes, he has, it goes.
 PRP_VB | we en | Bij you, we en they gebruik je were: they were, we were.
+SEND_AN_EMAIL | Send an email to | 5Interested? Send an email to jobs@seaviewpark.example with a short message about yourself. Tell us which job you want and when you can start. Please do not pho
+SEND_AN_EMAIL | Send an email to | Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.,We have jo
 SINCE_FOR | since | 2I have worked in a shop since two years.
 SINGULAR_AGREEMENT_SENT_START | are | My cat are black.
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Across | 2Across the room sat another candidate, a young man in a suit that was slightly too big for him. He was mouthing something to himself, and every few seconds he 

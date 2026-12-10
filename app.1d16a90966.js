@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'eedb207374';
+const BOUW = '1d16a90966';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -5157,6 +5157,196 @@ const KIJKTOETSEN = [
 ]}
 ];
 
+// ===== Examenwoordenschat havo/vwo: woorden uit de eigen examenteksten (voorstel verbeterslag, akkoord Sander 10-12-2026) =====
+// Per examentekst één woordenthema. tekst = de titel van de examentekst (zie f7-examenteksten.js).
+// Na het lezen van zo'n tekst in de Examentraining zet examen.js tot 10 woorden uit dit thema vooraan in Woorden leren.
+// Regel: 'woord|betekenis|zin met ~'. De zinnen sluiten aan bij het onderwerp van de tekst, maar zijn eigen zinnen.
+WT_THEMAS.push(
+{id:"ex-slaap",niv:10,band:"B1",naam:"Examenwoorden: slaap van tieners",tekst:"Why teenagers can't get up in the morning",w:[
+ "biological|biologisch|There is a ~ reason why teenagers stay up late.","hormone|hormoon|Melatonin is a ~ that makes you sleepy.","melatonin|melatonine (slaaphormoon)|Your brain makes ~ when it gets dark.",
+ "puberty|puberteit|During ~, your body clock moves later.","internal|inwendig, intern|Everyone has an ~ clock.","body clock|biologische klok|Your ~ tells you when it is time to sleep.",
+ "irritable|prikkelbaar|After a short night, many students are ~.","daylight|daglicht|~ in the morning helps you to wake up.","equivalent|gelijke, equivalent|For a teenager, seven o'clock is the ~ of five o'clock for an adult.",
+ "experiment|experimenteren, iets uitproberen|Some schools ~ with later start times.","routine|vaste gewoonte, routine|A fixed bedtime ~ helps you to sleep.",
+ "roughly|ongeveer|Teenagers need ~ nine hours of sleep.","particularly|vooral, in het bijzonder|Screens are ~ bad just before bed.","convinced|overtuigd|The head teacher was ~ that a later start would help.",
+ "childhood|jeugd, kindertijd|In early ~, most people wake up very early.","cycle|cyclus, kringloop|The sleep ~ changes as you grow older.",
+ "district|district, gebied|Some school ~s in the United States changed their hours.","duvet|dekbed|It is hard to leave your warm ~ on a dark morning.",
+ "sleepy|slaperig|Many pupils feel ~ in the first lesson.","painful|pijnlijk|Getting up at seven can be ~ for a teenager."]},
+{id:"ex-smartphone",niv:10,band:"B1",naam:"Examenwoorden: een jaar zonder smartphone",tekst:"My year without a smartphone",w:[
+ "notification|melding (op je telefoon)|I turned off every ~ on my phone.","scroll|scrollen|I used to ~ through videos for hours.","glowing|oplichtend, gloeiend|The ~ screen kept me awake at night.",
+ "secretly|stiekem, in het geheim|Sometimes I ~ checked my sister's phone.","challenge|uitdaging|Living without a smartphone was a real ~.",
+ "honestly|eerlijk gezegd|~, the first week was terrible.","purpose|doel|What was the ~ of all that scrolling?","previous|vorig, eerder|In the ~ year I had spent hours online.","afterwards|daarna, achteraf|~, I was glad I had tried it.","differently|anders, op een andere manier|I started to see my friends ~."]},
+{id:"ex-vrijwilliger",niv:10,band:"B1",naam:"Examenwoorden: vrijwilligerswerk in het buitenland",tekst:"Volunteering abroad: help or holiday?",w:["orphanage|weeshuis|Many tourists visit an ~ for just one week.","donate|doneren, schenken|You could also ~ money to a local organisation.",
+ "critic|criticus, iemand die kritiek heeft|~s say the trips mainly help the visitors.","critical|kritisch|Be ~ when you choose a project.","accuse|beschuldigen|Some agencies are ~d of making money from poverty.","emotional|emotioneel|Saying goodbye again and again is ~ for young children.","sensitive|gevoelig|This is a ~ topic for many charities.",
+ "protection|bescherming|Children need ~ from strangers.","trained|opgeleid, geschoold|Local ~ workers can often do the job better.","uncomfortable|ongemakkelijk|The question made the visitors feel ~.",
+ "repeatedly|herhaaldelijk, steeds weer|The same wall was ~ painted by new groups.","rebuild|herbouwen, opnieuw bouwen|Volunteers had to ~ the same wall again.","suffer|lijden|In the end, the children ~ the most.",
+ "method|methode, werkwijze|Is this the best ~ to help?","clinic|kliniek|Some students work in a ~ without any training.","foreigner|buitenlander|To the children, every ~ is a new face."]},
+{id:"ex-sollicitatie",niv:10,band:"B1",naam:"Examenwoorden: je eerste sollicitatiegesprek",tekst:"How to survive your first job interview",w:[
+ "interviewer|degene die het gesprek voert|Look the ~ in the eye.","impression|indruk|You only get one chance to make a good first ~.",
+ "nerve-racking|zenuwslopend|Your first interview can be ~.","specific|specifiek, precies|Give a ~ example of what you did.","strength|sterk punt|Name one of your ~s.",
+ "genuinely|oprecht, echt|Show that you are ~ interested.","politely|beleefd|Answer every question ~.","willing|bereid|Say that you are ~ to learn.","regular|regelmatig, vast|Do you have a ~ hobby?","captain|aanvoerder|Being ~ of a hockey team shows that you can lead.",
+ "discourage|ontmoedigen|Do not let one bad interview ~ you.","event|evenement|Tell them about an ~ you helped to organise.","feedback|feedback, terugkoppeling|Ask for ~ if you did not get the job."]},
+{id:"ex-werkweek",niv:11,band:"B2",naam:"Examenwoorden: minder werken, meer bereiken?",tekst:"Working less, achieving more?",w:[
+ "trial|proef, test|The four-day week ~ lasted six months.","scheme|regeling, plan|Sixty companies joined the ~.",
+ "revenue|omzet, inkomsten|Company ~ stayed roughly the same.","sceptic|scepticus, twijfelaar|~s say the results are too good to be true.","monitor|in de gaten houden, volgen|The researchers ~ed how people worked.",
+ "interruption|onderbreking|Fewer ~s meant that more work got done.","busywork|bezigheidswerk, zinloos werk|Much office time is spent on ~.","intense|intens, zwaar|A shorter week can feel more ~.",
+ "squeeze|(in)proppen, persen|Some workers had to ~ five days of work into four.","working conditions|arbeidsomstandigheden|~ improved for many staff.","novelty|nieuwigheid|Was it just the ~ that made people happy?","target|doel, streefcijfer|Teams still had to reach their ~s.","barely|nauwelijks|Output ~ changed.",
+ "on average|gemiddeld|~, people slept longer.","closely|nauwkeurig, op de voet|The results were ~ watched.","participate|deelnemen|Not every company wanted to ~.",
+ "scarce|schaars|Good staff are ~ in some sectors.",
+ "elsewhere|elders, ergens anders|Would it work ~?","pressure|druk|Some felt more ~ to finish on time.","production|productie|In ~ jobs, a shorter week is harder to organise."]},
+{id:"ex-stemmen",niv:11,band:"B2",naam:"Examenwoorden: stemmen vanaf zestien?",tekst:"Old enough to vote?",w:[
+ "voter|kiezer|Young ~s often stay at home.","turnout|opkomst (bij verkiezingen)|~ among first-time voters is low.",
+ "opponent|tegenstander|~s say sixteen is too young.","mature|volwassen, rijp|Are sixteen-year-olds ~ enough to vote?","principle|principe, beginsel|In ~, everyone who pays taxes should have a vote.","burden|last|Young people will carry the ~ of decisions made today.","parliament|parlement|The ~ voted to lower the age.","lower|verlagen|Austria decided to ~ the voting age to sixteen in 2007.",
+ "extend|uitbreiden|Should we ~ the right to vote to sixteen-year-olds?","theoretical|theoretisch|Most of the arguments are ~.","practical|praktisch|There are also ~ objections.",
+ "proof|bewijs|There is little ~ that they vote differently.","earnings|verdiensten, inkomsten|Teenagers pay tax on their ~.","licence|vergunning, rijbewijs|You need a ~ to drive a car.",
+ "settle|beslechten, beslissen|The debate is far from ~d.","movement|beweging|A youth ~ campaigned for the change.","purely|puur, alleen maar|The decision was not ~ political.",
+ "political|politiek|Young people are more ~ than many adults think.","extreme|extreem|Some fear that teenagers will vote for ~ parties.","treat|behandelen|The law should ~ all adults equally."]},
+{id:"ex-wolf",niv:11,band:"B2",naam:"Examenwoorden: de wolf is terug",tekst:"The wolf is back",w:[
+ "predator|roofdier|The wolf is a top ~.","ecosystem|ecosysteem|Wolves help to keep the ~ healthy.","ecologist|ecoloog|~s are happy with the return of the wolf.",
+ "densely|dicht (op elkaar)|The Netherlands is a ~ populated country.","flock|kudde (schapen)|A wolf killed half a ~ of sheep.","graze|grazen|Sheep ~ on the dykes.","compensation|schadevergoeding|Farmers receive ~ for every sheep they lose.","subsidy|subsidie|There is a ~ for wolf-proof fences.",
+ "protected|beschermd|The wolf is a ~ species in Europe.","status|status|Some politicians want to lower its protected ~.",
+ "deliberately|opzettelijk, met opzet|Nobody ~ brought the wolves back.","spot|zien, ontdekken|A walker ~ted a wolf near the forest.","wander|zwerven, rondtrekken|Young wolves ~ for hundreds of kilometres.",
+ "villain|schurk, boef|In fairy tales the wolf is always the ~.","fairy tale|sprookje|Think of the wolf in the ~ of Little Red Riding Hood.","behaviour|gedrag|Some wolves show unusual ~ near houses.",
+ "enthusiasm|enthousiasme|Nature lovers greeted the wolf with ~.","emerge|opduiken, tevoorschijn komen|Wolves sometimes ~ from the forest at night.","strictly|strikt, streng|Shooting wolves is ~ forbidden.",
+ "permanently|blijvend, voorgoed|Some wolves now live ~ on the Veluwe.","suspect|vermoeden|Experts ~ that more wolves will follow.","shock|schok|The attack came as a ~ to the village.",
+ "individual|individu, enkeling|One ~ wolf can cause a lot of damage.","require|vereisen, nodig hebben|Living with wolves will ~ changes.","adjustment|aanpassing|Farmers have to make ~s.",
+ "alongside|naast, samen met|Can people live ~ wolves?","raise|oproepen (een vraag)|The return of the wolf ~s difficult questions."]},
+{id:"ex-recycling",niv:11,band:"B2",naam:"Examenwoorden: recycling",tekst:"Recycling: a comforting story?",w:["downcycling|downcycling (laagwaardig hergebruik)|Turning bottles into fleece is called ~.","deposit|statiegeld|There is a ~ on small bottles.",
+ "reusable|herbruikbaar|Take a ~ bag to the shop.","reuse|hergebruiken|It is better to ~ a jar than to recycle it.","rinse|(om)spoelen|You do not have to ~ every yoghurt pot.",
+ "flatten|plat maken|~ your boxes before you throw them away.","cardboard|karton|~ is easy to recycle.","layer|laag|Crisp packets have several ~s of different materials.",
+ "separate|scheiden|We ~ our waste at home.","household|huishouden|The average ~ throws away a lot of plastic.","estimate|schatten|Experts ~ that much plastic is burned.",
+ "export|exporteren, uitvoeren|Some waste is ~ed to other countries.","virtuous|deugdzaam|Recycling makes us feel ~.","justified|terecht, gerechtvaardigd|Is that good feeling ~?",
+ "generate|opwekken|Burning waste can ~ electricity.","complicated|ingewikkeld|Recycling is more ~ than it looks.",
+ "rarely|zelden|Plastic is ~ recycled more than once.","process|proces|The ~ uses a lot of energy.","confidence|vertrouwen|Our ~ in recycling may be too high.",
+ "effective|doeltreffend|Refusing plastic is more ~ than recycling it.","comforting|geruststellend|Recycling is a ~ story."]},
+{id:"ex-interview",niv:11,band:"B2",naam:"Examenwoorden: The Interview (verhaal)",tekst:"The Interview",w:[
+ "glance|een snelle blik werpen|She ~d at the clock.","startled|geschrokken|He looked up, ~.","fold|vouwen|She ~ed her hands in her lap.",
+ "clipboard|klembord|The woman held a ~ and a pen.","candidate|kandidaat|The next ~ was called in.","perfectionism|perfectionisme|'My weakness is ~,' she said.",
+ "ridiculous|belachelijk|The answer sounded ~.","sensible|verstandig|She was wearing ~ shoes.","recognise|herkennen|Did she ~ him?",
+ "underneath|onder, eronder|Her name was written ~ the photo.","capital letter|hoofdletter|Write your name in ~s."]},
+{id:"ex-keuze",niv:12,band:"C1",naam:"Examenwoorden: te veel keuze",tekst:"Too much of a good thing",w:[
+ "overload|overdaad, overbelasting|Choice ~ can make shoppers unhappy.","paralysis|verlamming|Too many options can lead to decision ~.","overwhelm|overweldigen|Twenty-four jams can ~ the average shopper.",
+ "shopper|winkelende klant|Fewer ~s bought jam at the large display.","display|uitstalling|The large ~ attracted more people.","attract|aantrekken|Big displays ~ attention.",
+ "psychologist|psycholoog|Two ~s set up a famous experiment with jam.","findings|bevindingen, resultaten|The ~ have been quoted thousands of times.","cite|aanhalen, citeren|The study is often ~d.",
+ "confirm|bevestigen|Later studies did not always ~ the results.","murky|troebel, onduidelijk|The evidence is more ~ than it seems.","considerably|aanzienlijk|The results differed ~.","preference|voorkeur|If you know your ~s, choosing is easy.","intuitive|intuïtief|The idea feels ~.",
+ "temptation|verleiding|Resist the ~ to keep looking.","suspicion|vermoeden, argwaan|I have a ~ that more is not always better.","upmarket|chic, duur|The experiment took place in an ~ supermarket.",
+ "variety|soort, variëteit|Each ~ of jam had a different flavour.","consumer|consument|~s like to have a choice.","endless|eindeloos|We spend ~ evenings choosing a film.",
+ "streaming service|streamingdienst|You can spend longer choosing on a ~ than watching.","striking|opvallend, treffend|The result was ~.","wisdom|wijsheid|Popular ~ says that more choice is better.",
+ "settle for|genoegen nemen met|In the end we ~ something less good.","alternative|alternatief|Every ~ you reject feels like a loss.","elegant|elegant, verfijnd|It was an ~ experiment.",
+ "haunt|achtervolgen, kwellen|The fear of a better choice can ~ you.","analysis|analyse|A later ~ looked at many studies at once.","range|reeks, assortiment|The shop had a wide ~ of jams.",
+ "unlikely|onwaarschijnlijk|It is ~ that one study tells the whole story."]},
+{id:"ex-maan",niv:12,band:"C1",naam:"Examenwoorden: van wie is de maan?",tekst:"Who owns the Moon?",w:[
+ "treaty|verdrag|The Outer Space ~ was signed in 1967.","territory|grondgebied|No country can claim the Moon as its ~.","celestial|hemel-|The Moon is a ~ body.",
+ "lunar|maan-|A ~ base may be built within a few decades.","exploitation|exploitatie, uitbuiting|The ~ of the Moon is a pressing question.","extract|winnen, onttrekken|Companies want to ~ water from the Moon.",
+ "extraction|winning (van grondstoffen)|Mining and ~ could damage the surface.","replenish|aanvullen|Once it is used, the ice cannot be ~ed.",
+ "crater|krater|Ice is found in deep ~s near the poles.","pole|pool|There is ice near the Moon's south ~.","superpower|grootmacht|Two ~s raced to the Moon in the 1960s.",
+ "rival|rivaal, concurrent|Each ~ wanted to be first.","declare|verklaren|No nation may ~ the Moon its own.","formally|officieel, formeel|The treaty was ~ signed by more than a hundred countries.",
+ "govern|besturen, regelen|Which rules ~ the Moon?","mankind|de mensheid|The Moon belongs to all ~.","foresee|voorzien, verwachten|Nobody could ~ private space companies in 1967.",
+ "brink|rand (van iets nieuws)|We may be on the ~ of a new space race.","remarkable|opmerkelijk|It is ~ that the treaty still works.","straightforward|eenvoudig, rechttoe rechtaan|The answer is not ~.",
+ "unconvinced|niet overtuigd|Many experts remain ~.","untouched|onaangeroerd|Should parts of the Moon stay ~?","regardless|ongeacht|~ of who gets there first, the rules apply.","optimism|optimisme|There is great ~ about mining on the Moon.","whoever|wie (dan) ook|~ gets there first may set the rules.",
+ "nuclear|kern-, nucleair|The treaty bans ~ weapons in space.","increasingly|steeds meer|Space is getting ~ crowded."]},
+{id:"ex-taal",niv:12,band:"C1",naam:"Examenwoorden: als een taal sterft",tekst:"When a language dies",w:[
+ "linguist|taalkundige|~s think many languages may disappear this century.","vanish|verdwijnen|A language can ~ within one generation.","fluent|vloeiend|Her grandmother was ~ in the old language.",
+ "native speaker|moedertaalspreker|When the last ~ dies, the language is gone.","revive|nieuw leven inblazen|Hebrew was ~d as a spoken language.","revival|herleving|Welsh is enjoying a ~.",
+ "suppress|onderdrukken|Some governments ~ed minority languages.","abandon|opgeven, achterlaten|Families ~ed their language to get ahead.","punish|straffen|Children were ~ed for speaking it at school.",
+ "voluntarily|vrijwillig|Some people switch languages ~.","archive|archief|Recordings are kept in an ~.","record|opnemen, vastleggen|Linguists ~ the words of the last speakers.","compass|kompas|Some languages use ~ directions instead of left and right.","tragedy|tragedie|Is the loss of a language a ~?",
+ "unsurprisingly|zoals te verwachten was|~, young people prefer the language of the internet.","cautious|voorzichtig|Linguists are ~ about such numbers.","restore|herstellen|It is hard to ~ a language with no speakers.","grounds|gronden, redenen|On what ~ should we save a language?","enthusiast|liefhebber|Language ~s run online courses.",
+ "religious|religieus, godsdienstig|Latin survived for ~ purposes.","primary|voornaamste, eerste|English is now his ~ language.",
+ "generation|generatie|Each ~ speaks the language a little less."]},
+{id:"ex-ozymandias",niv:12,band:"C1",naam:"Examenwoorden: Ozymandias (gedicht)",tekst:"Ozymandias (Percy Bysshe Shelley, 1818)",w:[
+ "antique|uit de oudheid, oeroud|The traveller came from an ~ land.","trunkless|zonder romp|Only two ~ legs of stone remain.","visage|gelaat|A broken ~ lies in the sand.",
+ "shatter|verbrijzelen|The statue's face was ~ed.","frown|frons|His ~ shows that he was angry.","sneer|spottende grijns|The ~ on the face shows his pride.",
+ "sculptor|beeldhouwer|The ~ understood the king well.","pedestal|voetstuk|Words are written on the ~.","mock|bespotten|The sculptor ~ed the king's pride.",
+ "despair|wanhoop|The king wanted other rulers to feel ~.","decay|verval|Nothing remains beside the ~.","colossal|kolossaal, reusachtig|Only a ~ wreck is left.",
+ "boundless|grenzeloos|The ~ desert stretches far away.","lifeless|levenloos|The ~ stone still shows his face.","wrinkled|gerimpeld|His ~ lip shows cold command.",
+ "command|gezag, bevel|The king was used to ~.","passion|hartstocht, passie|The sculptor read those ~s well."]},
+{id:"ex-productiviteit",niv:12,band:"C1",naam:"Examenwoorden: de cultus van productiviteit",tekst:"The cult of productivity",w:[
+ "productivity|productiviteit|~ apps promise to make you more efficient.","productive|productief|Do you feel guilty when you are not ~?","optimise|optimaliseren|We try to ~ every hour of the day.",
+ "relentless|meedogenloos, onophoudelijk|The ~ chase for efficiency makes us tired.","pursuit|het najagen, het streven naar|The ~ of perfection never ends.","idleness|ledigheid, nietsdoen|~ was once seen as a sin.",
+ "guru|goeroe|Productivity ~s sell books about getting up at five.","mindset|mentaliteit, denkwijze|A growth ~ is the new buzzword.","journaling|een dagboek bijhouden|Morning ~ is meant to clear your mind.",
+ "meditate|mediteren|Even when we ~, we count our minutes.","track|bijhouden, registreren|Many people ~ their steps every day.",
+ "output|productie, opbrengst|Our worth seems to be measured by our ~.","obligation|verplichting|Free time has become an ~.","shameful|beschamend|Doing nothing feels almost ~.",
+ "beneficial|gunstig, heilzaam|Boredom can be ~ for creativity.","reclaim|terugwinnen, terugeisen|It is time to ~ our free afternoons.","intensify|versterken, verhevigen|Social media can ~ the pressure.",
+ "distorted|vertekend, verwrongen|We have a ~ view of time.","nagging|knagend, zeurend|There is a ~ feeling that you should be working.","improvement|verbetering|Self-~ has become a huge industry.",
+ "economist|econoom|The ~ John Maynard Keynes predicted a fifteen-hour working week.","desire|verlangen|The ~ to be useful is very human.","reward|beloning|Rest is not a ~ for hard work.",
+ "entitled|gerechtigd, recht hebbend (op)|You are ~ to a lazy afternoon.","standard|maatstaf, norm|By whose ~s are we judging ourselves?","dramatically|enorm, drastisch|Working hours have not fallen ~.",
+ "radical|radicaal|Doing nothing has become a ~ act.","ambition|ambitie, eerzucht|There is nothing wrong with ~.","faintly|vaag, enigszins|Doing nothing now feels ~ shameful."]}
+);
+
+// ===== Examentraining vmbo basis en kader (niveau 9, A2) =====
+// Korte, praktische teksten zoals op het centraal examen Engels in het vmbo: een advertentie, een e-mail, een krantenbericht en een recensie.
+// Eigen teksten in dezelfde stijl (oude examens zelf mogen we niet overnemen). Vragen in het Nederlands, elke foute keuze met uitleg (§).
+// Per tekst ook een woordenlijst (examenwoorden), die na het lezen vooraan in Woorden leren komt.
+TEKSTE(9,{titel:'Summer jobs at Seaview Holiday Park',examen:true,bron:'Eigen tekst (advertentie).',tekst:[
+ 'Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.',
+ 'We have jobs in three areas. In the café, you make drinks and serve food. In the kids\' club, you help with games and crafts for children aged 4 to 10. At reception, you welcome guests and answer the phone. For reception, you must speak English well and one other language, for example Dutch or German.',
+ 'You work five days a week, from 9 am to 5 pm or from 2 pm to 10 pm. You get £9.50 an hour and a free lunch every working day. Staff who stay for the whole summer get a free weekend for two in September.',
+ 'We do not offer rooms for staff, so you need to find a place to stay near the park. Buses to the park are free for staff.',
+ 'Interested? Send an email to jobs@seaviewpark.example with a short message about yourself. Tell us which job you want and when you can start. Please do not phone us about the jobs. We will answer every email within one week.'],vragen:[
+ ['letterlijk','Wat moet je kunnen als je bij de receptie wilt werken?','Goed Engels spreken en nog een andere taal.','Spelletjes doen met kinderen van 4 tot 10 jaar.§Dat hoort bij de kids\' club, niet bij de receptie.','Drankjes maken en eten serveren.§Dat doe je in het café.','Autorijden, want er rijden geen bussen naar het park.§Er rijden wel bussen, en die zijn gratis voor personeel.'],
+ ['letterlijk','Wat krijg je als je de hele zomer blijft?','Een gratis weekend voor twee personen in september.','Een gratis kamer in het park.§Het park biedt geen kamers aan personeel aan.','Een gratis lunch.§Die krijg je elke werkdag, ook als je niet de hele zomer blijft.','Een hoger loon per uur.§Daar staat niets over. Wie de hele zomer blijft, krijgt een gratis weekend.'],
+ ['afleiden','Wat betekent [[We do not offer rooms for staff]] in alinea 4?','Je moet zelf een slaapplek zoeken.','Personeel mag niet in de kamers van gasten komen.§Het gaat om een kamer om in te wonen, niet om de kamers van gasten.','Er is geen pauzeruimte voor personeel.§Rooms zijn hier kamers om te slapen. Daarom staat erachter: find a place to stay.','Alle kamers in het park zijn al vol.§Dat staat er niet. Het park biedt personeel gewoon geen kamer aan.'],
+ ['letterlijk','Hoe moet je reageren op de advertentie?','Met een e-mail over jezelf en de baan die je wilt.','Door het park te bellen.§Er staat juist: Please do not phone us.','Door langs te gaan bij de receptie.§Dat vraagt de advertentie niet. Je stuurt een e-mail.','Door een formulier op de website in te vullen.§Er staat geen formulier in de tekst, alleen een e-mailadres.'],
+ ['kritisch','Voor wie is deze advertentie bedoeld?','Voor jongeren vanaf 16 die in de zomer willen werken.','Voor gezinnen die een vakantie in Cornwall zoeken.§De tekst zoekt personeel, geen gasten.','Voor kinderen van 4 tot 10 jaar.§Zij gaan naar de kids\' club. De advertentie zoekt mensen die daar helpen.','Voor mensen die een vaste baan voor het hele jaar zoeken.§Het werk duurt van 1 juli tot 31 augustus.']]});
+
+TEKSTE(9,{titel:'Hi from Manchester!',examen:true,bron:'Eigen tekst (e-mail).',tekst:[
+ 'Hi Noor, thanks for your email! I\'m so happy that you can come to Manchester in the spring holiday. My mum says you can stay in our spare room. It\'s small, but it has a desk and a big window.',
+ 'You asked what we can do. On Saturday there is a football match at the stadium. My dad has three tickets, so my mum will stay at home. On Sunday we can go to the science museum. It\'s free, and there is a room where you can try experiments yourself.',
+ 'On Monday I have to go to school, I\'m afraid. Our holiday starts one week later than yours. But you can come with me! My teacher says visitors are welcome in our lessons. We wear a school uniform, but you can wear your own clothes.',
+ 'The weather here is often wet in April, so bring a good coat. And don\'t bring too much money: we will cook at home most days.',
+ 'Can you send me the time your train arrives? Then we can pick you up at the station. See you soon! Ellie'],vragen:[
+ ['letterlijk','Waar slaapt Noor tijdens het bezoek?','In de logeerkamer bij Ellie thuis.','In een hotel bij het station.§Ellie schrijft dat Noor in de spare room kan slapen: de logeerkamer.','Op de slaapkamer van Ellie.§Er staat our spare room: een aparte logeerkamer.','Bij de oma van Ellie.§Een oma komt in de e-mail niet voor.'],
+ ['letterlijk','Wie gaan er naar de voetbalwedstrijd?','Ellie, Noor en de vader van Ellie.','Ellie, Noor en de moeder van Ellie.§De moeder blijft thuis. De vader heeft de kaartjes.','Alleen Ellie en Noor.§Er zijn drie kaartjes en de vader gaat mee.','De hele familie van Ellie en Noor.§Er zijn maar drie kaartjes, dus de moeder blijft thuis.'],
+ ['afleiden','Waarom gaat Ellie op maandag naar school?','Haar vakantie begint een week later dan die van Noor.','Ze heeft die dag een belangrijke toets.§Er staat geen toets in de e-mail. Haar vakantie begint later.','Haar leraar wil Noor graag ontmoeten.§Bezoek is welkom, maar dat is niet de reden dat Ellie naar school gaat.','Het museum is op maandag dicht.§Dat staat niet in de e-mail.'],
+ ['letterlijk','Welke tip geeft Ellie aan Noor?','Neem een goede jas mee.','Neem een schooluniform mee.§Noor mag juist haar eigen kleren dragen.','Neem genoeg geld mee.§Ellie schrijft: don\'t bring too much money.','Kom met het vliegtuig.§Ellie vraagt hoe laat de trein aankomt.'],
+ ['kritisch','Wat is het belangrijkste doel van deze e-mail?','Noor vertellen wat ze tijdens het bezoek gaan doen.','Noor uitnodigen om naar Manchester te komen.§Noor had al geschreven dat ze komt. Ellie reageert op haar e-mail.','Noor vragen geld mee te nemen voor het eten.§Ellie schrijft juist dat Noor niet veel geld nodig heeft.','Klagen over het weer in Manchester.§Het weer is maar één tip. Het gaat vooral om de plannen.']]});
+
+TEKSTE(9,{titel:'No phones at lunch',examen:true,bron:'Eigen tekst (krantenbericht).',tekst:[
+ 'Since September, students at Hilltop School in Leeds are not allowed to use their phones during the lunch break. Between 12.30 and 1.15, their phones have to stay in their bags or lockers.',
+ 'Head teacher Mr Patel explains why. "Before, the canteen was very quiet. Everybody was looking at a screen. Students did not talk to each other, and some did not even eat their lunch."',
+ 'At first, many students were angry. "I thought it was unfair," says Maya, 14. "My phone is my own. But now I actually like it. I play table tennis with my friends, and I have met new people."',
+ 'The school has also opened a games room and a small library corner for the lunch break. Every Friday there is a quiz in the canteen. The winners get a free lunch.',
+ 'Not everyone is happy. Some parents want to call their children during the day. Mr Patel says this is not a problem: "If parents need to reach their child, they can call the school office. We will find the student."',
+ 'After three months, the school asked students what they think. More than half said that they now talk more with their classmates. Mr Patel is pleased. "The canteen is noisy again," he says. "That is good news."'],vragen:[
+ ['hoofdzaak','Waar gaat de tekst vooral over?','Een school zonder telefoons in de lunchpauze, en wat dat oplevert.','Een school die telefoons de hele dag heeft verboden.§Het verbod geldt alleen tussen 12.30 en 1.15 uur.','Een quiz in de kantine van een school.§De quiz is maar één onderdeel. Het gaat om de pauze zonder telefoon.','Ouders die boos zijn op een school.§Een paar ouders hebben bezwaar, maar dat is maar een klein deel van de tekst.'],
+ ['letterlijk','Waarom wilde meneer Patel geen telefoons meer in de pauze?','Leerlingen praatten niet meer met elkaar.','Leerlingen speelden te veel tafeltennis.§Tafeltennis doen ze juist nu, in plaats van op hun telefoon te kijken.','Het was te druk en te lawaaierig in de kantine.§Hij zegt juist dat het er heel stil was.','Er werden telefoons gestolen uit de kluisjes.§Daar staat niets over in de tekst.'],
+ ['verbanden','Hoe verandert de mening van Maya in alinea 3?','Eerst vond ze het oneerlijk, nu vindt ze het fijn.','Eerst vond ze het fijn, nu vindt ze het oneerlijk.§Het is precies andersom: eerst unfair, but now I actually like it.','Ze vindt het nog steeds oneerlijk.§Ze zegt: now I actually like it.','Ze vond het vanaf het begin een goed idee.§Ze zegt dat ze het eerst oneerlijk vond.'],
+ ['letterlijk','Wat kunnen ouders doen als ze hun kind overdag willen spreken?','Het kantoor van de school bellen.','Wachten tot de lunchpauze voorbij is.§Meneer Patel zegt dat ouders het kantoor kunnen bellen. De school zoekt de leerling dan op.','Een e-mail sturen naar meneer Patel.§Er staat dat ouders de school office kunnen bellen.','Zelf naar de school komen.§Dat hoeft niet. Ze kunnen het kantoor bellen.'],
+ ['afleiden','Wat bedoelt meneer Patel met [[The canteen is noisy again]] in alinea 6?','Leerlingen praten en spelen weer met elkaar.','Hij wil dat het weer stiller wordt in de kantine.§Hij noemt het lawaai juist goed nieuws.','Er zitten nu te veel leerlingen in de kantine.§Het gaat om het geluid van praten, niet om te veel leerlingen.','De quiz op vrijdag maakt te veel lawaai.§Hij bedoelt de hele kantine, niet alleen de quiz.']]});
+
+TEKSTE(9,{titel:'Review: Riverside Youth Hostel, York',examen:true,bron:'Eigen tekst (recensie).',tekst:[
+ 'Three stars out of five, by Sam (17). We stayed at Riverside for three nights during our school trip. The location is great: the old city centre is a ten-minute walk away, and the train station is even closer.',
+ 'The rooms are clean but very small. There were six of us in one room, with three bunk beds and only one plug for six phones! The beds were comfortable, though, and the showers were always hot.',
+ 'Breakfast is included. There is bread, cereal, fruit and tea, but if you want eggs or bacon, you have to pay extra. We usually had dinner in town, because the hostel kitchen closes at eight o\'clock.',
+ 'The staff were friendly and helpful. When our teacher lost her bag, the man at reception phoned the bus company and found it within an hour.',
+ 'The worst thing was the noise. Our room was above the bar, and the music did not stop until midnight. If you are a light sleeper, ask for a room at the back.',
+ 'Would I stay here again? Probably, yes. It is cheap and in a good place. But bring earplugs!'],vragen:[
+ ['kritisch','Wat vindt Sam van het hostel als geheel?','Redelijk: er zijn nadelen, maar Sam zou er waarschijnlijk weer slapen.','Uitstekend: alles was perfect.§Sam noemt ook nadelen, zoals de kleine kamers en het lawaai. Drie van de vijf sterren is geen topscore.','Heel slecht: Sam raadt het iedereen af.§Sam zou er waarschijnlijk wel weer slapen (Probably, yes).','Alleen geschikt voor mensen die licht slapen.§Juist lichte slapers krijgen een waarschuwing: vraag een kamer aan de achterkant.'],
+ ['letterlijk','Wat was het probleem met de kamer?','Er was maar één stopcontact voor zes telefoons.','De bedden lagen niet lekker.§Er staat: The beds were comfortable, though.','De douches waren koud.§De douches waren altijd warm.','De kamer was vies.§De kamers zijn clean: schoon.'],
+ ['letterlijk','Wat zit er bij het ontbijt inbegrepen?','Brood, ontbijtgranen, fruit en thee.','Eieren en spek.§Daarvoor moet je extra betalen.','De hele dag thee en koffie.§Er staat alleen dat er thee bij het ontbijt is.','Een lunchpakket voor onderweg.§Een lunchpakket wordt in de recensie niet genoemd.'],
+ ['afleiden','Wat bedoelt Sam met [[If you are a light sleeper, ask for a room at the back]]?','Word je snel wakker van geluid? Vraag dan een kamer ver van de bar.','Slaap je graag lang? Vraag dan een grote kamer.§A light sleeper is iemand die snel wakker wordt, niet iemand die lang slaapt.','Slaap je graag in een licht bed? Vraag dan een kamer achterin.§Light gaat hier niet over het bed, maar over hoe diep je slaapt.','Kamers aan de achterkant zijn lichter.§Het gaat om geluid, niet om licht.'],
+ ['letterlijk','Welk voorbeeld geeft Sam van behulpzaam personeel?','De man bij de receptie vond de verloren tas van de lerares terug.','Het personeel zette de muziek in de bar zachter.§De muziek ging juist door tot middernacht.','Het personeel kookte \'s avonds voor de groep.§De groep at juist in de stad, want de keuken ging om acht uur dicht.','Het personeel bracht de groep naar het station.§Het station ligt vlakbij, maar daar staat niets over hulp van het personeel.']]});
+
+WT_THEMAS.push(
+{id:"ex-vakantiepark",niv:9,band:"A2",naam:"Examenwoorden: werken in een vakantiepark",tekst:"Summer jobs at Seaview Holiday Park",w:["serve|serveren, opdienen|In the café you ~ food and drinks.",
+ "crafts|knutselwerk|Children make ~ in the kids' club.","summer job|vakantiebaan|Many students look for a ~ in July.","holiday park|vakantiepark|The ~ is near the sea.",
+ "working day|werkdag|You get a free lunch every ~.","interested|geïnteresseerd|Are you ~ in this job?","within|binnen (een tijd)|We will answer ~ one week.",
+ "area|gebied, afdeling|There are jobs in three ~s.","aged|in de leeftijd van|The club is for children ~ four to ten.","whole|heel, hele|Stay for the ~ summer and get a free weekend."]},
+{id:"ex-logeren",niv:9,band:"A2",naam:"Examenwoorden: logeren in Manchester",tekst:"Hi from Manchester!",w:[
+ "spare room|logeerkamer|You can sleep in our ~.",
+ "school uniform|schooluniform|We wear a ~, but you can wear your own clothes.","visitor|bezoeker|Ellie's class gets a ~ from the Netherlands.",
+ "science museum|wetenschapsmuseum|The ~ is free.","spring holiday|voorjaarsvakantie|Noor visits Ellie in the ~.",
+ "welcome|welkom|Visitors are ~ in our lessons.","desk|bureau|The spare room has a ~ and a big window.","football match|voetbalwedstrijd|On Saturday we go to a ~.","try out|uitproberen|In the museum you can ~ experiments yourself.","most days|de meeste dagen|We will cook at home ~.","train station|treinstation|We will wait for you at the ~.","school holiday|schoolvakantie|Our ~ starts one week later."]},
+{id:"ex-telefoonvrij",niv:9,band:"A2",naam:"Examenwoorden: geen telefoons in de pauze",tekst:"No phones at lunch",w:[
+ "allowed|toegestaan|Phones are not ~ during lunch.","locker|kluisje|Leave your phone in your ~.",
+ "head teacher|schooldirecteur|The ~ explains the new rule.","unfair|oneerlijk|At first, Maya thought the rule was ~.",
+ "table tennis|tafeltennis|They play ~ during the break.",
+ "pleased|tevreden, blij|The head teacher is ~ with the result.",
+ "lunch break|lunchpauze|No phones during the ~.","games room|spelletjeskamer|The school opened a ~ for the break.","library corner|leeshoek|You can read a book in the ~.","winner|winnaar|The ~ of the quiz gets a free lunch.","at first|eerst, in het begin|~, many students were angry.","more than half|meer dan de helft|~ of the students talk more now."]},
+{id:"ex-hostel",niv:9,band:"A2",naam:"Examenwoorden: een recensie van een hostel",tekst:"Review: Riverside Youth Hostel, York",w:["location|ligging, plek|The ~ of the hostel is great.",
+ "bunk bed|stapelbed|There were three ~s in our room.","plug|stopcontact|There was only one ~ for six phones.",
+ "included|inbegrepen|Breakfast is ~.","light sleeper|lichte slaper|A ~ wakes up easily.","earplugs|oordopjes|Bring ~ if you want to sleep.","school trip|schoolreis|We stayed there during our ~.","bacon|spek|You pay extra for eggs and ~.","city centre|stadscentrum|The ~ is a ten-minute walk away.","pay extra|bijbetalen|You have to ~ for eggs.","bunk|kooi (bed)|I slept in the top ~."]}
+);
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
@@ -7709,7 +7899,21 @@ const wtStaat=()=>{ if(!S.wt||typeof S.wt!=='object') S.wt={}; return S.wt };
 const wtGekend=w=>{ const x=(S&&S.wt||{})[w.toLowerCase()]; return x&&x[0]>=3 };
 // woorden die nu aan de beurt zijn: eerst herhalen, dan nieuw (laagste niveau eerst, op volgorde van de thema's)
 function wtTeHerhalen(){ const st=wtStaat(), d=wtDag(); return wtAlle().filter(e=>{ const x=st[e.w.toLowerCase()]; return x&&x[0]<6&&x[1]<=d }) }
-function wtNieuweWoorden(){ const st=wtStaat(), max=Math.max(3,S.niv||3); return wtAlle().filter(e=>!st[e.w.toLowerCase()]&&e.niv<=max) }
+function wtNieuweWoorden(){ const st=wtStaat(), max=Math.max(3,S.niv||3), ex=wtExLijst();
+  // woorden uit een examentekst die je net las, komen eerst (ook als ze boven je niveau liggen)
+  const voor=ex.map(k=>wtAlle().find(e=>e.w.toLowerCase()===k)).filter(e=>e&&!st[e.w.toLowerCase()]);
+  return voor.concat(wtAlle().filter(e=>!st[e.w.toLowerCase()]&&e.niv<=max&&!ex.includes(e.w.toLowerCase()))) }
+// Examenwoorden: S.wtEx = lijst woorden (kleine letters) die na een examentekst klaarstaan. Alleen woorden, geen namen.
+function wtExLijst(){ if(!Array.isArray(S.wtEx)) S.wtEx=[]; const st=wtStaat(); S.wtEx=S.wtEx.filter(k=>!st[k]); return S.wtEx }
+function wtExThema(titel){ return (typeof WT_THEMAS!=='undefined'?WT_THEMAS:[]).find(t=>t.tekst===titel) }
+// zet tot n nieuwe woorden uit de woordenlijst bij deze examentekst klaar; geeft de woorden terug
+function wtExKlaarzetten(titel,n){
+  const th=wtExThema(titel); if(!th) return [];
+  const st=wtStaat(), ex=wtExLijst(), uit=[];
+  th.w.forEach(r=>{ const w=r.split('|')[0].trim(), k=w.toLowerCase(), e=wtAlle().find(x=>x.w.toLowerCase()===k);
+    if(uit.length<n&&e&&e.thema===th.naam&&!st[k]&&!ex.includes(k)){ ex.push(k); uit.push(e) } });
+  return uit;
+}
 function wtTelling(){
   const st=wtStaat(), banden={};
   wtAlle().forEach(e=>{ const b=banden[e.band]=banden[e.band]||{n:0,gekend:0,bezig:0}; b.n++; const x=st[e.w.toLowerCase()]; if(x&&x[0]>=3) b.gekend++; else if(x) b.bezig++ });
@@ -8131,11 +8335,11 @@ const EX_TIP={letterlijk:'Zoek eerst het kernwoord uit de vraag op in de tekst e
  verbanden:'Let op signaalwoorden (however, moreover, therefore, yet) aan het begin van een alinea. Vraag je af: wat doet deze alinea ten opzichte van de vorige?',
  kritisch:'Let op woorden die een mening laten zien (should, I believe, unfortunately). Kijk of de schrijver ook een tegenargument noemt.',
  fictie:'Let op wat personages doen en zeggen, niet alleen op wat de verteller zegt. Vraag je af: waarom eindigt het verhaal zo?'};
-const EX_NIVEAUS=[{niv:10,naam:'vmbo-gt/mavo en havo 3',ref:'B1'},{niv:11,naam:'havo 4-5',ref:'B2'},{niv:12,naam:'vwo 5-6',ref:'C1'}];
+const EX_NIVEAUS=[{niv:9,naam:'vmbo-basis en vmbo-kader',ref:'A2'},{niv:10,naam:'vmbo-gt/mavo en havo 3',ref:'B1'},{niv:11,naam:'havo 4-5',ref:'B2'},{niv:12,naam:'vwo 5-6',ref:'C1'}];
 const exTeksten=niv=>(typeof TEKSTEN_EN!=='undefined'?TEKSTEN_EN:[]).filter(t=>t.examen&&t.niv===niv);
 const exStaat=()=>{ if(!S.examtr||typeof S.examtr!=='object') S.examtr={}; return S.examtr };
 function exVraag(q){ const [s,vraag,goed,...fout]=q; return {s,vraag,opts:[{t:goed,goed:true,fb:''}].concat(fout.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const [t,fb]=x.split('§'); return {t,goed:false,fb:fb||''} }))} }
-function exVoorNiveau(){ const n=S&&S.niv||10; return n<=10?10:n===11?11:12 }
+function exVoorNiveau(){ const n=S&&S.niv||10; return n<=9?9:n===10?10:n===11?11:12 }
 
 // ----- overzicht -----
 SCHERMEN.examen=function(){
@@ -8154,6 +8358,7 @@ SCHERMEN.examen=function(){
     <li>Let op signaalwoorden: however (maar), moreover (bovendien), therefore (daarom), yet (toch).</li>
     <li>Streep antwoorden weg die niet in de tekst staan of te stellig zijn (always, never, all).</li>
     <li>Op het examen heb je ongeveer 3 minuten per vraag. Blijf niet te lang bij één vraag.</li></ol></div>
+   <div class="kaart"><h3 class="kaartkop">🔊 Voorlezen</h3><p class="klein">Bij elke examentekst kun je de hele tekst, één alinea of één vraag laten voorlezen. Heb je dyslexie? Vraag op school of je op het echte examen voorleessoftware mag gebruiken. Oefen er dan nu al mee, dan ben je eraan gewend.</p></div>
    ${EX_NIVEAUS.filter(e=>e.niv>=Math.min(eigen,10)).map(blok).join('')}
    <div class="voet" style="justify-content:flex-start;margin-top:14px"><button class="knop zacht" onclick="go('literatuur')">Literatuur en leesdossier</button></div></div>`;
 };
@@ -8173,17 +8378,30 @@ function exKies(ti,qi,i){
   EX.antw[k]=i; if(EX.modus==='oefen') EX.klaar[k]=true;
   const el=document.getElementById('exq-'+k); if(el) el.outerHTML=exVraagHtml(ti,qi);
 }
+// ----- voorlezen (ook voor leerlingen met dyslexie): hele tekst, één alinea of één vraag, met de Aoede-stem en de meeloopbalk -----
+function exTekstHtml(t,ti){
+  const nr=t.tekst.length>2;
+  return `<div class="exlees-rij nietvoorlezen"><button type="button" class="knop zacht klein" onclick="exLees('ext-${ti}')">🔊 Lees de hele tekst voor</button><button type="button" class="knop zacht klein" onclick="stopVoorlezen()">■ Stop</button></div>
+   <div class="luisterbalk" role="progressbar" aria-label="Voorlezen" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+   <div lang="en" id="ext-${ti}"><h4>${esc(t.titel)}</h4>${t.tekst.map((a,i)=>`<p id="exa-${ti}-${i}" lang="en">${nr?`<span class="nr nietvoorlezen">${i+1}</span>`:''}${a} <button type="button" class="exlees nietvoorlezen" aria-label="Lees alinea ${i+1} voor" onclick="exLees('exa-${ti}-${i}')">🔊</button></p>`).join('')}</div>${t.bron?`<p class="zacht klein">${esc(t.bron)}</p>`:''}`;
+}
+function exLees(id){
+  const el=document.getElementById(id); if(!el) return;
+  if(typeof bezigMetVoorlezen==='function'&&bezigMetVoorlezen()&&EX&&EX.leest===id){ stopVoorlezen(); EX.leest=null; return }
+  stopVoorlezen(); const st=voorleesStukken(el,''); if(!st.length) return;
+  if(EX) EX.leest=id; try{ ontgrendelAudio() }catch(e){} speelStukken(st,undefined,true);
+}
 function exVraagHtml(ti,qi){
   const v=EX.vragen[ti][qi], k=exSl(ti,qi), a=EX.antw[k], na=EX.modus==='oefen'&&EX.klaar[k]||EX.na;
   const gekozen=a!=null?v.opts[a]:null;
-  return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><p>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
+  return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><button type="button" class="exlees nietvoorlezen" aria-label="Lees deze vraag voor" onclick="exLees('exq-${k}')">🔊</button><p>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
    <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${'ABCD'[pos]}</span><span>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
    ${na&&gekozen?`<div class="fb ${gekozen.goed?'goed':'fout'}">${gekozen.goed?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gekozen.fb)} Het goede antwoord: <b>${esc(v.opts[0].t.replace(/[.?!]$/,''))}</b>.`} <small>${esc(EX_SOORT[v.s]||'')}</small></div>`:''}</li>`;
 }
 function exVolgende(){
   if(!EX) return; const ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>EX.antw[exSl(ti,qi)]==null).length;
   if(open&&EX.modus==='examen'&&!confirm(`Je hebt nog ${open} vraag${open>1?'en':''} open. Toch verder?`)) return;
-  if(ti+1<EX.teksten.length){ EX.ti++; go('exTekst') } else exKlaar();
+  try{ stopVoorlezen() }catch(e){} if(ti+1<EX.teksten.length){ EX.ti++; go('exTekst') } else exKlaar();
 }
 function exKlaar(){
   const per={}; let goed=0,n=0;
@@ -8191,18 +8409,21 @@ function exKlaar(){
   EX.uitslag={goed,n,totaal:Math.round(100*goed/Math.max(1,n)),per}; EX.na=true;
   try{ const st=exStaat(), sl=(id,b)=>{ const o=st[id]; st[id]={u:Date.now(),b:Math.max(b,o&&o.b||0)} };
     EX.teksten.forEach((t,ti)=>{ const g=EX.vragen[ti].filter((v,qi)=>{ const a=EX.antw[exSl(ti,qi)]; return a!=null&&v.opts[a].goed }).length; sl(t.id,Math.round(100*g/EX.vragen[ti].length)) });
-    if(EX.modus==='examen') sl('examen'+EX.niv,EX.uitslag.totaal); bewaar() }catch(e){}
+    if(EX.modus==='examen') sl('examen'+EX.niv,EX.uitslag.totaal);
+    // examenwoorden: per tekst tot 10 woorden klaarzetten in Woorden leren (bij een oefenexamen samen hooguit 20)
+    EX.woorden=[]; if(typeof wtExKlaarzetten==='function') EX.teksten.forEach(t=>{ const n=Math.min(10,20-EX.woorden.length); if(n>0) EX.woorden=EX.woorden.concat(wtExKlaarzetten(t.titel,n)) });
+    bewaar() }catch(e){}
   go('exUitslag');
 }
-function exStoppen(){ EX=null; go('examen') }
+function exStoppen(){ try{ stopVoorlezen() }catch(e){} EX=null; go('examen') }
 SCHERMEN.exTekst=function(){
   if(!EX) return SCHERMEN.examen();
   const t=EX.teksten[EX.ti], ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>EX.antw[exSl(ti,qi)]==null).length;
   const klaarOefen=EX.modus==='oefen'&&!open;
   return `<div class="wrap"><div class="top"><button class="terug" onclick="exStoppen()">← Stoppen</button><h1>${EX.modus==='examen'?`Oefenexamen · tekst ${ti+1} van ${EX.teksten.length}`:'Examentekst oefenen'}</h1></div>
    ${EX.modus==='examen'&&ti===0?`<p class="zacht">Richttijd: ongeveer ${EX.minuten} minuten voor de ${EX.vragen.reduce((n,v)=>n+v.length,0)} vragen. Je ziet pas aan het eind wat goed was.</p>`:''}
-   <div class="exnaast"><div class="kaart extekst">${tekstHtmlEN(t,true)}</div>
-    <div class="kaart"><span class="eyebrow">Vragen</span><ol class="ltvragen">${EX.vragen[ti].map((v,qi)=>exVraagHtml(ti,qi)).join('')}</ol>
+   <div class="exnaast"><div class="kaart extekst">${exTekstHtml(t,ti)}</div>
+    <div class="kaart"><span class="eyebrow">Vragen</span> <span class="zacht klein nietvoorlezen">Tik op 🔊 bij een vraag om hem te laten voorlezen.</span><ol class="ltvragen">${EX.vragen[ti].map((v,qi)=>exVraagHtml(ti,qi)).join('')}</ol>
      <div class="voet" style="justify-content:flex-start">${EX.modus==='oefen'?(klaarOefen?`<button class="knop" onclick="exKlaar()">Klaar</button>`:`<p class="zacht klein">Kies bij elke vraag een antwoord. Je ziet meteen of het goed is.</p>`):`<button class="knop" onclick="exVolgende()">${ti+1<EX.teksten.length?'Volgende tekst':'Inleveren'}</button>`}</div></div></div></div>`;
 };
 SCHERMEN.exUitslag=function(){
@@ -8213,6 +8434,7 @@ SCHERMEN.exUitslag=function(){
    <div style="text-align:left;margin:16px auto;max-width:460px"><span class="eyebrow">Per soort vraag</span>${Object.keys(u.per).map(s=>{ const p=Math.round(100*u.per[s][0]/u.per[s][1]); return `<div class="minirij"><span>${esc(EX_SOORT[s]||s)}</span>${balk(p,'#1b8fb0')}<b>${u.per[s][0]}/${u.per[s][1]}</b></div>` }).join('')}</div>
    ${zwak.length?`<div class="kaart lttip" style="text-align:left"><b>Zo word je beter</b>${zwak.slice(0,2).map(s=>`<p class="klein"><b>${esc(EX_SOORT[s]||s)}:</b> ${esc(EX_TIP[s]||'')}</p>`).join('')}</div>`:''}
    <p class="zacht klein">Een oefening, geen cijfer. Op het echte examen tellen ook de normering en de andere teksten mee.</p>
+   ${EX.woorden&&EX.woorden.length?`<div class="kaart exwoorden" style="text-align:left"><b>${EX.woorden.length} woorden uit ${EX.teksten.length>1?'deze teksten':'deze tekst'} staan klaar</b><p class="klein">Ze komen als eerste nieuwe woorden in Woorden leren. Zo leer je de woorden die je net in de tekst tegenkwam.</p><p class="klein" lang="en">${EX.woorden.map(e=>`<b>${esc(e.w)}</b> <span class="zacht" lang="nl">${esc(e.bet)}</span>`).join(' · ')}</p><button class="knop zacht" onclick="EX=null;go('woorden')">Leer deze woorden</button></div>`:''}
    <div class="voet" style="justify-content:center;flex-wrap:wrap">${EX.modus==='examen'?`<button class="knop" onclick="EX.ti=0;go('exTerug')">Bekijk alle vragen met uitleg</button>`:''}<button class="knop zacht" onclick="EX=null;go('examen')">Naar de examentraining</button></div></div></div>`;
 };
 SCHERMEN.exTerug=function(){
