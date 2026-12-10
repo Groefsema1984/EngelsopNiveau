@@ -72,7 +72,8 @@ function spreek(t,taal='en'){ stopVoorlezen(); ontgrendelAudio(); speelStukken([
 // Voortgang = gesproken tekens / alle tekens; binnen een zin met de opname (currentTime/duration) of een schatting bij de apparaatstem.
 const LBALK={aan:false,tot:1,klaar:0,zin:0,frac:0,raf:0,bron:null};
 function luisterBalk(p){
-  const els=document.querySelectorAll('.luisterbalk'); if(!els.length) return;
+  let els=document.querySelectorAll('.luisterbalk');
+  if(!els.length){ if(!LBALK.aan||!document.body) return; const b=document.createElement('div'); b.className='luisterbalk vast'; b.setAttribute('role','progressbar'); b.setAttribute('aria-label','Voorlezen'); b.setAttribute('aria-valuemin','0'); b.setAttribute('aria-valuemax','100'); b.appendChild(document.createElement('span')); document.body.appendChild(b); els=[b] }
   const w=Math.max(0,Math.min(1,p));
   els.forEach(b=>{ b.classList.toggle('aan',LBALK.aan); const s=b.firstElementChild; if(s) s.style.width=(w*100).toFixed(1)+'%'; b.setAttribute('aria-valuenow',String(Math.round(w*100))) });
 }
@@ -91,12 +92,12 @@ function luisterStop(af){ cancelAnimationFrame(LBALK.raf); if(af) luisterBalk(1)
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
   const st=voorleesStukken(); if(!st.length) return;
-  ontgrendelAudio(); speelStukken(st);
+  ontgrendelAudio(); speelStukken(st,undefined,true);
 }
 // ----- opgenomen stem: Google Chirp 3 HD, stem Aoede (Brits Engels en Nederlands) -----
 // Elke zin uit de opgaven is vooraf opgenomen als stem/en/<sleutel>.mp3 of stem/nl/<sleutel>.mp3 (tools/stem/). De sleutel komt uit de zin zelf.
-// Zinnen zonder opname leest het apparaat voor, zoals eerst. Zonder internet ook.
-// Groep 3 t/m 6 (niveau 1-4) is rustiger opgenomen. Er gaat niets naar een server: de app haalt alleen vaste geluidsbestanden op.
+// Zinnen zonder opname vraagt de app op bij de server (Aoede, zie aoedeServer); zonder internet leest het apparaat voor.
+// Groep 3 t/m 6 (niveau 1-4) is rustiger opgenomen. Naar de server gaat alleen de zin zelf, niets over het kind.
 const OPNAME={lijst:null,laden:null,el:null,beurt:0,klaar:null};   // lijst: {en:Set, nl:Set}
 function zinSleutel(z){
   z=String(z).replace(/\s+/g,' ').trim(); let a=0xdeadbeef,b=0x41c6ce57;
@@ -119,12 +120,12 @@ function ontgrendelAudio(){
   try{ if(OPNAME.el||typeof Audio==='undefined') return; const a=new Audio(); OPNAME.el=a;
     a.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA'; const p=a.play(); if(p&&p.catch) p.catch(()=>{}) }catch(e){}
 }
-function speelOpname(z,taal='en'){
+function speelOpname(z,taal='en',src){
   return new Promise(klaar=>{
     let af=false; const k=x=>{ if(af) return; af=true; OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
     try{ const a=OPNAME.el||(OPNAME.el=new Audio()); STEM.audio=a; if(LBALK.aan&&LBALK.bron) LBALK.bron.audio=a;
       a.onended=()=>k(true); a.onerror=()=>k(false);
-      a.src=OPNAME_MAP+taal+'/'+zinSleutel(z)+'.mp3';
+      a.src=src||(OPNAME_MAP+taal+'/'+zinSleutel(z)+'.mp3');
       const r=leesLangzaam()?.85:1; try{ a.preservesPitch=true; a.defaultPlaybackRate=r; a.playbackRate=r }catch(e){}
       const p=a.play(); if(p&&p.catch) p.catch(()=>k(false));
     }catch(e){ k(false) }
@@ -139,13 +140,27 @@ function zegApparaat(z,taal,r){
     u.rate=taal==='en'?r:Math.max(r,.9); u.pitch=1; if(LBALK.aan&&LBALK.bron){ LBALK.bron.start=performance.now(); LBALK.bron.duur=Math.max(600,z.length*70/u.rate) } u.onend=()=>k(true); u.onerror=()=>k(false); speechSynthesis.speak(u);
   });
 }
-// alles achter elkaar: Engelse zinnen met opname via de opname, de rest met de stem van het apparaat
+// Zin zonder vaste opname: de server van Op Niveau neemt hem één keer op met Aoede (zelfde functie "stem" als de andere vakken).
+// Alleen de zin en de taal gaan mee, niets over het kind. Lukt het niet (geen internet, dagrem vol), dan de stem van het apparaat.
+const AOEDE_SRV={url:'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem',vol:false,urls:new Map()};
+function aoedeServer(z,taal){
+  const t=String(z).replace(/\s+/g,' ').trim(), k=taal+'|'+t;
+  if(AOEDE_SRV.urls.has(k)) return AOEDE_SRV.urls.get(k);
+  if(AOEDE_SRV.vol||!t||t.length>300||!/[A-Za-zÀ-ÿ0-9]/.test(t)||typeof fetch!=='function'||!/^https?:/.test(location.protocol)) return Promise.resolve(null);
+  const p=new Promise(ok=>{
+    const stop=typeof AbortController==='function'?new AbortController():null;
+    const tijd=setTimeout(()=>{ try{ stop&&stop.abort() }catch(e){} AOEDE_SRV.urls.delete(k); ok(null) },12000);
+    fetch(AOEDE_SRV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t,taal}),signal:stop?stop.signal:undefined})
+      .then(r=>r.json()).then(j=>{ clearTimeout(tijd); if(j&&j.ok&&j.url) return ok(j.url); if(j&&j.fout==='vol') AOEDE_SRV.vol=true; AOEDE_SRV.urls.delete(k); ok(null) })
+      .catch(()=>{ clearTimeout(tijd); AOEDE_SRV.urls.delete(k); ok(null) });
+  });
+  AOEDE_SRV.urls.set(k,p); return p;
+}
+// alles achter elkaar: zinnen met opname via de opname, de rest via de server (Aoede), als laatste redmiddel de stem van het apparaat
 function speelStukken(stukken,tempo,balk){
   const beurt=++OPNAME.beurt; STEM.bezig=true;
   opnamesLaden().then(async()=>{
     if(beurt!==OPNAME.beurt) return;
-    const metOpname=stukken.some(x=>zinnen(x.t).some(z=>heeftOpname(z,x.taal)));
-    if(!metOpname&&!balk){ STEM.bezig=false; return apparaatStukken(stukken,tempo) }
     const r=tempo||leesTempo(); await stemmenKlaar(); try{ speechSynthesis.cancel() }catch(e){}
     if(beurt!==OPNAME.beurt) return;
     if(balk) luisterStart(stukken.reduce((n,x)=>n+zinnen(x.t).reduce((m,z)=>m+z.length,0),0));
@@ -153,6 +168,11 @@ function speelStukken(stukken,tempo,balk){
       if(beurt!==OPNAME.beurt) return;
       if(balk) luisterZin(z.length,{});
       if(heeftOpname(z,x.taal)&&await speelOpname(z,x.taal)){ if(balk) luisterZinKlaar(); continue }
+      if(beurt!==OPNAME.beurt) return;
+      const url=await aoedeServer(z,x.taal);
+      if(beurt!==OPNAME.beurt) return;
+      if(balk) luisterZin(z.length,{});
+      if(url&&await speelOpname(z,x.taal,url)){ if(balk) luisterZinKlaar(); continue }
       if(beurt!==OPNAME.beurt) return;
       if(balk) luisterZin(z.length,{});
       await zegApparaat(z,x.taal,r);
