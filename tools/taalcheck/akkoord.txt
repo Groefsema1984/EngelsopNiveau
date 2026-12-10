@@ -20,6 +20,8 @@ AUXILIARY_DO_WITH_INCORRECT_VERB_FORM | came | He didn't came to school.
 AUXILIARY_DO_WITH_INCORRECT_VERB_FORM | went | They didn't went to the party.
 BASE_FORM | has | They has two dogs.
 BASE_FORM | likes | I likes apples.
+BEEN_PART_AGREEMENT | do | Huiswerk maken is do your homework, niet make.
+BEEN_PART_AGREEMENT | explain | Iemand iets uitleggen is explain it to me, niet explain me.
 BEEN_PART_AGREEMENT | sing | Listen! They are sing a song.
 BEEN_PART_AGREEMENT | try | Kleren passen is try on.
 BEEN_PART_AGREEMENT | wrote | The letter was wrote by my grandmother.
@@ -67,6 +69,7 @@ EN_A_VS_AN | an | Na a of an komt één ding, geen meervoud.
 EN_A_VS_AN | an | a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
 EN_A_VS_AN | an | a, an en the. a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+ER | er | Bij he, she en it komt er in de tegenwoordige tijd een -s achter het werkwoord: she likes, he has, it goes.
 FILE_EXTENSIONS_CASE | pdf | Printen of als pdf bewaren
 HAVE_PART_AGREEMENT | flew | He has never flew in a plane.
 HAVE_PART_AGREEMENT | knew | Had I knew about the problem, I would have helped.
@@ -224,6 +227,8 @@ PROGRESSIVE_VERBS | am knowing | Nederlanders gebruiken -ing vaak te veel. Werkw
 PRP_MD_NN | en | Bij he, she, it krijgt het werkwoord een -s: she plays. Na can en na do/does staat het hele werkwoord zonder -s: she can swim, do you like.
 PRP_PAST_PART | ever ridden | ___ you ever ridden a horse?
 PRP_THE | We a | We a… at ten o'clock.
+PRP_VB | she en | Bij he, she en it komt er in de tegenwoordige tijd een -s achter het werkwoord: she likes, he has, it goes.
+PRP_VB | we en | Bij you, we en they gebruik je were: they were, we were.
 SINCE_FOR | since | 2I have worked in a shop since two years.
 SINGULAR_AGREEMENT_SENT_START | are | My cat are black.
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Supporters | 2Supporters of return argue that the objects were stolen during a violent military raid, and that keeping them is a continuation of colonial injustice. They als

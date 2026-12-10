@@ -861,6 +861,18 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .skvink{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}.skvink input{margin-top:4px;width:20px;height:20px}
 @media (prefers-color-scheme:dark){.gspp{background:#1d3440;border-color:#2c4b5a}.gspj{background:#3d2a18;border-color:#5a3d22}}
 
+/* schrijfopdrachten (schrijven.js) */
+.schrbericht{background:#eef6fa;border-left:4px solid #1b8fb0;padding:10px 14px;border-radius:8px;margin:10px 0;font-style:italic}
+.schrplaatjes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.schrplaatjes div{text-align:center;border:1px solid var(--lijn,#ddd);border-radius:12px;padding:10px}
+.schrplaatjes span{font-size:44px;display:block}.schrplaatjes small{display:block;font-size:13px;margin-top:4px}
+.schrtekst{width:100%;box-sizing:border-box;font:inherit;font-size:17px;line-height:1.55;padding:12px;border-radius:10px;border:2px solid var(--lijn,#ccd);resize:vertical}
+.schrteller{font-size:14px;margin:6px 0;font-weight:700}.schrteller.te-kort{color:#b0661b}.schrteller.te-lang{color:#c0392b}.schrteller.goed{color:#1f9d6b}
+.schrhulp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.schrhulp .chip{border:1px solid var(--lijn,#ccd);background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.schrstat{margin:6px 0}.schrstat.goed{color:#1f7a55}.schrstat.let{color:#9a4f12}.schrstat small{display:block;opacity:.8;margin-left:18px}
+.schrnaast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.schrlees{line-height:1.6;margin-top:6px}
+@media (max-width:640px){.schrnaast{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){.schrbericht{background:#1d3440}.schrstat.goed{color:#6fd3a6}.schrstat.let{color:#f0b27a}}
+
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand als in Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
    Lettertypen en logo's staan in huisstijl/ (kopie van het huisstijlpakket). Schoolthema's (schoolthema.js) gaan hier boven. */
@@ -946,7 +958,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.caa498db2e.js"></script>
+<script src="app.02acb0ef55.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

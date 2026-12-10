@@ -44,9 +44,9 @@ function menu(){
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!(typeof SCHOOL!=='undefined'&&SCHOOL)?OPEN_MENU():'';
   if(!S||!S.naam){ m.innerHTML=''; return }
   if(!S.niv){ m.innerHTML=''; return }
-  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['woorden','Woorden'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['gesprekken','Spreken'],['ouders','Ouders'],['account','Account']];
+  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['woorden','Woorden'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['gesprekken','Spreken'],['schrijven','Schrijven'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
-  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))||(k==='woorden'&&scherm==='wtKaart')||(k==='gesprekken'&&['gesprek','spreekkaart'].includes(scherm))?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
+  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))||(k==='woorden'&&scherm==='wtKaart')||(k==='schrijven'&&scherm==='schrijfOpdracht')||(k==='gesprekken'&&['gesprek','spreekkaart'].includes(scherm))?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
     `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;
 }
 function profiel(){
@@ -140,6 +140,7 @@ home(){
         ${n>=3?`<button class="verder" onclick="go('woorden')"><b>Woorden leren${typeof wtTeHerhalen==='function'&&wtTeHerhalen().length?` · ${wtTeHerhalen().length} te herhalen`:''}</b><small>Elke dag een korte ronde, met slim herhalen per woord</small><span>›</span></button>`:''}
         <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('gesprekken')"><b>Spreken</b><small>Voer een gesprek met een personage${n>=5?' of oefen een mondeling met een spreekkaart':''}</small><span>›</span></button>`:''}
+        ${n>=5?`<button class="verder" onclick="go('schrijven')"><b>Schrijven</b><small>Schrijf zelf een kaartje, e-mail, verhaal of essay, met voorbeeldtekst</small><span>›</span></button>`:''}
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
       ${erkKaart()}

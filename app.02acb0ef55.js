@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'caa498db2e';
+const BOUW = '02acb0ef55';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -4494,6 +4494,108 @@ function gesprekOpnameRegels(){
   return uit;
 }
 
+// ===== Schrijfopdrachten met checklist en modeltekst (stap 4 van "Engels volledig", 10-12-2026): schrijven zonder AI =====
+// Kerndoel 34/36 (vo: schrijven), eindtermen schrijfvaardigheid vmbo (A2-B1) en havo/vwo (B1+-B2), Cambridge Writing (Key, Preliminary, First, Advanced).
+// De leerling schrijft zelf een tekst. De app controleert alleen wat zeker kan: aantal woorden, of de inhoudspunten
+// er lijken in te staan, en bekende fouten van Nederlanders (lijst SCHRIJF_VALKUILEN in schrijven.js). Daarna vergelijkt de leerling
+// zijn tekst met de modeltekst en vinkt de checklist af. De tekst blijft op het apparaat en wordt nergens naartoe gestuurd.
+// opdracht: {id, niv, ref, titel, beeld, soort, formeel, situatie, bericht (Engelse tekst waarop je reageert), plaatjes,
+//            opdracht, punten:[[wat erin moet, regex waarmee de app het herkent]], woorden:[min,max], zinnen:[handige zinnen], check:[checklist], model}
+const SCHRIJFOPDRACHTEN = [
+{id:'w-kaart',niv:5,ref:'A1',titel:'Een kaartje van vakantie',beeld:'🏖️',soort:'Kaartje',situatie:'Je bent op vakantie. Je stuurt een kaartje naar je Engelse vriend Tom.',
+ opdracht:'Schrijf een kaartje aan Tom. Vertel waar je bent, hoe het weer is, wat je doet en wanneer je weer thuis bent.',
+ punten:[['Waar je bent','\\b(in|at)\\b'],['Hoe het weer is','sun|rain|hot|cold|warm|weather|wind|cloud|snow'],['Wat je doet','swim|play|visit|walk|cycl|read|eat|go|went|climb|ski'],['Wanneer je thuis bent','home|back|see you|saturday|sunday|monday|tuesday|wednesday|thursday|friday|week']],
+ woorden:[25,50],zinnen:['Dear Tom,','I\'m on holiday in …','The weather is …','Every day we …','I\'m home again on …','See you soon!','Love, / Bye,'],
+ check:['Ik begon met Dear of Hi en een naam','Ik noemde alle vier de punten','Ik eindigde met een groet en mijn naam'],
+ model:"Dear Tom,\nI'm on holiday in Spain with my family. The weather is sunny and hot. Every day we swim in the sea and eat ice cream. I'm home again on Saturday. See you soon!\nLove,\nSara"},
+{id:'w-jezelf',niv:5,ref:'A1',titel:'Over jezelf',beeld:'✉️',soort:'Bericht',situatie:'Je hebt een nieuwe penvriendin in Engeland. Zij stuurt je dit bericht.',
+ bericht:"Hi! I'm Amy and I live in Manchester. I'm eleven. Tell me about you!",
+ opdracht:'Schrijf terug aan Amy. Vertel hoe je heet en hoe oud je bent, waar je woont, wie er in je gezin zitten en wat je graag doet.',
+ punten:[['Naam en leeftijd','name|years old|i\'m|i am'],['Waar je woont','live|from'],['Je gezin','brother|sister|mum|dad|mother|father|family|parents'],['Wat je graag doet','like|love|play|hobby|favourite|enjoy']],
+ woorden:[30,60],zinnen:['Hi Amy,','My name is …','I\'m … years old.','I live in … with …','I\'ve got a brother / a sister.','I love … / I like …','What do you like doing?'],
+ check:['Ik schreef in hele zinnen','Ik gebruikte I met een hoofdletter','Ik stelde Amy ook een vraag'],
+ model:"Hi Amy,\nMy name is Daan and I'm eleven years old, just like you! I live in Utrecht with my mum, my dad and my little brother. I love football and I play every Wednesday. What do you like doing?\nBye,\nDaan"},
+{id:'w-uitnodiging',niv:6,ref:'A1',titel:'Een uitnodiging',beeld:'🎈',soort:'Uitnodiging',situatie:'Je geeft een verjaardagsfeest. Je nodigt je Engelse vriendin Mia uit.',
+ opdracht:'Schrijf een uitnodiging aan Mia. Vertel wat voor feest het is, wanneer en waar het is, en wat ze mee moet nemen.',
+ punten:[['Wat voor feest','party|birthday'],['Wanneer','saturday|sunday|monday|tuesday|wednesday|thursday|friday|o\'clock|\\d'],['Waar','house|street|park|garden|beach|at '],['Wat ze meeneemt','bring|take']],
+ woorden:[30,60],zinnen:['I\'m having a birthday party on …','It starts at … o\'clock.','It\'s at my house, …','Please bring …','Can you come?'],
+ check:['Ik noemde dag én tijd','Ik vertelde wat Mia mee moet nemen','Ik vroeg of ze kan komen'],
+ model:"Hi Mia,\nI'm having a birthday party on Saturday 14 June. It starts at two o'clock at my house, Lindenstraat 8. We're going to swim in the lake, so please bring your swimsuit and a towel. Can you come?\nBye,\nLotte"},
+{id:'w-weekend',niv:7,ref:'A1+',titel:'Mijn weekend',beeld:'📨',soort:'E-mail',situatie:'Je Engelse vriend Jake stuurt je een berichtje.',
+ bericht:"Hi! How was your weekend? What did you do?",
+ opdracht:'Schrijf Jake terug. Vertel waar je was, met wie, wat je deed en hoe je het vond. Gebruik de verleden tijd.',
+ punten:[['Waar je was','went|was|visited|stayed'],['Met wie','with'],['Wat je deed','played|watched|went|saw|ate|had|did|made|bought|visited|cycled|walked'],['Hoe je het vond','great|fun|boring|nice|amazing|liked|loved|brilliant|cool|awful']],
+ woorden:[35,70],zinnen:['My weekend was great!','On Saturday I went to …','We visited / played / watched …','After that we …','It was really fun / a bit boring.','How was your weekend?'],
+ check:['Ik gebruikte de verleden tijd (went, played, saw)','Ik gebruikte woorden als on Saturday, after that','Ik vroeg Jake ook iets'],
+ model:"Hi Jake,\nMy weekend was great! On Saturday I went to Amsterdam with my cousin. We visited a big science museum and did lots of experiments. After that we ate pancakes. On Sunday I played a hockey match, but we lost. How was your weekend?\nSee you,\nNoor"},
+{id:'w-plaatjes',niv:7,ref:'A1+',titel:'Verhaal bij drie plaatjes',beeld:'🖼️',soort:'Verhaal',situatie:'Je ziet drie plaatjes die samen een verhaal vertellen.',
+ plaatjes:[['🐕','Een jongen laat zijn hond uit in het park.'],['🎾','De hond rent achter een bal aan en is weg.'],['🏠','Een buurvrouw brengt de hond terug.']],
+ opdracht:'Schrijf het verhaal bij de drie plaatjes. Gebruik de verleden tijd en schrijf minstens 35 woorden.',
+ punten:[['Plaatje 1: de wandeling','park|walk'],['Plaatje 2: de hond rent weg','ran|run|lost|away|ball|couldn\'t find'],['Plaatje 3: de hond komt terug','brought|back|found|neighbour|home']],
+ woorden:[35,70],zinnen:['Last Sunday …','Suddenly …','He looked everywhere, but …','In the evening …','He was very happy.'],
+ check:['Alle drie de plaatjes staan in mijn verhaal','Ik gebruikte de verleden tijd','Ik gebruikte woorden als suddenly, then, in the end'],
+ model:"Last Sunday Tim took his dog Max for a walk in the park. Suddenly Max saw a ball and ran after it. Tim looked everywhere, but he couldn't find him. In the evening his neighbour knocked on the door. She had Max with her! Tim was very happy."},
+{id:'w-verzetten',niv:8,ref:'A2−',titel:'Een afspraak verzetten',beeld:'📅',soort:'Bericht',situatie:'Je klasgenoot Ella stuurt je een bericht over jullie project.',
+ bericht:"Hi! Shall we meet on Friday at four at the library to work on our project?",
+ opdracht:'Je kunt vrijdag niet. Schrijf Ella terug: zeg dat het je spijt, leg uit waarom en stel een andere dag of tijd voor.',
+ punten:[['Zeg dat het je spijt','sorry|afraid|unfortunately'],['Leg uit waarom','because|have to|got to|must'],['Stel iets anders voor','how about|what about|can we|could we|shall we|instead']],
+ woorden:[25,60],zinnen:['I\'m really sorry, but I can\'t come on Friday.','I have to …','How about … instead?','We could meet at …','Let me know!'],
+ check:['Ik gaf een reden met because of have to','Ik deed een nieuw voorstel met dag en tijd','Mijn bericht klinkt vriendelijk'],
+ model:"Hi Ella,\nI'm really sorry, but I can't come on Friday, because I have to go to the dentist. How about Saturday morning at ten instead? We could meet at the library or at my house.\nLet me know!\nFinn"},
+{id:'w-recensie',niv:8,ref:'A2−',titel:'Een recensie',beeld:'🎬',soort:'Recensie',situatie:'De Engelse schoolkrant vraagt leerlingen om een recensie van een film, serie of game.',
+ opdracht:'Schrijf een recensie. Vertel welke film, serie of game het is, waar het over gaat, wat je goed vond, wat minder, en of je het aanraadt.',
+ punten:[['Welke film, serie of game','film|movie|series|game|called|watched|played'],['Waar het over gaat','about|story|character|tells'],['Wat je goed vond','good|great|best|liked|loved|funny|exciting|brilliant'],['Wat minder was','but|however|didn\'t like|boring|too|only thing'],['Of je het aanraadt','recommend|should|must|stars|worth']],
+ woorden:[50,90],zinnen:['Last week I watched / played …','It\'s about …','What I liked most was …','The only thing I didn\'t like was …','I would recommend it to …'],
+ check:['Ik noemde iets goeds én iets minder goeds','Ik gaf redenen met because','Ik eindigde met een advies'],
+ model:"Last week I watched the film Wonder. It's about a boy called Auggie who goes to school for the first time. He looks different from other children, and some of them are unkind to him. I loved the story, because it's sad and funny at the same time. The only thing I didn't like was the ending, which was a bit too sweet. I would recommend it to everyone over ten."},
+{id:'w-camping',niv:9,ref:'A2',titel:'Een formele e-mail: informatie vragen',beeld:'⛺',soort:'Formele e-mail',formeel:true,situatie:'Je gaat met je gezin naar Engeland en wilt informatie over een camping.',
+ opdracht:'Schrijf een formele e-mail aan de camping. Zeg wanneer jullie willen komen en met hoeveel personen. Vraag wat een plek voor een tent kost en of er een zwembad is.',
+ punten:[['Formele aanhef','dear (sir|madam|mr|mrs|ms)'],['Wanneer','january|february|march|april|may|june|july|august|september|october|november|december|\\d'],['Met hoeveel personen','people|persons|adults|children|family of|two|three|four|five'],['Vraag naar de prijs','price|cost|how much'],['Vraag naar het zwembad','pool'],['Formele afsluiting','kind regards|yours sincerely|yours faithfully|best regards']],
+ woorden:[50,100],zinnen:['Dear Sir or Madam,','We would like to stay at your campsite from … to …','We are a family of …','Could you please tell me …?','I would also like to know whether …','I look forward to hearing from you.','Kind regards,'],
+ check:['Ik gebruikte Dear Sir or Madam en Kind regards','Ik schreef geen spreektaal (geen Hi, geen Bye)','Ik stelde beleefde vragen met Could you of I would like to know'],
+ model:"Dear Sir or Madam,\nWe would like to stay at your campsite from 20 to 27 July. We are a family of four: two adults and two children. Could you please tell me how much a pitch for a tent costs per night? I would also like to know whether there is a swimming pool on the campsite.\nI look forward to hearing from you.\nKind regards,\nEva de Vries"},
+{id:'w-strand',niv:9,ref:'A2',titel:'Reageren op een uitnodiging',beeld:'🏝️',soort:'Bericht',situatie:'Je Engelse vriend Sam stuurt je een bericht.',
+ bericht:"Would you like to come to the beach with me and my family next Sunday? Tell me what food you'd like to bring and how you'll get to my house.",
+ opdracht:'Schrijf Sam terug. Zeg dat je graag meegaat, wat je meeneemt om te eten en hoe je bij zijn huis komt.',
+ punten:[['Je gaat graag mee','love to|like to|yes|great|thanks|thank you'],['Wat je meeneemt','bring|sandwich|crisps|fruit|cake|food|snack|drink'],['Hoe je komt','bike|bus|train|car|walk|cycle|by |drive|take me']],
+ woorden:[25,50],zinnen:['Thanks, I\'d love to come!','I\'ll bring …','My dad can take me …','I\'ll come by bike.','What time should I be there?'],
+ check:['Ik beantwoordde alle drie de punten','Ik gebruikte I\'ll voor wat ik ga doen','Ik bedankte Sam'],
+ model:"Hi Sam,\nThanks, I'd love to come! I'll bring some sandwiches and a big bag of crisps. My dad can take me to your house by car on Sunday morning. What time should I be there?\nSee you,\nLeo"},
+{id:'w-bezoek',niv:10,ref:'B1',titel:'E-mail: een vriendin komt op bezoek',beeld:'🧳',soort:'E-mail (Cambridge Preliminary-stijl)',situatie:'Je Engelse vriendin Chloe stuurt je deze e-mail.',
+ bericht:"Hi! I'm coming to the Netherlands for a week in May. What's the best time of the day to explore your town? Which places should I visit? And could we do something together?",
+ opdracht:'Schrijf Chloe terug in ongeveer 100 woorden. Beantwoord alle drie haar vragen en geef bij elk antwoord een reden of een voorbeeld.',
+ punten:[['Het beste moment van de dag','morning|afternoon|evening|best time'],['Plekken om te bezoeken','visit|museum|market|park|beach|centre|castle|church|should see'],['Iets samen doen','together|we could|let\'s|why don\'t we|join']],
+ woorden:[90,120],zinnen:['Great news that you\'re coming!','The best time to … is …, because …','You should definitely visit …','If the weather is nice, …','Why don\'t we …?','I can\'t wait to see you!'],
+ check:['Ik beantwoordde alle drie de vragen','Ik gaf redenen (because, so) en voorbeelden','Ik gebruikte alinea\'s','Mijn tekst is ongeveer 100 woorden'],
+ model:"Hi Chloe,\nGreat news that you're coming in May! The best time to explore my town is in the morning, because it's quiet and the shops have just opened. You should definitely visit the cheese market on Friday, and the old church in the centre is beautiful too. If the weather is nice, the beach is only twenty minutes away by bike.\nOf course we can do something together! Why don't we rent bikes and cycle to the dunes? We could have a picnic there and watch the sunset.\nI can't wait to see you!\nLove,\nIris"},
+{id:'w-verhaal',niv:10,ref:'B1',titel:'Een verhaal met een gegeven begin',beeld:'🚪',soort:'Verhaal (Cambridge Preliminary-stijl)',situatie:'Je schrijft een verhaal voor een Engelse schrijfwedstrijd.',
+ opdracht:'Schrijf een verhaal van ongeveer 100 woorden dat begint met deze zin: When I opened the door, I couldn\'t believe my eyes.',
+ punten:[['Begin met de gegeven zin','when i opened the door,? i couldn\'t believe my eyes'],['Wat er gebeurde','was|were|had|saw|found|thought|realised|realized'],['Een duidelijk einde','in the end|finally|at last|ever since|from that day']],
+ woorden:[90,120],zinnen:['Earlier that day, …','At first I thought …, but …','Suddenly, …','Now I understood why.','In the end, …'],
+ check:['Mijn verhaal begint met de gegeven zin','Ik gebruikte de verleden tijd, ook had + voltooid deelwoord','Mijn verhaal heeft een duidelijk einde','Ik gebruikte woorden die spanning geven (suddenly, at first)'],
+ model:"When I opened the door, I couldn't believe my eyes. My living room was full of balloons, and all my friends were standing there, shouting \"Surprise!\" It was my fourteenth birthday, but I thought everyone had forgotten. Earlier that day, nobody had even said happy birthday to me at school. Now I understood why. My best friend had organised everything with my parents. We danced, ate far too much cake and played silly games until midnight. In the end, it was the best birthday I have ever had, and I still keep one of the balloons in my room."},
+{id:'w-essay',niv:11,ref:'B2',titel:'Essay: vrijwilligerswerk',beeld:'📝',soort:'Essay (Cambridge First-stijl)',formeel:true,situatie:'In de Engelse les hebben jullie gepraat over vrijwilligerswerk. Je docent vraagt je een essay te schrijven.',
+ bericht:"Every young person should do voluntary work. Do you agree?\nNotes: 1. skills  2. time  3. (your own idea)",
+ opdracht:'Schrijf een essay van 140 tot 190 woorden. Bespreek de twee punten uit de notes en een eigen punt. Geef duidelijk je mening.',
+ punten:[['Je standpunt','agree|disagree|opinion|believe|in my view'],['Punt 1: vaardigheden','skill|experience|learn'],['Punt 2: tijd','time|busy|homework|school|pressure'],['Een eigen punt','furthermore|moreover|in addition|another|also'],['Een conclusie','in conclusion|to sum up|overall|all in all|on balance']],
+ woorden:[140,190],zinnen:['Many people believe that …','In my opinion, …','Firstly, … / However, … / Furthermore, …','For example, …','In conclusion, …','Nevertheless, …'],
+ check:['Ik schreef een inleiding, drie alinea\'s en een conclusie','Ik bracht alle drie de punten aan bod','Ik gebruikte verbindingswoorden (however, furthermore, therefore)','Ik schreef zonder spreektaal en zonder afkortingen als don\'t'],
+ model:"Many people believe that voluntary work is good for young people. In my opinion, it should be encouraged, but not made compulsory.\nFirstly, volunteering helps young people develop useful skills. For example, working in a care home teaches you patience and responsibility, which are valuable in any future job.\nHowever, many teenagers already have very busy lives. Between homework, exams, sport and part-time jobs, there is little time left. If voluntary work were compulsory, it might cause stress, and students would not enjoy it.\nFurthermore, the whole idea of volunteering is that you choose to help others. When people are forced to do it, it is no longer really voluntary, and organisations would not benefit from unmotivated helpers.\nIn conclusion, schools should offer young people plenty of opportunities to volunteer and reward them for it. Nevertheless, the final decision should be up to each individual."},
+{id:'w-klacht',niv:11,ref:'B2',titel:'Formele klachtbrief',beeld:'📦',soort:'Formele brief',formeel:true,situatie:'Je hebt online hardloopschoenen besteld. Ze kwamen tien dagen te laat en in de verkeerde maat.',
+ opdracht:'Schrijf een formele klachtbrief van 120 tot 180 woorden aan de webwinkel. Leg uit wat je bestelde, wat er misging, welke gevolgen dat had en wat je wilt dat ze doen.',
+ punten:[['Waarom je schrijft','complain|complaint'],['Wat je bestelde','ordered|order'],['Te laat','late|arrive|deliver'],['Verkeerde maat','wrong|size|instead of'],['Wat je wilt','refund|replace|exchange|would like|expect']],
+ woorden:[120,180],zinnen:['I am writing to complain about …','According to your website, …','However, … / Moreover, …','This has caused me considerable inconvenience.','I would therefore like you to …','I look forward to receiving your reply.','Yours faithfully,'],
+ check:['Ik schreef formeel: geen afkortingen, geen spreektaal','Ik bleef beleefd maar duidelijk','Ik vroeg om een concrete oplossing','Ik gebruikte Dear Sir or Madam met Yours faithfully'],
+ model:"Dear Sir or Madam,\nI am writing to complain about an order I placed on your website on 3 March (order number 48213).\nI ordered a pair of running shoes in size 42, which according to your website would be delivered within two working days. However, the parcel did not arrive until ten days later. Moreover, when I opened it, I discovered that the shoes were size 38, not the size I had ordered.\nAs I needed the shoes for a race last weekend, this has caused me considerable inconvenience. I have attached a photo of the shoes and the delivery note.\nI would therefore like you to send me the correct size as soon as possible and to refund the delivery costs. Alternatively, I would accept a full refund.\nI look forward to receiving your reply.\nYours faithfully,\nThomas Bakker"},
+{id:'w-essay-c1',niv:12,ref:'C1',titel:'Essay: een gezonde leefstijl',beeld:'🥗',soort:'Essay (Cambridge Advanced-stijl)',formeel:true,situatie:'Jullie bespraken in de les hoe de overheid mensen kan helpen gezonder te leven.',
+ bericht:"Write an essay discussing two of the methods below. Explain which method is more effective, giving reasons.\n- taxes on unhealthy food\n- free sports facilities\n- information campaigns",
+ opdracht:'Schrijf een essay van 220 tot 260 woorden. Bespreek twee maatregelen, weeg ze tegen elkaar af en kies met argumenten welke het effectiefst is.',
+ punten:[['Maatregel 1','tax|campaign|facilit'],['Maatregel 2','tax|campaign|facilit|free'],['Welke het effectiefst is','more effective|most effective|on balance|preferable|outweigh'],['Nuance','although|while|whereas|nevertheless|admittedly|to some extent|by contrast']],
+ woorden:[220,260],zinnen:['This essay will consider …','… has the clear advantage of …','Admittedly, … Nevertheless, …','By contrast, …','On balance, I would argue that …','Ideally, …'],
+ check:['Ik besprak precies twee maatregelen','Ik erkende een tegenargument en reageerde erop','Ik koos duidelijk en onderbouwde die keuze','Ik varieerde in zinsbouw en woordkeus'],
+ model:"Governments around the world are searching for ways to tackle rising levels of obesity and inactivity. Two commonly proposed measures are taxing unhealthy food and providing free sports facilities. This essay will consider both before arguing which is likely to be more effective.\nA tax on sugary drinks or processed snacks has the clear advantage of affecting behaviour directly: when unhealthy products become more expensive, people tend to buy fewer of them. Admittedly, such taxes can be criticised for hitting low-income households hardest. Nevertheless, if the revenue is reinvested in healthier alternatives, this objection loses much of its force.\nFree sports facilities, by contrast, aim to make healthy choices more attractive rather than making unhealthy ones less so. Opening swimming pools and gyms at no cost could encourage people who would otherwise never exercise. However, facilities alone do not guarantee use; those who are least active are often the least likely to take advantage of them.\nOn balance, I would argue that a tax on unhealthy food is the more effective measure. While free facilities are undoubtedly valuable, they rely on individuals already being motivated to change. A tax, on the other hand, influences the daily choices of everyone, including those who would never set foot in a gym. Ideally, of course, the two measures would be combined, with the income from the tax used to fund the facilities."}
+];
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
@@ -4862,9 +4964,9 @@ function menu(){
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!(typeof SCHOOL!=='undefined'&&SCHOOL)?OPEN_MENU():'';
   if(!S||!S.naam){ m.innerHTML=''; return }
   if(!S.niv){ m.innerHTML=''; return }
-  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['woorden','Woorden'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['gesprekken','Spreken'],['ouders','Ouders'],['account','Account']];
+  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['woorden','Woorden'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['gesprekken','Spreken'],['schrijven','Schrijven'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
-  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))||(k==='woorden'&&scherm==='wtKaart')||(k==='gesprekken'&&['gesprek','spreekkaart'].includes(scherm))?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
+  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))||(k==='woorden'&&scherm==='wtKaart')||(k==='schrijven'&&scherm==='schrijfOpdracht')||(k==='gesprekken'&&['gesprek','spreekkaart'].includes(scherm))?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
     `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;
 }
 function profiel(){
@@ -4958,6 +5060,7 @@ home(){
         ${n>=3?`<button class="verder" onclick="go('woorden')"><b>Woorden leren${typeof wtTeHerhalen==='function'&&wtTeHerhalen().length?` · ${wtTeHerhalen().length} te herhalen`:''}</b><small>Elke dag een korte ronde, met slim herhalen per woord</small><span>›</span></button>`:''}
         <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('gesprekken')"><b>Spreken</b><small>Voer een gesprek met een personage${n>=5?' of oefen een mondeling met een spreekkaart':''}</small><span>›</span></button>`:''}
+        ${n>=5?`<button class="verder" onclick="go('schrijven')"><b>Schrijven</b><small>Schrijf zelf een kaartje, e-mail, verhaal of essay, met voorbeeldtekst</small><span>›</span></button>`:''}
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
       ${erkKaart()}
@@ -7317,6 +7420,123 @@ SCHERMEN.spreekkaart=function(){
 const _gspGo=go;
 go=function(naam,p){ if(SK&&naam!=='spreekkaart'){ skStopOpname(); skStopStream() } if(GSP&&naam!=='gesprek'){ try{ if(GSP_HERK) GSP_HERK.abort() }catch(e){} } _gspGo(naam,p);
   if(naam==='gesprek'){ const k=document.querySelector('.gspbeurt')||document.querySelector('.gsplog .gspbel:last-child'); if(k&&k.scrollIntoView) try{ k.scrollIntoView({block:'center'}) }catch(e){} } };
+
+// ===== Schrijfopdrachten: zelf een tekst schrijven, met checklist en modeltekst, zonder AI (stap 4 van "Engels volledig") =====
+// Inhoud: src/inhoud/f6-schrijven.js. De app kijkt alleen na wat zeker kan:
+//  - het aantal woorden;
+//  - of de inhoudspunten erin lijken te staan (op trefwoorden; bij twijfel zegt de app "kijk zelf");
+//  - bekende fouten van Nederlanders (SCHRIJF_VALKUILEN), steeds met uitleg.
+// Daarna vergelijkt de leerling de eigen tekst met de modeltekst en vinkt de checklist af.
+// De tekst blijft op dit apparaat (alleen een concept in localStorage) en gaat nooit naar de server.
+// Opslag in de voortgang: S.schrijf = {id:{u:tijd, b:beste score}}. Alleen getallen.
+const SCHRIJF_CONCEPT='engniveau-schrijf-';
+const schrijfStaat=()=>{ if(!S.schrijf||typeof S.schrijf!=='object') S.schrijf={}; return S.schrijf };
+// [regex, uitleg, alleen bij formele tekst]
+const SCHRIJF_VALKUILEN=[
+  [/(^|[^A-Za-z'])i(?=$|[^A-Za-z.])/, 'Schrijf <b>I</b> (ik) altijd met een hoofdletter.'],
+  [/\b(I|you|we|they)\s+(am|are)\s+(not\s+)?agree/i, 'Agree is een werkwoord: <b>I agree</b> of <b>I don\'t agree</b>, zonder am of are.'],
+  [/\b(he|she|it)\s+(is|was)\s+(not\s+)?agree/i, 'Agree is een werkwoord: <b>she agrees</b>, zonder is.'],
+  [/\bsince\s+(two|three|four|five|six|seven|eight|nine|ten|a few|many|\d+)\s+(years|months|weeks|days|hours|minutes)\b/i, 'Bij een periode gebruik je <b>for</b>: for two years. <b>Since</b> gebruik je bij een beginpunt: since 2020, since Monday.'],
+  [/\bI\s+(have|am having)\s+(\d+|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)\s+years\b/i, 'Je leeftijd zeg je met am: <b>I\'m twelve (years old)</b>.'],
+  [/\bmake\s+(my|your|his|her|our|their|the)\s+homework\b/i, 'Huiswerk maken is <b>do your homework</b>, niet make.'],
+  [/\bmore\s+(better|worse|bigger|smaller|easier|nicer|older|younger|faster)\b/i, 'Dubbele vergelijking: zeg <b>better</b> of <b>bigger</b>, zonder more.'],
+  [/\bpeoples\b/i, '<b>People</b> is al meervoud: one person, two people.'],
+  [/\b(did|didn't|did not)\s+\w+ed\b/i, 'Na <b>did</b> en <b>didn\'t</b> komt de basisvorm: I didn\'t play (niet: didn\'t played).'],
+  [/(?<!\b(?:does|did|can|could|will|would|should|must|may|might|doesn't|didn't|to|let|make|help|and|or)\s)\b(he|she|it)\s+(have|do|go|like|want|live|play|need|know|think|love|hate|work)\b/i, 'Bij he, she en it komt er in de tegenwoordige tijd een <b>-s</b> achter het werkwoord: she likes, he has, it goes.'],
+  [/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english|dutch)\b/, 'Dagen, maanden en talen krijgen in het Engels een <b>hoofdletter</b>: Monday, July, English, Dutch.'],
+  [/\b(you|we|they)\s+was\b/i, 'Bij <b>you, we en they</b> gebruik je <b>were</b>: they were, we were.'],
+  [/\bI\s+were\b/, 'Bij I gebruik je <b>was</b>: I was (behalve in if I were you).'],
+  [/\bexplain\s+(me|him|her|us|them)\b/i, 'Iemand iets uitleggen is <b>explain it to me</b>, niet explain me.'],
+  [/\b(hi|hey|bye|love,|cheers|see you)\b/i, 'In een formele tekst schrijf je geen spreektaal als Hi, Bye of See you. Gebruik Dear … en Kind regards / Yours sincerely.', true],
+  [/\b\w+n't\b|\b(I'm|I've|I'll|I'd|you're|we're|they're|it's|that's|there's|let's)\b/i, 'In een formele tekst schrijf je woorden voluit: <b>do not, I am, it is</b> in plaats van don\'t, I\'m, it\'s.', true],
+];
+function schrijfWoorden(t){ return String(t||'').split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length }
+function schrijfZinnen(t){ return String(t||'').replace(/\b(e\.g|i\.e|a\.m|p\.m|etc|Mr|Mrs|Ms|Dr|St|no)\./gi,'$1·').split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean) }
+// automatisch nakijken: geeft {woorden, punten:[{t,ok}], fouten:[{uitleg, voorbeeld}]}
+function schrijfNakijken(o,tekst){
+  const n=schrijfWoorden(tekst), punten=o.punten.map(([t,r])=>({t,ok:new RegExp(r,'i').test(tekst)})), fouten=[];
+  SCHRIJF_VALKUILEN.forEach(([re,uitleg,formeel])=>{ if(formeel&&!o.formeel) return; const m=tekst.match(re); if(m) fouten.push({uitleg,voorbeeld:m[0].trim()}) });
+  const kleineStart=schrijfZinnen(tekst).filter(z=>/^[a-z]/.test(z)&&!/^(e\.g|i\.e)/.test(z));
+  if(kleineStart.length) fouten.push({uitleg:'Begin elke zin met een <b>hoofdletter</b>.',voorbeeld:kleineStart[0].slice(0,30)});
+  return {n,punten,fouten};
+}
+function schrijfVoorNiveau(niv){ return SCHRIJFOPDRACHTEN.filter(o=>o.niv<=niv+1) }
+
+// ----- overzicht -----
+SCHERMEN.schrijven=function(){
+  const n=S&&S.niv||5, st=schrijfStaat();
+  if(n<5) return `<div class="wrap smal"><div class="top"><h1>Schrijven</h1></div><div class="kaart"><p>Zelf Engelse teksten schrijven begint vanaf groep 7. Tot die tijd oefen je met luisteren, woorden en korte zinnen.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
+  const kaart=o=>{ const r=st[o.id]; return `<button class="verder" onclick="schrijfStart('${o.id}')"><b>${o.beeld} ${esc(o.titel)}</b><small>${esc(o.soort)} · ${esc(o.ref)} · ${o.woorden[0]}-${o.woorden[1]} woorden${o.niv>n+1?' · pittig':''}${r?` · beste ${r.b}%`:''}</small><span>›</span></button>` };
+  const pas=SCHRIJFOPDRACHTEN.filter(o=>o.niv<=n+1), meer=SCHRIJFOPDRACHTEN.filter(o=>o.niv>n+1);
+  return `<div class="wrap smal"><div class="top"><h1>Schrijven</h1></div>
+   <p>Schrijf zelf een Engelse tekst: een kaartje, een e-mail, een verhaal of een essay. De app telt je woorden, kijkt of alles erin staat en wijst bekende fouten aan. Daarna vergelijk je met een voorbeeldtekst.</p>
+   <div class="kaart">${pas.map(kaart).join('')}
+    ${meer.length?`<details class="ltdetails"><summary>Moeilijkere opdrachten</summary>${meer.map(kaart).join('')}</details>`:''}</div>
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Zo schrijf je een goede tekst</h3><ul class="klein"><li>Lees de opdracht twee keer en streep aan wat erin moet.</li><li>Schrijf eerst kort op wat je per punt wilt zeggen.</li><li>Gebruik verbindingswoorden: and, but, because, so, then, however.</li><li>Lees je tekst na: hoofdletters, punten, en de -s bij he en she.</li></ul></div></div>`;
+};
+
+// ----- schrijven -----
+let SCHR=null;
+function schrijfStart(id){
+  const o=SCHRIJFOPDRACHTEN.find(x=>x.id===id); if(!o) return;
+  let concept=''; try{ concept=localStorage.getItem(SCHRIJF_CONCEPT+id)||'' }catch(e){}
+  SCHR={o,tekst:concept,fase:'schrijf',na:null,vink:{},start:Date.now()};
+  go('schrijfOpdracht');
+}
+function schrijfTyp(el){
+  if(!SCHR) return; SCHR.tekst=el.value;
+  try{ localStorage.setItem(SCHRIJF_CONCEPT+SCHR.o.id,el.value) }catch(e){}
+  const n=schrijfWoorden(el.value), [a,b]=SCHR.o.woorden, t=$('#schrTeller');
+  if(t){ t.textContent=`${n} woorden (${a}-${b})`; t.className='schrteller '+(n<a?'te-kort':n>b?'te-lang':'goed') }
+}
+function schrijfHulp(z){ const el=$('#schrTekst'); if(!el) return; const s=el.selectionStart||el.value.length, inv=z.replace(/ …$/,' ').replace(/…/g,''); el.value=el.value.slice(0,s)+inv+el.value.slice(el.selectionEnd||s); el.focus(); el.selectionStart=el.selectionEnd=s+inv.length; schrijfTyp(el) }
+function schrijfKlaar(){
+  if(!SCHR) return; const el=$('#schrTekst'); if(el) SCHR.tekst=el.value;
+  if(schrijfWoorden(SCHR.tekst)<Math.min(10,SCHR.o.woorden[0])){ melding('Schrijf eerst een stukje tekst.'); return }
+  SCHR.na=schrijfNakijken(SCHR.o,SCHR.tekst); SCHR.fase='na'; go('schrijfOpdracht');
+}
+function schrijfVerder(){ if(!SCHR) return; SCHR.fase='schrijf'; go('schrijfOpdracht') }
+function schrijfVink(j){ if(SCHR) SCHR.vink[j]=!SCHR.vink[j] }
+function schrijfOpslaan(){
+  if(!SCHR) return; const o=SCHR.o, na=SCHR.na, [a,b]=o.woorden;
+  const delen=[na.punten.filter(p=>p.ok).length/na.punten.length, Object.values(SCHR.vink).filter(Boolean).length/o.check.length, na.n>=a&&na.n<=b?1:.5];
+  const score=Math.round(100*delen.reduce((x,y)=>x+y,0)/delen.length), st=schrijfStaat(), oud=st[o.id];
+  st[o.id]={u:Date.now(),b:Math.max(score,oud&&oud.b||0)}; bewaar();
+  melding(`Opgeslagen: ${score}%. Je tekst blijft op dit apparaat staan.`); SCHR=null; go('schrijven');
+}
+function schrijfWis(){ if(!SCHR) return; try{ localStorage.removeItem(SCHRIJF_CONCEPT+SCHR.o.id) }catch(e){} SCHR.tekst=''; SCHR.fase='schrijf'; go('schrijfOpdracht') }
+function schrijfKopieer(){ if(!SCHR) return; try{ navigator.clipboard.writeText(SCHR.tekst).then(()=>melding('Je tekst staat op het klembord. Plak hem in een mail of document voor je docent.')) }catch(e){ melding('Kopiëren lukt niet op dit apparaat.') } }
+const schrijfBericht=o=>o.bericht?`<div class="schrbericht" lang="en">${esc(o.bericht).replace(/\n/g,'<br>')}</div>`:'';
+const schrijfPlaatjes=o=>o.plaatjes?`<div class="schrplaatjes">${o.plaatjes.map(([e,t],i)=>`<div><span aria-hidden="true">${e}</span><small>${i+1}. ${esc(t)}</small></div>`).join('')}</div>`:'';
+SCHERMEN.schrijfOpdracht=function(){
+  if(!SCHR) return SCHERMEN.schrijven();
+  const o=SCHR.o, kop=`<div class="top"><button class="terug" onclick="SCHR=null;go('schrijven')">← Schrijven</button><h1>${o.beeld} ${esc(o.titel)}</h1></div>`;
+  const opdr=`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">${esc(o.soort)} · ${esc(o.ref)}</span><p>${esc(o.situatie)}</p>${schrijfBericht(o)}${schrijfPlaatjes(o)}<p><b>${esc(o.opdracht)}</b></p>
+    <span class="eyebrow">Hierover schrijf je</span><ul class="klein">${o.punten.map(p=>`<li>${esc(p[0])}</li>`).join('')}</ul></div>`;
+  if(SCHR.fase==='schrijf'){
+    const n=schrijfWoorden(SCHR.tekst), [a,b]=o.woorden;
+    return `<div class="wrap smal">${kop}${opdr}
+     <div class="kaart" style="margin-top:12px"><label class="label" for="schrTekst">Jouw tekst</label>
+      <textarea id="schrTekst" class="schrtekst" lang="en" spellcheck="false" autocapitalize="sentences" rows="${o.woorden[1]>120?16:10}" oninput="schrijfTyp(this)" placeholder="Schrijf hier je tekst in het Engels…">${esc(SCHR.tekst)}</textarea>
+      <div class="schrteller ${n<a?'te-kort':n>b?'te-lang':'goed'}" id="schrTeller">${n} woorden (${a}-${b})</div>
+      <details class="ltdetails"><summary>Handige zinnen</summary><div class="schrhulp">${o.zinnen.map(z=>`<button type="button" class="chip" lang="en" onclick="schrijfHulp(this.textContent)">${esc(z)}</button>`).join('')}</div></details>
+      <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="schrijfKlaar()">Klaar, nakijken</button>${SCHR.tekst?`<button class="knop zacht klein" onclick="schrijfWis()">Opnieuw beginnen</button>`:''}</div>
+      <p class="zacht klein">De spellingcontrole staat uit: zo leer je het zelf. Je tekst blijft alleen op dit apparaat.</p></div></div>`;
+  }
+  const na=SCHR.na, [a,b]=o.woorden;
+  const wz=na.n<a?`Je tekst is te kort: ${na.n} woorden, minstens ${a}. Bij een toets kost dat punten.`:na.n>b?`Je tekst is te lang: ${na.n} woorden, hoogstens ${b}. Schrap wat er niet echt toe doet.`:`Goede lengte: ${na.n} woorden.`;
+  return `<div class="wrap smal">${kop}
+   <div class="kaart"><h2>Nakijken</h2>
+    <p class="schrstat ${na.n>=a&&na.n<=b?'goed':'let'}">${na.n>=a&&na.n<=b?'✓':'!'} ${esc(wz)}</p>
+    <span class="eyebrow">Staat alles erin?</span>${na.punten.map(p=>`<p class="schrstat ${p.ok?'goed':'let'}">${p.ok?'✓':'?'} ${esc(p.t)}${p.ok?'':' <small>niet gevonden. Kijk zelf of het erin staat.</small>'}</p>`).join('')}
+    <span class="eyebrow">Let op</span>${na.fouten.length?na.fouten.map(f=>`<p class="schrstat let">! ${f.uitleg} <small lang="en">Bij: “${esc(f.voorbeeld)}”</small></p>`).join(''):'<p class="schrstat goed">✓ Geen bekende fouten gevonden. Lees zelf ook nog na.</p>'}
+    <p class="zacht klein">De app herkent niet alles. Een docent of de checklist hieronder blijft nodig.</p></div>
+   <div class="schrnaast">
+    <div class="kaart"><span class="eyebrow">Jouw tekst</span><div class="schrlees" lang="en">${esc(SCHR.tekst).replace(/\n/g,'<br>')}</div></div>
+    <div class="kaart"><span class="eyebrow">Voorbeeldtekst</span><div class="schrlees" lang="en">${esc(o.model).replace(/\n/g,'<br>')}</div><p class="zacht klein">Een voorbeeld van een goede tekst. Jouw tekst mag anders zijn.</p></div></div>
+   <div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Checklist: wat lukte?</h3>${o.check.map((c,j)=>`<label class="skvink"><input type="checkbox" onchange="schrijfVink(${j})" ${SCHR.vink[j]?'checked':''}> ${esc(c)}</label>`).join('')}
+    <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="schrijfOpslaan()">Klaar</button><button class="knop zacht" onclick="schrijfVerder()">Tekst verbeteren</button><button class="knop zacht klein" onclick="schrijfKopieer()">Kopieer voor je docent</button></div></div></div>`;
+};
 
 // ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere opgaven) met rapportage =====
 // De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,
