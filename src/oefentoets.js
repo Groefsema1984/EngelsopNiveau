@@ -24,7 +24,7 @@ function maakToetsVolgensWijzer(e,bron){
   slots.forEach(x=>{ const lds=shuffle(LDS.filter(l=>l.niv===x.niv&&l.dom===x.dom&&!l.oefen)).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)); let gekozen=null;
     const vrij=lds.filter(l=>!items.some(y=>y.ld===l.id)); for(const ld of (vrij.length?vrij:lds)){ try{ gekozen=maak(ld.id); break }catch(err){} }
     if(gekozen) items.push(gekozen) });
-  return shuffle(items);
+  return geenDrieMc(shuffle(items),bron);
 }
 const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:{K:.25,W:.2,L:.25,G:.15,M:.15}},bron);
 function startOefentoets(id){
