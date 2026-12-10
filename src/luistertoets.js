@@ -173,9 +173,10 @@ function ltApparaat(r,rate){
     u.onend=()=>k(true); u.onerror=()=>k(false); speechSynthesis.speak(u);
   });
 }
-async function ltSpeelFragment(f){
-  const beurt=++OPNAME.beurt; STEM.bezig=true;
-  const regels=ltRegels(f), tempo=LT.t.tempo, traag=LT.modus==='oefen'&&LT.langzaam?.85:1;
+function ltSpeelFragment(f){ return ltSpeelRegels(ltRegels(f),LT.t.tempo,LT.modus==='oefen'&&LT.langzaam?.85:1) }
+// ook gebruikt door de gesprekken (gesprek.js): regels {stem, t, naam}, tempo zoals opgenomen, traag = extra vertraging
+async function ltSpeelRegels(regels,tempo,traag){
+  const beurt=++OPNAME.beurt; STEM.bezig=true; traag=traag||1;
   luisterStart(regels.reduce((n,r)=>n+r.t.length,0));
   if(window.LT_TEST_SNEL){ await ltWacht(30); luisterStop(true); STEM.bezig=false; return beurt===OPNAME.beurt }
   await ltOpnamesLaden(); if(beurt!==OPNAME.beurt) return false;

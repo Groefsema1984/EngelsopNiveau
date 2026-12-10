@@ -7,12 +7,15 @@ import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { file
 const HIER = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HIER, '..', '..'), MAP = path.join(REPO, 'stem', 'lt');
 const SLEUTEL = process.env.GOOGLE_TTS_KEY, MAX = Number((process.argv.find(a => a.startsWith('--max=')) || '').slice(6)) || Infinity;
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(REPO, 'src', 'inhoud', 'f1-luistertoetsen.js'), 'utf8') + ';this.LT={LUISTERTOETSEN,LT_STEMMEN,ltRegels,ltSleutel};', ctx);
-const { LUISTERTOETSEN, LT_STEMMEN, ltRegels, ltSleutel } = ctx.LT;
+const lees = f => fs.readFileSync(path.join(REPO, 'src', 'inhoud', f), 'utf8');
+vm.runInContext(lees('f1-luistertoetsen.js') + ';' + lees('f5-gesprekken.js') + ';this.LT={LUISTERTOETSEN,LT_STEMMEN,ltRegels,ltSleutel,gesprekOpnameRegels};', ctx);
+const { LUISTERTOETSEN, LT_STEMMEN, ltRegels, ltSleutel, gesprekOpnameRegels } = ctx.LT;
 const regels = new Map();
 for (const t of LUISTERTOETSEN) for (const f of t.fragmenten) for (const r of ltRegels(f)) {
   const k = ltSleutel(r.stem, t.tempo, r.t); if (!regels.has(k)) regels.set(k, { k, t: r.t, stem: LT_STEMMEN[r.stem], tempo: t.tempo });
 }
+// gesprekken en spreekkaarten (src/inhoud/f5-gesprekken.js): personage, jouw antwoorden, examinator, voorbeeldantwoorden
+for (const r of gesprekOpnameRegels()) { const k = ltSleutel(r.stem, r.tempo, r.t); if (!regels.has(k)) regels.set(k, { k, t: r.t, stem: LT_STEMMEN[r.stem], tempo: r.tempo }); }
 fs.mkdirSync(MAP, { recursive: true });
 const bestand = k => path.join(MAP, k + '.mp3');
 const nieuw = [...regels.values()].filter(z => !fs.existsSync(bestand(z.k))).slice(0, MAX);
@@ -37,6 +40,6 @@ let weg = 0;
 for (const f of fs.readdirSync(MAP)) { const k = f.replace(/\.mp3$/, ''); if (f.endsWith('.mp3') && !regels.has(k)) { fs.unlinkSync(path.join(MAP, f)); weg++; } }
 const k = [...regels.keys()].filter(x => fs.existsSync(bestand(x)));
 fs.writeFileSync(path.join(MAP, 'index.json'), JSON.stringify({ stemmen: LT_STEMMEN, k }) + '\n');
-console.log(`Luistertoetsen: ${nieuw.length - fout} nieuw opgenomen (${tekens} tekens), ${fout} mislukt, ${weg} oude weg, ${k.length} van ${regels.size} regels hebben een opname`);
+console.log(`Luistertoetsen en gesprekken: ${nieuw.length - fout} nieuw opgenomen (${tekens} tekens), ${fout} mislukt, ${weg} oude weg, ${k.length} van ${regels.size} regels hebben een opname`);
 if (kapot.size) console.log('Stemmen die Google niet kent: ' + [...kapot].join(', '));
 if (fout > nieuw.length / 10) process.exit(1);

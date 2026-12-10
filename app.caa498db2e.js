@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '6cc3cfffd8';
+const BOUW = 'caa498db2e';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -4360,6 +4360,140 @@ WT_THEMAS.push(
  'Cheers!|Proost! Bedankt! (informeel)|~ for your help.','Fine, thanks.|Goed, dank je.|How are you? ~','Bless you!|Gezondheid! (na niezen)|Atishoo! ~','Hurry up!|Schiet op!|~ We\'re late!']}
 );
 
+// ===== Gesprekken en spreekkaarten (stap 3 van "Engels volledig", 10-12-2026): spreken en gesprekken voeren zonder AI =====
+// Kerndoel 33B (po: eenvoudige gesprekjes) en 35C (vo: spreken en gesprekken voeren), Cambridge Speaking (Key, Preliminary, First).
+// Gesprek: een personage zegt iets (eigen stem en accent), jij kiest of zegt wat je terugzegt. Er is steeds één passend antwoord;
+// de andere keuzes passen niet in de situatie (verkeerde vraag beantwoord, te onbeleefd, of grammaticaal fout) en hebben eigen uitleg.
+// gesprek:   {id, niv, ref, titel, beeld, situatie, doel, partner:{naam, stem}, jij (stem voor jouw regels bij terugluisteren), beurten, slot}
+// beurt:     {p:'wat het personage zegt', n:'wat jij wilt zeggen (Nederlands)', k:['passend antwoord', 'fout§uitleg', 'fout§uitleg']}
+// Spreekkaart: {id, niv, ref, titel, beeld, deel, opdracht, vragen:['vraag van de examinator'], tijd (seconden per vraag), punten:[checklist], model:['voorbeeldantwoord per vraag']}
+const GESPREKKEN = [
+{id:'g-kennis',niv:3,ref:'A1−',titel:'Kennismaken',beeld:'👋',situatie:'Je bent op een camping in Engeland. Een meisje komt naar je toe.',doel:'Vertel hoe je heet, hoe oud je bent en waar je vandaan komt.',partner:{naam:'Lucy',stem:'gbV'},jij:'gbM2',beurten:[
+ {p:"Hi! I'm Lucy. What's your name?",n:'Zeg hoe je heet.',k:["My name is Sam.","I'm fine, thank you.§Dat zeg je als iemand vraagt hoe het gaat (How are you?). Lucy vraagt hoe je heet.","I'm ten.§Dat is je leeftijd. Lucy vraagt naar je naam."]},
+ {p:"Nice to meet you, Sam! How old are you?",n:'Zeg dat je tien jaar bent.',k:["I'm ten years old.","I have ten years.§Je leeftijd zeg je in het Engels met am, net als in het Nederlands met ben: I'm ten years old.","Yes, I am.§Lucy vraagt hoe oud je bent, niet of iets zo is."]},
+ {p:"Me too! Where are you from?",n:'Zeg dat je uit Nederland komt.',k:["I'm from the Netherlands.","I live in a tent.§Leuk om te vertellen, maar Lucy vraagt waar je vandaan komt.","I from Holland.§Je mist am: I'm from the Netherlands."]},
+ {p:"Cool! Do you want to play football with us?",n:'Zeg dat je dat graag wilt.',k:["Yes, please! I love football.","No, I don't like you.§Dat is heel onaardig. Als je niet wilt, zeg je: No, thank you.","Football is a sport.§Dat klopt, maar Lucy vraagt of je mee wilt doen."]}],
+ slot:"Great! Come on, let's go!"},
+{id:'g-ijs',niv:4,ref:'A1−',titel:'Een ijsje kopen',beeld:'🍦',situatie:'Je staat bij een ijskraam aan het strand in Engeland.',doel:'Bestel een ijsje met twee bolletjes en betaal.',partner:{naam:'Seller',stem:'gbM'},jij:'gbV',beurten:[
+ {p:"Hello! What would you like?",n:'Vraag om een ijsje, alsjeblieft.',k:["Can I have an ice cream, please?","Give me ice cream!§Zonder please klinkt dat onbeleefd. Vraag: Can I have an ice cream, please?","I like ice cream.§Leuk om te weten, maar je bestelt er niets mee."]},
+ {p:"Sure. Which flavours? We've got chocolate, vanilla and strawberry.",n:'Kies chocolade en aardbei.',k:["Chocolate and strawberry, please.","Yes, please.§De verkoper vraagt welke smaken je wilt. Noem ze.","I'm from the Netherlands.§Daar vraagt de verkoper niet naar. Noem de smaken."]},
+ {p:"In a cone or in a cup?",n:'Zeg dat je een hoorntje wilt.',k:["In a cone, please.","Two, please.§De verkoper vraagt of je een hoorntje (cone) of een bakje (cup) wilt.","It's sunny today.§Dat klopt misschien, maar beantwoord de vraag: cone of cup?"]},
+ {p:"Here you are. That's three pounds, please.",n:'Geef het geld en bedank.',k:["Here you are. Thank you!","How much is it?§De verkoper zei het al: three pounds.","No, thank you.§Dan zeg je dat je het niet wilt. Betaal en zeg Thank you."]}],
+ slot:"Thank you! Enjoy your ice cream!"},
+{id:'g-weg',niv:5,ref:'A1',titel:'De weg vragen',beeld:'🗺️',situatie:'Je bent in Londen en zoekt het station. Je spreekt een vrouw aan.',doel:'Vraag de weg naar het station en bedank.',partner:{naam:'Woman',stem:'gbV2'},jij:'gbM2',beurten:[
+ {p:"Yes? Can I help you?",n:'Vraag beleefd waar het station is.',k:["Excuse me, where is the station, please?","Where is station?§Je mist the en please. Beter: Excuse me, where is the station, please?","I'm a tourist.§Dat klopt misschien, maar zeg wat je zoekt."]},
+ {p:"The station? Go straight on and turn left at the traffic lights.",n:'Vraag of het ver is.',k:["Is it far?","Is it near the beach?§Dat vroeg je niet. Je wilt weten of het ver is: Is it far?","Turn left.§Je herhaalt haar woorden. Je wilt weten of het ver is."]},
+ {p:"No, it's about five minutes on foot.",n:'Bedank haar.',k:["Thank you very much!","You're welcome.§Dat zeg je als iemand jou bedankt. Jij bedankt haar: Thank you very much!","Five minutes.§Je herhaalt haar woorden. Bedank haar."]}],
+ slot:"You're welcome. Have a nice day!"},
+{id:'g-telefoon',niv:6,ref:'A1',titel:'Een vriend uitnodigen',beeld:'📱',situatie:'Je belt je Engelse vriend Jack. Je wilt hem uitnodigen voor je verjaardag.',doel:'Nodig Jack uit voor zaterdag en spreek een tijd af.',partner:{naam:'Jack',stem:'gbM2'},jij:'gbV',beurten:[
+ {p:"Hello?",n:'Zeg wie je bent.',k:["Hi Jack, it's Emma.","Hi Jack, I am Emma.§Aan de telefoon zeg je in het Engels it's Emma, niet I am Emma.","Who are you?§Jij belt Jack. Zeg eerst zelf wie je bent."]},
+ {p:"Oh hi, Emma! How are you?",n:'Zeg dat het goed gaat en vraag hoe het met hem gaat.',k:["I'm fine, thanks. And you?","I'm Emma.§Dat zei je al. Jack vraagt hoe het gaat.","I'm twelve.§Jack vraagt hoe het met je gaat, niet hoe oud je bent."]},
+ {p:"Good, thanks! What's up?",n:'Nodig hem uit voor je feest op zaterdag.',k:["Would you like to come to my party on Saturday?","You come to my party on Saturday.§Dat klinkt als een bevel. Vraag het: Would you like to come…?","I had a party on Saturday.§Dat is verleden tijd. Je nodigt hem uit voor een feest dat nog komt."]},
+ {p:"I'd love to! What time does it start?",n:'Zeg dat het om drie uur begint.',k:["It starts at three o'clock.","It's Saturday.§Dat zei je al. Jack vraagt hoe laat.","At my house.§Dat is waar, niet hoe laat."]}],
+ slot:"Great, see you on Saturday at three! Bye!"},
+{id:'g-restaurant',niv:7,ref:'A1+',titel:'In een café bestellen',beeld:'🍔',situatie:'Je zit met je familie in een café in Brighton. De ober komt naar je toe.',doel:'Bestel eten en drinken, vraag iets na en vraag om de rekening.',partner:{naam:'Waiter',stem:'auM'},jij:'gbV2',beurten:[
+ {p:"Hi there! Are you ready to order?",n:'Zeg dat je een burger met friet wilt.',k:["Yes, I'd like a burger and chips, please.","Yes, I want burger.§Dat is kortaf en je mist a. Beter: I'd like a burger, please.","Yes, I'm ready.§Dat klopt, maar zeg dan ook wat je wilt."]},
+ {p:"Sure. And what would you like to drink?",n:'Vraag welke drankjes er zijn.',k:["What drinks have you got?","I'd like to drink.§Je zegt alleen dat je iets wilt drinken. Vraag welke drankjes er zijn.","Yes, please.§De ober stelt een open vraag. Zeg wat je wilt of vraag wat er is."]},
+ {p:"We've got orange juice, apple juice, cola and lemonade.",n:'Kies appelsap.',k:["An apple juice, please.","I don't know.§De ober noemde de keuzes. Kies er één.","A lemon, please.§Een citroen is geen drankje. Kies: An apple juice, please."]},
+ {p:"Anything else?",n:'Zeg dat dat alles is.',k:["No, that's all, thanks.","Yes.§Dan moet je zeggen wat je nog meer wilt. Als dat alles is: No, that's all, thanks.","Anything.§Je herhaalt het woord van de ober. Zeg: No, that's all, thanks."]},
+ {p:"Here you are. Enjoy your meal!",n:'Vraag na het eten om de rekening.',k:["Could we have the bill, please?","Give me the money.§Dat betekent: geef mij het geld. Je wilt de rekening: the bill.","How much is the burger?§Dat kun je vragen, maar je wilt nu betalen. Vraag om de rekening."]}],
+ slot:"Of course. I'll be right back with the bill."},
+{id:'g-kaartjes',niv:7,ref:'A1+',titel:'Treinkaartjes kopen',beeld:'🚆',situatie:'Je staat bij het loket op een station in Engeland.',doel:'Koop een retourtje naar Oxford voor vandaag en vraag van welk perron de trein vertrekt.',partner:{naam:'Clerk',stem:'gbM'},jij:'gbV',beurten:[
+ {p:"Good morning. Where to?",n:'Vraag om een retourtje naar Oxford.',k:["A return ticket to Oxford, please.","I go to Oxford.§Zeg wat voor kaartje je wilt: a return ticket to Oxford, please.","Where is Oxford?§Je wilt een kaartje kopen, niet weten waar Oxford ligt."]},
+ {p:"Coming back today?",n:'Zeg dat je vandaag terugkomt.',k:["Yes, this evening.","Yes, I came back yesterday.§Dat is verleden tijd. Je komt vandaag terug.","Today is Monday.§De vraag is of je vandaag terugkomt. Zeg: Yes, this evening."]},
+ {p:"That's twenty-four pounds fifty, please.",n:'Vraag of je met de kaart kunt betalen.',k:["Can I pay by card?","Can I pay with money?§Geld is wel heel algemeen. Je wilt weten of het met de kaart kan: Can I pay by card?","Twenty-four pounds fifty.§Je herhaalt de prijs. Vraag of je met de kaart kunt betalen."]},
+ {p:"Of course. Here's your ticket.",n:'Vraag van welk perron de trein vertrekt.',k:["Which platform does the train leave from?","Which platform leaves the train?§De woordvolgorde is Nederlands. Engels: Which platform does the train leave from?","When is the train?§Je wilt weten welk perron, niet hoe laat."]}],
+ slot:"Platform two. The next train leaves in ten minutes."},
+{id:'g-dokter',niv:8,ref:'A2−',titel:'Bij de dokter',beeld:'🩺',situatie:'Je bent op vakantie in Schotland en voelt je niet goed. Je bent bij de huisarts.',doel:'Vertel wat je klachten zijn, hoe lang al, en vraag wat je moet doen.',partner:{naam:'Doctor',stem:'gbV2'},jij:'gbM2',beurten:[
+ {p:"Hello. What seems to be the problem?",n:'Zeg dat je keelpijn en koorts hebt.',k:["I've got a sore throat and a temperature.","I'm fine, thank you.§Dan zou je niet bij de dokter zitten. Vertel je klachten.","My throat is sore and temperature.§De zin is niet af. Beter: I've got a sore throat and a temperature."]},
+ {p:"I see. How long have you felt like this?",n:'Zeg dat het sinds gisteren is.',k:["Since yesterday.","For yesterday.§For gebruik je bij een periode (for two days). Bij een beginpunt: since yesterday.","Very bad.§De dokter vraagt hoe lang al, niet hoe erg."]},
+ {p:"Let me have a look. Open your mouth, please... It's a throat infection. Are you allergic to anything?",n:'Zeg dat je nergens allergisch voor bent.',k:["No, I'm not allergic to anything.","Yes, I am.§Dan moet je zeggen waarvoor. Ben je nergens allergisch voor: No, I'm not allergic to anything.","I have no allergic.§Allergic is een bijvoeglijk naamwoord: I'm not allergic to anything."]},
+ {p:"Good. I'll give you some medicine.",n:'Vraag hoe vaak je het moet innemen.',k:["How often should I take it?","How much does it cost?§Dat mag je ook vragen, maar je wilt weten hoe vaak je het inneemt.","How long is it?§Dat is onduidelijk. Vraag: How often should I take it?"]}],
+ slot:"Three times a day, after meals. You'll feel better in a few days."},
+{id:'g-afspraak',niv:8,ref:'A2−',titel:'Samen iets plannen',beeld:'🎳',situatie:'Je praat met je Engelse vriendin Mia over het weekend.',doel:'Doe een voorstel, reageer op haar idee en spreek een tijd en plek af.',partner:{naam:'Mia',stem:'usV'},jij:'gbM2',beurten:[
+ {p:"So, what shall we do this weekend?",n:'Stel voor om te gaan bowlen.',k:["How about going bowling?","We went bowling.§Dat is verleden tijd. Je doet een voorstel voor het weekend.","Bowling is a sport.§Dat is een feit, geen voorstel. Zeg: How about going bowling?"]},
+ {p:"Hmm, I went bowling last week. What about the cinema?",n:'Zeg dat je dat een goed idee vindt.',k:["Good idea! Which film?","No, I want bowling.§Dat is niet aardig. Mia ging vorige week al bowlen; ga mee in haar idee.","I'm not agree.§Fout Engels: niet eens zijn is I don't agree. En je wilt juist zeggen dat het een goed idee is."]},
+ {p:"There's a new comedy. It starts at seven on Saturday.",n:'Stel voor om om half zeven bij de bioscoop af te spreken.',k:["Shall we meet at the cinema at half past six?","We meet at half past seven.§Half zeven is half past six. En als voorstel zeg je: Shall we meet…?","At the cinema is good.§Je noemt geen tijd. Stel een tijd en plek voor."]},
+ {p:"Perfect. Should I book the tickets online?",n:'Zeg ja, en dat je haar het geld terugbetaalt.',k:["Yes, please. I'll pay you back.","Yes, I'll pay you black.§Black is zwart. Terugbetalen is pay back.","No, the tickets are online.§Mia vraagt of zij ze moet boeken. Zeg ja."]}],
+ slot:"Great, see you on Saturday!"},
+{id:'g-winkel',niv:9,ref:'A2',titel:'Iets terugbrengen',beeld:'🛍️',situatie:'Je hebt een trui gekocht in een winkel in Londen, maar hij is te klein.',doel:'Leg uit wat er is en vraag om een andere maat of je geld terug.',partner:{naam:'Assistant',stem:'inV'},jij:'gbV',beurten:[
+ {p:"Hello, how can I help you?",n:'Zeg dat je deze trui gisteren kocht, maar dat hij te klein is.',k:["I bought this jumper yesterday, but it's too small.","I have bought this jumper yesterday, but it's too small.§Bij yesterday gebruik je de past simple: I bought.","This jumper is small and I am small.§Dat is verwarrend. Zeg dat de trui te klein is: it's too small."]},
+ {p:"Oh, I'm sorry about that. Have you got the receipt?",n:'Zeg dat je het bonnetje hebt.',k:["Yes, here it is.","Yes, I have it got.§De woordvolgorde klopt niet. Zeg: Yes, here it is.","No problem.§De medewerker vraagt naar het bonnetje. Zeg of je het hebt."]},
+ {p:"Thank you. Would you like a bigger size, or would you prefer a refund?",n:'Vraag of ze hem in medium hebben.',k:["Have you got it in medium?","I prefer a bigger.§Dat is niet af: a bigger size. Je wilt vragen naar medium.","A refund, the medium.§Dat zijn twee dingen door elkaar. Vraag: Have you got it in medium?"]},
+ {p:"Let me check... I'm afraid we haven't got it in medium in blue. We've got it in green.",n:'Zeg dat je dan liever je geld terug wilt.',k:["In that case, I'd rather have a refund.","Then I take green.§Je wilde liever je geld terug. Zeg: I'd rather have a refund.","I'm afraid too.§I'm afraid betekent hier helaas; dat zegt de medewerker, niet jij."]}],
+ slot:"No problem. I'll put the money back on your card."},
+{id:'g-mening',niv:10,ref:'B1',titel:'Een plan bespreken',beeld:'🧑‍🤝‍🧑',situatie:'Je overlegt met je klasgenoot Oliver over een klassenuitje.',doel:'Geef je mening, reageer op zijn argument en kom samen tot een keuze.',partner:{naam:'Oliver',stem:'gbM2'},jij:'gbV',beurten:[
+ {p:"So, the class can choose between a museum, a theme park or a cooking workshop. What do you think?",n:'Zeg dat je het pretpark het leukst vindt en geef een reden.',k:["I'd go for the theme park, because everyone can enjoy it together.","The theme park is very expensive.§Dat is een argument tegen het pretpark, maar je wilde het juist kiezen.","I think yes.§Dat beantwoordt de vraag niet. Kies en geef een reden."]},
+ {p:"I see your point, but it's quite expensive. Not everyone can afford it.",n:'Geef toe dat hij gelijk heeft over de prijs en stel iets anders voor.',k:["That's true. Maybe the cooking workshop is a better choice, then.","I don't care about money.§Dat is weinig respectvol tegenover klasgenoten die het niet kunnen betalen.","Yes, it's expensive, so the theme park.§Dat is niet logisch: omdat het duur is, kies je het juist niet."]},
+ {p:"Good idea. We could eat what we make, so lunch is included.",n:'Reageer positief en voeg een voordeel toe.',k:["Exactly, and we'd learn something useful as well.","Yes, but lunch is not included.§Oliver zegt juist dat de lunch erbij zit.","I'm agree with you.§Fout Engels: I agree with you (zonder am)."]},
+ {p:"So shall we suggest the workshop to our teacher?",n:'Stem in en zeg dat jij het met de docent bespreekt.',k:["Yes, let's do that. I'll talk to her tomorrow.","Yes, let's do that. I talk to her yesterday.§Yesterday is verleden tijd. Iets wat je gaat doen: I'll talk to her tomorrow.","Suggest is a difficult word.§Dat beantwoordt de vraag niet."]}],
+ slot:"Great. I think everyone will like it."},
+{id:'g-sollicitatie',niv:10,ref:'B1',titel:'Sollicitatiegesprek voor een vakantiebaan',beeld:'💼',situatie:'Je solliciteert naar een vakantiebaan in een zomerkamp in Engeland.',doel:'Stel je voor, vertel over je ervaring en stel zelf een vraag.',partner:{naam:'Manager',stem:'usM'},jij:'gbM2',beurten:[
+ {p:"Thanks for coming in. Could you tell me a bit about yourself?",n:'Vertel kort wie je bent en wat je doet.',k:["Sure. I'm sixteen, I'm from Utrecht and I'm in my fourth year of secondary school.","Yes, I could.§Dat is een letterlijk antwoord op could you, maar je vertelt niets. Vertel over jezelf.","I am a very good boy.§Dat klinkt kinderachtig in een sollicitatiegesprek. Vertel wie je bent en wat je doet."]},
+ {p:"And why do you want to work at our summer camp?",n:'Zeg dat je graag met kinderen werkt en je Engels wilt verbeteren.',k:["I enjoy working with children, and I'd like to improve my English.","Because I need money.§Dat mag waar zijn, maar het overtuigt niet. Noem iets wat bij de baan past.","I enjoy to work with children.§Na enjoy komt -ing: I enjoy working with children."]},
+ {p:"Have you got any experience with children?",n:'Vertel dat je al twee jaar oppast en voetbaltraining geeft.',k:["Yes, I've been babysitting for two years, and I coach a junior football team.","Yes, I babysit since two years.§Het duurt nog: present perfect en for: I've been babysitting for two years.","Yes, children are nice.§Dat beantwoordt de vraag naar ervaring niet."]},
+ {p:"That's great. Do you have any questions for us?",n:'Vraag hoeveel uur per week je zou werken.',k:["Yes. How many hours a week would I work?","No, thank you, bye.§Het is beter om een vraag te stellen; dat laat interesse zien. Je wilde vragen naar de uren.","How many money do I get?§Fout Engels (how much money), en het klinkt alsof alleen het geld telt."]}],
+ slot:"About thirty hours a week. We'll let you know by Friday."},
+{id:'g-klacht',niv:11,ref:'B2',titel:'Een klacht over een hotel',beeld:'🏨',situatie:'Je kamer in een hotel in Dublin is niet wat je hebt geboekt. Je gaat naar de receptie.',doel:'Leg het probleem beleefd maar duidelijk uit en kom tot een oplossing.',partner:{naam:'Receptionist',stem:'gbV2'},jij:'gbM2',beurten:[
+ {p:"Good evening. Is everything all right with your room?",n:'Leg beleefd uit dat je een kamer met zeezicht hebt geboekt, maar uitkijkt op een parkeerplaats.',k:["I'm afraid not. I booked a room with a sea view, but mine overlooks the car park.","No. The room is terrible and you are terrible.§Dat is onbeleefd en niet specifiek. Leg rustig uit wat er mis is.","Yes, the car park is very nice.§Je wilt juist klagen over het uitzicht."]},
+ {p:"I'm so sorry about that. Unfortunately, all our sea-view rooms are taken tonight.",n:'Vraag of je morgen kunt verhuizen naar een kamer met zeezicht.',k:["Would it be possible to move to a sea-view room tomorrow, then?","Then I want my money back now!§Eerst kun je vragen naar een oplossing. Dit klinkt boos en snel.","Is it possible that I move tomorrow to a sea view?§De woordvolgorde is Nederlands. Beter: Would it be possible to move to a sea-view room tomorrow?"]},
+ {p:"Yes, that's no problem. And as an apology, we'll take ten per cent off your bill.",n:'Bedank haar en zeg dat je dat een redelijke oplossing vindt.',k:["Thank you, that sounds like a fair solution.","Only ten per cent?§Dat klinkt ondankbaar, terwijl je een redelijke oplossing krijgt.","Thank you, I'm agree.§Fout Engels: I agree (zonder am)."]},
+ {p:"You're welcome. Is there anything else I can do for you?",n:'Vraag hoe laat het ontbijt wordt geserveerd.',k:["Just one thing: what time is breakfast served?","What time serves the breakfast?§De woordvolgorde klopt niet. Beter: What time is breakfast served?","No, nothing. Goodbye forever.§Dat is vreemd en onvriendelijk. Je wilde vragen naar het ontbijt."]}],
+ slot:"Breakfast is served from seven to ten in the restaurant. Enjoy your stay."},
+{id:'g-discussie',niv:12,ref:'C1',titel:'Discussie: telefoons in de klas',beeld:'🗣️',situatie:'In een discussie op school verdedig jij een verbod op telefoons in de klas. Je tegenstander is Daniel.',doel:'Breng je standpunt naar voren, erken een tegenargument en weerleg het.',partner:{naam:'Daniel',stem:'usM'},jij:'gbV',beurten:[
+ {p:"Banning phones is old-fashioned. Students need to learn to use technology responsibly.",n:'Erken zijn punt, maar zeg dat afleiding een groter probleem is.',k:["I take your point, but research suggests that the mere presence of a phone reduces concentration.","You are wrong and old-fashioned.§Dat is een persoonlijke aanval, geen argument.","I agree. Phones are very useful.§Dan geef je je eigen standpunt op."]},
+ {p:"But surely teachers can just tell students to put their phones away?",n:'Leg uit waarom dat in de praktijk niet goed werkt.',k:["In theory, yes. In practice, it leads to constant conflict and wastes valuable lesson time.","Teachers are not surely.§Dat is geen goede zin en geen argument.","Yes, they can just do that.§Daarmee geef je Daniel gelijk en verzwak je je eigen standpunt."]},
+ {p:"What about students who need their phones for medical reasons, like diabetes apps?",n:'Zeg dat daar uitzonderingen voor kunnen gelden.',k:["That's a valid concern, and there should obviously be exceptions for medical needs.","Those students should stay at home.§Dat is onredelijk en kwetsend.","Diabetes is a disease.§Dat klopt, maar je reageert niet op het argument."]},
+ {p:"So you'd accept exceptions. Doesn't that weaken your position?",n:'Zeg dat het principe overeind blijft: de standaard is geen telefoon.',k:["Not at all. Exceptions don't undermine the principle; the default would still be phone-free lessons.","Yes, you win.§Je geeft het te snel op. Een uitzondering maakt de regel niet ongeldig.","My position is that I am sitting here.§Position betekent hier standpunt, niet de plek waar je zit."]}],
+ slot:"Fair enough. I suppose we'll have to agree to disagree."}
+];
+const SPREEKKAARTEN = [
+{id:'s-jezelf',niv:5,ref:'A1',titel:'Over jezelf',beeld:'🙋',deel:'Cambridge-stijl deel 1: vragen over jezelf',opdracht:'De examinator stelt je vragen over jezelf. Antwoord in hele zinnen en zeg bij elk antwoord nog iets extra.',
+ vragen:["What's your name?","How old are you?","Where do you live?","What's your favourite food? Why?"],tijd:20,
+ punten:['Ik antwoordde in hele zinnen','Ik zei bij elk antwoord iets extra','Ik sprak rustig en duidelijk'],
+ model:["My name is Sam. My friends call me Sammy.","I'm eleven years old. My birthday is in May.","I live in Alkmaar. It's a nice town with a big cheese market.","My favourite food is pizza, because I love cheese."]},
+{id:'s-dag',niv:6,ref:'A1',titel:'Mijn dag',beeld:'⏰',deel:'Cambridge-stijl deel 1',opdracht:'Vertel over een gewone dag van jou. Gebruik woorden als first, then, after that.',
+ vragen:["What time do you get up?","How do you go to school?","What do you do after school?","What do you do in the evening?"],tijd:25,
+ punten:['Ik gebruikte first, then of after that','Ik noemde tijden','Ik zei bij elk antwoord iets extra'],
+ model:["I get up at seven o'clock. First I have a shower.","I go to school by bike. It takes ten minutes.","After school I play football or I meet my friends.","In the evening I do my homework and then I watch TV."]},
+{id:'s-vakantie',niv:7,ref:'A1+',titel:'Een vakantie',beeld:'🏖️',deel:'Cambridge-stijl deel 2: vertellen',opdracht:'Vertel over een vakantie die je leuk vond. Gebruik de verleden tijd.',
+ vragen:["Where did you go on holiday?","Who did you go with?","What did you do there?","What was the best thing about the holiday?"],tijd:30,
+ punten:['Ik gebruikte de verleden tijd (went, stayed, saw)','Ik gaf een reden met because','Ik sprak zonder lange stiltes'],
+ model:["Last summer I went to the south of France.","I went with my parents and my little sister.","We stayed at a campsite near a lake. We swam every day and we went canoeing.","The best thing was the canoe trip, because we saw a beaver."]},
+{id:'s-plaatje',niv:8,ref:'A2−',titel:'Vertel over een foto',beeld:'🖼️',deel:'Cambridge-stijl deel 2: beschrijven',opdracht:'Stel je een foto voor van een drukke markt in een stad. Beschrijf wat je ziet en wat de mensen doen.',
+ vragen:["Describe the photo. What can you see?","What are the people doing?","Would you like to go to a market like this? Why or why not?"],tijd:40,
+ punten:['Ik gebruikte there is / there are','Ik gebruikte de present continuous (are buying, is selling)','Ik gaf mijn mening met een reden'],
+ model:["In this photo there's a busy market in a city. There are lots of stalls with fruit and vegetables.","A man is selling apples, and a woman is buying flowers. Some children are eating ice cream.","Yes, I'd love to go there, because I like trying new food and it looks very lively."]},
+{id:'s-vrijetijd',niv:8,ref:'A2−',titel:'Vrije tijd',beeld:'🎨',deel:'Cambridge-stijl deel 1 en 2',opdracht:'Vertel over je hobby\'s. Vergelijk ze en zeg wat je later nog wilt leren.',
+ vragen:["What do you like doing in your free time?","How often do you do it?","Is it better to do hobbies alone or with friends? Why?","What would you like to learn in the future?"],tijd:35,
+ punten:['Ik gebruikte often, sometimes of every week','Ik vergeleek (better, more fun)','Ik gebruikte would like to'],
+ model:["In my free time I like drawing and playing basketball.","I play basketball twice a week, and I draw almost every day.","I think it's more fun with friends, because you can help each other and laugh together.","In the future I'd like to learn to play the guitar."]},
+{id:'s-school',niv:9,ref:'A2',titel:'School en toekomst',beeld:'🎓',deel:'Cambridge Key-stijl deel 1',opdracht:'Beantwoord vragen over je school en je plannen. Gebruik ook going to en will.',
+ vragen:["What's your favourite subject at school? Why?","Tell me about a teacher you like.","What are you going to do after secondary school?","Do you think you will live in another country one day?"],tijd:35,
+ punten:['Ik gebruikte going to en will goed','Ik gaf redenen met because','Ik zei per antwoord twee of drie zinnen'],
+ model:["My favourite subject is biology, because I find the human body fascinating.","My English teacher is great. She's funny and she always explains things clearly.","After secondary school I'm going to study to become a physiotherapist.","Maybe. I think I'll work abroad for a year, perhaps in Canada."]},
+{id:'s-discussie',niv:10,ref:'B1',titel:'Samen kiezen',beeld:'🤝',deel:'Cambridge Preliminary-stijl deel 3: samen overleggen',opdracht:'Je school wil geld uitgeven aan één ding: een nieuwe sporthal, laptops voor alle leerlingen, of een moestuin. Bespreek de voor- en nadelen en kies.',
+ vragen:["Which of these would be best for your school? Why?","What are the disadvantages of the other options?","Which one would most students choose, do you think?"],tijd:45,
+ punten:['Ik noemde voordelen én nadelen','Ik gebruikte I think, in my opinion, on the other hand','Ik kwam tot een keuze met een reden'],
+ model:["I think laptops would be the best choice, because students use them in almost every lesson.","A new sports hall would be great, but it's very expensive. A vegetable garden is a nice idea, but it needs a lot of work in summer when nobody is at school.","Most students would probably choose the sports hall, because it's more fun. But I still think laptops are more useful."]},
+{id:'s-mening',niv:11,ref:'B2',titel:'Je mening onderbouwen',beeld:'💬',deel:'Cambridge First-stijl deel 4: discussie',opdracht:'Beantwoord de vragen uitgebreid. Geef je mening, onderbouw die met voorbeelden en noem ook een ander standpunt.',
+ vragen:["Some people say social media makes young people lonely. What do you think?","Should schools teach students how to manage money?","Is it better to live in a city or in the countryside when you are young?"],tijd:60,
+ punten:['Ik gaf een duidelijke mening','Ik onderbouwde met een voorbeeld','Ik noemde een ander standpunt (on the other hand, some people argue)','Ik gebruikte signaalwoorden (however, therefore, for instance)'],
+ model:["I think it depends on how you use it. If you only scroll, you can feel left out. However, many young people also use it to stay in touch with friends who live far away.","Definitely. Many teenagers get a part-time job, but they don't learn how to budget or what a loan really costs. Therefore, I believe schools should include it in the curriculum.","On the one hand, a city offers more opportunities, such as clubs and concerts. On the other hand, the countryside is safer and quieter. Personally, I'd choose a city, because there's more to do."]},
+{id:'s-betoog',niv:12,ref:'C1',titel:'Een kort betoog',beeld:'🎤',deel:'Cambridge Advanced-stijl deel 2 en 4',opdracht:'Houd een kort betoog en reageer op lastige vervolgvragen. Gebruik genuanceerde taal en hedging (it could be argued, to some extent).',
+ vragen:["To what extent should governments limit the use of cars in city centres?","Some argue that this mainly affects people on low incomes. How would you respond?","Can you think of a city where this has worked well?"],tijd:75,
+ punten:['Ik gaf een genuanceerd standpunt (to some extent, it could be argued)','Ik reageerde op het tegenargument zonder het weg te wuiven','Ik gebruikte een concreet voorbeeld','Ik sprak vloeiend met variatie in zinsbouw'],
+ model:["To a large extent, I believe they should. Cars in city centres cause air pollution and noise, and they take up space that could be used for parks or cycle lanes.","That's a fair point, and it shouldn't be dismissed. However, the solution is not to keep cars, but to make public transport cheaper and more frequent, so that everyone benefits.","Ghent in Belgium is a good example. After cars were restricted in the centre, cycling increased sharply and the city became noticeably quieter."]}
+];
+// alle regels die opgenomen worden (tools/stem/luistertoets.mjs): personage, jouw goede antwoorden, examinator en voorbeeldantwoorden
+const gespTempo=n=>n<=4?.88:n<=6?.92:n<=8?.95:1;
+function gesprekOpnameRegels(){
+  const uit=[];
+  GESPREKKEN.forEach(g=>{ const t=gespTempo(g.niv); g.beurten.forEach(b=>{ uit.push({stem:g.partner.stem,tempo:t,t:b.p}); uit.push({stem:g.jij,tempo:t,t:b.k[0]}) }); uit.push({stem:g.partner.stem,tempo:t,t:g.slot}) });
+  SPREEKKAARTEN.forEach(s=>{ const t=gespTempo(s.niv); s.vragen.forEach(v=>uit.push({stem:'gbV2',tempo:t,t:v})); s.model.forEach(m=>uit.push({stem:'gbM2',tempo:t,t:m})) });
+  return uit;
+}
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
@@ -4728,9 +4862,9 @@ function menu(){
   const om=$('#opmenu'); if(om) om.innerHTML=(!S||!S.naam)&&!(typeof SCHOOL!=='undefined'&&SCHOOL)?OPEN_MENU():'';
   if(!S||!S.naam){ m.innerHTML=''; return }
   if(!S.niv){ m.innerHTML=''; return }
-  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['woorden','Woorden'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['ouders','Ouders'],['account','Account']];
+  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['woorden','Woorden'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['luistertoets','Luistertoets'],['gesprekken','Spreken'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
-  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))||(k==='woorden'&&scherm==='wtKaart')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
+  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')||(k==='luistertoets'&&/^lt[A-Z]/.test(scherm))||(k==='woorden'&&scherm==='wtKaart')||(k==='gesprekken'&&['gesprek','spreekkaart'].includes(scherm))?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
     `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;
 }
 function profiel(){
@@ -4823,6 +4957,7 @@ home(){
         <button class="verder" onclick="startFit()"><b>Woordflits · 2 minuten</b><small>Engelse woorden en vormen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('woorden')"><b>Woorden leren${typeof wtTeHerhalen==='function'&&wtTeHerhalen().length?` · ${wtTeHerhalen().length} te herhalen`:''}</b><small>Elke dag een korte ronde, met slim herhalen per woord</small><span>›</span></button>`:''}
         <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
+        ${n>=3?`<button class="verder" onclick="go('gesprekken')"><b>Spreken</b><small>Voer een gesprek met een personage${n>=5?' of oefen een mondeling met een spreekkaart':''}</small><span>›</span></button>`:''}
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
       ${erkKaart()}
@@ -6810,9 +6945,10 @@ function ltApparaat(r,rate){
     u.onend=()=>k(true); u.onerror=()=>k(false); speechSynthesis.speak(u);
   });
 }
-async function ltSpeelFragment(f){
-  const beurt=++OPNAME.beurt; STEM.bezig=true;
-  const regels=ltRegels(f), tempo=LT.t.tempo, traag=LT.modus==='oefen'&&LT.langzaam?.85:1;
+function ltSpeelFragment(f){ return ltSpeelRegels(ltRegels(f),LT.t.tempo,LT.modus==='oefen'&&LT.langzaam?.85:1) }
+// ook gebruikt door de gesprekken (gesprek.js): regels {stem, t, naam}, tempo zoals opgenomen, traag = extra vertraging
+async function ltSpeelRegels(regels,tempo,traag){
+  const beurt=++OPNAME.beurt; STEM.bezig=true; traag=traag||1;
   luisterStart(regels.reduce((n,r)=>n+r.t.length,0));
   if(window.LT_TEST_SNEL){ await ltWacht(30); luisterStop(true); STEM.bezig=false; return beurt===OPNAME.beurt }
   await ltOpnamesLaden(); if(beurt!==OPNAME.beurt) return false;
@@ -6990,6 +7126,197 @@ function wtKlaar(){
    <p class="zacht">${nieuw?`${nieuw} nieuwe woorden geleerd. `:''}De woorden komen terug op het moment dat je ze bijna zou vergeten.</p>
    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('woorden')">Naar de woordtrainer</button>${wtTeHerhalen().length||wtNieuweWoorden().length?`<button class="knop" onclick="wtStart()">Nog een ronde</button>`:''}</div></div></div>`});
 }
+
+// ===== Gesprekken en spreekkaarten: spreken en gesprekken voeren, zonder AI (stap 3 van "Engels volledig") =====
+// Inhoud: src/inhoud/f5-gesprekken.js. Twee onderdelen:
+//  - Gesprek: een personage zegt iets met een eigen stem. Jij ziet wat je wilt zeggen (in het Nederlands) en kiest of zegt
+//    het passende Engelse antwoord. Een fout antwoord krijgt eigen uitleg en je probeert het opnieuw. Aan het eind hoor je
+//    het hele gesprek terug, met twee stemmen.
+//  - Spreekkaart: zoals bij een mondeling of Cambridge Speaking. De examinator stelt vragen, jij antwoordt hardop binnen de tijd.
+//    Opnemen kan als de microfoon mag; de opname blijft op dit apparaat en wordt nooit verstuurd. Daarna luister je terug,
+//    hoor je een voorbeeldantwoord en vink je de checklist af.
+// Opslag: S.gesp = {id:{u:tijd, b:beste score}}. Geen namen, geen opnames, alleen getallen.
+const gspStaat=()=>{ if(!S.gesp||typeof S.gesp!=='object') S.gesp={}; return S.gesp };
+const gspMicKan=()=>typeof micAan==='function'&&micAan();
+const gspOpnemenKan=()=>typeof navigator!=='undefined'&&navigator.mediaDevices&&typeof MediaRecorder!=='undefined'&&typeof micToegestaan==='function'&&micToegestaan();
+function gspRegel(stem,t,naam){ return {stem,t,naam:naam||''} }
+function gspSpeel(regels,niv){ stopVoorlezen(); try{ ontgrendelAudio() }catch(e){} return ltSpeelRegels(regels,gespTempo(niv),1) }
+function gspBewaar(id,score){ const st=gspStaat(), oud=st[id]; st[id]={u:Date.now(),b:Math.max(score,oud&&oud.b||0)}; bewaar() }
+
+// ----- overzicht -----
+SCHERMEN.gesprekken=function(){
+  const n=S&&S.niv||5, st=gspStaat();
+  if(n<3) return `<div class="wrap smal"><div class="top"><h1>Spreken</h1></div><div class="kaart"><p>Gesprekken voeren begint vanaf groep 5. In groep 3 en 4 oefen je spreken door te luisteren en na te zeggen, bij Spreken op je dashboard.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
+  const label=x=>x.niv>n+1?' · pittig':x.niv<n-2?' · makkelijk':'';
+  const kaart=(x,klik,soort)=>{ const r=st[x.id]; return `<button class="verder" onclick="${klik}"><b>${x.beeld} ${esc(x.titel)}</b><small>${esc(x.ref)} · niveau ${x.niv}${label(x)}${soort?' · '+esc(soort):''}${r?` · beste ${r.b}%`:''}</small><span>›</span></button>` };
+  const pas=l=>l.filter(x=>x.niv<=n+1), meer=l=>l.filter(x=>x.niv>n+1);
+  const gl=GESPREKKEN, sk=n>=5?SPREEKKAARTEN:[];
+  return `<div class="wrap smal"><div class="top"><h1>Spreken</h1></div>
+   <p>Oefen echte gesprekken: een personage praat tegen je en jij antwoordt. ${gspMicKan()?'Je kunt je antwoord kiezen of hardop zeggen.':'Je kiest wat je terugzegt. Zeg het daarna ook hardop: zo onthoud je het het best.'}</p>
+   <div class="kaart"><h3 class="kaartkop">Gesprekken</h3>${pas(gl).map(g=>kaart(g,`gspStart('${g.id}')`)).join('')||'<p class="zacht">Nog geen gesprekken op jouw niveau.</p>'}
+    ${meer(gl).length?`<details class="ltdetails"><summary>Moeilijkere gesprekken</summary>${meer(gl).map(g=>kaart(g,`gspStart('${g.id}')`)).join('')}</details>`:''}</div>
+   ${sk.length?`<div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Spreekkaarten</h3><p class="zacht klein">Zoals bij een mondeling: de examinator stelt vragen en jij praat zelf, binnen de tijd.</p>${pas(sk).map(s=>kaart(s,`skStart('${s.id}')`,s.deel)).join('')}
+    ${meer(sk).length?`<details class="ltdetails"><summary>Moeilijkere spreekkaarten</summary>${meer(sk).map(s=>kaart(s,`skStart('${s.id}')`,s.deel)).join('')}</details>`:''}</div>`:''}
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Zo word je beter in spreken</h3><ul class="klein"><li>Zeg niet alleen yes of no: geef altijd een stukje extra.</li><li>Weet je een woord niet? Omschrijf het: <i lang="en">It's a thing you use to…</i></li><li>Even nadenken mag. Zeg dan <i lang="en">Let me think…</i> of <i lang="en">Well…</i></li><li>Fouten maken hoort erbij. Doorpraten is belangrijker dan perfect zijn.</li></ul></div></div>`;
+};
+
+// ----- gesprek -----
+let GSP=null;
+function gspStart(id){
+  const g=GESPREKKEN.find(x=>x.id===id); if(!g) return;
+  try{ ontgrendelAudio() }catch(e){}
+  GSP={g,i:0,log:[],eerste:0,fouten:{},fase:'luister',keuzes:null,fb:'',start:Date.now()};
+  go('gesprek'); gspBeurt();
+}
+function gspKeuzes(b){ return shuffle(b.k.map((x,j)=>{ const [t,fb]=x.split('§'); return {t,fb:fb||'',goed:j===0} })) }
+function gspBeurt(){
+  if(!GSP) return; const g=GSP.g, b=g.beurten[GSP.i];
+  GSP.log.push({wie:'p',t:b.p}); GSP.fase='luister'; GSP.keuzes=gspKeuzes(b); GSP.fb=''; GSP.mis=new Set(); gspToon();
+  const mijn=GSP; gspSpeel([gspRegel(g.partner.stem,b.p,g.partner.naam)],g.niv).then(()=>{ if(GSP!==mijn||GSP.fase!=='luister') return; GSP.fase='kies'; gspToon() });
+}
+function gspNuKiezen(){ if(!GSP||GSP.fase!=='luister') return; stopVoorlezen(); GSP.fase='kies'; gspToon() }
+function gspHerhaal(){ if(!GSP) return; const g=GSP.g, b=g.beurten[GSP.i]; if(b) gspSpeel([gspRegel(g.partner.stem,b.p,g.partner.naam)],g.niv) }
+function gspKies(j){
+  if(!GSP||GSP.fase!=='kies') return; const k=GSP.keuzes[j]; if(!k) return;
+  if(!k.goed){ GSP.mis.add(j); GSP.fouten[GSP.i]=true; GSP.fb=k.fb; gspToon(); return }
+  if(!GSP.fouten[GSP.i]) GSP.eerste++;
+  const g=GSP.g; GSP.log.push({wie:'j',t:k.t}); GSP.fase='zeg'; GSP.fb=''; gspToon();
+  const mijn=GSP;
+  gspSpeel([gspRegel(g.jij,k.t,'')],g.niv).then(()=>{ if(GSP!==mijn) return; gspVolgende() });
+}
+function gspVolgende(){
+  if(!GSP) return; GSP.i++;
+  if(GSP.i<GSP.g.beurten.length) return gspBeurt();
+  const g=GSP.g; GSP.log.push({wie:'p',t:g.slot}); GSP.fase='slot'; gspToon();
+  const mijn=GSP; gspSpeel([gspRegel(g.partner.stem,g.slot,g.partner.naam)],g.niv).then(()=>{ if(GSP!==mijn) return; gspKlaar() });
+}
+function gspKlaar(){
+  if(!GSP||GSP.fase==='klaar') return; stopVoorlezen();
+  const n=GSP.g.beurten.length; GSP.score=Math.round(100*GSP.eerste/n); GSP.fase='klaar';
+  try{ gspBewaar(GSP.g.id,GSP.score) }catch(e){}
+  gspToon();
+}
+function gspTerugluisteren(){
+  if(!GSP) return; const g=GSP.g, r=[];
+  g.beurten.forEach(b=>{ r.push(gspRegel(g.partner.stem,b.p,g.partner.naam)); r.push(gspRegel(g.jij,b.k[0].split('§')[0],'')) });
+  r.push(gspRegel(g.partner.stem,g.slot,g.partner.naam)); gspSpeel(r,g.niv);
+}
+function gspStoppen(){ stopVoorlezen(); try{ if(GSP_HERK) GSP_HERK.abort() }catch(e){} GSP=null; go('gesprekken') }
+// hardop zeggen: de spraakherkenning vergelijkt wat je zei met alle keuzes
+let GSP_HERK=null;
+function gspZeg(){
+  if(!GSP||GSP.fase!=='kies'||!Spraak) return; stopVoorlezen();
+  try{ if(GSP_HERK) GSP_HERK.abort() }catch(e){}
+  const r=new Spraak(); GSP_HERK=r; r.lang='en-GB'; r.interimResults=false; r.maxAlternatives=5; r.continuous=false;
+  const st=$('#gspStatus'), kn=$('#gspZegKnop'); if(kn){ kn.disabled=true; kn.textContent='🎙️ Ik luister…' } if(st) st.textContent='Spreek nu.';
+  r.onresult=e=>{
+    const alts=[...e.results[0]].map(x=>x.transcript); if(!GSP||GSP.fase!=='kies') return;
+    const score=GSP.keuzes.map(k=>Math.max(...alts.map(a=>zegScore(a,k.t))));
+    const best=score.indexOf(Math.max(...score)), k=GSP.keuzes[best];
+    if(k.goed&&score[best]>=ZEG_GRENS-1e-9){ melding('Goed gezegd!'); gspKies(best); return }
+    if(!k.goed&&score[best]>=ZEG_GRENS-1e-9){ gspKies(best); return }
+    if(st) st.textContent=`Ik hoorde: "${alts[0]||''}". Dat herkende ik niet goed. Probeer het nog een keer, of kies hieronder.`;
+  };
+  r.onerror=e=>{ if(st) st.textContent=e.error==='no-speech'?'Ik hoorde niets. Probeer het nog een keer, iets harder.':'Dat lukte niet. Kies je antwoord hieronder.';
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; bewaar(false) } };
+  r.onend=()=>{ const kn2=$('#gspZegKnop'); if(kn2){ kn2.disabled=false; kn2.textContent='🎤 Zeg het' } };
+  try{ r.start() }catch(e){ if(st) st.textContent='Dat lukte niet. Kies je antwoord hieronder.' }
+}
+function gspToon(){ if(scherm==='gesprek') go('gesprek') }
+const gspBel=(x,g)=>x.wie==='p'?`<div class="gspbel gspp"><b>${esc(g.partner.naam)}</b><span lang="en">${esc(x.t)}</span></div>`:`<div class="gspbel gspj"><b>Jij</b><span lang="en">${esc(x.t)}</span></div>`;
+SCHERMEN.gesprek=function(){
+  if(!GSP) return SCHERMEN.gesprekken();
+  const g=GSP.g, b=g.beurten[GSP.i];
+  const kop=`<div class="top"><button class="terug" onclick="gspStoppen()">← Stoppen</button><h1>${g.beeld} ${esc(g.titel)}</h1></div>`;
+  if(GSP.fase==='klaar'){
+    const s=GSP.score, zin=s===100?'Perfect! Je wist steeds meteen wat je moest zeggen.':s>=75?'Goed gedaan! Bijna alles in één keer goed.':s>=50?'Netjes. Speel het nog een keer, dan gaat het vlotter.':'Dit gesprek is nog lastig. Speel het nog een keer en lees de uitleg goed.';
+    return `<div class="wrap smal">${kop}<div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">${esc(g.ref)} · niveau ${g.niv}</span><div class="cijfer ${s>=70?'vold':''}">${s}%</div><h2>${esc(zin)}</h2>
+     <p class="zacht">${GSP.eerste} van de ${g.beurten.length} beurten in één keer goed.</p>
+     <div class="gsplog" style="text-align:left">${GSP.log.map(x=>gspBel(x,g)).join('')}</div>
+     <p class="klein">Tip: lees het gesprek hardop, samen met iemand. Jij bent <b>Jij</b>, de ander is ${esc(g.partner.naam)}.</p>
+     <div class="voet" style="justify-content:center;flex-wrap:wrap"><button class="knop zacht" onclick="gspTerugluisteren()">▶ Luister het hele gesprek</button><button class="knop zacht" onclick="gspStart('${g.id}')">Nog een keer</button><button class="knop" onclick="GSP=null;go('gesprekken')">Naar Spreken</button></div></div></div>`;
+  }
+  const keuze=GSP.fase==='kies'&&b?`<div class="kaart gspbeurt"><span class="eyebrow">Wat zeg je terug?</span><p class="gspdoel">${esc(b.n)}</p>
+     ${gspMicKan()?`<div class="zegblok"><button type="button" class="knop zegknop" id="gspZegKnop" onclick="gspZeg()">🎤 Zeg het</button><p class="zacht klein" id="gspStatus">Zeg je antwoord hardop in het Engels, of kies hieronder.</p></div>`:''}
+     <div class="gspkeuzes">${GSP.keuzes.map((k,j)=>`<button class="optie${GSP.mis.has(j)?' fout':''}" lang="en" ${GSP.mis.has(j)?'disabled':''} onclick="gspKies(${j})">${esc(k.t)}</button>`).join('')}</div>
+     ${GSP.fb?`<div class="fb fout" role="status"><b>Niet passend.</b> ${esc(GSP.fb)} Probeer het nog een keer.</div>`:''}</div>`:'';
+  const wacht=GSP.fase==='luister'?`<div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="gspNuKiezen()">Ik heb het gehoord</button></div>`:'';
+  return `<div class="wrap smal">${kop}
+   <div class="kaart"><p class="ltsituatie"><b>Situatie:</b> ${esc(g.situatie)}</p><p class="zacht klein"><b>Doel:</b> ${esc(g.doel)}</p>
+    <div class="gspvoortgang">Beurt ${Math.min(GSP.i+1,g.beurten.length)} van ${g.beurten.length}</div></div>
+   <div class="gsplog" aria-live="polite">${GSP.log.map(x=>gspBel(x,g)).join('')}</div>
+   ${wacht}${keuze}
+   ${GSP.fase==='kies'?`<div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="gspHerhaal()">▶ Nog eens horen</button></div>`:''}</div>`;
+};
+
+// ----- spreekkaart -----
+let SK=null;
+function skStart(id){
+  const s=SPREEKKAARTEN.find(x=>x.id===id); if(!s) return;
+  try{ ontgrendelAudio() }catch(e){}
+  SK={s,i:-1,fase:'intro',opnames:[],vink:{},timer:null,rest:0,rec:null,stream:null};
+  go('spreekkaart');
+}
+async function skVraag(){
+  if(!SK) return; SK.i++; skStopOpname();
+  if(SK.i>=SK.s.vragen.length){ SK.fase='terug'; skStopStream(); return go('spreekkaart') }
+  SK.fase='vraag'; go('spreekkaart');
+  const mijn=SK; await gspSpeel([gspRegel('gbV2',SK.s.vragen[SK.i],'Examiner')],SK.s.niv);
+  if(SK!==mijn||SK.fase!=='vraag') return;
+  SK.fase='praat'; SK.rest=SK.s.tijd; go('spreekkaart'); skOpnemen();
+  clearInterval(SK.timer); SK.timer=setInterval(()=>{ if(!SK) return; SK.rest--; const el=$('#skTijd'); if(el) el.textContent=SK.rest; if(SK.rest<=0) skVraag() },1000);
+}
+function skHerhaalVraag(){ if(SK&&SK.i>=0) gspSpeel([gspRegel('gbV2',SK.s.vragen[SK.i],'Examiner')],SK.s.niv) }
+async function skOpnemen(){
+  if(!SK||!SK.opnemen) return;
+  try{
+    if(!SK.stream) SK.stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(!SK||SK.fase!=='praat') return;
+    const delen=[], rec=new MediaRecorder(SK.stream), i=SK.i; SK.rec=rec;
+    rec.ondataavailable=e=>{ if(e.data&&e.data.size) delen.push(e.data) };
+    rec.onstop=()=>{ if(SK&&delen.length) SK.opnames[i]=URL.createObjectURL(new Blob(delen,{type:rec.mimeType||'audio/webm'})) };
+    rec.start();
+  }catch(e){ if(SK){ SK.opnemen=false; melding('Opnemen lukt niet op dit apparaat. Praat gewoon hardop.') } }
+}
+function skStopOpname(){ if(!SK) return; clearInterval(SK.timer); try{ if(SK.rec&&SK.rec.state!=='inactive') SK.rec.stop() }catch(e){} SK.rec=null }
+function skStopStream(){ if(SK&&SK.stream){ try{ SK.stream.getTracks().forEach(t=>t.stop()) }catch(e){} SK.stream=null } }
+function skBegin(opnemen){ if(!SK) return; SK.opnemen=!!opnemen&&gspOpnemenKan(); skVraag() }
+function skSpeelOpname(i){ if(!SK||!SK.opnames[i]) return; stopVoorlezen(); try{ const a=new Audio(SK.opnames[i]); a.play() }catch(e){} }
+function skModel(i){ if(SK) gspSpeel([gspRegel('gbM2',SK.s.model[i],'')],SK.s.niv) }
+function skVink(j){ if(!SK) return; SK.vink[j]=!SK.vink[j] }
+function skKlaar(){
+  if(!SK) return; const n=SK.s.punten.length, v=Object.values(SK.vink).filter(Boolean).length;
+  try{ gspBewaar(SK.s.id,Math.round(100*v/n)) }catch(e){}
+  melding(v===n?'Top! Alles van de checklist gelukt.':`Je vinkte ${v} van de ${n} punten aan. Probeer de rest de volgende keer.`);
+  skStoppen();
+}
+function skStoppen(){ stopVoorlezen(); skStopOpname(); skStopStream(); if(SK) SK.opnames.forEach(u=>{ try{ URL.revokeObjectURL(u) }catch(e){} }); SK=null; go('gesprekken') }
+SCHERMEN.spreekkaart=function(){
+  if(!SK) return SCHERMEN.gesprekken();
+  const s=SK.s, kop=`<div class="top"><button class="terug" onclick="skStoppen()">← Stoppen</button><h1>${s.beeld} ${esc(s.titel)}</h1></div>`;
+  if(SK.fase==='intro') return `<div class="wrap smal">${kop}<div class="kaart"><span class="eyebrow" style="color:var(--knop)">${esc(s.deel)} · ${esc(s.ref)}</span>
+    <p>${esc(s.opdracht)}</p><p class="zacht klein">Je krijgt ${s.vragen.length} vragen. Na elke vraag heb je ${s.tijd} seconden om te antwoorden. Praat hardop, ook als je alleen bent.</p>
+    <span class="eyebrow">Hier let je op</span><ul class="klein">${s.punten.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+    ${gspOpnemenKan()?`<p class="zacht klein">Als je opneemt, kun je jezelf straks terugluisteren. De opname blijft op dit apparaat en wordt nergens naartoe gestuurd.</p>`:''}
+    <div class="voet" style="justify-content:flex-start;flex-wrap:wrap">${gspOpnemenKan()?`<button class="knop" onclick="skBegin(true)">🎙️ Start en neem op</button><button class="knop zacht" onclick="skBegin(false)">Start zonder opnemen</button>`:`<button class="knop" onclick="skBegin(false)">Start</button>`}</div></div></div>`;
+  if(SK.fase==='vraag'||SK.fase==='praat'){
+    const q=s.vragen[SK.i];
+    return `<div class="wrap smal">${kop}<div class="kaart mid"><span class="eyebrow">Vraag ${SK.i+1} van ${s.vragen.length}</span>
+     <p class="gspdoel" lang="en">${esc(q)}</p>
+     ${SK.fase==='praat'?`<div class="sktijd"><span id="skTijd">${SK.rest}</span><small>seconden</small></div><p>${SK.opnemen?'🔴 Opname loopt. ':''}Antwoord nu hardop.</p>`:'<p class="zacht">Luister naar de vraag…</p>'}
+     <div class="voet" style="justify-content:center;flex-wrap:wrap"><button class="knop zacht klein" onclick="skHerhaalVraag()">▶ Vraag nog eens</button>${SK.fase==='praat'?`<button class="knop" onclick="skVraag()">${SK.i+1<s.vragen.length?'Klaar, volgende vraag':'Klaar'}</button>`:''}</div></div></div>`;
+  }
+  return `<div class="wrap smal">${kop}<div class="kaart"><h2>Terugkijken</h2><p class="zacht">${SK.opnames.some(Boolean)?'Luister naar jezelf en vergelijk met het voorbeeld. ':'Vergelijk wat je zei met het voorbeeld. '}Een voorbeeld is één goede manier; jouw antwoord mag anders zijn.</p></div>
+   ${s.vragen.map((q,i)=>`<div class="kaart" style="margin-top:12px"><span class="eyebrow">Vraag ${i+1}</span><p lang="en"><b>${esc(q)}</b></p>
+     <details class="ltdetails"><summary>Voorbeeldantwoord</summary><p lang="en">${esc(s.model[i])}</p></details>
+     <div class="voet" style="justify-content:flex-start;flex-wrap:wrap">${SK.opnames[i]?`<button class="knop zacht klein" onclick="skSpeelOpname(${i})">▶ Mijn antwoord</button>`:''}<button class="knop zacht klein" onclick="skModel(${i})">▶ Voorbeeld</button></div></div>`).join('')}
+   <div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Checklist: wat lukte?</h3>${s.punten.map((p,j)=>`<label class="skvink"><input type="checkbox" onchange="skVink(${j})" ${SK.vink[j]?'checked':''}> ${esc(p)}</label>`).join('')}
+    <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="skKlaar()">Klaar</button><button class="knop zacht" onclick="skStart('${s.id}')">Nog een keer</button></div></div></div>`;
+};
+// bij weggaan: stoppen met opnemen en de microfoon vrijgeven
+const _gspGo=go;
+go=function(naam,p){ if(SK&&naam!=='spreekkaart'){ skStopOpname(); skStopStream() } if(GSP&&naam!=='gesprek'){ try{ if(GSP_HERK) GSP_HERK.abort() }catch(e){} } _gspGo(naam,p);
+  if(naam==='gesprek'){ const k=document.querySelector('.gspbeurt')||document.querySelector('.gsplog .gspbel:last-child'); if(k&&k.scrollIntoView) try{ k.scrollIntoView({block:'center'}) }catch(e){} } };
 
 // ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere opgaven) met rapportage =====
 // De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,
