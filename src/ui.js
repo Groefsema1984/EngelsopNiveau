@@ -138,7 +138,7 @@ home(){
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
         <button class="verder" onclick="startFit()"><b>Woordflits · 2 minuten</b><small>Engelse woorden en vormen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('woorden')"><b>Woorden leren${typeof wtTeHerhalen==='function'&&wtTeHerhalen().length?` · ${wtTeHerhalen().length} te herhalen`:''}</b><small>Elke dag een korte ronde, met slim herhalen per woord</small><span>›</span></button>`:''}
-        <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
+        <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, en kijken en luisteren met borden, kaarten en dia's</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('gesprekken')"><b>Spreken</b><small>Voer een gesprek met een personage${n>=5?' of oefen een mondeling met een spreekkaart':''}</small><span>›</span></button>`:''}
         ${n>=9?`<button class="verder" onclick="go('examen')"><b>Examentraining</b><small>Lange Engelse teksten met vragen zoals op het centraal examen</small><span>›</span></button>`:''}
         ${n>=10?`<button class="verder" onclick="go('literatuur')"><b>Literatuur en leesdossier</b><small>Tijdlijn, begrippen en je eigen leeslijst</small><span>›</span></button>`:''}

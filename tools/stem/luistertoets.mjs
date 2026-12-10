@@ -1,4 +1,4 @@
-// Engels op Niveau © 2026 Op Niveau. Neemt de luistertoetsen op (src/inhoud/f1-luistertoetsen.js) met Google Chirp 3 HD:
+// Engels op Niveau © 2026 Op Niveau. Neemt de luistertoetsen (src/inhoud/f1-luistertoetsen.js) en kijktoetsen (g2-kijkfragmenten.js) op met Google Chirp 3 HD:
 // elke spreker zijn eigen stem en accent (LT_STEMMEN), het tempo van de toets (groep 3-4 het rustigst).
 // Schrijft stem/lt/<sleutel>.mp3 en stem/lt/index.json; neemt alleen regels op die nog geen opname hebben; oude opnames gaan weg.
 // Sleutel: omgevingsvariabele GOOGLE_TTS_KEY (geheim in GitHub, nooit in de code). Naar Google gaat alleen de Engelse tekst.
@@ -8,7 +8,7 @@ const HIER = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HIER
 const SLEUTEL = process.env.GOOGLE_TTS_KEY, MAX = Number((process.argv.find(a => a.startsWith('--max=')) || '').slice(6)) || Infinity;
 const ctx = {}; vm.createContext(ctx);
 const lees = f => fs.readFileSync(path.join(REPO, 'src', 'inhoud', f), 'utf8');
-vm.runInContext(lees('f1-luistertoetsen.js') + ';' + lees('f5-gesprekken.js') + ';this.LT={LUISTERTOETSEN,LT_STEMMEN,ltRegels,ltSleutel,gesprekOpnameRegels};', ctx);
+vm.runInContext(lees('f1-luistertoetsen.js') + ';' + lees('f5-gesprekken.js') + ';' + lees('g2-kijkfragmenten.js') + ';this.LT={LUISTERTOETSEN:LUISTERTOETSEN.concat(KIJKTOETSEN),LT_STEMMEN,ltRegels,ltSleutel,gesprekOpnameRegels};', ctx);
 const { LUISTERTOETSEN, LT_STEMMEN, ltRegels, ltSleutel, gesprekOpnameRegels } = ctx.LT;
 const regels = new Map();
 for (const t of LUISTERTOETSEN) for (const f of t.fragmenten) for (const r of ltRegels(f)) {

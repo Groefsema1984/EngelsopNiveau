@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '4b823924d8';
+const BOUW = 'fd76eff1f5';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -5022,6 +5022,141 @@ PE({id:'L12.begrippen',niv:12,dom:'L',sub:'fictie',naam:'Literatuur: begrippen, 
  '"It was the best of times, it was the worst of times" gebruikt vooral …|tegenstellingen (antithese)|rijm§Er rijmt niets.|personificatie§Er krijgt niets menselijke eigenschappen.|een cliffhanger§Het is het begin van het boek, geen open einde.'
 ]);
 
+// ===== Kijken en luisteren (Sander 10-12-2026, stap 6 van "Engels volledig") =====
+// Kerndoel kijk- en luistervaardigheid: wat je ziet (een bord, een kaart, een schema, een dia) combineren met wat je hoort.
+// Zelfde opzet als de luistertoetsen (src/inhoud/f1-luistertoetsen.js, src/luistertoets.js): twee keer horen, vooraf de vragen lezen,
+// meerdere stemmen. Extra per fragment: scene = {plek: emoji van de plek, personen: {Naam: emoji}, info: [{kop, regels}]} (Engels, wat je ziet).
+// Bij elke foute keuze staat na § waarom die keuze niet klopt (afspraak onderwijskwaliteit).
+// tools/stem/luistertoets.mjs neemt ook deze regels op.
+LT_VAARDIGHEDEN.beeld={naam:'Beeld en geluid combineren',tip:'Kijk vóór het luisteren goed naar het bord, de kaart of het schema. Let tijdens het luisteren op wat anders is dan wat je ziet: wat je hoort, is vaak nieuwer ("but look, the time on the card is wrong").'};
+const KIJKTOETSEN = [
+// ---------- groep 5 en 6 ----------
+{id:'kg56',kijk:true,naam:'Kijk en luister groep 5 en 6',voor:'Groep 5 en 6',klassen:['groep 5','groep 6'],niv:4,ref:'A1−',taal:'nl',tempo:.88,fragmenten:[
+ {titel:'In de snackbar',beeld:'🍟',situatie:'Een jongen bestelt iets te eten. Kijk ook naar het menu.',wie:{Boy:'gbM2',Waitress:'gbV2'},
+  scene:{plek:'🍟',personen:{Boy:'🧒',Waitress:'🧑‍🍳'},info:[{kop:'MENU',regels:['Chips · £2','Burger · £4','Pizza slice · £3','Orange juice · £1','Milkshake · £2']}]},
+  tekst:"Waitress: Hello! What would you like?\nBoy: Hello. Can I have a burger, please?\nWaitress: Sorry, we have no burgers today.\nBoy: Oh. Then a pizza slice, please. And an orange juice.\nWaitress: Here you are.",
+  vragen:[{v:'Wat eet de jongen?',o:['🍕 een stuk pizza','🍔 een hamburger§Hij vraagt eerst om een burger, maar die zijn er vandaag niet: we have no burgers today.','🍟 patat§Patat (chips) staat op het menu, maar hij bestelt het niet.'],s:'detail',u:'Er zijn geen burgers, dus hij neemt a pizza slice: een stuk pizza.'},
+   {v:'Kijk op het menu. Hoeveel moet de jongen betalen?',o:['£4','£3§Dat is alleen de pizza. Het sinaasappelsap (£1) komt erbij.','£5§Dat zou een burger (£4) en sap (£1) zijn. Maar er zijn geen burgers.'],s:'beeld',u:'Pizza slice £3 + orange juice £1 = £4.'}]},
+ {titel:'Wat ben je kwijt?',beeld:'🎒',situatie:'Mia zoekt iets op school. Kijk ook naar de lijst met gevonden voorwerpen.',wie:{Mia:'gbV',Teacher:'gbM'},
+  scene:{plek:'🏫',personen:{Mia:'👧',Teacher:'👨‍🏫'},info:[{kop:'LOST PROPERTY',regels:['1 · red bag with a cat','2 · blue bag with a star','3 · red bag with a star','4 · green coat']}]},
+  tekst:"Mia: Excuse me, Mr Brown. I can't find my bag.\nTeacher: What colour is it?\nMia: It's red.\nTeacher: We have two red bags. Is it the one with the cat?\nMia: No. My bag has a yellow star on it.\nTeacher: Here it is!",
+  vragen:[{v:'Wat is Mia kwijt?',o:['🎒 haar tas','🧥 haar jas§Op de lijst staat een jas, maar Mia zoekt haar tas: my bag.','📚 haar boek§Een boek wordt niet genoemd.'],s:'detail',u:'I can\'t find my bag: ik kan mijn tas niet vinden.'},
+   {v:'Kijk naar de lijst. Welke tas is van Mia?',o:['tas 3','tas 1§Tas 1 is rood, maar er staat een kat op. Mia zegt: No.','tas 2§Op tas 2 staat een ster, maar hij is blauw. Mia\'s tas is rood.'],s:'beeld',u:'Mia\'s tas is rood (red) en er staat een ster op (star). Dat is tas 3.'}]},
+ {titel:'Het feestje',beeld:'🎉',situatie:'Lucy geeft Sam een uitnodiging. Kijk ook naar de kaart.',wie:{Lucy:'gbV2',Sam:'gbM2'},
+  scene:{plek:'🎉',personen:{Lucy:'👧',Sam:'👦'},info:[{kop:'PARTY! 🎂',regels:['Lucy is 10!','Saturday','3 o\'clock','12 Park Road']}]},
+  tekst:"Lucy: Hi Sam! Here is the invitation for my party.\nSam: Thank you! Is it on Saturday?\nLucy: Yes. But look, the time on the card is wrong. It's not at three. It's at four o'clock.\nSam: Four o'clock. OK! Can I bring my dog?\nLucy: Sorry, no. My cat doesn't like dogs!",
+  vragen:[{v:'Hoe laat begint het feest echt?',o:['om vier uur','om drie uur§Op de kaart staat 3 o\'clock, maar Lucy zegt dat dat fout is: It\'s not at three.','om tien uur§Tien (10) is hoe oud Lucy wordt.'],s:'beeld',u:'Op de kaart staat drie uur, maar Lucy zegt: It\'s at four o\'clock. Wat je hoort, is hier nieuwer dan wat je ziet.'},
+   {v:'Mag Sam zijn hond meenemen?',o:['Nee, want Lucy\'s kat houdt niet van honden.','Ja, dat is goed.§Lucy zegt: Sorry, no.','Nee, want Lucy is bang voor honden.§Lucy zegt niet dat zij bang is. Haar kat houdt niet van honden.'],s:'detail',u:'Sorry, no. My cat doesn\'t like dogs!'}]},
+ {titel:'In de dierentuin',beeld:'🦁',situatie:'Ben en zijn vader zijn in de dierentuin. Kijk ook naar het bord met voedertijden.',wie:{Ben:'gbM2',Dad:'gbM'},
+  scene:{plek:'🦁',personen:{Ben:'👦',Dad:'👨'},info:[{kop:'FEEDING TIMES',regels:['Penguins · 11:00','Lions · 1:00','Monkeys · 2:30','Seals · 3:00']}]},
+  tekst:"Ben: Dad, look! What's next?\nDad: It's half past two now. Let's see the monkeys!\nBen: Yes! And after the monkeys, the seals!\nDad: Good idea. The penguins are finished.",
+  vragen:[{v:'Kijk op het bord. Welke dieren krijgen om half drie eten?',o:['🐒 de apen','🦭 de zeehonden§De zeehonden krijgen om 3:00 eten, een half uur later.','🦁 de leeuwen§De leeuwen kregen om 1:00 al eten.'],s:'beeld',u:'Op het bord: Monkeys · 2:30. Half past two is half drie.'},
+   {v:'Waar gaan Ben en zijn vader daarna naartoe?',o:['🦭 naar de zeehonden','🐧 naar de pinguïns§Papa zegt: The penguins are finished. Daar zijn ze al geweest.','🦁 naar de leeuwen§Ben en papa noemen de leeuwen niet.'],s:'detail',u:'And after the monkeys, the seals!'}]}
+]},
+// ---------- groep 7 en 8 ----------
+{id:'kg78',kijk:true,naam:'Kijk en luister groep 7 en 8',voor:'Groep 7 en 8',klassen:['groep 7','groep 8'],niv:6,ref:'A1',taal:'nl',tempo:.92,fragmenten:[
+ {titel:'Op het station',beeld:'🚉',situatie:'Emma en haar moeder staan op het station. Kijk ook naar het vertrekbord.',wie:{Announcer:'gbM',Mum:'gbV2',Emma:'gbV'},
+  scene:{plek:'🚉',personen:{Announcer:'📢',Mum:'👩',Emma:'👧'},info:[{kop:'DEPARTURES',regels:['10:05 · York · platform 2','10:15 · Leeds · platform 4','10:30 · York · platform 1','10:40 · London · platform 3']}]},
+  tekst:"Announcer: Attention, please. The ten fifteen train to Leeds will now leave from platform six. Platform six for Leeds.\nMum: Emma, that's our train! Come on.\nEmma: But the board says platform four!\nMum: The board is wrong. They just said six.",
+  vragen:[{v:'Naar welke stad gaan Emma en haar moeder?',o:['naar Leeds','naar York§Er gaan treinen naar York, maar mama zegt over de trein naar Leeds: that\'s our train.','naar Londen§De trein naar Londen vertrekt om 10:40. Daar gaat het niet over.'],s:'afleiden',u:'De omroeper noemt de trein naar Leeds en mama zegt meteen: that\'s our train.'},
+   {v:'Van welk perron vertrekt hun trein?',o:['perron 6','perron 4§Op het bord staat 4, maar de omroeper zegt dat het nu perron 6 is.','perron 2§Perron 2 is voor de trein naar York.'],s:'beeld',u:'Het bord zegt platform 4, maar de omroeper zegt: will now leave from platform six. Het nieuwste bericht telt.'},
+   {v:'Kijk op het bord. Hoe laat vertrekt hun trein?',o:['10:15','10:05§Om 10:05 vertrekt de trein naar York.','10:40§Om 10:40 vertrekt de trein naar Londen.'],s:'beeld',u:'The ten fifteen train to Leeds: de trein van 10:15 naar Leeds.'}]},
+ {titel:'Naar de film',beeld:'🎬',situatie:'Noah en Zara kiezen een film. Kijk ook naar het filmbord.',wie:{Noah:'usM',Zara:'usV'},
+  scene:{plek:'🎬',personen:{Noah:'👦',Zara:'👧'},info:[{kop:'NOW SHOWING',regels:['Space Dogs · 4:00 · 6:30','The Dark Lake (12+) · 7:00','Robot Friends · 5:15 · 8:00']}]},
+  tekst:"Noah: Do you want to see a movie tonight?\nZara: Sure! What about The Dark Lake?\nNoah: We can't. You have to be twelve, and I'm only eleven.\nZara: Oh, right. Then Robot Friends? I have to be home by eight.\nNoah: OK, let's take the early one.",
+  vragen:[{v:'Waarom gaan ze niet naar The Dark Lake?',o:['Noah is te jong.','Het is te laat.§The Dark Lake begint om 7:00. Dat is niet de reden.','Zara vindt het eng.§Zara stelt deze film juist zelf voor.'],s:'detail',u:'You have to be twelve, and I\'m only eleven.'},
+   {v:'Kijk op het bord. Hoe laat begint hun film?',o:['5:15','8:00§Zara moet om acht uur thuis zijn. Daarom kiezen ze de vroege voorstelling.','6:30§Om 6:30 draait Space Dogs.'],s:'beeld',u:'Ze kiezen Robot Friends en nemen the early one: 5:15.'}]},
+ {titel:'Het weerbericht',beeld:'🗺️',situatie:'Je ziet het weerbericht van de Australische tv. Kijk ook naar de weerkaart.',wie:{Forecaster:'auV'},
+  scene:{plek:'🗺️',personen:{Forecaster:'🧑‍💼'},info:[{kop:'WEATHER TOMORROW',regels:['Sydney · 🌧️ 19°','Melbourne · ☀️ 24°','Brisbane · ⛈️ 28°','Perth · ☀️ 31°']}]},
+  tekst:"Forecaster: Good evening. Tomorrow it will be a lovely day in Melbourne, with lots of sunshine. In Sydney, take your umbrella: there will be rain all day. Brisbane will be hot, but watch out for storms in the afternoon. And Perth? Perth will be the hottest place of all.",
+  vragen:[{v:'Waar heb je morgen een paraplu nodig?',o:['in Sydney','in Melbourne§In Melbourne schijnt de zon: lots of sunshine.','in Perth§In Perth is het zonnig en heet.'],s:'detail',u:'In Sydney, take your umbrella: there will be rain all day.'},
+   {v:'Kijk op de kaart. Hoe warm wordt het op de warmste plek?',o:['31 graden','28 graden§28° is Brisbane. Perth wordt nog warmer.','24 graden§24° is Melbourne.'],s:'beeld',u:'Perth will be the hottest place. Op de kaart: Perth 31°.'},
+   {v:'Wat gebeurt er morgenmiddag in Brisbane?',o:['Er komt onweer.','Het gaat sneeuwen.§Over sneeuw zegt de weerpresentator niets.','Het wordt koud.§Brisbane will be hot: het wordt juist warm.'],s:'detail',u:'Watch out for storms in the afternoon.'}]},
+ {titel:'Sportdag',beeld:'🏃',situatie:'Lily vraagt de trainer hoe haar sportdag eruitziet. Kijk ook naar het schema.',wie:{Coach:'gbM2',Lily:'gbV'},
+  scene:{plek:'🏅',personen:{Coach:'🧑‍🏫',Lily:'👧'},info:[{kop:'SPORTS DAY · GROUP A',regels:['9:30 football','10:30 swimming','11:30 running']},{kop:'SPORTS DAY · GROUP B',regels:['9:30 running','10:30 football','11:30 swimming']}]},
+  tekst:"Coach: Lily, you're in group B, right?\nLily: Yes. So I start with football?\nCoach: No, look again. Group B starts with running. Football is after that.\nLily: Oh! And swimming is last. Good, I need to find my swimsuit.",
+  vragen:[{v:'Kijk op het schema. Waar begint Lily mee?',o:['hardlopen','voetbal§Dat dacht Lily eerst, maar groep B begint met hardlopen. Met voetbal begint groep A.','zwemmen§Zwemmen is voor groep B het laatst.'],s:'beeld',u:'Group B starts with running.'},
+   {v:'Hoe laat zwemt Lily?',o:['om 11:30','om 10:30§Om 10:30 zwemt groep A. Groep B voetbalt dan.','om 9:30§Om 9:30 loopt groep B hard.'],s:'beeld',u:'Groep B: 11:30 swimming. Lily zegt ook: swimming is last.'}]}
+]},
+// ---------- klas 1 en 2 ----------
+{id:'kk12',kijk:true,naam:'Kijk en luister klas 1 en 2',voor:'Klas 1 en 2',klassen:['klas 1','klas 2'],niv:8,ref:'A2−',taal:'nl',tempo:.97,fragmenten:[
+ {titel:'Bij de receptie',beeld:'🏨',situatie:'Sophie en haar vader komen aan in een hotel in Londen. Kijk ook naar het informatiebord.',wie:{Receptionist:'inV',Dad:'gbM',Sophie:'gbV'},
+  scene:{plek:'🏨',personen:{Receptionist:'💁',Dad:'👨',Sophie:'👧'},info:[{kop:'HOTEL INFORMATION',regels:['Breakfast · 7:00–10:00 · ground floor','Swimming pool · 8:00–20:00 · floor −1','Restaurant · 18:00–22:00 · floor 5','Wi-Fi password: on your key card']}]},
+  tekst:"Receptionist: Good afternoon. Welcome to the Riverside Hotel. You're in room 312, on the third floor.\nDad: Thank you. When is breakfast?\nReceptionist: From seven until ten, on the ground floor. But this week the pool is closed in the morning. It opens at two in the afternoon.\nSophie: Oh no! I wanted to swim before breakfast.",
+  vragen:[{v:'Op welke verdieping slapen ze?',o:['op de derde','op de vijfde§Op de vijfde verdieping is het restaurant voor het avondeten.','op de begane grond§Daar is het ontbijt.'],s:'getal',u:'Room 312, on the third floor.'},
+   {v:'Kijk naar het bord en luister. Hoe laat kan Sophie deze week zwemmen?',o:['vanaf 14:00','vanaf 8:00§Op het bord staat 8:00, maar deze week is het zwembad \'s ochtends dicht.','vanaf 7:00§Om 7:00 begint het ontbijt.'],s:'beeld',u:'The pool is closed in the morning. It opens at two in the afternoon. Het bord klopt deze week dus niet.'},
+   {v:'Hoe voelt Sophie zich?',o:['teleurgesteld','opgelucht§Oh no! laat zien dat ze het jammer vindt.','boos op de receptioniste§Ze zegt alleen dat ze graag wilde zwemmen. Ze is niet boos.'],s:'bedoeling',u:'Oh no! I wanted to swim: ze vindt het jammer.'}]},
+ {titel:'Een smoothie maken',beeld:'🎥',situatie:'Je kijkt naar een kookfilmpje. Kijk ook naar het lijstje met ingrediënten.',wie:{Chef:'usV'},
+  scene:{plek:'🍓',personen:{Chef:'🧑‍🍳'},info:[{kop:'YOU NEED',regels:['1 banana','100 g strawberries','200 ml milk','1 spoon of honey','ice']}]},
+  tekst:"Chef: Hi guys, welcome back to my kitchen! Today: a super quick smoothie. First, cut the banana into pieces. Then put the strawberries in the blender. Wait, before you add the milk, add the honey. That's my secret.\nChef: Now the milk, and blend for thirty seconds. Ice? Only if it's a hot day!",
+  vragen:[{v:'Wat doe je vlak voordat de melk erin gaat?',o:['honing toevoegen','de banaan snijden§Dat is de eerste stap.','ijs toevoegen§IJs is alleen voor een warme dag, en het komt niet vóór de melk.'],s:'detail',u:'Before you add the milk, add the honey.'},
+   {v:'Kijk naar het lijstje. Welk ingrediënt is niet altijd nodig?',o:['ijs','honing§Honing is juist het geheim van de kok.','aardbeien§De aardbeien gaan na de banaan in de blender.'],s:'beeld',u:'Ice? Only if it\'s a hot day!'},
+   {v:'Hoelang moet je mixen?',o:['30 seconden','3 minuten§Er wordt thirty seconds gezegd, geen minuten.','13 seconden§Thirteen (13) klinkt bijna als thirty (30). Hier is het thirty.'],s:'getal',u:'Blend for thirty seconds.'}]},
+ {titel:'Hond kwijt',beeld:'🐕',situatie:'Jack belt naar aanleiding van een poster. Kijk ook naar de poster.',wie:{Jack:'gbM2','Mrs Patel':'inV'},
+  scene:{plek:'📞',personen:{Jack:'👦','Mrs Patel':'👵'},info:[{kop:'LOST DOG',regels:['Name: Biscuit','Small, brown, white ears','Last seen: Green Park','Please call Mrs Patel']}]},
+  tekst:"Jack: Hello, is this Mrs Patel? I'm calling about your dog, Biscuit.\nMrs Patel: Oh yes! Have you seen him?\nJack: I think so. There's a small brown dog in my garden. But his ears aren't white, they're black.\nMrs Patel: Then it isn't Biscuit, I'm afraid. But thank you for calling.",
+  vragen:[{v:'Waarom belt Jack?',o:['Hij heeft misschien Biscuit gevonden.','Hij is zijn eigen hond kwijt.§De hond is van Mrs Patel, niet van Jack.','Hij wil een hond kopen.§Over kopen gaat het niet.'],s:'hoofd',u:'I\'m calling about your dog… Have you seen him? I think so.'},
+   {v:'Kijk naar de poster. Waarom is de hond in Jacks tuin niet Biscuit?',o:['Hij heeft zwarte oren en Biscuit witte.','Hij is te groot.§De hond is klein, net als Biscuit.','Hij is niet bruin.§Hij is wel bruin: a small brown dog.'],s:'beeld',u:'Op de poster: white ears. Jack zegt: they\'re black.'}]},
+ {titel:'Rondleiding in het museum',beeld:'🏛️',situatie:'Een gids vertelt hoe de rondleiding gaat. Kijk ook naar de plattegrond.',wie:{Guide:'gbV2'},
+  scene:{plek:'🏛️',personen:{Guide:'🧑‍🦰'},info:[{kop:'MUSEUM MAP',regels:['Floor 0 · shop · café','Floor 1 · dinosaurs','Floor 2 · space','Floor 3 · Egypt (closed today)']}]},
+  tekst:"Guide: Good morning, everyone! Our tour starts right here with the dinosaurs. After that, we'll take the stairs to the space room. I'm sorry, but the Egyptian mummies are closed today. At the end of the tour you have twenty minutes for the shop or the café.",
+  vragen:[{v:'Kijk op de plattegrond. Op welke verdieping begint de rondleiding?',o:['op verdieping 1','op verdieping 0§Op 0 zijn de winkel en het café. Daar eindigt de rondleiding.','op verdieping 2§Daar is de ruimtezaal, het tweede deel.'],s:'beeld',u:'De rondleiding begint bij de dinosaurs. Op de plattegrond: floor 1.'},
+   {v:'Wat kun je vandaag niet zien?',o:['de mummies','de dinosaurussen§Daar begint de rondleiding juist.','de ruimtezaal§Daar gaan ze na de dinosaurussen naartoe.'],s:'detail',u:'The Egyptian mummies are closed today.'}]}
+]},
+// ---------- B1: klas 3 en examen vmbo-kb/mavo ----------
+{id:'kb1',kijk:true,naam:'Viewing and listening B1',voor:'Klas 3 · examen vmbo kader en mavo',klassen:['klas 3','klas 4 vmbo-kb','klas 4 mavo'],niv:10,ref:'B1',taal:'en',tempo:1,fragmenten:[
+ {titel:'A job interview',beeld:'☕',situatie:'Tom solliciteert bij een café. Kijk ook naar de vacature.',wie:{Manager:'gbV2',Tom:'gbM2'},
+  scene:{plek:'☕',personen:{Manager:'👩‍💼',Tom:'🧑'},info:[{kop:'JOB: CAFÉ ASSISTANT',regels:['Saturdays 9:00–17:00','Minimum age: 16','Experience: not needed','Apply at the counter']}]},
+  tekst:"Manager: So, Tom, why do you want to work here?\nTom: I love coffee, and I like talking to people. I helped at my aunt's bakery last summer.\nManager: Great. The ad says Saturdays, but we actually need someone on Sundays as well. Is that a problem?\nTom: Sundays are fine, but I have football practice until eleven.\nManager: No problem, you can start at twelve on Sundays.",
+  vragen:[{v:'What experience does Tom have?',o:['He helped in a bakery.','He worked in a café before.§Tom zegt alleen dat hij van koffie houdt. Hij hielp in de bakkerij van zijn tante.','He has no experience at all.§Hij heeft wel ervaring: I helped at my aunt\'s bakery last summer.'],s:'detail',u:'I helped at my aunt\'s bakery last summer.'},
+   {v:'Look at the advert and listen. Which information in the advert is not complete?',o:['the working days','the minimum age§Over de leeftijd zegt de manager niets nieuws.','the experience you need§Over ervaring zegt de manager niets nieuws.'],s:'beeld',u:'The ad says Saturdays, but we actually need someone on Sundays as well.'},
+   {v:'What time will Tom start on Sundays?',o:['at 12:00','at 9:00§9:00 staat in de vacature, voor de zaterdag.','at 11:00§Tot elf uur heeft Tom voetbaltraining.'],s:'getal',u:'You can start at twelve on Sundays.'}]},
+ {titel:'Teenagers and sleep',beeld:'📺',situatie:'Je kijkt naar een nieuwsitem met een grafiek.',wie:{Presenter:'gbM',Researcher:'usV'},
+  scene:{plek:'📺',personen:{Presenter:'🧑‍💼',Researcher:'👩‍🔬'},info:[{kop:'SLEEP ON SCHOOL NIGHTS (AGE 13–16)',regels:['2016 · 8.1 hours','2020 · 7.6 hours','2024 · 7.2 hours','Advice: 8–10 hours']}]},
+  tekst:"Presenter: New figures show that teenagers are sleeping less and less. Dr Lane, what's going on?\nResearcher: Phones are a big part of it. Many teens take their phone to bed and keep chatting. But it's not only phones. Homework and early school times play a role too.\nPresenter: What can parents do?\nResearcher: Keep phones out of the bedroom. It's simple, and it really works.",
+  vragen:[{v:'Look at the chart. How much less did teenagers sleep in 2024 than in 2016?',o:['almost one hour','about two hours§Van 8,1 naar 7,2 uur is 0,9 uur: bijna één uur.','about half an hour§Dat is ongeveer het verschil tussen 2020 en 2024 (0,4 uur).'],s:'beeld',u:'8.1 − 7.2 = 0.9 hours: almost one hour.'},
+   {v:'According to Dr Lane, what causes the problem?',o:['phones, homework and early school times','only phones§It\'s not only phones: volgens Dr Lane spelen ook huiswerk en vroege schooltijden mee.','parents who go to bed late§Ouders worden alleen genoemd bij de oplossing.'],s:'detail',u:'Phones are a big part of it… But it\'s not only phones. Homework and early school times play a role too.'},
+   {v:'What does Dr Lane advise parents to do?',o:['Keep phones out of the bedroom.','Ask the school to start later.§Dr Lane noemt vroege schooltijden als oorzaak, niet als advies aan ouders.','Help their children with homework.§Huiswerk is een oorzaak, geen advies.'],s:'detail',u:'Keep phones out of the bedroom.'}]},
+ {titel:'A travel vlog',beeld:'🏰',situatie:'Een Australische vlogger is in Edinburgh. Kijk ook naar het reisplan in beeld.',wie:{Vlogger:'auM'},
+  scene:{plek:'🏰',personen:{Vlogger:'🧑‍🎤'},info:[{kop:'MY 3 DAYS IN EDINBURGH',regels:['Day 1 · castle · Royal Mile','Day 2 · hike up Arthur\'s Seat','Day 3 · museum · ghost tour']}]},
+  tekst:"Vlogger: G'day from Edinburgh! So, this was the plan for my three days. Day one went perfectly: the castle was amazing. But on day two it rained so hard that I couldn't do the hike. So I swapped: I went to the museum instead, and I did the hike on day three.\nVlogger: Honestly, the view from the top was worth the wait.",
+  vragen:[{v:'Look at the plan and listen. What did the vlogger do on day two?',o:['visit the museum','go on the hike§Door de regen kon de vlogger op dag 2 niet wandelen.','visit the castle§Het kasteel was op dag 1.'],s:'beeld',u:'On day two it rained… I went to the museum instead. Het plan in beeld klopt dus niet meer.'},
+   {v:'How does the vlogger feel about the hike in the end?',o:['It was worth waiting for.','It was spoiled by the rain.§De wandeling was uiteindelijk op dag 3, en het uitzicht was de moeite waard.','It was too difficult.§Over moeilijkheid wordt niets gezegd.'],s:'bedoeling',u:'Honestly, the view from the top was worth the wait.'}]},
+ {titel:'School council election',beeld:'🗳️',situatie:'Twee kandidaten voor de leerlingenraad krijgen één vraag. Kijk ook naar de verkiezingsposter.',wie:{Host:'gbV',Amira:'inV',Josh:'gbM2'},
+  scene:{plek:'🗳️',personen:{Host:'🧑‍🏫',Amira:'👧',Josh:'👦'},info:[{kop:'VOTE AMIRA',regels:['longer lunch break','water fountains']},{kop:'VOTE JOSH',regels:['phone-free Fridays','more clubs']}]},
+  tekst:"Host: Amira, Josh, one sentence each: why should students vote for you?\nAmira: Because I'll actually do what I promise. Last year I organised the charity run, and we raised four hundred pounds.\nJosh: Because I've listened to you. Lots of students told me the phone-free Friday idea isn't popular, so I've dropped it. More clubs is still my plan.",
+  vragen:[{v:'Look at the posters and listen. Which promise is no longer valid?',o:['phone-free Fridays','more clubs§Josh zegt: More clubs is still my plan.','a longer lunch break§Amira trekt geen enkele belofte in.'],s:'beeld',u:'Josh: the phone-free Friday idea isn\'t popular, so I\'ve dropped it.'},
+   {v:'Why does Amira mention the charity run?',o:['to show that she keeps her promises','to ask students for money§Het geld is vorig jaar al opgehaald.','to promise a new run this year§Amira belooft geen nieuwe loop.'],s:'afleiden',u:'I\'ll actually do what I promise. Last year I organised the charity run: zo laat Amira zien dat ze haar beloftes nakomt.'}]}
+]},
+// ---------- B2: bovenbouw havo en vwo ----------
+{id:'kb2',kijk:true,naam:'Viewing and listening B2',voor:'Bovenbouw havo en vwo',klassen:['klas 4 havo','klas 5 havo','klas 4 vwo','klas 5 vwo','klas 6 vwo'],niv:11,ref:'B2',taal:'en',tempo:1,fragmenten:[
+ {titel:'The cycling city',beeld:'🚲',situatie:'Je kijkt naar een stukje uit een documentaire. Kijk ook naar de cijfers in beeld.',wie:{Narrator:'gbV2',Mayor:'gbM'},
+  scene:{plek:'🚲',personen:{Narrator:'🎙️',Mayor:'🧑‍💼'},info:[{kop:'TRIPS TO THE CITY CENTRE',regels:['2019 · car 62% · bike 18% · bus 20%','2025 · car 41% · bike 33% · bus 26%']}]},
+  tekst:"Narrator: Six years ago, this city closed its main shopping street to cars. Shop owners were furious. They predicted empty streets and lost customers.\nMayor: I understand why they were worried. But in fact, the number of people visiting the centre has gone up. People on bikes stop more often, and they come back more often.\nNarrator: Not everyone is convinced. Older residents say the centre is now harder to reach, especially in winter.",
+  vragen:[{v:'Look at the figures. Which form of transport grew the most?',o:['the bike','the bus§De bus groeide van 20 naar 26 procent: 6 procentpunten. De fiets groeide 15 procentpunten.','the car§Het aandeel van de auto daalde juist, van 62 naar 41 procent.'],s:'beeld',u:'Bike: from 18% to 33%, an increase of 15 percentage points.'},
+   {v:'What did shop owners expect at first?',o:['They would lose customers.','More people would visit the centre.§Dat is volgens de burgemeester gebeurd, maar de winkeliers verwachtten het omgekeerde.','Cyclists would spend more money.§Dat is het argument van de burgemeester, niet de verwachting van de winkeliers.'],s:'detail',u:'They predicted empty streets and lost customers.'},
+   {v:'How does the documentary present the change?',o:['mostly positive, but with criticism included','completely positive§Er komt ook kritiek: older residents say the centre is harder to reach.','mostly negative§De cijfers en de burgemeester zijn juist positief.'],s:'bedoeling',u:'De cijfers en de burgemeester zijn positief, maar de verteller laat ook de kritiek van oudere bewoners horen.'}]},
+ {titel:'Why we forget',beeld:'🎤',situatie:'Je kijkt naar een lezing. Kijk ook naar de dia.',wie:{Speaker:'usV'},
+  scene:{plek:'🎤',personen:{Speaker:'🧑‍🏫'},info:[{kop:'THE FORGETTING CURVE',regels:['After 1 day without review: about 30% remembered','Review after 1 day, 1 week and 1 month','Result: up to 80% remembered']}]},
+  tekst:"Speaker: Look at this slide. Without any review, we lose most of what we learn within a day. Most students respond by rereading their notes the night before a test. That feels productive, but it's one of the least effective strategies.\nSpeaker: What works is testing yourself, and spacing it out: after a day, after a week, after a month. It feels harder. That difficulty is exactly the point.",
+  vragen:[{v:'According to the slide, how much do we remember after one day without review?',o:['about thirty per cent','about eighty per cent§Tachtig procent onthoud je juist mét herhalen.','almost nothing§Op de dia staat ongeveer 30 procent, niet bijna niets.'],s:'beeld',u:'After 1 day without review: about 30% remembered.'},
+   {v:'What does the speaker say about rereading notes?',o:['It feels useful but does not work well.','It is the best strategy.§De spreker noemt het one of the least effective strategies.','It works if you do it every day.§Dat zegt de spreker niet. Jezelf overhoren werkt beter.'],s:'bedoeling',u:'That feels productive, but it\'s one of the least effective strategies.'},
+   {v:'What does "That difficulty is exactly the point" mean?',o:['The effort helps you remember.','Learning should never feel difficult.§De spreker zegt juist dat de moeite helpt.','The method is too hard for most students.§De spreker raadt de methode juist aan.'],s:'afleiden',u:'Het voelt moeilijker, en juist die moeite zorgt ervoor dat je het onthoudt.'}]},
+ {titel:'Headphones review',beeld:'🎧',situatie:'Je kijkt naar een productreview. Kijk ook naar de specificaties in beeld.',wie:{Reviewer:'inM'},
+  scene:{plek:'🎧',personen:{Reviewer:'🧑‍💻'},info:[{kop:'SOUNDMAX X2 · SPECS',regels:['Battery: up to 40 hours','Noise cancelling: yes','Weight: 250 g']}]},
+  tekst:"Reviewer: The box says forty hours of battery life. In my test, with noise cancelling on, I got just under thirty. That's still good, but it's not what they promise.\nReviewer: The sound is excellent, really clear. My main complaint is comfort: after two hours my ears started to hurt. So, great for the bus, less great for a long flight.",
+  vragen:[{v:'Look at the specs and listen. What did the reviewer find out about the battery?',o:['It lasted less long than the box says.','It lasted longer than forty hours.§De reviewer haalde net geen dertig uur.','It lasted exactly as long as promised.§Op de doos staat veertig uur, maar de test gaf net geen dertig.'],s:'beeld',u:'The box says forty hours… I got just under thirty.'},
+   {v:'What is the reviewer\'s main criticism?',o:['They become uncomfortable after a while.','The sound is not clear.§Het geluid is juist excellent, really clear.','They are too heavy for the bus.§Voor de bus vindt de reviewer ze juist prima.'],s:'detail',u:'My main complaint is comfort: after two hours my ears started to hurt.'},
+   {v:'Who would the reviewer recommend these headphones to?',o:['people who listen for short periods','people who often take long flights§Less great for a long flight.','people who need a very long battery life§Over de batterij was de reviewer juist teleurgesteld.'],s:'afleiden',u:'Great for the bus, less great for a long flight: goed voor korte tijd.'}]},
+ {titel:'An audio tour',beeld:'🖼️',situatie:'Je luistert naar een audiotour in een museum. Kijk ook naar het bordje naast het schilderij.',wie:{Guide:'gbM2'},
+  scene:{plek:'🖼️',personen:{Guide:'🎧'},info:[{kop:'LABEL',regels:['The Fighting Temeraire','J.M.W. Turner, 1839','Oil on canvas']}]},
+  tekst:"Guide: You are looking at The Fighting Temeraire by Turner. The ghostly ship on the left fought at the Battle of Trafalgar in 1805. Here, more than thirty years later, a small, dark steam tug pulls her to be broken up.\nGuide: Notice the sunset on the right. Many people read it as the end of an era: the age of sail giving way to the age of steam.",
+  vragen:[{v:'Look at the label and listen. How many years passed between the battle and the painting?',o:['34','30§More than thirty years: 1839 − 1805 = 34.','39§1839 is het jaartal van het schilderij, niet het aantal jaren.'],s:'beeld',u:'Battle 1805, painting 1839 (label): 34 years.'},
+   {v:'What does the steam tug do?',o:['It pulls the old warship away.','It attacks the warship.§Er is geen gevecht. De sleepboot trekt het schip weg.','It rescues the sailors.§Over zeelieden zegt de gids niets.'],s:'detail',u:'A small, dark steam tug pulls her to be broken up.'},
+   {v:'According to many people, what does the sunset stand for?',o:['the end of the time of sailing ships','the beginning of a new battle§Het gaat om het einde van een tijdperk, niet om een gevecht.','the painter\'s own death§Daar zegt de gids niets over.'],s:'afleiden',u:'The end of an era: the age of sail giving way to the age of steam.'}]}
+]}
+];
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
@@ -5484,7 +5619,7 @@ home(){
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
         <button class="verder" onclick="startFit()"><b>Woordflits · 2 minuten</b><small>Engelse woorden en vormen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('woorden')"><b>Woorden leren${typeof wtTeHerhalen==='function'&&wtTeHerhalen().length?` · ${wtTeHerhalen().length} te herhalen`:''}</b><small>Elke dag een korte ronde, met slim herhalen per woord</small><span>›</span></button>`:''}
-        <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
+        <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, en kijken en luisteren met borden, kaarten en dia's</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('gesprekken')"><b>Spreken</b><small>Voer een gesprek met een personage${n>=5?' of oefen een mondeling met een spreekkaart':''}</small><span>›</span></button>`:''}
         ${n>=9?`<button class="verder" onclick="go('examen')"><b>Examentraining</b><small>Lange Engelse teksten met vragen zoals op het centraal examen</small><span>›</span></button>`:''}
         ${n>=10?`<button class="verder" onclick="go('literatuur')"><b>Literatuur en leesdossier</b><small>Tijdlijn, begrippen en je eigen leeslijst</small><span>›</span></button>`:''}
@@ -7316,6 +7451,12 @@ function ltOpnamesLaden(){
   return LTO.laden;
 }
 let LT=null;
+// luistertoetsen en kijk-en-luistertoetsen (src/inhoud/g2-kijkfragmenten.js)
+const ltKijk=()=>typeof KIJKTOETSEN!=='undefined'?KIJKTOETSEN:[];
+const ltAlle=()=>LUISTERTOETSEN.concat(ltKijk());
+// antwoordtekst zonder de uitleg na § (bij elke foute keuze staat na § waarom die niet klopt)
+const ltOpt=(q,i)=>String(q.o[i]).split('§')[0];
+const ltOptUitleg=(q,i)=>String(q.o[i]).split('§')[1]||'';
 const LT_PAUZE=5;   // seconden tussen de eerste en de tweede keer
 const ltWacht=ms=>new Promise(ok=>setTimeout(ok,ms));
 const ltVragen=t=>t.fragmenten.reduce((n,f)=>n+f.vragen.length,0);
@@ -7328,10 +7469,10 @@ function ltVoorKlas(klas,niv){
   return LUISTERTOETSEN.find(t=>t.klassen.includes(k))||LUISTERTOETSEN.find(t=>t.klassen.some(p=>k.startsWith(p+' ')))||
     (niv?LUISTERTOETSEN.slice().sort((a,b)=>Math.abs(a.niv-niv)-Math.abs(b.niv-niv))[0]:null);
 }
-const ltLaatste=id=>((typeof S!=='undefined'&&S&&S.toetsen)||[]).filter(t=>t.soort==='Luistertoets'&&t.examen===id).slice(-1)[0];
+const ltLaatste=id=>((typeof S!=='undefined'&&S&&S.toetsen)||[]).filter(t=>(t.soort==='Luistertoets'||t.soort==='Kijktoets')&&t.examen===id).slice(-1)[0];
 function ltKaart(t,eigen){
   const l=ltLaatste(t.id);
-  return `<div class="kaart ltkaart${eigen?' eigen':''}"><span class="eyebrow" style="color:var(--knop)">${esc(t.voor)} · ${esc(t.ref)}</span><h2 style="margin:6px 0">${esc(t.naam)}</h2>
+  return `<div class="kaart ltkaart${eigen?' eigen':''}${t.kijk?' kijk':''}"><span class="eyebrow" style="color:var(--knop)">${esc(t.voor)} · ${esc(t.ref)}</span><h2 style="margin:6px 0">${esc(t.naam)}</h2>
    <p class="zacht klein" style="margin:0 0 6px">${t.fragmenten.length} fragmenten · ${ltVragen(t)} vragen · ongeveer ${ltMinuten(t)} minuten${t.taal==='en'?' · vragen in het Engels':''}</p>
    <p class="klein" style="margin:0">Stemmen: ${ltAccenten(t).map(esc).join(', ')}${l?` · vorige keer <b>${l.totaal}%</b> (${datumKort(l.tijd)})`:''}</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="ltStart('${t.id}','toets')">Start de toets</button><button class="knop zacht" onclick="ltStart('${t.id}','oefen')">Oefenen</button></div></div>`;
@@ -7342,12 +7483,13 @@ SCHERMEN.luistertoets=function(){
    <p>Zoals de kijk- en luistertoetsen op de middelbare school en de luisterdelen van Cambridge: je hoort gesprekken, berichten, interviews en verhalen in het Engels, met verschillende stemmen en accenten. Bij elke toets hoort een ERK-niveau.</p>
    <div class="kaart ltuitleg"><div><b>🎧 Toets</b><p class="klein">Eerst lees je de vragen. Daarna hoor je het fragment twee keer. Aan het eind zie je je score en wat je kunt verbeteren.</p></div><div><b>🔁 Oefenen</b><p class="klein">Luister zo vaak als je wilt, ook langzamer. Na elk fragment kijk je meteen na en lees je wat er gezegd werd.</p></div></div>
    ${eigen?`<h2 class="sectie">Voor jouw klas</h2>${ltKaart(eigen,true)}`:''}
+   <h2 class="sectie">🎬 Kijken en luisteren</h2><p class="klein zacht">Bij deze fragmenten zie je ook iets: een bord, een kaart, een schema of een dia. Combineer wat je ziet met wat je hoort.</p>${ltKijk().map(t=>ltKaart(t)).join('')}
    <h2 class="sectie">Basisschool</h2>${rest.filter(t=>t.niv<=6).map(t=>ltKaart(t)).join('')}
    <h2 class="sectie">Voortgezet onderwijs</h2>${rest.filter(t=>t.niv>6).map(t=>ltKaart(t)).join('')}
    <p class="zacht klein">De toetsen zijn in de stijl van Cito en Cambridge gemaakt door Op Niveau. Het zijn geen officiële Cito- of Cambridge-toetsen. Wij rekenen met 70% goed als indicatie voor het niveau.</p></div>`;
 };
 function ltStart(id,modus){
-  const t=LUISTERTOETSEN.find(x=>x.id===id); if(!t) return;
+  const t=ltAlle().find(x=>x.id===id); if(!t) return;
   try{ ontgrendelAudio() }catch(e){}
   const volg={}; t.fragmenten.forEach((f,fi)=>f.vragen.forEach((q,qi)=>{ if(q.o) volg[fi+'-'+qi]=shuffle(q.o.map((_,i)=>i)) }));
   LT={t,modus,fi:0,antw:{},nagekeken:{},volg,fase:'lezen',keer:0,timer:0,start:Date.now(),langzaam:false};
@@ -7363,9 +7505,9 @@ function ltVraagHtml(fi,qi,q,t,na){
   const goed=na?ltGoed(q,a):null;
   const voor=t.taal==='nl'&&t.niv<=4&&!na?` <button type="button" class="knop zacht klein ltvoor" onclick="ltLeesVraag(${fi},${qi})" aria-label="Lees de vraag voor">🔊</button>`:'';
   let h=`<li class="ltvraag${na?(goed?' goed':' fout'):''}" id="ltq-${k}"><p class="ltv"${en}>${esc(q.v)}${voor}</p>`;
-  if(q.o){ h+=`<div class="opties">${LT.volg[k].map((i,pos)=>{ const cls=na?(i===0?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="ltKies('${k}',${i})"><span class="l">${'ABCD'[pos]}</span><span${en}>${esc(q.o[i])}</span></button>` }).join('')}</div>` }
+  if(q.o){ h+=`<div class="opties">${LT.volg[k].map((i,pos)=>{ const cls=na?(i===0?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="ltKies('${k}',${i})"><span class="l">${'ABCD'[pos]}</span><span${en}>${esc(ltOpt(q,i))}</span></button>` }).join('')}</div>` }
   else h+=`<input type="text" id="lti-${k}" class="ltopen${na?(goed?' goed':' fout'):''}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord" value="${esc(a||'')}" ${na?'disabled':''} oninput="LT.antw['${k}']=this.value">`;
-  if(na) h+=`<div class="fb ${goed?'goed':'fout'}">${goed?'✓ Goed. ':`✗ ${q.o?'':`Goed antwoord: <b>${esc(q.a[0])}</b>. `}`}${esc(q.u)}</div>`;
+  if(na) h+=`<div class="fb ${goed?'goed':'fout'}">${goed?'✓ Goed. ':`✗ ${q.o?(typeof a==='number'&&ltOptUitleg(q,a)?esc(ltOptUitleg(q,a))+' ':''):`Goed antwoord: <b>${esc(q.a[0])}</b>. `}`}${esc(q.u)}</div>`;
   return h+'</li>';
 }
 SCHERMEN.ltFragment=function(){
@@ -7376,7 +7518,8 @@ SCHERMEN.ltFragment=function(){
     ? (na?`<button class="knop" onclick="ltVolgende()">${laatste?'Bekijk je uitslag':'Volgende fragment'}</button>`:`<button class="knop" onclick="ltNakijken()">Kijk na</button>`)
     : `<button class="knop" id="ltVerder" onclick="ltVolgende()" ${LT.fase==='klaar'?'':'disabled'}>${laatste?'Lever in':'Volgende fragment'}</button>`;
   return `<div class="wrap smal" id="ltScherm"><div class="top"><button class="terug" onclick="ltStoppen()">← Stoppen</button><h1>${esc(t.naam)}</h1><span class="chip">${LT.modus==='oefen'?'Oefenen':'Toets'} · fragment ${fi+1} van ${t.fragmenten.length}</span></div>
-   <div class="kaart ltfragment"><div class="ltkop"><span class="ltbeeld" aria-hidden="true">${f.beeld}</span><div><span class="eyebrow" style="color:var(--knop)">${esc(f.titel)}</span><p class="ltsituatie">${esc(f.situatie)}</p><div class="ltsprekers">${sprekers}</div></div></div>
+   <div class="kaart ltfragment"><div class="ltkop">${f.scene?'':`<span class="ltbeeld" aria-hidden="true">${f.beeld}</span>`}<div><span class="eyebrow" style="color:var(--knop)">${esc(f.titel)}</span><p class="ltsituatie">${esc(f.situatie)}</p><div class="ltsprekers">${sprekers}</div></div></div>
+    ${f.scene?ltScene(f):''}
     <p class="ltstatus" id="ltStatus" aria-live="polite"></p>
     <div class="luisterbalk" role="progressbar" aria-label="Fragment" aria-valuemin="0" aria-valuemax="100"><span></span></div>
     <div class="ltbedien" id="ltBedien"></div>
@@ -7391,7 +7534,7 @@ function ltTips(f){
 // groep 3 t/m 6: de vraag en de antwoorden voorlezen (Nederlands), niet terwijl het fragment speelt
 function ltLeesVraag(fi,qi){
   if(!LT||/^speel/.test(LT.fase)) return; const q=LT.t.fragmenten[fi].vragen[qi], k=ltSleutelQ(fi,qi);
-  const opties=q.o?LT.volg[k].map(i=>q.o[i].replace(/\p{Extended_Pictographic}\uFE0F?/gu,'').trim()):[];
+  const opties=q.o?LT.volg[k].map(i=>ltOpt(q,i).replace(/\p{Extended_Pictographic}\uFE0F?/gu,'').trim()):[];
   try{ ontgrendelAudio() }catch(e){} stopVoorlezen(); speelStukken([{taal:'nl',t:q.v+(opties.length?' '+opties.join('. ')+'.':'')}]);
 }
 function ltKies(k,i){
@@ -7404,7 +7547,7 @@ function ltToon(){
   if(!LT||scherm!=='ltFragment') return;
   const st=document.getElementById('ltStatus'), bd=document.getElementById('ltBedien'), vk=document.getElementById('ltVerder');
   const f=LT.fase, oefen=LT.modus==='oefen', n=LT.t.fragmenten[LT.fi].vragen.length;
-  const tekst={lezen:`📖 Lees eerst ${n===1?'de vraag':`de ${n} vragen`}.${oefen?'':` Het fragment start over <b id="ltTel">${LT.tel||''}</b> seconden.`}`,
+  const tekst={lezen:`📖 Lees eerst ${n===1?'de vraag':`de ${n} vragen`}${LT.t.fragmenten[LT.fi].scene?' en bekijk het beeld':''}.${oefen?'':` Het fragment start over <b id="ltTel">${LT.tel||''}</b> seconden.`}`,
     speel1:oefen?'🎧 Luister…':'🎧 Je hoort het fragment. (1e keer)',pauze:`⏸ Je hoort het fragment nog een keer over <b id="ltTel">${LT.tel||''}</b> seconden.`,
     speel2:'🎧 Je hoort het fragment nog een keer. (2e keer)',klaar:oefen?'Beantwoord de vragen. Je mag het fragment zo vaak beluisteren als je wilt.':'Je hebt het fragment twee keer gehoord. Controleer je antwoorden.'}[f]||'';
   if(st) st.innerHTML=tekst;
@@ -7486,7 +7629,7 @@ async function ltSpeelRegels(regels,tempo,traag){
   for(let i=0;i<regels.length;i++){
     const r=regels[i]; if(i) await ltWacht(regels[i-1].naam!==r.naam?450:200);
     if(beurt!==OPNAME.beurt) return false;
-    luisterZin(r.t.length,{});
+    luisterZin(r.t.length,{}); ltSpreker(r.naam);
     const k=ltSleutel(r.stem,tempo,r.t); let ok=false;
     if(LTO.lijst&&LTO.lijst.has(k)) ok=await ltSpeelUrl(OPNAME_MAP+'lt/'+k+'.mp3',traag);
     if(beurt!==OPNAME.beurt) return false;
@@ -7496,21 +7639,29 @@ async function ltSpeelRegels(regels,tempo,traag){
     if(beurt!==OPNAME.beurt) return false;
     luisterZinKlaar();
   }
-  STEM.bezig=false; STEM.audio=null; luisterStop(true); return true;
+  STEM.bezig=false; STEM.audio=null; luisterStop(true); ltSpreker(null); return true;
 }
+// ----- kijken: de plek, de personen (wie praat licht op) en wat je ziet (bord, kaart, schema, dia) -----
+function ltScene(f){
+  const sc=f.scene;
+  return `<div class="kjtoneel" aria-label="Wat je ziet"><span class="kjplek" aria-hidden="true">${sc.plek||f.beeld}</span>
+   <div class="kjpersonen">${Object.entries(sc.personen||{}).map(([n,e])=>`<div class="kjpersoon" data-naam="${esc(n)}"><span class="kjgezicht" aria-hidden="true">${e}</span><span class="kjnaam">${esc(n)}</span></div>`).join('')}</div>
+   <div class="kjinfo">${(sc.info||[]).map(b=>`<div class="kjbord" lang="en"><b>${esc(b.kop)}</b>${b.regels.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div></div>`;
+}
+function ltSpreker(naam){ try{ document.querySelectorAll('.kjpersoon').forEach(p=>p.classList.toggle('spreekt',naam!=null&&p.dataset.naam===naam)) }catch(e){} }
 // ----- uitslag -----
 function ltKlaar(){
   const t=LT.t, per={}; let goed=0, n=0;
   t.fragmenten.forEach((f,fi)=>f.vragen.forEach((q,qi)=>{ const g=ltGoed(q,LT.antw[ltSleutelQ(fi,qi)]); n++; if(g) goed++; per[q.s]=per[q.s]||[0,0]; per[q.s][1]++; if(g) per[q.s][0]++ }));
   const totaal=Math.round(100*goed/Math.max(1,n)); const perV={}; Object.keys(per).forEach(s=>perV[s]=Math.round(100*per[s][0]/per[s][1]));
   LT.uitslag={totaal,goed,n,perV};
-  try{ if(typeof S!=='undefined'&&S&&S.naam){ const r={eid:eid(),tijd:Date.now(),soort:'Luistertoets',examen:t.id,niveau:t.niv,totaal,perDomein:{K:totaal},perVaardigheid:perV,modus:LT.modus,geslaagd:totaal>=70,duurMin:Math.round((Date.now()-LT.start)/60000),terug:[]};
+  try{ if(typeof S!=='undefined'&&S&&S.naam){ const r={eid:eid(),tijd:Date.now(),soort:t.kijk?'Kijktoets':'Luistertoets',examen:t.id,niveau:t.niv,totaal,perDomein:{K:totaal},perVaardigheid:perV,modus:LT.modus,geslaagd:totaal>=70,duurMin:Math.round((Date.now()-LT.start)/60000),terug:[]};
     S.toetsen=(S.toetsen||[]).concat([r]); event(Object.assign({t:'toets'},r)); bewaar() } }catch(e){}
   go('ltUitslag');
 }
 SCHERMEN.ltUitslag=function(){
   if(!LT||!LT.uitslag) return SCHERMEN.luistertoets();
-  const t=LT.t, u=LT.uitslag, i=LUISTERTOETSEN.indexOf(t), hoger=LUISTERTOETSEN[i+1], lager=LUISTERTOETSEN[i-1];
+  const t=LT.t, u=LT.uitslag, lijst=t.kijk?ltKijk():LUISTERTOETSEN, i=lijst.indexOf(t), hoger=lijst[i+1], lager=lijst[i-1];
   const zwak=Object.keys(u.perV).filter(s=>u.perV[s]<70).sort((a,b)=>u.perV[a]-u.perV[b]);
   const kop=u.totaal>=85?`Sterk! Luisteren op ${t.ref}-niveau gaat je goed af.`:u.totaal>=70?`Goed. Je luistert op ${t.ref}-niveau.`:u.totaal>=50?`Bijna. Op ${t.ref}-niveau valt nog wat te winnen.`:`Dit niveau is nog pittig. Oefen eerst een niveau lager.`;
   return `<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">${esc(t.naam)} · ${esc(t.ref)}${LT.modus==='oefen'?' · oefenen':''}</span>
@@ -7525,7 +7676,7 @@ SCHERMEN.ltTerugkijk=function(){
   if(!LT) return SCHERMEN.luistertoets();
   const t=LT.t;
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('ltUitslag')">← Uitslag</button><h1>Antwoorden</h1></div>
-   ${t.fragmenten.map((f,fi)=>`<div class="kaart ltfragment" style="margin-top:14px"><div class="ltkop"><span class="ltbeeld" aria-hidden="true">${f.beeld}</span><div><span class="eyebrow" style="color:var(--knop)">${fi+1}. ${esc(f.titel)}</span><p class="ltsituatie">${esc(f.situatie)}</p></div></div>
+   ${t.fragmenten.map((f,fi)=>`<div class="kaart ltfragment" style="margin-top:14px"><div class="ltkop">${f.scene?'':`<span class="ltbeeld" aria-hidden="true">${f.beeld}</span>`}<div><span class="eyebrow" style="color:var(--knop)">${fi+1}. ${esc(f.titel)}</span><p class="ltsituatie">${esc(f.situatie)}</p></div></div>${f.scene?ltScene(f):''}
      <ol class="ltvragen">${f.vragen.map((q,qi)=>ltVraagHtml(fi,qi,q,t,true)).join('')}</ol>
      <details class="ltdetails"><summary>Lees wat je hoorde</summary>${ltTranscript(f)}</details>
      <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="ltLuisterTerug(${fi})">▶ Luister nog eens</button></div></div>`).join('')}
@@ -8579,6 +8730,27 @@ function erkKaart(){
     return `<div class="kaart"><h3 class="kaartkop">ERK-meter</h3><p class="zacht klein" style="margin:0 0 8px">Waar je nu staat en wat ${t?'het eindexamen '+esc(t.naam):'de basisschool'} vraagt (doel achter de streep).</p>${rijen}<p class="zacht klein" style="margin:8px 0 0">Een schatting op basis van je oefenresultaten, geen officiële uitslag.</p></div>`;
   }catch(e){ return '' }
 }
+// ===== Engels-kolommen voor het leerlingdossier (thread Platform): alleen getallen, geen namen, geen teksten, geen opnames =====
+// Bron: de anonieme voortgang S (gesynchroniseerd zoals altijd). Elke kolom: aantal gedaan en gemiddelde beste score (0-100).
+function engelsDossier(s){
+  s=s||(typeof S!=='undefined'?S:null); if(!s) return null;
+  const sam=o=>{ const v=Object.values(o&&typeof o==='object'?o:{}).filter(x=>x&&typeof x.b==='number'); return {n:v.length,gem:v.length?Math.round(v.reduce((a,x)=>a+x.b,0)/v.length):null} };
+  const laatste=soort=>{ const t=(s.toetsen||[]).filter(x=>x.soort===soort).slice(-1)[0]; return t?{id:t.examen,pct:t.totaal,niv:t.niveau,tijd:t.tijd}:null };
+  return {vak:'engels',luistertoets:laatste('Luistertoets'),kijktoets:laatste('Kijktoets'),gesprekken:sam(s.gesp),schrijven:sam(s.schrijf),examentraining:sam(s.examtr),leesdossier:+s.leesdossier||0};
+}
+// platte vorm voor de server (afspraak met thread Platform, schoonVak in regels.js): vak.x = {lt,kt,gs,gsg,sc,scg,ex,exg,ld}, gehele getallen
+function engelsDossierX(s){
+  const d=engelsDossier(s); if(!d) return null;
+  const g=(v,max)=>Math.max(0,Math.min(max,Math.round(+v||0))), x={};
+  if(d.luistertoets) x.lt=g(d.luistertoets.pct,100);
+  if(d.kijktoets) x.kt=g(d.kijktoets.pct,100);
+  [['gs','gesprekken'],['sc','schrijven'],['ex','examentraining']].forEach(([k,n])=>{ const o=d[n]; if(o.n){ x[k]=g(o.n,999); x[k+'g']=g(o.gem,100) } });
+  if(d.leesdossier) x.ld=g(d.leesdossier,999);
+  return Object.keys(x).length?x:null;
+}
+// opnvak.js (gedeeld met de andere vakken) blijft ongewijzigd: Engels voegt x toe aan het vak-object dat sync2 meestuurt
+setTimeout(()=>{ try{ if(typeof opnDossierVak!=='function'||opnDossierVak._engels) return; const oud=opnDossierVak;
+  opnDossierVak=function(){ const v=oud(); if(v){ const x=engelsDossierX(); if(x) v.x=x } return v }; opnDossierVak._engels=true }catch(e){} },0);
 
 // ===== Terugknop van de browser en de telefoon =====
 // Elk scherm krijgt een eigen plek in de geschiedenis van de browser. Zo werkt de gewone terugknop (laptop, telefoon,
