@@ -158,6 +158,8 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     zoek: for(const vorm of shuffle(vs)) for(let k=0;k<5;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen
       try{ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break zoek } }catch(e){} } }
   if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
+  // nieuw leerdoel (alle niveaus): eerst een korte uitleg met een uitgewerkt voorbeeld, één keer per leerdoel (Rosenshine)
+  if(x.tr===0&&opt.bron==='nieuw'&&LD[id].uitleg&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
   return it }
 
 // ---------- niveau omlaag ----------

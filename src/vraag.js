@@ -119,6 +119,14 @@ function invoerVak(id,extra=''){
 }
 const tekstBlok = it => it.tekst?`<div class="leestekst" tabindex="0">${it.tekst}</div>`:'';
 const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 ${it.dom==='L'?'Luister (nog een keer)':'Luister nog een keer'}</button>${String(it.dictee).length>40?'<div class="luisterbalk" role="progressbar" aria-label="Hoe ver het fragment is" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>':''}`:'';
+// Korte leeropdracht bij een nieuw leerdoel: uitleg + uitgewerkt voorbeeld (als het leerdoel stappen heeft), daarna zelf proberen.
+function leeropdrachtHtml(it){
+  if(!it.leeropdracht||it.vorm==='faded1') return ''; const ld=LD[it.ld]; let vb='';
+  try{ if(ld.stappen){ const ex=maakItem(it.ld,{seed:it.seed+101,trede:1,bron:'voorbeeld'});
+      if(ex.vorm==='faded1'&&String(ex.vraag||'').trim()&&!ex.tekst&&!ex.dictee&&ex.stappen&&ex.stappen.length)
+        vb=`<p class="zacht klein">Kijk naar dit voorbeeld:</p><div class="vraag">${ex.vraag}</div><ol class="stappen">${ex.stappen.map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>` } }catch(e){ vb='' }
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Zo werkt het</span><p>${ld.uitleg}</p>${vb}</div><p class="eyebrow">Nu jij!</p>`;
+}
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
   const vraag=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${dicteeKnop(it)}`;
