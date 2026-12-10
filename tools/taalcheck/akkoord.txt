@@ -7,8 +7,12 @@ ADMIT_ENJOY_VB | to meet | I look forward to meet you.
 ADMIT_ENJOY_VB | used to work | She is used to work late.
 ADVERB_WORD_ORDER | Never | Never I have seen such a beautiful sunset.
 AFKO_PUNT | Mr | 1Dear Mr Jones,
+AFKO_PUNT | Mr | De regel staat in alinea 1. In alinea 2 praten Hannah en Mr Brooks.
+AFKO_PUNT | Mr | De schrijver geeft geen eigen mening. Hannah is voor, Mr Brooks twijfelt.
 AFKO_PUNT | Mr | Informeel: Hi …, Love / Best wishes. Formeel: Dear Sir or Madam / Dear Mr …, Yours faithfully / Kind regards, geen afkortingen.
+AFKO_PUNT | Mr | Mr Brooks is kritisch, maar niet streng. De tekst gaat over vrije plaatsen.
 AFKO_PUNT | Mr | Welk nadeel noemt Mr Brooks?
+AFKO_PUNT | Mrs | Virginia Woolf schreef onder meer Mrs Dalloway, ruim een eeuw later.
 AGREEMENT_SENT_START | have | The number of students have increased this year.
 AGREEMENT_SENT_START | is | My brothers is meervoud: are.
 AM_I | am | 1I am writing to apply for the position of sales assistant.
@@ -16,6 +20,7 @@ AM_I | am | 2I am writing to complain about the noise from your building site.
 AM_I | am | Kies uit: 'll · am going to · going to
 AM_I | am | Kies uit: am going to · going to · is going to
 AM_I | am | am going to
+AN | an | Dit woord klopt wel: an.
 AN | an | Voor een woord dat begint met een klinkerklank (a, e, i, o, u) zet je an: an apple, an egg. Anders a: a dog, a banana. Het gaat om de klank: an hour (de h hoor 
 AN | an | ice begint met een klinkerklank: an ice cream.
 AUXILIARY_DO_WITH_INCORRECT_VERB_FORM | came | He didn't came to school.
@@ -33,6 +38,7 @@ BETEKENT_HEEFT | was built | In 1889: verleden tijd, was built.
 BETEKENT_HEEFT | was built | Lijdende vorm: onderwerp + be + voltooid deelwoord: The bridge + was built + in 1890. In een beleefde, ingesloten vraag staat de gewone woordvolgorde: Could you
 BETEKENT_HEEFT | wordt past | Present perfect wordt past perfect.
 BE_PART_AGREEMENT_2 | eat | Have you ever eat sushi?
+COMMA_COMPOUND_SENTENCE_2 |  So | Alinea 4 begint met So what can you do? Er volgen oplossingen.
 COMMA_COMPOUND_SENTENCE_2 |  and | 2The good news first: the game looks fantastic. The planets are colourful and the music is exciting. The missions are varied, too: one moment you are racing thr
 COMMA_COMPOUND_SENTENCE_2 |  and | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
 COMMA_COMPOUND_SENTENCE_2 |  and | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
@@ -55,6 +61,7 @@ DT_DT | the a | Our old toys are in the a….
 DUBBEL_WOORD | in in | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 EE | ee | Het is green. De lange ie-klank schrijf je hier als ee.
+EEN_PAAR_DOET | Een paar jongens lachen | Een paar jongens lachen erom: dat past niet bij een echt compliment.
 EEN_PAAR_DOET | Een paar woorden zijn | Meestal zet je -s achter het woord: cat → cats. Na s, sh, ch, x: -es (box → boxes). Medeklinker + y wordt -ies (baby → babies). Een paar woorden zijn anders: ch
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_A_VS_AN | A | A s… has no legs.
@@ -113,7 +120,9 @@ MORFOLOGIK_RULE_EN_GB | voluntourism | Every year, thousands of young Europeans 
 MORFOLOGIK_RULE_NL_NL | Als-zinnen | Als-zinnen (first en second conditional)
 MORFOLOGIK_RULE_NL_NL | Cambridge-toetsen | De toetsen zijn in de stijl van Cito en Cambridge gemaakt door Op Niveau. Het zijn geen officiële Cito- of Cambridge-toetsen. Wij rekenen met 70% goed als indic
 MORFOLOGIK_RULE_NL_NL | Cambridge-uitslag | Een indicatie: wij rekenen met 70% goed voor het ERK-niveau. Het is geen officiële Cito- of Cambridge-uitslag.
+MORFOLOGIK_RULE_NL_NL | Colr | Colr is geen Engels woord.
 MORFOLOGIK_RULE_NL_NL | Contact© | Engels op NiveauEén adaptieve leerlijn Engels zonder klasgrenzen, van groep 3 tot vwo-eindniveau (ERK pre-A1 tot C1).Contact© 2026 Op Niveau · Alle rechten voor
+MORFOLOGIK_RULE_NL_NL | Coulor | Coulor is in geen enkel land goed gespeld.
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | 3 Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
@@ -128,6 +137,7 @@ MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Pla
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Starfall | Review: Starfall (video game)
 MORFOLOGIK_RULE_NL_NL | Starfall | Wat is de opdracht van de speler in Starfall?
+MORFOLOGIK_RULE_NL_NL | Streaminggebruikers | De radio wordt niet beter genoemd. Streaminggebruikers horen juist meer artiesten.
 MORFOLOGIK_RULE_NL_NL | Thx | Dit antwoord is nog niet goed genoeg. Te informeel (Hi, Thx, I'm) en te weinig informatie.
 MORFOLOGIK_RULE_NL_NL | Wed-nes-day | Het is Wednesday. Je hoort de d niet, maar schrijft hem wel: Wed-nes-day.
 MORFOLOGIK_RULE_NL_NL | Wed-nes-day | Het is Wednesday. Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.
@@ -180,6 +190,8 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 NL_CHECKCASE_JR | Jr | Martin Luther King Jr.
 NL_MULTITOKEN_SPELLING_TWO | New York | We have bought the tickets. We ___ visit New York in May.
+NL_MULTITOKEN_SPELLING_TWO | any more | Wel: eerst nervous, aan het eind not nervous any more.
+NL_MULTITOKEN_SPELLING_TWO | little energy | De tekst zegt niet dat koala's lui zijn. Er staat: That is because their food gives them very little energy.
 NL_MULTITOKEN_SPELLING_TWO | new school | Je Engelse vriendin Amy schreef: What is your new school like? Do you like your teachers? Je antwoordt. Welk antwoord is het best?
 NL_MULTITOKEN_SPELLING_TWO | watch a | We watch a film last night.
 NL_MULTITOKEN_SPELLING_TWO | where I | Tweede voorwaardelijke zin: If + past simple, + would + hele werkwoord. Indirecte rede: She told me that she was tired. Een ingesloten vraag heeft de gewone woo
@@ -197,11 +209,13 @@ NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het b
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
 NL_SIMPLE_REPLACE_SIT | sit | Present continuous gebruik je voor iets wat nu, op dit moment, bezig is (now, at the moment, look!, listen!). Vorm: am / is / are + werkwoord + -ing: She is rea
+NL_SIMPLE_REPLACE_TAX | tax | De prijzen stegen nauwelijks: the tax hardly raised prices.
 NL_SIMPLE_REPLACE_VMBO_BASIS | vmbo basis | A2 · eindniveau vmbo basis
 NL_SIMPLE_REPLACE_VMBO_BASIS | vmbo basis | Examentraining vmbo basis en kader
 NL_SIMPLE_REPLACE_VMBO_BASIS | vmbo basis | Niveau 6 oefent op A1 (eind basisschool), Niveau 9 op A2 (eindniveau vmbo basis), Niveau 10 op B1 (eindniveau vmbo kader en mavo), Niveau 11 op B2 (eindniveau h
 NL_SIMPLE_REPLACE_VMBO_KADER | vmbo kader | B1 · eindniveau vmbo kader en mavo
 NL_SIMPLE_REPLACE_VMBO_KADER | vmbo kader | Niveau 6 oefent op A1 (eind basisschool), Niveau 9 op A2 (eindniveau vmbo basis), Niveau 10 op B1 (eindniveau vmbo kader en mavo), Niveau 11 op B2 (eindniveau h
+NL_SIMPLE_REPLACE_WI_FI | Wi-Fi | Dat staat er wel: free Wi-Fi is available.
 NL_SIMPLE_REPLACE___ | …. | Begint een zin met een ontkennend of beperkend woord (Hardly, Not only, Never), dan volgt inversie: Hardly + had + we + arrived. Vergelijkende constructie: The 
 NL_SIMPLE_REPLACE___ | …. | Bij uitleggen en beschrijven: begin met het belangrijkste (It's a… that…), geef dan details in een logische volgorde (first, then, after that, finally) en gebru
 NL_SIMPLE_REPLACE___ | …. | Cars cause air p….
@@ -300,5 +314,6 @@ WIJ_LOOP | We is | We is meer dan één persoon: our.
 XXXYJE | : -er | Kort woord: -er / the -est (tall, taller, the tallest). Lang woord: more / the most (more expensive).
 XXXYJE | : -er | Kort woord: -er.
 XXXYJE | GCSEs | In het VK beginnen kinderen met 4 of 5 jaar op de primary school. Met 11 gaan ze naar de secondary school, waar ze vaak een uniform dragen. Op hun 16e doen ze e
+XXXYJE | SATs | SATs zijn toetsen op de Engelse basisschool (en in Amerika een toelatingstoets).
 XXX_DING | 1I love | 1I love cooking.
 XXX_DING | 2I am | 2I am in Spain.
