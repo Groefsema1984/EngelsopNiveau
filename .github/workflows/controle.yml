@@ -60,4 +60,5 @@ jobs:
           node tools/woordtrainertest.js
           node tools/gesprektest.js
           node tools/schrijftest.js
+          node tools/examentest.js
           node tools/typentest.js

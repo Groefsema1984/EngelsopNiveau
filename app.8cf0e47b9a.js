@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e4a286a576';
+const BOUW = '8cf0e47b9a';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -4969,6 +4969,59 @@ WT_THEMAS.push(
  'shed light on|licht werpen op|The study will ~ the causes.','a means to an end|een middel tot een doel|Money is only ~.','strike a balance|een evenwicht vinden|We must ~ between work and rest.','for the sake of|omwille van|Do it ~ your health.']}
 );
 
+// ===== Literatuur (havo/vwo schoolexamen domein F, Cambridge Advanced) — stap 5 "Engels volledig" =====
+// Drie delen: literaire begrippen (leerdoelen L11.begrippen en L12.begrippen), een tijdlijn van de Engelstalige literatuur,
+// en beroemde openingszinnen (vrij van auteursrecht). Het leesdossier staat in examen.js (alleen op dit apparaat).
+const LIT_PERIODES=[
+ {p:'Middeleeuwen',j:'tot ca. 1500',t:'Verhalen werden vaak voorgelezen of gezongen. Het Engels van toen (Middle English) is voor ons moeilijk te lezen.',w:[['Geoffrey Chaucer','The Canterbury Tales (eind 14e eeuw): pelgrims vertellen elkaar onderweg verhalen.']]},
+ {p:'Renaissance',j:'ca. 1500-1670',t:'Bloeitijd van toneel en poëzie. Veel woorden en uitdrukkingen die we nu nog gebruiken, komen uit deze tijd.',w:[['William Shakespeare','Romeo and Juliet, Hamlet, Macbeth en 154 sonnetten.'],['John Milton','Paradise Lost (1667), een lang episch gedicht over de val van de mens.']]},
+ {p:'Achttiende eeuw',j:'ca. 1670-1790',t:'De roman ontstaat als nieuwe vorm. Schrijvers houden de samenleving vaak met humor of spot een spiegel voor.',w:[['Daniel Defoe','Robinson Crusoe (1719): een schipbreukeling overleeft op een eiland.'],['Jonathan Swift','Gulliver\'s Travels (1726): een satire in de vorm van een reisverhaal.']]},
+ {p:'Romantiek',j:'ca. 1790-1830',t:'Gevoel, verbeelding en de natuur staan centraal, als reactie op het verstand en de industrie.',w:[['William Wordsworth','gedichten over de natuur, zoals I Wandered Lonely as a Cloud.'],['Mary Shelley','Frankenstein (1818): een wetenschapper schept een wezen dat hij niet kan beheersen.'],['Jane Austen','Pride and Prejudice (1813): liefde, geld en standen, met veel ironie.']]},
+ {p:'Victoriaanse tijd',j:'1837-1901',t:'De tijd van koningin Victoria: industrie, steden en grote sociale verschillen. Lange romans verschijnen vaak eerst in afleveringen.',w:[['Charles Dickens','Oliver Twist en A Christmas Carol: armoede en onrecht in Londen.'],['Charlotte Brontë','Jane Eyre (1847): een zelfstandige jonge vrouw vertelt haar eigen verhaal.'],['Oscar Wilde','The Picture of Dorian Gray (1890) en het toneelstuk The Importance of Being Earnest.']]},
+ {p:'Modernisme',j:'ca. 1900-1945',t:'Na de Eerste Wereldoorlog zoeken schrijvers nieuwe vormen, bijvoorbeeld de gedachtestroom (stream of consciousness).',w:[['Virginia Woolf','Mrs Dalloway (1925): één dag in Londen, verteld via gedachten.'],['James Joyce','Ulysses (1922): één dag in Dublin.'],['F. Scott Fitzgerald','The Great Gatsby (1925): rijkdom en dromen in Amerika.']]},
+ {p:'Na 1945',j:'1945-nu',t:'Literatuur uit de hele Engelstalige wereld, met thema\'s als oorlog, identiteit, migratie en technologie.',w:[['George Orwell','Nineteen Eighty-Four (1949): een staat die alles controleert.'],['William Golding','Lord of the Flies (1954): kinderen alleen op een eiland.'],['Harper Lee','To Kill a Mockingbird (1960): racisme in het zuiden van de VS.'],['Chinua Achebe','Things Fall Apart (1958): een Nigeriaanse gemeenschap verandert door de komst van kolonisten.'],['Kazuo Ishiguro','Never Let Me Go (2005) en The Remains of the Day (1989).']]}
+];
+const LIT_OPENINGEN=[
+ {z:'It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.',b:'Jane Austen, Pride and Prejudice (1813)',u:'Ironie: het lijkt een algemene waarheid, maar eigenlijk zijn het de families met dochters die een rijke man zoeken. Zo zet Austen meteen de toon.'},
+ {z:'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness…',b:'Charles Dickens, A Tale of Two Cities (1859)',u:'Tegenstellingen (antithese) en herhaling: de tijd rond de Franse Revolutie was vol uitersten.'},
+ {z:'Call me Ishmael.',b:'Herman Melville, Moby-Dick (1851)',u:'Drie woorden, en de verteller spreekt jou direct aan. Je weet meteen: dit is een verhaal in de ik-vorm.'},
+ {z:'Happy families are all alike; every unhappy family is unhappy in its own way.',b:'Lev Tolstoj, Anna Karenina (1878), in Engelse vertaling',u:'Een stelling die nieuwsgierig maakt: het boek gaat over ongelukkige families. (Tolstoj schreef in het Russisch.)'}
+];
+PE({id:'L11.begrippen',niv:11,dom:'L',sub:'fictie',naam:'Literaire begrippen',opdracht:'Welk literair begrip past?',optEN:false,
+ uitleg:'Met literaire begrippen praat je over verhalen: plot (wat er gebeurt), setting (waar en wanneer), character (personage), theme (waar het eigenlijk over gaat), point of view (wie vertelt). Op het schoolexamen moet je ze kunnen herkennen en gebruiken.'},[
+ 'Waar en wanneer het verhaal zich afspeelt, heet de …|setting|plot§De plot is wat er gebeurt, niet waar en wanneer.|theme§Het thema is waar het verhaal eigenlijk over gaat.|narrator§De narrator is de verteller.',
+ 'De opeenvolging van gebeurtenissen in een verhaal heet de …|plot|setting§De setting is de plaats en tijd.|climax§De climax is alleen het spannendste moment.|character§Een character is een personage.',
+ 'Het spannendste moment, waarop het conflict op zijn hoogst is, heet de …|climax|resolution§De resolution is de afloop, na de climax.|flashback§Een flashback is een terugblik.|setting§De setting is plaats en tijd.',
+ 'Een stukje verhaal dat teruggaat naar iets wat eerder gebeurde, heet een …|flashback|foreshadowing§Foreshadowing is een vooruitwijzing naar later.|cliffhanger§Een cliffhanger is een spannend open einde van een hoofdstuk.|setting§De setting is plaats en tijd.',
+ 'Een hint naar iets wat later in het verhaal gebeurt, heet …|foreshadowing|flashback§Een flashback gaat juist terug in de tijd.|irony§Ironie is iets zeggen en het tegenovergestelde bedoelen.|rhyme§Rijm gaat over klank in gedichten.',
+ 'Het verhaal wordt verteld door een ik-figuur die zelf meedoet. Dat heet een …|first-person narrator|third-person narrator§Die vertelt over he en she, niet over I.|omniscient narrator§Een alwetende verteller weet alles van iedereen en is meestal geen ik-figuur.|dialogue§Dialoog is een gesprek tussen personages.',
+ 'Een verteller die de gedachten van alle personages kent, heet een …|omniscient narrator|first-person narrator§Een ik-verteller kent alleen zijn eigen gedachten.|unreliable narrator§Een onbetrouwbare verteller kun je juist niet helemaal geloven.|minor character§Dat is een bijfiguur.',
+ 'Iemand zegt "What lovely weather!" terwijl het stortregent. Dat is …|irony|a metaphor§Een metafoor is een vergelijking zonder like of as.|a simile§Een simile vergelijkt met like of as.|alliteration§Alliteratie is gelijke beginklanken.',
+ '[[Her eyes were like stars.]] Dit is een …|simile|metaphor§Bij een metaphor ontbreekt like of as: her eyes were stars.|personification§Personificatie geeft iets levenloos menselijke eigenschappen.|hyperbole§Hyperbole is overdrijving.',
+ '[[Time is a thief.]] Dit is een …|metaphor|simile§Een simile gebruikt like of as.|rhyme§Hier rijmt niets.|flashback§Een flashback is een terugblik in een verhaal.',
+ '[[The wind whispered through the trees.]] Dit is …|personification|alliteration§Alliteratie is gelijke beginklanken, zoals Peter Piper picked.|irony§Er wordt niets tegenovergestelds bedoeld.|a simile§Er staat geen like of as.',
+ '[[I\'ve told you a million times!]] Dit is …|hyperbole|a metaphor§Er wordt niets met iets anders vergeleken.|personification§Er krijgt niets levenloos menselijke eigenschappen.|foreshadowing§Er wordt niet vooruitgewezen.',
+ 'Een personage dat in de loop van het verhaal verandert, heet een …|round (dynamic) character|flat character§Een flat character verandert juist niet en heeft weinig kanten.|narrator§De verteller is niet per se een personage dat verandert.|antagonist§De antagonist is de tegenstander van de hoofdpersoon.',
+ 'De tegenstander van de hoofdpersoon heet de …|antagonist|protagonist§De protagonist is de hoofdpersoon zelf.|narrator§De narrator is de verteller.|author§De author is de schrijver van het boek.',
+ 'De onderliggende boodschap of het grote idee van een verhaal, zoals "macht maakt eenzaam", heet het …|theme|plot§De plot is wat er gebeurt.|genre§Het genre is de soort tekst, zoals thriller of fantasy.|setting§De setting is plaats en tijd.',
+ 'Een verhaal eindigt midden in een spannende situatie, zodat je verder wilt lezen. Dat heet een …|cliffhanger|climax§De climax is het hoogtepunt, maar hoeft niet open te eindigen.|resolution§De resolution lost juist alles op.|flashback§Een flashback gaat terug in de tijd.'
+]);
+PE({id:'L12.begrippen',niv:12,dom:'L',sub:'fictie',naam:'Literatuur: begrippen, stromingen en schrijvers',opdracht:'Wat weet je over Engelstalige literatuur?',optEN:false,
+ uitleg:'Voor het schoolexamen literatuur moet je literaire begrippen kunnen toepassen en werken kunnen plaatsen in hun tijd. Kijk ook bij Literatuur in het menu voor de tijdlijn.'},[
+ 'Een verteller die je niet helemaal kunt geloven, bijvoorbeeld omdat hij zichzelf mooier voorstelt, heet een …|unreliable narrator|omniscient narrator§Een alwetende verteller weet juist alles en is betrouwbaar.|antagonist§Dat is de tegenstander.|chorus§Een koor komt vooral in toneel voor.',
+ 'Een gedicht van veertien regels, zoals Shakespeare er 154 schreef, heet een …|sonnet|ballad§Een ballade is een verhalend lied of gedicht, niet vast veertien regels.|limerick§Een limerick heeft vijf regels.|haiku§Een haiku heeft drie regels.',
+ 'Gedachten die ongeordend op papier komen, zoals bij Virginia Woolf, heten …|stream of consciousness|dialogue§Dialoog is een gesprek tussen personages.|free verse§Vrije verzen zijn gedichten zonder vast metrum.|soliloquy§Een monoloog op het toneel.',
+ 'Een personage op het toneel zegt hardop wat hij denkt, alleen voor het publiek. Dat heet een …|soliloquy|dialogue§Bij een dialoog praten personages met elkaar.|stage direction§Een toneelaanwijzing wordt niet uitgesproken.|epilogue§Een epiloog is een slotwoord.',
+ 'Welke stroming zette gevoel, verbeelding en natuur centraal (rond 1800)?|de romantiek|het modernisme§Het modernisme kwam na 1900.|de renaissance§De renaissance was rond 1500-1670.|de Victoriaanse tijd§Die begon pas in 1837.',
+ 'Wie schreef Frankenstein (1818)?|Mary Shelley|Jane Austen§Austen schreef onder andere Pride and Prejudice.|Charlotte Brontë§Brontë schreef Jane Eyre.|Virginia Woolf§Woolf leefde in de twintigste eeuw.',
+ 'Wie schreef Oliver Twist en A Christmas Carol?|Charles Dickens|Oscar Wilde§Wilde schreef The Picture of Dorian Gray.|William Shakespeare§Shakespeare schreef toneelstukken en gedichten, rond 1600.|George Orwell§Orwell schreef Nineteen Eighty-Four.',
+ 'Welk boek gaat over een staat die alles van zijn burgers controleert?|Nineteen Eighty-Four|Lord of the Flies§Dat gaat over kinderen alleen op een eiland.|Pride and Prejudice§Dat gaat over liefde en standen rond 1800.|Robinson Crusoe§Dat gaat over een schipbreukeling.',
+ 'Een boek dat de samenleving belachelijk maakt om kritiek te geven, zoals Gulliver\'s Travels, is een …|satire|tragedy§Een tragedie eindigt in ongeluk, maar is geen spot.|romance§Een romance gaat over liefde.|biography§Een biografie beschrijft iemands leven.',
+ 'In The Great Gatsby vertelt Nick over Gatsby. Wat voor verteller is Nick?|een ik-verteller die over een ander vertelt|een alwetende verteller§Nick weet niet alles; hij vertelt wat hij zelf zag en hoorde.|de hoofdpersoon die over zichzelf vertelt§Het verhaal draait vooral om Gatsby, niet om Nick zelf.|een verteller zonder naam§Nick heeft juist een naam.',
+ 'De eerste zin van Pride and Prejudice ("It is a truth universally acknowledged…") is vooral …|ironisch|letterlijk bedoeld§Austen bedoelt het juist met een knipoog.|droevig§De toon is luchtig en spottend.|een flashback§Het is geen terugblik.',
+ '"It was the best of times, it was the worst of times" gebruikt vooral …|tegenstellingen (antithese)|rijm§Er rijmt niets.|personificatie§Er krijgt niets menselijke eigenschappen.|een cliffhanger§Het is het begin van het boek, geen open einde.'
+]);
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
@@ -5433,6 +5486,8 @@ home(){
         ${n>=3?`<button class="verder" onclick="go('woorden')"><b>Woorden leren${typeof wtTeHerhalen==='function'&&wtTeHerhalen().length?` · ${wtTeHerhalen().length} te herhalen`:''}</b><small>Elke dag een korte ronde, met slim herhalen per woord</small><span>›</span></button>`:''}
         <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('gesprekken')"><b>Spreken</b><small>Voer een gesprek met een personage${n>=5?' of oefen een mondeling met een spreekkaart':''}</small><span>›</span></button>`:''}
+        ${n>=9?`<button class="verder" onclick="go('examen')"><b>Examentraining</b><small>Lange Engelse teksten met vragen zoals op het centraal examen</small><span>›</span></button>`:''}
+        ${n>=10?`<button class="verder" onclick="go('literatuur')"><b>Literatuur en leesdossier</b><small>Tijdlijn, begrippen en je eigen leeslijst</small><span>›</span></button>`:''}
         ${n>=5?`<button class="verder" onclick="go('schrijven')"><b>Schrijven</b><small>Schrijf zelf een kaartje, e-mail, verhaal of essay, met voorbeeldtekst</small><span>›</span></button>`:''}
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
@@ -7909,6 +7964,148 @@ SCHERMEN.schrijfOpdracht=function(){
     <div class="kaart"><span class="eyebrow">Voorbeeldtekst</span><div class="schrlees" lang="en">${esc(o.model).replace(/\n/g,'<br>')}</div><p class="zacht klein">Een voorbeeld van een goede tekst. Jouw tekst mag anders zijn.</p></div></div>
    <div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Checklist: wat lukte?</h3>${o.check.map((c,j)=>`<label class="skvink"><input type="checkbox" onchange="schrijfVink(${j})" ${SCHR.vink[j]?'checked':''}> ${esc(c)}</label>`).join('')}
     <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="schrijfOpslaan()">Klaar</button><button class="knop zacht" onclick="schrijfVerder()">Tekst verbeteren</button><button class="knop zacht klein" onclick="schrijfKopieer()">Kopieer voor je docent</button></div></div></div>`;
+};
+
+// ===== Examentraining leesvaardigheid, literatuur en leesdossier (stap 5 van "Engels volledig") =====
+// Examentraining: lange teksten met examen:true (src/inhoud/f7-examenteksten.js). Twee manieren:
+//  - Oefenen: één tekst, na elke vraag meteen nakijken met uitleg per foute keuze.
+//  - Oefenexamen: drie teksten achter elkaar, met een richttijd; pas aan het eind zie je wat goed was.
+// Het is oefenen, geen cijfer: de uitslag is een percentage met tips per soort vraag.
+// Literatuur: tijdlijn, beroemde openingszinnen (src/inhoud/g1-literatuur.js) en het leesdossier.
+// Leesdossier: titels en reflecties blijven alleen op dit apparaat (localStorage), in de voortgang staat alleen het aantal boeken.
+const EX_SOORT={letterlijk:'Informatie zoeken',afleiden:'Betekenis uit de context',hoofdzaak:'Hoofdgedachte en onderwerp',verbanden:'Verbanden en functie van alinea\'s',kritisch:'Bedoeling en mening van de schrijver',fictie:'Literaire tekst'};
+const EX_TIP={letterlijk:'Zoek eerst het kernwoord uit de vraag op in de tekst en lees dan de zinnen eromheen precies.',
+ afleiden:'Lees de zin vóór en na het woord of de zin uit de vraag. Kies wat je met de tekst kunt bewijzen, niet wat je zelf denkt.',
+ hoofdzaak:'Lees de titel, de eerste en de laatste alinea. Een antwoord dat alleen bij één alinea past, is een detail.',
+ verbanden:'Let op signaalwoorden (however, moreover, therefore, yet) aan het begin van een alinea. Vraag je af: wat doet deze alinea ten opzichte van de vorige?',
+ kritisch:'Let op woorden die een mening laten zien (should, I believe, unfortunately). Kijk of de schrijver ook een tegenargument noemt.',
+ fictie:'Let op wat personages doen en zeggen, niet alleen op wat de verteller zegt. Vraag je af: waarom eindigt het verhaal zo?'};
+const EX_NIVEAUS=[{niv:10,naam:'vmbo-gt/mavo en havo 3',ref:'B1'},{niv:11,naam:'havo 4-5',ref:'B2'},{niv:12,naam:'vwo 5-6',ref:'C1'}];
+const exTeksten=niv=>(typeof TEKSTEN_EN!=='undefined'?TEKSTEN_EN:[]).filter(t=>t.examen&&t.niv===niv);
+const exStaat=()=>{ if(!S.examtr||typeof S.examtr!=='object') S.examtr={}; return S.examtr };
+function exVraag(q){ const [s,vraag,goed,...fout]=q; return {s,vraag,opts:[{t:goed,goed:true,fb:''}].concat(fout.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const [t,fb]=x.split('§'); return {t,goed:false,fb:fb||''} }))} }
+function exVoorNiveau(){ const n=S&&S.niv||10; return n<=10?10:n===11?11:12 }
+
+// ----- overzicht -----
+SCHERMEN.examen=function(){
+  const n=S&&S.niv||0, st=exStaat();
+  if(n<9) return `<div class="wrap smal"><div class="top"><h1>Examentraining</h1></div><div class="kaart"><p>De examentraining is voor de bovenbouw: vanaf klas 3 van het vmbo, havo en vwo. Oefen tot die tijd met de leesteksten op je dashboard en bij Woorden leren.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
+  const eigen=exVoorNiveau();
+  const blok=e=>{ const tt=exTeksten(e.niv); return `<div class="kaart${e.niv===eigen?' ltkaart eigen':''}" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">${esc(e.ref)} · ${esc(e.naam)}</span>
+    <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="exStart(${e.niv},'examen')">Oefenexamen: 3 teksten</button></div>
+    ${tt.map(t=>{ const r=st[t.id]; return `<button class="verder" onclick="exStart(${e.niv},'oefen','${t.id}')"><b>${esc(t.titel)}</b><small>${t.fictie?'verhaal of gedicht · ':''}${t.vragen.length} vragen${r?` · beste ${r.b}%`:''}</small><span>›</span></button>` }).join('')}</div>` };
+  return `<div class="wrap smal"><div class="top"><h1>Examentraining</h1></div>
+   <p>Oefen voor het centraal examen leesvaardigheid Engels: lange Engelse teksten met vragen in het Nederlands, net als op het examen. Elke foute keuze krijgt uitleg, zodat je leert waarom.</p>
+   <div class="kaart"><h3 class="kaartkop">Zo pak je een examentekst aan</h3><ol class="klein">
+    <li>Lees eerst de titel en de vragen. Dan weet je waar je op moet letten.</li>
+    <li>Lees de tekst globaal: waar gaat elke alinea over?</li>
+    <li>Zoek bij elke vraag de goede alinea en lees die precies.</li>
+    <li>Let op signaalwoorden: however (maar), moreover (bovendien), therefore (daarom), yet (toch).</li>
+    <li>Streep antwoorden weg die niet in de tekst staan of te stellig zijn (always, never, all).</li>
+    <li>Op het examen heb je ongeveer 3 minuten per vraag. Blijf niet te lang bij één vraag.</li></ol></div>
+   ${EX_NIVEAUS.filter(e=>e.niv>=Math.min(eigen,10)).map(blok).join('')}
+   <div class="voet" style="justify-content:flex-start;margin-top:14px"><button class="knop zacht" onclick="go('literatuur')">Literatuur en leesdossier</button></div></div>`;
+};
+
+// ----- oefenen en oefenexamen -----
+let EX=null;
+function exStart(niv,modus,tid){
+  let tt=exTeksten(niv); if(!tt.length) return;
+  if(tid) tt=tt.filter(t=>t.id===tid); else { const nf=shuffle(tt.filter(t=>!t.fictie)), f=shuffle(tt.filter(t=>t.fictie)); tt=f.length?nf.slice(0,2).concat(f.slice(0,1)):nf.slice(0,3) }
+  EX={niv,modus,teksten:tt,ti:0,antw:{},klaar:{},start:Date.now(),minuten:Math.round(tt.reduce((n,t)=>n+t.vragen.length,0)*3)};
+  EX.vragen=tt.map(t=>t.vragen.map(q=>{ const v=exVraag(q); v.volg=shuffle(v.opts.map((o,i)=>i)); return v }));
+  go('exTekst');
+}
+const exSl=(ti,qi)=>ti+'-'+qi;
+function exKies(ti,qi,i){
+  if(!EX) return; const k=exSl(ti,qi); if(EX.modus==='oefen'&&EX.klaar[k]) return;
+  EX.antw[k]=i; if(EX.modus==='oefen') EX.klaar[k]=true;
+  const el=document.getElementById('exq-'+k); if(el) el.outerHTML=exVraagHtml(ti,qi);
+}
+function exVraagHtml(ti,qi){
+  const v=EX.vragen[ti][qi], k=exSl(ti,qi), a=EX.antw[k], na=EX.modus==='oefen'&&EX.klaar[k]||EX.na;
+  const gekozen=a!=null?v.opts[a]:null;
+  return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><p>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
+   <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${'ABCD'[pos]}</span><span>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
+   ${na&&gekozen?`<div class="fb ${gekozen.goed?'goed':'fout'}">${gekozen.goed?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gekozen.fb)} Het goede antwoord: <b>${esc(v.opts[0].t.replace(/[.?!]$/,''))}</b>.`} <small>${esc(EX_SOORT[v.s]||'')}</small></div>`:''}</li>`;
+}
+function exVolgende(){
+  if(!EX) return; const ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>EX.antw[exSl(ti,qi)]==null).length;
+  if(open&&EX.modus==='examen'&&!confirm(`Je hebt nog ${open} vraag${open>1?'en':''} open. Toch verder?`)) return;
+  if(ti+1<EX.teksten.length){ EX.ti++; go('exTekst') } else exKlaar();
+}
+function exKlaar(){
+  const per={}; let goed=0,n=0;
+  EX.vragen.forEach((vv,ti)=>vv.forEach((v,qi)=>{ const a=EX.antw[exSl(ti,qi)], g=a!=null&&v.opts[a].goed; n++; if(g) goed++; per[v.s]=per[v.s]||[0,0]; per[v.s][1]++; if(g) per[v.s][0]++ }));
+  EX.uitslag={goed,n,totaal:Math.round(100*goed/Math.max(1,n)),per}; EX.na=true;
+  try{ const st=exStaat(), sl=(id,b)=>{ const o=st[id]; st[id]={u:Date.now(),b:Math.max(b,o&&o.b||0)} };
+    EX.teksten.forEach((t,ti)=>{ const g=EX.vragen[ti].filter((v,qi)=>{ const a=EX.antw[exSl(ti,qi)]; return a!=null&&v.opts[a].goed }).length; sl(t.id,Math.round(100*g/EX.vragen[ti].length)) });
+    if(EX.modus==='examen') sl('examen'+EX.niv,EX.uitslag.totaal); bewaar() }catch(e){}
+  go('exUitslag');
+}
+function exStoppen(){ EX=null; go('examen') }
+SCHERMEN.exTekst=function(){
+  if(!EX) return SCHERMEN.examen();
+  const t=EX.teksten[EX.ti], ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>EX.antw[exSl(ti,qi)]==null).length;
+  const klaarOefen=EX.modus==='oefen'&&!open;
+  return `<div class="wrap"><div class="top"><button class="terug" onclick="exStoppen()">← Stoppen</button><h1>${EX.modus==='examen'?`Oefenexamen · tekst ${ti+1} van ${EX.teksten.length}`:'Examentekst oefenen'}</h1></div>
+   ${EX.modus==='examen'&&ti===0?`<p class="zacht">Richttijd: ongeveer ${EX.minuten} minuten voor de ${EX.vragen.reduce((n,v)=>n+v.length,0)} vragen. Je ziet pas aan het eind wat goed was.</p>`:''}
+   <div class="exnaast"><div class="kaart extekst">${tekstHtmlEN(t,true)}</div>
+    <div class="kaart"><span class="eyebrow">Vragen</span><ol class="ltvragen">${EX.vragen[ti].map((v,qi)=>exVraagHtml(ti,qi)).join('')}</ol>
+     <div class="voet" style="justify-content:flex-start">${EX.modus==='oefen'?(klaarOefen?`<button class="knop" onclick="exKlaar()">Klaar</button>`:`<p class="zacht klein">Kies bij elke vraag een antwoord. Je ziet meteen of het goed is.</p>`):`<button class="knop" onclick="exVolgende()">${ti+1<EX.teksten.length?'Volgende tekst':'Inleveren'}</button>`}</div></div></div></div>`;
+};
+SCHERMEN.exUitslag=function(){
+  if(!EX||!EX.uitslag) return SCHERMEN.examen();
+  const u=EX.uitslag, zwak=Object.keys(u.per).filter(s=>u.per[s][0]/u.per[s][1]<.7).sort((a,b)=>u.per[a][0]/u.per[a][1]-u.per[b][0]/u.per[b][1]);
+  return `<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">${EX.modus==='examen'?'Oefenexamen':'Examentekst'} · ${esc((EX_NIVEAUS.find(e=>e.niv===EX.niv)||{}).ref||'')}</span>
+   <div class="cijfer ${u.totaal>=70?'vold':''}">${u.totaal}%</div><h2>${u.totaal>=80?'Sterk gelezen!':u.totaal>=60?'Goed op weg.':'Hier valt nog veel te winnen.'}</h2><p class="zacht">${u.goed} van de ${u.n} vragen goed.</p>
+   <div style="text-align:left;margin:16px auto;max-width:460px"><span class="eyebrow">Per soort vraag</span>${Object.keys(u.per).map(s=>{ const p=Math.round(100*u.per[s][0]/u.per[s][1]); return `<div class="minirij"><span>${esc(EX_SOORT[s]||s)}</span>${balk(p,'#1b8fb0')}<b>${u.per[s][0]}/${u.per[s][1]}</b></div>` }).join('')}</div>
+   ${zwak.length?`<div class="kaart lttip" style="text-align:left"><b>Zo word je beter</b>${zwak.slice(0,2).map(s=>`<p class="klein"><b>${esc(EX_SOORT[s]||s)}:</b> ${esc(EX_TIP[s]||'')}</p>`).join('')}</div>`:''}
+   <p class="zacht klein">Een oefening, geen cijfer. Op het echte examen tellen ook de normering en de andere teksten mee.</p>
+   <div class="voet" style="justify-content:center;flex-wrap:wrap">${EX.modus==='examen'?`<button class="knop" onclick="EX.ti=0;go('exTerug')">Bekijk alle vragen met uitleg</button>`:''}<button class="knop zacht" onclick="EX=null;go('examen')">Naar de examentraining</button></div></div></div>`;
+};
+SCHERMEN.exTerug=function(){
+  if(!EX) return SCHERMEN.examen();
+  return `<div class="wrap"><div class="top"><button class="terug" onclick="go('exUitslag')">← Uitslag</button><h1>Vragen met uitleg</h1></div>
+   ${EX.teksten.map((t,ti)=>`<div class="exnaast" style="margin-top:14px"><div class="kaart extekst">${tekstHtmlEN(t,true)}</div><div class="kaart"><ol class="ltvragen">${EX.vragen[ti].map((v,qi)=>exVraagHtml(ti,qi)).join('')}</ol></div></div>`).join('')}
+   <div class="voet" style="justify-content:center"><button class="knop" onclick="EX=null;go('examen')">Naar de examentraining</button></div></div>`;
+};
+
+// ----- literatuur en leesdossier -----
+const LD_SLEUTEL='engniveau-leesdossier';
+function ldLijst(){ try{ return JSON.parse(localStorage.getItem(LD_SLEUTEL)||'[]') }catch(e){ return [] } }
+function ldBewaar(l){ try{ localStorage.setItem(LD_SLEUTEL,JSON.stringify(l)) }catch(e){} try{ S.leesdossier=l.length; bewaar(false) }catch(e){} }
+const LD_VRAGEN=['Waar gaat het boek over? Vertel het in drie zinnen.','Wie is de hoofdpersoon en hoe verandert die in het verhaal?','Wat is volgens jou het thema?','Welk fragment vond je het sterkst, en waarom?','Wat vond je van het boek? Geef twee argumenten.'];
+function ldToevoegen(){
+  const v=id=>(($('#'+id)||{}).value||'').trim(); const titel=v('ldTitel'), schrijver=v('ldSchrijver');
+  if(!titel){ melding('Vul in elk geval de titel in.'); return }
+  const l=ldLijst(); l.unshift({titel,schrijver,niveau:v('ldNiveau'),soort:v('ldSoort'),oordeel:+v('ldOordeel')||0,ref:LD_VRAGEN.map((q,i)=>v('ldR'+i)),datum:new Date().toISOString().slice(0,10)});
+  ldBewaar(l); melding('Toegevoegd aan je leesdossier.'); go('literatuur');
+}
+function ldWeg(i){ const l=ldLijst(); if(!l[i]||!confirm(`"${l[i].titel}" uit je leesdossier halen?`)) return; l.splice(i,1); ldBewaar(l); go('literatuur') }
+function ldKopieer(){
+  const l=ldLijst(); if(!l.length) return;
+  const t=l.map(b=>`${b.titel}${b.schrijver?' – '+b.schrijver:''} (${b.soort||'boek'}, ${b.niveau||'?'}, ${b.datum})\n`+LD_VRAGEN.map((q,i)=>b.ref[i]?`  ${q}\n  ${b.ref[i]}`:'').filter(Boolean).join('\n')).join('\n\n');
+  try{ navigator.clipboard.writeText(t).then(()=>melding('Je leesdossier staat op het klembord. Plak het in een document voor je docent.')) }catch(e){ melding('Kopiëren lukt niet op dit apparaat.') }
+}
+SCHERMEN.literatuur=function(){
+  const l=ldLijst();
+  return `<div class="wrap smal"><div class="top"><h1>Literatuur</h1></div>
+   <p>Voor het schoolexamen literatuur (havo en vwo) lees je Engelstalige boeken en leer je erover praten met literaire begrippen. Oefen de begrippen bij Lezen op je dashboard (niveau 11 en 12).</p>
+   <div class="kaart"><h3 class="kaartkop">Tijdlijn van de Engelstalige literatuur</h3>${LIT_PERIODES.map(p=>`<details class="ltdetails"><summary><b>${esc(p.p)}</b> <span class="zacht">${esc(p.j)}</span></summary><p class="klein">${esc(p.t)}</p><ul class="klein">${p.w.map(([a,w])=>`<li><b>${esc(a)}</b>: ${esc(w)}</li>`).join('')}</ul></details>`).join('')}</div>
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Beroemde openingszinnen</h3>${LIT_OPENINGEN.map(o=>`<blockquote class="litzin" lang="en">${esc(o.z)}</blockquote><p class="zacht klein">${esc(o.b)}</p><details class="ltdetails"><summary>Wat valt op?</summary><p class="klein">${esc(o.u)}</p></details>`).join('')}</div>
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Mijn leesdossier</h3><p class="zacht klein">Houd bij welke boeken je las, met een korte reflectie. Dit blijft alleen op dit apparaat; met Kopieer zet je het in een document voor je docent.</p>
+    ${l.length?`<ul class="ldlijst">${l.map((b,i)=>`<li><b>${esc(b.titel)}</b>${b.schrijver?` <span class="zacht">– ${esc(b.schrijver)}</span>`:''}<small>${esc(b.soort||'boek')} · ${esc(b.niveau||'niveau onbekend')} · ${'★'.repeat(b.oordeel||0)}${'☆'.repeat(5-(b.oordeel||0))} · ${esc(b.datum)}</small><button class="knop zacht klein" onclick="ldWeg(${i})">Weghalen</button></li>`).join('')}</ul>
+      <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="ldKopieer()">Kopieer voor je docent</button></div>`:'<p class="zacht">Nog geen boeken.</p>'}
+    <details class="ltdetails"><summary><b>Boek toevoegen</b></summary>
+     <label class="label" for="ldTitel">Titel</label><input id="ldTitel" class="invoer" lang="en">
+     <label class="label" for="ldSchrijver">Schrijver</label><input id="ldSchrijver" class="invoer">
+     <label class="label" for="ldSoort">Soort</label><select id="ldSoort" class="invoer"><option>roman</option><option>verhalenbundel</option><option>gedichten</option><option>toneelstuk</option><option>non-fictie</option><option>graphic novel</option></select>
+     <label class="label" for="ldNiveau">Hoe moeilijk vond je het Engels?</label><select id="ldNiveau" class="invoer"><option>A2: goed te volgen</option><option>B1: soms woorden opzoeken</option><option>B2: pittig, maar te doen</option><option>C1: echt moeilijk</option></select>
+     <label class="label" for="ldOordeel">Hoeveel sterren geef je het?</label><select id="ldOordeel" class="invoer"><option value="5">5</option><option value="4">4</option><option value="3" selected>3</option><option value="2">2</option><option value="1">1</option></select>
+     ${LD_VRAGEN.map((q,i)=>`<label class="label" for="ldR${i}">${esc(q)}</label><textarea id="ldR${i}" class="invoer" rows="2"></textarea>`).join('')}
+     <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="ldToevoegen()">Toevoegen</button></div></details></div>
+   <div class="voet" style="justify-content:flex-start;margin-top:14px"><button class="knop zacht" onclick="go('examen')">Naar de examentraining</button></div></div>`;
 };
 
 // ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere opgaven) met rapportage =====

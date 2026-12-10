@@ -81,6 +81,7 @@ HAVE_PART_AGREEMENT | went | She has went home.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+HE_THE | he | Die vertelt over he en she, niet over I.
 HE_VERB_AGR | do | She don't like fish.
 HE_VERB_AGR | have | She have a red bike.
 IETS_KLEINS | closes | Gewoon -s: closes.
@@ -233,6 +234,7 @@ NOOR_NOR | nor | Lees als een eindredacteur: let op congruentie bij lastige onde
 NOT_SURE_IT_WORKS | sure I | 1Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that c
 NOT_SURE_IT_WORKS | sure I | I see where you're coming from, but I'm not sure I agree.
 NOT_SURE_IT_WORKS | sure I | Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that ca
+OBJECTIVE_CASE | over I | Die vertelt over he en she, niet over I.
 PASSWORD | password | password is een ander woord. scherm = screen.
 PASSWORD | password | password past hier niet. Het goede woord betekent: scherm.
 PERFECT_TENSE_SINCE | live | I live here since 2015.

@@ -140,6 +140,8 @@ home(){
         ${n>=3?`<button class="verder" onclick="go('woorden')"><b>Woorden leren${typeof wtTeHerhalen==='function'&&wtTeHerhalen().length?` · ${wtTeHerhalen().length} te herhalen`:''}</b><small>Elke dag een korte ronde, met slim herhalen per woord</small><span>›</span></button>`:''}
         <button class="verder" onclick="go('luistertoets')"><b>Luistertoets</b><small>Gesprekken en berichten met verschillende accenten, twee keer luisteren</small><span>›</span></button>
         ${n>=3?`<button class="verder" onclick="go('gesprekken')"><b>Spreken</b><small>Voer een gesprek met een personage${n>=5?' of oefen een mondeling met een spreekkaart':''}</small><span>›</span></button>`:''}
+        ${n>=9?`<button class="verder" onclick="go('examen')"><b>Examentraining</b><small>Lange Engelse teksten met vragen zoals op het centraal examen</small><span>›</span></button>`:''}
+        ${n>=10?`<button class="verder" onclick="go('literatuur')"><b>Literatuur en leesdossier</b><small>Tijdlijn, begrippen en je eigen leeslijst</small><span>›</span></button>`:''}
         ${n>=5?`<button class="verder" onclick="go('schrijven')"><b>Schrijven</b><small>Schrijf zelf een kaartje, e-mail, verhaal of essay, met voorbeeldtekst</small><span>›</span></button>`:''}
         ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
       </div>
