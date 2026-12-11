@@ -95,14 +95,28 @@ function domNiveauSchatting(dom){
   if(!best&&S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[dom]) best=Math.max(0,S.plaatsing.profiel[dom]-1);
   return best;
 }
+// ronde 9 (11-12): ook luistertoetsen en schrijf- en spreekopdrachten tellen mee. Alleen getallen uit de eigen voortgang:
+// 70% of meer op een toets of opdracht van niveau n telt als bewijs voor niveau n (niet hoger dan het eigen niveau).
+const ERK_BEWIJS_GRENS=70;
+function erkBewijs(id){
+  try{
+    if(!S) return 0; const max=Math.max(S.niv||0,S.max||0); let n=0; const neem=v=>{ v=+v||0; if(v>n&&v<=max) n=v };
+    const uit=(lijst,st)=>{ if(!lijst||!st||typeof st!=='object') return; lijst.forEach(x=>{ const r=st[x.id]; if(r&&+r.b>=ERK_BEWIJS_GRENS) neem(x.niv) }) };
+    if(id==='luisteren') (S.toetsen||[]).forEach(t=>{ if(t&&(t.soort==='Luistertoets'||t.soort==='Kijktoets')&&+t.totaal>=ERK_BEWIJS_GRENS) neem(t.niveau) });
+    if(id==='schrijven') uit(typeof SCHRIJFOPDRACHTEN!=='undefined'?SCHRIJFOPDRACHTEN:null,S.schrijf);
+    if(id==='spreken') uit(typeof SPREEKKAARTEN!=='undefined'?SPREEKKAARTEN:null,S.gesp);
+    if(id==='gesprekken') uit(typeof GESPREKKEN!=='undefined'?GESPREKKEN:null,S.gesp);
+    return n;
+  }catch(e){ return 0 }
+}
 function erkVanNiveau(n){ return n<=0?'–':NIVEAUS[Math.min(12,n)-1].erk }
 function leerwegVan(klas){ const t=schooltypeVan(klas); return t?t.id:'basisschool' }
 function erkKaart(){
   try{
     const lw=leerwegVan(S.klas), doel=ERK_DOEL[lw]; const t=schooltypeVan(S.klas);
-    const rijen=ERK_VAARDIGHEDEN.map(v=>{ const n=domNiveauSchatting(v.dom); const dn=ERK_NIV[doel[v.id]]||12; const p=Math.max(0,Math.min(100,Math.round(100*n/dn)));
+    const rijen=ERK_VAARDIGHEDEN.map(v=>{ const n=Math.max(domNiveauSchatting(v.dom),erkBewijs(v.id)); const dn=ERK_NIV[doel[v.id]]||12; const p=Math.max(0,Math.min(100,Math.round(100*n/dn)));
       return `<div class="minirij erkrij" title="${esc(v.naam)}: nu ${erkVanNiveau(n)}, doel ${doel[v.id]}"><span>${esc(v.naam)}</span>${balk(p,DOM[v.dom].k)}<b>${erkVanNiveau(n)}<small> / ${doel[v.id]}</small></b></div>` }).join('');
-    return `<div class="kaart"><h3 class="kaartkop">ERK-meter</h3><p class="zacht klein" style="margin:0 0 8px">Waar je nu staat en wat ${t?'het eindexamen '+esc(t.naam):'de basisschool'} vraagt (doel achter de streep).</p>${rijen}<p class="zacht klein" style="margin:8px 0 0">Een schatting op basis van je oefenresultaten, geen officiële uitslag.</p></div>`;
+    return `<div class="kaart"><h3 class="kaartkop">ERK-meter</h3><p class="zacht klein" style="margin:0 0 8px">Waar je nu staat en wat ${t?'het eindexamen '+esc(t.naam):'de basisschool'} vraagt (doel achter de streep).</p>${rijen}<p class="zacht klein" style="margin:8px 0 0">Een schatting op basis van je oefenresultaten, luistertoetsen en schrijf- en spreekopdrachten (70% of meer), geen officiële uitslag.</p></div>`;
   }catch(e){ return '' }
 }
 // ===== Engels-kolommen voor het leerlingdossier (thread Platform): alleen getallen, geen namen, geen teksten, geen opnames =====
