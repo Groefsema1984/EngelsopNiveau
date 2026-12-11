@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '7fa26fef9c';
+const BOUW = '1ba54f77a3';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -9393,6 +9393,98 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
     return it };
   // volgorde: geeft ld.volg null, dan geen stappen (maakItem valt daarna terug op meerkeuze)
   for(const ld of LDS){ if(!ld.jongVolg) continue; const f=ld.volg; ld.volg=v=>f(v)||{vraag:'',delen:[]} }
+})();
+
+// ===== Ronde 11 (11-12-2026): groep 3 en 4 (niveau 1-2) luisteren en tikken =====
+// Op niveau 1-2 luistert een kind alleen en kiest het één plaatje. Nu komt er een tweede vorm bij: het kind hoort
+// twee korte Engelse zinnen achter elkaar en tikt alle plaatjes aan die erbij horen (twee goede uit zes). Zo luistert
+// het naar meer dan één ding tegelijk, zoals bij "luister en wijs aan" in de klas (Total Physical Response).
+// Er komt geen Engels in beeld; de zinnen zijn dezelfde als in de gewone vragen, dus de opgenomen stem bestaat al.
+// De korte verhaaltjes blijven meerkeuze: daar gaan de vragen over één verhaal.
+(function(){
+  const eind=s=>/[.!?]$/.test(String(s||'').trim());
+  const hash=s=>{ let h=7; for(const c of String(s)) h=(Math.imul(h,31)+c.charCodeAt(0))>>>0; return h };
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const VRAAG={W:'Je hoort twee Engelse zinnen. Tik de twee plaatjes aan die erbij horen.',
+    K:'Je hoort twee Engelse zinnen. Tik aan wat je hoort.',M:'Je hoort twee Engelse zinnen. Tik aan wat ze betekenen.'};
+  const knop='<br><button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 Luister nog een keer</button>';
+  let n=0;
+  for(const ld of LDS){
+    if(ld.niv>2||ld.tik||ld.koppel||ld.volg||/verhaal$/.test(ld.id)||!vormen(ld).every(x=>x==='mc')) continue;
+    // paren (zin die je hoort, plaatje met betekenis) uit de gewone meerkeuzevragen
+    const paren=[], zinnen=new Set(), labels=new Set();
+    for(let s=1;s<=120;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:'mc',trede:3}) }catch(e){ break }
+      const g=(it.opties||[]).find(o=>o.goed); if(!g) continue;
+      let zin=kaal(it.dictee); if(!eind(zin)&&it.v&&it.v.e&&it.v.e.zin&&it.v.e.w) zin=kaal(String(it.v.e.zin).replace('~',it.v.e.w));
+      const lab=kaal(g.t); if(!eind(zin)||!lab||zinnen.has(zin)||labels.has(lab.toLowerCase())) continue;
+      zin=zin.charAt(0).toUpperCase()+zin.slice(1);
+      zinnen.add(zin); labels.add(lab.toLowerCase()); paren.push({zin,lab,w:it.v&&it.v.e&&it.v.e.w||''}) }
+    if(paren.length<6) continue;
+    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const alle=r.shuffle(paren), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
+      // een ander plaatje mag niet ook in de zinnen voorkomen (bijvoorbeeld kaas in "bread with cheese")
+      const komtVoor=p=>p.w&&new RegExp('\\b'+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(audio);
+      // en geen ander plaatje met hetzelfde plaatje-teken (been en benen, oog en ogen)
+      const teken=p=>{ const m=p.lab.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)/u); return m?m[1]:'' };
+      const ENKEL={ogen:'oog',oren:'oor',benen:'been',handen:'hand',voeten:'voet',vingers:'vinger',tanden:'tand'};
+      const woord=p=>{ const w=p.lab.replace(/^[^a-zà-ÿ]+/i,'').toLowerCase(); return ENKEL[w]||w };
+      const zelfdeTeken=p=>(teken(p)&&twee.some(t=>teken(t)===teken(p)))||twee.some(t=>woord(t)===woord(p));
+      const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
+      const volg=r.shuffle(k.map((x,i)=>i));
+      return {vraag:'🎧 '+(VRAAG[ld.dom]||VRAAG.K)+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
+        audio,uitleg:'Luister nog een keer goed. Je hoort twee zinnen, dus er horen twee plaatjes bij.',tag:''} };
+    ld.luisterTik=true; n++;
+  }
+  // de twee zinnen worden voorgelezen (dictee), niet de plaatjes
+  const _maakItemLT=maakItem;
+  maakItem=function(id,opt={}){ const it=_maakItemLT(id,opt); const ld=LD[id];
+    if(ld&&ld.luisterTik&&it.vorm==='tik'&&it.tik){ it.dictee=it.tik.audio; it.vraag=it.tik.vraag }
+    return it };
+})();
+
+// ===== Ronde 11 V2: bij lezen (niveau 3-8) de zin aantikken waar het antwoord staat (11-12-2026) =====
+// Terugzoeken is een eigen leesstrategie: bij meerkeuze herkent de leerling het antwoord, hier moet die zelf
+// de plek in de tekst vinden. Per vraag is met de hand nagekeken welke zin het bewijs is (BEWIJS: tekst-id →
+// {vraagnummer: zinnummer}). Vragen waarbij het antwoord over meer zinnen verspreid staat, staan er niet in;
+// die blijven meerkeuze. Geen bewijszin bekend → de motor valt terug op meerkeuze met dezelfde vraag.
+const BEWIJS_EN={
+  // niveau 3-4
+  'e3.2':{0:1,1:4,2:5,3:2}, 'e3.3':{0:2,1:4,2:3,3:5,4:4}, 'e3.4':{0:0,1:2,2:0,3:4},
+  'e4.1':{0:0,1:1,3:3}, 'e4.2':{0:1,1:2,2:4,3:6}, 'e4.3':{0:2,1:4,2:5}, 'e4.4':{0:1,1:2,2:4},
+  'e3.5':{0:2,1:5,2:6,3:0,4:4}, 'e3.6':{0:3,1:4,2:8,3:6}, 'e4.6':{0:0,1:3,2:4}, 'e4.7':{0:1,1:2,2:4},
+  'e3.8':{0:0,1:2,2:2}, 'e3.9':{0:2,1:7,2:4,3:2}, 'e4.8':{0:4}, 'e4.9':{0:1,2:0}, 'e4.10':{0:1}, 'e4.11':{0:2,1:3},
+  // niveau 5-6
+  'e5.1':{0:2,1:5,2:7,3:4}, 'e5.2':{0:0,1:3,3:1}, 'e5.3':{0:0,1:4,2:4}, 'e5.4':{0:2,1:5},
+  'e6.1':{0:0,5:5}, 'e6.3':{0:0,1:1,2:2,4:4}, 'e6.4':{0:2,1:3}, 'e5.7':{0:1,1:6,2:3},
+  'e5.8':{0:2,1:3,2:0,3:6}, 'e6.6':{0:3,1:5}, 'e6.7':{0:4,1:7}, 'e5.9':{0:1,1:4,2:9}, 'e5.10':{0:2,1:2,2:7},
+  'e5.11':{0:4,1:6}, 'e6.9':{0:7,1:3}, 'e6.10':{0:6,1:4,2:8}, 'e6.11':{0:1,1:2,2:6}, 'e6.12':{0:1,1:1},
+  // niveau 7-8
+  'e7.1':{0:0,2:4}, 'e7.3':{0:1,1:2,2:5}, 'e7.4':{0:1,2:7,4:1}, 'e8.1':{0:1,3:6}, 'e8.3':{0:1,1:5,4:8},
+  'e8.4':{1:3,3:5}, 'e7.6':{0:3,1:2}, 'e7.7':{0:1,1:6}, 'e8.6':{0:5}, 'e8.7':{0:2,1:5,2:6}, 'e7.9':{0:1,1:4},
+  'e7.10':{0:2,1:3}, 'e7.11':{0:6,1:7}, 'e7.12':{0:6,1:4,2:7}, 'e8.9':{0:8,1:2,2:4}, 'e8.10':{2:14},
+  'e8.11':{0:2,2:5}, 'e8.12':{0:7,1:2,2:8}
+};
+const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?=[A-Z])/g,'$1').split(/(?<=[.!?]["”]?)\s+(?=[A-Z"“])/).map(x=>x.trim()).filter(Boolean);
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const opzoek={};   // tid|vraag → zinnummer
+  for(const t of TEKSTEN_EN){ const b=BEWIJS_EN[t.id]; if(!b) continue;
+    for(const j in b){ const q=t.vragen[+j]; if(q&&(q[0]==='letterlijk'||q[0]==='afleiden')) opzoek[t.id+'|'+kaal(parseMC(q.slice(1).join('|')).vraag)]=b[j] } }
+  const maak=v=>{ if(!v||!v.q) return null; const i=opzoek[v.tid+'|'+kaal(v.q.vraag)]; if(i==null) return null;
+    const t=TEKSTEN_EN.find(x=>x.id===v.tid); const woorden=t.tekst.flatMap(leesZinnenEN); if(i>=woorden.length) return null;
+    return {vraag:`<span class="leestik"></span><b>${esc(t.titel)}</b><br>${v.q.vraag}<br><span class="zacht">Tik in de tekst op de zin waar het antwoord staat.</span>`,
+      woorden,goed:[i],en:true,tag:'terugzoeken',
+      uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waar dat staat, is nu groen.`} };
+  const LEEG={vraag:'',woorden:['-'],goed:[0]};
+  const ok={};
+  for(const ld of LDS){ if(ld.dom!=='L'||ld.niv<3||ld.niv>8||ld.tik||!/^(letterlijk|afleiden)$/.test(ld.sub)) continue;
+    ld.tik=v=>maak(v)||LEEG; ld.leesTik=true; ok[ld.id]=v=>!!maak(v) }
+  const _maakItemLeesTik=maakItem;
+  maakItem=function(id,opt={}){ let it=_maakItemLeesTik(id,opt);
+    if(it.vorm==='tik'&&ok[id]){
+      if(!ok[id](it.v)) it=_maakItemLeesTik(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
+      else it.tekst='';   // de tekst staat al als aantikbare zinnen in beeld
+    }
+    return it };
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====

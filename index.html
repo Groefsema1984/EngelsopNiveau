@@ -935,6 +935,13 @@ body.leessteun .exwn,body.leessteun .etfrag,body.leessteun .ettabel{letter-spaci
 /* woordenschat-teller (woordfamilies.js) */
 .wtteller .wtgetal{font-size:1.7em;margin:.15em 0 .35em}
 .wtteller .wtgetal b{color:#c8651a}
+/* ronde 11: zin in de tekst aantikken (lezen niveau 3-8): zinnen als doorlopende tekst, niet als losse knoppen naast elkaar */
+.vraag:has(.leestik) + .tikzin{display:block;line-height:1.5;margin:12px 0 6px;padding:12px 14px;border:1px solid var(--lijn);border-radius:12px;background:var(--kaart)}
+.vraag:has(.leestik) + .tikzin .tikwoord{display:inline;min-height:0;padding:2px 3px;margin:0;border:0;border-bottom:2px dotted var(--lijn);border-radius:4px;font-size:17px;text-align:left;background:transparent;line-height:1.6;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.vraag:has(.leestik) + .tikzin .tikwoord.kies{background:color-mix(in srgb,var(--acc) 18%,transparent);border-bottom-color:var(--acc)}
+.vraag:has(.leestik) + .tikzin .tikwoord.goed{background:color-mix(in srgb,var(--goed) 20%,transparent);border-bottom-color:var(--goed)}
+.vraag:has(.leestik) + .tikzin .tikwoord.fout{background:color-mix(in srgb,var(--fout) 16%,transparent);border-bottom-color:var(--fout)}
+.vraag:has(.leestik) ~ p.zacht.klein{display:none}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand als in Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -1021,7 +1028,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.7fa26fef9c.js"></script>
+<script src="app.1ba54f77a3.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
