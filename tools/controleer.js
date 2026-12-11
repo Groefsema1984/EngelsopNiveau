@@ -12,6 +12,10 @@ const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS,DOMEINEN,normTekst,TEKSTEN}=ct
 const tekst=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/g,'x');
 const N=+process.env.N||300;
 // afspraak onderwijskwaliteit: bij deze leerdoelen krijgt elke foute keuze een eigen uitleg
+// afspraak onderwijskwaliteit (11-12): het goede antwoord mag niet vaak duidelijk het langst zijn ("kies de langste" werkt dan).
+// Langst = uniek langst en minstens 1,25 x de langste foute keuze (alleen als een optie 12+ tekens heeft). Grens per leerdoel: 40%.
+// Uitgezonderd: woordbetekenissen die automatisch uit woordenlijsten komen (W) en losse winkelzinnen (M4.winkel).
+const LANG_GRENS=0.4, LANG_UIT=ld=>/^W\d+\.|^M4\.winkel$|^G\d+\.bouw$/.test(ld.id);
 const UITLEG_PER_KEUZE=ld=>/^L\d+\.(hoofdzaak|verbanden|kritisch|fictie)$|^G\d+\.foutwoord$|^M\d+\.cultuur$/.test(ld.id);
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
@@ -20,7 +24,7 @@ for(const ld of LDS){
   if(typeof ld.uitleg!=='string'||!ld.uitleg) meld(ld,'geen uitleg (tekst)');
   (ld.verwar||[]).forEach(id=>{ if(!LD[id]) meld(ld,'verwar naar onbekend leerdoel '+id) });
   const vs=[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
-  let gezien=new Set();
+  let gezien=new Set(), lmc=0, llang=0;
   for(let s=1;s<=N;s++){
     for(const vorm of vs){
       let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm,trede:vorm==='faded1'?1:vorm==='faded2'?2:3}) }catch(e){ meld(ld,vorm+' seed '+s+': '+e.message); break }
@@ -34,6 +38,8 @@ for(const ld of LDS){
         if(t.some(x=>x.includes('§'))){ meld(ld,'§ in een optie (feedback op de verkeerde plek): '+t.join(' | ')); break }
         if(it.opties.filter(o=>o.goed).length!==1){ meld(ld,'mc niet precies 1 goed'); break }
         if(UITLEG_PER_KEUZE(ld)&&it.opties.some(o=>!o.goed&&!String(o.fb||'').trim())){ meld(ld,'foute keuze zonder uitleg: '+tekst(it.vraag).slice(0,100)+' → '+it.opties.filter(o=>!o.goed&&!o.fb).map(o=>tekst(o.t)).join(' | ')); break }
+        { const L=it.opties.map(o=>tekst(o.t).trim().length), g=it.opties.findIndex(o=>o.goed), m=Math.max(...L);
+          if(m>=12){ lmc++; if(L[g]===m&&L.filter(y=>y===m).length===1&&m>=1.25*Math.max(...L.filter((y,j)=>j!==g))) llang++ } }
         gezien.add(tekst(it.vraag)+'|'+t.sort().join('|')) }
       if(vorm==='faded1'||vorm==='faded2'){ if(it.stappen.some(x=>/undefined|NaN/.test(tekst(x[0])))){ meld(ld,'staptekst'); break }
         if(vorm==='faded2'&&it.leeg==null){ meld(ld,'geen lege stap'); break }
@@ -47,6 +53,7 @@ for(const ld of LDS){
       if(vorm==='koppel'){ const l=it.paren.map(p=>p[0]),r=it.paren.map(p=>p[1]); if(new Set(l).size!==l.length||new Set(r).size!==r.length){ meld(ld,'koppel niet uniek '+JSON.stringify(it.paren)); break } }
     }
   }
+  if(lmc>=6&&llang/lmc>LANG_GRENS){ if(LANG_UIT(ld)){ console.log('⚠',ld.id,'goede antwoord vaak het langst ('+Math.round(100*llang/lmc)+'%, woordenlijst)'); waarsch++ } else meld(ld,'goede antwoord te vaak duidelijk het langst: '+Math.round(100*llang/lmc)+'% (grens '+100*LANG_GRENS+'%)') }
   if(ld.opties&&gezien.size<4){ console.log('⚠',ld.id,'weinig verschillende meerkeuzevragen ('+gezien.size+')'); waarsch++ }
 }
 // dekking: elk niveau elk domein minstens 3 leerdoelen (anders toets en instaptoets te eentonig)

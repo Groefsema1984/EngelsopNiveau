@@ -19,13 +19,13 @@ woordenEN(1,'getallen','Getallen tot tien',[
 // ---------- Niveau 1: luisteren ----------
 luisterZinnen(1,'opdrachten','Opdrachten in de klas',[
   'Stand up, please.|🧍 opstaan|🪑 gaan zitten|👏 in je handen klappen|🤫 stil zijn',
-  'Sit down, please.|🪑 gaan zitten|🧍 opstaan|🦘 springen|👋 zwaaien',
-  'Clap your hands.|👏 in je handen klappen|👋 zwaaien|🦘 springen|🧍 opstaan',
+  'Sit down, please.|🪑 gaan zitten|🧍 gaan staan|🦘 omhoog springen|👋 naar iemand zwaaien',
+  'Clap your hands.|👏 in je handen klappen|👋 naar iemand zwaaien|🦘 hoog springen|🧍 gaan staan',
   'Wave goodbye.|👋 zwaaien|👏 in je handen klappen|🪑 gaan zitten|🤫 stil zijn',
   'Jump!|🦘 springen|🪑 gaan zitten|👋 zwaaien|👂 luisteren',
   'Be quiet, please.|🤫 stil zijn|🦘 springen|👏 in je handen klappen|🧍 opstaan',
   'Listen!|👂 luisteren|👀 kijken|🦘 springen|👋 zwaaien',
-  'Look at me.|👀 naar de juf of meester kijken|👂 luisteren|🪑 gaan zitten|👏 in je handen klappen',
+  'Look at me.|👀 naar de juf of meester kijken|👂 goed luisteren naar een liedje|🪑 op je stoel gaan zitten|👏 in je handen klappen',
   'Turn around.|🔄 omdraaien|🦘 springen|🧍 opstaan|🤫 stil zijn'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(1,'woorden','Mijn lichaam',[
   'This is my nose.|👃 neus|👂 oor|👁️ oog|👄 mond',
@@ -83,7 +83,7 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Take out your pencil.|✏️ je potlood pakken|📏 je liniaal pakken|✂️ je schaar pakken|🎒 je tas pakken',
   'Close the door, please.|🚪 de deur dichtdoen|🪟 het raam opendoen|💡 het licht aandoen|🪑 gaan zitten',
   'Open the window, please.|🪟 het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
-  'Put your hand up.|✋ je vinger opsteken|👏 klappen|👋 zwaaien|🦶 stampen',
+  'Put your hand up.|✋ je vinger opsteken|👏 in je handen klappen|👋 naar iemand zwaaien|🦶 met je voeten stampen',
   'Draw a cat.|🐱 een kat tekenen|🐶 een hond tekenen|🐱 een kat kleuren|✂️ een kat knippen',
   'Colour the apple red.|🍎 de appel rood kleuren|🍏 de appel groen kleuren|🍎 een appel tekenen|🍌 de banaan geel kleuren',
   'Point to the door.|👉🚪 naar de deur wijzen|👉🪟 naar het raam wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
@@ -102,7 +102,7 @@ luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
   {titel:'De familie van Lisa',soort:'verhaaltje',tekst:'Hi, I am Lisa. I have a sister and a brother. My sister is a baby. My brother is ten. My grandma lives with us.',
    vragen:['Hoeveel broers heeft Lisa?|1 broer|2 broers|3 broers|geen broers','Wie is nog een baby?|👶 de zus van Lisa|👦 de broer van Lisa|👵 oma|👧 Lisa zelf','Wie woont er ook bij Lisa thuis?|👵 oma|👴 opa|🐶 een hond|👩 een tante']},
   {titel:'Het is koud',soort:'verhaaltje',tekst:'Brrr, it is cold today! Put on your coat. Put on your hat and your scarf. My scarf is red.',
-   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een jas|🎩 een muts|🧣 een sjaal']}]);
+   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een dikke jas|🎩 een warme muts|🧣 een lange sjaal']}]);
 
 // ---------- Niveau 2: spreken ----------
 nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[
