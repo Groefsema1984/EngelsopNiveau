@@ -47,11 +47,17 @@ const VP = {
   ],
   niveaus: 'Twaalf niveaus, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo (ERK pre-A1 tot C1). In groep 3 en 4 luistert en spreekt uw kind alleen. In groep 5 en 6 komt lezen erbij, en zelf Engels typen komt vanaf groep 7. Met de dyslexiemodus wordt alles vanzelf voorgelezen en telt een kleine spelfout bij woordenschat niet mee. Uw kind begint op het niveau dat past, niet op het niveau van de klas.'
 };
-// De vier vakken, in dezelfde volgorde en met dezelfde tekst als op op-niveau.nl
+// Alle tien vakken, in dezelfde volgorde en met dezelfde tekst als op op-niveau.nl
 const VP_VAKKEN = [
   ['rekenen', 'Rekenen op Niveau', 'Groep 3 tot en met 6 vwo', 'Getallen, verhoudingen, meten en meetkunde, verbanden.', 'https://rekenenopniveau.nl/'],
   ['taal', 'Taal op Niveau', 'Groep 3 tot en met 6 vwo', 'Lezen, woordenschat, spelling en grammatica, met voorleesknop.', 'https://taal-op-niveau.nl/'],
   ['topo', 'Topo op Niveau', 'Groep 4 tot en met de brugklas', 'Nederland, Europa en de wereld op een echte kaart.', 'https://topoopniveau.nl/'],
+  ['engels', 'Engels op Niveau', 'Groep 3 tot en met 6 vwo', 'Woorden, grammatica, lezen en luisteren, met een Britse voorleesstem.', 'https://engelsopniveau.nl/'],
+  ['lezen', 'Begrijpend Lezen op Niveau', 'Groep 3 tot en met 6 vwo', 'Teksten begrijpen met vaste leesstrategieën, stap voor stap.', 'https://op-niveau.nl/begrijpend-lezen/uitleg/'],
+  ['natuur', 'Natuur & Techniek op Niveau', 'Groep 3 tot en met klas 3', 'Planten, dieren, het lichaam, techniek en proefjes om zelf te doen.', 'https://natuurentechniekopniveau.nl/'],
+  ['burgerschap', 'Burgerschap op Niveau', 'Groep 3 tot en met 6 vwo', 'Samenleven, democratie, rechten en mediawijsheid.', 'https://burgerschapopniveau.nl/'],
+  ['geschiedenis', 'Geschiedenis op Niveau', 'Groep 5 tot en met klas 3', 'De tien tijdvakken en de canon, met tijdlijnen en bronnen.', 'https://geschiedenisopniveau.nl/'],
+  ['verkeer', 'Verkeer op Niveau', 'Groep 3 tot en met klas 4', 'Borden, voorrang en veilig fietsen, tot het verkeersexamen.', 'https://verkeeropniveau.nl/'],
   ['typen', 'Typen op Niveau', 'Groep 5 tot volwassen', 'Blind typen met tien vingers, tot het typdiploma.', 'https://typenopniveau.nl/']
 ];
 // Vier vaste kaarten "Zo werkt het" (koppen en iconen zijn in elk vak gelijk)
