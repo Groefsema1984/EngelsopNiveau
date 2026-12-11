@@ -84,5 +84,11 @@ PE({id:'G9.nl-ing',niv:9,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederlander
   'Welke zin is goed?|She has finished reading the book.|She has finished to read the book.§Na finish komt -ing: finished reading.|She has finished read the book.§Na finish komt -ing: reading.',
   'Welke zin is goed?|We decided to stay at home.|We decided staying at home.§Na decide komt to + werkwoord: decided to stay.|We were deciding stay at home.§Na decide komt to + werkwoord: decided to stay.',
   'Welke zin is goed?|I need a new phone.|I am needing a new phone.§Need is een toestand: geen -ing.|I need to a new phone.§Na need komt hier gewoon een zelfstandig naamwoord: need a new phone.',
-  'Welke zin is goed?|Look! It is raining.|Look! It rains.§Iets wat nu bezig is: present continuous, it is raining.|Look! It raining.§Je mist is: it is raining.'
+  'Welke zin is goed?|Look! It is raining.|Look! It rains.§Iets wat nu bezig is: present continuous, it is raining.|Look! It raining.§Je mist is: it is raining.',
+  'Welke zin is goed?|I believe you.|I am believing you.§Believe is een toestand: geen -ing.|I believing you.§Er ontbreekt een werkwoord, en believe krijgt geen -ing: I believe you.',
+  'Welke zin is goed?|He hopes to become a pilot.|He hopes becoming a pilot.§Na hope komt to + werkwoord: hopes to become.|He is hoping become a pilot.§Na hope komt to: hopes to become.',
+  'Welke zin is goed?|We avoided talking about the problem.|We avoided to talk about the problem.§Na avoid komt -ing: avoided talking.|We avoided talk about the problem.§Na avoid komt -ing: talking.',
+  'Welke zin is goed?|I like this song.|I am liking this song.§Like is een gevoel: in gewoon Engels geen -ing.|I liking this song.§Er ontbreekt een werkwoord: I like.',
+  'Welke zin is goed?|Listen! Someone is knocking at the door.|Listen! Someone knocks at the door.§Iets wat nu bezig is: present continuous, is knocking.|Listen! Someone knocking at the door.§Je mist is: is knocking.',
+  'Welke zin is goed?|What are you doing at the moment?|What do you do at the moment?§At the moment: iets wat nu bezig is, present continuous.|What you are doing at the moment?§In een vraag komt are vóór you.'
 ]);

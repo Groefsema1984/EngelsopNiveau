@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ab7181852b';
+const BOUW = '74e8e355bc';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2859,7 +2859,12 @@ PGO({id:'G9.perfect',niv:9,dom:'G',sub:'werkwoorden',naam:'Present perfect: have
   '@She ___ (already / finish) her homework.|has already finished|already finished§Met already en iets wat nu nog geldt: present perfect.|have already finished§Bij she: has.',
   '@___ you ___ (see) the new Marvel film yet?|Have … seen|Did … see§Met yet in een vraag: present perfect.|Has … seen§Bij you: have.',
   '@My parents ___ (just / buy) a new car.|have just bought|just buyed§Buy is onregelmatig: bought. En met just: present perfect.|has just bought§Bij my parents (meervoud): have.',
-  '@I ___ (lose) my keys. I can\'t open the door.|have lost|lost§Het gevolg is nu nog belangrijk (ik kan niet naar binnen): present perfect.|have losed§Lose is onregelmatig: lost.']);
+  '@I ___ (lose) my keys. I can\'t open the door.|have lost|lost§Het gevolg is nu nog belangrijk (ik kan niet naar binnen): present perfect.|have losed§Lose is onregelmatig: lost.',
+  '@We ___ (not / see) Grandma since Christmas.|haven\'t seen|didn\'t see§Met since en iets wat tot nu toe duurt: present perfect.|hasn\'t seen§Bij we: haven\'t.',
+  '@How long ___ you ___ (have) your dog?|have … had|did … have§How long tot nu toe: present perfect.|has … had§Bij you: have.',
+  '@He ___ (write) three books so far.|has written|wrote§So far (tot nu toe): present perfect.|has wrote§Voltooid deelwoord van write: written.',
+  '@I ___ (never / be) on a plane.|have never been|never was§Een ervaring zonder tijdstip: present perfect.|have never be§Na have: been.',
+  '@She ___ (break) her arm, so she can\'t play tennis.|has broken|broke§Het gevolg is nu nog belangrijk (ze kan niet tennissen): present perfect.|has broke§Voltooid deelwoord van break: broken.']);
 PG({id:'G9.perfectpast',niv:9,dom:'G',sub:'werkwoorden',naam:'Present perfect of past simple? for en since',opdracht:'Kies het goede antwoord.',
   uitleg:'Noem je een afgelopen tijdstip ([[yesterday, last year, in 2019, ago]])? Dan <b>past simple</b>. Geen tijdstip, of tot nu toe? Dan <b>present perfect</b>. [[for]] + een periode ([[for two years]]), [[since]] + een beginpunt ([[since 2020, since Monday]]).'},[
   '@I ___ my grandparents last weekend.|visited|have visited§Last weekend is een afgelopen tijdstip: past simple.|have visit§Last weekend: past simple.',
@@ -2872,7 +2877,13 @@ PG({id:'G9.perfectpast',niv:9,dom:'G',sub:'werkwoorden',naam:'Present perfect of
   '@I ___ him three days ago.|saw|have seen§Ago hoort bij een afgelopen tijdstip: past simple.|have saw§Ago: past simple, saw.',
   '@They have lived in Leeds ___ 2015.|since|for§2015 is een beginpunt: since.|ago§Ago gebruik je met de past simple.',
   '@___ you ever been to Scotland?|Have|Did§Ever zonder tijdstip: present perfect, have.|Were§Have you ever been, niet were.',
-  '@When ___ you start learning English?|did|have§When vraagt naar een tijdstip: past simple.|has§When vraagt naar een tijdstip: did.']);
+  '@When ___ you start learning English?|did|have§When vraagt naar een tijdstip: past simple.|has§When vraagt naar een tijdstip: did.',
+  '@Shakespeare ___ more than thirty plays.|wrote|has written§Shakespeare leeft niet meer: de periode is afgesloten, past simple.|have written§Shakespeare is enkelvoud, en de periode is voorbij.',
+  '@I\'m so tired. I ___ badly last night.|slept|have slept§Last night is een afgelopen tijdstip: past simple.|have sleeped§Last night: past simple, slept.',
+  '@She ___ in Paris since 2019.|has lived|lived§Since en nog steeds zo: present perfect.|lives§Met since: present perfect.',
+  '@I haven\'t eaten anything ___ breakfast.|since|for§Breakfast is een beginpunt: since.|ago§Ago gebruik je met de past simple.',
+  '@We moved here two years ___.|ago|since§Two years ago = twee jaar geleden: ago.|for§Twee jaar geleden: ago.',
+  '@___ you finished your homework yet?|Have|Did§Yet in een vraag: present perfect, have.|Are§Have you finished, niet are.']);
 PG({id:'G9.modaal',niv:9,dom:'G',sub:'werkwoorden',naam:'must, have to, should, mustn\'t, don\'t have to',opdracht:'Kies het woord dat het best past.',
   uitleg:'[[must / have to]] = moeten. [[mustn\'t]] = niet mogen (verboden). [[don\'t have to]] = niet hoeven. [[should]] = zou moeten (advies). [[may / can]] = mogen. Let op: mustn\'t en don\'t have to betekenen iets heel anders!'},[
   '@You ___ smoke in the hospital. It\'s forbidden.|mustn\'t|don\'t have to§Het is verboden: mustn\'t.|should§Should is een advies, geen verbod.',
@@ -2886,7 +2897,12 @@ PG({id:'G9.modaal',niv:9,dom:'G',sub:'werkwoorden',naam:'must, have to, should, 
   '@Students ___ use their phones during the exam.|mustn\'t|don\'t have to§Het is verboden: mustn\'t.|should§Het is geen advies maar een verbod.',
   '@It\'s a great book. You ___ read it!|should|mustn\'t§Het is een advies: should.|don\'t have to§Je raadt het juist aan.',
   '@In many countries, children ___ go to school until they are sixteen.|have to|mustn\'t§Het is verplicht: have to.|don\'t have to§Het is juist verplicht.',
-  '@You ___ shout. I can hear you perfectly.|don\'t have to|mustn\'t§Het is niet nodig: don\'t have to. Mustn\'t zou betekenen dat het verboden is.|must§Het is juist niet nodig.']);
+  '@You ___ shout. I can hear you perfectly.|don\'t have to|mustn\'t§Het is niet nodig: don\'t have to. Mustn\'t zou betekenen dat het verboden is.|must§Het is juist niet nodig.',
+  '@You ___ touch that wire! It\'s dangerous.|mustn\'t|don\'t have to§Het is verboden en gevaarlijk: mustn\'t.|should§Het is een verbod, geen advies.',
+  '@We ___ pay; the museum is free on Sundays.|don\'t have to|mustn\'t§Het is niet nodig: don\'t have to.|must§Het museum is juist gratis.',
+  '@I think you ___ apologise to her. She\'s very upset.|should|mustn\'t§Het is een advies: should.|don\'t have to§Je raadt het juist aan.',
+  '@All passengers ___ show their passport at the gate.|must|don\'t have to§Het is verplicht: must.|shouldn\'t§Het is juist verplicht.',
+  '@You ___ tell anyone; it\'s a secret!|mustn\'t|don\'t have to§Het mag niet: mustn\'t. Don\'t have to = het hoeft niet.|should§Het is juist verboden.']);
 PG({id:'G9.betrekkelijk',niv:9,dom:'G',sub:'zinsbouw',naam:'who, which, that, where, whose',opdracht:'Kies het goede woord.',
   uitleg:'Betrekkelijke voornaamwoorden verbinden zinnen: [[who]] voor personen, [[which]] voor dingen en dieren, [[that]] voor allebei (niet na een komma), [[where]] voor plaatsen, [[whose]] = van wie.'},[
   '@The girl ___ won the race is my sister.|who|which§Het gaat om een persoon: who.|where§Het gaat om een persoon.',
@@ -2900,7 +2916,12 @@ PG({id:'G9.betrekkelijk',niv:9,dom:'G',sub:'zinsbouw',naam:'who, which, that, wh
   '@The dog ___ bit me belongs to my neighbour.|which|who§Bij een dier: which of that.|where§Het gaat om een dier, geen plaats.',
   '@She\'s the teacher ___ helped me with my exam.|who|which§Het gaat om een persoon: who.|whose§Er volgt geen bezit: who.',
   '@This is the café ___ we first met.|where|whose§Je bedoelt de plaats waar: where.|who§Het gaat om een plaats.',
-  '@Do you know anyone ___ brother plays for Ajax?|whose|who§Van wie de broer: whose.|which§Het gaat om een persoon.']);
+  '@Do you know anyone ___ brother plays for Ajax?|whose|who§Van wie de broer: whose.|which§Het gaat om een persoon.',
+  '@The phone ___ I bought last week is already broken.|that|who§Het gaat om een ding: that of which.|where§Het gaat om een ding.',
+  '@Amsterdam is the city ___ I was born.|where|which§Je bedoelt de plaats waar: where.|who§Het gaat om een plaats.',
+  '@He\'s the boy ___ sister is in my class.|whose|who§Van wie de zus: whose.|which§Het gaat om een persoon.',
+  '@People ___ exercise regularly often sleep better.|who|which§Het gaat om personen: who.|where§Het gaat om personen.',
+  '@This is the song ___ always makes me happy.|that|who§Het gaat om een ding: that of which.|whose§Er volgt geen bezit.']);
 V3E({id:'G9.schrijven',niv:9,dom:'G',sub:'schrijven',naam:'Een formele e-mail: informatie vragen of klagen',
   uitleg:'Een formele e-mail: [[Dear Sir or Madam]] (naam onbekend) of [[Dear Mr / Ms + achternaam]]. Noem in de eerste zin waarom je schrijft ([[I am writing to…]]). Schrijf geen afkortingen als [[I\'m, can\'t]]. Sluit af met [[I look forward to hearing from you. Yours faithfully / Kind regards]].'},[
   'Je schrijft een camping in Cornwall om informatie te vragen over een verblijf in augustus.|Dear Sir or Madam, I am writing to ask for information about your campsite. We would like to stay from 5 to 12 August with two tents. Could you tell me the price and whether dogs are allowed? I look forward to hearing from you. Yours faithfully, Jesse Bakker|Dear Sir or Madam, I\'m writing to ask about your campsite in Cornwall. We\'d like to come in the summer holidays with two tents and our dog. Can you tell me the price and if dogs are allowed? Thanks a lot, it would be great to hear from you soon! Jesse§De inhoud is bijna goed, maar je noemt geen precieze data, en afkortingen (I\'m, We\'d) en Thanks a lot zijn te informeel.|Dear Sir or Madam, I saw your campsite on the internet and the photos look really beautiful. My family loves camping and we have been to France and Germany before. Cornwall must be lovely too. Yours faithfully, Jesse Bakker§Je vertelt over jezelf, maar je zegt niet wanneer je komt, met hoeveel, en wat je wilt weten.|Begin formeel en zeg waarom je schrijft.;Geef de nodige informatie (data, aantal).;Stel duidelijke vragen en sluit formeel af.',
@@ -3014,7 +3035,16 @@ PG({id:'W10.collocaties',niv:10,dom:'W',sub:'collocaties',naam:'Vaste combinatie
   '@Don\'t put ___ your homework until tomorrow.|off|on§Put on = aantrekken. Uitstellen = put off.|up§Put up = opzetten (een tent) of bevestigen (een plank).',
   '@She ___ down the job offer because the salary was too low.|turned|put§Afwijzen: turn down.|looked§Look down on = neerkijken op.',
   '@You shouldn\'t ___ risks when you\'re driving.|take|make§Risico\'s nemen: take risks.|do§Vaste combinatie: take risks.',
-  '@We\'re ___ out of milk. Can you buy some?|running|going§Run out of = opraken.|getting§Vaste combinatie: run out of.']);
+  '@We\'re ___ out of milk. Can you buy some?|running|going§Run out of = opraken.|getting§Vaste combinatie: run out of.',
+  '@Can you ___ me a favour?|do|make§Iemand een plezier doen: do someone a favour.|take§Vaste combinatie: do a favour.',
+  '@I\'m going to ___ a photo of the sunset.|take|make§Een foto maken: take a photo.|do§Vaste combinatie: take a photo.',
+  '@Please ___ attention to the instructions.|pay|give§Opletten: pay attention.|make§Vaste combinatie: pay attention.',
+  '@Let\'s ___ a break; we\'ve been working for hours.|take|make§Pauze nemen: take a break.|do§Vaste combinatie: take a break.',
+  '@The plane ___ off at seven o\'clock.|took|went§Opstijgen: take off.|put§Put off = uitstellen.',
+  '@Could you turn ___ the music? It\'s too loud.|down|off§Turn off = uitzetten. Zachter zetten = turn down.|up§Turn up = harder zetten.',
+  '@It\'s important to ___ an effort if you want to improve.|make|do§Moeite doen: make an effort.|take§Vaste combinatie: make an effort.',
+  '@My brother and I get ___ really well.|on|up§Get up = opstaan. Goed met elkaar overweg kunnen = get on.|off§Get off = uitstappen.',
+  '@Have you ___ your homework yet?|done|made§Huiswerk maken: do homework.|taken§Vaste combinatie: do homework.']);
 
 // ---------- Niveau 10: luisteren ----------
 luisterEN(10,'verhaal','Interviews en gesprekken',[
@@ -3104,7 +3134,12 @@ PGO({id:'G10.conditionals',niv:10,dom:'G',sub:'zinsbouw',naam:'Als-zinnen (first
   '@If she ___ (have) more time, she would learn Spanish.|had|has§Denkbeeldig (would learn): past simple na if.|would have§Na if geen would.',
   '@What would you do if you ___ (find) a wallet in the street?|found|find§Denkbeeldig (would you do): past simple na if.|will find§Na if geen will.',
   '@If you mix blue and yellow, you ___ (get) green.|get|would get§Een feit dat altijd geldt: present simple.|got§Een algemeen feit: present simple.',
-  '@I ___ (call) you if I hear any news.|will call|would call§Echt mogelijk: will call.|called§In de andere helft: will + werkwoord.']);
+  '@I ___ (call) you if I hear any news.|will call|would call§Echt mogelijk: will call.|called§In de andere helft: will + werkwoord.',
+  '@If you ___ (not / water) the plants, they will die.|don\'t water|won\'t water§Na if geen will: present simple.|didn\'t water§Echt mogelijk: first conditional.',
+  '@If he ___ (study) harder, he would get better marks.|studied|studies§Denkbeeldig (would get): past simple na if.|will study§Na if geen will.',
+  '@She would travel the world if she ___ (have) enough money.|had|has§Denkbeeldig (would travel): past simple na if.|would have§Na if geen would.',
+  '@If you press this button, the machine ___ (stop).|stops|would stop§Een vast gevolg (altijd zo): present simple.|stopped§Een algemeen feit: present simple.',
+  '@Unless it ___ (rain), we\'ll have a barbecue.|rains|will rain§Na unless (tenzij) geen will: present simple.|rained§Echt mogelijk: present simple.']);
 PGO({id:'G10.passief',niv:10,dom:'G',sub:'werkwoorden',naam:'De lijdende vorm (passive)',opdracht:'Kies of schrijf de goede vorm.',
   uitleg:'De lijdende vorm gebruik je als het belangrijker is wat er gebeurt dan wie het doet: [[be + voltooid deelwoord]]. [[English is spoken all over the world.]] [[The bridge was built in 1890.]] Wie het deed, kan erbij met [[by]]: [[…by Shakespeare]].'},[
   '@English ___ (speak) in many countries.|is spoken|speaks§Engels spreekt niet zelf: het wordt gesproken.|is speaked§speak is onregelmatig: spoken.',
@@ -3118,7 +3153,12 @@ PGO({id:'G10.passief',niv:10,dom:'G',sub:'werkwoorden',naam:'De lijdende vorm (p
   '@The match ___ (cancel) because of the snow.|was cancelled|cancelled§De wedstrijd zegde niet zelf af: was cancelled.|has cancel§Be + voltooid deelwoord: was cancelled.',
   '@Penicillin ___ (discover) by Alexander Fleming in 1928.|was discovered|discovered§Penicilline ontdekte niet zelf: was discovered.|is discovered§In 1928: verleden tijd.',
   '@Breakfast ___ (serve) from seven to ten.|is served|serves§Het ontbijt serveert niet zelf: is served.|is serving§Lijdende vorm: is served.',
-  '@The windows ___ (clean) every Friday.|are cleaned|clean§De ramen maken zichzelf niet schoon: are cleaned.|is cleaned§The windows is meervoud: are.']);
+  '@The windows ___ (clean) every Friday.|are cleaned|clean§De ramen maken zichzelf niet schoon: are cleaned.|is cleaned§The windows is meervoud: are.',
+  '@The letter ___ (send) yesterday.|was sent|sent§De brief verstuurde niet zelf: was sent.|was sended§Send is onregelmatig: sent.',
+  '@This bridge ___ (build) in 1932.|was built|built§De brug bouwde niet zelf: was built.|is built§In 1932: verleden tijd.',
+  '@Cheese ___ (make) from milk.|is made|makes§Kaas maakt niet zelf iets: is made.|is make§Be + voltooid deelwoord: made.',
+  '@The winners ___ (announce) tomorrow.|will be announced|will announce§De winnaars maken niets bekend: will be announced.|will be announce§Gebruik het voltooid deelwoord: will be announced.',
+  '@The museum ___ (visit) by thousands of people every year.|is visited|visits§Het museum bezoekt niet zelf: is visited.|is visiting§Lijdende vorm: is visited.']);
 PG({id:'G10.gerund',niv:10,dom:'G',sub:'werkwoorden',naam:'-ing of to? (enjoy doing, want to do)',opdracht:'Kies de goede vorm.',
   uitleg:'Na sommige werkwoorden komt <b>-ing</b>: [[enjoy, finish, mind, avoid, suggest, can\'t stand, look forward to]]. Na andere komt <b>to</b>: [[want, decide, hope, plan, refuse, learn, would like]]. Na een voorzetsel altijd -ing: [[interested in learning]].'},[
   '@I really enjoy ___ in the sea.|swimming|to swim§Na enjoy: -ing.|swim§Na enjoy: -ing.',
@@ -3131,7 +3171,15 @@ PG({id:'G10.gerund',niv:10,dom:'G',sub:'werkwoorden',naam:'-ing of to? (enjoy do
   '@Would you mind ___ the window?|opening|to open§Na mind: -ing.|open§Na mind: -ing.',
   '@They refused ___ the bill.|to pay|paying§Na refuse: to.|pay§Na refuse: to + werkwoord.',
   '@He is good at ___ jokes.|telling|to tell§Na een voorzetsel (at): -ing.|tell§Na at: -ing.',
-  '@We hope ___ you again soon.|to see|seeing§Na hope: to.|see§Na hope: to + werkwoord.']);
+  '@We hope ___ you again soon.|to see|seeing§Na hope: to.|see§Na hope: to + werkwoord.',
+  '@He suggested ___ a taxi.|taking|to take§Na suggest: -ing.|take§Na suggest: -ing.',
+  '@I can\'t stand ___ in long queues.|waiting|to waiting§Na can\'t stand: -ing.|wait§Na can\'t stand: -ing.',
+  '@They plan ___ a new sports hall.|to build|building§Na plan: to.|build§Na plan: to + werkwoord.',
+  '@Try to avoid ___ too much sugar.|eating|to eat§Na avoid: -ing.|eat§Na avoid: -ing.',
+  '@She learned ___ when she was four.|to swim|swimming§Na learn (iets leren doen): to.|swim§Na learn: to + werkwoord.',
+  '@Thank you for ___ me.|helping|help§Na een voorzetsel (for): -ing.|to help§Na for: -ing.',
+  '@Would you like ___ something?|to drink|drinking§Na would like: to.|drink§Na would like: to + werkwoord.',
+  '@I\'ve finished ___ my essay.|writing|to write§Na finish: -ing.|write§Na finish: -ing.']);
 SBE({id:'G10.saboteur',niv:10,dom:'G',sub:'schrijven',naam:'Verbeter de tekst',tag:'grammatica',
   uitleg:'Lees als een redacteur: klopt de tijd, het onderwerp en het werkwoord, en staat er na if geen will?'},[
   'Uit een sollicitatiebrief:|I am writing to apply for the position of sales assistant. # I have worked in a shop {since→for} two years. # I enjoy helping customers. # I look forward to hearing from you.|Two years is een periode: for.',
@@ -3144,7 +3192,13 @@ SBE({id:'G10.saboteur',niv:10,dom:'G',sub:'schrijven',naam:'Verbeter de tekst',t
   'Uit een recensie:|The new phone looks great. # The camera is excellent and the screen is bright. # However, the battery {don\'t→doesn\'t} last very long. # All in all, it is a good phone for the price.|The battery (enkelvoud): doesn\'t.',
   'Uit een verslag:|Last summer I worked in a hotel in Cornwall. # I {have worked→worked} there for six weeks. # The work was hard, but I learned a lot. # I would like to go back next year.|Last summer is voorbij: past simple, worked.',
   'Uit een brief:|Dear Sir or Madam, I am writing to complain about my order. # The jacket I ordered {was send→was sent} to the wrong address. # It still has not arrived. # I would like a refund.|Voltooid deelwoord van send: sent.',
-  'Uit een betoog:|Some people say that homework is useless. # I do not agree. # If students {would practise→practise} at home, they remember more. # Therefore, a little homework is useful.|Na if geen would: practise.']);
+  'Uit een betoog:|Some people say that homework is useless. # I do not agree. # If students {would practise→practise} at home, they remember more. # Therefore, a little homework is useful.|Na if geen would: practise.',
+  'Uit een e-mail:|Hi Sam, I\'m sorry I couldn\'t come to your party. # I {have been→was} ill last weekend. # I\'m feeling much better now. # Let\'s meet up soon!|Last weekend is voorbij: past simple, was.',
+  'Uit een verslag:|Our class went to a recycling plant. # We learned that plastic bottles {are recycle→are recycled} into clothes. # The guide showed us the machines. # It was very interesting.|Lijdende vorm: be + voltooid deelwoord, recycled.',
+  'Uit een betoog:|Many students feel stressed before exams. # If schools {would give→gave} more practice tests, students would feel more confident. # Teachers could also explain how to plan. # This would make a big difference.|Na if geen would: gave.',
+  'Uit een recensie:|The film is set in Scotland. # The actors are excellent, especially the girl {which→who} plays the main character. # The music is beautiful. # I would recommend it to everyone.|Bij een persoon: who.',
+  'Uit een brief:|Dear Sir or Madam, I am writing about the bike I bought from your shop. # After two weeks, the brakes {stop→stopped} working. # I took it back, but nothing was done. # I would like a refund.|Het gebeurde in het verleden: stopped.',
+  'Uit een verslag:|The school trip to Berlin was a great success. # We {have visited→visited} the Reichstag on the second day. # In the evening we went bowling. # Everyone wants to go again next year.|Een afgesloten moment in het verleden: visited.']);
 V3E({id:'G10.schrijven',niv:10,dom:'G',sub:'schrijven',naam:'Je mening onderbouwen in een korte tekst',
   uitleg:'Een korte opiniërende tekst: noem je standpunt ([[I believe…, In my opinion…]]), geef minstens twee argumenten met signaalwoorden ([[firstly, moreover, for example]]), noem eventueel een tegenargument ([[Some people say…, however…]]) en sluit af met een conclusie ([[All in all…]]).'},[
   'Schrijf voor de schoolkrant je mening over: [[Should students wear school uniforms?]]|In my opinion, students should not have to wear school uniforms. Firstly, clothes are a way to express who you are. Moreover, uniforms are expensive for parents. Some people say uniforms prevent bullying; however, students will always find other things to judge each other on. All in all, I think the disadvantages are bigger than the advantages.|In my opinion, students should not have to wear school uniforms. Firstly, clothes are a way to express who you are. Moreover, uniforms are expensive for parents, and they are often uncomfortable in hot weather. Some students also think they look old-fashioned. That is why I am strongly against school uniforms at our school.§Goede opbouw, maar je gaat niet in op een tegenargument (bijvoorbeeld dat uniformen pesten tegengaan).|Uniforms are clothes that students wear at school. Many schools in England and Australia have uniforms, often with a tie and a jumper in the school colours. In the Netherlands, most schools do not have them.§Dit is informatie, geen mening.|Noem je standpunt duidelijk.;Geef minstens twee argumenten met signaalwoorden.;Sluit af met een conclusie.',
@@ -3277,7 +3331,12 @@ PG({id:'W11.valkuilen',niv:11,dom:'W',sub:'valkuilen',naam:'Valse vrienden en ve
   '@The government\'s ___ policy focuses on growth and jobs.|economic|economical§Economical = zuinig. Economisch (over de economie) = economic.|economy§Economy is een zelfstandig naamwoord.',
   '@My new car is very ___: it uses little fuel.|economical|economic§Economic = economisch (over de economie). Zuinig = economical.|economics§Economics = economie als vak.',
   '@This button is ___; it might fall off.|loose|lose§Lose = verliezen. Los = loose.|lost§Lost = verloren.',
-  '@The signing of the peace treaty was a ___ moment.|historic|historical§Historical = over de geschiedenis (een historical novel). Een moment dat geschiedenis schrijft = historic.|history§History is een zelfstandig naamwoord.']);
+  '@The signing of the peace treaty was a ___ moment.|historic|historical§Historical = over de geschiedenis (een historical novel). Een moment dat geschiedenis schrijft = historic.|history§History is een zelfstandig naamwoord.',
+  '@I\'ll ___ you my notes if you need them.|lend|borrow§Borrow = lenen van iemand. Uitlenen aan iemand = lend.|loan§Loan is vooral een lening van een bank.',
+  '@Can I ___ your pen for a moment?|borrow|lend§Lend = uitlenen aan iemand. Lenen van iemand = borrow.|rent§Rent = huren.',
+  '@Please be ___ in the library.|quiet|quite§Quite = tamelijk, nogal. Stil = quiet.|quit§Quit = stoppen met.',
+  '@The teacher gave us some useful ___.|advice|advise§Advise is het werkwoord. Het zelfstandig naamwoord is advice.|advices§Advice heeft geen meervoud met -s.',
+  '@I ___ you to read the instructions first.|advise|advice§Advice is het zelfstandig naamwoord. Het werkwoord is advise.|adviced§Advice is geen werkwoord.']);
 
 // ---------- Niveau 11: luisteren ----------
 luisterEN(11,'informatie','Lezingen en podcasts',[
@@ -3363,7 +3422,12 @@ PGO({id:'G11.third',niv:11,dom:'G',sub:'zinsbouw',naam:'Third conditional en wis
   '@I wish I ___ (be) taller. I can\'t reach the top shelf.|were|am§Wens over nu (iets wat niet zo is): wish + were.|will be§Na wish geen will.',
   '@If only I ___ (not / say) that to her yesterday!|hadn\'t said|didn\'t say§Spijt over het verleden: if only + past perfect.|wouldn\'t say§Spijt over het verleden: hadn\'t said.',
   '@If it hadn\'t rained, we ___ (go) to the beach.|would have gone|would go§Over het verleden, denkbeeldig: would have gone.|would had gone§Na would komt have, niet had: would have gone.',
-  '@I wish I ___ (have) more free time these days.|had|have§Wens over nu: wish + past simple.|would have§Over jezelf nu: wish + had.']);
+  '@I wish I ___ (have) more free time these days.|had|have§Wens over nu: wish + past simple.|would have§Over jezelf nu: wish + had.',
+  '@If I ___ (know) you were in hospital, I would have visited you.|had known|knew§Third conditional: had + voltooid deelwoord na if.|would know§Na if geen would.',
+  '@We ___ (win) the match if our goalkeeper hadn\'t been injured.|would have won|would win§Over het verleden, denkbeeldig: would have won.|would had won§Na would komt have, niet had.',
+  '@I wish I ___ (not / eat) so much cake yesterday.|hadn\'t eaten|didn\'t eat§Spijt over het verleden: wish + past perfect.|wouldn\'t eat§Spijt over het verleden: hadn\'t eaten.',
+  '@If only she ___ (be) here now!|were|is§Wens over nu: if only + were.|will be§Na if only geen will.',
+  '@If you had asked me, I ___ (help) you.|would have helped|would help§Over het verleden, denkbeeldig: would have helped.|had helped§In de andere helft: would have + voltooid deelwoord.']);
 PG({id:'G11.indirect',niv:11,dom:'G',sub:'werkwoorden',naam:'Indirecte rede (reported speech)',opdracht:'Hoe geef je dit indirect weer?',
   uitleg:'Bij indirecte rede gaat de tijd vaak een stap terug: [["I am tired." → She said she was tired.]] [["I will help." → He said he would help.]] [["We have finished." → They said they had finished.]] Vragen worden gewone zinnen: [["Where do you live?" → He asked where I lived.]]'},[
   '@"I am hungry," Tom said. → Tom said that he ___ hungry.|was|is§Na said gaat de tijd een stap terug: was.|has been§Am wordt was.',
@@ -3377,7 +3441,12 @@ PG({id:'G11.indirect',niv:11,dom:'G',sub:'werkwoorden',naam:'Indirecte rede (rep
   '@"I saw the film," Tom said. → Tom said he ___ the film.|had seen|has seen§Past simple wordt vaak past perfect: had seen.|sees§De tijd gaat een stap terug.',
   '@"Are you coming?" she asked. → She asked if I ___ coming.|was|am§Are wordt was (bij I).|were§Bij I: was.',
   '@"Don\'t be late," the teacher said. → The teacher told us ___ late.|not to be|don\'t be§Een verbod indirect: told us not to be.|to not being§Told + not to + werkwoord.',
-  '@"We are moving to Spain," they said. → They said they ___ to Spain.|were moving|are moving§Na said gaat de tijd een stap terug: were moving.|moved§Present continuous wordt past continuous.']);
+  '@"We are moving to Spain," they said. → They said they ___ to Spain.|were moving|are moving§Na said gaat de tijd een stap terug: were moving.|moved§Present continuous wordt past continuous.',
+  '@"I\'m working late tonight," Dad said. → Dad said he ___ late that night.|was working|is working§Na said gaat de tijd een stap terug: was working.|worked§Present continuous wordt past continuous.',
+  '@"Have you seen my keys?" she asked. → She asked if I ___ her keys.|had seen|have seen§Have seen wordt had seen.|saw§Present perfect wordt past perfect.',
+  '@"What time does the film start?" he asked. → He asked what time the film ___.|started|does start§Een indirecte vraag is een gewone zin: the film started.|did start§Geen did in een indirecte vraag.',
+  '@"I must leave," she said. → She said she ___ leave.|had to|must to§Must wordt vaak had to.|has to§De tijd gaat een stap terug: had to.',
+  '@"Please close the door," the teacher said. → The teacher asked us ___ the door.|to close|closing§Een verzoek indirect: asked us to close.|close§Asked + to + werkwoord.']);
 PG({id:'G11.verbinden',niv:11,dom:'G',sub:'zinsbouw',naam:'Verbindingswoorden: although, despite, whereas, unless',opdracht:'Welk woord past?',
   uitleg:'Tegenstelling: [[although / even though + zin]], [[despite / in spite of + zelfstandig naamwoord of -ing]], [[whereas]] (terwijl, bij een vergelijking). Voorwaarde: [[unless]] (tenzij), [[as long as]] (zolang). Gevolg: [[therefore, as a result, consequently]]. Toevoeging: [[moreover, furthermore]].'},[
   '@___ the rain, we went for a walk.|Despite|Although§Na although komt een hele zin. Hier staat alleen the rain: despite.|Because§Er is een tegenstelling, geen reden.',
@@ -3390,7 +3459,13 @@ PG({id:'G11.verbinden',niv:11,dom:'G',sub:'zinsbouw',naam:'Verbindingswoorden: a
   '@She stayed calm, ___ she was very nervous.|even though|despite§Na despite komt geen hele zin.|unless§Unless = tenzij.',
   '@I like tea, ___ my brother prefers coffee.|whereas|despite§Je vergelijkt twee mensen: whereas.|unless§Unless = tenzij.',
   '@___ feeling ill, he went to work.|Despite|Although§Na although komt een hele zin. Hier staat een -ing-vorm: despite.|Unless§Er is een tegenstelling, geen voorwaarde.',
-  '@The roads were icy. ___, many schools closed.|As a result|Despite this§Er is een gevolg, geen tegenstelling.|Unless§Unless kan niet aan het begin van zo\'n zin staan.']);
+  '@The roads were icy. ___, many schools closed.|As a result|Despite this§Er is een gevolg, geen tegenstelling.|Unless§Unless kan niet aan het begin van zo\'n zin staan.',
+  '@We\'ll go to the beach ___ it rains.|unless|although§Je bedoelt: tenzij het regent.|despite§Na despite komt geen hele zin.',
+  '@___ being the youngest, she was the best player in the team.|Despite|Although§Na although komt een hele zin. Hier staat een -ing-vorm: despite.|Unless§Er is een tegenstelling, geen voorwaarde.',
+  '@You can borrow my bike ___ you bring it back tonight.|as long as|although§Je bedoelt: zolang je hem vanavond terugbrengt.|despite§Na despite komt geen hele zin.',
+  '@The first film was brilliant, ___ the sequel was disappointing.|whereas|despite§Je vergelijkt twee films: whereas.|unless§Unless = tenzij.',
+  '@He failed the test. ___, he has to do it again.|Consequently|Despite this§Er is een gevolg, geen tegenstelling.|Unless§Unless kan niet aan het begin van zo\'n zin staan.',
+  '@In ___ of the bad weather, the concert went ahead.|spite|despite§De vaste combinatie is in spite of. Despite gebruik je zonder in en of.|case§In case of = in geval van.']);
 SBE({id:'G11.saboteur',niv:11,dom:'G',sub:'schrijven',naam:'Redigeer een alinea uit een betoog',tag:'grammatica',
   uitleg:'Controleer elke zin: onderwerp en werkwoord, tijden, verbindingswoorden (despite + zelfstandig naamwoord, although + zin) en vaste combinaties.'},[
   'Uit een essay:|Many people believe that tourism is good for local communities. # It creates jobs and brings money into the area. # {Despite→Although} tourists spend a lot, much of the money goes to large companies. # Local people often see little of it.|Er volgt een hele zin: although.',
@@ -3404,7 +3479,11 @@ SBE({id:'G11.saboteur',niv:11,dom:'G',sub:'schrijven',naam:'Redigeer een alinea 
   'Uit een essay:|If the government {would invest→invested} more in public transport, fewer people would drive. # This would reduce pollution. # It would also make cities quieter. # Clearly, investment is needed.|Na if geen would: invested.',
   'Uit een brief:|I am writing to complain about the noise from the building site. # The work starts at six in the morning, {despite→although} the rules say seven. # As a result, my children cannot sleep. # I hope you will look into this.|Na despite komt geen hele zin: although.',
   'Uit een betoog:|Smoking is banned in most public places. # Nevertheless, many teenagers still {starts→start} smoking. # Advertising for e-cigarettes plays a role. # A ban on such adverts is therefore needed.|Many teenagers is meervoud: start.',
-  'Uit een verslag:|Everyone in the group {were→was} given a short questionnaire. # The results are surprising. # They suggest that music improves concentration. # More studies will follow.|Everyone is enkelvoud: was.']);
+  'Uit een verslag:|Everyone in the group {were→was} given a short questionnaire. # The results are surprising. # They suggest that music improves concentration. # More studies will follow.|Everyone is enkelvoud: was.',
+  'Uit een essay:|Cities are becoming more and more crowded. # As a result, house prices {has risen→have risen} sharply. # Young people can no longer afford a home. # The government should build more houses.|House prices is meervoud: have risen.',
+  'Uit een betoog:|Fast fashion is cheap, but it has a high price. # Factory workers are often paid very little. # {Despite→Although} clothes are cheap, the environmental costs are enormous. # Consumers should think before they buy.|Na despite komt geen hele zin: although.',
+  'Uit een essay:|Not only {it is→is it} expensive to keep a car in the city, but it is also unnecessary. # Public transport is fast and frequent. # Many people also cycle. # Cars should therefore be discouraged.|Na not only vooraan: inversie, is it.',
+  'Uit een betoog:|Advertising aimed at children should be banned. # Children cannot always tell the difference between information and advertising. # They are easily {influence→influenced} by colourful adverts. # Parents then feel pressure to buy.|Lijdende vorm: be + voltooid deelwoord, influenced.']);
 V3E({id:'G11.schrijven',niv:11,dom:'G',sub:'schrijven',naam:'Een betoog en een formele brief',
   uitleg:'Een betoog op B1+/B2-niveau: een inleiding met je standpunt, alinea\'s met elk één argument (kernzin + uitleg + voorbeeld), een weerlegd tegenargument en een conclusie. Gebruik formele taal: geen afkortingen, gevarieerde verbindingswoorden ([[furthermore, nevertheless, consequently]]).'},[
   'Schrijf de inleiding van een betoog: [[Should voting be compulsory?]]|In many democracies, fewer and fewer people turn out to vote. Some countries, such as Australia, have therefore made voting compulsory. In this essay, I will argue that compulsory voting strengthens democracy, as it ensures that the government represents all citizens, not just the most active ones.|Should voting be compulsory? This is a very interesting question, and people all over the world have many different opinions about it. Some say yes and some say no. In this essay, I will write about this topic and give my own opinion at the end.§Je noemt het onderwerp, maar je geeft geen aanleiding en je standpunt komt pas aan het eind.|I\'m gonna write about voting. Lots of people don\'t vote lol, and tbh I get it, cos politics is kinda boring. Anyway, here\'s what I think about it.§Te informeel voor een betoog.|Begin met een aanleiding.;Noem je standpunt duidelijk.;Schrijf formeel en zonder afkortingen.',
@@ -3501,7 +3580,8 @@ woordenEN(12,'idioom','Phrasal verbs en idioom op C1-niveau',[
   'bring about|teweegbrengen|The internet brought ~ huge changes.|🔄|cause|','come across|tegenkomen; overkomen|She ~s as very confident.|🗺️|encounter|','put forward|voorstellen, naar voren brengen|He ~ a new theory.|📤|propose|withdraw','rule out|uitsluiten|The police have not ~d out murder.|🚫|exclude|include',
   'look into|onderzoeken|We will ~ the matter.|🔍|investigate|ignore','carry out|uitvoeren|The research was ~ by students.|⚙️|conduct|','account for|verklaren; uitmaken|Young people ~ 30% of users.|🧮|explain|','set out|uiteenzetten; op pad gaan|The report ~s the main risks.|📋|outline|',
   'turn out|blijken|It ~ed that he was right.|🎭|prove|','fall through|niet doorgaan, mislukken|Our plans fell ~.|🕳️|collapse|succeed',
-  'call off|afgelasten|The match was ~ed off because of snow.|📵|cancel|','back up|ondersteunen, onderbouwen|Can you ~ up that claim with data?|📚|support|contradict','phase out|geleidelijk afschaffen|Coal power will be ~d out by 2030.|🌅|discontinue|introduce','give in|toegeven, zwichten|The government refused to ~ in.|🏳️|yield|resist']);
+  'call off|afgelasten|The match was ~ed off because of snow.|📵|cancel|','back up|ondersteunen, onderbouwen|Can you ~ up that claim with data?|📚|support|contradict','phase out|geleidelijk afschaffen|Coal power will be ~d out by 2030.|🌅|discontinue|introduce','give in|toegeven, zwichten|The government refused to ~ in.|🏳️|yield|resist',
+  'cut back on|bezuinigen op, minderen met|We need to ~ back on spending.|✂️|reduce|increase','stem from|voortkomen uit|Many health problems ~ from poverty.|🌱|arise from|']);
 PG({id:'W12.register',niv:12,dom:'W',sub:'collocaties',naam:'Register: formeel of informeel',opdracht:'Welke formulering past het best in een formele tekst?',
   uitleg:'In formele teksten (essay, sollicitatie, rapport) gebruik je geen afkortingen of spreektaal en kies je vaak woorden van Latijnse oorsprong: [[get → obtain]], [[ask for → request]], [[find out → discover]], [[a lot of → a great deal of / numerous]], [[help → assist]], [[need → require]].'},[
   'Informeel: [[We need more money.]] Formeel:|@Additional funding is required.|@We gotta get more cash.§Spreektaal.|@We need loads more money.§Informeel.|@Money, please!§Dat is geen zin voor een rapport.',
@@ -3627,7 +3707,11 @@ PG({id:'G12.inversie',niv:12,dom:'G',sub:'zinsbouw',naam:'Inversie en nadruk',op
   'Welke zin is correct?|@No sooner had we arrived than it started to rain.|@No sooner we had arrived than it started to rain.§Na no sooner vooraan: inversie (had we).|@No sooner had we arrived when it started to rain.§No sooner … than, niet when.',
   'Welke zin is correct?|@Were I in your position, I would accept the offer.|@Was I in your position, I would accept the offer.§Formele inversie voor If I were: Were I.|@If were I in your position, I would accept the offer.§If en inversie gaan niet samen.',
   'Welke zin is correct?|@Little did she know that her life was about to change.|@Little she knew that her life was about to change.§Na little vooraan (= helemaal niet): inversie met did.|@Little knew she that her life was about to change.§Gebruik did + onderwerp + werkwoord.',
-  'Welke zin is correct?|@It is the cost that worries most people.|@It is the cost who worries most people.§Bij een ding: that of which, niet who.|@It are the cost that worries most people.§It is, niet it are.']);
+  'Welke zin is correct?|@It is the cost that worries most people.|@It is the cost who worries most people.§Bij een ding: that of which, niet who.|@It are the cost that worries most people.§It is, niet it are.',
+  'Welke zin is correct?|@Hardly had the film started when the power went off.|@Hardly the film had started when the power went off.§Na hardly vooraan: inversie (had the film).|@Hardly had the film started than the power went off.§Hardly … when, niet than.',
+  'Welke zin is correct?|@Only then did I understand what she meant.|@Only then I understood what she meant.§Na only then vooraan: inversie met did.|@Only then understood I what she meant.§Gebruik did + onderwerp + werkwoord.',
+  'Welke zin is correct?|@Should you need any help, please contact us.|@Should you needed any help, please contact us.§Na should: het hele werkwoord, need.|@If should you need any help, please contact us.§If en inversie gaan niet samen.',
+  'Welke zin is correct?|@What surprised me most was the silence.|@What surprised me most it was the silence.§Er komt geen it na what surprised me most.|@What most surprised was me the silence.§De volgorde klopt niet.']);
 PG({id:'G12.hedging',niv:12,dom:'G',sub:'schrijven',naam:'Voorzichtig formuleren (hedging) en stijl',opdracht:'Welke formulering past het best in een academische tekst?',
   uitleg:'In academisch Engels formuleer je voorzichtig als het bewijs niet absoluut is: [[may, might, could, appears to, tends to, it is likely that, this suggests that, to some extent]]. Vermijd absolute woorden als [[always, never, proves, everyone]] als je dat niet kunt onderbouwen.'},[
   'De gegevens wijzen op een verband, maar bewijzen het niet.|@These findings suggest that there may be a link between sleep and memory.|@These findings clearly prove that more sleep always improves memory.§Te stellig: de gegevens bewijzen het niet.|@Sleep is good for you, everyone knows that.§Te informeel en niet onderbouwd.|@We think maybe sleep helps memory or something like that.§Te informeel en vaag.',
@@ -3658,7 +3742,12 @@ PG({id:'G12.precisie',niv:12,dom:'G',sub:'werkwoorden',naam:'Lastige grammatica 
   '@She ___ have left already; her coat is gone.|must|should§Vrijwel zeker over het verleden: must have.|needn\'t§Needn\'t have = het was niet nodig.',
   '@I\'d rather ___ at home tonight.|stay|to stay§Na would rather (zelfde onderwerp): werkwoord zonder to.|staying§Na would rather geen -ing.',
   '@It\'s about time the council ___ something about the potholes.|did|does§Na it\'s (about) time + onderwerp: past simple.|will do§Na it\'s time geen will.',
-  '@You ___ have told me earlier! Now it\'s too late.|should|must§Kritiek over het verleden: should have.|needn\'t§Needn\'t have = het was niet nodig.']);
+  '@You ___ have told me earlier! Now it\'s too late.|should|must§Kritiek over het verleden: should have.|needn\'t§Needn\'t have = het was niet nodig.',
+  '@You ___ have warned me about the traffic; I would have left earlier.|could|must§Een gemiste mogelijkheid (je had het kunnen doen): could have.|needn\'t§Needn\'t have = het was niet nodig.',
+  '@The doctor recommended that he ___ more exercise.|take|takes§Na recommend that: subjunctief (take, zonder -s).|will take§Na recommend that geen will.',
+  '@He ___ have been at home; I saw him in town at that time.|can\'t|mustn\'t§Vrijwel zeker niet waar over het verleden: can\'t have.|needn\'t§Needn\'t have = het was niet nodig.',
+  '@I\'d rather you ___ tell anyone about this.|didn\'t|don\'t§Na would rather + ander onderwerp: past simple.|won\'t§Na would rather geen will.',
+  '@We ___ have hurried; the train was late anyway.|needn\'t|mustn\'t§Het was niet nodig, maar we deden het wel: needn\'t have.|can\'t§Can\'t have = het kan niet waar zijn.']);
 SBE({id:'G12.saboteur',niv:12,dom:'G',sub:'schrijven',naam:'Redigeer een academische alinea',tag:'grammatica',
   uitleg:'Lees als een eindredacteur: let op congruentie bij lastige onderwerpen ([[the number of… is]], [[data are/is]], [[neither… nor]]), inversie, register en verwijswoorden.'},[
   'Uit een essay:|The number of students who choose to study abroad {have→has} risen sharply. # This trend is partly explained by cheaper flights. # Moreover, universities actively recruit international students. # However, the costs remain high for many families.|The number (enkelvoud) has risen.',
@@ -4357,7 +4446,13 @@ PE({id:'G9.nl-ing',niv:9,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederlander
   'Welke zin is goed?|She has finished reading the book.|She has finished to read the book.§Na finish komt -ing: finished reading.|She has finished read the book.§Na finish komt -ing: reading.',
   'Welke zin is goed?|We decided to stay at home.|We decided staying at home.§Na decide komt to + werkwoord: decided to stay.|We were deciding stay at home.§Na decide komt to + werkwoord: decided to stay.',
   'Welke zin is goed?|I need a new phone.|I am needing a new phone.§Need is een toestand: geen -ing.|I need to a new phone.§Na need komt hier gewoon een zelfstandig naamwoord: need a new phone.',
-  'Welke zin is goed?|Look! It is raining.|Look! It rains.§Iets wat nu bezig is: present continuous, it is raining.|Look! It raining.§Je mist is: it is raining.'
+  'Welke zin is goed?|Look! It is raining.|Look! It rains.§Iets wat nu bezig is: present continuous, it is raining.|Look! It raining.§Je mist is: it is raining.',
+  'Welke zin is goed?|I believe you.|I am believing you.§Believe is een toestand: geen -ing.|I believing you.§Er ontbreekt een werkwoord, en believe krijgt geen -ing: I believe you.',
+  'Welke zin is goed?|He hopes to become a pilot.|He hopes becoming a pilot.§Na hope komt to + werkwoord: hopes to become.|He is hoping become a pilot.§Na hope komt to: hopes to become.',
+  'Welke zin is goed?|We avoided talking about the problem.|We avoided to talk about the problem.§Na avoid komt -ing: avoided talking.|We avoided talk about the problem.§Na avoid komt -ing: talking.',
+  'Welke zin is goed?|I like this song.|I am liking this song.§Like is een gevoel: in gewoon Engels geen -ing.|I liking this song.§Er ontbreekt een werkwoord: I like.',
+  'Welke zin is goed?|Listen! Someone is knocking at the door.|Listen! Someone knocks at the door.§Iets wat nu bezig is: present continuous, is knocking.|Listen! Someone knocking at the door.§Je mist is: is knocking.',
+  'Welke zin is goed?|What are you doing at the moment?|What do you do at the moment?§At the moment: iets wat nu bezig is, present continuous.|What you are doing at the moment?§In een vraag komt are vóór you.'
 ]);
 
 // ===== Kijk- en luistertoetsen per leerjaar (Sander 10-12-2026, stap 1 van "Engels volledig") =====
@@ -7490,6 +7585,55 @@ TEKSTE(12,{titel:"The paradox of choice",tekst:[
 leesLeerdoelenEN();
 // uitleg van elk leerdoel: [[Engels]] wordt lang="en" (ook bij fabrieken die dat zelf niet doen, zoals volgorde en saboteur)
 LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitleg=enM(l.uitleg) });
+
+// ===== Minder meerkeuze op havo/vwo, niveau 10-12 (verbeterronde 5, stap 2) =====
+// Waarom: op niveau 10-12 was 66-76% van de vragen meerkeuze. Herkennen is makkelijker dan zelf ophalen;
+// op dit niveau moet een leerling woorden, formuleringen en reacties actief kunnen gebruiken. Doel: hooguit 60%.
+// 1) Koppelen bij spreken (situatie ↔ reactie, cultuurvragen), register (informeel ↔ formeel), hedging en literatuurbegrippen.
+// 2) Zelf typen bij nuance (het woord met de juiste betekenis), met de keuzes als hint.
+// 3) Heeft een leerdoel op niveau 10-12 naast meerkeuze een andere vorm, dan krijgt meerkeuze niet langer dubbel gewicht;
+//    is die andere vorm koppelen (en verder niets), dan komt koppelen twee keer zo vaak als meerkeuze.
+// Luisteren blijft meerkeuze: daar hoor je de tekst en kies je het antwoord; koppelen zou de tekst in beeld zetten.
+// Laadt na z9-slot (daar worden de leesleerdoelen gemaakt) en past de motor niet aan: alleen eigenschappen per leerdoel.
+(function(){
+  const kaal=s=>enKaal(String(s==null?'':s)).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const zonderHaken=s=>String(s).replace(/\[\[|\]\]/g,'');
+  // linksVan(q) → [tekst om te meten, html om te tonen]; rEN: rechterkant is Engels
+  function maakKoppel(ld,vraag,linksVan,max,rEN){
+    if(!ld||ld.koppel||!ld.pool) return false;
+    const paren=[], l=new Set(), r=new Set();
+    for(const q of ld.pool){ const [links,html]=linksVan(q)||[]; const g=kaal(q.goed);
+      if(!links||!g||links.length>max[0]||g.length>max[1]) continue;
+      const lk=links.toLowerCase(), rk=g.toLowerCase(); if(l.has(lk)||r.has(rk)) continue; l.add(lk); r.add(rk);
+      paren.push([html, (rEN===true||/^@/.test(String(q.goed)))?E(esc(g)):esc(g)]) }
+    if(paren.length<5) return false;
+    ld.koppel=(v,rng)=>({vraag,paren:rng.shuffle(paren).slice(0,4)}); ld.koppelParen=paren; return true;
+  }
+  let kp=0, ty=0;
+  // 1a) spreken: welke reactie past bij welke situatie?
+  // Alleen situaties (elke situatie is uniek) en cultuur (feiten). Bij 'reageren' en 'presenteren' is de vraag
+  // 'welke formulering past het best?': die heeft de foute keuzes nodig, anders passen er soms twee.
+  for(const ld of LDS){ if(ld.dom!=='M'||ld.niv<10||!['situaties','cultuur'].includes(ld.sub)) continue;
+    const vr=ld.sub==='cultuur'?'Koppel elke vraag aan het goede antwoord.':'Koppel elke situatie aan wat je zegt.';
+    if(maakKoppel(ld,vr,q=>[zonderHaken(kaal(q.vraag)),enM(String(q.vraag))],[120,90],ld.sub==='situaties')) kp++ }
+  // 1b) register: informeel ↔ formeel
+  if(maakKoppel(LD['W12.register'],'Koppel elke informele zin aan de formele versie.',q=>{ const m=String(q.vraag).match(/\[\[([^\]]+)\]\]/); return m?[m[1],E(esc(m[1]))]:null },[60,80],true)) kp++;
+  // 1c) hedging: wat wil je zeggen ↔ de academische formulering
+  if(maakKoppel(LD['G12.hedging'],'Koppel elke bedoeling aan de academische formulering.',q=>[kaal(q.vraag),esc(kaal(q.vraag))],[90,90],true)) kp++;
+  // 1d) literatuur: beschrijving ↔ begrip, schrijver of stroming
+  for(const id of ['L11.begrippen','L12.begrippen']) if(maakKoppel(LD[id],'Koppel elke beschrijving aan het goede antwoord.',q=>[kaal(q.vraag),enM(String(q.vraag))],[130,45],false)) kp++;
+  // 2) nuance: zelf het woord typen, met de keuzes erbij (typGat-routine uit y9-vormen)
+  const nu=LD['W12.nuance'];
+  if(nu&&!nu.antw&&nu.pool&&nu.pool.every(q=>/___/.test(q.vraag))){
+    nu.typGat=true; nu.antw=v=>kaal(v.goed); nu.fouten=v=>v.fout.map(f=>[kaal(f[0]),f[1]||'',f[2]||nu.tag||'woord']); ty++ }
+  // 3) op niveau 10-12: meerkeuze niet dubbel als er een andere vorm is
+  const _vormen=vormen;
+  vormen=function(ld){ const v=_vormen(ld);
+    if(ld.niv>=10&&v.some(x=>x!=='mc')){ const i=v.indexOf('mc'), j=v.lastIndexOf('mc'); if(i!==j) v.splice(j,1);
+      if(v.length===2&&v.includes('koppel')) v.push('koppel') }
+    return v };
+  if(typeof window==='undefined'||!window.document||!window.document.body) globalThis.__minderMcEN={koppel:kp,typen:ty};
+})();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de
