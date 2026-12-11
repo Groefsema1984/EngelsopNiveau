@@ -20,10 +20,13 @@ const wtStaat=()=>{ if(!S.wt||typeof S.wt!=='object') S.wt={}; return S.wt };
 const wtGekend=w=>{ const x=(S&&S.wt||{})[w.toLowerCase()]; return x&&x[0]>=3 };
 // woorden die nu aan de beurt zijn: eerst herhalen, dan nieuw (laagste niveau eerst, op volgorde van de thema's)
 function wtTeHerhalen(){ const st=wtStaat(), d=wtDag(); return wtAlle().filter(e=>{ const x=st[e.w.toLowerCase()]; return x&&x[0]<6&&x[1]<=d }) }
-function wtNieuweWoorden(){ const st=wtStaat(), max=Math.max(3,S.niv||3), ex=wtExLijst();
+function wtNieuweWoorden(){ const st=wtStaat(), ex=wtExLijst(), mb=typeof wtMeterBand==='function'?wtMeterBand():-1;
+  // na de woordenschatmeter: begin bij de band waar je nog woorden mist (lagere banden ken je al), ook als die boven je niveau ligt
+  const max=Math.max(3,S.niv||3,mb>=0?WT_BAND_NIV[WT_BANDEN[mb]]:0);
   // woorden uit een examentekst die je net las, komen eerst (ook als ze boven je niveau liggen)
   const voor=ex.map(k=>wtAlle().find(e=>e.w.toLowerCase()===k)).filter(e=>e&&!st[e.w.toLowerCase()]);
-  return voor.concat(wtAlle().filter(e=>!st[e.w.toLowerCase()]&&e.niv<=max&&!ex.includes(e.w.toLowerCase()))) }
+  const rest=wtAlle().filter(e=>!st[e.w.toLowerCase()]&&e.niv<=max&&!ex.includes(e.w.toLowerCase())), vanaf=mb>=0?rest.filter(e=>WT_BANDEN.indexOf(e.band)>=mb):rest;
+  return voor.concat(vanaf.length?vanaf:rest) }
 // Examenwoorden: S.wtEx = lijst woorden (kleine letters) die na een examentekst klaarstaan. Alleen woorden, geen namen.
 function wtExLijst(){ if(!Array.isArray(S.wtEx)) S.wtEx=[]; const st=wtStaat(); S.wtEx=S.wtEx.filter(k=>!st[k]); return S.wtEx }
 function wtExThema(titel){ return (typeof WT_THEMAS!=='undefined'?WT_THEMAS:[]).find(t=>t.tekst===titel) }
@@ -42,14 +45,16 @@ function wtTelling(){
 }
 SCHERMEN.woorden=function(){
   if(!S||!S.niv||S.niv<3) return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div><div class="kaart"><p>De woordtrainer begint vanaf groep 5. In groep 3 en 4 leer je woorden door te luisteren en na te zeggen, bij Woordenschat op je dashboard.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
-  const her=wtTeHerhalen().length, nieuw=wtNieuweWoorden().length, banden=wtTelling(), doel=S.niv<=6?'A1':S.niv<=9?'A2':'B1';
+  const her=wtTeHerhalen().length, nieuw=wtNieuweWoorden().length, banden=wtTelling(), doel=wtBand(S.niv);
   const rij=b=>{ const x=banden[b]; if(!x) return ''; const p=Math.round(100*x.gekend/x.n); return `<div class="minirij"><span>${b}${b===doel?' · jouw doel':''}</span>${balk(p,'#c8651a')}<b>${x.gekend} / ${x.n}</b></div>` };
   return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div>
    <p>Leer de Engelse woorden die je nodig hebt, met slim herhalen: een woord dat je goed weet, komt pas na een paar dagen terug. Een woord dat je fout had, komt vandaag nog een keer.</p>
-   <div class="kaart wtstart"><div class="cijfers"><div><span class="getal">${her}</span><small>te herhalen</small></div><div><span class="getal">${Math.min(nieuw,WT_NIEUW)}</span><small>nieuwe woorden</small></div><div><span class="getal">${Object.values(banden).reduce((n,b)=>n+b.gekend,0)}</span><small>woorden gekend</small></div></div>
+   ${wtTellerKaart()}
+   <div class="kaart wtstart" style="margin-top:14px"><div class="cijfers"><div><span class="getal">${her}</span><small>te herhalen</small></div><div><span class="getal">${Math.min(nieuw,WT_NIEUW)}</span><small>nieuwe woorden</small></div><div><span class="getal">${Object.values(banden).reduce((n,b)=>n+b.gekend,0)}</span><small>woorden gekend</small></div></div>
     <div class="voet" style="justify-content:flex-start">${her||nieuw?`<button class="knop groot" onclick="wtStart()">Start een ronde</button>`:`<p class="zacht">Alles gedaan voor vandaag. Morgen komen er weer woorden terug.</p>`}</div></div>
    <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Hoeveel woorden ken je?</h3>${['A1','A2','B1','B2','C1'].map(rij).join('')}
-    <p class="zacht klein">Een woord telt als gekend als je het drie keer na elkaar goed had, met dagen ertussen. A1 is het niveau van het eind van de basisschool, A2 van Cambridge A2 Key en het eind van de onderbouw.</p></div>
+    <p class="zacht klein">Een woord telt als gekend als je het drie keer na elkaar goed had, met dagen ertussen. A1 is het niveau van het eind van de basisschool, A2 van Cambridge A2 Key en het eind van de onderbouw, B1 van het examen vmbo-gt, B2 van havo en C1 van vwo.</p></div>
+   ${wfKaart()}
    <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Zo leer je woorden het best</h3><ul class="klein"><li>Zeg het woord hardop na. Dan onthoud je het beter.</li><li>Bedenk bij elk woord een eigen zinnetje.</li><li>Elke dag een korte ronde werkt beter dan één keer per week heel lang.</li><li>Lijkt het op een Nederlands woord? Kijk goed: soms betekent het iets anders (een valse vriend).</li></ul></div></div>`;
 };
 let WT=null;
