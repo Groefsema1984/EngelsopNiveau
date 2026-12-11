@@ -118,14 +118,32 @@ tikEN(9,'Tik de foute vorm aan: passive, used to en -ing','Lijdende vorm: [[be +
   'I *use* to play the piano when I was young.|Vroeger: [[used to]]. [[I used to play the piano.]]|vorm',
   'She is good at *swim*.|Na [[good at]] de -ing-vorm: [[She is good at swimming.]]|vorm',
   'I look forward to *meet* you.|Na [[look forward to]] de -ing-vorm: [[I look forward to meeting you.]]|vorm',
-  'He enjoys *to read* comics.|Na [[enjoy]] de -ing-vorm: [[He enjoys reading comics.]]|vorm']);
+  'He enjoys *to read* comics.|Na [[enjoy]] de -ing-vorm: [[He enjoys reading comics.]]|vorm',
+  'The letter was *wrote* by my grandmother.|Lijdende vorm: [[was + voltooid deelwoord]]: [[The letter was written by my grandmother.]]|vorm',
+  'I am looking forward to *see* you.|Na [[look forward to]] komt de -ing-vorm: [[I am looking forward to seeing you.]]|vorm',
+  'We *use* to live in a flat, but now we have a house.|Vroeger wel, nu niet meer: [[used to]]. [[We used to live in a flat.]]|tijd',
+  'English *is speak* in many countries.|Lijdende vorm: [[is spoken]]. [[English is spoken in many countries.]]|vorm',
+  'She is good at *draw* animals.|Na een voorzetsel ([[at]]) komt de -ing-vorm: [[She is good at drawing animals.]]|vorm',
+  'The new school *will built* next year.|Lijdende vorm in de toekomst: [[will be built]]. [[The new school will be built next year.]]|vorm',
+  'He gave up *smoke* last year.|Na [[give up]] komt de -ing-vorm: [[He gave up smoking last year.]]|vorm',
+  'My bike *was stole* yesterday.|Lijdende vorm: [[was stolen]]. [[My bike was stolen yesterday.]]|vorm',
+  'Did you *used* to play the piano?|Na [[did]] staat [[use to]] zonder -d: [[Did you use to play the piano?]]|vorm']);
 bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: [[The bridge + was built + in 1890]]. In een beleefde, ingesloten vraag staat de gewone woordvolgorde: [[Could you tell me where the station is?]]',[
   'The bridge # was built # in 1890',
   'I # used to # live # in Spain',
   'She # is # interested # in # photography',
   'Football # is played # all over # the world',
   'He # enjoys # playing # the guitar',
-  'Could # you # tell me # where # the station is?']);
+  'Could # you # tell me # where # the station is?',
+  'The museum # was opened # by the Queen',
+  'We # used to # go # camping # every summer',
+  'I # am # looking forward # to # the holidays',
+  'Could # you # tell me # what time # the film starts?',
+  'The windows # are cleaned # every week',
+  'She # is # afraid # of # spiders',
+  'They # stopped # talking # when the teacher # came in',
+  'Do you know # where # the nearest # bank is?',
+  'This song # was written # in 1985']);
 
 // ---------- niveau 10 (eind vmbo kader en mavo, B1) ----------
 tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnlijk of onwerkelijk: [[If I had…, I would…]] (geen [[would]] na [[if]]). Eerder in het verleden: [[had + voltooid deelwoord]]. Na [[I wish]] een stap terug in de tijd: [[I wish I could…]]',[
@@ -134,14 +152,32 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'I wish I *can* speak French.|Na [[I wish]]: [[could]]. [[I wish I could speak French.]]|tijd',
   'The letter was *wrote* by my grandmother.|Voltooid deelwoord: [[written]]. [[The letter was written by my grandmother.]]|vorm',
   'You mustn\'t *to* shout in the library.|Na [[mustn\'t]] geen [[to]]: [[You mustn\'t shout.]]|vorm',
-  'If he *studied* harder, he would have passed the test.|Onwerkelijk verleden: [[If he had studied harder, he would have passed.]]|tijd']);
+  'If he *studied* harder, he would have passed the test.|Onwerkelijk verleden: [[If he had studied harder, he would have passed.]]|tijd',
+  'If I *would have* money, I would buy a new phone.|In de if-zin geen would: [[If I had money, I would buy a new phone.]]|tijd',
+  'I wish I *can* speak Chinese.|Na [[I wish]] over nu: past simple. [[I wish I could speak Chinese.]]|tijd',
+  'When we arrived, the film already *started*.|Eerder in het verleden: past perfect. [[the film had already started.]]|tijd',
+  'If she had studied, she *would pass* the exam.|Derde voorwaardelijke zin: [[would have passed]].|tijd',
+  'He said that he *is* tired.|Indirecte rede na [[said]]: een stap terug in de tijd. [[He said that he was tired.]]|tijd',
+  'If I *was* you, I would apologise.|Bij advies gebruik je [[If I were you]].|vorm',
+  'She asked me where *did I live*.|In een indirecte vraag gewone woordvolgorde: [[She asked me where I lived.]]|zinsbouw',
+  'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
+  'I wish I *didn\'t say* that yesterday.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
 bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
   'If I had more money, # I # would # travel # the world',
   'She # told me # that # she # was tired',
   'The film # had already # started # when we arrived',
   'I wish # I # could # speak # Japanese',
   'He # asked me # where # I lived',
-  'You # don\'t have to # come # if you don\'t want to']);
+  'You # don\'t have to # come # if you don\'t want to',
+  'If I # had # more time, # I would # learn # to play the guitar',
+  'She # told me # that # she # had lost # her keys',
+  'I wish # I # could # fly',
+  'If we # had left # earlier, # we would have # caught # the train',
+  'He # asked me # whether # I # liked # jazz',
+  'By the time # we arrived, # the shop # had closed',
+  'If it # rains # tomorrow, # we will # stay # at home',
+  'They # said # they # would come # the next day',
+  'I # wish # I # had # listened # to you']);
 
 // ---------- niveau 11 (eind havo, B2) ----------
 tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkwoord past bij de kern van het onderwerp: [[The number of students has…]], [[Everybody has…]]. Na [[It\'s time]] en [[I\'d rather (you)]] volgt de verleden tijd. Na [[deny]] de -ing-vorm. Na [[Hardly]] vooraan volgt inversie: [[Hardly had I…]]',[
@@ -150,14 +186,35 @@ tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkw
   'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] de verleden tijd: [[I\'d rather you didn\'t tell anyone.]]|tijd',
   'It\'s time we *go* home.|Na [[It\'s time we]] de verleden tijd: [[It\'s time we went home.]]|tijd',
   'He denied *to steal* the money.|Na [[deny]] de -ing-vorm: [[He denied stealing the money.]]|vorm',
-  'Hardly *I had* arrived when it started to rain.|Na [[Hardly]] vooraan: inversie. [[Hardly had I arrived when…]]|zinsbouw']);
+  'Hardly *I had* arrived when it started to rain.|Na [[Hardly]] vooraan: inversie. [[Hardly had I arrived when…]]|zinsbouw',
+  'The number of students *are* growing every year.|De kern is [[the number]] (enkelvoud): [[The number of students is growing.]]|vorm',
+  'Neither of my brothers *are* coming to the party.|Na [[neither of]] meestal enkelvoud in formeel Engels: [[Neither of my brothers is coming.]]|vorm',
+  'Not only *she plays* the piano, but she also sings.|Na [[Not only]] vooraan: inversie. [[Not only does she play the piano…]]|zinsbouw',
+  'It\'s time we *go* home.|Na [[It\'s time we]] volgt de past simple: [[It\'s time we went home.]]|tijd',
+  'Every one of the answers *were* correct.|De kern is [[every one]] (enkelvoud): [[Every one of the answers was correct.]]|vorm',
+  'Hardly *I had* sat down when the phone rang.|Na [[Hardly]] vooraan: inversie. [[Hardly had I sat down…]]|zinsbouw',
+  'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] volgt de past simple: [[I\'d rather you didn\'t tell anyone.]]|tijd',
+  'The police *is* investigating the case.|[[Police]] is altijd meervoud: [[The police are investigating the case.]]|vorm',
+  'He suggested *to go* to the cinema.|Na [[suggest]] de -ing-vorm of een that-zin: [[He suggested going to the cinema.]]|vorm',
+  'Neither of the answers *are* correct.|Na [[neither of]] volgt in formeel Engels enkelvoud: [[Neither of the answers is correct.]]|vorm',
+  'She denied *to take* the money.|Na [[deny]] volgt de -ing-vorm: [[She denied taking the money.]]|vorm',
+  'It\'s time we *go* home.|Na [[It\'s time]] + onderwerp volgt de verleden tijd: [[It\'s time we went home.]]|vorm']);
 bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([[Hardly, Not only, Never]]), dan volgt inversie: [[Hardly + had + we + arrived]]. Vergelijkende constructie: [[The more…, the better…]]. [[Neither… nor…]] verbindt twee onderwerpen.',[
   'Hardly # had # we # arrived # when the storm began',
   'Not only # is # she # clever, # she is also kind',
   'The more # you # practise, # the better # you get',
   'It # is # high time # we left',
   'Neither # my brother # nor # my sister # likes # spiders',
-  'She # is used to # working # late']);
+  'She # is used to # working # late',
+  'Not only # did she # win the race, # but she # also # broke the record',
+  'Hardly # had I # arrived # when # it started # to rain',
+  'Never # have I # seen # such # a beautiful sunset',
+  'It\'s time # we # went # home',
+  'I\'d rather # you # didn\'t # tell # anyone',
+  'The number of # cars # in the city # has increased',
+  'Only then # did he # realise # his mistake',
+  'Rarely # do we # see # snow # in April',
+  'No sooner # had she # left # than # the phone rang']);
 
 // ---------- niveau 12 (eind vwo, C1) ----------
 tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een voorwaardelijke zin: [[Had I known…]] (= [[If I had known]]). Na [[Little]] of [[Under no circumstances]] vooraan: inversie met een hulpwerkwoord. [[Be used to]] + -ing. Een deelwoordzin: [[Having finished…]]',[
@@ -166,11 +223,29 @@ tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een
   'I would sooner you *have* asked me first.|Na [[I would sooner you]] (over het verleden): [[had asked]].|tijd',
   'Under no circumstances *you should* open this door.|Na [[Under no circumstances]]: inversie. [[Under no circumstances should you open this door.]]|zinsbouw',
   'She is used to *work* late.|Na [[be used to]] de -ing-vorm: [[She is used to working late.]]|vorm',
-  'Having *finish* the report, he went home.|Deelwoordzin: [[Having finished the report, he went home.]]|vorm']);
+  'Having *finish* the report, he went home.|Deelwoordzin: [[Having finished the report, he went home.]]|vorm',
+  'Were the government *to raises* taxes, many people would protest.|Na [[Were … to]] het hele werkwoord: [[Were the government to raise taxes…]]|vorm',
+  'Should you *needed* any help, please contact us.|Na [[Should you]] het hele werkwoord: [[Should you need any help…]]|vorm',
+  'Not until the next morning she *realised* what had happened.|Na [[Not until …]] vooraan: inversie. [[Not until the next morning did she realise…]]|zinsbouw',
+  'Having *spend* years abroad, she spoke four languages.|Deelwoordzin: [[Having spent years abroad…]]|vorm',
+  'It is essential that every student *attends* the meeting.|Na [[It is essential that]] de aanvoegende wijs zonder -s: [[that every student attend the meeting.]]|vorm',
+  'Seldom *we have* seen such dedication.|Na [[Seldom]] vooraan: inversie. [[Seldom have we seen…]]|zinsbouw',
+  'The report, *who* was published yesterday, caused a stir.|Bij een ding: [[which]]. [[The report, which was published yesterday…]]|vorm',
+  'On no account *you should* leave the building.|Na [[On no account]]: inversie. [[On no account should you leave the building.]]|zinsbouw',
+  'She insisted that he *apologises* immediately.|Na [[insist that]] de aanvoegende wijs: [[that he apologise immediately.]]|vorm']);
 bouwEN(12,'Bouw de zin','Formele inversie: [[Had I known…]], [[Were the government to…]], [[Little did he know…]], [[Not until…did we…]], [[Only then did she…]]. Het hulpwerkwoord staat dan vóór het onderwerp.',[
   'Had I # known # about the delay, # I would have # taken # the train',
   'Little # did # he # know # what was waiting for him',
   'Under no circumstances # should # you # open # this door',
   'Were # the government # to raise taxes, # many people # would protest',
   'Not until # the next morning # did # we # realise # our mistake',
-  'Only then # did # she # understand # the problem']);
+  'Only then # did # she # understand # the problem',
+  'Had I # known # the truth, # I would # have acted # differently',
+  'Were # the plan # to fail, # we would # need # a backup',
+  'Little # did they # know # what # lay ahead',
+  'Should # you # require # further information, # please contact us',
+  'On no account # should # visitors # feed # the animals',
+  'Not until # later # did I # understand # her decision',
+  'Seldom # has # a book # caused # such controversy',
+  'Having # completed # the survey, # the students # analysed # the data',
+  'So # tired # was she # that # she fell asleep # immediately']);

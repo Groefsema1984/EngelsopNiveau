@@ -37,7 +37,7 @@ WT_THEMAS.push(
  'notwithstanding|ondanks|~ the rain, the match went on.','by contrast|daarentegen|~, the second film was dull.','on the contrary|integendeel|It wasn\'t boring; ~, it was great.','in conclusion|tot slot|~, I believe we should act now.']},
 {id:'c1ww',niv:12,band:'C1',naam:'C1 academische woorden',w:[
  'advocate|pleiten voor|Many experts ~ a sugar tax.','alleviate|verlichten|The medicine will ~ the pain.','ambivalent|tweeslachtig, ambivalent|I feel ~ about the plan.','arbitrary|willekeurig|The decision seemed ~.',
- 'coherent|samenhangend|Write a ~ argument.','comprehensive|uitgebreid, volledig|We need a ~ review.','concede|toegeven|She had to ~ defeat.','contemplate|overwegen, beschouwen|He ~s leaving his job.',
+ 'coherent|logisch opgebouwd, consistent|Write a ~ argument.','comprehensive|uitgebreid, volledig|We need a ~ review.','concede|toegeven|She had to ~ defeat.','contemplate|overwegen, beschouwen|He ~s leaving his job.',
  'detrimental|schadelijk|Stress is ~ to health.','diminish|verminderen|The noise began to ~.','discrepancy|tegenstrijdigheid, verschil|There is a ~ between the two reports.','eloquent|welsprekend|She gave an ~ speech.',
  'empirical|empirisch|There is little ~ evidence.','exacerbate|verergeren|The drought will ~ the problem.','feasible|haalbaar|Is the plan ~?','implicit|impliciet|There was an ~ threat in his words.',
  'inherent|inherent, wezenlijk|There are risks ~ in every sport.','meticulous|zeer nauwgezet|She is ~ in her work.','mitigate|verzachten, beperken|Trees can ~ the heat in cities.','notion|begrip, idee|The ~ of free will is complex.',
