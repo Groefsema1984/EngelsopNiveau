@@ -40,6 +40,7 @@ BETEKENT_HEEFT | was built | Lijdende vorm: onderwerp + be + voltooid deelwoord:
 BETEKENT_HEEFT | wordt past | Present perfect wordt past perfect.
 BE_PART_AGREEMENT_2 | eat | Have you ever eat sushi?
 COMMA_COMPOUND_SENTENCE_2 |  So | Alinea 4 begint met So what can you do? Er volgen oplossingen.
+COMMA_COMPOUND_SENTENCE_2 |  So | Alinea 4 begint met So what can you do? Er volgen tips.
 COMMA_COMPOUND_SENTENCE_2 |  and | 2The good news first: the game looks fantastic. The planets are colourful and the music is exciting. The missions are varied, too: one moment you are racing thr
 COMMA_COMPOUND_SENTENCE_2 |  and | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
 COMMA_COMPOUND_SENTENCE_2 |  and | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
@@ -289,6 +290,7 @@ SINCE_FOR | since | 2I have worked in a shop since two years.
 SINGULAR_AGREEMENT_SENT_START | are | My cat are black.
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Across | 2Across the room sat another candidate, a young man in a suit that was slightly too big for him. He was mouthing something to himself, and every few seconds he 
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Critics | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
+SPACE_BETWEEN_NUMBER_AND_WORD | 2Scientists | 2Scientists expect this trend to continue. One large study from 2016 predicted that by 2050 about half of the world's population could be short-sighted. In some
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Supporters | 2Supporters of return argue that the objects were stolen during a violent military raid, and that keeping them is a continuation of colonial injustice. They als
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Supporters | 2Supporters of the ban say pupils concentrate better in class and talk more with each other during break. "Before the ban, everybody was looking at a screen at 
 SPACE_BETWEEN_NUMBER_AND_WORD | 2This | 2This phenomenon, now widely known as overtourism, is hardly new, but it has intensified dramatically. Cheap flights, short-term rental platforms and social med
