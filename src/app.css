@@ -601,3 +601,16 @@ body.leessteun .ltv,body.leessteun .ltvragen .optie{letter-spacing:.05em;word-sp
 .exwoorden{margin:14px auto;max-width:460px;background:#fff8ee}
 body.leessteun .extekst,body.leessteun .extekst p,body.leessteun .ltvragen .ltvraag p{letter-spacing:.05em;word-spacing:.18em;line-height:1.9}
 body.leessteun .extekst{font-size:1.06em}
+/* examentaal-pakket: wel/niet, citeren, examentaal-lijst */
+.exwnlijst{display:grid;gap:6px;margin:6px 0}
+.exwn{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--zacht,#f4f5fb)}
+.exwn.goed{background:#e8f6ec}.exwn.fout{background:#fbeceb}
+.exwn-k{display:flex;gap:6px}.exwn-k .optie{padding:6px 12px;min-height:0}
+.exwn-fb{grid-column:1/-1;color:#7a2a22}
+.exciteer{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.exciteer input{flex:1;min-width:180px;padding:10px;border-radius:10px;border:2px solid #d6d9e8;font:inherit}
+.ettabel{width:100%;border-collapse:collapse;font-size:.95em}.ettabel td,.ettabel th{padding:6px 8px;border-bottom:1px solid #eceef5;text-align:left;vertical-align:top}
+.etfrag{margin:10px 0;padding:10px 14px;border-left:4px solid var(--knop);background:#f7f7fc;font-style:italic}
+body.leessteun .exwn,body.leessteun .etfrag,body.leessteun .ettabel{letter-spacing:.05em;word-spacing:.18em;line-height:1.85}
+.exwn-k .optie.kies{border-color:var(--knop);background:#efeafd}
+.exwn-k .optie.goed{border-color:#1f9d6b;background:#e8f6ef;font-weight:700}
+.exwn-k .optie.fout{border-color:#c0392b;background:#fbeceb;font-weight:700}

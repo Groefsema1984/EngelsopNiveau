@@ -121,6 +121,7 @@ MORFOLOGIK_RULE_EN_GB | st | When in eternal lines to time thou grow'st:
 MORFOLOGIK_RULE_EN_GB | voluntourism | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
 MORFOLOGIK_RULE_EN_GB | voluntourism | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
 MORFOLOGIK_RULE_NL_NL | Als-zinnen | Als-zinnen (first en second conditional)
+MORFOLOGIK_RULE_NL_NL | Artemis-akkoorden | China en Rusland hebben de Artemis-akkoorden ondertekend.
 MORFOLOGIK_RULE_NL_NL | Cambridge-toetsen | De toetsen zijn in de stijl van Cito en Cambridge gemaakt door Op Niveau. Het zijn geen officiële Cito- of Cambridge-toetsen. Wij rekenen met 70% goed als indic
 MORFOLOGIK_RULE_NL_NL | Cambridge-uitslag | Een indicatie: wij rekenen met 70% goed voor het ERK-niveau. Het is geen officiële Cito- of Cambridge-uitslag.
 MORFOLOGIK_RULE_NL_NL | Colr | Colr is geen Engels woord.
@@ -128,6 +129,9 @@ MORFOLOGIK_RULE_NL_NL | Contact© | Engels op NiveauEén adaptieve leerlijn Enge
 MORFOLOGIK_RULE_NL_NL | Coulor | Coulor is in geen enkel land goed gespeld.
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | 3 Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
+MORFOLOGIK_RULE_NL_NL | Examentaal | Examentaal 3 van de 3 goed
+MORFOLOGIK_RULE_NL_NL | Examentaal | Examentaal · 3 van 3
+MORFOLOGIK_RULE_NL_NL | Examentaal | Examentaal: wat doet de schrijver?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Kijk-zeg-dek | Kijk-zeg-dek af-schrijf-controleer. Laat lastige woorden in een eigen woordenlijstje verzamelen en wekelijks herhalen in de flits.
@@ -155,7 +159,9 @@ MORFOLOGIK_RULE_NL_NL | childs | Kies uit: childes · children · childs
 MORFOLOGIK_RULE_NL_NL | color | In deze app leer je Brits-Engels, maar Amerikaans-Engels is ook goed. Sommige woorden verschillen: flat / apartment, biscuit / cookie, holiday / vacation, footb
 MORFOLOGIK_RULE_NL_NL | deelwoordzin | Inversie in een voorwaardelijke zin: Had I known… (= If I had known). Na Little of Under no circumstances vooraan: inversie met een hulpwerkwoord. Be used to + 
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
+MORFOLOGIK_RULE_NL_NL | downcycling | Alinea 4 noemt een probleem: downcycling.
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Twaalf niveaus, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo (ERK pre-A1 tot C1). In groep 3 en 4 luistert en spreekt uw kind alleen. In gro
+MORFOLOGIK_RULE_NL_NL | examentaal | Sterk: je kent de examentaal.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | gh | Het is eight. e-i-g-h-t: de gh hoor je niet.
 MORFOLOGIK_RULE_NL_NL | gl | Examentraining mavo (gl/tl)
@@ -167,6 +173,7 @@ MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het in
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | jamonderzoek | Het jamonderzoek wordt herkenbaar gemaakt met voorbeelden.
+MORFOLOGIK_RULE_NL_NL | jamonderzoek | In welke alinea wordt de conclusie van het jamonderzoek in twijfel getrokken?
 MORFOLOGIK_RULE_NL_NL | jamonderzoek | Waarom noemt de schrijver het jamonderzoek elegant (alinea 6)?
 MORFOLOGIK_RULE_NL_NL | kijken-zeggen-afdekken-schrijven-controleren | Laat lastige woorden kijken-zeggen-afdekken-schrijven-controleren.
 MORFOLOGIK_RULE_NL_NL | koorlezen | Tip: oefen de vaste zinnetjes klassikaal hardop (koorlezen) en daarna in tweetallen.
@@ -253,6 +260,7 @@ NOT_SURE_IT_WORKS | sure I | I see where you're coming from, but I'm not sure I 
 NOT_SURE_IT_WORKS | sure I | Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that ca
 OBJECTIVE_CASE | over I | Die vertelt over he en she, niet over I.
 OM | om | Rooms zijn hier kamers om te slapen. Daarom staat erachter: find a place to stay.
+OM | om | twee dingen naast elkaar zetten om overeenkomsten of verschillen te laten zien
 PASSWORD | password | password is een ander woord. scherm = screen.
 PASSWORD | password | password past hier niet. Het goede woord betekent: scherm.
 PERFECT_TENSE_SINCE | live | I live here since 2015.

@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1d16a90966';
+const BOUW = 'cb59426694';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -5347,6 +5347,94 @@ WT_THEMAS.push(
  "included|inbegrepen|Breakfast is ~.","light sleeper|lichte slaper|A ~ wakes up easily.","earplugs|oordopjes|Bring ~ if you want to sleep.","school trip|schoolreis|We stayed there during our ~.","bacon|spek|You pay extra for eggs and ~.","city centre|stadscentrum|The ~ is a ten-minute walk away.","pay extra|bijbetalen|You have to ~ for eggs.","bunk|kooi (bed)|I slept in the top ~."]}
 );
 
+// ===== Examentaal-pakket (verbeterronde 2, akkoord Sander 11-12-2026) =====
+// 1. Extra signaalwoorden in het Engels (Woorden leren); de meeste staan al in b1verbind en b2signaal.
+// 2. EX_TAAL: functiewoorden en toonwoorden uit de Nederlandse antwoorden op het examen (nuanceren, illustreren, ironisch...), met fragmenten.
+//    near = woorden die te dicht bij elkaar liggen om als foute keuze naast elkaar te staan.
+// 3. EXVRAGEN: extra vraagsoorten zoals op het centraal examen (Examenblad), per examentekst (sleutel = titel).
+//    Ze staan apart van t.vragen, zodat de gewone leesoefeningen niet veranderen.
+//    ['gat'|'alinea'|<leessoort>, vraag, goed, 'fout§uitleg', ...]  meerkeuze (vraag met EN: ervoor = Engelse vraag, vwo)
+//    ['welniet', vraag, [[bewering, true/false, uitleg], ...]]
+//    ['citeer', vraag, [goede antwoorden], uitleg]
+WT_THEMAS.push(
+{id:"sig-examen",niv:10,band:"B1",naam:"Signaalwoorden voor het examen (extra)",w:["owing to|wegens, vanwege|The concert was cancelled ~ bad weather.",
+ "above all|vooral, bovenal|~, the job requires patience.","in short|kortom|~, the trip was a disaster.","apparently|blijkbaar|~, the shop has closed for good.","arguably|misschien wel, je zou kunnen zeggen|It is ~ the best film of the year.",
+ "undoubtedly|ongetwijfeld|This is ~ a difficult decision.","albeit|zij het, hoewel|It was a victory, ~ a small one.",
+ "thereby|daardoor, daarmee|She won the race, ~ setting a new record.","whereby|waarbij|They set up a system ~ pupils help each other.",
+ "in spite of|ondanks|They went out ~ the rain.","rather than|in plaats van, liever dan|I'd walk ~ take the bus."]}
+);
+
+const EX_TAAL={
+ functie:[
+  {w:'illustreren',u:'een voorbeeld geven bij wat de schrijver beweert',hint:'for instance, take, a good example is',f:['Take Japan, for instance, where trains are almost never late.','A good example is Utrecht, where more people cycle to work than drive.']},
+  {w:'opsommen',u:'een aantal dingen achter elkaar noemen',hint:'first, second, finally, also',f:['There are three problems: the cost, the noise and the lack of space.','First, it is cheaper. Second, it is faster. Finally, it is better for the environment.']},
+  {w:'nuanceren',u:'een bewering minder stellig maken door ook de andere kant te laten zien',hint:'this does not mean that, not always, in some cases',near:['relativeren','toegeven'],f:['This does not mean that all screen time is harmful; some games can even help children learn.','That is true in many cases, but certainly not in all of them.']},
+  {w:'relativeren',u:'iets minder ernstig of minder belangrijk laten lijken',hint:'after all, only, it is not the end of the world',near:['nuanceren','toegeven'],f:['Still, it was only a test, and you can take it again next month.','A rainy holiday is annoying, but it is hardly the end of the world.']},
+  {w:'toegeven',u:'een argument van de tegenpartij erkennen voordat je verdergaat met je eigen standpunt',hint:'admittedly, it is true that, granted',near:['nuanceren','relativeren'],f:['Admittedly, the new rules have some advantages. But they go much too far.','It is true that cars are convenient. Yet we cannot keep building more roads.']},
+  {w:'weerleggen',u:'laten zien dat een argument van een ander niet klopt',hint:'in fact, this claim does not hold, on the contrary',f:['Critics say solar panels are too expensive. In fact, they pay for themselves within eight years.','Some claim that young people do not read. The figures show the opposite.']},
+  {w:'concluderen',u:'een conclusie trekken uit wat eerder in de tekst staat',hint:'so, therefore, all in all',near:['samenvatten'],f:['All in all, the plan is clearly worth trying.','So the conclusion is clear: the experiment worked.']},
+  {w:'samenvatten',u:'de belangrijkste punten kort herhalen',hint:'in short, to sum up, in brief',near:['concluderen'],f:['In short, the study found three things: pupils slept longer, felt better and missed fewer lessons.','To sum up: the trip was cheap, the weather was good and the food was terrible.']},
+  {w:'een oorzaak noemen',u:'zeggen waardoor iets komt',hint:'because, due to, the reason is',f:['This is mainly due to the rising price of energy.','The reason is simple: people work longer hours than before.']},
+  {w:'een gevolg noemen',u:'zeggen wat er door iets gebeurt',hint:'as a result, consequently, so',near:['een probleem schetsen'],f:['As a result, many small shops have had to close.','Consequently, fewer children learn to swim before they turn ten.']},
+  {w:'vergelijken',u:'twee dingen naast elkaar zetten om overeenkomsten of verschillen te laten zien',hint:'unlike, just like, whereas',f:['Unlike cats, dogs need to be walked several times a day.','Just like in the 1920s, people are once again moving out of the big cities.']},
+  {w:'een probleem schetsen',u:'laten zien wat er mis is',hint:'every year, the problem is that',near:['waarschuwen'],f:['Every year, millions of tonnes of food are thrown away while people go hungry.','In many villages, the last shop and the last bus have already disappeared.']},
+  {w:'een oplossing voorstellen',u:'zeggen hoe iets beter kan',hint:'could, should, one way to',f:['Schools could simply start an hour later in the morning.','One way to solve this would be to make public transport free for teenagers.']},
+  {w:'waarschuwen',u:'wijzen op een gevaar dat eraan komt',hint:'if nothing changes, could, risk',near:['een probleem schetsen','een oplossing voorstellen'],f:['If nothing changes, many coral reefs could disappear within a few decades.','Parents should be careful: this app collects far more data than it needs.']}],
+ toon:[
+  {w:'ironisch',u:'het tegenovergestelde zeggen van wat je bedoelt, vaak om iets belachelijk te maken',near:['spottend'],f:['Oh great, another meeting that could have been an email.','What a brilliant idea: closing the library to save money on books.']},
+  {w:'bezorgd',u:'je zorgen maken over iets',near:['sceptisch'],f:['I fear that many children will not get the help they need this winter.','It worries me that so few young people know how to cook a simple meal.']},
+  {w:'optimistisch',u:'positief over hoe het verder gaat',near:['enthousiast'],f:['There is every reason to believe that things will soon get better.','I am confident that this generation will find solutions we cannot yet imagine.']},
+  {w:'neutraal',u:'zakelijk, zonder eigen mening',f:['The report was published on Monday and contains forty recommendations.','The museum is open from ten to five, and entrance is free for children.']},
+  {w:'enthousiast',u:'heel blij en vol energie over iets',near:['optimistisch'],f:['This is the best festival I have ever been to, and I can\'t wait for next year!','What an amazing book: I read it in one night!']},
+  {w:'sceptisch',u:'twijfelen of iets wel klopt of werkt',near:['bezorgd','verontwaardigd'],f:['Whether this new diet really works remains to be seen.','The company promises miracles, but I would like to see the evidence first.']},
+  {w:'verontwaardigd',u:'boos over iets wat je oneerlijk of schandalig vindt',near:['sceptisch','spottend'],f:['It is outrageous that patients have to wait two years for a simple operation.','How can anyone think it is acceptable to pay nurses so little?']},
+  {w:'spottend',u:'iemand of iets belachelijk maken',near:['ironisch','verontwaardigd'],f:['Our mayor, who has never taken a bus in his life, now tells us all to use public transport.','The so-called experts were, of course, completely wrong once again.']}]
+};
+
+const EXVRAGEN={
+ 'Working less, achieving more?':[
+  ['citeer','Welke zin in alinea 5 laat zien dat de bedrijven in de proef misschien geen eerlijk beeld geven? Citeer de eerste twee woorden van die zin.',['The companies'],'Die zin zegt dat de bedrijven zelf kozen om mee te doen. Daardoor waren het waarschijnlijk bedrijven waar een kortere week goed zou lukken.'],
+  ['welniet','Staan de volgende beweringen wel of niet in de tekst?',[['Na de proef gingen de meeste bedrijven door met een kortere week.',true,'Alinea 3: 56 van de 61 bedrijven gingen door.'],['Alle bedrijven maakten de kortere week blijvend.',false,'Alinea 3: maar 18 bedrijven maakten de verandering blijvend.'],['Werknemers meldden zich minder vaak ziek.',true,'Alinea 3: fewer sick days.'],['Ziekenhuizen en scholen deden ook mee aan de proef.',false,'Alinea 5 zegt juist dat het onduidelijk is hoe een ziekenhuis of school dit zou doen.']]]],
+ 'Old enough to vote?':[
+  ['alinea','In welke alinea staan argumenten van tegenstanders van stemmen vanaf zestien?','Alinea 4','Alinea 3§In alinea 3 staan argumenten van voorstanders (Supporters).','Alinea 5§Alinea 5 geeft onderzoeksresultaten uit Oostenrijk.','Alinea 2§Alinea 2 noemt landen die de leeftijd al verlaagden.'],
+  ['gat','Aan het begin van alinea 6 is een signaalwoord weggelaten: [[… have largely not come true. ___, none of this proves that sixteen is the right age.]] Welk woord past op de open plek?','Even so','Therefore§Therefore kondigt een gevolg aan. Wat volgt is juist een beperking van het voorgaande.','For example§Er volgt geen voorbeeld, maar een beperking.','Moreover§Moreover voegt iets toe in dezelfde richting. Wat volgt gaat juist tegen het voorgaande in.']],
+ 'The wolf is back':[
+  ['welniet','Staan de volgende beweringen wel of niet in de tekst?',[['In 2019 werden de eerste wolvenjongen in Nederland geboren.',true,'Alinea 1: in 2019 the first pups were born.'],['Boeren krijgen geen vergoeding als een wolf schapen doodt.',false,'Alinea 3: farmers can receive compensation.'],['Sinds 2025 mogen wolven overal vrij worden bejaagd.',false,'Alinea 5: This does not mean that wolves may now be hunted freely.'],['Deskundigen denken dat sommige wolven door mensen zijn gevoerd.',true,'Alinea 4: Experts suspect that some of these animals have been fed.']]],
+  ['citeer','In alinea 6 stelt de schrijver een vraag aan de lezer. Citeer de eerste twee woorden van die vraag.',['How much'],'De vraag is: How much wild nature is a densely populated country like the Netherlands willing to accept?']],
+ 'Recycling: a comforting story?':[
+  ['gat','Aan het begin van alinea 4 is een signaalwoord weggelaten: [[___, when plastic is recycled, it often becomes a product of lower quality.]] Welk woord past op de open plek?','Moreover','However§However kondigt een tegenstelling aan. Alinea 4 noemt juist nog een probleem, in dezelfde lijn als alinea 3.','For instance§Alinea 4 is geen voorbeeld bij alinea 3, maar een nieuw probleem.','As a result§Lagere kwaliteit is geen gevolg van het verbranden of uitvoeren van plastic uit alinea 3.'],
+  ['alinea','In welke alinea noemt de schrijver een maatregel die bijzonder goed werkt?','Alinea 5','Alinea 3§Alinea 3 geeft cijfers over hoe weinig plastic wordt gerecycled.','Alinea 4§Alinea 4 noemt een probleem: downcycling.','Alinea 2§Alinea 2 legt uit waarom plastic moeilijk te scheiden is.']],
+ 'The Interview':[
+  ['welniet','Staan de volgende beweringen wel of niet in het verhaal?',[['Priya was veel te vroeg voor het gesprek.',true,'Alinea 1: forty minutes early.'],['De jonge man had een goed antwoord op de vraag naar zijn grootste zwakte.',false,'Alinea 6 en 7: hij streepte alle antwoorden door, want ze klonken nep.'],['Priya en de jonge man solliciteren naar dezelfde baan.',true,'Alinea 10: there was only one job.'],['Priya wordt als eerste binnengeroepen.',false,'Alinea 9: de vrouw roept meneer Okafor, de jonge man.']]],
+  ['citeer','Met welke zin laat de schrijver zien dat Priya beseft dat ze elkaars concurrent zijn? Citeer de eerste twee woorden van die zin.',['Priya opened'],'In de laatste zin beseft Priya dat er maar één baan is. Ze kan hem dus niet echt succes wensen.']],
+ 'Too much of a good thing':[
+  ['alinea','In welke alinea wordt de conclusie van het jamonderzoek in twijfel getrokken?','Alinea 4','Alinea 2§Alinea 2 neemt de conclusie juist over en breidt die uit.','Alinea 3§Alinea 3 geeft voorbeelden die de conclusie lijken te steunen.','Alinea 6§Alinea 6 trekt een algemene les over wetenschap. De twijfel zelf staat eerder.'],
+  ['gat','Aan het begin van alinea 4 is een woord weggelaten: [[___ science, unlike popular wisdom, does not stand still.]] Welk woord past op de open plek?','Yet','Therefore§Therefore kondigt een gevolg aan. Alinea 4 gaat juist in tegen alinea 2 en 3.','Similarly§Similarly kondigt iets vergelijkbaars aan. Alinea 4 brengt juist een tegenstelling.','In addition§In addition voegt iets toe in dezelfde richting. Alinea 4 gaat juist de andere kant op.'],
+  ['verbanden','EN:What is the main purpose of paragraph 5?','To explain when choice overload happens.','To prove that choice overload is a myth.§Alinea 5 begint juist met: This does not mean that choice overload is a myth.','To describe the original jam experiment.§Dat gebeurt in alinea 1.','To advise shops to sell fewer products.§De schrijver geeft hier geen advies aan winkels.']],
+ 'Who owns the Moon?':[
+  ['citeer','In alinea 3 maken voorstanders van mijnbouw op de maan een vergelijking. Citeer de eerste twee woorden van de zin met die vergelijking.',['Their argument','a fisherman'],'De zin is: Their argument is straightforward: a fisherman does not own the ocean, but he does own the fish he catches.'],
+  ['welniet','Staan de volgende beweringen wel of niet in de tekst?',[['Het Ruimteverdrag verbiedt landen om de maan als hun grondgebied te claimen.',true,'Alinea 1: No nation could claim the Moon.'],['China en Rusland hebben de Artemis-akkoorden ondertekend.',false,'Alinea 5: China and Russia have not signed.'],['Volgens critici vullen de grondstoffen op de maan zichzelf weer aan.',false,'Alinea 4: lunar resources do not replenish themselves.'],['Luxemburg heeft een wet zoals die van de Verenigde Staten.',true,'Alinea 3: Luxembourg has followed with a similar law.']]],
+  ['kritisch','EN:What is the writer\'s attitude in the final paragraph?','Doubtful, but not without some hope.','Completely optimistic about new agreements.§De schrijver zegt: History offers few reasons for optimism.','Indifferent to what happens to the Moon.§De schrijver noemt de vraag juist dringend (pressing).','Convinced that the Moon will stay untouched.§De schrijver noemt dat juist naïef.']],
+ 'When a language dies':[
+  ['gat','In alinea 5 is een woord weggelaten: [[There are, ___, grounds for cautious hope.]] Welk woord past op de open plek?','however','therefore§Therefore kondigt een gevolg aan. Hoop is geen gevolg van de onderdrukking in alinea 4.','for example§Er volgt eerst geen voorbeeld, maar een omslag naar iets positiefs.','moreover§Moreover voegt iets toe in dezelfde richting. Alinea 5 brengt juist een positieve kant na de negatieve alinea\'s.'],
+  ['alinea','In welke alinea staat een argument tegen het behouden van kleine talen?','Alinea 2','Alinea 3§Alinea 3 geeft argumenten van taalkundigen vóór behoud.','Alinea 4§Alinea 4 laat zien dat taalverlies vaak niet vrijwillig is.','Alinea 6§Alinea 6 is de conclusie.'],
+  ['afleiden','EN:Why does the writer mention Hebrew in paragraph 5?','As an example of a successful revival.','To show that religious languages never die.§Het gaat om herleving als taal van elke dag, niet om religie.','As an example of a language that has died out.§Hebreeuws heeft juist miljoenen moedertaalsprekers.','To prove that every language can be saved.§Alinea 6 zegt juist dat herleving een taal zelden de oude kracht teruggeeft.']],
+ 'Ozymandias (Percy Bysshe Shelley, 1818)':[
+  ['fictie','EN:What is ironic about the words on the pedestal?','He boasts about his works, yet nothing of them remains.','The king is modest about what he has achieved.§Hij schept juist op: King of Kings, Look on my Works.','The sculptor wrote the words to praise the king.§Het gedicht zegt dat de beeldhouwer de koning juist doorzag (mocked).','The traveller does not believe the words are real.§De reiziger beschrijft wat hij zag. Hij twijfelt niet aan de woorden.']],
+ 'The cult of productivity':[
+  ['citeer','In alinea 2 kondigt de schrijver het nadeel van al dat productief zijn aan. Citeer de eerste twee woorden van die zin.',['Yet the'],'De zin is: Yet the relentless pursuit of productivity carries a hidden cost. Yet laat de omslag zien.'],
+  ['welniet','Staan de volgende beweringen wel of niet in de tekst?',[['Volgens de schrijver zijn alle gewoontes van productiviteitsgoeroes slecht.',false,'Alinea 5: many of the habits are genuinely beneficial.'],['Een econoom voorspelde ooit een werkweek van ongeveer vijftien uur.',true,'Alinea 3: around fifteen hours a week.'],['Op sociale media laten mensen vaker hun drukke ochtenden zien dan hun luie middagen.',true,'Alinea 4: Few of them post about the afternoons they spent staring out of the window.'],['De schrijver vindt dat je rust moet verdienen met hard werken.',false,'Alinea 6: niet als beloning voor hard werk, maar als iets wat op zichzelf waardevol is.']]],
+  ['hoofdzaak','EN:What does the writer suggest in the final paragraph?','That doing nothing can be valuable for its own sake.','That rest makes us more productive the next day.§Er staat juist: nor as a strategy for being more productive tomorrow.','That we should read fewer books.§Het voorbeeld is juist een boek lezen voor je plezier.','That step counters are bad for your health.§De wandeling zonder stappenteller is een voorbeeld van nietsdoen, geen gezondheidsadvies.']]
+};
+
+// Voor de taalcheck (tools/taalcheck): deze teksten lopen niet via de leerdoelen. Engelse vragen (EN:) en citaten slaan we over.
+var TAALCHECK_EXTRA=(typeof TAALCHECK_EXTRA!=='undefined'?TAALCHECK_EXTRA:[]).concat(
+  EX_TAAL.functie.concat(EX_TAAL.toon).flatMap(x=>[x.u]),
+  Object.values(EXVRAGEN).flat().flatMap(q=>{ if(/^EN:/.test(q[1])) return q.slice(3).map(x=>x.split('§')[1]||'');
+    if(q[0]==='welniet') return [q[1]].concat(q[2].flatMap(x=>[x[0],x[2]]));
+    if(q[0]==='citeer') return [q[1],q[3]];
+    return [q[1]].concat(q.slice(2).map(x=>x.split('§')[1]||'')) }).filter(Boolean));
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
@@ -8328,17 +8416,26 @@ SCHERMEN.schrijfOpdracht=function(){
 // Het is oefenen, geen cijfer: de uitslag is een percentage met tips per soort vraag.
 // Literatuur: tijdlijn, beroemde openingszinnen (src/inhoud/g1-literatuur.js) en het leesdossier.
 // Leesdossier: titels en reflecties blijven alleen op dit apparaat (localStorage), in de voortgang staat alleen het aantal boeken.
-const EX_SOORT={letterlijk:'Informatie zoeken',afleiden:'Betekenis uit de context',hoofdzaak:'Hoofdgedachte en onderwerp',verbanden:'Verbanden en functie van alinea\'s',kritisch:'Bedoeling en mening van de schrijver',fictie:'Literaire tekst'};
+const EX_SOORT={letterlijk:'Informatie zoeken',afleiden:'Betekenis uit de context',hoofdzaak:'Hoofdgedachte en onderwerp',verbanden:'Verbanden en functie van alinea\'s',kritisch:'Bedoeling en mening van de schrijver',fictie:'Literaire tekst',gat:'Open plek: welk woord past?',alinea:'Alinea aanwijzen',welniet:'Wel of niet in de tekst',citeer:'Citeren: de eerste twee woorden'};
 const EX_TIP={letterlijk:'Zoek eerst het kernwoord uit de vraag op in de tekst en lees dan de zinnen eromheen precies.',
  afleiden:'Lees de zin vóór en na het woord of de zin uit de vraag. Kies wat je met de tekst kunt bewijzen, niet wat je zelf denkt.',
  hoofdzaak:'Lees de titel, de eerste en de laatste alinea. Een antwoord dat alleen bij één alinea past, is een detail.',
  verbanden:'Let op signaalwoorden (however, moreover, therefore, yet) aan het begin van een alinea. Vraag je af: wat doet deze alinea ten opzichte van de vorige?',
  kritisch:'Let op woorden die een mening laten zien (should, I believe, unfortunately). Kijk of de schrijver ook een tegenargument noemt.',
- fictie:'Let op wat personages doen en zeggen, niet alleen op wat de verteller zegt. Vraag je af: waarom eindigt het verhaal zo?'};
+ fictie:'Let op wat personages doen en zeggen, niet alleen op wat de verteller zegt. Vraag je af: waarom eindigt het verhaal zo?',
+ gat:'Lees de zin ervoor en erna. Vraag je af: gaat de tekst dezelfde kant op (moreover), de andere kant op (however, yet) of volgt er een gevolg (therefore)?',
+ alinea:'Lees per alinea alleen de eerste en de laatste zin. Daar staat meestal waar de alinea over gaat.',
+ welniet:'Zoek bij elke bewering de plek in de tekst. Staat het er niet precies zo, of zegt de tekst het tegendeel? Dan is het niet.',
+ citeer:'Zoek eerst de goede zin en schrijf dan precies de eerste twee woorden over, zoals ze in de tekst staan.'};
 const EX_NIVEAUS=[{niv:9,naam:'vmbo-basis en vmbo-kader',ref:'A2'},{niv:10,naam:'vmbo-gt/mavo en havo 3',ref:'B1'},{niv:11,naam:'havo 4-5',ref:'B2'},{niv:12,naam:'vwo 5-6',ref:'C1'}];
 const exTeksten=niv=>(typeof TEKSTEN_EN!=='undefined'?TEKSTEN_EN:[]).filter(t=>t.examen&&t.niv===niv);
 const exStaat=()=>{ if(!S.examtr||typeof S.examtr!=='object') S.examtr={}; return S.examtr };
-function exVraag(q){ const [s,vraag,goed,...fout]=q; return {s,vraag,opts:[{t:goed,goed:true,fb:''}].concat(fout.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const [t,fb]=x.split('§'); return {t,goed:false,fb:fb||''} }))} }
+function exVraag(q){
+  if(q[0]==='welniet') return {s:'welniet',vraag:q[1],items:q[2].map(x=>({t:x[0],wel:!!x[1],fb:x[2]||''}))};
+  if(q[0]==='citeer') return {s:'citeer',vraag:q[1],antw:q[2],fb:q[3]||''};
+  const [s0,vraag0,...rest]=q, en=/^EN:/.test(vraag0); q=[s0,vraag0.replace(/^EN:/,''),...rest];
+  const v=exVraagMK(q); v.en=en; return v }
+function exVraagMK(q){ const [s,vraag,goed,...fout]=q; return {s,vraag,opts:[{t:goed,goed:true,fb:''}].concat(fout.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const [t,fb]=x.split('§'); return {t,goed:false,fb:fb||''} }))} }
 function exVoorNiveau(){ const n=S&&S.niv||10; return n<=9?9:n===10?10:n===11?11:12 }
 
 // ----- overzicht -----
@@ -8360,7 +8457,7 @@ SCHERMEN.examen=function(){
     <li>Op het examen heb je ongeveer 3 minuten per vraag. Blijf niet te lang bij één vraag.</li></ol></div>
    <div class="kaart"><h3 class="kaartkop">🔊 Voorlezen</h3><p class="klein">Bij elke examentekst kun je de hele tekst, één alinea of één vraag laten voorlezen. Heb je dyslexie? Vraag op school of je op het echte examen voorleessoftware mag gebruiken. Oefen er dan nu al mee, dan ben je eraan gewend.</p></div>
    ${EX_NIVEAUS.filter(e=>e.niv>=Math.min(eigen,10)).map(blok).join('')}
-   <div class="voet" style="justify-content:flex-start;margin-top:14px"><button class="knop zacht" onclick="go('literatuur')">Literatuur en leesdossier</button></div></div>`;
+   <div class="voet" style="justify-content:flex-start;margin-top:14px"><button class="knop" onclick="go('exTaal')">Examentaal: wat doet de schrijver?</button><button class="knop zacht" onclick="go('literatuur')">Literatuur en leesdossier</button></div></div>`;
 };
 
 // ----- oefenen en oefenexamen -----
@@ -8369,10 +8466,24 @@ function exStart(niv,modus,tid){
   let tt=exTeksten(niv); if(!tt.length) return;
   if(tid) tt=tt.filter(t=>t.id===tid); else { const nf=shuffle(tt.filter(t=>!t.fictie)), f=shuffle(tt.filter(t=>t.fictie)); tt=f.length?nf.slice(0,2).concat(f.slice(0,1)):nf.slice(0,3) }
   EX={niv,modus,teksten:tt,ti:0,antw:{},klaar:{},start:Date.now(),minuten:Math.round(tt.reduce((n,t)=>n+t.vragen.length,0)*3)};
-  EX.vragen=tt.map(t=>t.vragen.map(q=>{ const v=exVraag(q); v.volg=shuffle(v.opts.map((o,i)=>i)); return v }));
+  EX.vragen=tt.map(t=>t.vragen.concat(typeof EXVRAGEN!=='undefined'&&EXVRAGEN[t.titel]||[]).map(q=>{ const v=exVraag(q); if(v.opts) v.volg=v.s==='alinea'?v.opts.map((o,i)=>i).sort((x,y)=>v.opts[x].t.localeCompare(v.opts[y].t,'nl',{numeric:true})):shuffle(v.opts.map((o,i)=>i)); return v }));
   go('exTekst');
 }
 const exSl=(ti,qi)=>ti+'-'+qi;
+const exNorm=t=>String(t||'').toLowerCase().replace(/[‘’`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).slice(0,2).join(' ');
+function exGoed(v,a){ if(a==null) return false; if(v.items) return v.items.every((it,i)=>a[i]===it.wel); if(v.antw) return v.antw.some(x=>exNorm(x)===exNorm(a)); return !!(v.opts[a]&&v.opts[a].goed) }
+function exBeantwoord(v,a){ if(a==null) return false; if(v.items) return v.items.every((it,i)=>a[i]!=null); if(v.antw) return String(a).trim().length>0; return true }
+function exWN(ti,qi,i,wel){
+  if(!EX) return; const k=exSl(ti,qi), v=EX.vragen[ti][qi]; if(EX.modus==='oefen'&&EX.klaar[k]) return;
+  const a=(EX.antw[k]||v.items.map(()=>null)).slice(); a[i]=wel; EX.antw[k]=a;
+  if(EX.modus==='oefen'&&exBeantwoord(v,a)) EX.klaar[k]=true;
+  const el=document.getElementById('exq-'+k); if(el) el.outerHTML=exVraagHtml(ti,qi);
+}
+function exCiteer(ti,qi){
+  if(!EX) return; const k=exSl(ti,qi), inp=document.getElementById('exc-'+k); if(!inp||(EX.modus==='oefen'&&EX.klaar[k])) return;
+  const t=inp.value.trim(); if(!t){ inp.focus(); return } EX.antw[k]=t; if(EX.modus==='oefen') EX.klaar[k]=true;
+  const el=document.getElementById('exq-'+k); if(el) el.outerHTML=exVraagHtml(ti,qi);
+}
 function exKies(ti,qi,i){
   if(!EX) return; const k=exSl(ti,qi); if(EX.modus==='oefen'&&EX.klaar[k]) return;
   EX.antw[k]=i; if(EX.modus==='oefen') EX.klaar[k]=true;
@@ -8393,22 +8504,38 @@ function exLees(id){
 }
 function exVraagHtml(ti,qi){
   const v=EX.vragen[ti][qi], k=exSl(ti,qi), a=EX.antw[k], na=EX.modus==='oefen'&&EX.klaar[k]||EX.na;
-  const gekozen=a!=null?v.opts[a]:null;
-  return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><button type="button" class="exlees nietvoorlezen" aria-label="Lees deze vraag voor" onclick="exLees('exq-${k}')">🔊</button><p>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
-   <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${'ABCD'[pos]}</span><span>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
+  if(v.items||v.antw) return exVraagHtml2(ti,qi,v,k,a,na);
+  const gekozen=a!=null?v.opts[a]:null, en=v.en?' lang="en"':'';
+  return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><button type="button" class="exlees nietvoorlezen" aria-label="Lees deze vraag voor" onclick="exLees('exq-${k}')">🔊</button><p${en}>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
+   <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${'ABCD'[pos]}</span><span${en}>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
    ${na&&gekozen?`<div class="fb ${gekozen.goed?'goed':'fout'}">${gekozen.goed?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gekozen.fb)} Het goede antwoord: <b>${esc(v.opts[0].t.replace(/[.?!]$/,''))}</b>.`} <small>${esc(EX_SOORT[v.s]||'')}</small></div>`:''}</li>`;
 }
+const exMd=t=>esc(t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>');
+function exVraagHtml2(ti,qi,v,k,a,na){
+  const kop=`<button type="button" class="exlees nietvoorlezen" aria-label="Lees deze vraag voor" onclick="exLees('exq-${k}')">🔊</button><p>${exMd(v.vraag)}</p>`;
+  const g=exGoed(v,a), klaar=na&&exBeantwoord(v,a);
+  if(v.items){
+    const rij=(it,i)=>{ const x=a?a[i]:null, ok=x===it.wel; return `<div class="exwn${klaar?(ok?' goed':' fout'):''}"><span class="exwn-t">${exMd(it.t)}</span><span class="exwn-k nietvoorlezen">${[[true,'wel'],[false,'niet']].map(([w,l])=>`<button type="button" class="optie klein${x===w?(klaar?(ok?' goed':' fout'):' kies'):(klaar&&it.wel===w?' goed':'')}" ${na?'disabled':''} onclick="exWN(${ti},${qi},${i},${w})">${l}</button>`).join('')}</span>${klaar&&!ok?`<small class="exwn-fb">Dit staat ${it.wel?'wel':'niet'} in de tekst. ${exMd(it.fb)}</small>`:''}</div>` };
+    return `<li class="ltvraag${klaar?(g?' goed':' fout'):''}" id="exq-${k}">${kop}<div class="exwnlijst">${v.items.map(rij).join('')}</div>
+     ${klaar?`<div class="fb ${g?'goed':'fout'}">${g?'<b>Goed.</b> Alle beweringen goed.':`<b>Niet goed.</b> ${v.items.filter((it,i)=>a[i]!==it.wel).length} van de ${v.items.length} beweringen fout. Op het examen moet alles goed zijn voor het punt.`} <small>${esc(EX_SOORT.welniet)}</small></div>`:''}</li>`;
+  }
+  return `<li class="ltvraag${klaar?(g?' goed':' fout'):''}" id="exq-${k}">${kop}
+   <div class="exciteer nietvoorlezen"><input id="exc-${k}" lang="en" autocomplete="off" spellcheck="false" placeholder="eerste twee woorden" value="${esc(a||'')}" ${na?'disabled':''} onkeydown="if(event.key==='Enter')exCiteer(${ti},${qi})"><button type="button" class="knop zacht klein" ${na?'disabled':''} onclick="exCiteer(${ti},${qi})">${EX.modus==='oefen'?'Controleer':'Bewaar'}</button></div>
+   ${klaar?`<div class="fb ${g?'goed':'fout'}">${g?'<b>Goed.</b>':`<b>Niet goed.</b> Het goede antwoord: <b lang="en">${esc(v.antw[0])}</b>.`} ${exMd(v.fb)} <small>${esc(EX_SOORT.citeer)}</small></div>`:(EX.modus==='examen'&&a&&!na?'<p class="zacht klein">Bewaard.</p>':'')}</li>`;
+}
+function exInvoerBewaren(){ if(!EX) return; document.querySelectorAll('.exciteer input').forEach(inp=>{ const k=inp.id.slice(4), t=inp.value.trim(); if(t&&!inp.disabled) EX.antw[k]=t }) }
 function exVolgende(){
-  if(!EX) return; const ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>EX.antw[exSl(ti,qi)]==null).length;
+  exInvoerBewaren(); if(!EX) return; const ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>!exBeantwoord(v,EX.antw[exSl(ti,qi)])).length;
   if(open&&EX.modus==='examen'&&!confirm(`Je hebt nog ${open} vraag${open>1?'en':''} open. Toch verder?`)) return;
   try{ stopVoorlezen() }catch(e){} if(ti+1<EX.teksten.length){ EX.ti++; go('exTekst') } else exKlaar();
 }
 function exKlaar(){
+  exInvoerBewaren();
   const per={}; let goed=0,n=0;
-  EX.vragen.forEach((vv,ti)=>vv.forEach((v,qi)=>{ const a=EX.antw[exSl(ti,qi)], g=a!=null&&v.opts[a].goed; n++; if(g) goed++; per[v.s]=per[v.s]||[0,0]; per[v.s][1]++; if(g) per[v.s][0]++ }));
+  EX.vragen.forEach((vv,ti)=>vv.forEach((v,qi)=>{ const a=EX.antw[exSl(ti,qi)], g=exGoed(v,a); n++; if(g) goed++; per[v.s]=per[v.s]||[0,0]; per[v.s][1]++; if(g) per[v.s][0]++ }));
   EX.uitslag={goed,n,totaal:Math.round(100*goed/Math.max(1,n)),per}; EX.na=true;
   try{ const st=exStaat(), sl=(id,b)=>{ const o=st[id]; st[id]={u:Date.now(),b:Math.max(b,o&&o.b||0)} };
-    EX.teksten.forEach((t,ti)=>{ const g=EX.vragen[ti].filter((v,qi)=>{ const a=EX.antw[exSl(ti,qi)]; return a!=null&&v.opts[a].goed }).length; sl(t.id,Math.round(100*g/EX.vragen[ti].length)) });
+    EX.teksten.forEach((t,ti)=>{ const g=EX.vragen[ti].filter((v,qi)=>{ return exGoed(v,EX.antw[exSl(ti,qi)]) }).length; sl(t.id,Math.round(100*g/EX.vragen[ti].length)) });
     if(EX.modus==='examen') sl('examen'+EX.niv,EX.uitslag.totaal);
     // examenwoorden: per tekst tot 10 woorden klaarzetten in Woorden leren (bij een oefenexamen samen hooguit 20)
     EX.woorden=[]; if(typeof wtExKlaarzetten==='function') EX.teksten.forEach(t=>{ const n=Math.min(10,20-EX.woorden.length); if(n>0) EX.woorden=EX.woorden.concat(wtExKlaarzetten(t.titel,n)) });
@@ -8418,7 +8545,7 @@ function exKlaar(){
 function exStoppen(){ try{ stopVoorlezen() }catch(e){} EX=null; go('examen') }
 SCHERMEN.exTekst=function(){
   if(!EX) return SCHERMEN.examen();
-  const t=EX.teksten[EX.ti], ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>EX.antw[exSl(ti,qi)]==null).length;
+  const t=EX.teksten[EX.ti], ti=EX.ti, open=EX.vragen[ti].filter((v,qi)=>!exBeantwoord(v,EX.antw[exSl(ti,qi)])).length;
   const klaarOefen=EX.modus==='oefen'&&!open;
   return `<div class="wrap"><div class="top"><button class="terug" onclick="exStoppen()">← Stoppen</button><h1>${EX.modus==='examen'?`Oefenexamen · tekst ${ti+1} van ${EX.teksten.length}`:'Examentekst oefenen'}</h1></div>
    ${EX.modus==='examen'&&ti===0?`<p class="zacht">Richttijd: ongeveer ${EX.minuten} minuten voor de ${EX.vragen.reduce((n,v)=>n+v.length,0)} vragen. Je ziet pas aan het eind wat goed was.</p>`:''}
@@ -8442,6 +8569,38 @@ SCHERMEN.exTerug=function(){
   return `<div class="wrap"><div class="top"><button class="terug" onclick="go('exUitslag')">← Uitslag</button><h1>Vragen met uitleg</h1></div>
    ${EX.teksten.map((t,ti)=>`<div class="exnaast" style="margin-top:14px"><div class="kaart extekst">${tekstHtmlEN(t,true)}</div><div class="kaart"><ol class="ltvragen">${EX.vragen[ti].map((v,qi)=>exVraagHtml(ti,qi)).join('')}</ol></div></div>`).join('')}
    <div class="voet" style="justify-content:center"><button class="knop" onclick="EX=null;go('examen')">Naar de examentraining</button></div></div>`;
+};
+
+// ----- examentaal: functiewoorden en toon (de Nederlandse woorden in de antwoorden op het examen) -----
+let ET=null;
+function etVraag(soort){
+  const lijst=EX_TAAL[soort], doel=lijst[Math.floor(Math.random()*lijst.length)], frag=doel.f[Math.floor(Math.random()*doel.f.length)];
+  const dicht=x=>(doel.near||[]).includes(x.w)||(x.near||[]).includes(doel.w);
+  const fout=shuffle(lijst.filter(x=>x!==doel&&!dicht(x))).slice(0,3);
+  return {soort,doel,frag,opts:shuffle([doel].concat(fout))};
+}
+function etStart(){ const rij=[]; for(let i=0;i<10;i++){ let q; do{ q=etVraag(i%3===2?'toon':'functie') }while(rij.some(x=>x.frag===q.frag)); rij.push(q) } ET={rij,i:0,goed:0,keus:null}; go('exTaalQ') }
+function etKies(j){ if(!ET||ET.keus!=null) return; ET.keus=j; if(ET.rij[ET.i].opts[j]===ET.rij[ET.i].doel) ET.goed++; go('exTaalQ') }
+function etVerder(){ if(!ET) return; ET.i++; ET.keus=null; if(ET.i>=ET.rij.length){ try{ const st=exStaat(), o=st.taal; st.taal={u:Date.now(),b:Math.max(ET.goed*10,o&&o.b||0)}; bewaar() }catch(e){} } go('exTaalQ') }
+SCHERMEN.exTaal=function(){
+  const rij=x=>`<tr><td><b>${esc(x.w)}</b></td><td>${esc(x.u)}</td><td class="zacht" lang="en">${esc(x.hint||'')}</td></tr>`, st=exStaat().taal;
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('examen')">← Examentraining</button><h1>Examentaal</h1></div>
+   <p>Op het examen staan de antwoorden in het Nederlands. Vaak gaat het om wat de schrijver doet (illustreren, nuanceren, weerleggen) of om de toon (ironisch, sceptisch). Ken je die woorden precies, dan kies je sneller het goede antwoord.</p>
+   <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="etStart()">Oefen: 10 fragmenten</button>${st?`<span class="zacht klein">Beste score: ${st.b}%</span>`:''}</div>
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Wat doet de schrijver?</h3><table class="ettabel"><tr><th>Woord</th><th>Betekenis</th><th>Herken je aan</th></tr>${EX_TAAL.functie.map(rij).join('')}</table></div>
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Welke toon heeft de tekst?</h3><table class="ettabel"><tr><th>Woord</th><th>Betekenis</th></tr>${EX_TAAL.toon.map(x=>`<tr><td><b>${esc(x.w)}</b></td><td>${esc(x.u)}</td></tr>`).join('')}</table></div>
+   <p class="zacht klein">De Engelse signaalwoorden (however, moreover, whereas…) oefen je in Woorden leren. Ze komen vanzelf langs bij de woorden van jouw niveau.</p></div>`;
+};
+SCHERMEN.exTaalQ=function(){
+  if(!ET) return SCHERMEN.exTaal();
+  if(ET.i>=ET.rij.length) return `<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Examentaal</span><h2>${ET.goed} van de ${ET.rij.length} goed</h2>
+   <p class="zacht">${ET.goed>=8?'Sterk: je kent de examentaal.':'Kijk nog eens naar de lijst en probeer het opnieuw.'}</p><div class="voet" style="justify-content:center;flex-wrap:wrap"><button class="knop" onclick="etStart()">Nog een keer</button><button class="knop zacht" onclick="ET=null;go('exTaal')">Naar de lijst</button></div></div></div>`;
+  const q=ET.rij[ET.i], na=ET.keus!=null, gek=na?q.opts[ET.keus]:null;
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="ET=null;go('exTaal')">← Stoppen</button><h1>Examentaal · ${ET.i+1} van ${ET.rij.length}</h1></div>
+   <div class="kaart"><p>${q.soort==='toon'?'Welke toon heeft dit fragment?':'Wat doet de schrijver in dit fragment?'}</p><blockquote class="etfrag" lang="en">${esc(q.frag)}</blockquote>
+   <div class="opties">${q.opts.map((o,j)=>`<button type="button" class="optie${na?(o===q.doel?' goed':(j===ET.keus?' fout':'')):''}" ${na?'disabled':''} onclick="etKies(${j})"><span class="l">${'ABCD'[j]}</span><span>${esc(o.w)}</span></button>`).join('')}</div>
+   ${na?`<div class="fb ${gek===q.doel?'goed':'fout'}">${gek===q.doel?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gek.w)} betekent: ${esc(gek.u)}. Dat doet dit fragment niet.`} <b>${esc(q.doel.w)}</b> = ${esc(q.doel.u)}.${q.doel.hint?` Je herkent het aan woorden als <i lang="en">${esc(q.doel.hint)}</i>.`:''}</div>
+   <div class="voet"><button class="knop" onclick="etVerder()">${ET.i+1<ET.rij.length?'Volgende':'Klaar'}</button></div>`:''}</div></div>`;
 };
 
 // ----- literatuur en leesdossier -----
