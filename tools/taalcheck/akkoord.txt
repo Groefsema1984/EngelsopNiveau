@@ -107,7 +107,9 @@ HE_VERB_AGR | do | She don't like fish.
 HE_VERB_AGR | have | She have a red bike.
 HE_VERB_AGR | recommend | 6Would she recommend the job? "Absolutely, as long as you don't mind early mornings, sand everywhere and a lot of sun cream."
 IETS_KLEINS | closes | Gewoon -s: closes.
+IETS_KLEINS | closes | The shop closes in fifteen ___.
 IETS_KLEINS | uniforms | Je vriend zegt: I think school uniforms are a great idea. Je bent het niet met hem eens en geeft een reden.
+INTERJECTIONS_PUNCTUATION | Oh | Oh no! I've lost my ___ again!
 IS_VBZ | is has | Bezit is has got.
 IT_VBZ | contain | 2However, it contain a lot of salt and fat.
 I_A | a | I a… with you. It's a great idea.
@@ -184,6 +186,7 @@ MORFOLOGIK_RULE_NL_NL | au-klank | Het is house. De au-klank schrijf je hier als
 MORFOLOGIK_RULE_NL_NL | cates | Kies uit: cat · cates · cats
 MORFOLOGIK_RULE_NL_NL | childes | Kies uit: childes · children · childs
 MORFOLOGIK_RULE_NL_NL | childs | Kies uit: childes · children · childs
+MORFOLOGIK_RULE_NL_NL | citeervraag | Op het examen moet je soms zelf iets opschrijven. Bij een citeervraag zoek je de zin die het antwoord geeft en schrijf je de eerste twee woorden over, precies z
 MORFOLOGIK_RULE_NL_NL | color | In deze app leer je Brits-Engels, maar Amerikaans-Engels is ook goed. Sommige woorden verschillen: flat / apartment, biscuit / cookie, holiday / vacation, footb
 MORFOLOGIK_RULE_NL_NL | deelwoordzin | Inversie in een voorwaardelijke zin: Had I known… (= If I had known). Na Little of Under no circumstances vooraan: inversie met een hulpwerkwoord. Be used to + 
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
@@ -348,6 +351,7 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics are unconvinced by the compa
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics, however, see a dangerous distraction. Every year, species that could still be saved disappear because their habitats are destroyed. The money spent on
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Experts | 4Experts say the four-day week is not a magic solution. "It can work," says researcher Emily Morton, "but only if schools think carefully about what students do
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Opponents | 4Opponents are not persuaded. Sixteen-year-olds, they argue, are not mature enough to make serious political decisions and may be easily influenced by parents, 
+SPACE_BETWEEN_NUMBER_AND_WORD | 4This | 4This does not mean that all boredom is useful. Long periods of boredom, for example in a job without any challenge, are linked to stress and unhappiness. The p
 SPACE_BETWEEN_NUMBER_AND_WORD | 4This | 4This explains why they are still performed worldwide.
 SPACE_BETWEEN_NUMBER_AND_WORD | 4This | 4This would make a big difference.
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Yours | 4Yours faithfully, Dr Helen Marsh, Professor of Media Studies
@@ -366,6 +370,7 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps the most useful lesson of th
 SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps, then, the most radical thing we can do is to reclaim idleness: not as a reward for hard work, nor as a strategy for being more productive tomorrow, bu
 SPACE_BETWEEN_NUMBER_AND_WORD | 7Thomas | 7Thomas folded the letter and put it back in his pocket. It no longer seemed necessary. He wiped his shoes carefully on the mat, as his mother had always told h
 STAM_ZONDER_IK | Na help | Na help (werkwoord) gebruik je me.
+STAM_ZONDER_IK | als delete | Typ een woord dat ongeveer hetzelfde betekent als delete.
 STAM_ZONDER_IK | als delete | Welk woord betekent ongeveer hetzelfde als delete?
 STAM_ZONDER_IK | als relax | Welk woord betekent ongeveer hetzelfde als relax?
 STAM_ZONDER_IK | betekent cancel | Wat betekent cancel?
@@ -375,8 +380,10 @@ STAM_ZONDER_IK | betekent train | Wat betekent train?
 STAM_ZONDER_IK | betekent win | Wat betekent win?
 STAM_ZONDER_IK | is red | This is Tom. ___ bike is red.
 STAM_ZONDER_IK | van cancel | Wat is het tegenovergestelde van cancel?
+STAM_ZONDER_IK | woord walk | Luister nog een keer: op de open plek hoor je het woord walk.
 T | t | Het is listen. Je hoort de t niet, maar hij staat er wel: lis-ten.
 T | t | Het is writing. De e valt weg, de t blijft enkel: writing.
+T | t | Het woord: t___ (4 letters)
 T | t | The t… worked well.
 T | t | We go to London by t….
 THERE_S_MANY | There is three books | There is three books on the table.

@@ -26,5 +26,12 @@ console.log(`${LDS.length} leerdoelen, ${mee.length} met norm (zonder ${UITGEZON
 console.log(`alleen meerkeuze: ${alleen.length} (${pct(pA)}, norm ≤ ${pct(MAX_ALLEEN_MC)})`);
 console.log(`gemiddeld aandeel meerkeuze: ${pct(pM)} (norm ≤ ${pct(MAX_MC)})`);
 console.log('leerdoelen per vorm: '+Object.entries(tel).sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+n).join(', '));
+// afspraak ronde 6 (11-12): luisteren (K) en lezen (L) vallen buiten de norm, maar op havo/vwo-niveau (9-12)
+// heeft elk niveau minstens één leerdoel waarbij je zelf iets typt of koppelt (gatendictee, citeren, kort antwoord).
+const actief=[];
+for(const d of ['K','L']) for(let n=9;n<=12;n++){ const l=LDS.filter(x=>x.dom===d&&x.niv===n); if(!l.length) continue;
+  const ok=l.filter(x=>vormen(x).some(v=>v!=='mc')); if(!ok.length) actief.push(d+n);
+  else console.log(`${d}${n}: ${ok.length} van ${l.length} leerdoelen met een andere vorm dan meerkeuze`) }
+if(actief.length){ console.log('✗ geen enkel leerdoel zonder meerkeuze bij: '+actief.join(' ')); process.exit(1) }
 if(pA>MAX_ALLEEN_MC||pM>MAX_MC){ console.log('✗ te weinig afwisseling. Alleen meerkeuze: '+alleen.join(' ')); process.exit(1) }
 console.log('✓ genoeg afwisseling in vraagvormen');
