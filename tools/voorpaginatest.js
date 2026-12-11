@@ -12,7 +12,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(/Wat oefent uw kind/i.test(t)&&/Van groep 3 tot en met 6 vwo/.test(t),'voorpagina vertelt wat het is en voor wie');
   const blokken=await p.evaluate(()=>[...document.querySelectorAll('.vp .vpey')].map(e=>e.textContent.trim().toLowerCase()));
   ok(JSON.stringify(blokken)===JSON.stringify(['wat oefent uw kind?','zo werkt het','zo ziet het eruit','zo werken de vragen','voor wie en welke niveaus?','aan de slag','ook op niveau']),'vaste opbouw van de vakpagina: '+blokken.join(' · '));
-  ok(await p.locator('.vpzuskaart').count()===4,'de vier andere apps staan onder Ook Op Niveau');
+  ok(await p.locator('.vpzuskaart').count()===9,'de negen andere vakken (ook Typen) staan onder Ook Op Niveau');
   ok(await p.locator('#hId').count()===0&&await p.locator('#wNaam').count()===0,'voorpagina toont geen inlogvelden');
   ok(await p.locator('.vpladder li').count()===12,'twaalf niveaus in beeld');
   const VP_VRAGEN=await p.evaluate(()=>(VP.vragen||[]).length);
