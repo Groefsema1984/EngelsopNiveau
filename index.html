@@ -941,7 +941,7 @@ body.leessteun .exwn,body.leessteun .etfrag,body.leessteun .ettabel{letter-spaci
 .vraag:has(.leestik) + .tikzin .tikwoord.kies{background:color-mix(in srgb,var(--acc) 18%,transparent);border-bottom-color:var(--acc)}
 .vraag:has(.leestik) + .tikzin .tikwoord.goed{background:color-mix(in srgb,var(--goed) 20%,transparent);border-bottom-color:var(--goed)}
 .vraag:has(.leestik) + .tikzin .tikwoord.fout{background:color-mix(in srgb,var(--fout) 16%,transparent);border-bottom-color:var(--fout)}
-.vraag:has(.leestik) ~ p.zacht.klein{display:none}
+.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein{display:none}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand als in Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -1028,7 +1028,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.0acf14ef80.js"></script>
+<script src="app.2da8e4ca5b.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
