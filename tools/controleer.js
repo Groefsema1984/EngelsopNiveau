@@ -27,8 +27,10 @@ for(const ld of LDS){
   const vs=[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
   let gezien=new Set(), verschil=new Set(), lmc=0, llang=0;
   for(let s=1;s<=N;s++){
-    for(const vorm of vs){
-      let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm,trede:vorm==='faded1'?1:vorm==='faded2'?2:3}) }catch(e){ meld(ld,vorm+' seed '+s+': '+e.message); break }
+    for(const gevraagd of vs){
+      let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:gevraagd,trede:gevraagd==='faded1'?1:gevraagd==='faded2'?2:3}) }catch(e){ meld(ld,gevraagd+' seed '+s+': '+e.message); break }
+      // een vorm die bij deze vraag niet lukt, valt terug op meerkeuze: controleer dan de vorm die de leerling echt krijgt
+      const vorm=it.vorm||gevraagd;
       const alles=[it.vraag,it.tekst,(it.opties||[]).map(o=>o.t).join(' ')].join(' ');
       if(/undefined|NaN|\[object|null|§/.test(tekst(alles))){ meld(ld,vorm+': tekst bevat undefined/null: '+tekst(it.vraag).slice(0,140)); break }
       if(vorm==='open'){ if(typeof it.antw!=='string'||!it.antw.trim()){ meld(ld,'open: geen antwoord'); break }
@@ -61,6 +63,8 @@ for(const ld of LDS){
   if(ld.niv>=9&&ld.opties&&N>=200&&verschil.size<VARIANT_MIN) meld(ld,'maar '+verschil.size+' verschillende vragen (minimum '+VARIANT_MIN+' op niveau 9-12)');
   // afspraak verbeterronde 9 (11-12): op niveau 5-8 (groep 7 tot en met klas 2) minstens 12 verschillende vragen per leerdoel.
   if(ld.niv>=5&&ld.niv<=8&&ld.opties&&N>=200&&verschil.size<VARIANT_MIN_58) meld(ld,'maar '+verschil.size+' verschillende vragen (minimum '+VARIANT_MIN_58+' op niveau 5-8)');
+  // afspraak verbeterronde 10 (11-12): ook op niveau 1-4 (groep 3 tot en met 6) minstens 12 verschillende vragen per leerdoel.
+  if(ld.niv<=4&&ld.opties&&N>=200&&verschil.size<VARIANT_MIN_58) meld(ld,'maar '+verschil.size+' verschillende vragen (minimum '+VARIANT_MIN_58+' op niveau 1-4)');
   if(ld.opties&&gezien.size<4){ console.log('⚠',ld.id,'weinig verschillende meerkeuzevragen ('+gezien.size+')'); waarsch++ }
 }
 // dekking: elk niveau elk domein minstens 3 leerdoelen (anders toets en instaptoets te eentonig)
