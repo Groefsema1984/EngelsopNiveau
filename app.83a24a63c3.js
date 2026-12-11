@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '689dd51e03';
+const BOUW = '83a24a63c3';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -12930,6 +12930,18 @@ const VP = {
     ['ouders', 'Meekijken als ouder', 'Hoeveel er is geoefend, wat goed gaat en wat nog moeite kost, met een tip voor thuis.'],
     ['niveaus', 'Twaalf niveaus', 'Van de eerste woordjes in groep 3 tot het eindniveau van het vwo. Elk kind gaat in zijn eigen tempo omhoog.']
   ],
+  // Zo werken de vragen (Sander 11-12): per vraagsoort een schermafbeelding, gemaakt met tools/vraagschermen.js
+  vragen: [
+    ['vraag-luisteren', 'Luisteren met plaatjes (groep 3 en 4)', 'Uw kind hoort een Engelse zin en tikt het plaatje aan dat erbij past. Er staat nog geen Engels in beeld.'],
+    ['vraag-letters', 'Letters in de goede volgorde (groep 5 en 6)', 'Uw kind maakt het Engelse woord zelf, zonder te typen: het tikt de letters in de goede volgorde aan.'],
+    ['vraag-koppelen', 'Koppelen', 'Uw kind koppelt wat iemand zegt aan een goed antwoord, of een Engels woord aan de betekenis.'],
+    ['vraag-fout', 'Tik de fout aan', 'In een Engelse zin staat één fout. Uw kind zoekt hem en tikt hem aan. Daarna volgt de regel in het Nederlands.'],
+    ['vraag-bouwen', 'Zinnen bouwen', 'Uw kind zet stukjes van een zin in de goede volgorde en oefent zo de Engelse woordvolgorde.'],
+    ['vraag-dictee', 'Luisteren en invullen (vanaf groep 7)', 'Uw kind hoort een Engelse zin en typt het woord dat op de open plek hoort.'],
+    ['vraag-citeren', 'Citeren uit de tekst (havo en vwo)', 'Zoals op het eindexamen: uw kind zoekt in de tekst de woorden die het antwoord geven.'],
+    ['vraag-spreken', 'Spreekkaarten', 'Uw kind beantwoordt vragen hardop, neemt zichzelf op en luistert terug. De opname blijft op het apparaat.'],
+    ['vraag-schrijven', 'Schrijven en vergelijken', 'Uw kind schrijft eerst zelf een antwoord. Daarna vergelijkt het drie voorbeelden, kiest het beste en ziet waarom de andere minder goed zijn.']
+  ],
   niveaus: 'Twaalf niveaus, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo (ERK pre-A1 tot C1). In groep 3 en 4 luistert en spreekt uw kind alleen. In groep 5 en 6 komt lezen erbij, en zelf Engels typen komt vanaf groep 7. Met de dyslexiemodus wordt alles vanzelf voorgelezen en telt een kleine spelfout bij woordenschat niet mee. Uw kind begint op het niveau dat past, niet op het niveau van de klas.'
 };
 // De vier vakken, in dezelfde volgorde en met dezelfde tekst als op op-niveau.nl
@@ -13002,6 +13014,12 @@ SCHERMEN.welkom = function () {
     <h2>Een kijkje in de app</h2>
     <div class="vpschermen">${VP.schermen.map(([f, t, x], i) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${i + 1}. ${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
    </div></section>
+   ${VP.vragen ? `<section class="vpblok" id="vraagsoorten"><div class="vpin">
+    <span class="eyebrow vpey">Zo werken de vragen</span>
+    <h2>Niet alleen kiezen, ook zelf doen</h2>
+    <p class="vplead">Uw kind oefent met veel soorten vragen. Zo wisselt het af en onthoudt het de stof beter. Hieronder ziet u ze allemaal.</p>
+    <div class="vpschermen">${VP.vragen.map(([f, t, x]) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
+   </div></section>` : ''}
    <section class="vpblok"><div class="vpin">
     <span class="eyebrow vpey">Voor wie en welke niveaus?</span>
     <h2>Van ${esc(VP.doelgroep)}</h2>
