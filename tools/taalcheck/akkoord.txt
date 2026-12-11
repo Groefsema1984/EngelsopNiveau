@@ -29,6 +29,8 @@ AFKO_PUNT | Mrs | Virginia Woolf schreef onder meer Mrs Dalloway, ruim een eeuw 
 AGREEMENT_SENT_START | are | The number of students are growing every year.
 AGREEMENT_SENT_START | have | The number of students have increased this year.
 AGREEMENT_SENT_START | is | My brothers is meervoud: are.
+AGREEMENT_SENT_START | is | My friends is meervoud: have.
+AGREEMENT_SENT_START | is | The dogs is meervoud: are.
 AM_I | am | 1I am writing to apply for the position of sales assistant.
 AM_I | am | 1I am writing to complain about the noise from the building site.
 AM_I | am | 2I am writing to complain about the noise from your building site.
@@ -94,6 +96,7 @@ EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_A_VS_AN | A | A s… has no legs.
 EN_A_VS_AN | A | A s… lives in the sea.
 EN_A_VS_AN | a | 2I have a orange cat.
+EN_A_VS_AN | a | 3There is a elephant.
 EN_A_VS_AN | a | Can you keep a s…?
 EN_A_VS_AN | a | Don't look at a s… before bed.
 EN_A_VS_AN | a | He is ill and he has a f….
@@ -125,6 +128,7 @@ HAVE_PART_AGREEMENT | wrote | She has wrote three books.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+HE_LIKE | like | ___ she like music?
 HE_THE | he | Die vertelt over he en she, niet over I.
 HE_VERB_AGR | do | She don't like fish.
 HE_VERB_AGR | do | She don't like horror films.
@@ -181,6 +185,7 @@ MORFOLOGIK_RULE_EN_GB | eated | They eated all the cake.
 MORFOLOGIK_RULE_EN_GB | ing-vorm | Lijdende vorm: be + voltooid deelwoord (was built, is spoken). Vroeger wel, nu niet meer: used to. Na good at, enjoy en look forward to komt de -ing-vorm.
 MORFOLOGIK_RULE_EN_GB | ing-vorm | Present simple: gewoontes en feiten (every day, usually, often, never): She plays tennis on Mondays. Present continuous: nu bezig of tijdelijk (now, at the mome
 MORFOLOGIK_RULE_EN_GB | readed | Kies uit: have read · have readed · read yesterday
+MORFOLOGIK_RULE_EN_GB | saturday | 2My birthday is on saturday.
 MORFOLOGIK_RULE_EN_GB | st | When in eternal lines to time thou grow'st:
 MORFOLOGIK_RULE_EN_GB | voluntourism | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
 MORFOLOGIK_RULE_EN_GB | voluntourism | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
@@ -286,8 +291,11 @@ NL_SIMPLE_REPLACE_ALL_OVER | all over | • all over
 NL_SIMPLE_REPLACE_ARTIFICIAL_INTELLIGENCE | artificial intelligence | Schrijf een openingszin voor een essay over: Should artificial intelligence be used to mark school exams? Welk antwoord is het best?
 NL_SIMPLE_REPLACE_BACK_UP | back up | fall through betekent: niet doorgaan, mislukken. back up past daar niet bij.
 NL_SIMPLE_REPLACE_IN_THE_END | In the end | In the end, eleven companies sponsored us.
+NL_SIMPLE_REPLACE_IS_WE | is we | Jij en je zus: dat is we, dus our.
+NL_SIMPLE_REPLACE_IS_ZON | is zon | Wat is zon in het Engels? ☀️
 NL_SIMPLE_REPLACE_ITS | its | Bezit: my, your, his, her, its, our, their. Let op: its (van het) en it's (it is).
 NL_SIMPLE_REPLACE_ITS | its | Het is its. its = zijn (van een ding of dier), zonder apostrof.
+NL_SIMPLE_REPLACE_ITS | its | The tree is één ding: its.
 NL_SIMPLE_REPLACE_ITS | its | my (mijn), your (jouw / jullie), his (zijn, van een jongen of man), her (haar, van een meisje of vrouw), its (van een ding of dier), our (ons / onze), their (hu
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer mag je NIET met een opblaasbeest zwemmen?
 NL_SIMPLE_REPLACE_MUST_HAVE | must have | Het gaat om het verleden: must have.
@@ -433,6 +441,7 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 6Lies | 6Lies may have a head start, but they do
 SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps the most useful lesson of the pen-versus-keyboard debate lies elsewhere: in the danger of turning a single study into a universal rule. The question is
 SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps, then, the most radical thing we can do is to reclaim idleness: not as a reward for hard work, nor as a strategy for being more productive tomorrow, bu
 SPACE_BETWEEN_NUMBER_AND_WORD | 7Thomas | 7Thomas folded the letter and put it back in his pocket. It no longer seemed necessary. He wiped his shoes carefully on the mat, as his mother had always told h
+STAM_ZONDER_IK | Ben | Ben en Tom zijn twee personen: their.
 STAM_ZONDER_IK | Na help | Na help (werkwoord) gebruik je me.
 STAM_ZONDER_IK | als chop | Welk woord betekent ongeveer hetzelfde als chop?
 STAM_ZONDER_IK | als delete | Typ een woord dat ongeveer hetzelfde betekent als delete.
@@ -467,6 +476,7 @@ WHETHER | the question of whether | Few issues divide parents, teachers and stud
 WHOLE_LOT | whole bunch | Spreektaal (a whole bunch).
 WIFI | wifi | Is there wifi in the hotel?
 WIJ_LOOP | We is | We is in the garden.
+WIJ_LOOP | We is | We is meer dan één persoon: are.
 WIJ_LOOP | We is | We is meer dan één persoon: our.
 XXXYJE | : -er | Kort woord: -er / the -est (tall, taller, the tallest). Lang woord: more / the most (more expensive).
 XXXYJE | : -er | Kort woord: -er.

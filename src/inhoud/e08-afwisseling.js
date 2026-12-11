@@ -29,7 +29,14 @@ tikEN(3,'Tik de foute vorm aan: am, is, are, has, have','Bij [[I]] hoort [[am]].
   'We *is* in the garden.|Bij [[we]] hoort [[are]]: [[We are in the garden.]]|vorm',
   'She *have* a red bike.|Bij [[she]] hoort [[has]]: [[She has a red bike.]]|s3',
   'They *has* two dogs.|Bij [[they]] hoort [[have]]: [[They have two dogs.]]|vorm',
-  'Tom *are* my best friend.|Tom is één persoon: [[is]]. [[Tom is my best friend.]]|vorm']);
+  'Tom *are* my best friend.|Tom is één persoon: [[is]]. [[Tom is my best friend.]]|vorm',
+  'I *are* happy today.|Bij [[I]] hoort [[am]]: [[I am happy today.]]|vorm',
+  'The dogs *is* hungry.|Meer honden: [[are]]. [[The dogs are hungry.]]|vorm',
+  'He *have* a big dog.|Bij [[he]] hoort [[has]]: [[He has a big dog.]]|s3',
+  'I *has* a brother.|Bij [[I]] hoort [[have]]: [[I have a brother.]]|vorm',
+  'You *is* very nice.|Bij [[you]] hoort [[are]]: [[You are very nice.]]|vorm',
+  'My mum *are* a teacher.|Mijn moeder is één persoon: [[is]]. [[My mum is a teacher.]]|vorm',
+  'We *has* a new car.|Bij [[we]] hoort [[have]]: [[We have a new car.]]|vorm']);
 
 // ---------- niveau 4 (groep 6) ----------
 tikEN(4,'Tik de foute vorm aan: present simple en can','Bij [[he, she, it]] krijgt het werkwoord een -s: [[she plays]]. Na [[can]] en na [[do/does]] staat het hele werkwoord zonder -s: [[she can swim]], [[do you like]].',[
@@ -38,14 +45,28 @@ tikEN(4,'Tik de foute vorm aan: present simple en can','Bij [[he, she, it]] krij
   'I *likes* apples.|Bij [[I]] geen -s: [[I like apples.]]|s3',
   'She can *swims* very well.|Na [[can]] komt het hele werkwoord zonder -s: [[She can swim very well.]]|vorm',
   'There *is* three books on the table.|Drie boeken = meer dingen: [[There are three books on the table.]]|vorm',
-  'Do you *likes* music?|Na [[do]] geen -s: [[Do you like music?]]|s3']);
+  'Do you *likes* music?|Na [[do]] geen -s: [[Do you like music?]]|s3',
+  'She *play* tennis on Monday.|Bij [[she]] krijgt het werkwoord een -s: [[She plays tennis on Monday.]]|s3',
+  'We *likes* pizza.|Bij [[we]] geen -s: [[We like pizza.]]|s3',
+  'He can *plays* the guitar.|Na [[can]] komt het hele werkwoord zonder -s: [[He can play the guitar.]]|vorm',
+  'Does she *likes* cats?|Na [[does]] geen -s: [[Does she like cats?]]|s3',
+  'My brother *watch* TV every day.|My brother = he, dus -es (na ch): [[My brother watches TV every day.]]|s3',
+  'There *are* a cat in the garden.|Eén kat: [[There is a cat in the garden.]]|vorm',
+  'They *plays* football after school.|Bij [[they]] geen -s: [[They play football after school.]]|s3']);
 bouwEN(4,'Bouw de zin','Een Engelse zin: eerst wie het doet, dan het werkwoord, dan de rest: [[She + can swim + very well]]. Een vraag begint met [[Do]], [[Can]] of een vraagwoord: [[Do you like pizza?]]',[
   'Do # you # like # pizza?',
   'She # can swim # very well',
   'My dad # works # in # a hospital',
   'There are # two cats # in # the garden|ook=2,3,0,1',
   'Can # I # have # some water?',
-  'What # is # your # name?']);
+  'What # is # your # name?',
+  'Can # you # help # me?',
+  'My sister # has got # a red bike',
+  'I # go to school # by bike',
+  'Do # you # like # apples?',
+  'We # play football # in the park',
+  'Where # is # the # station?',
+  'He # can play # the piano']);
 
 // ---------- niveau 5 (groep 7) ----------
 tikEN(5,'Tik de foute vorm aan: present simple en continuous','Iets wat je vaak of altijd doet: present simple ([[she plays]], [[she doesn\'t play]]). Iets wat nu bezig is: [[am/is/are + -ing]] ([[she is playing]]). Na [[does]] en [[doesn\'t]] komt het hele werkwoord zonder -s.',[
