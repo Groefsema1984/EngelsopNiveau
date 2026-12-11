@@ -186,7 +186,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 if(/^#gsm=/.test(location.hash)){
   const c=gsMasterNorm(decodeURIComponent(location.hash.slice(5)));
   history.replaceState(null,'',location.pathname+location.search);
-  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('Makerscode wordt gecontroleerd'); }
+  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
 }
 
 // Engels op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
@@ -197,7 +197,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '054d765b9c';
+const BOUW = '6cc1ebb9bc';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
