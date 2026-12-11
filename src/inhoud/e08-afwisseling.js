@@ -195,7 +195,10 @@ tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkw
   'Hardly *I had* sat down when the phone rang.|Na [[Hardly]] vooraan: inversie. [[Hardly had I sat down…]]|zinsbouw',
   'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] volgt de past simple: [[I\'d rather you didn\'t tell anyone.]]|tijd',
   'The police *is* investigating the case.|[[Police]] is altijd meervoud: [[The police are investigating the case.]]|vorm',
-  'He suggested *to go* to the cinema.|Na [[suggest]] de -ing-vorm of een that-zin: [[He suggested going to the cinema.]]|vorm']);
+  'He suggested *to go* to the cinema.|Na [[suggest]] de -ing-vorm of een that-zin: [[He suggested going to the cinema.]]|vorm',
+  'Neither of the answers *are* correct.|Na [[neither of]] volgt in formeel Engels enkelvoud: [[Neither of the answers is correct.]]|vorm',
+  'She denied *to take* the money.|Na [[deny]] volgt de -ing-vorm: [[She denied taking the money.]]|vorm',
+  'It\'s time we *go* home.|Na [[It\'s time]] + onderwerp volgt de verleden tijd: [[It\'s time we went home.]]|vorm']);
 bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([[Hardly, Not only, Never]]), dan volgt inversie: [[Hardly + had + we + arrived]]. Vergelijkende constructie: [[The more…, the better…]]. [[Neither… nor…]] verbindt twee onderwerpen.',[
   'Hardly # had # we # arrived # when the storm began',
   'Not only # is # she # clever, # she is also kind',
