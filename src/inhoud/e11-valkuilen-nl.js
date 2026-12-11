@@ -13,7 +13,10 @@ PE({id:'G6.nl-vragen',niv:6,dom:'G',sub:'zinsbouw',naam:'Engels voor Nederlander
   'Welke vraag is goed?|Can you swim?|Do you can swim?§Bij can gebruik je geen do. Zet can vooraan: Can you swim?|Can you to swim?§Na can komt het werkwoord zonder to.',
   'Welke vraag is goed?|Are you hungry?|Do you are hungry?§Bij be (am, is, are) gebruik je geen do. Zet are vooraan: Are you hungry?|Have you hungry?§Honger hebben is in het Engels be hungry: Are you hungry?',
   'Welke zin is goed?|I didn\'t see him.|I saw him not.§Zo zou je het in het Nederlands zeggen. Engels: didn\'t + werkwoord.|I didn\'t saw him.§Na didn\'t komt het hele werkwoord: see, niet saw.',
-  'Welke vraag is goed?|How old are you?|How old have you?§Je leeftijd heb je niet in het Engels, je bent het: How old are you?|How much years are you?§Zo vraag je niet naar leeftijd. Gebruik How old are you?'
+  'Welke vraag is goed?|How old are you?|How old have you?§Je leeftijd heb je niet in het Engels, je bent het: How old are you?|How much years are you?§Zo vraag je niet naar leeftijd. Gebruik How old are you?',
+  'Welke vraag is goed?|Do they go to your school?|Go they to your school?§Werkwoord vooraan is Nederlands (Gaan zij…). Engels: Do they go…?|Do they goes to your school?§Na do staat het werkwoord zonder -s: go.',
+  'Welke zin is goed?|We don\'t have a car.|We have not a car.§Zo zeg je het in het Nederlands (Wij hebben geen…). Engels: We don\'t have a car.|We not have a car.§Je hebt don\'t nodig: We don\'t have a car.',
+  'Welke vraag is goed?|What does your dad do?|What does your dad?§Je mist het hoofdwerkwoord do: What does your dad do?|What do your dad does?§Bij your dad hoort does, en daarna komt do zonder -s.'
 ]);
 PE({id:'G7.nl-woordvolgorde',niv:7,dom:'G',sub:'zinsbouw',naam:'Engels voor Nederlanders: woordvolgorde',optEN:true,opdracht:'Welke zin is goed Engels?',
   uitleg:'In het Nederlands schuift het werkwoord naar voren als de zin met iets anders begint: "Morgen ga ik naar Londen." In het Engels blijft de volgorde onderwerp + werkwoord: [[Tomorrow I am going to London.]] En de tijd staat meestal achteraan: [[I play football on Saturday.]]'},[
@@ -26,7 +29,10 @@ PE({id:'G7.nl-woordvolgorde',niv:7,dom:'G',sub:'zinsbouw',naam:'Engels voor Nede
   'Welke zin is goed?|I have never been to Spain.|I have been never to Spain.§Never staat tussen have en been: I have never been.|I never have been to Spain.§Never staat na have: I have never been.',
   'Welke zin is goed?|I can speak English very well.|I can very well speak English.§Very well staat achter het voorwerp: speak English very well.|I can speak very well English.§Zet very well achteraan: speak English very well.',
   'Welke zin is goed?|We go swimming every Sunday.|We go every Sunday swimming.§Tijd achteraan: we go swimming every Sunday.|Every Sunday go we swimming.§Dit is de Nederlandse volgorde. Engels: Every Sunday we go swimming.',
-  'Welke zin is goed?|Do you know where she lives?|Do you know where does she live?§In een vraag binnen een zin gebruik je geen does: where she lives.|Do you know where lives she?§Na where komt gewoon onderwerp + werkwoord: where she lives.'
+  'Welke zin is goed?|Do you know where she lives?|Do you know where does she live?§In een vraag binnen een zin gebruik je geen does: where she lives.|Do you know where lives she?§Na where komt gewoon onderwerp + werkwoord: where she lives.',
+  'Welke zin is goed?|Next week we are going to Paris.|Next week are we going to Paris.§Na Next week blijft de volgorde in het Engels: we are going.|Next week we to Paris are going.§Het werkwoord staat in het Engels niet achteraan.',
+  'Welke zin is goed?|I know that she likes cats.|I know that she cats likes.§Achteraan het werkwoord is Nederlandse bijzin-volgorde. Engels: that she likes cats.|I know that likes she cats.§Na that komt gewoon onderwerp + werkwoord: she likes.',
+  'Welke zin is goed?|He usually walks to school.|He walks usually to school.§Usually staat vóór het hoofdwerkwoord: he usually walks.|Usually walks he to school.§Dit is de Nederlandse volgorde. Engels: He usually walks.'
 ]);
 POE({id:'G7.nl-voorzetsels',niv:7,dom:'G',sub:'woordsoorten',naam:'Engels voor Nederlanders: voorzetsels',optEN:true,opdracht:'Welk voorzetsel is goed?',
   uitleg:'Voorzetsels zijn de grootste valkuil voor Nederlanders: ze lijken op het Nederlands, maar vaak net niet. Leer ze vast met het woord erbij: [[on Monday]], [[in July]], [[at night]], [[good at]], [[afraid of]], [[depend on]], [[listen to]], [[wait for]].'},[
@@ -71,7 +77,10 @@ PE({id:'G8.nl-perfect',niv:8,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederla
   'Welke zin is goed?|How long have you had your dog?|How long do you have your dog?§Hoe lang heb je hem al? Het duurt nog, dus have you had.|How long did you have your dog?§Did gebruik je als het voorbij is. Je hebt de hond nog: have you had.',
   'Welke zin is goed?|He has worked here for two months.|He works here since two months.§Een periode krijgt for, en het duurt nog: has worked.|He has worked here since two months.§Two months is een periode: for two months.',
   'Welke zin is goed?|I saw that film yesterday.|I have seen that film yesterday.§Yesterday is voorbij: past simple, I saw.|I have saw that film yesterday.§Saw is de verleden tijd. Bij yesterday is het gewoon I saw.',
-  'Welke zin is goed?|We have been friends for ages.|We are friends for ages.§Het duurt al heel lang en nog steeds: have been.|We were friends since ages.§Het duurt nog, dus present perfect, en een periode krijgt for.'
+  'Welke zin is goed?|We have been friends for ages.|We are friends for ages.§Het duurt al heel lang en nog steeds: have been.|We were friends since ages.§Het duurt nog, dus present perfect, en een periode krijgt for.',
+  'Welke zin is goed?|They have lived in Utrecht since 2019.|They live in Utrecht since 2019.§Het begon in 2019 en duurt nog: have lived.|They have lived in Utrecht for 2019.§2019 is een beginpunt: since 2019.',
+  'Welke zin is goed?|I have had this phone for a year.|I have this phone for a year.§Nederlands: Ik heb deze telefoon al een jaar. Engels: I have had, want het duurt nog.|I have had this phone since a year.§Een jaar is een periode: for a year.',
+  'Welke zin is goed?|We went to Spain two years ago.|We have gone to Spain two years ago.§Ago is een afgelopen moment: past simple, we went.|We have been to Spain two years ago.§Bij ago gebruik je de past simple: we went.'
 ]);
 PE({id:'G9.nl-ing',niv:9,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederlanders: wanneer wel en geen -ing',optEN:true,opdracht:'Welke zin is goed Engels?',
   uitleg:'Nederlanders gebruiken -ing vaak te veel. Werkwoorden die een toestand of gevoel uitdrukken (know, like, want, need, understand, believe, belong) krijgen geen -ing: [[I know]], niet I am knowing. Na enjoy, finish, mind en avoid komt wel -ing: [[I enjoy swimming.]] Na want, decide, hope en plan komt to: [[I want to go.]]'},[
@@ -84,5 +93,11 @@ PE({id:'G9.nl-ing',niv:9,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederlander
   'Welke zin is goed?|She has finished reading the book.|She has finished to read the book.§Na finish komt -ing: finished reading.|She has finished read the book.§Na finish komt -ing: reading.',
   'Welke zin is goed?|We decided to stay at home.|We decided staying at home.§Na decide komt to + werkwoord: decided to stay.|We were deciding stay at home.§Na decide komt to + werkwoord: decided to stay.',
   'Welke zin is goed?|I need a new phone.|I am needing a new phone.§Need is een toestand: geen -ing.|I need to a new phone.§Na need komt hier gewoon een zelfstandig naamwoord: need a new phone.',
-  'Welke zin is goed?|Look! It is raining.|Look! It rains.§Iets wat nu bezig is: present continuous, it is raining.|Look! It raining.§Je mist is: it is raining.'
+  'Welke zin is goed?|Look! It is raining.|Look! It rains.§Iets wat nu bezig is: present continuous, it is raining.|Look! It raining.§Je mist is: it is raining.',
+  'Welke zin is goed?|I believe you.|I am believing you.§Believe is een toestand: geen -ing.|I believing you.§Er ontbreekt een werkwoord, en believe krijgt geen -ing: I believe you.',
+  'Welke zin is goed?|He hopes to become a pilot.|He hopes becoming a pilot.§Na hope komt to + werkwoord: hopes to become.|He is hoping become a pilot.§Na hope komt to: hopes to become.',
+  'Welke zin is goed?|We avoided talking about the problem.|We avoided to talk about the problem.§Na avoid komt -ing: avoided talking.|We avoided talk about the problem.§Na avoid komt -ing: talking.',
+  'Welke zin is goed?|I like this song.|I am liking this song.§Like is een gevoel: in gewoon Engels geen -ing.|I liking this song.§Er ontbreekt een werkwoord: I like.',
+  'Welke zin is goed?|Listen! Someone is knocking at the door.|Listen! Someone knocks at the door.§Iets wat nu bezig is: present continuous, is knocking.|Listen! Someone knocking at the door.§Je mist is: is knocking.',
+  'Welke zin is goed?|What are you doing at the moment?|What do you do at the moment?§At the moment: iets wat nu bezig is, present continuous.|What you are doing at the moment?§In een vraag komt are vóór you.'
 ]);

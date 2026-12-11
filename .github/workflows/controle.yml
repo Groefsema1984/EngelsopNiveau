@@ -27,6 +27,8 @@ jobs:
         run: node tools/motortest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
+      - name: ERK-meter (toetsen en opdrachten tellen mee)
+        run: node tools/erktest.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Beveiliging (server)

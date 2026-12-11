@@ -15,6 +15,7 @@ const N=+process.env.N||300;
 // afspraak onderwijskwaliteit (11-12): het goede antwoord mag niet vaak duidelijk het langst zijn ("kies de langste" werkt dan).
 // Langst = uniek langst en minstens 1,25 x de langste foute keuze (alleen als een optie 12+ tekens heeft). Grens per leerdoel: 40%.
 // Uitgezonderd: woordbetekenissen die automatisch uit woordenlijsten komen (W) en losse winkelzinnen (M4.winkel).
+const VARIANT_MIN=15, VARIANT_MIN_58=12;
 const LANG_GRENS=0.4, LANG_UIT=ld=>/^W\d+\.|^M4\.winkel$|^G\d+\.bouw$/.test(ld.id);
 const UITLEG_PER_KEUZE=ld=>/^L\d+\.(hoofdzaak|verbanden|kritisch|fictie)$|^G\d+\.foutwoord$|^M\d+\.cultuur$/.test(ld.id);
 for(const ld of LDS){
@@ -24,7 +25,7 @@ for(const ld of LDS){
   if(typeof ld.uitleg!=='string'||!ld.uitleg) meld(ld,'geen uitleg (tekst)');
   (ld.verwar||[]).forEach(id=>{ if(!LD[id]) meld(ld,'verwar naar onbekend leerdoel '+id) });
   const vs=[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
-  let gezien=new Set(), lmc=0, llang=0;
+  let gezien=new Set(), verschil=new Set(), lmc=0, llang=0;
   for(let s=1;s<=N;s++){
     for(const vorm of vs){
       let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm,trede:vorm==='faded1'?1:vorm==='faded2'?2:3}) }catch(e){ meld(ld,vorm+' seed '+s+': '+e.message); break }
@@ -40,7 +41,8 @@ for(const ld of LDS){
         if(UITLEG_PER_KEUZE(ld)&&it.opties.some(o=>!o.goed&&!String(o.fb||'').trim())){ meld(ld,'foute keuze zonder uitleg: '+tekst(it.vraag).slice(0,100)+' → '+it.opties.filter(o=>!o.goed&&!o.fb).map(o=>tekst(o.t)).join(' | ')); break }
         { const L=it.opties.map(o=>tekst(o.t).trim().length), g=it.opties.findIndex(o=>o.goed), m=Math.max(...L);
           if(m>=12){ lmc++; if(L[g]===m&&L.filter(y=>y===m).length===1&&m>=1.25*Math.max(...L.filter((y,j)=>j!==g))) llang++ } }
-        gezien.add(tekst(it.vraag)+'|'+t.sort().join('|')) }
+        gezien.add(tekst(it.vraag)+'|'+t.sort().join('|'));
+        verschil.add([tekst(it.vraag),tekst(it.tekst||''),tekst((it.opties.find(o=>o.goed)||{}).t||'')].join('|')) }
       if(vorm==='faded1'||vorm==='faded2'){ if(it.stappen.some(x=>/undefined|NaN/.test(tekst(x[0])))){ meld(ld,'staptekst'); break }
         if(vorm==='faded2'&&it.leeg==null){ meld(ld,'geen lege stap'); break }
         if(vorm==='faded1'&&(!it.check||it.check.opties.length<2)){ meld(ld,'geen checkvraag'); break } }
@@ -54,6 +56,11 @@ for(const ld of LDS){
     }
   }
   if(lmc>=6&&llang/lmc>LANG_GRENS){ if(LANG_UIT(ld)){ console.log('⚠',ld.id,'goede antwoord vaak het langst ('+Math.round(100*llang/lmc)+'%, woordenlijst)'); waarsch++ } else meld(ld,'goede antwoord te vaak duidelijk het langst: '+Math.round(100*llang/lmc)+'% (grens '+100*LANG_GRENS+'%)') }
+  // afspraak verbeterronde 5 (11-12): op havo/vwo (niveau 9-12) heeft elk leerdoel minstens 15 verschillende vragen,
+  // anders onthoudt een leerling bij herhalen het antwoord in plaats van de stof. Verschillend = andere vraag, tekst of goed antwoord.
+  if(ld.niv>=9&&ld.opties&&N>=200&&verschil.size<VARIANT_MIN) meld(ld,'maar '+verschil.size+' verschillende vragen (minimum '+VARIANT_MIN+' op niveau 9-12)');
+  // afspraak verbeterronde 9 (11-12): op niveau 5-8 (groep 7 tot en met klas 2) minstens 12 verschillende vragen per leerdoel.
+  if(ld.niv>=5&&ld.niv<=8&&ld.opties&&N>=200&&verschil.size<VARIANT_MIN_58) meld(ld,'maar '+verschil.size+' verschillende vragen (minimum '+VARIANT_MIN_58+' op niveau 5-8)');
   if(ld.opties&&gezien.size<4){ console.log('⚠',ld.id,'weinig verschillende meerkeuzevragen ('+gezien.size+')'); waarsch++ }
 }
 // dekking: elk niveau elk domein minstens 3 leerdoelen (anders toets en instaptoets te eentonig)
