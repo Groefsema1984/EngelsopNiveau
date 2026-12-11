@@ -15,8 +15,8 @@ vm.createContext(ctx);
 const dir=fs.existsSync(path.join(src,'inhoud'))?'inhoud':'niveaus';
 const pre=['core.js','svg.js','vraag.js','adaptief.js'].filter(f=>fs.existsSync(path.join(src,f)));
 const files=pre.map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,dir)).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,dir,f)));
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.vormen=vormen;',ctx,{filename:'alles.js'});
-const {LDS,vormen}=ctx;
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.vormen=vormen;globalThis.maakItem=maakItem;',ctx,{filename:'alles.js'});
+const {LDS,vormen,maakItem}=ctx;
 const tel={}, mee=LDS.filter(l=>!UITGEZONDERD.includes(l.dom));
 let alleen=[], mcAandeel=0;
 for(const ld of mee){ const v=vormen(ld); const mc=v.filter(x=>x==='mc').length/v.length; mcAandeel+=mc; if(mc===1) alleen.push(ld.id);
@@ -38,5 +38,12 @@ if(actief.length){ console.log('✗ geen enkel leerdoel zonder meerkeuze bij: '+
 const jongMc=LDS.filter(x=>x.niv>=3&&x.niv<=4&&['W','G','M'].includes(x.dom)&&vormen(x).every(v=>v==='mc')).map(x=>x.id);
 if(jongMc.length){ console.log('✗ op niveau 3-4 alleen meerkeuze bij: '+jongMc.join(' ')); process.exit(1) }
 console.log('niveau 3-4: elk leerdoel woordenschat, grammatica en spreken heeft een tweede vorm');
+// afspraak ronde 11 (11-12): groep 3-4 (niveau 1-2) luistert en tikt plaatjes aan bij elk leerdoel behalve de verhalen,
+// en op niveau 3-8 tikt de leerling bij lezen ook de zin aan waar het antwoord staat (terugzoeken).
+const kleinMc=LDS.filter(x=>x.niv<=2&&!/verhaal/.test(x.id)&&vormen(x).every(v=>v==='mc')).map(x=>x.id);
+if(kleinMc.length){ console.log('✗ op niveau 1-2 alleen meerkeuze bij: '+kleinMc.join(' ')); process.exit(1) }
+const zonderLeesTik=[3,4,5,6,7,8].filter(n=>!LDS.some(x=>x.niv===n&&x.dom==='L'&&x.leesTik&&(()=>{ for(let s=1;s<=60;s++){ if(maakItem(x.id,{seed:s*104729,vorm:'tik'}).vorm==='tik') return true } return false })()));
+if(zonderLeesTik.length){ console.log('✗ geen leesvraag met zin aantikken op niveau: '+zonderLeesTik.join(' ')); process.exit(1) }
+console.log('niveau 1-2: luisteren en plaatjes tikken; niveau 3-8: zin aantikken bij lezen');
 if(pA>MAX_ALLEEN_MC||pM>MAX_MC){ console.log('✗ te weinig afwisseling. Alleen meerkeuze: '+alleen.join(' ')); process.exit(1) }
 console.log('✓ genoeg afwisseling in vraagvormen');
