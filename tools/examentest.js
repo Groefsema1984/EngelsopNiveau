@@ -31,7 +31,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     const st=voorleesStukken(document.getElementById('exa-0-0'),''), sv=voorleesStukken(document.getElementById('exq-0-1'),'');
     return {knop,vr,nv:EX.vragen[0].length,heel,balk,alinea:EX.teksten[0].tekst.length,en:st.length===1&&st[0].taal==='en'&&!/🔊|^\d/.test(st[0].t),vraag:sv.length>=1&&sv.some(x=>x.taal==='nl')} });
   ok(r.heel&&r.balk&&r.knop===r.alinea&&r.vr===r.nv&&r.en&&r.vraag,'voorlezen: hele tekst, elke alinea (Engels, zonder nummer) en elke vraag, met meeloopbalk '+JSON.stringify(r));
-  r=await p.evaluate(()=>{ EX.vragen[0].forEach((v,qi)=>{ if(EX.antw['0-'+qi]==null) exKies(0,qi,0) }); go('exTekst'); document.querySelector('.voet .knop').click(); return {scherm,u:EX.uitslag,st:S.examtr} });
+  r=await p.evaluate(()=>{ EX.vragen[0].forEach((v,qi)=>{ if(EX.antw['0-'+qi]!=null) return; if(v.items) v.items.forEach((it,i)=>exWN(0,qi,i,it.wel)); else if(v.antw){ document.getElementById('exc-0-'+qi).value=v.antw[0]; exCiteer(0,qi) } else exKies(0,qi,0) }); go('exTekst'); document.querySelector('.voet .knop').click(); return {scherm,u:EX.uitslag,st:S.examtr} });
   ok(r.scherm==='exUitslag'&&r.u.n>=6&&r.u.goed===r.u.n-1&&Object.keys(r.st).length===1,'uitslag: alles goed op één na, score per tekst bewaard');
   r=await p.evaluate(()=>{ const kaart=document.querySelector('.exwoorden'), w=(EX.woorden||[]).map(e=>e.w), nieuw=wtNieuweWoorden().slice(0,w.length).map(e=>e.w);
     return {n:w.length,kaart:!!kaart&&/staan klaar/.test(kaart.textContent),ex:S.wtEx.length,eerst:JSON.stringify(nieuw)===JSON.stringify(w),thema:wtAlle().filter(e=>w.includes(e.w)).every(e=>/^Examenwoorden/.test(e.thema))} });
@@ -41,12 +41,30 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(!r.zonder.length&&!r.los.length&&r.minst>=10,'examenwoorden: bij elke examentekst een woordenlijst van minstens 10 woorden ('+r.n+' woorden, '+r.thema+' lijsten)'+(r.zonder.length||r.los.length?' '+JSON.stringify(r):''));
   // oefenexamen: 3 teksten, pas aan het eind nakijken
   r=await p.evaluate(()=>{ exStart(12,'examen'); const n=EX.teksten.length, fic=EX.teksten.filter(t=>t.fictie).length; exKies(0,0,1); const fbMeteen=!!document.querySelector('#exq-0-0 .fb');
-    for(let ti=0;ti<n;ti++){ EX.vragen[ti].forEach((v,qi)=>{ if(EX.antw[ti+'-'+qi]==null) exKies(ti,qi,0) }); exVolgende() }
+    for(let ti=0;ti<n;ti++){ EX.vragen[ti].forEach((v,qi)=>{ if(EX.antw[ti+'-'+qi]!=null) return; if(v.items) v.items.forEach((it,i)=>exWN(ti,qi,i,it.wel)); else if(v.antw){ document.getElementById('exc-'+ti+'-'+qi).value=v.antw[0]; exCiteer(ti,qi) } else exKies(ti,qi,0) }); exVolgende() }
     return {n,fic,fbMeteen,scherm,examen:!!S.examtr.examen12} });
   ok(r.n===3&&r.fic===1&&!r.fbMeteen&&r.scherm==='exUitslag'&&r.examen,'oefenexamen: 3 teksten (1 verhaal of gedicht), nakijken pas aan het eind');
   r=await p.evaluate(()=>{ go('exTerug'); return document.querySelectorAll('.ltvraag .fb').length });
   ok(r>=15,'terugkijken: alle vragen met uitleg');
   // literatuur en leesdossier
+  r=await p.evaluate(()=>{ const prob=[], soorten={}; Object.entries(EXVRAGEN).forEach(([titel,qq])=>{ if(!TEKSTEN_EN.find(t=>t.examen&&t.titel===titel)) prob.push('geen tekst: '+titel);
+      qq.forEach(q=>{ soorten[q[0]]=(soorten[q[0]]||0)+1; if(q[0]==='welniet'){ if(q[2].length<3||q[2].some(x=>x.length<3||typeof x[1]!=='boolean'||!x[2])) prob.push(titel+': welniet onvolledig'); if(!q[2].some(x=>x[1])||!q[2].some(x=>!x[1])) prob.push(titel+': welniet alles hetzelfde') }
+        else if(q[0]==='citeer'){ const t=TEKSTEN_EN.find(t=>t.titel===titel).tekst.join(' ').replace(/<[^>]+>/g,' ').toLowerCase(); q[2].forEach(a=>{ if(!t.includes(a.toLowerCase())) prob.push(titel+': citaat niet in tekst: '+a) }); if(!q[3]) prob.push(titel+': citeer zonder uitleg') }
+        else { const f=q.slice(3); if(f.length!==3||f.some(x=>!x.includes('§'))) prob.push(titel+': meerkeuze zonder 4 keuzes of uitleg') } }) });
+    return {prob,soorten,en:Object.values(EXVRAGEN).flat().filter(q=>/^EN:/.test(q[1])).length} });
+  ok(!r.prob.length&&r.soorten.welniet>=5&&r.soorten.citeer>=5&&r.soorten.gat>=4&&r.soorten.alinea>=4&&r.en>=4,'examenvraagsoorten: citeren, open plek, wel/niet, alinea en Engelse vragen bij vwo '+JSON.stringify(r));
+  r=await p.evaluate(()=>{ const t=TEKSTEN_EN.find(x=>x.titel==='Who owns the Moon?'); exStart(12,'oefen',t.id); const vv=EX.vragen[0], wi=vv.findIndex(v=>v.items), ci=vv.findIndex(v=>v.antw), ei=vv.findIndex(v=>v.en);
+    exWN(0,wi,0,true); const half=!EX.klaar['0-'+wi]; vv[wi].items.forEach((it,i)=>{ if(i) exWN(0,wi,i,!it.wel) }); const wnFout=!!document.querySelector('#exq-0-'+wi+' .fb.fout')&&!!document.querySelector('#exq-0-'+wi+' .exwn-fb');
+    document.getElementById('exc-0-'+ci).value='"Their  argument is'; exCiteer(0,ci); const cGoed=!!document.querySelector('#exq-0-'+ci+' .fb.goed');
+    const en=document.querySelector('#exq-0-'+ei+' p').getAttribute('lang')==='en';
+    return {half,wnFout,cGoed,en} });
+  ok(r.half&&r.wnFout&&r.cGoed&&r.en,'wel/niet pas nakijken als alles is ingevuld, citeren vergeeft hoofdletters en leestekens, Engelse vraag als Engels '+JSON.stringify(r));
+  r=await p.evaluate(()=>{ go('exTaal'); const rijen=document.querySelectorAll('.ettabel tr').length; etStart(); const qs=ET.rij;
+    const dicht=qs.every(q=>q.opts.every(o=>o===q.doel||!((q.doel.near||[]).includes(o.w)||(o.near||[]).includes(q.doel.w))));
+    const j=qs[0].opts.findIndex(o=>o!==qs[0].doel); etKies(j); const fb=(document.querySelector('.fb.fout')||{}).textContent||'';
+    for(let i=0;i<10;i++){ if(ET.keus==null) etKies(ET.rij[ET.i].opts.indexOf(ET.rij[ET.i].doel)); etVerder() }
+    return {rijen,n:qs.length,toon:qs.filter(q=>q.soort==='toon').length,dicht,fb:/betekent/.test(fb),klaar:/9 van de 10/.test(document.querySelector('#app').textContent),st:S.examtr.taal&&S.examtr.taal.b} });
+  ok(r.rijen>=22&&r.n===10&&r.toon>=3&&r.dicht&&r.fb&&r.klaar&&r.st===90,'examentaal: lijst, 10 fragmenten (functie en toon), geen bijna-goede foute keuzes, uitleg bij fout '+JSON.stringify(r));
   r=await p.evaluate(()=>{ go('literatuur'); document.querySelector('#ldTitel').value='Holes'; document.querySelector('#ldSchrijver').value='Louis Sachar'; document.querySelector('#ldR0').value='A boy digs holes.'; ldToevoegen();
     return {tijd:document.querySelectorAll('.kaart details').length,boek:(document.querySelector('.ldlijst li b')||{}).textContent,lok:localStorage.getItem('engniveau-leesdossier').includes('Holes'),S:S.leesdossier,geenTitel:!JSON.stringify(S).includes('Holes')} });
   ok(r.tijd>=7&&r.boek==='Holes'&&r.lok&&r.S===1&&r.geenTitel,'leesdossier: boek op dit apparaat, in de voortgang alleen het aantal');
