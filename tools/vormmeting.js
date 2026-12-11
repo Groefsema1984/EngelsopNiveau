@@ -33,5 +33,10 @@ for(const d of ['K','L']) for(let n=9;n<=12;n++){ const l=LDS.filter(x=>x.dom===
   const ok=l.filter(x=>vormen(x).some(v=>v!=='mc')); if(!ok.length) actief.push(d+n);
   else console.log(`${d}${n}: ${ok.length} van ${l.length} leerdoelen met een andere vorm dan meerkeuze`) }
 if(actief.length){ console.log('✗ geen enkel leerdoel zonder meerkeuze bij: '+actief.join(' ')); process.exit(1) }
+// afspraak ronde 10 (11-12): op niveau 3-4 (groep 5-6) heeft elk leerdoel woordenschat, grammatica en spreken naast
+// meerkeuze een vorm zonder typen (letters of woorden in volgorde, koppelen of tikken).
+const jongMc=LDS.filter(x=>x.niv>=3&&x.niv<=4&&['W','G','M'].includes(x.dom)&&vormen(x).every(v=>v==='mc')).map(x=>x.id);
+if(jongMc.length){ console.log('✗ op niveau 3-4 alleen meerkeuze bij: '+jongMc.join(' ')); process.exit(1) }
+console.log('niveau 3-4: elk leerdoel woordenschat, grammatica en spreken heeft een tweede vorm');
 if(pA>MAX_ALLEEN_MC||pM>MAX_MC){ console.log('✗ te weinig afwisseling. Alleen meerkeuze: '+alleen.join(' ')); process.exit(1) }
 console.log('✓ genoeg afwisseling in vraagvormen');
