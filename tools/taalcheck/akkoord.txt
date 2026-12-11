@@ -2,6 +2,7 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 ADJECTIVE_IN_ATTRIBUTE | few in number | 4Critics are unconvinced by the comparison. Unlike fish, they point out, lunar resources do not replenish themselves, and the most valuable sites, such as crate
 ADJECTIVE_IN_ATTRIBUTE | few in number | In 1967, at the height of the Cold War, the United States and the Soviet Union agreed on something remarkable. The Outer Space Treaty, eventually signed by more
+ADJECTIVE_IN_ATTRIBUTE | hoodie in size | On 3 March I ordered a blue hoodie in size M from your website. However, I received a red hoodie in size XL. I would like you to send me the correct hoodie as s
 ADMIT_ENJOY_VB | denied to steal | He denied to steal the money.
 ADMIT_ENJOY_VB | enjoys to read | He enjoys to read comics.
 ADMIT_ENJOY_VB | suggested to go | He suggested to go to the cinema.
@@ -16,6 +17,9 @@ AFKO_PUNT | Mr | De schrijver geeft geen eigen mening. Hannah is voor, Mr Brooks
 AFKO_PUNT | Mr | Informeel: Hi …, Love / Best wishes. Formeel: Dear Sir or Madam / Dear Mr …, Yours faithfully / Kind regards, geen afkortingen.
 AFKO_PUNT | Mr | Mr Brooks is kritisch, maar niet streng. De tekst gaat over vrije plaatsen.
 AFKO_PUNT | Mr | Welk nadeel noemt Mr Brooks?
+AFKO_PUNT | Mrs | Dear Mrs Clarke,
+AFKO_PUNT | Mrs | Ik begon met Dear Mrs … en eindigde met Kind regards
+AFKO_PUNT | Mrs | Schrijf een formele e-mail aan Mrs Clarke. Vertel wie je bent, waarom je de baan wilt, wanneer je kunt werken en vraag wat je verdient.
 AFKO_PUNT | Mrs | Virginia Woolf schreef onder meer Mrs Dalloway, ruim een eeuw later.
 AGREEMENT_SENT_START | are | The number of students are growing every year.
 AGREEMENT_SENT_START | have | The number of students have increased this year.
@@ -51,6 +55,7 @@ COMMA_COMPOUND_SENTENCE_2 |  So | Alinea 4 begint met So what can you do? Er vol
 COMMA_COMPOUND_SENTENCE_2 |  and | 2The good news first: the game looks fantastic. The planets are colourful and the music is exciting. The missions are varied, too: one moment you are racing thr
 COMMA_COMPOUND_SENTENCE_2 |  and | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
 COMMA_COMPOUND_SENTENCE_2 |  and | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
+COMMA_COMPOUND_SENTENCE_2 |  and | Great news that you're coming in May! The best time to explore my town is in the morning, because it's quiet and the shops have just opened. You should definite
 COMMA_COMPOUND_SENTENCE_2 |  and | I like it because it's exciting and the characters are funny.
 COMMA_COMPOUND_SENTENCE_2 |  and | I watched "The Lost City" last weekend. In my opinion, it is one of the best adventure films of the year. The story is exciting and the actors are really funny.
 COMMA_COMPOUND_SENTENCE_2 |  and | Please start your presentation. What is your hobby and how did you start?
@@ -77,6 +82,7 @@ EE | ee | Het is green. De lange ie-klank schrijf je hier als ee.
 EEN_PAAR_DOET | Een paar jongens lachen | Een paar jongens lachen erom: dat past niet bij een echt compliment.
 EEN_PAAR_DOET | Een paar ouders hebben | Een paar ouders hebben bezwaar, maar dat is maar een klein deel van de tekst.
 EEN_PAAR_DOET | Een paar woorden zijn | Meestal zet je -s achter het woord: cat → cats. Na s, sh, ch, x: -es (box → boxes). Medeklinker + y wordt -ies (baby → babies). Een paar woorden zijn anders: ch
+EIGENNAMEN_PLAATSEN | nieuwe meer | De winkel heeft geen nieuwe meer.
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_A_VS_AN | A | A s… has no legs.
 EN_A_VS_AN | A | A s… lives in the sea.
@@ -94,6 +100,7 @@ EN_A_VS_AN | an | Na a of an komt één ding, geen meervoud.
 EN_A_VS_AN | an | a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
 EN_A_VS_AN | an | a, an en the. a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
 EN_COMPOUNDS_WELL_INFORMED | well informed | While it is true that some sixteen-year-olds are not very interested in politics, this does not mean they are incapable of making a responsible choice. After al
+EN_COMPOUNDS_WELL_ORGANISED | well organised | For the past two years I have coached a hockey team of nine-year-olds every Saturday. This has taught me to be patient and well organised, and to keep a group o
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 ER | er | Bij he, she en it komt er in de tegenwoordige tijd een -s achter het werkwoord: she likes, he has, it goes.
 FILE_EXTENSIONS_CASE | pdf | Printen of als pdf bewaren
@@ -111,9 +118,15 @@ HE_VERB_AGR | have | She have a red bike.
 HE_VERB_AGR | recommend | 6Would she recommend the job? "Absolutely, as long as you don't mind early mornings, sand everywhere and a lot of sun cream."
 IETS_KLEINS | closes | Gewoon -s: closes.
 IETS_KLEINS | closes | The shop closes in fifteen ___.
+IETS_KLEINS | corrects | She mainly corrects machine translations now.
 IETS_KLEINS | uniforms | Je vriend zegt: I think school uniforms are a great idea. Je bent het niet met hem eens en geeft een reden.
+INTERJECTIONS_PUNCTUATION | Oh | Oh dear. OK, you can hand it in next Friday instead.
 INTERJECTIONS_PUNCTUATION | Oh | Oh no! I've lost my ___ again!
+IN_WEEKDAY | in next Friday | Oh dear. OK, you can hand it in next Friday instead.
+IN_WEEKDAY | in next Friday | You can hand it in next Friday instead.
 IS_VBZ | is has | Bezit is has got.
+IT_IS | it's | It feels productive, but research shows it's one of the least effective methods.
+IT_IS | it's | Many students reread their notes before a test. It feels productive, but research shows it's one of the least effective methods. Testing yourself, for example w
 IT_VBZ | contain | 2However, it contain a lot of salt and fat.
 I_A | a | I a… with you. It's a great idea.
 I_IF | I | I a… with you. It's a great idea.
@@ -239,6 +252,7 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 NL_CHECKCASE_JR | Jr | Martin Luther King Jr.
 NL_MULTITOKEN_SPELLING_TWO | New York | We have bought the tickets. We ___ visit New York in May.
 NL_MULTITOKEN_SPELLING_TWO | any more | Wel: eerst nervous, aan het eind not nervous any more.
+NL_MULTITOKEN_SPELLING_TWO | but not | Some homework is useful, but not too much.
 NL_MULTITOKEN_SPELLING_TWO | little energy | De tekst zegt niet dat koala's lui zijn. Er staat: That is because their food gives them very little energy.
 NL_MULTITOKEN_SPELLING_TWO | new school | Je Engelse vriendin Amy schreef: What is your new school like? Do you like your teachers? Je antwoordt. Welk antwoord is het best?
 NL_MULTITOKEN_SPELLING_TWO | watch a | We watch a film last night.
@@ -248,6 +262,7 @@ NL_SIMPLE_REPLACE_ALL_OVER | all over | De lijdende vorm gebruik je als het bela
 NL_SIMPLE_REPLACE_ALL_OVER | all over | • all over
 NL_SIMPLE_REPLACE_ARTIFICIAL_INTELLIGENCE | artificial intelligence | Schrijf een openingszin voor een essay over: Should artificial intelligence be used to mark school exams? Welk antwoord is het best?
 NL_SIMPLE_REPLACE_BACK_UP | back up | fall through betekent: niet doorgaan, mislukken. back up past daar niet bij.
+NL_SIMPLE_REPLACE_IN_THE_END | In the end | In the end, eleven companies sponsored us.
 NL_SIMPLE_REPLACE_ITS | its | Bezit: my, your, his, her, its, our, their. Let op: its (van het) en it's (it is).
 NL_SIMPLE_REPLACE_ITS | its | Het is its. its = zijn (van een ding of dier), zonder apostrof.
 NL_SIMPLE_REPLACE_ITS | its | my (mijn), your (jouw / jullie), his (zijn, van een jongen of man), her (haar, van een meisje of vrouw), its (van een ding of dier), our (ons / onze), their (hu
@@ -256,7 +271,9 @@ NL_SIMPLE_REPLACE_MUST_HAVE | must have | Het gaat om het verleden: must have.
 NL_SIMPLE_REPLACE_NIET_TE | NIET te | Wat hoef je NIET te hebben?
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
+NL_SIMPLE_REPLACE_OH_ | Oh, | Oh, OK. Then let's go bowling after all.
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
+NL_SIMPLE_REPLACE_RADIO_INTERVIEW | radio interview | A radio interview
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
 NL_SIMPLE_REPLACE_SIT | sit | Present continuous gebruik je voor iets wat nu, op dit moment, bezig is (now, at the moment, look!, listen!). Vorm: am / is / are + werkwoord + -ing: She is rea
 NL_SIMPLE_REPLACE_TAX | tax | De prijzen stegen nauwelijks: the tax hardly raised prices.
@@ -266,6 +283,7 @@ NL_SIMPLE_REPLACE_VMBO_BASIS | vmbo basis | Niveau 6 oefent op A1 (eind basissch
 NL_SIMPLE_REPLACE_VMBO_KADER | vmbo kader | B1 · eindniveau vmbo kader en mavo
 NL_SIMPLE_REPLACE_VMBO_KADER | vmbo kader | Niveau 6 oefent op A1 (eind basisschool), Niveau 9 op A2 (eindniveau vmbo basis), Niveau 10 op B1 (eindniveau vmbo kader en mavo), Niveau 11 op B2 (eindniveau h
 NL_SIMPLE_REPLACE_VS_STAAT | VS staat | Het voorbeeld uit de VS staat in alinea 2.
+NL_SIMPLE_REPLACE_WARMING_UP | warming up | not warming up
 NL_SIMPLE_REPLACE_WI_FI | Wi-Fi | Dat staat er wel: free Wi-Fi is available.
 NL_SIMPLE_REPLACE___ | …. | Begint een zin met een ontkennend of beperkend woord (Hardly, Not only, Never), dan volgt inversie: Hardly + had + we + arrived. Vergelijkende constructie: The 
 NL_SIMPLE_REPLACE___ | …. | Bij uitleggen en beschrijven: begin met het belangrijkste (It's a… that…), geef dan details in een logische volgorde (first, then, after that, finally) en gebru
@@ -305,8 +323,13 @@ NOT_SURE_IT_WORKS | sure I | I see what you mean, but I'm not sure I agree.
 NOT_SURE_IT_WORKS | sure I | I see where you're coming from, but I'm not sure I agree.
 NOT_SURE_IT_WORKS | sure I | Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that ca
 OBJECTIVE_CASE | over I | Die vertelt over he en she, niet over I.
+OM | om | Be at school at a quarter to nine: om kwart voor negen.
+OM | om | Een Engels jongerentijdschrift vraagt lezers om een artikel: "My favourite place – where is it and why is it special?"
+OM | om | OK, tomorrow at four: morgen om 4 uur.
 OM | om | Rooms zijn hier kamers om te slapen. Daarom staat erachter: find a place to stay.
 OM | om | twee dingen naast elkaar zetten om overeenkomsten of verschillen te laten zien
+ON_IN_THE_AFTERNOON | on the afternoon | Let me see. The morning flight is full, but there are seats on the afternoon flight.
+ON_IN_THE_AFTERNOON | on the afternoon | The morning flight is full, but there are seats on the afternoon flight.
 PASSWORD | password | password is een ander woord. scherm = screen.
 PASSWORD | password | password past hier niet. Het goede woord betekent: scherm.
 PERFECT_TENSE_SINCE | live | I live here since 2015.
@@ -400,6 +423,7 @@ USE_TO_VERB | use to | We use to live in a flat, but now we have a house.
 WEEKDAGEN_MAANDEN | April | Wat betekent April?
 WEEKDAGEN_MAANDEN | December | Opening hours: daily 10.00 – 18.00 (closed 24–26 December). Entry is free, but some special exhibitions cost £12.
 WEEKDAGEN_MAANDEN | Donderdag | Je hoorde: Thursday the third of three. Dat betekent: Donderdag de derde van drie.
+WHETHER | the question of whether | Few issues divide parents, teachers and students as much as the question of whether smartphones belong in the classroom. Having experienced both, I would argue 
 WHOLE_LOT | whole bunch | Spreektaal (a whole bunch).
 WIJ_LOOP | We is | We is in the garden.
 WIJ_LOOP | We is | We is meer dan één persoon: our.
