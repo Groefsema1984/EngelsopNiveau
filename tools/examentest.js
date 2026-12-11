@@ -72,6 +72,27 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r===0,'boek weghalen');
   r=await p.evaluate(()=>{ go('home'); return {ex:!!document.querySelector('button.verder[onclick*=examen]'),lit:!!document.querySelector('button.verder[onclick*=literatuur]')} });
   ok(r.ex&&r.lit,'dashboard: knoppen Examentraining en Literatuur');
+  // proefexamen: 10 teksten per niveau 10-12, klok met pauze, tekstnummers, cijferindicatie, uitslag per soort
+  r=await p.evaluate(()=>{ go('examen'); const knop=[...document.querySelectorAll('button.proefknop')].map(x=>x.textContent); return {knop,per:[10,11,12].map(n=>exTeksten(n).length)} });
+  ok(r.knop.length===3&&r.per.every(n=>n>=10)&&/120 min/.test(r.knop[0])&&/150 min/.test(r.knop[2]),'proefexamen: knop bij gt/mavo (120 min), havo en vwo (150 min), 10 teksten per niveau '+JSON.stringify(r));
+  r=await p.evaluate(async()=>{ exStart(11,'proef'); const n=EX.teksten.length, nv=EX.vragen.reduce((x,v)=>x+v.length,0), eerstFic=EX.teksten[0].fictie, klok=(document.getElementById('exklok')||{}).textContent, nav=document.querySelectorAll('.exnav button').length, wissel=!!document.querySelector('.exwissel');
+    exKies(0,0,0); const fbMeteen=!!document.querySelector('#exq-0-0 .fb');
+    const o1=EX.over; exPauze(); const pauzeTxt=/pauze/i.test(document.querySelector('#app').textContent)&&!document.querySelector('.extekst'); await new Promise(r=>setTimeout(r,1300)); const stil=EX.over===o1; exPauze(); await new Promise(r=>setTimeout(r,1300)); const loopt=EX.over<o1;
+    exNaar(3); const naar=EX.ti===3&&!!document.querySelector('.exnav button.nu');
+    let goed=0; for(let ti=0;ti<n;ti++) EX.vragen[ti].forEach((v,qi)=>{ const k=ti+'-'+qi; if(qi%2){ if(v.items) v.items.forEach((it,i)=>exWN(ti,qi,i,!it.wel)); else if(v.antw){ EX.antw[k]='xx yy' } else exKies(ti,qi,v.opts.findIndex(o=>!o.goed)) } else { if(v.items) v.items.forEach((it,i)=>exWN(ti,qi,i,it.wel)); else if(v.antw){ EX.antw[k]=v.antw[0] } else exKies(ti,qi,0) } });
+    exNaar(n-1); exVolgende(); const u=EX.uitslag, txt=document.querySelector('#app').textContent;
+    return {n,nv,eerstFic,klok,nav,wissel,fbMeteen,pauzeTxt,stil,loopt,naar,scherm,cijfer:u.cijfer,goed:u.goed,un:u.n,ind:/Cijferindicatie/.test(txt)&&txt.includes(u.cijfer),soort:document.querySelectorAll('.minirij').length,best:!!S.examtr.proef11,klokWeg:EX_KLOK===null} });
+  ok(r.n===10&&r.nv>=45&&r.nv<=50&&!r.eerstFic&&/^2:\d\d:\d\d$/.test(r.klok)&&r.nav===10&&r.wissel,'proefexamen havo: 10 teksten, '+r.nv+' vragen, klok '+r.klok+', tekstnummers, Tekst/Vragen-knoppen');
+  ok(!r.fbMeteen&&r.pauzeTxt&&r.stil&&r.loopt&&r.naar,'proefexamen: geen uitleg tijdens het maken, pauze zet klok stil en verbergt de tekst, springen naar een tekst');
+  ok(r.scherm==='exUitslag'&&r.ind&&r.cijfer===(Math.round(10+90*r.goed/r.un)/10).toFixed(1).replace('.',',')&&r.soort>=4&&r.best&&r.klokWeg,'proefexamen: cijferindicatie '+r.cijfer+' ('+r.goed+'/'+r.un+'), uitslag per soort, bewaard, klok gestopt');
+  r=await p.evaluate(()=>{ exStart(10,'proef'); const nv=EX.vragen.reduce((x,v)=>x+v.length,0), m=EX.minuten; EX.na=true; EX=null; return {nv,m} });
+  ok(r.nv===40&&r.m===120,'proefexamen gt/mavo: 40 vragen in 120 minuten');
+  await p.setViewportSize({width:390,height:800});
+  r=await p.evaluate(()=>{ exStart(12,'proef'); const w=document.querySelector('.exwissel'), zicht=getComputedStyle(w).display!=='none'; window.scrollTo(0,0); exGa('v'); return {zicht} });
+  await p.waitForTimeout(700);
+  r.scroll=await p.evaluate(()=>{ const y=window.scrollY; EX.na=true; EX=null; return y });
+  ok(r.zicht&&r.scroll>200,'telefoon: knoppen Tekst en Vragen zichtbaar, Vragen springt naar de vragen '+JSON.stringify(r));
+  await p.setViewportSize({width:1100,height:1000});
   r=await p.evaluate(()=>{ S.niv=7; go('examen'); const t=document.querySelector('#app').textContent; S.niv=11; return /bovenbouw/.test(t) });
   ok(r,'onderbouw: uitleg in plaats van examentraining');
   r=await p.evaluate(()=>{ S.niv=9; go('examen'); const e=(document.querySelector('.ltkaart.eigen .eyebrow')||{}).textContent||'', n=document.querySelectorAll('button.verder[onclick^=exStart]').length; S.niv=11; return {e,n} });
