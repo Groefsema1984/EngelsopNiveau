@@ -203,6 +203,9 @@ MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voor
 MORFOLOGIK_RULE_NL_NL | vijfminutenregel | Wat is het idee achter de vijfminutenregel?
 MORFOLOGIK_RULE_NL_NL | vmbo-kb | Voor vmbo-bb en vmbo-kb
 MORFOLOGIK_RULE_NL_NL | voluntourism | Wat bedoelen critici met voluntourism (alinea 2)?
+MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Doe de woordenschatmeter (± 5 minuten)
+MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Gemeten met de woordenschatmeter, plus de woorden die je daarna in de trainer leerde.
+MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Nu tellen alleen de woorden die je in de trainer leerde. Doe de woordenschatmeter, dan tellen ook de woorden die je al kende.
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 NL_CHECKCASE_JR | Jr | Martin Luther King Jr.

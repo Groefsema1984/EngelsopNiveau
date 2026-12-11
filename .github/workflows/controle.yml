@@ -59,6 +59,7 @@ jobs:
           node tools/winkelapptest.js
           node tools/luistertoetstest.js
           node tools/woordtrainertest.js
+          node tools/woordenschattest.js
           node tools/gesprektest.js
           node tools/schrijftest.js
           node tools/examentest.js

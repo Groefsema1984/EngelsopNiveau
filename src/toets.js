@@ -29,13 +29,17 @@ const INSTAP_N = 20;
 // open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
 function instapVorm(ld){ if(!ld.antw) return 'mc'; if(ld.opties&&typeof invoerStap==='function'&&invoerStap(ld)==='tik') return 'mc'; return 'open' }
 function instapVraag(){
-  const ds=domsVan(SES.k); const d=ds[SES.log.length%ds.length].id; let l=toetsLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=toetsLds(SES.k,d);
+  // elk domein evenveel vragen: kies het domein dat tot nu toe het minst aan bod kwam (bij gelijkstand: de vaste volgorde)
+  const ds=domsVan(SES.k), tel={}; SES.log.forEach(x=>tel[x.dom]=(tel[x.dom]||0)+1);
+  const rond=i=>(i-SES.log.length%ds.length+ds.length)%ds.length;
+  const d=ds.map((x,i)=>({id:x.id,i})).sort((a,b)=>(tel[a.id]||0)-(tel[b.id]||0)||rond(a.i)-rond(b.i))[0].id; let l=toetsLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=toetsLds(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
   const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
   // twee meerkeuzevragen gehad? dan nu typen, tikken, ordenen of koppelen
   const vormen=SES.vormen=SES.vormen||[];
   if(it.vorm==='mc'&&vormen.slice(-2).length===2&&vormen.slice(-2).every(v=>v==='mc')){
     let n=maakNietMc(ld,'instap'); if(!n) for(const x of shuffle(l)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } }
+    if(!n) for(const x of shuffle(toetsLds(SES.k,d))){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } }
     if(!n){ const alle=shuffle(ds.flatMap(dd=>toetsLds(SES.k,dd.id))); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ n=maakNietMc(x,'instap'); if(n){ SES.gebruikt.push(x.id); break } } }
     if(n) it=n }
   // nooit twee keer dezelfde vraag in één instaptoets
