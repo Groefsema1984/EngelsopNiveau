@@ -23,6 +23,7 @@ AM_I | am | am going to
 AN | an | Dit woord klopt wel: an.
 AN | an | Voor een woord dat begint met een klinkerklank (a, e, i, o, u) zet je an: an apple, an egg. Anders a: a dog, a banana. Het gaat om de klank: an hour (de h hoor 
 AN | an | ice begint met een klinkerklank: an ice cream.
+APARTMENT-FLAT | apartments | 3For the people who actually live in these places, the consequences go far beyond inconvenience. As apartments are converted into holiday lets, rents rise and r
 AUXILIARY_DO_WITH_INCORRECT_VERB_FORM | came | He didn't came to school.
 AUXILIARY_DO_WITH_INCORRECT_VERB_FORM | went | They didn't went to the party.
 BASE_FORM | has | They has two dogs.
@@ -106,6 +107,8 @@ MD_BASEFORM | swims | She can swims very well.
 MD_BASEFORM | swims | can = kan / kunnen, can't (cannot) = kan niet. Na can komt het hele werkwoord, zonder to en zonder -s: She can swim (niet: can swims, can to swim).
 MORFOLOGIK_RULE_EN_GB | Okafor | 9A door opened. A woman with a clipboard looked from one to the other. "Mr Okafor?" The young man stood up, folded his paper and put it in his pocket. At the do
 MORFOLOGIK_RULE_EN_GB | Okafor | The waiting room smelled of new carpet and old coffee. Priya had arrived forty minutes early, which had seemed sensible at home and now seemed ridiculous. She h
+MORFOLOGIK_RULE_EN_GB | Przewalski | 2Today, most serious zoos describe their role very differently. They claim to be centres of conservation, education and research. Some species, such as the Arab
+MORFOLOGIK_RULE_EN_GB | Przewalski | For most of their history, zoos existed for one reason: to entertain. Wealthy collectors kept exotic animals to impress their guests, and later, city zoos allow
 MORFOLOGIK_RULE_EN_GB | Seaview | 1Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.
 MORFOLOGIK_RULE_EN_GB | Seaview | Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.,We have jo
 MORFOLOGIK_RULE_EN_GB | Seaview | Summer jobs at Seaview Holiday Park
@@ -114,6 +117,8 @@ MORFOLOGIK_RULE_EN_GB | Starfall | Starfall is the new space adventure from the 
 MORFOLOGIK_RULE_EN_GB | Wonderlab | Don't miss: the Space Zone, where you can see a real rocket, and Wonderlab, our interactive gallery for children aged 7 to 14 (tickets £10). Café on the ground 
 MORFOLOGIK_RULE_EN_GB | Wonderlab | Opening hours: daily 10.00 – 18.00 (closed 24–26 December). Entry is free, but some special exhibitions cost £12.,Don't miss: the Space Zone, where you can see 
 MORFOLOGIK_RULE_EN_GB | buyed | She buyed a new bag.
+MORFOLOGIK_RULE_EN_GB | de-extinction | For most of human history, extinction has been final. When the last individual of a species died, it was gone forever, surviving only as bones in museums and pi
+MORFOLOGIK_RULE_EN_GB | downcycling | 4Moreover, when plastic is recycled, it often becomes a product of lower quality. A bottle may be turned into a fleece jacket or a garden bench, but rarely into
 MORFOLOGIK_RULE_EN_GB | ing-vorm | Lijdende vorm: be + voltooid deelwoord (was built, is spoken). Vroeger wel, nu niet meer: used to. Na good at, enjoy en look forward to komt de -ing-vorm.
 MORFOLOGIK_RULE_EN_GB | ing-vorm | Present simple: gewoontes en feiten (every day, usually, often, never): She plays tennis on Mondays. Present continuous: nu bezig of tijdelijk (now, at the mome
 MORFOLOGIK_RULE_EN_GB | readed | Kies uit: have read · have readed · read yesterday
@@ -172,6 +177,7 @@ MORFOLOGIK_RULE_NL_NL | if-zinnen | Tik de foute vorm aan: if-zinnen, past perfe
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | jamkoper | Dan hebben ze er juist weinig last van (voorbeeld van de jamkoper).
 MORFOLOGIK_RULE_NL_NL | jamonderzoek | Het jamonderzoek wordt herkenbaar gemaakt met voorbeelden.
 MORFOLOGIK_RULE_NL_NL | jamonderzoek | In welke alinea wordt de conclusie van het jamonderzoek in twijfel getrokken?
 MORFOLOGIK_RULE_NL_NL | jamonderzoek | Waarom noemt de schrijver het jamonderzoek elegant (alinea 6)?
@@ -225,6 +231,7 @@ NL_SIMPLE_REPLACE_VMBO_BASIS | vmbo basis | Examentraining vmbo basis en kader
 NL_SIMPLE_REPLACE_VMBO_BASIS | vmbo basis | Niveau 6 oefent op A1 (eind basisschool), Niveau 9 op A2 (eindniveau vmbo basis), Niveau 10 op B1 (eindniveau vmbo kader en mavo), Niveau 11 op B2 (eindniveau h
 NL_SIMPLE_REPLACE_VMBO_KADER | vmbo kader | B1 · eindniveau vmbo kader en mavo
 NL_SIMPLE_REPLACE_VMBO_KADER | vmbo kader | Niveau 6 oefent op A1 (eind basisschool), Niveau 9 op A2 (eindniveau vmbo basis), Niveau 10 op B1 (eindniveau vmbo kader en mavo), Niveau 11 op B2 (eindniveau h
+NL_SIMPLE_REPLACE_VS_STAAT | VS staat | Het voorbeeld uit de VS staat in alinea 2.
 NL_SIMPLE_REPLACE_WI_FI | Wi-Fi | Dat staat er wel: free Wi-Fi is available.
 NL_SIMPLE_REPLACE___ | …. | Begint een zin met een ontkennend of beperkend woord (Hardly, Not only, Never), dan volgt inversie: Hardly + had + we + arrived. Vergelijkende constructie: The 
 NL_SIMPLE_REPLACE___ | …. | Bij uitleggen en beschrijven: begin met het belangrijkste (It's a… that…), geef dan details in een logische volgorde (first, then, after that, finally) en gebru
@@ -268,6 +275,8 @@ PERS_PRONOUN_AGREEMENT | is | I is nine years old.
 PERS_PRONOUN_AGREEMENT | is | They is meer dan één: are.
 PLURAL_MODIFIER | skills | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
 PLURAL_MODIFIER | skills | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
+POSSESSIVE_APOSTROPHE | releases | 2Part of the answer lies in our body. When we are scared, the body releases adrenaline. Our heart beats faster, we breathe more quickly and our senses become sh
+POSSESSIVE_APOSTROPHE | releases | Every year, millions of people pay money to be frightened. They queue for horror films, visit haunted houses and scream their way through roller coasters. At fi
 PROGRESSIVE_VERBS | am knowing | Nederlanders gebruiken -ing vaak te veel. Werkwoorden die een toestand of gevoel uitdrukken (know, like, want, need, understand, believe, belong) krijgen geen -
 PRP_MD_NN | en | Bij he, she, it krijgt het werkwoord een -s: she plays. Na can en na do/does staat het hele werkwoord zonder -s: she can swim, do you like.
 PRP_PAST_PART | ever ridden | ___ you ever ridden a horse?
@@ -282,6 +291,8 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 2Across | 2Across the room sat another candidate
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Critics | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Supporters | 2Supporters of return argue that the objects were stolen during a violent military raid, and that keeping them is a continuation of colonial injustice. They als
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Supporters | 2Supporters of the ban say pupils concentrate better in class and talk more with each other during break. "Before the ban, everybody was looking at a screen at 
+SPACE_BETWEEN_NUMBER_AND_WORD | 2This | 2This phenomenon, now widely known as overtourism, is hardly new, but it has intensified dramatically. Cheap flights, short-term rental platforms and social med
+SPACE_BETWEEN_NUMBER_AND_WORD | 3Critics | 3Critics are not convinced. They point out that only a small proportion of the animals in zoos belong to endangered species, and that very few of them will ever
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Critics | 3Critics argue that such taxes hit poorer families hardest and treat adults like children. Supporters reply that the tax hardly raised prices at all, precisely 
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Critics | 3Critics have called for an independent inquiry.
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Linguists | 3Linguists, unsurprisingly, see it differently. Each language, they argue, is a unique archive. It may contain knowledge about local plants and animals that is 
@@ -297,10 +308,16 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 4Experts | 4Experts say the four-day week is not
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Opponents | 4Opponents are not persuaded. Sixteen-year-olds, they argue, are not mature enough to make serious political decisions and may be easily influenced by parents, 
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Yours | 4Yours faithfully, Dr Helen Marsh, Professor of Media Studies
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Attempts | 5Attempts to agree on common rules have produced mixed results. The Artemis Accords, a set of principles drawn up by the United States in 2020, have been signed
+SPACE_BETWEEN_NUMBER_AND_WORD | 5Perhaps | 5Perhaps the question is not whether zoos should exist, but what kind of zoos we want. Some have already made difficult choices: they no longer keep species tha
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Questions | 5Questions? Reply to this message or ask Jamie at the reception.
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Sceptics | 5Sceptics are not yet convinced. The companies in the trial chose to take part, they argue, so they were probably the kind of organisations where a shorter week
 SPACE_BETWEEN_NUMBER_AND_WORD | 5This | 5This does not mean that "choice overload" is a myth. What it suggests, rather, is that the effect depends heavily on circumstances. People seem most likely to 
 SPACE_BETWEEN_NUMBER_AND_WORD | 5This | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
+SPACE_BETWEEN_NUMBER_AND_WORD | 5This | 5This does not mean that the original idea was worthless. Few researchers would dispute that processing information actively, rather than recording it passively
+SPACE_BETWEEN_NUMBER_AND_WORD | 5This | 5This does not mean that the situation is hopeless. Small changes in behaviour can make a difference. Studies have shown that simply asking people to think abou
+SPACE_BETWEEN_NUMBER_AND_WORD | 6Lies | 6Lies may have a head start, but they do not have to win the race. The outcome depends, to a large extent, on the choices millions of us make every day.
+SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps the most useful lesson of the pen-versus-keyboard debate lies elsewhere: in the danger of turning a single study into a universal rule. The question is
+SPACE_BETWEEN_NUMBER_AND_WORD | 7Thomas | 7Thomas folded the letter and put it back in his pocket. It no longer seemed necessary. He wiped his shoes carefully on the mat, as his mother had always told h
 STAM_ZONDER_IK | Na help | Na help (werkwoord) gebruik je me.
 STAM_ZONDER_IK | als delete | Welk woord betekent ongeveer hetzelfde als delete?
 STAM_ZONDER_IK | als relax | Welk woord betekent ongeveer hetzelfde als relax?
