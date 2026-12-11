@@ -169,7 +169,6 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 .brontab th{font-size:.85em;color:#666;font-weight:600;background:#faf9f7}
 .bronvoet{font-size:.88em;color:#555}
 .bronvoet .actie{background:#6544B8;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
-@media (prefers-color-scheme:dark){.bron{background:transparent}}
 /* Taalflits */
 .fitbalk{height:8px;background:#e9e6e0;border-radius:6px;overflow:hidden;margin:6px 0 18px}
 .fitbalk i{display:block;height:100%;background:#6544B8;width:100%;transition:width .25s linear}
@@ -553,7 +552,6 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .gspvoortgang{font-size:13px;opacity:.7;margin-top:6px}
 .sktijd{font-size:56px;font-weight:800;line-height:1;margin:12px 0 4px}.sktijd small{display:block;font-size:14px;font-weight:400;opacity:.7}
 .skvink{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}.skvink input{margin-top:4px;width:20px;height:20px}
-@media (prefers-color-scheme:dark){.gspp{background:#1d3440;border-color:#2c4b5a}.gspj{background:#3d2a18;border-color:#5a3d22}}
 
 /* schrijfopdrachten (schrijven.js) */
 .schrbericht{background:#eef6fa;border-left:4px solid #1b8fb0;padding:10px 14px;border-radius:8px;margin:10px 0;font-style:italic}
@@ -565,7 +563,6 @@ details.fout-open[open]>summary{margin-bottom:8px}
 .schrstat{margin:6px 0}.schrstat.goed{color:#1f7a55}.schrstat.let{color:#9a4f12}.schrstat small{display:block;opacity:.8;margin-left:18px}
 .schrnaast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.schrlees{line-height:1.6;margin-top:6px}
 @media (max-width:640px){.schrnaast{grid-template-columns:1fr}}
-@media (prefers-color-scheme:dark){.schrbericht{background:#1d3440}.schrstat.goed{color:#6fd3a6}.schrstat.let{color:#f0b27a}}
 
 /* examentraining en literatuur (examen.js) */
 .exnaast{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
