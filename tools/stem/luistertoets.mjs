@@ -8,7 +8,7 @@ const HIER = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HIER
 const SLEUTEL = process.env.GOOGLE_TTS_KEY, MAX = Number((process.argv.find(a => a.startsWith('--max=')) || '').slice(6)) || Infinity;
 const ctx = {}; vm.createContext(ctx);
 const lees = f => fs.readFileSync(path.join(REPO, 'src', 'inhoud', f), 'utf8');
-vm.runInContext(lees('f1-luistertoetsen.js') + ';' + lees('f5-gesprekken.js') + ';' + lees('g2-kijkfragmenten.js') + ';this.LT={LUISTERTOETSEN:LUISTERTOETSEN.concat(KIJKTOETSEN),LT_STEMMEN,ltRegels,ltSleutel,gesprekOpnameRegels};', ctx);
+vm.runInContext(lees('f1-luistertoetsen.js') + ';' + lees('h8-luistertoetsen.js').replace(/var TAALCHECK_EXTRA[\s\S]*$/,'') + ';' + lees('f5-gesprekken.js') + ';' + lees('h6-spreekkaarten.js').replace(/var TAALCHECK_EXTRA[\s\S]*$/,'') + ';' + lees('g2-kijkfragmenten.js') + ';this.LT={LUISTERTOETSEN:LUISTERTOETSEN.concat(KIJKTOETSEN),LT_STEMMEN,ltRegels,ltSleutel,gesprekOpnameRegels};', ctx);
 const { LUISTERTOETSEN, LT_STEMMEN, ltRegels, ltSleutel, gesprekOpnameRegels } = ctx.LT;
 const regels = new Map();
 for (const t of LUISTERTOETSEN) for (const f of t.fragmenten) for (const r of ltRegels(f)) {

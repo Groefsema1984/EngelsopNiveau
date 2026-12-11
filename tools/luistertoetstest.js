@@ -6,7 +6,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
 // ---------- deel 1: inhoud ----------
 const ctx={}; vm.createContext(ctx);
 const leesInhoud=f=>fs.readFileSync(path.join(__dirname,'..','src','inhoud',f),'utf8');
-vm.runInContext(leesInhoud('f1-luistertoetsen.js')+';'+leesInhoud('g2-kijkfragmenten.js')+';this.LT={LUISTERTOETSEN,KIJKTOETSEN,LT_STEMMEN,LT_VAARDIGHEDEN,ltRegels,ltSleutel};',ctx);
+vm.runInContext(leesInhoud('f1-luistertoetsen.js')+';'+leesInhoud('h8-luistertoetsen.js').replace(/var TAALCHECK_EXTRA[\s\S]*$/,'')+';'+leesInhoud('g2-kijkfragmenten.js')+';this.LT={LUISTERTOETSEN,KIJKTOETSEN,LT_STEMMEN,LT_VAARDIGHEDEN,ltRegels,ltSleutel};',ctx);
 const {LUISTERTOETSEN,KIJKTOETSEN,LT_STEMMEN,LT_VAARDIGHEDEN,ltRegels}=ctx.LT;
 const prob=[]; const ids=new Set(); const vragenTekst=new Set();
 LUISTERTOETSEN.concat(KIJKTOETSEN).forEach(t=>{
@@ -60,7 +60,7 @@ const URL='http://127.0.0.1:8765/index.html';
   const p=await c.newPage(); const wachtOp=async(fase,ms)=>{ const eind=Date.now()+ms; while(Date.now()<eind){ if(await p.evaluate(f=>LT&&LT.fase===f,fase)) return true; await p.waitForTimeout(100) } throw new Error('fase '+fase+' niet bereikt') }; const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(700);
   let r=await p.evaluate(()=>{ go('luistertoets'); return {menu:!!document.querySelector('#menu button.aan')&&document.querySelector('#menu button.aan').textContent, eigen:(document.querySelector('.ltkaart.eigen h2')||{}).textContent, n:document.querySelectorAll('.ltkaart:not(.kijk)').length, k:document.querySelectorAll('.ltkaart.kijk').length} });
-  ok(r.menu==='Luistertoets'&&r.eigen==='Luistertoets klas 2'&&r.n===11&&r.k===5,'overzicht: menuknop, toets voor klas 2 bovenaan, 11 luistertoetsen en 5 kijktoetsen');
+  ok(r.menu==='Luistertoets'&&r.eigen==='Luistertoets klas 2'&&r.n===27&&r.k===5,'overzicht: menuknop, toets voor klas 2 bovenaan, 27 luistertoetsen en 5 kijktoetsen');
   r=await p.evaluate(()=>({k:[ltVoorKlas('klas 3 havo').id,ltVoorKlas('klas 3 vmbo-kb').id,ltVoorKlas('klas 4 vmbo-kb').id,ltVoorKlas('klas 6 vwo').id,ltVoorKlas('groep 4').id]}));
   ok(r.k.join()==='b1,a2,b1,c1,g34','juiste toets per klas (klas 3 havo B1, klas 3 vmbo-kb A2, examen kb B1, vwo 6 C1, groep 4)');
   // toetsmodus: eerst lezen, dan twee keer luisteren, pas daarna verder

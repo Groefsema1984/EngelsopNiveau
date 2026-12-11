@@ -223,7 +223,7 @@ function ltKlaar(){
 }
 SCHERMEN.ltUitslag=function(){
   if(!LT||!LT.uitslag) return SCHERMEN.luistertoets();
-  const t=LT.t, u=LT.uitslag, lijst=t.kijk?ltKijk():LUISTERTOETSEN, i=lijst.indexOf(t), hoger=lijst[i+1], lager=lijst[i-1];
+  const t=LT.t, u=LT.uitslag, lijst=t.kijk?ltKijk():LUISTERTOETSEN, i=lijst.indexOf(t), hoger=lijst.find(x=>x.niv>t.niv), lager=lijst.slice().reverse().find(x=>x.niv<t.niv);
   const zwak=Object.keys(u.perV).filter(s=>u.perV[s]<70).sort((a,b)=>u.perV[a]-u.perV[b]);
   const kop=u.totaal>=85?`Sterk! Luisteren op ${t.ref}-niveau gaat je goed af.`:u.totaal>=70?`Goed. Je luistert op ${t.ref}-niveau.`:u.totaal>=50?`Bijna. Op ${t.ref}-niveau valt nog wat te winnen.`:`Dit niveau is nog pittig. Oefen eerst een niveau lager.`;
   return `<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">${esc(t.naam)} · ${esc(t.ref)}${LT.modus==='oefen'?' · oefenen':''}</span>

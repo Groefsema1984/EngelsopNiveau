@@ -48,7 +48,12 @@ woordenEN(5,'karakter','Hoe is iemand?',[
 woordenEN(6,'wonen','Wonen en klusjes',[
   'neighbour|buurman, buurvrouw|Our ~ has a big dog.|🏡','flat|flat, appartement|We live in a ~ on the fifth floor.|🏢','neighbourhood|buurt, wijk|There is a park in our ~.|🏘️','furniture|meubels|We bought new ~ for the living room.|🛋️',
   'tidy up|opruimen|Please ~ your room!|🧹','do the dishes|afwassen|After dinner I ~.|🍽️|wash up|','hoover|stofzuigen|I ~ the living room on Saturday.|🧹|vacuum|','laundry|was (wasgoed)|Can you put the ~ in the washing machine?|🧺',
-  'mess|rommel|What a ~! Clean it up.|🌪️||order','attic|zolder|Our old toys are in the ~.|🏠||basement','lawn|gazon, grasveld|Dad mows the ~ every week.|🌱','messy|rommelig|My sister\'s room is always ~.|🗑️|untidy|tidy']);
+  'mess|rommel|What a ~! Clean it up.|🌪️||order','attic|zolder|Our old toys are in the ~.|🏠||basement','lawn|gazon, grasveld|Dad mows the ~ every week.|🌱','messy|rommelig|My sister\'s room is always ~.|🗑️|untidy|tidy',
+  'clean|schoon|The kitchen is nice and ~ now.|🧽||dirty',
+  'upstairs|boven (op de verdieping)|My bedroom is ~.|⬆️||downstairs',
+  'comfortable|comfortabel, lekker zittend|This sofa is very ~.|🛋️|comfy|uncomfortable',
+  'modern|modern|They live in a ~ house with big windows.|🏢|new|old-fashioned',
+  'cosy|gezellig, knus|Our living room is very ~ in winter.|🕯️|snug|']);
 woordenEN(6,'seizoenen','Seizoenen en weerbericht',[
   'spring|lente|In ~ the flowers come out.|🌷','summer|zomer|We go to the beach in ~.|☀️','autumn|herfst|The leaves turn brown in ~.|🍂','winter|winter|It is cold in ~.|⛄',
   'foggy|mistig|It is ~. I can\'t see the road.|🌫️','storm|storm|There was a big ~ last night.|⛈️','degrees|graden|It is twenty ~ today.|🌡️','freezing|ijskoud|It\'s ~ outside! Wear a coat.|🥶|very cold|boiling',
@@ -66,7 +71,12 @@ woordenEN(7,'woonplaats','Stad en platteland',[
 woordenEN(7,'uiterlijk','Kleding en uiterlijk',[
   'jeans|spijkerbroek|I usually wear ~ and a T-shirt.|👖','jumper|trui|Put on a warm ~.|🧶|sweater|','trainers|sportschoenen|My new ~ are white.|👟','earrings|oorbellen|She is wearing silver ~.|💍',
   'sunglasses|zonnebril|Don\'t forget your ~!|🕶️','glasses|bril|I can\'t read without my ~.|👓','curly|krullend|He has ~ hair.|👩‍🦱||straight','straight|steil, recht|Her hair is long and ~.|💇‍♀️||curly',
-  'beard|baard|My grandpa has a white ~.|🧔','freckles|sproeten|She has red hair and ~.|🧒','fashionable|modieus, in de mode|These shoes are very ~ this year.|💃|trendy|old-fashioned','wear|dragen (kleding)|What are you going to ~ to the party?|👗']);
+  'beard|baard|My grandpa has a white ~.|🧔','freckles|sproeten|She has red hair and ~.|🧒','fashionable|modieus, in de mode|These shoes are very ~ this year.|💃|trendy|old-fashioned','wear|dragen (kleding)|What are you going to ~ to the party?|👗',
+  'loose|wijd, los (kleren)|These jeans are too ~.|👖|baggy|tight',
+  'tight|strak, krap|These shoes are too ~. They hurt.|👟||loose',
+  'dark|donker (haar)|She has long ~ hair.|🖤||fair',
+  'smart|netjes gekleed|You look very ~ in that suit.|👔|well-dressed|scruffy',
+  'casual|vrijetijds-, informeel|On Fridays we can wear ~ clothes.|👕|informal|formal']);
 woordenEN(7,'wild','Wilde dieren en natuur',[
   'wild|wild|Wolves are ~ animals.|🐺||tame','tail|staart|The dog is wagging its ~.|🐕','wing|vleugel|A bird has two ~s.|🪽','feather|veer|This ~ is from a peacock.|🪶',
   'fur|vacht|The cat has soft ~.|🐈','nest|nest|The birds built a ~ in the tree.|🪺','hunt|jagen|Owls ~ at night.|🦉','insect|insect|An ant is an ~.|🐜',
@@ -76,12 +86,25 @@ woordenEN(7,'wild','Wilde dieren en natuur',[
 woordenEN(8,'geld','Geld en zakgeld',[
   'spend|uitgeven|How much do you ~ on sweets?|💸||save','afford|betalen kunnen, je kunnen veroorloven|I can\'t ~ a new phone.|🤷','pocket money|zakgeld|I get ten euros ~ a week.|🪙|allowance|','cost|kosten|How much does this jacket ~?|🏷️',
   'bargain|koopje|Only five pounds? What a ~!|🤑','discount|korting|Students get a 10% ~.|🏷️','refund|je geld terug|The shoes were broken, so I asked for a ~.|↩️','budget|budget|We have a ~ of 50 euros for the party.|📊',
-  'wallet|portemonnee|I lost my ~ on the bus.|👛|purse|','coin|munt|I found a two-euro ~.|🪙||note','owe|schuldig zijn|You still ~ me five euros!|🧾','worth|waard|This old coin is ~ a lot of money.|💎']);
+  'wallet|portemonnee|I lost my ~ on the bus.|👛|purse|','coin|munt|I found a two-euro ~.|🪙||note','owe|schuldig zijn|You still ~ me five euros!|🧾','worth|waard|This old coin is ~ a lot of money.|💎',
+  'rich|rijk|He became ~ after he sold his company.|💰|wealthy|poor',
+  'poor|arm|Many families in the city are ~.|🪙||rich',
+  'income|inkomen|My sister has a small ~ from her weekend job.|📈|earnings|expenses',
+  'pay back|terugbetalen|Can you ~ the ten euros tomorrow?|🔁|repay|',
+  'worthless|waardeloos|This old coin is ~.|🗑️||valuable',
+  'affordable|betaalbaar|The tickets are quite ~.|👍|reasonable|unaffordable']);
 woordenEN(8,'praten','Praten en overleggen',[
   'agree|het eens zijn|I ~ with you. It\'s a great idea.|👍||disagree','disagree|het oneens zijn|Sorry, but I ~. I think it\'s too expensive.|👎||agree','explain|uitleggen|Can you ~ this exercise to me?|👩‍🏫','suggest|voorstellen|I ~ we go to the cinema.|💡|propose|',
   'complain|klagen|My neighbours ~ about the noise.|😤','mention|noemen, vermelden|She didn\'t ~ the test.|🗣️','discuss|bespreken|Let\'s ~ the plan in class.|💬|talk about|','describe|beschrijven|Can you ~ the man you saw?|📝',
-  'reply|antwoorden|Please ~ to my message.|↩️|answer|','whisper|fluisteren|Don\'t ~ in class!|🤫||shout','shout|schreeuwen|You don\'t have to ~, I can hear you.|📢|yell|whisper','persuade|overhalen, overtuigen|I tried to ~ my parents to get a dog.|🙏|convince|']);
+  'reply|antwoorden|Please ~ to my message.|↩️|answer|','whisper|fluisteren|Don\'t ~ in class!|🤫||shout','shout|schreeuwen|You don\'t have to ~, I can hear you.|📢|yell|whisper','persuade|overhalen, overtuigen|I tried to ~ my parents to get a dog.|🙏|convince|',
+  'mumble|mompelen|Don\'t ~! Speak clearly.|🗣️|mutter|',
+  'rude|onbeleefd|It\'s ~ to interrupt people.|😠|impolite|polite']);
 woordenEN(8,'avontuur','Avontuur en spanning',[
   'adventure|avontuur|Our trip to Scotland was a real ~.|🧭','escape|ontsnappen|The prisoner tried to ~.|🏃','explore|verkennen, ontdekken|Let\'s ~ the old house!|🔦','treasure|schat|The pirates buried the ~ on an island.|💰',
   'danger|gevaar|There is ~ everywhere in the jungle.|⚠️||safety','survive|overleven|How did they ~ in the desert?|🏜️','cave|grot|They found a dark ~ in the rocks.|🕳️','rescue|redden|The firefighters ~d the boy.|🚒|save|',
-  'lost|verdwaald, kwijt|We got ~ in the forest.|🗺️||found','path|pad|Follow the ~ to the lake.|🥾','hide|(zich) verstoppen|The children ~ behind the tree.|🙈||seek','chase|achtervolgen, achternazitten|The dog ~d the cat.|🐕']);
+  'lost|verdwaald, kwijt|We got ~ in the forest.|🗺️||found','path|pad|Follow the ~ to the lake.|🥾','hide|(zich) verstoppen|The children ~ behind the tree.|🙈||seek','chase|achtervolgen, achternazitten|The dog ~d the cat.|🐕',
+  'hidden|verborgen|The treasure was ~ in a cave.|🗝️|secret|visible',
+  'ancient|eeuwenoud|They found an ~ map in the attic.|🏛️|very old|modern',
+  'enter|binnengaan|Never ~ the cave without a torch.|🚪|go in|exit',
+  'risky|riskant|Climbing without a rope is very ~.|🎲|dangerous|safe',
+  'courage|moed|It takes ~ to jump into the cold water.|🦁|bravery|fear']);
