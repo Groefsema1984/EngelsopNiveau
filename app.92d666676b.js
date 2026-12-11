@@ -189,7 +189,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b17b3ad384';
+const BOUW = '92d666676b';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2869,7 +2869,18 @@ V3E({id:'G9.schrijven',niv:9,dom:'G',sub:'schrijven',naam:'Een formele e-mail: i
   'Je schrijft een camping in Cornwall om informatie te vragen over een verblijf in augustus.|Dear Sir or Madam, I am writing to ask for information about your campsite. We would like to stay from 5 to 12 August with two tents. Could you tell me the price and whether dogs are allowed? I look forward to hearing from you. Yours faithfully, Jesse Bakker|Dear Sir or Madam, I\'m writing to ask about your campsite in Cornwall. We\'d like to come in the summer holidays with two tents and our dog. Can you tell me the price and if dogs are allowed? Thanks a lot, it would be great to hear from you soon! Jesse§De inhoud is bijna goed, maar je noemt geen precieze data, en afkortingen (I\'m, We\'d) en Thanks a lot zijn te informeel.|Dear Sir or Madam, I saw your campsite on the internet and the photos look really beautiful. My family loves camping and we have been to France and Germany before. Cornwall must be lovely too. Yours faithfully, Jesse Bakker§Je vertelt over jezelf, maar je zegt niet wanneer je komt, met hoeveel, en wat je wilt weten.|Begin formeel en zeg waarom je schrijft.;Geef de nodige informatie (data, aantal).;Stel duidelijke vragen en sluit formeel af.',
   'Je klaagt bij een webwinkel: je bestelde schoenen kwamen kapot aan.|Dear Sir or Madam, I am writing to complain about the shoes I ordered on 3 March (order number 4471). When they arrived, one of the shoes was damaged. I would like to return them and receive a refund. I look forward to your reply. Kind regards, Noah Visser|Dear Sir or Madam, I am writing to complain about the shoes I ordered from your website last month. When they arrived, one of the shoes was damaged and the box was wet. I am very disappointed, because they were a present for my brother. Kind regards, Noah Visser§Beleefd, maar je noemt geen bestelgegevens en je zegt niet wat je wilt (ruilen of je geld terug).|Dear Sir or Madam, last month I ordered a pair of shoes from your website. They are black and white, and I chose size 43. The delivery was quick and the driver was very friendly. Kind regards, Noah Visser§Je vertelt over de bestelling, maar je zegt niet wat het probleem is of wat je wilt.|Zeg waarover je klaagt (met bestelgegevens).;Zeg wat je wilt (ruilen, geld terug).;Blijf beleefd en formeel.',
   'Je reageert op een vacature voor een vakantiebaan in een Engels zomerkamp.|Dear Ms Hughes, I am writing to apply for the job of activity leader at your summer camp. I am 17 years old and I have experience working with children at my local football club. I am enthusiastic and I speak English and Dutch. I look forward to hearing from you. Kind regards, Lieke de Wit|Dear Ms Hughes, I am writing to apply for the job of activity leader at your summer camp. I would love to spend my summer in England, because I have never been there and my friends say it is beautiful. I look forward to hearing from you. Kind regards, Lieke de Wit§Je vertelt waarom jíj het leuk vindt, maar niet waarom je geschikt bent voor de baan.|Dear Ms Hughes, I am 17 years old and I live in Utrecht with my parents and my cat Mimi. In my free time I like watching series and going shopping with friends. I look forward to hearing from you. Kind regards, Lieke§Je vertelt over jezelf, maar niet voor welke baan je schrijft of waarom je geschikt bent.|Zeg voor welke baan je solliciteert.;Vertel welke ervaring en eigenschappen je hebt.;Sluit formeel af.',
-  'Je bedankt een Engels bedrijf schriftelijk voor je stage.|Dear Mrs Clark, I would like to thank you for the opportunity to do my work placement at your company. I learned a lot about marketing, and everyone made me feel very welcome. I hope to stay in touch. Kind regards, Tess van Dam|Dear Mrs Clark, thanks a lot for my placement, it was really cool! I learned loads about marketing and everyone was super nice to me, especially in the coffee breaks. Hope to see you all again soon, take care! Tess§De inhoud klopt, maar het is te informeel voor een bedrijf (thanks a lot, cool, loads, super).|Dear Mrs Clark, my work placement at your company is now finished. It lasted ten weeks and I worked in the marketing department from Monday to Thursday every week, from nine to five. Kind regards, Tess van Dam§Je vertelt alleen feiten over de stage. Je bedankt niet.|Bedank duidelijk en formeel.;Noem wat je geleerd of gewaardeerd hebt.;Sluit beleefd af.']);
+  'Je bedankt een Engels bedrijf schriftelijk voor je stage.|Dear Mrs Clark, I would like to thank you for the opportunity to do my work placement at your company. I learned a lot about marketing, and everyone made me feel very welcome. I hope to stay in touch. Kind regards, Tess van Dam|Dear Mrs Clark, thanks a lot for my placement, it was really cool! I learned loads about marketing and everyone was super nice to me, especially in the coffee breaks. Hope to see you all again soon, take care! Tess§De inhoud klopt, maar het is te informeel voor een bedrijf (thanks a lot, cool, loads, super).|Dear Mrs Clark, my work placement at your company is now finished. It lasted ten weeks and I worked in the marketing department from Monday to Thursday every week, from nine to five. Kind regards, Tess van Dam§Je vertelt alleen feiten over de stage. Je bedankt niet.|Bedank duidelijk en formeel.;Noem wat je geleerd of gewaardeerd hebt.;Sluit beleefd af.',
+  'Je vraagt een jeugdherberg in Edinburgh of er nog plaats is voor jou en drie vrienden.|Dear Sir or Madam, I am writing to ask whether you have room for four people from 14 to 17 July. We are all sixteen years old. Could you tell me the price per night and whether breakfast is included? I look forward to hearing from you. Yours faithfully, Lotte de Wit|Dear Sir or Madam, I\'m writing to ask if you\'ve got any room for me and my three mates sometime in the summer. We\'re all sixteen and we\'d really love to see Edinburgh and the castle. How much is it and is breakfast included? Cheers and hope to hear from you soon, Lotte§Je noemt geen precieze data, en I\'m, you\'ve, mates en Cheers zijn te informeel.|Dear Sir or Madam, Edinburgh is a beautiful city and my friends and I have always wanted to go there. We have seen many photos of the castle and we think it is amazing. Yours faithfully, Lotte de Wit§Je vraagt niets: geen data, geen aantal, geen prijs.|Zeg waarom je schrijft.;Geef data en het aantal personen.;Stel duidelijke vragen en sluit formeel af.',
+  'Je klaagt bij een busmaatschappij: de bus reed drie keer niet.|Dear Sir or Madam, I am writing to complain about bus line 12 from Hoorn to Alkmaar. Last week the 7.40 bus did not come on three mornings, and as a result I was late for school. I would like to know what you will do to solve this problem. Yours faithfully, Sem Kok|Dear Sir or Madam, I am writing to complain about your buses. They are often late and sometimes they do not come at all, which is very annoying for students like me who have to be at school on time every morning. I hope you understand how frustrating this is. Yours faithfully, Sem Kok§Je noemt geen lijn, tijd of dagen, en je zegt niet wat je wilt.|Dear Sir or Madam, I take bus 12 every day. The drivers are usually friendly and the seats are comfortable. I like sitting at the front. Yours faithfully, Sem Kok§Je klaagt helemaal niet.|Noem precies wat er misging (lijn, tijd, dagen).;Zeg wat het gevolg was.;Zeg wat je wilt en blijf beleefd.',
+  'Je vraagt een museum in Londen informatie over een schoolbezoek.|Dear Sir or Madam, I am writing on behalf of my class to ask about a visit to your museum on 10 April. We are a group of 25 students and two teachers. Do you offer guided tours for schools, and is there a group discount? I look forward to your reply. Yours faithfully, Fleur Mulder|Dear Sir or Madam, my class wants to come and visit your museum sometime in the spring. There are quite a lot of us, students and also some teachers. Can we get a tour of the museum and is it a bit cheaper for big groups? Hope to hear from you soon, it would be great! Fleur§Je noemt geen datum of aantal, en de afsluiting is te informeel.|Dear Sir or Madam, I love museums, especially museums about history. Last year I went to the Rijksmuseum with my family. Yours faithfully, Fleur Mulder§Je vraagt niets over een schoolbezoek.|Zeg namens wie en waarom je schrijft.;Geef datum en aantal.;Stel concrete vragen en sluit formeel af.',
+  'Je bestelde een T-shirt in maat M, maar je kreeg maat XL. Je mailt de webwinkel.|Dear Sir or Madam, I am writing about order 8812, which I received on 2 May. I ordered a T-shirt in size M, but I received size XL. Could you please send me the correct size? I will return the XL shirt. Kind regards, Daan Smit|Dear Sir or Madam, I got the wrong T-shirt from your shop last week. I wanted a normal one, but this one is way too big for me and it looks really silly when I wear it. Please fix it asap and send me a new one, because I need it for a party. Thanks, Daan§Je noemt geen bestelnummer en de toon is te informeel (way too big, asap).|Dear Sir or Madam, I ordered a T-shirt from your shop. It is blue with a white logo. I wear it every weekend and it is very comfortable. Kind regards, Daan Smit§Je noemt het probleem niet: de verkeerde maat.|Noem het bestelnummer.;Zeg wat er mis is.;Zeg wat je wilt.',
+  'Je wilt je aanmelden voor een zomercursus Engels in Brighton en vraagt om informatie.|Dear Sir or Madam, I am interested in your two-week summer course in Brighton. Could you tell me the dates, the price and whether accommodation with a host family is included? I am fifteen and my level of English is intermediate. Yours faithfully, Iris Jansen|Dear Sir or Madam, I\'d like to do one of your English courses this summer, because I think Brighton looks like a really fun place to be. What does it cost? I\'m fifteen and my English is OK, I think, but it could be better. Bye for now and thanks, Iris§Te informeel (I\'d, Bye) en je vraagt niet naar data of onderdak.|Dear Sir or Madam, Brighton is near the sea and I think it is a nice town. My aunt went there in 2015. Yours faithfully, Iris Jansen§Je vraagt niets over de cursus.|Zeg in welke cursus je interesse hebt.;Stel concrete vragen (data, prijs, onderdak).;Geef relevante informatie over jezelf.',
+  'Je mailt een sportschool omdat je abonnement twee keer is afgeschreven.|Dear Sir or Madam, I am writing because my monthly membership fee was charged twice in March. My membership number is 30219. Could you please refund the second payment of 25 pounds? I look forward to hearing from you. Kind regards, Milan Bos|Dear Sir or Madam, I think I paid too much money to your gym this month, and I am not happy about it at all. I always pay on time and I come to train three times a week. Give me my money back as soon as possible, please. Kind regards, Milan Bos§Te bot (Give me my money back) en je noemt geen lidnummer of bedrag.|Dear Sir or Madam, I go to your gym three times a week. I like the new machines and the music. Kind regards, Milan Bos§Je zegt niets over de dubbele betaling.|Zeg wat er misging.;Noem lidnummer en bedrag.;Vraag beleefd om een oplossing.',
+  'Je vraagt een bibliotheek of je een boek langer mag lenen.|Dear Sir or Madam, I borrowed the book "Wonder" on 1 June, and it is due back on 22 June. Unfortunately, I have not finished it yet, because I have exams. Would it be possible to extend the loan by two weeks? Kind regards, Eva Dekker|Dear Sir or Madam, can I keep my library book a bit longer? I\'m not done with it yet, because I have had a really busy few weeks at school with lots of tests and homework. It would be really nice if that\'s OK. Thanks a lot and see you soon! Eva§Je noemt titel noch datum, en de toon is te informeel.|Dear Sir or Madam, "Wonder" is a really good book about a boy called Auggie. I think everybody should read it. Kind regards, Eva Dekker§Je stelt de vraag om langer te lenen niet.|Noem het boek en de datum.;Geef een reden.;Stel je vraag beleefd.',
+  'Je hebt je jas laten liggen in een restaurant en mailt het restaurant.|Dear Sir or Madam, I had dinner at your restaurant on Saturday 8 May and I think I left my coat there. It is a dark green raincoat with a black hood. Could you let me know if it has been found? Kind regards, Lars Peters|Dear Sir or Madam, I think I lost my coat at your place a while ago, when I came to eat there with my family. The food was really nice by the way. Did you find it? Could you let me know? It would be great to get it back! Thanks, Lars§Je noemt geen datum of beschrijving, en de toon is te informeel.|Dear Sir or Madam, the food in your restaurant was delicious, especially the pasta. Kind regards, Lars Peters§Je zegt niets over je jas.|Noem wanneer je er was.;Beschrijf wat je kwijt bent.;Vraag beleefd of het gevonden is.',
+  'Je mailt een theater omdat je kaartjes wilt ruilen voor een andere avond.|Dear Sir or Madam, I bought two tickets for "The Lion King" on Friday 12 November (booking reference LK204). Unfortunately, I can no longer attend that evening. Would it be possible to exchange them for Saturday 13 November? Yours faithfully, Noor Hendriks|Dear Sir or Madam, I can\'t come to the show on Friday, because something else came up and I really can\'t change it. Can I come on Saturday instead? I really don\'t want to miss it, because my friend says it is amazing. Thanks so much, Noor§Je noemt geen voorstelling, datum of boekingsnummer, en het is te informeel.|Dear Sir or Madam, I have seen "The Lion King" twice and I love the songs. Yours faithfully, Noor Hendriks§Je vraagt niet om te ruilen.|Noem de voorstelling, datum en boekingsnummer.;Leg uit waarom je schrijft.;Stel een concreet voorstel.',
+  'Je vraagt een fietsverhuur in Amsterdam informatie namens je Engelse gastgezin.|Dear Sir or Madam, I am writing on behalf of a British family of four who are visiting Amsterdam from 3 to 6 August. Could you tell me whether you rent out children\'s bikes, and what the price is per day? I look forward to hearing from you. Kind regards, Tim Vos|Dear Sir or Madam, some English people who are staying with my family want to rent bikes when they visit Amsterdam this summer. Have you got any bikes for them, also for the children? And how much do they cost? Let me know soon, thanks! Tim§Je noemt geen data of aantal, en de toon en afsluiting zijn te informeel (Let me know soon, thanks!).|Dear Sir or Madam, Amsterdam has more bikes than people, and cycling is very popular in the Netherlands. Kind regards, Tim Vos§Je vraagt niets.|Zeg namens wie je schrijft.;Geef data en aantal.;Stel concrete vragen.',
+  'Je meldt bij je Engelse uitwisselingsschool dat je later aankomt.|Dear Ms Taylor, I am writing to let you know that my flight to Bristol has been changed. I will now arrive on Monday 4 March at 6 p.m. instead of 2 p.m. I am sorry for any inconvenience. Kind regards, Julia Meijer|Dear Ms Taylor, I wanted to tell you that my flight to Bristol is a bit different now, so I\'m coming later than we planned. I\'m really sorry about that! I hope it isn\'t a problem for you or my host family. See you soon and thanks, Julia§Je noemt de nieuwe tijd niet en de toon is te informeel.|Dear Ms Taylor, I am really looking forward to the exchange and to meeting my host family. Kind regards, Julia Meijer§Je meldt niet dat je later komt.|Zeg waarom je schrijft.;Geef de nieuwe dag en tijd.;Bied je excuses aan en sluit formeel af.']);
 
 // ---------- Niveau 9: spreken ----------
 zegEN({id:'M9.situaties',niv:9,dom:'M',sub:'situaties',naam:'Klagen, informatie vragen en oplossen',opdracht:'Wat zeg je?'},[
@@ -3728,14 +3739,32 @@ tikEN(9,'Tik de foute vorm aan: passive, used to en -ing','Lijdende vorm: [[be +
   'I *use* to play the piano when I was young.|Vroeger: [[used to]]. [[I used to play the piano.]]|vorm',
   'She is good at *swim*.|Na [[good at]] de -ing-vorm: [[She is good at swimming.]]|vorm',
   'I look forward to *meet* you.|Na [[look forward to]] de -ing-vorm: [[I look forward to meeting you.]]|vorm',
-  'He enjoys *to read* comics.|Na [[enjoy]] de -ing-vorm: [[He enjoys reading comics.]]|vorm']);
+  'He enjoys *to read* comics.|Na [[enjoy]] de -ing-vorm: [[He enjoys reading comics.]]|vorm',
+  'The letter was *wrote* by my grandmother.|Lijdende vorm: [[was + voltooid deelwoord]]: [[The letter was written by my grandmother.]]|vorm',
+  'I am looking forward to *see* you.|Na [[look forward to]] komt de -ing-vorm: [[I am looking forward to seeing you.]]|vorm',
+  'We *use* to live in a flat, but now we have a house.|Vroeger wel, nu niet meer: [[used to]]. [[We used to live in a flat.]]|tijd',
+  'English *is speak* in many countries.|Lijdende vorm: [[is spoken]]. [[English is spoken in many countries.]]|vorm',
+  'She is good at *draw* animals.|Na een voorzetsel ([[at]]) komt de -ing-vorm: [[She is good at drawing animals.]]|vorm',
+  'The new school *will built* next year.|Lijdende vorm in de toekomst: [[will be built]]. [[The new school will be built next year.]]|vorm',
+  'He gave up *smoke* last year.|Na [[give up]] komt de -ing-vorm: [[He gave up smoking last year.]]|vorm',
+  'My bike *was stole* yesterday.|Lijdende vorm: [[was stolen]]. [[My bike was stolen yesterday.]]|vorm',
+  'Did you *used* to play the piano?|Na [[did]] staat [[use to]] zonder -d: [[Did you use to play the piano?]]|vorm']);
 bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: [[The bridge + was built + in 1890]]. In een beleefde, ingesloten vraag staat de gewone woordvolgorde: [[Could you tell me where the station is?]]',[
   'The bridge # was built # in 1890',
   'I # used to # live # in Spain',
   'She # is # interested # in # photography',
   'Football # is played # all over # the world',
   'He # enjoys # playing # the guitar',
-  'Could # you # tell me # where # the station is?']);
+  'Could # you # tell me # where # the station is?',
+  'The museum # was opened # by the Queen',
+  'We # used to # go # camping # every summer',
+  'I # am # looking forward # to # the holidays',
+  'Could # you # tell me # what time # the film starts?',
+  'The windows # are cleaned # every week',
+  'She # is # afraid # of # spiders',
+  'They # stopped # talking # when the teacher # came in',
+  'Do you know # where # the nearest # bank is?',
+  'This song # was written # in 1985']);
 
 // ---------- niveau 10 (eind vmbo kader en mavo, B1) ----------
 tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnlijk of onwerkelijk: [[If I had…, I would…]] (geen [[would]] na [[if]]). Eerder in het verleden: [[had + voltooid deelwoord]]. Na [[I wish]] een stap terug in de tijd: [[I wish I could…]]',[
@@ -3744,14 +3773,32 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'I wish I *can* speak French.|Na [[I wish]]: [[could]]. [[I wish I could speak French.]]|tijd',
   'The letter was *wrote* by my grandmother.|Voltooid deelwoord: [[written]]. [[The letter was written by my grandmother.]]|vorm',
   'You mustn\'t *to* shout in the library.|Na [[mustn\'t]] geen [[to]]: [[You mustn\'t shout.]]|vorm',
-  'If he *studied* harder, he would have passed the test.|Onwerkelijk verleden: [[If he had studied harder, he would have passed.]]|tijd']);
+  'If he *studied* harder, he would have passed the test.|Onwerkelijk verleden: [[If he had studied harder, he would have passed.]]|tijd',
+  'If I *would have* money, I would buy a new phone.|In de if-zin geen would: [[If I had money, I would buy a new phone.]]|tijd',
+  'I wish I *can* speak Chinese.|Na [[I wish]] over nu: past simple. [[I wish I could speak Chinese.]]|tijd',
+  'When we arrived, the film already *started*.|Eerder in het verleden: past perfect. [[the film had already started.]]|tijd',
+  'If she had studied, she *would pass* the exam.|Derde voorwaardelijke zin: [[would have passed]].|tijd',
+  'He said that he *is* tired.|Indirecte rede na [[said]]: een stap terug in de tijd. [[He said that he was tired.]]|tijd',
+  'If I *was* you, I would apologise.|Bij advies gebruik je [[If I were you]].|vorm',
+  'She asked me where *did I live*.|In een indirecte vraag gewone woordvolgorde: [[She asked me where I lived.]]|zinsbouw',
+  'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
+  'I wish I *didn\'t say* that yesterday.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
 bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
   'If I had more money, # I # would # travel # the world',
   'She # told me # that # she # was tired',
   'The film # had already # started # when we arrived',
   'I wish # I # could # speak # Japanese',
   'He # asked me # where # I lived',
-  'You # don\'t have to # come # if you don\'t want to']);
+  'You # don\'t have to # come # if you don\'t want to',
+  'If I # had # more time, # I would # learn # to play the guitar',
+  'She # told me # that # she # had lost # her keys',
+  'I wish # I # could # fly',
+  'If we # had left # earlier, # we would have # caught # the train',
+  'He # asked me # whether # I # liked # jazz',
+  'By the time # we arrived, # the shop # had closed',
+  'If it # rains # tomorrow, # we will # stay # at home',
+  'They # said # they # would come # the next day',
+  'I # wish # I # had # listened # to you']);
 
 // ---------- niveau 11 (eind havo, B2) ----------
 tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkwoord past bij de kern van het onderwerp: [[The number of students has…]], [[Everybody has…]]. Na [[It\'s time]] en [[I\'d rather (you)]] volgt de verleden tijd. Na [[deny]] de -ing-vorm. Na [[Hardly]] vooraan volgt inversie: [[Hardly had I…]]',[
@@ -3760,14 +3807,32 @@ tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkw
   'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] de verleden tijd: [[I\'d rather you didn\'t tell anyone.]]|tijd',
   'It\'s time we *go* home.|Na [[It\'s time we]] de verleden tijd: [[It\'s time we went home.]]|tijd',
   'He denied *to steal* the money.|Na [[deny]] de -ing-vorm: [[He denied stealing the money.]]|vorm',
-  'Hardly *I had* arrived when it started to rain.|Na [[Hardly]] vooraan: inversie. [[Hardly had I arrived when…]]|zinsbouw']);
+  'Hardly *I had* arrived when it started to rain.|Na [[Hardly]] vooraan: inversie. [[Hardly had I arrived when…]]|zinsbouw',
+  'The number of students *are* growing every year.|De kern is [[the number]] (enkelvoud): [[The number of students is growing.]]|vorm',
+  'Neither of my brothers *are* coming to the party.|Na [[neither of]] meestal enkelvoud in formeel Engels: [[Neither of my brothers is coming.]]|vorm',
+  'Not only *she plays* the piano, but she also sings.|Na [[Not only]] vooraan: inversie. [[Not only does she play the piano…]]|zinsbouw',
+  'It\'s time we *go* home.|Na [[It\'s time we]] volgt de past simple: [[It\'s time we went home.]]|tijd',
+  'Every one of the answers *were* correct.|De kern is [[every one]] (enkelvoud): [[Every one of the answers was correct.]]|vorm',
+  'Hardly *I had* sat down when the phone rang.|Na [[Hardly]] vooraan: inversie. [[Hardly had I sat down…]]|zinsbouw',
+  'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] volgt de past simple: [[I\'d rather you didn\'t tell anyone.]]|tijd',
+  'The police *is* investigating the case.|[[Police]] is altijd meervoud: [[The police are investigating the case.]]|vorm',
+  'He suggested *to go* to the cinema.|Na [[suggest]] de -ing-vorm of een that-zin: [[He suggested going to the cinema.]]|vorm']);
 bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([[Hardly, Not only, Never]]), dan volgt inversie: [[Hardly + had + we + arrived]]. Vergelijkende constructie: [[The more…, the better…]]. [[Neither… nor…]] verbindt twee onderwerpen.',[
   'Hardly # had # we # arrived # when the storm began',
   'Not only # is # she # clever, # she is also kind',
   'The more # you # practise, # the better # you get',
   'It # is # high time # we left',
   'Neither # my brother # nor # my sister # likes # spiders',
-  'She # is used to # working # late']);
+  'She # is used to # working # late',
+  'Not only # did she # win the race, # but she # also # broke the record',
+  'Hardly # had I # arrived # when # it started # to rain',
+  'Never # have I # seen # such # a beautiful sunset',
+  'It\'s time # we # went # home',
+  'I\'d rather # you # didn\'t # tell # anyone',
+  'The number of # cars # in the city # has increased',
+  'Only then # did he # realise # his mistake',
+  'Rarely # do we # see # snow # in April',
+  'No sooner # had she # left # than # the phone rang']);
 
 // ---------- niveau 12 (eind vwo, C1) ----------
 tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een voorwaardelijke zin: [[Had I known…]] (= [[If I had known]]). Na [[Little]] of [[Under no circumstances]] vooraan: inversie met een hulpwerkwoord. [[Be used to]] + -ing. Een deelwoordzin: [[Having finished…]]',[
@@ -3776,14 +3841,32 @@ tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een
   'I would sooner you *have* asked me first.|Na [[I would sooner you]] (over het verleden): [[had asked]].|tijd',
   'Under no circumstances *you should* open this door.|Na [[Under no circumstances]]: inversie. [[Under no circumstances should you open this door.]]|zinsbouw',
   'She is used to *work* late.|Na [[be used to]] de -ing-vorm: [[She is used to working late.]]|vorm',
-  'Having *finish* the report, he went home.|Deelwoordzin: [[Having finished the report, he went home.]]|vorm']);
+  'Having *finish* the report, he went home.|Deelwoordzin: [[Having finished the report, he went home.]]|vorm',
+  'Were the government *to raises* taxes, many people would protest.|Na [[Were … to]] het hele werkwoord: [[Were the government to raise taxes…]]|vorm',
+  'Should you *needed* any help, please contact us.|Na [[Should you]] het hele werkwoord: [[Should you need any help…]]|vorm',
+  'Not until the next morning she *realised* what had happened.|Na [[Not until …]] vooraan: inversie. [[Not until the next morning did she realise…]]|zinsbouw',
+  'Having *spend* years abroad, she spoke four languages.|Deelwoordzin: [[Having spent years abroad…]]|vorm',
+  'It is essential that every student *attends* the meeting.|Na [[It is essential that]] de aanvoegende wijs zonder -s: [[that every student attend the meeting.]]|vorm',
+  'Seldom *we have* seen such dedication.|Na [[Seldom]] vooraan: inversie. [[Seldom have we seen…]]|zinsbouw',
+  'The report, *who* was published yesterday, caused a stir.|Bij een ding: [[which]]. [[The report, which was published yesterday…]]|vorm',
+  'On no account *you should* leave the building.|Na [[On no account]]: inversie. [[On no account should you leave the building.]]|zinsbouw',
+  'She insisted that he *apologises* immediately.|Na [[insist that]] de aanvoegende wijs: [[that he apologise immediately.]]|vorm']);
 bouwEN(12,'Bouw de zin','Formele inversie: [[Had I known…]], [[Were the government to…]], [[Little did he know…]], [[Not until…did we…]], [[Only then did she…]]. Het hulpwerkwoord staat dan vóór het onderwerp.',[
   'Had I # known # about the delay, # I would have # taken # the train',
   'Little # did # he # know # what was waiting for him',
   'Under no circumstances # should # you # open # this door',
   'Were # the government # to raise taxes, # many people # would protest',
   'Not until # the next morning # did # we # realise # our mistake',
-  'Only then # did # she # understand # the problem']);
+  'Only then # did # she # understand # the problem',
+  'Had I # known # the truth, # I would # have acted # differently',
+  'Were # the plan # to fail, # we would # need # a backup',
+  'Little # did they # know # what # lay ahead',
+  'Should # you # require # further information, # please contact us',
+  'On no account # should # visitors # feed # the animals',
+  'Not until # later # did I # understand # her decision',
+  'Seldom # has # a book # caused # such controversy',
+  'Having # completed # the survey, # the students # analysed # the data',
+  'So # tired # was she # that # she fell asleep # immediately']);
 
 // ===== Extra woordenschat groep 5 t/m klas 2 (niveau 3-8), december 2026 =====
 // Zes extra thema's per twee niveaus, elk 12 woorden: zo groeit de woordenschat van niveau 3-8 van ruim 200 naar ruim 400 woorden.
