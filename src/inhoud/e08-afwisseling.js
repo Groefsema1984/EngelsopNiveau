@@ -54,14 +54,28 @@ tikEN(5,'Tik de foute vorm aan: present simple en continuous','Iets wat je vaak 
   'He doesn\'t *plays* tennis.|Na [[doesn\'t]] geen -s: [[He doesn\'t play tennis.]]|s3',
   'Listen! They are *sing* a song.|Nu bezig: [[are + -ing]]. [[They are singing a song.]]|tijd',
   'My brother *go* to school by bus.|My brother = he, dus [[goes]]: [[My brother goes to school by bus.]]|s3',
-  'Does she *has* a phone?|Na [[does]] het hele werkwoord: [[Does she have a phone?]]|s3']);
+  'Does she *has* a phone?|Na [[does]] het hele werkwoord: [[Does she have a phone?]]|s3',
+  'I *likes* reading comics.|Bij [[I]] geen -s: [[I like reading comics.]]|s3',
+  'Be quiet! Dad is *work*.|Nu bezig: [[is + -ing]]. [[Dad is working.]]|tijd',
+  'We *doesn\'t* have a dog.|Bij [[we]] hoort [[don\'t]]: [[We don\'t have a dog.]]|s3',
+  'My sister *watch* TV every evening.|My sister = she, dus [[watches]]: [[My sister watches TV every evening.]]|s3',
+  'Do you *wants* some cake?|Na [[do]] geen -s: [[Do you want some cake?]]|s3',
+  'Look! It *snow*!|Nu bezig: [[is + -ing]]. [[Look! It is snowing!]]|tijd',
+  'The shop doesn\'t *opens* on Sunday.|Na [[doesn\'t]] geen -s: [[The shop doesn\'t open on Sunday.]]|s3']);
 bouwEN(5,'Bouw de zin','Vragen in de present simple maak je met [[do/does]]: [[Where + do + you + live?]] Een ontkenning met [[don\'t/doesn\'t]]: [[She + doesn\'t + like + tomatoes]].',[
   'She # doesn\'t # like # tomatoes',
   'Where # do # you # live?',
   'They # are playing # football # in the park',
   'What time # do # you # get up?',
   'My brother # is # taller # than me',
-  'Does # your sister # speak # English?']);
+  'Does # your sister # speak # English?',
+  'My cat # doesn\'t # like # water',
+  'Do # your parents # work # in Amsterdam?',
+  'Why # are # you # laughing?',
+  'The children # are # playing # outside',
+  'How # does # your dad # get # to work?',
+  'I # don\'t # eat # meat',
+  'What # is # your brother # doing?']);
 
 // ---------- niveau 6 (groep 8) ----------
 tikEN(6,'Tik de foute vorm aan: past simple','Voor iets wat voorbij is (gisteren, vorige week): past simple. Regelmatig: -ed ([[watched]]). Onregelmatig: leren ([[go → went]], [[buy → bought]]). Na [[did]] en [[didn\'t]] komt het hele werkwoord: [[Did you see…?]]',[
@@ -70,14 +84,28 @@ tikEN(6,'Tik de foute vorm aan: past simple','Voor iets wat voorbij is (gisteren
   'She *buyed* a new bag.|[[buy]] is onregelmatig: [[bought]]. [[She bought a new bag.]]|vorm',
   'Did you *saw* the match?|Na [[did]] het hele werkwoord: [[Did you see the match?]]|vorm',
   'He didn\'t *came* to school.|Na [[didn\'t]] het hele werkwoord: [[He didn\'t come to school.]]|vorm',
-  'Last summer they *swimmed* in the lake.|[[swim]] is onregelmatig: [[swam]]. [[Last summer they swam in the lake.]]|vorm']);
+  'Last summer they *swimmed* in the lake.|[[swim]] is onregelmatig: [[swam]]. [[Last summer they swam in the lake.]]|vorm',
+  'I *buyed* a new game.|[[buy]] is onregelmatig: [[bought]]. [[I bought a new game.]]|vorm',
+  'Last week we *are* in London.|Last week = voorbij: [[were]]. [[Last week we were in London.]]|tijd',
+  'Did she *went* to school?|Na [[did]] het hele werkwoord: [[Did she go to school?]]|vorm',
+  'Yesterday she *go* to the dentist.|Yesterday = voorbij: [[went]]. [[Yesterday she went to the dentist.]]|tijd',
+  'They *eated* all the cake.|[[eat]] is onregelmatig: [[ate]]. [[They ate all the cake.]]|vorm',
+  'Two days ago I *see* a fox in the garden.|Two days ago = voorbij: [[saw]]. [[Two days ago I saw a fox in the garden.]]|tijd',
+  'We didn\'t *played* outside.|Na [[didn\'t]] het hele werkwoord: [[We didn\'t play outside.]]|vorm']);
 bouwEN(6,'Bouw de zin','In de past simple maak je vragen met [[did]]: [[Did + you + see + the film?]] Na [[did]] komt het hele werkwoord. Een tijd zoals [[last Sunday]] mag achteraan of vooraan.',[
   'We # went # to the zoo # last Sunday|ook=3,0,1,2',
   'Did # you # see # the film?',
   'She # bought # a new # jacket',
   'Where # did # they # go?',
   'I # didn\'t # do # my homework',
-  'What # did # you # have # for lunch?']);
+  'What # did # you # have # for lunch?',
+  'Did # she # call # you?',
+  'I # didn\'t # see # him',
+  'What # did # you # buy?',
+  'They # were # very # tired',
+  'Where # did # you # find # it?',
+  'My parents # bought # a new # car',
+  'Why # was # he # late?']);
 
 // ---------- niveau 7 (klas 1) ----------
 tikEN(7,'Tik de foute vorm aan: tijden in de brugklas','Was je ergens mee bezig? [[was/were + -ing]]. Ervaring of resultaat: [[have/has + voltooid deelwoord]] ([[have eaten]], [[has gone]]). Na [[will]] komt het hele werkwoord zonder [[to]].',[
@@ -86,14 +114,28 @@ tikEN(7,'Tik de foute vorm aan: tijden in de brugklas','Was je ergens mee bezig?
   'They didn\'t *went* to the party.|Na [[didn\'t]] het hele werkwoord: [[They didn\'t go to the party.]]|vorm',
   'She has *went* home.|Voltooid deelwoord van [[go]] is [[gone]]: [[She has gone home.]]|vorm',
   'It will *to* rain tomorrow.|Na [[will]] geen [[to]]: [[It will rain tomorrow.]]|vorm',
-  'She *is* born in 2012.|Geboren worden is voorbij: [[She was born in 2012.]]|tijd']);
+  'She *is* born in 2012.|Geboren worden is voorbij: [[She was born in 2012.]]|tijd',
+  'I was *read* when the phone rang.|Bezig in het verleden: [[was reading]]. [[I was reading when the phone rang.]]|tijd',
+  'Has he ever *saw* a whale?|Na [[has]] het voltooid deelwoord: [[Has he ever seen a whale?]]|vorm',
+  'We will *to* visit you soon.|Na [[will]] geen [[to]]: [[We will visit you soon.]]|vorm',
+  'They have *went* to the beach.|Voltooid deelwoord van [[go]] is [[gone]]: [[They have gone to the beach.]]|vorm',
+  'She *don\'t* like horror films.|Bij [[she]] hoort [[doesn\'t]]: [[She doesn\'t like horror films.]]|s3',
+  'I have never *drive* a car.|Na [[have]] het voltooid deelwoord: [[I have never driven a car.]]|vorm',
+  'We were *sit* in the garden when it started to rain.|Bezig in het verleden: [[were sitting]].|tijd']);
 bouwEN(7,'Bouw de zin','Present perfect: [[have/has + (ever/never) + voltooid deelwoord]]: [[Have you ever been to London?]] Past continuous: [[was/were + -ing]]. Een tijd of bijzin mag vaak ook vooraan.',[
   'I # was walking # home # when it started to rain|ook=3,0,1,2',
   'Have # you # ever # been # to London?',
   'She # has # never # eaten # sushi',
   'It # is going to # rain # tomorrow|ook=3,0,1,2',
   'How long # does # the journey # take?',
-  'We # will # help # you']);
+  'We # will # help # you',
+  'Has # she # ever # been # to Paris?',
+  'They # were # watching # TV',
+  'I # have # never # seen # snow',
+  'Are # you # going to # buy # it?',
+  'What # were # you # doing?',
+  'We # will # call # you',
+  'He # has # lost # his keys']);
 
 // ---------- niveau 8 (klas 2) ----------
 tikEN(8,'Tik de foute vorm aan: present perfect of past simple?','Staat er een afgelopen tijdstip ([[yesterday, last year, ago, in 2019]])? Dan past simple, geen [[have/has]]. Met [[since]] of [[for]] voor iets wat nog doorloopt: present perfect ([[I have lived here since 2015]]). Na [[if]] geen [[will]].',[
@@ -102,14 +144,28 @@ tikEN(8,'Tik de foute vorm aan: present perfect of past simple?','Staat er een a
   'We *have* visited London last year.|[[last year]] is voorbij: [[We visited London last year.]]|tijd',
   'If it *will* rain, we will stay at home.|Na [[if]] geen [[will]]: [[If it rains, we will stay at home.]]|tijd',
   'He has never *flew* in a plane.|Voltooid deelwoord van [[fly]] is [[flown]]: [[He has never flown in a plane.]]|vorm',
-  'I *am knowing* the answer.|[[know]] gebruik je niet met -ing: [[I know the answer.]]|tijd']);
+  'I *am knowing* the answer.|[[know]] gebruik je niet met -ing: [[I know the answer.]]|tijd',
+  'I *have seen* him yesterday.|[[yesterday]] is voorbij: [[I saw him yesterday.]]|tijd',
+  'She has *wrote* three books.|Voltooid deelwoord van [[write]] is [[written]]: [[She has written three books.]]|vorm',
+  'We *know* each other since 2018.|[[since]] en het loopt nog door: [[We have known each other since 2018.]]|tijd',
+  'If you *will* help me, I will help you.|Na [[if]] geen [[will]]: [[If you help me, I will help you.]]|tijd',
+  'He has *broke* his arm.|Voltooid deelwoord van [[break]] is [[broken]]: [[He has broken his arm.]]|vorm',
+  'I *am wanting* a new bike.|[[want]] gebruik je niet met -ing: [[I want a new bike.]]|tijd',
+  'They *have* moved to Spain in 2020.|[[in 2020]] is een afgelopen tijdstip: [[They moved to Spain in 2020.]]|tijd']);
 bouwEN(8,'Bouw de zin','Present perfect met [[for]] (een periode) of [[since]] (een beginpunt): [[I + have lived + here + for ten years]]. Overtreffende trap: [[the best player]]. Advies: [[should + hele werkwoord]].',[
   'I # have lived # here # for ten years',
   'She # is # the best # player # in the team',
   'How many # countries # have # you # visited?',
   'He # has just # finished # his homework',
   'You # should # wear # a helmet',
-  'If it rains, # we # will stay # at home']);
+  'If it rains, # we # will stay # at home',
+  'We # have known # each other # for years',
+  'This # is # the most # expensive # bag',
+  'Have # you # finished # your # homework?',
+  'You # shouldn\'t # eat # so many # sweets',
+  'She # has # already # left',
+  'Which # is # the biggest # city?',
+  'How long # have # you # lived # here?']);
 
 // ---------- niveau 9 (klas 3, A2) ----------
 tikEN(9,'Tik de foute vorm aan: passive, used to en -ing','Lijdende vorm: [[be + voltooid deelwoord]] ([[was built]], [[is spoken]]). Vroeger wel, nu niet meer: [[used to]]. Na [[good at]], [[enjoy]] en [[look forward to]] komt de -ing-vorm.',[

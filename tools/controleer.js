@@ -15,7 +15,7 @@ const N=+process.env.N||300;
 // afspraak onderwijskwaliteit (11-12): het goede antwoord mag niet vaak duidelijk het langst zijn ("kies de langste" werkt dan).
 // Langst = uniek langst en minstens 1,25 x de langste foute keuze (alleen als een optie 12+ tekens heeft). Grens per leerdoel: 40%.
 // Uitgezonderd: woordbetekenissen die automatisch uit woordenlijsten komen (W) en losse winkelzinnen (M4.winkel).
-const VARIANT_MIN=15;
+const VARIANT_MIN=15, VARIANT_MIN_58=12;
 const LANG_GRENS=0.4, LANG_UIT=ld=>/^W\d+\.|^M4\.winkel$|^G\d+\.bouw$/.test(ld.id);
 const UITLEG_PER_KEUZE=ld=>/^L\d+\.(hoofdzaak|verbanden|kritisch|fictie)$|^G\d+\.foutwoord$|^M\d+\.cultuur$/.test(ld.id);
 for(const ld of LDS){
@@ -59,6 +59,8 @@ for(const ld of LDS){
   // afspraak verbeterronde 5 (11-12): op havo/vwo (niveau 9-12) heeft elk leerdoel minstens 15 verschillende vragen,
   // anders onthoudt een leerling bij herhalen het antwoord in plaats van de stof. Verschillend = andere vraag, tekst of goed antwoord.
   if(ld.niv>=9&&ld.opties&&N>=200&&verschil.size<VARIANT_MIN) meld(ld,'maar '+verschil.size+' verschillende vragen (minimum '+VARIANT_MIN+' op niveau 9-12)');
+  // afspraak verbeterronde 9 (11-12): op niveau 5-8 (groep 7 tot en met klas 2) minstens 12 verschillende vragen per leerdoel.
+  if(ld.niv>=5&&ld.niv<=8&&ld.opties&&N>=200&&verschil.size<VARIANT_MIN_58) meld(ld,'maar '+verschil.size+' verschillende vragen (minimum '+VARIANT_MIN_58+' op niveau 5-8)');
   if(ld.opties&&gezien.size<4){ console.log('⚠',ld.id,'weinig verschillende meerkeuzevragen ('+gezien.size+')'); waarsch++ }
 }
 // dekking: elk niveau elk domein minstens 3 leerdoelen (anders toets en instaptoets te eentonig)
