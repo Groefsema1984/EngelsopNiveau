@@ -51,7 +51,9 @@ COMMA_COMPOUND_SENTENCE_2 |  So | Alinea 4 begint met So what can you do? Er vol
 COMMA_COMPOUND_SENTENCE_2 |  and | 2The good news first: the game looks fantastic. The planets are colourful and the music is exciting. The missions are varied, too: one moment you are racing thr
 COMMA_COMPOUND_SENTENCE_2 |  and | 5This does not mean that all volunteering abroad is bad. Projects that are run by local people, that ask for skills volunteers actually have and that last long 
 COMMA_COMPOUND_SENTENCE_2 |  and | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
+COMMA_COMPOUND_SENTENCE_2 |  and | I like it because it's exciting and the characters are funny.
 COMMA_COMPOUND_SENTENCE_2 |  and | I watched "The Lost City" last weekend. In my opinion, it is one of the best adventure films of the year. The story is exciting and the actors are really funny.
+COMMA_COMPOUND_SENTENCE_2 |  and | Please start your presentation. What is your hobby and how did you start?
 COMMA_COMPOUND_SENTENCE_2 |  and | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 CONDITIONAL_CLAUSE | will rain | If it will rain, we will stay at home.
 CONDITIONAL_CLAUSE | would have | If I would have more time, I would learn Spanish.
@@ -91,6 +93,7 @@ EN_A_VS_AN | a | The shoes were broken, so I asked for a r….
 EN_A_VS_AN | an | Na a of an komt één ding, geen meervoud.
 EN_A_VS_AN | an | a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
 EN_A_VS_AN | an | a, an en the. a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
+EN_COMPOUNDS_WELL_INFORMED | well informed | While it is true that some sixteen-year-olds are not very interested in politics, this does not mean they are incapable of making a responsible choice. After al
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 ER | er | Bij he, she en it komt er in de tegenwoordige tijd een -s achter het werkwoord: she likes, he has, it goes.
 FILE_EXTENSIONS_CASE | pdf | Printen of als pdf bewaren
@@ -288,6 +291,7 @@ NL_SIMPLE_REPLACE___ | …. | We spent the day s….
 NL_SIMPLE_REPLACE___ | …. | We swam in the r….
 NL_SIMPLE_REPLACE____DE | 18 de | In het VK beginnen kinderen met 4 of 5 jaar op de primary school. Met 11 gaan ze naar de secondary school, waar ze vaak een uniform dragen. Op hun 16e doen ze e
 NL_SPACE_IN_COMPOUND_FAST_FOOD | fast food | Schrijf een conclusie bij een betoog over: Should fast food advertising be banned? Welk antwoord is het best?
+NL_SPACE_IN_COMPOUND_PER_CENT | per cent | per cent?
 NON_STANDARD_WORD | a…d | He was a…d of theft.
 NON_STANDARD_WORD | a…s | The author a…s that tax should be higher.
 NON_STANDARD_WORD | s…d | Journalists s…d the minister's claims.
@@ -381,6 +385,7 @@ STAM_ZONDER_IK | betekent win | Wat betekent win?
 STAM_ZONDER_IK | is red | This is Tom. ___ bike is red.
 STAM_ZONDER_IK | van cancel | Wat is het tegenovergestelde van cancel?
 STAM_ZONDER_IK | woord walk | Luister nog een keer: op de open plek hoor je het woord walk.
+SUPERLATIVE_THAN | complex than | complex than I
 T | t | Het is listen. Je hoort de t niet, maar hij staat er wel: lis-ten.
 T | t | Het is writing. De e valt weg, de t blijft enkel: writing.
 T | t | Het woord: t___ (4 letters)
