@@ -198,7 +198,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd31cd47785';
+const BOUW = '47fc46e742';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -10580,6 +10580,9 @@ SCHERMEN.planning=()=>{
    </div></div>${VOET()}`;
 };
 
+// Naam van een niveau: een vak kan globaal nivNaam(n) geven (bijv. 'groep 6'); anders 'Niveau n'.
+function nivTekst(n){ return (typeof nivNaam==='function' && nivNaam(n)) || 'Niveau '+n; }
+function hoofdletter(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
 // ===== Motivatie: progressiemeter "niveau omhoog", dagenteller en "dit kun je nu" na een ronde =====
 // Geen weekdoel meer (keuze Sander): niets om te missen en niets dat terugvalt naar nul. Wel laten zien dat oefenen werkt.
 // Rustig en volwassen: geen vlammetjes of puntenregen.
@@ -10599,7 +10602,7 @@ function groeiWeek(){
 }
 function groeiTekst(n,p,g){
   if(S.diplomas&&S.diplomas[n]&&n>=12) return 'Je hebt het hoogste niveau gehaald. Knap gedaan!';
-  if(klaarVoorToets(n)) return `<b>Klaar voor de toets van Niveau ${n}.</b> Haal je hem, dan ga je naar Niveau ${n+1}.`;
+  if(klaarVoorToets(n)) return `<b>Klaar voor de toets van ${nivTekst(n)}.</b> Haal je hem, dan ga je naar ${nivTekst(n+1)}.`;
   if(g>0) return `Deze week ben je <b>${g}% verder</b> gekomen.`;
   return 'Elke ronde brengt je een stukje verder.';
 }
@@ -10609,7 +10612,7 @@ function weekKaart(){
   const dagen=['ma','di','wo','do','vr','za','zo'].map((t,i)=>{ const d=new Date(ma); d.setDate(ma.getDate()+i); const vandaagIs=dagSleutel(d)===dagSleutel(new Date());
     return `<span class="wdag ${oefendag(d)?'ja':''} ${vandaagIs?'nu':''}" title="${oefendag(d)?'Geoefend':'Nog niet (of minder dan 5 minuten)'}">${t}</span>` }).join('');
   return `<div class="kaart weekkaart groeikaart"><h3 class="kaartkop">Jouw groei</h3>
-    <p class="klein" style="margin:0 0 6px">${top?`Niveau ${n}`:`Op weg naar <b>Niveau ${n+1}</b>`}</p>
+    <p class="klein" style="margin:0 0 6px">${top?hoofdletter(nivTekst(n)):`Op weg naar <b>${nivTekst(n+1)}</b>`}</p>
     <div class="groeimeter">${balk(p,klaarVoorToets(n)?'var(--goed)':'')}<b>${p}%</b></div>
     <p class="klein" style="margin:8px 0 0">${groeiTekst(n,p,g)}</p>
     <div class="wdagen">${dagen}</div>
@@ -10625,7 +10628,7 @@ function ditKunJeNuHtml(){
   const regels=[];
   if(nu.length) regels.push(`<div class="ditkan"><span class="eyebrow">Dit kun je nu</span><ul>${nu.map(x=>`<li><b>${esc(LD[x.k].naam)}</b> <span class="zacht">${x.w}%</span></li>`).join('')}</ul></div>`);
   if(beter.length) regels.push(`<div class="ditkan"><span class="eyebrow">Flink vooruit</span><ul>${beter.slice(0,3).map(x=>`<li>${esc(LD[x.k].naam)} <span class="zacht">${x.v}% → ${x.w}%</span></li>`).join('')}</ul></div>`);
-  regels.push(`<p class="klein zacht" style="margin:12px 0 0">${n<12?`Op weg naar Niveau ${n+1}: ${p}%`:`Niveau ${n}: ${p}%`}${g>0?` (deze week +${g}%)`:''} · ${od} oefendag${od===1?'':'en'}.</p>`);
+  regels.push(`<p class="klein zacht" style="margin:12px 0 0">${n<12?`Op weg naar ${nivTekst(n+1)}: ${p}%`:`${hoofdletter(nivTekst(n))}: ${p}%`}${g>0?` (deze week +${g}%)`:''} · ${od} oefendag${od===1?'':'en'}.</p>`);
   return `<div style="text-align:left;margin:16px 0">${regels.join('')}</div>`;
 }
 
