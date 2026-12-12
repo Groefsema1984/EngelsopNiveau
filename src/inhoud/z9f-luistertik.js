@@ -13,7 +13,7 @@
   const knop='<br><button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 Luister nog een keer</button>';
   let n=0;
   for(const ld of LDS){
-    if(ld.niv>2||ld.tik||ld.koppel||ld.volg||/verhaal$/.test(ld.id)||!vormen(ld).every(x=>x==='mc')) continue;
+    if((ld.niv>2&&!(ld.niv<=4&&ld.dom==='K'))||ld.tik||ld.koppel||ld.volg||/verhaal$/.test(ld.id)||!vormen(ld).every(x=>x==='mc')) continue;
     // paren (zin die je hoort, plaatje met betekenis) uit de gewone meerkeuzevragen
     const paren=[], zinnen=new Set(), labels=new Set();
     for(let s=1;s<=120;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:'mc',trede:3}) }catch(e){ break }
@@ -29,7 +29,7 @@
       // en geen ander plaatje met hetzelfde plaatje-teken (been en benen, oog en ogen)
       const teken=p=>{ const m=p.lab.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)/u); return m?m[1]:'' };
       const ENKEL={ogen:'oog',oren:'oor',benen:'been',handen:'hand',voeten:'voet',vingers:'vinger',tanden:'tand'};
-      const woord=p=>{ const w=p.lab.replace(/^[^a-zà-ÿ]+/i,'').toLowerCase(); return ENKEL[w]||w };
+      const woord=p=>{ const w=p.lab.replace(/^[^a-zà-ÿ0-9]+/i,'').toLowerCase()||p.lab; return ENKEL[w]||w };
       const zelfdeTeken=p=>(teken(p)&&twee.some(t=>teken(t)===teken(p)))||twee.some(t=>woord(t)===woord(p));
       const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
       const volg=r.shuffle(k.map((x,i)=>i));

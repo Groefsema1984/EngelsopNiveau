@@ -198,7 +198,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ff34a124d2';
+const BOUW = 'c1744c8d9f';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -3284,9 +3284,9 @@ woordenEN(9,'klimaat','Klimaat en milieu',[
   'climate change|klimaatverandering|~ is causing more extreme weather.|🌡️','flood|overstroming|After the storm there was a ~ in the village.|🌊|','drought|droogte|The ~ killed all the crops.|🏜️||flood','renewable|hernieuwbaar|Wind and solar power are ~ energy.|♻️',
   'reduce|verminderen|We must ~ our use of plastic.|📉|cut|increase','increase|toenemen, verhogen|The number of electric cars will ~.|📈|rise|reduce','species|soort (dier, plant)|This ~ of bird is very rare.|🦜','protect|beschermen|Laws ~ wild animals.|🛡️|defend|harm',
   'harmful|schadelijk|Smoke is ~ to your lungs.|☠️|damaging|harmless','solution|oplossing|There is no easy ~ to this problem.|💡|answer|problem','temperature|temperatuur|The ~ rose to 35 degrees.|🌡️','waste|afval, verspilling|Food ~ is a big problem.|🗑️|rubbish|',
-  'pollute|vervuilen|Factories ~ the river.|🏭|contaminate|clean','scarce|schaars|Water is ~ in the desert.|🚱|rare|plentiful','emission|uitstoot|Cars produce harmful ~s.|💨|discharge|','preserve|behouden, beschermen|We must ~ the rainforest.|🌳|conserve|destroy']);
+  'pollute|vervuilen|Factories ~ the river.|🏭|contaminate|clean','scarce|schaars|Water is ~ in the desert.|🚱|rare|plentiful','emission|uitstoot|Cars produce harmful ~s.|💨|release|','preserve|behouden, beschermen|We must ~ the rainforest.|🌳|conserve|destroy']);
 woordenEN(9,'techniek','Technologie',[
-  'device|apparaat|Switch off all electronic ~s.|📱|gadget|','invent|uitvinden|Who ~ed the telephone?|💡|create|','robot|robot|A ~ can clean the floor.|🤖','battery|batterij, accu|My phone ~ is almost empty.|🔋',
+  'device|apparaat|Switch off all electronic ~s.|📱|gadget|','invent|uitvinden|Who ~ed the telephone?|💡||','robot|robot|A ~ can clean the floor.|🤖','battery|batterij, accu|My phone ~ is almost empty.|🔋',
   'update|bijwerken, update|You need to ~ the app.|🔄','connection|verbinding|The internet ~ is very slow.|📶','digital|digitaal|We use ~ textbooks at school.|💻||analogue','delete|verwijderen|Did you ~ that photo?|🗑️|remove|save',
   'reliable|betrouwbaar|Is this website ~?|✅|trustworthy|unreliable','screen time|schermtijd|Parents worry about ~.|⏱️','user|gebruiker|The app has millions of ~s.|👤','privacy|privacy|Protect your ~ online.|🔒',
   'install|installeren|You have to ~ the app first.|⬇️|set up|uninstall','wireless|draadloos|I use ~ headphones.|🎧|cordless|wired','online|online, met internet|Are you ~ right now?|🌐|connected|offline','repair|repareren|Can you ~ my laptop?|🔧|fix|break','upload|uploaden|She ~ed the video to YouTube.|⬆️||download','advanced|geavanceerd|This is a very ~ computer.|🚀|sophisticated|basic']);
@@ -3556,10 +3556,10 @@ PE({id:'M9.presenteren',niv:9,dom:'M',sub:'presenteren',naam:'Iets uitleggen of 
 
 // ---------- Niveau 10: woordenschat ----------
 woordenEN(10,'samenleving','Samenleving en nieuws',[
-  'government|regering, overheid|The ~ wants to build more houses.|🏛️','election|verkiezing|Who will win the next ~?|🗳️|vote|','law|wet|There is a new ~ against smoking.|⚖️|rule|','crime|misdaad|~ in the city has fallen.|🚨',
-  'citizen|burger|Every ~ has the right to vote.|🧑‍🤝‍🧑','protest|protesteren, protest|Students ~ed against the plans.|📢|demonstrate|support','poverty|armoede|Millions of children live in ~.|🪙||wealth','equal|gelijk|Men and women should get ~ pay.|🟰|fair|unequal',
+  'government|regering, overheid|The ~ wants to build more houses.|🏛️','election|verkiezing|Who will win the next ~?|🗳️||','law|wet|There is a new ~ against smoking.|⚖️|rule|','crime|misdaad|~ in the city has fallen.|🚨',
+  'citizen|burger|Every ~ has the right to vote.|🧑‍🤝‍🧑','protest|protesteren, protest|Students ~ed against the plans.|📢|demonstrate|support','poverty|armoede|Millions of children live in ~.|🪙||wealth','equal|gelijk|Men and women should get ~ pay.|🟰||unequal',
   'decrease|afnemen, verminderen|The number of smokers has ~d.|📉|decline|increase','opinion|mening|In my ~, the law is unfair.|💭|view|','issue|kwestie, probleem|Climate change is an important ~.|❗|problem|','reliable|betrouwbaar|Is this news source ~?|✅|trustworthy|unreliable',
-  'accuse|beschuldigen|He was ~d of theft.|👉|blame|defend','legal|legaal, wettelijk|Is it ~ to cycle on the pavement?|✔️|lawful|illegal','victim|slachtoffer|The ~ was taken to hospital.|🤕||offender','rural|landelijk, op het platteland|Many ~ areas have no bus.|🌾|countryside|urban']);
+  'accuse|beschuldigen|He was ~d of theft.|👉|blame|defend','legal|legaal, wettelijk|Is it ~ to cycle on the pavement?|✔️|lawful|illegal','victim|slachtoffer|The ~ was taken to hospital.|🤕||offender','rural|landelijk, op het platteland|Many ~ areas have no bus.|🌾||urban']);
 woordenEN(10,'studie','Studie en loopbaan',[
   'career|carrière, loopbaan|She wants a ~ in medicine.|📈','degree|(universitaire) graad, diploma|He has a ~ in law.|🎓|qualification|','qualification|kwalificatie, diploma|You need the right ~s for this job.|📜|certificate|','apprenticeship|leerwerktraject, leerlingplaats|He started an ~ as an electrician.|🔧',
   'employer|werkgever|My ~ pays for my training.|🏢||employee','employee|werknemer|The company has 200 ~s.|👷||employer','responsible|verantwoordelijk|Who is ~ for this project?|🫡|in charge|','achieve|bereiken, behalen|She ~d her goal.|🏆|accomplish|fail',
@@ -6172,7 +6172,7 @@ WT_THEMAS.push(
  'describe|beschrijven|Can you ~ the man you saw?','destroy|vernietigen|The fire ~ed the whole building.','develop|ontwikkelen|Children ~ quickly.','disappear|verdwijnen|The sun began to ~ behind the clouds.',
  'earn|verdienen|How much do you ~ a week?','establish|oprichten, vaststellen|The school was ~ed in 1950.','examine|onderzoeken|The doctor will ~ your leg.','fail|zakken, mislukken|I hope I don\'t ~ the test.',
  'forgive|vergeven|Please ~ me.','gain|winnen, krijgen|You ~ experience with every job.','hire|huren, in dienst nemen|We ~d bikes for the day.','ignore|negeren|Just ~ him.',
- 'influence|beïnvloeden|Friends can ~ your choices.','invent|uitvinden|Who did ~ the telephone?','involve|betrekken, inhouden|The job does ~ a lot of travel.','owe|schuldig zijn|I ~ you ten pounds.',
+ 'influence|beïnvloeden|Friends can ~ your choices.','invent|uitvinden|Who ~ed the telephone?','involve|betrekken, inhouden|The job does ~ a lot of travel.','owe|schuldig zijn|I ~ you ten pounds.',
  'protect|beschermen|Sunscreen helps to ~ your skin.','provide|zorgen voor, leveren|The hotel does ~ towels.','remind|herinneren aan|~ me to call Grandma.','replace|vervangen|We need to ~ the battery.',
  'solve|oplossen|Can you ~ this puzzle?','survive|overleven|Few plants ~ in the desert.']},
 {id:'b1bn',niv:10,band:'B1',naam:'B1 bijvoeglijke naamwoorden',w:[
@@ -9419,7 +9419,7 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
   const knop='<br><button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 Luister nog een keer</button>';
   let n=0;
   for(const ld of LDS){
-    if(ld.niv>2||ld.tik||ld.koppel||ld.volg||/verhaal$/.test(ld.id)||!vormen(ld).every(x=>x==='mc')) continue;
+    if((ld.niv>2&&!(ld.niv<=4&&ld.dom==='K'))||ld.tik||ld.koppel||ld.volg||/verhaal$/.test(ld.id)||!vormen(ld).every(x=>x==='mc')) continue;
     // paren (zin die je hoort, plaatje met betekenis) uit de gewone meerkeuzevragen
     const paren=[], zinnen=new Set(), labels=new Set();
     for(let s=1;s<=120;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:'mc',trede:3}) }catch(e){ break }
@@ -9435,7 +9435,7 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
       // en geen ander plaatje met hetzelfde plaatje-teken (been en benen, oog en ogen)
       const teken=p=>{ const m=p.lab.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)/u); return m?m[1]:'' };
       const ENKEL={ogen:'oog',oren:'oor',benen:'been',handen:'hand',voeten:'voet',vingers:'vinger',tanden:'tand'};
-      const woord=p=>{ const w=p.lab.replace(/^[^a-zà-ÿ]+/i,'').toLowerCase(); return ENKEL[w]||w };
+      const woord=p=>{ const w=p.lab.replace(/^[^a-zà-ÿ0-9]+/i,'').toLowerCase()||p.lab; return ENKEL[w]||w };
       const zelfdeTeken=p=>(teken(p)&&twee.some(t=>teken(t)===teken(p)))||twee.some(t=>woord(t)===woord(p));
       const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
       const volg=r.shuffle(k.map((x,i)=>i));
@@ -12093,6 +12093,7 @@ function wtTellerKaart(){
   return `<div class="kaart wtteller"><h3 class="kaartkop">Jouw woordenschat</h3>
    <p class="wtgetal"><b>± ${n.toLocaleString('nl-NL')}</b> woorden</p>${balk(p,'#c8651a')}
    <p class="klein">Doel ${wtDoelNaam(S.niv)}: <b>${doel.toLocaleString('nl-NL')}</b> woorden${n>=doel?'. Gehaald, knap!':` (nog ${(doel-n).toLocaleString('nl-NL')} te gaan).`}</p>
+   ${S.niv>=10?`<p class="zacht klein">Dit doel is de basis: met deze woorden ken je de meeste woorden in een examentekst. Wie bijna elk woord wil kennen, heeft er nog duizenden meer nodig. Die leer je het snelst door veel Engels te lezen en te kijken, ook buiten school.</p>`:''}
    <p class="zacht klein">${m?`Gemeten met de woordenschatmeter, plus de woorden die je daarna in de trainer leerde.`:`Nu tellen alleen de woorden die je in de trainer leerde. Doe de woordenschatmeter, dan tellen ook de woorden die je al kende.`}</p>
    <div class="voet" style="justify-content:flex-start">${S.niv>=5?`<button class="knop ${m?'zacht':''}" onclick="wmStart()">${m?'Meter opnieuw doen':'Doe de woordenschatmeter (± 5 minuten)'}</button>`:''}</div></div>`;
 }

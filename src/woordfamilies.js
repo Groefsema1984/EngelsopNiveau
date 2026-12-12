@@ -23,6 +23,7 @@ function wtTellerKaart(){
   return `<div class="kaart wtteller"><h3 class="kaartkop">Jouw woordenschat</h3>
    <p class="wtgetal"><b>± ${n.toLocaleString('nl-NL')}</b> woorden</p>${balk(p,'#c8651a')}
    <p class="klein">Doel ${wtDoelNaam(S.niv)}: <b>${doel.toLocaleString('nl-NL')}</b> woorden${n>=doel?'. Gehaald, knap!':` (nog ${(doel-n).toLocaleString('nl-NL')} te gaan).`}</p>
+   ${S.niv>=10?`<p class="zacht klein">Dit doel is de basis: met deze woorden ken je de meeste woorden in een examentekst. Wie bijna elk woord wil kennen, heeft er nog duizenden meer nodig. Die leer je het snelst door veel Engels te lezen en te kijken, ook buiten school.</p>`:''}
    <p class="zacht klein">${m?`Gemeten met de woordenschatmeter, plus de woorden die je daarna in de trainer leerde.`:`Nu tellen alleen de woorden die je in de trainer leerde. Doe de woordenschatmeter, dan tellen ook de woorden die je al kende.`}</p>
    <div class="voet" style="justify-content:flex-start">${S.niv>=5?`<button class="knop ${m?'zacht':''}" onclick="wmStart()">${m?'Meter opnieuw doen':'Doe de woordenschatmeter (± 5 minuten)'}</button>`:''}</div></div>`;
 }
