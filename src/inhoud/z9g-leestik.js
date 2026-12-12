@@ -27,8 +27,9 @@ const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?
   for(const t of TEKSTEN_EN){ const b=BEWIJS_EN[t.id]; if(!b) continue;
     for(const j in b){ const q=t.vragen[+j]; if(q&&(q[0]==='letterlijk'||q[0]==='afleiden')) opzoek[t.id+'|'+kaal(parseMC(q.slice(1).join('|')).vraag)]=b[j] } }
   const maak=v=>{ if(!v||!v.q) return null; const i=opzoek[v.tid+'|'+kaal(v.q.vraag)]; if(i==null) return null;
-    const t=TEKSTEN_EN.find(x=>x.id===v.tid); const woorden=t.tekst.flatMap(leesZinnenEN); if(i>=woorden.length) return null;
-    return {vraag:`<span class="leestik"></span><b>${esc(t.titel)}</b><br>${v.q.vraag}<br><span class="zacht">Tik in de tekst op de zin waar het antwoord staat.</span>`,
+    const t=TEKSTEN_EN.find(x=>x.id===v.tid); const per=t.tekst.map(leesZinnenEN), woorden=per.flat(); if(i>=woorden.length) return null;
+    let n=0; const alineas=per.map(a=>a.map(()=>n++)).filter(a=>a.length);   // zinnummers per alinea: de tekst houdt zijn alinea's
+    return {vraag:`${v.q.vraag} <b>Tik in de tekst op de zin waar het antwoord staat.</b>`,titel:t.titel,alineas,
       woorden,goed:[i],en:true,tag:'terugzoeken',
       uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waar dat staat, is nu groen.`} };
   const LEEG={vraag:'',woorden:['-'],goed:[0]};
