@@ -45,6 +45,7 @@ AUXILIARY_DO_WITH_INCORRECT_VERB_FORM | came | He didn't came to school.
 AUXILIARY_DO_WITH_INCORRECT_VERB_FORM | went | They didn't went to the party.
 BASE_FORM | has | They has two dogs.
 BASE_FORM | likes | I likes apples.
+BEEN_PART_AGREEMENT | agree | I am not agree bestaat niet in het Engels. Zeg I don't agree.
 BEEN_PART_AGREEMENT | do | Huiswerk maken is do your homework, niet make.
 BEEN_PART_AGREEMENT | explain | Iemand iets uitleggen is explain it to me, niet explain me.
 BEEN_PART_AGREEMENT | sing | Listen! They are sing a song.
@@ -70,6 +71,12 @@ COMMA_COMPOUND_SENTENCE_2 |  and | Please start your presentation. What is your 
 COMMA_COMPOUND_SENTENCE_2 |  and | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 CONDITIONAL_CLAUSE | will rain | If it will rain, we will stay at home.
 CONDITIONAL_CLAUSE | would have | If I would have more time, I would learn Spanish.
+DAT | Dat | Dat is a cup of hot chocolate. Je hoorde a glass of orange juice.
+DAT | Dat | Dat is a glass of apple juice. Je hoorde a glass of orange juice.
+DAT | Dat | Dat is a glass of milk. Je hoorde a cup of hot chocolate.
+DAT | Dat | Dat is a glass of milk. Je hoorde a glass of orange juice.
+DAT | Dat | Dat is a glass of water. Je hoorde a cup of hot chocolate.
+DAT | Dat | Dat is a glass of water. Je hoorde a glass of orange juice.
 DE_THE | de | Het is de wet, geen advies: must (of have to).
 DE_THE | de | Ontkennen in de present simple: I / you / we / they don't + werkwoord, he / she / it doesn't + werkwoord. Na doesn't komt het werkwoord zonder -s: She doesn't l
 DE_WKW3EP | de past | Ago gebruik je met de past simple.
@@ -218,6 +225,7 @@ MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinst
 MORFOLOGIK_RULE_NL_NL | Starfall | Review: Starfall (video game)
 MORFOLOGIK_RULE_NL_NL | Starfall | Wat is de mening van de schrijver over Starfall?
 MORFOLOGIK_RULE_NL_NL | Starfall | Wat is de opdracht van de speler in Starfall?
+MORFOLOGIK_RULE_NL_NL | Starfall | Wat is de opdracht van de speler in Starfall? 💡 Tip: Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.
 MORFOLOGIK_RULE_NL_NL | Streaminggebruikers | De radio wordt niet beter genoemd. Streaminggebruikers horen juist meer artiesten.
 MORFOLOGIK_RULE_NL_NL | Tamazight | In Marokko zijn Arabisch en Tamazight officieel.
 MORFOLOGIK_RULE_NL_NL | Thx | Dit antwoord is nog niet goed genoeg. Te informeel (Hi, Thx, I'm) en te weinig informatie.
@@ -283,10 +291,14 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 NL_CHECKCASE_JR | Jr | Martin Luther King Jr.
 NL_MULTITOKEN_SPELLING_TWO | New York | We have bought the tickets. We ___ visit New York in May.
 NL_MULTITOKEN_SPELLING_TWO | any more | Wel: eerst nervous, aan het eind not nervous any more.
+NL_MULTITOKEN_SPELLING_TWO | any more | not on Friday any more: daar was de training eerst.
+NL_MULTITOKEN_SPELLING_TWO | any more | not on Monday any more: daar was de training eerst.
+NL_MULTITOKEN_SPELLING_TWO | any more | not on Tuesday any more: daar was de training eerst.
 NL_MULTITOKEN_SPELLING_TWO | but not | Some homework is useful, but not too much.
 NL_MULTITOKEN_SPELLING_TWO | go ahead | Het programma gaat wel door: will still go ahead!
 NL_MULTITOKEN_SPELLING_TWO | little energy | De tekst zegt niet dat koala's lui zijn. Er staat: That is because their food gives them very little energy.
 NL_MULTITOKEN_SPELLING_TWO | new school | Je Engelse vriendin Amy schreef: What is your new school like? Do you like your teachers? Je antwoordt. Welk antwoord is het best?
+NL_MULTITOKEN_SPELLING_TWO | watch a | Je vriend zegt: Let's watch a film. Jij wilt liever voetballen. Wat zeg je?
 NL_MULTITOKEN_SPELLING_TWO | watch a | We watch a film last night.
 NL_MULTITOKEN_SPELLING_TWO | where I | Tweede voorwaardelijke zin: If + past simple, + would + hele werkwoord. Indirecte rede: She told me that she was tired. Een ingesloten vraag heeft de gewone woo
 NL_SIMPLE_REPLACE_ALL_IN | All in | Een korte opiniërende tekst: noem je standpunt (I believe…, In my opinion…), geef minstens twee argumenten met signaalwoorden (firstly, moreover, for example), 
@@ -294,6 +306,7 @@ NL_SIMPLE_REPLACE_ALL_OVER | all over | De lijdende vorm gebruik je als het bela
 NL_SIMPLE_REPLACE_ALL_OVER | all over | • all over
 NL_SIMPLE_REPLACE_ARTIFICIAL_INTELLIGENCE | artificial intelligence | Schrijf een openingszin voor een essay over: Should artificial intelligence be used to mark school exams? Welk antwoord is het best?
 NL_SIMPLE_REPLACE_BACK_UP | back up | fall through betekent: niet doorgaan, mislukken. back up past daar niet bij.
+NL_SIMPLE_REPLACE_HAT | hat | Dat is your hat. Je hoorde your swimsuit.
 NL_SIMPLE_REPLACE_HAT | hat | Een hoed is in het Engels a hat.
 NL_SIMPLE_REPLACE_HAT | hat | Een muts is in het Engels a woolly hat.
 NL_SIMPLE_REPLACE_IN_THE_END | In the end | In the end, eleven companies sponsored us.
@@ -310,6 +323,7 @@ NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl 
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 NL_SIMPLE_REPLACE_OH_ | Oh, | Oh, OK. Then let's go bowling after all.
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
+NL_SIMPLE_REPLACE_PUSH_UP | push up | Over dit onderwerp ging het niet. Emma zegt: but too many tourists push up house prices.
 NL_SIMPLE_REPLACE_RADIO_INTERVIEW | radio interview | A radio interview
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
 NL_SIMPLE_REPLACE_SIT | sit | Present continuous gebruik je voor iets wat nu, op dit moment, bezig is (now, at the moment, look!, listen!). Vorm: am / is / are + werkwoord + -ing: She is rea
@@ -399,6 +413,7 @@ SEND_AN_EMAIL | Send an email to | Are you 16 or older? Do you like working with
 SENTENCE_END_CONTRACT | you're | Het is you're. you're = you are.
 SINCE_FOR | since | 2I have worked in a shop since two years.
 SINGULAR_AGREEMENT_SENT_START | are | My cat are black.
+SOCIAL_MEDIA_DINGES | Social media are | Iemand zegt: Social media are dangerous. Je bent het er deels mee eens, maar je wilt zeggen dat ze helpen contact te houden met vrienden.
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Across | 2Across the room sat another candidate, a young man in a suit that was slightly too big for him. He was mouthing something to himself, and every few seconds he 
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Critics | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Lucas | 2Lucas turned the key over in his hand. Ready for what? He searched every door and cupboard in the house, but the key did not fit anywhere.
@@ -449,6 +464,7 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps the most useful lesson of th
 SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps, then, the most radical thing we can do is to reclaim idleness: not as a reward for hard work, nor as a strategy for being more productive tomorrow, bu
 SPACE_BETWEEN_NUMBER_AND_WORD | 7Thomas | 7Thomas folded the letter and put it back in his pocket. It no longer seemed necessary. He wiped his shoes carefully on the mat, as his mother had always told h
 STAM_ZONDER_IK | Ben | Ben en Tom zijn twee personen: their.
+STAM_ZONDER_IK | Ben | Ben looked ___ and shouted his name. 💡 Tip: Hoor je twee getallen of dagen? Kijk welke bij de vraag hoort.
 STAM_ZONDER_IK | Na help | Na help (werkwoord) gebruik je me.
 STAM_ZONDER_IK | als chop | Welk woord betekent ongeveer hetzelfde als chop?
 STAM_ZONDER_IK | als delete | Typ een woord dat ongeveer hetzelfde betekent als delete.
@@ -464,6 +480,7 @@ STAM_ZONDER_IK | is red | This is Tom. ___ bike is red.
 STAM_ZONDER_IK | op beef | leaf rijmt op beef.
 STAM_ZONDER_IK | over train | Het zegt iets over train (een zelfstandig naamwoord).
 STAM_ZONDER_IK | van cancel | Wat is het tegenovergestelde van cancel?
+STAM_ZONDER_IK | woord help | Luister nog een keer: op de open plek hoor je het woord help.
 STAM_ZONDER_IK | woord walk | Luister nog een keer: op de open plek hoor je het woord walk.
 SUPERLATIVE_THAN | complex than | complex than I
 T | t | Het is listen. Je hoort de t niet, maar hij staat er wel: lis-ten.

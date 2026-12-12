@@ -198,7 +198,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a54ec1206c';
+const BOUW = '51fefa53d7';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -7511,6 +7511,363 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
   maak('W4.taalbewust',false,'Koppel elk Engels woord aan het Nederlandse woord dat erop lijkt.');
 })();
 
+// ===== Ronde 12C (12-12-2026): meer luisteren. Per niveau 3-12 een kort bericht en een gesprek =====
+// De conceptkerndoelen (33A, 35A) en het examenprogramma leggen meer nadruk op mondeling dan de app had (3-4 luister-
+// leerdoelen per niveau). Elk bericht of gesprek wordt uit vaste bouwstenen samengesteld, zodat er veel verschillende
+// fragmenten zijn. De foute keuzes zijn vaak dingen die je óók hoort (een oude dag, een ander getal, een plan dat niet
+// doorgaat): zo oefen je gericht luisteren naar het juiste stukje, en niet alleen woorden herkennen.
+(function(){
+  const NUM=["nul","één","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf"];
+  const NUM_EN=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+  const regel=(zin,vr,goed,fouten)=>[zin,"?"+vr,goed].concat(fouten.map(f=>f[0]+"§"+f[1])).join("|");
+  // n regels uit een maker; i telt op, r geeft een vast toeval per regel. Dubbele regels tellen niet mee.
+  const maak=(n,f)=>{ const uit=[], gezien=new Set(); for(let i=0;uit.length<n&&i<n*40;i++){ const x=f(RNG(i*97+13),i); if(x&&!gezien.has(x)){ gezien.add(x); uit.push(x) } } return uit };
+  const ander=(r,lijst,niet,k)=>r.shuffle(lijst.filter(x=>!niet.includes(x))).slice(0,k);
+  const DAG=[["Monday","maandag"],["Tuesday","dinsdag"],["Wednesday","woensdag"],["Thursday","donderdag"],["Friday","vrijdag"],["Saturday","zaterdag"],["Sunday","zondag"]];
+  const NAAM=["Tom","Emma","Sam","Lily","Max","Mia","Jack","Zoe"];
+
+  // ---------- niveau 3 ----------
+  { const uren=[2,3,4,5,6], spul=[["swimsuit","je zwempak"],["football","je voetbal"],["bike","je fiets"],["coat","je jas"],["hat","je hoed"],["torch","je zaklamp"]];
+    luisterZinnen(3,"informatie","Kort bericht: een uitnodiging",maak(24,(r,i)=>{ const n=r.pick(NAAM), h=r.pick(uren), s=r.pick(spul);
+      const zin=`Hi, it's ${n}. Come to my party at ${NUM_EN[h]} o'clock. Bring your ${s[0]}!`;
+      if(i%2) return regel(zin,`Hoe laat begint het feest van ${n}?`,`om ${h} uur`,ander(r,uren,[h],3).map(x=>[`om ${x} uur`,`Je hoorde [[${NUM_EN[h]} o'clock]]: dat is ${h} uur, niet ${x} uur.`]));
+      return regel(zin,`Wat moet je meenemen naar het feest van ${n}?`,s[1],ander(r,spul,[s],3).map(x=>[x[1],`Dat is [[your ${x[0]}]]. Je hoorde [[your ${s[0]}]].`])) }),{id:"K3.bericht"});
+    const eten=[["apples","appels"],["bananas","bananen"],["grapes","druiven"],["pears","peren"],["carrots","worteltjes"],["strawberries","aardbeien"]];
+    luisterZinnen(3,"verhaal","Kort gesprek: wat vind je lekker?",maak(24,(r,i)=>{ const [a,b]=r.shuffle(NAAM).slice(0,2), [f1,f2]=r.shuffle(eten).slice(0,2);
+      const zin=`${a}: Do you like ${f1[0]}? ${b}: No, I don't. I like ${f2[0]}.`;
+      if(i%2) return regel(zin,`Wat eet ${b} graag?`,f2[1],[[f1[1],`${a} vraagt naar [[${f1[0]}]], maar ${b} zegt: [[No, I don't.]]`]].concat(ander(r,eten,[f1,f2],2).map(x=>[x[1],`[[${x[0]}]] hoorde je niet. ${b} zegt: [[I like ${f2[0]}.]]`])));
+      return regel(zin,`Waar vraagt ${a} naar?`,f1[1],[[f2[1],`[[${f2[0]}]] eet ${b} graag. ${a} vraagt: [[Do you like ${f1[0]}?]]`]].concat(ander(r,eten,[f1,f2],2).map(x=>[x[1],`[[${x[0]}]] hoorde je niet. ${a} vraagt: [[Do you like ${f1[0]}?]]`]))) }),{id:"K3.gesprek"});
+  }
+  // ---------- niveau 4 ----------
+  { const plek=[["zoo","naar de dierentuin"],["beach","naar het strand"],["park","naar het park"],["museum","naar het museum"],["farm","naar de boerderij"],["forest","naar het bos"]];
+    const mee=[["raincoat","een regenjas"],["towel","een handdoek"],["cap","een pet"],["pencil","een potlood"],["lunchbox","een broodtrommel"],["ball","een bal"]];
+    luisterZinnen(4,"informatie","Kort bericht van de juf of meester",maak(24,(r,i)=>{ const p=r.pick(plek), m=r.pick(mee);
+      const d=r.pick(DAG.slice(0,5)); const zin=`Hello, class! On ${d[0]} we are going to the ${p[0]}. Please bring a ${m[0]}.`;
+      if(i%2) return regel(zin,`Waar gaat de klas op ${d[1]} naartoe?`,p[1],ander(r,plek,[p],3).map(x=>[x[1],`Dat is [[the ${x[0]}]]. Je hoorde [[the ${p[0]}]].`]));
+      return regel(zin,`Wat moeten de kinderen op ${d[1]} meenemen?`,m[1],ander(r,mee,[m],3).map(x=>[x[1],`Dat is [[a ${x[0]}]]. Je hoorde [[a ${m[0]}]].`])) }),{id:"K4.bericht"});
+    const eten=[["sandwich","een broodje"],["pizza","een pizza"],["burger","een hamburger"],["salad","een salade"],["pancake","een pannenkoek"]];
+    const drink=[["a glass of orange juice","sinaasappelsap"],["a glass of milk","melk"],["a glass of apple juice","appelsap"],["a glass of lemonade","limonade"],["a cup of hot chocolate","warme chocolademelk"],["a glass of water","water"]];
+    luisterZinnen(4,"verhaal","Kort gesprek: iets bestellen",maak(24,(r,i)=>{ const n=r.pick(NAAM), f=r.pick(eten), d=r.pick(drink);
+      const zin=`Waiter: Hello! What would you like? ${n}: A ${f[0]} and ${d[0]}, please.`;
+      if(i%2) return regel(zin,`Wat wil ${n} drinken?`,d[1],[[f[1],`Dat wil ${n} eten: [[a ${f[0]}]].`]].concat(ander(r,drink,[d],2).map(x=>[x[1],`Dat is [[${x[0]}]]. Je hoorde [[${d[0]}]].`])));
+      return regel(zin,`Wat wil ${n} eten?`,f[1],[[d[1],`Dat wil ${n} drinken: [[${d[0]}]].`]].concat(ander(r,eten,[f],2).map(x=>[x[1],`Dat is [[a ${x[0]}]]. Je hoorde [[a ${f[0]}]].`]))) }),{id:"K4.gesprek"});
+  }
+  // ---------- niveau 5 ----------
+  { const waar=[["apples","de appels"],["T-shirts","de T-shirts"],["footballs","de voetballen"],["notebooks","de schriften"],["sunglasses","de zonnebrillen"],["umbrellas","de paraplu's"]];
+    luisterZinnen(5,"informatie","Kort bericht: omroep in de winkel",maak(26,(r,i)=>{ const w=r.pick(waar), [p,g]=r.shuffle([2,3,4,5,6,7,8,9]).slice(0,2);
+      const zin=`Good morning, shoppers! Today ${w[0]} are only ${p} pounds each. You can find them in aisle ${g}.`;
+      const rest=ander(r,[2,3,4,5,6,7,8,9],[p,g],2);
+      if(i%2) return regel(zin,`Hoeveel kosten ${w[1]} per stuk?`,`${p} pond`,[[`${g} pond`,`${g} is het nummer van het gangpad ([[aisle ${g}]]), niet de prijs.`]].concat(rest.map(x=>[`${x} pond`,`Je hoorde [[only ${p} pounds each]], niet ${x}.`])));
+      return regel(zin,`In welk gangpad liggen ${w[1]}?`,`gangpad ${g}`,[[`gangpad ${p}`,`${p} is de prijs in ponden, niet het gangpad.`]].concat(rest.map(x=>[`gangpad ${x}`,`Je hoorde [[aisle ${g}]], niet ${x}.`]))) }),{id:"K5.bericht"});
+    const plek=[["station","het station"],["library","de bibliotheek"],["swimming pool","het zwembad"],["post office","het postkantoor"],["museum","het museum"],["cinema","de bioscoop"]];
+    const rang=[["first","eerste"],["second","tweede"],["third","derde"]], kant=[["left","links"],["right","rechts"]];
+    const bij=[["bank","de bank"],["bakery","de bakker"],["church","de kerk"],["school","de school"],["supermarket","de supermarkt"]];
+    luisterZinnen(5,"verhaal","Kort gesprek: de weg vragen",maak(26,(r,i)=>{ const p=r.pick(plek), o=r.pick(rang), k=r.pick(kant), b=r.pick(bij);
+      const zin=`A: Excuse me, where is the ${p[0]}? B: Go straight on and take the ${o[0]} street on the ${k[0]}. It's next to the ${b[0]}.`;
+      const k2=kant.find(x=>x!==k), o2=r.pick(rang.filter(x=>x!==o));
+      if(i%2) return regel(zin,`Hoe kom je bij ${p[1]}?`,`rechtdoor, dan de ${o[1]} straat ${k[1]}`,[
+        [`rechtdoor, dan de ${o[1]} straat ${k2[1]}`,`[[on the ${k[0]}]] betekent ${k[1]}.`],
+        [`rechtdoor, dan de ${o2[1]} straat ${k[1]}`,`[[the ${o[0]} street]] is de ${o[1]} straat.`],
+        [`rechtdoor, dan de ${o2[1]} straat ${k2[1]}`,`Je hoorde [[the ${o[0]} street on the ${k[0]}]]: de ${o[1]} straat ${k[1]}.`]]);
+      return regel(zin,`Waar ligt ${p[1]}?`,`naast ${b[1]}`,[[`tegenover ${b[1]}`,`[[next to]] betekent naast, niet tegenover.`]].concat(ander(r,bij,[b],2).map(x=>[`naast ${x[1]}`,`Je hoorde [[next to the ${b[0]}]].`]))) }),{id:"K5.gesprek"});
+  }
+  // ---------- niveau 6 ----------
+  { // tijden: half past three = half vier (de bekende valkuil)
+    const tijd=(h,s)=>s===0?{en:`half past ${NUM_EN[h]}`,nl:`half ${NUM[h+1]}`}:s===1?{en:`quarter past ${NUM_EN[h]}`,nl:`kwart over ${NUM[h]}`}:{en:`quarter to ${NUM_EN[h]}`,nl:`kwart voor ${NUM[h]}`};
+    const stad=["London","Leeds","York","Bristol","Oxford","Brighton"];
+    luisterZinnen(6,"informatie","Kort bericht: omroep op het station",maak(26,(r,i)=>{ const h=r.int(2,10), s=r.int(0,2), t=tijd(h,s), c=r.pick(stad), sp=r.pick([1,2,3,4,5,6,7,8,9].filter(x=>x!==h));
+      const zin=`Attention, please. The train to ${c} will leave from platform ${sp} at ${t.en}.`;
+      if(i%2){ const opties=[`half ${NUM[h]}`,`half ${NUM[h+1]}`,`kwart over ${NUM[h]}`,`kwart voor ${NUM[h]}`,`kwart over ${NUM[h+1]}`].filter(x=>x!==t.nl);
+        const fout=(s===0?[`half ${NUM[h]}`]:[]).concat(r.shuffle(opties.filter(x=>x!==`half ${NUM[h]}`))).slice(0,3);
+        return regel(zin,`Hoe laat vertrekt de trein naar ${c}?`,t.nl,fout.map(x=>[x,x===`half ${NUM[h]}`&&s===0?`Let op: [[half past ${NUM_EN[h]}]] is een half uur ná ${NUM[h]} uur. In het Nederlands is dat half ${NUM[h+1]}.`:`Je hoorde [[${t.en}]]: dat is ${t.nl}, niet ${x}.`])) }
+      return regel(zin,`Van welk spoor vertrekt de trein?`,`spoor ${sp}`,[[`spoor ${h}`,`${NUM[h]} hoort bij de tijd ([[${t.en}]]), niet bij het spoor.`]].concat(ander(r,[1,2,3,4,5,6,7,8,9],[sp,h],2).map(x=>[`spoor ${x}`,`Je hoorde [[platform ${sp}]], niet ${x}.`]))) }),{id:"K6.bericht"});
+    const plek=[["cinema","naar de bioscoop"],["beach","naar het strand"],["zoo","naar de dierentuin"],["park","naar het park"],["swimming pool","naar het zwembad"],["museum","naar het museum"]];
+    const reden=[["I have a football match","heeft een voetbalwedstrijd"],["I have a piano lesson","heeft pianoles"],["I'm going to a birthday party","gaat naar een verjaardagsfeest"],["I have a swimming lesson","heeft zwemles"],["I have a dance class","heeft dansles"],["I have to visit my grandma","gaat naar oma"]];
+    luisterZinnen(6,"verhaal","Kort gesprek: een afspraak maken",maak(26,(r,i)=>{ const [a,b]=r.shuffle(NAAM).slice(0,2), p=r.pick(plek), rd=r.pick(reden);
+      const zin=`${a}: Shall we go to the ${p[0]} on Saturday? ${b}: Sorry, I can't on Saturday. ${rd[0]}. What about Sunday? ${a}: OK, Sunday is fine!`;
+      if(i%2) return regel(zin,`Wanneer gaan ze ${p[1]}?`,"op zondag",[["op zaterdag",`${b} zegt: [[Sorry, I can't on Saturday.]]`],["op vrijdag","[[Friday]] (vrijdag) hoorde je niet. Ze spreken af op [[Sunday]]."],["vandaag","[[Today]] (vandaag) hoorde je niet. Ze spreken af op [[Sunday]]."]]);
+      return regel(zin,`Waarom kan ${b} zaterdag niet?`,`${b} ${rd[1]}`,ander(r,reden,[rd],3).map(x=>[`${b} ${x[1]}`,`Dat hoorde je niet. ${b} zegt: [[${rd[0]}.]]`])) }),{id:"K6.gesprek"});
+  }
+  // ---------- niveau 7 ----------
+  { const reden=[["I have to go to the dentist",n=>`${n} moet naar de tandarts`],["I have football practice",n=>`${n} heeft voetbaltraining`],["my bike is broken",n=>`de fiets van ${n} is kapot`],["I have to look after my little brother",n=>`${n} moet op een broertje passen`],["I have a lot of homework",n=>`${n} heeft veel huiswerk`],["I'm ill",n=>`${n} is ziek`]];
+    luisterZinnen(7,"informatie","Kort bericht: ingesproken op je telefoon",maak(26,(r,i)=>{ const n=r.pick(NAAM), [d1,d2]=r.shuffle(DAG.slice(0,6)).slice(0,2), rd=r.pick(reden);
+      const zin=`Hi, it's ${n}. Sorry, I can't meet you on ${d1[0]} because ${rd[0]}. Can we meet on ${d2[0]} instead? Call me back. Bye!`;
+      if(i%2) return regel(zin,`Wanneer wil ${n} nu afspreken?`,`op ${d2[1]}`,[[`op ${d1[1]}`,`Op [[${d1[0]}]] kan ${n} juist niet: [[I can't meet you on ${d1[0]}]].`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet. ${n} vraagt: [[Can we meet on ${d2[0]} instead?]]`])));
+      return regel(zin,`Waarom kan ${n} niet op ${d1[1]}?`,rd[1](n),ander(r,reden,[rd],3).map(x=>[x[1](n),`Dat hoorde je niet. ${n} zegt: [[because ${rd[0]}]].`])) }),{id:"K7.bericht"});
+    const ding=[["jacket","de jas"],["backpack","de rugzak"],["skateboard","het skateboard"],["lamp","de lamp"],["watch","het horloge"],["game","het spel"]];
+    const reactie=[["Great, I'll take it!","De klant koopt het."],["Hmm, that's still too expensive for me.","De klant vindt het nog te duur."],["Do you have it in blue?","De klant vraagt naar een andere kleur."],["I'll come back tomorrow.","De klant komt morgen terug."]];
+    luisterZinnen(7,"verhaal","Kort gesprek: in de winkel",maak(26,(r,i)=>{ const d=r.pick(ding), p1=r.pick([20,25,30,40,50,60]), korting=r.pick([5,10,15].filter(x=>p1!==2*x)), p2=p1-korting, re=r.pick(reactie);
+      const zin=`Customer: Excuse me, how much is this ${d[0]}? Assistant: It was ${p1} pounds, but today it's only ${p2}. Customer: ${re[0]}`;
+      if(i%2){ const extra=[p2+5,p2-5,p1+5].find(x=>x>0&&x!==p1&&x!==korting);
+        return regel(zin,`Wat kost ${d[1]} vandaag?`,`${p2} pond`,[[`${p1} pond`,`[[It was ${p1} pounds]]: zoveel kostte het eerst. Vandaag is het [[only ${p2}]].`],[`${korting} pond`,`${korting} pond is de korting, niet de prijs.`],[`${extra} pond`,`Dat bedrag hoorde je niet. Je hoorde [[today it's only ${p2}]].`]]) }
+      return regel(zin,"Wat doet de klant aan het eind?",re[1],ander(r,reactie,[re],3).map(x=>[x[1],`Dat hoorde je niet. De klant zegt: [[${re[0]}]]`])) }),{id:"K7.gesprek"});
+  }
+  // ---------- niveau 8 ----------
+  { luisterZinnen(8,"informatie","Kort bericht: regels van de bibliotheek",maak(40,(r,i)=>{ const n=r.pick([3,4,5,6,8]), w=r.pick([2,3,4,5,6].filter(x=>x!==n&&x+3!==n)), p=r.pick([10,15,20,25,50]);
+      const zin=`Welcome to the library. You can borrow ${n} books at a time, for ${w} weeks. If you bring a book back late, you pay ${p} pence a day.`;
+      const v=i%3;
+      if(v===0) return regel(zin,"Hoeveel weken mag je een boek houden?",`${w} weken`,[[`${n} weken`,`${n} is het aantal boeken dat je mag lenen.`],[`${w+3} weken`,`Je hoorde [[for ${w} weeks]].`],[`${p} weken`,`${p} is het bedrag in pence per dag te laat.`]]);
+      if(v===1) return regel(zin,"Hoeveel boeken mag je tegelijk lenen?",`${n} boeken`,[[`${w} boeken`,`${w} is het aantal weken dat je een boek mag houden.`],[`${n+5} boeken`,`Je hoorde [[${n} books at a time]].`],[`${p} boeken`,`${p} is het bedrag in pence per dag te laat.`]]);
+      return regel(zin,"Wat betaal je per dag als je een boek te laat terugbrengt?",`${p} pence`,[[`${n} pence`,`${n} is het aantal boeken dat je mag lenen.`],[`${w} pence`,`${w} is het aantal weken.`],[`${p*2} pence`,`Je hoorde [[${p} pence a day]].`]]) }),{id:"K8.bericht"});
+    const tijden=[["half past four","half vijf","half vier"],["half past six","half zeven","half zes"],["quarter past five","kwart over vijf","kwart voor vijf"],["quarter to seven","kwart voor zeven","kwart over zeven"],["seven o'clock","zeven uur","half zeven"],["half past three","half vier","half drie"]];
+    const mee=[["your water bottle","je drinkfles"],["your shin pads","je scheenbeschermers"],["your rain jacket","je regenjas"],["a towel","een handdoek"],["your own ball","je eigen bal"]];
+    luisterZinnen(8,"verhaal","Kort gesprek: de trainer belt",maak(28,(r,i)=>{ const [d1,d2]=r.shuffle(DAG.slice(0,5)).slice(0,2), t=r.pick(tijden), m=r.pick(mee), n=r.pick(NAAM);
+      const zin=`Coach: Hi ${n}. From now on, training is on ${d1[0]}, not on ${d2[0]} any more. ${n}: OK. What time? Coach: At ${t[0]}. And don't forget ${m[0]}.`;
+      const v=i%3;
+      if(v===0) return regel(zin,"Op welke dag is de training nu?",`op ${d1[1]}`,[[`op ${d2[1]}`,`[[not on ${d2[0]} any more]]: daar was de training eerst.`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet.`])));
+      if(v===1) return regel(zin,"Hoe laat begint de training?",`om ${t[1]}`,[[`om ${t[2]}`,t[0].startsWith("half")?`Let op: [[${t[0]}]] is een half uur ná het hele uur. In het Nederlands is dat ${t[1]}.`:`Je hoorde [[${t[0]}]]: dat is ${t[1]}.`]].concat(ander(r,tijden,[t],5).filter(x=>x[1]!==t[2]).slice(0,2).map(x=>[`om ${x[1]}`,`Je hoorde [[${t[0]}]]: dat is ${t[1]}.`])));
+      return regel(zin,`Wat moet ${n} meenemen?`,m[1],ander(r,mee,[m],3).map(x=>[x[1],`Dat hoorde je niet. De trainer zegt: [[don't forget ${m[0]}]].`])) }),{id:"K8.gesprek"});
+  }
+  // ---------- niveau 9 ----------
+  { const act=[["sports day","de sportdag"],["school trip","het schoolreisje"],["school concert","het schoolconcert"],["talent show","de talentenshow"],["parents' evening","de ouderavond"]];
+    const reden=[["the weather forecast is bad","er slecht weer wordt verwacht"],["the hall is being painted","de aula wordt geverfd"],["the bus company is on strike","het busbedrijf staakt"],["several teachers are ill","een aantal leraren ziek is"],["the heating in the gym is broken","de verwarming in de gymzaal kapot is"]];
+    luisterZinnen(9,"informatie","Kort bericht: omroep op school",maak(28,(r,i)=>{ const a=r.pick(act), [d1,d2]=r.shuffle(DAG.slice(0,5)).slice(0,2), rd=r.pick(reden);
+      const zin=`Attention, students. The ${a[0]}, which was planned for ${d1[0]}, has been moved to ${d2[0]} because ${rd[0]}. More information will follow by email.`;
+      if(i%2) return regel(zin,`Wanneer is ${a[1]} nu?`,`op ${d2[1]}`,[[`op ${d1[1]}`,`[[which was planned for ${d1[0]}]]: daar stond het eerst gepland.`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet. Je hoorde [[has been moved to ${d2[0]}]].`])));
+      return regel(zin,`Waarom is ${a[1]} verplaatst?`,`omdat ${rd[1]}`,ander(r,reden,[rd],3).map(x=>[`omdat ${x[1]}`,`Die reden hoorde je niet. Je hoorde [[because ${rd[0]}]].`])) }),{id:"K9.bericht"});
+    const plan=[["go swimming","gaan zwemmen","the pool is closed today","het zwembad vandaag dicht is"],["play football in the park","in het park voetballen","it's going to rain","het gaat regenen"],["go to the cinema","naar de bioscoop gaan","I haven't got enough money","er niet genoeg geld is"],["cycle to the beach","naar het strand fietsen","it's too far","het te ver is"],["bake a cake","een taart bakken","we haven't got any eggs","er geen eieren zijn"],["play a board game","een bordspel doen","we did that yesterday","ze dat gisteren al deden"]];
+    luisterZinnen(9,"verhaal","Kort gesprek: samen iets kiezen",maak(28,(r,i)=>{ const [a,b]=r.shuffle(NAAM).slice(0,2), [p1,p2]=r.shuffle(plan).slice(0,2);
+      const zin=`${a}: Let's ${p1[0]} this afternoon. ${b}: Hmm, that sounds fun, but ${p1[2]}. Why don't we ${p2[0]} instead? ${a}: Fine, good idea.`;
+      if(i%2) return regel(zin,"Wat gaan ze vanmiddag doen?",p2[1],[[p1[1],`Dat stelt ${a} eerst voor, maar ${b} heeft een bezwaar en ${a} zegt daarna: [[Fine, good idea.]]`]].concat(ander(r,plan,[p1,p2],2).map(x=>[x[1],`Dat plan hoorde je niet. ${b} stelt voor: [[Why don't we ${p2[0]} instead?]]`])));
+      return regel(zin,`Waarom wil ${b} niet ${p1[1]}?`,`omdat ${p1[3]}`,ander(r,plan,[p1],3).map(x=>[`omdat ${x[3]}`,`Die reden hoorde je niet. ${b} zegt: [[${p1[2]}]].`])) }),{id:"K9.gesprek"});
+  }
+  // ---------- niveau 10 ----------
+  { const stad=["Dublin","Madrid","Rome","Oslo","Vienna","Lisbon"];
+    luisterZinnen(10,"informatie","Kort bericht: omroep op het vliegveld",maak(28,(r,i)=>{ const c=r.pick(stad), [g1,g2]=r.shuffle([4,7,9,12,15,18,21,24]).slice(0,2), m=r.pick([20,30,40,45]), nr=r.pick([215,308,452,617,734]);
+      const zin=`Passengers on flight ${nr} to ${c}, please note: your gate has changed from gate ${g1} to gate ${g2}. Boarding will now start ${m} minutes later than planned.`;
+      if(i%2) return regel(zin,`Naar welke gate moeten de reizigers naar ${c}?`,`gate ${g2}`,[[`gate ${g1}`,`[[from gate ${g1}]]: dat was de oude gate.`],[`gate ${m}`,`${m} is het aantal minuten vertraging.`],[`gate ${nr}`,`${nr} is het nummer van de vlucht.`]]);
+      const ander2=[10,15,20,30,40,45,50].filter(x=>x!==m&&x!==g1&&x!==g2);
+      return regel(zin,"Hoeveel later begint het instappen?",`${m} minuten`,[[`${g2} minuten`,`${g2} is de nieuwe gate.`],[`${g1} minuten`,`${g1} is de oude gate.`],[`${r.pick(ander2)} minuten`,`Je hoorde [[${m} minutes later than planned]].`]]) }),{id:"K10.bericht"});
+    luisterZinnen(10,"verhaal","Kort gesprek: een kamer boeken",maak(36,(r,i)=>{ const [d1,d2]=r.shuffle(DAG).slice(0,2), p=r.pick([75,85,90,110,120]), ontbijt=r.f()<0.5, ho=r.pick(["Park Hotel","Sea View Hotel","Station Hotel"]);
+      const zin=`Receptionist: Good morning, ${ho}. We have a double room on ${d1[0]}, but on ${d2[0]} we are fully booked. Caller: Then I'll come on ${d1[0]}. How much is it? Receptionist: It's ${p} pounds a night, and breakfast is ${ontbijt?"included":"not included"}.`;
+      const v=i%3;
+      if(v===0) return regel(zin,`Op welke dag komt de beller naar het ${ho}?`,`op ${d1[1]}`,[[`op ${d2[1]}`,`[[On ${d2[0]} we are fully booked]]: dan is het hotel vol.`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet.`])));
+      if(v===1) return regel(zin,`Wat kost een kamer in het ${ho} per nacht?`,`${p} pond`,[[`${p+20} pond`,`Je hoorde [[${p} pounds a night]].`],[`${p-15} pond`,`Je hoorde [[${p} pounds a night]].`],[`${p*2} pond`,`Je hoorde [[${p} pounds a night]]: dat is de prijs voor één nacht.`]]);
+      return regel(zin,`Zit het ontbijt in het ${ho} bij de prijs?`,ontbijt?"ja, het ontbijt is inbegrepen":"nee, dat betaal je apart",[[ontbijt?"nee, dat betaal je apart":"ja, het ontbijt is inbegrepen",ontbijt?"[[included]] betekent: inbegrepen, het zit bij de prijs.":"[[not included]] betekent: niet inbegrepen."],["alleen op zondag","Over zondag hoorde je niets bij het ontbijt."],["alleen voor kinderen","Over kinderen hoorde je niets."]]) }),{id:"K10.gesprek"});
+  }
+  // ---------- niveau 11 ----------
+  { const museum=[["Science Museum","het wetenschapsmuseum"],["Maritime Museum","het scheepvaartmuseum"],["Toy Museum","het speelgoedmuseum"],["Art Gallery","het kunstmuseum"]];
+    luisterZinnen(11,"informatie","Kort bericht: kaartjes en regels",maak(40,(r,i)=>{ const mu=r.pick(museum), p=r.pick([8,10,12,14,16]), leeftijd=r.pick([5,6,7,12]);
+      const zin=`Welcome to the ${mu[0]}. Tickets cost ${p} pounds. Students pay half price, except at weekends. Children under ${leeftijd} go free.`;
+      const v=i%3, h=p/2;
+      if(v===0) return regel(zin,`Wat betaalt een student op zaterdag in ${mu[1]}?`,`${p} pond`,[[`${h} pond`,"[[except at weekends]]: in het weekend geldt de korting niet."],["niets",`Gratis is alleen voor kinderen onder de ${leeftijd}.`],[`${p*2} pond`,`Dat bedrag hoorde je niet. Studenten betalen in het weekend gewoon [[${p} pounds]].`]]);
+      if(v===1) return regel(zin,`Wat betaalt een student op dinsdag in ${mu[1]}?`,`${h} pond`,[[`${p} pond`,"Op een doordeweekse dag betalen studenten de halve prijs: [[half price]]."],["niets",`Gratis is alleen voor kinderen onder de ${leeftijd}.`],[`${p+h} pond`,`Je hoorde [[${p} pounds]] en [[half price]]: dat is ${h} pond.`]]);
+      return regel(zin,`Wat betaalt een kind van ${leeftijd-1} in ${mu[1]}?`,"niets",[[`${p} pond`,`[[Children under ${leeftijd} go free]]: een kind van ${leeftijd-1} betaalt niets.`],[`${h} pond`,"De halve prijs is voor studenten."],[`${p*2} pond`,"Dat bedrag hoorde je niet."]]) }),{id:"K11.bericht"});
+    const mening=[
+      ["homework should be banned","huiswerk verboden moet worden","a month without homework, my marks went down","een maand zonder huiswerk, waarin de cijfers zakten","a little homework helps you remember things","een beetje huiswerk helpt om dingen te onthouden"],
+      ["phones should be allowed in class","telefoons in de les mogen","I noticed how often I checked my phone","merken hoe vaak er op de telefoon gekeken werd","phones distract too much","telefoons te veel afleiden"],
+      ["school should start later","school later moet beginnen","we tried it for a week","een proefweek waarin school later begon","it doesn't really matter when school starts","het niet zoveel uitmaakt hoe laat school begint"],
+      ["online friends aren't real friends","vrienden online geen echte vrienden zijn","an online friend helped me through a difficult time","hulp van een online vriend in een moeilijke tijd","online friends can be real friends too","online vrienden ook echte vrienden kunnen zijn"],
+      ["reading books is old-fashioned","boeken lezen ouderwets is","I read a brilliant fantasy series last summer","een geweldige fantasyserie, vorige zomer","books are still worth reading","boeken nog steeds de moeite waard zijn"],
+      ["video games are a waste of time","gamen tijdverspilling is","I learned a lot of English from games","veel Engels leren van games","games can teach you useful things","je van games nuttige dingen kunt leren"],
+      ["school uniforms are a bad idea","schooluniformen een slecht idee zijn","I visited a school where everyone wore one","een bezoek aan een school waar iedereen er een droeg","uniforms make things fairer","uniformen het eerlijker maken"]];
+    luisterZinnen(11,"verhaal","Kort gesprek: van mening veranderd",maak(28,(r,i)=>{ const n=r.pick(NAAM), m=r.pick(mening), o=ander(r,mening,[m],2);
+      const zin=`Interviewer: ${n}, do you think ${m[0]}? ${n}: I used to think so, but after ${m[2]}, I changed my mind. Now I think ${m[4]}.`;
+      if(i%2) return regel(zin,`Wat vindt ${n} nu?`,`dat ${m[5]}`,[[`dat ${m[1]}`,`[[I used to think so]]: zo dacht ${n} vroeger. Daarna kwam [[I changed my mind]].`]].concat(o.map(x=>[`dat ${x[5]}`,`Over dit onderwerp ging het niet. ${n} zegt: [[Now I think ${m[4]}]].`])));
+      return regel(zin,`Wat zorgde ervoor dat ${n} van mening veranderde?`,m[3],o.concat(ander(r,mening,[m].concat(o),1)).map(x=>[x[3],`Dat hoorde je niet. ${n} zegt: [[after ${m[2]}]].`])) }),{id:"K11.gesprek"});
+  }
+  // ---------- niveau 12 ----------
+  { // onderzoeksberichten: verzonnen oefenvoorbeelden, geen echte onderzoeken
+    const studie=[
+      ["teenagers who read for fun every day","started the school year with a better vocabulary","only followed the students for six weeks","het onderzoek maar zes weken duurde","lezen voor je plezier"],
+      ["students who walk or cycle to school","feel more awake in the first lesson","only asked the students how they felt, without measuring anything","alleen gevraagd is hoe leerlingen zich voelden, zonder iets te meten","lopen of fietsen naar school"],
+      ["pupils who use a planner","hand in their homework on time more often","was carried out at just one school","het maar op één school is gedaan","werken met een planner"],
+      ["children who play outside every day","sleep better at night","was paid for by a company that sells outdoor toys","het betaald is door een bedrijf dat buitenspeelgoed verkoopt","elke dag buiten spelen"],
+      ["teenagers who turn off their phones at night","feel less tired in the morning","included only a small group of volunteers","er maar een kleine groep vrijwilligers meedeed","de telefoon 's nachts uit"],
+      ["students who learn a musical instrument","score higher in maths","cannot show that music is the cause","niet aangetoond is dat muziek de oorzaak is","een muziekinstrument leren"],
+      ["pupils who eat breakfast","concentrate better in class","relied on what the pupils remembered about their breakfast","het alleen uitging van wat leerlingen zich herinnerden","ontbijten"]];
+    luisterZinnen(12,"informatie","Kort bericht: nieuws over een onderzoek",maak(28,(r,i)=>{ const s=r.pick(studie), pct=r.pick([58,62,64,71,73]), n=r.pick([300,450,800,1200]);
+      const zin=`According to a new study of ${n} ${s[0]}, ${pct} percent ${s[1]}. However, the researchers point out that the study ${s[2]}, so the results should be treated with caution.`;
+      if(i%2) return regel(zin,`Waarom moet je voorzichtig zijn met het onderzoek over ${s[4]}?`,`omdat ${s[3]}`,ander(r,studie,[s],3).map(x=>[`omdat ${x[3]}`,`Dat zeggen de onderzoekers niet. Je hoorde [[the study ${s[2]}]].`]));
+      return regel(zin,`Welk percentage noemt het bericht over ${s[4]}?`,`${pct} procent`,[[`${pct+10} procent`,`Je hoorde [[${pct} percent]], niet ${pct+10}.`],[`${100-pct} procent`,`Je hoorde [[${pct} percent]], niet ${100-pct}.`],[`${pct-20} procent`,`Je hoorde [[${pct} percent]].`]]) }),{id:"K12.bericht"});
+    const debat=[
+      ["Surely everyone should learn to code","iedereen zou moeten leren programmeren","coding teaches you to think logically","programmeren leert je logisch denken","not everyone needs it for their future job","niet iedereen het nodig heeft voor later"],
+      ["Surely schools should ban fast food","scholen zouden fastfood moeten verbieden","healthy food helps students concentrate","gezond eten helpt bij concentreren","banning things rarely changes habits","verbieden gewoonten zelden verandert"],
+      ["Surely tests are the best way to measure learning","toetsen zijn de beste manier om leren te meten","tests show quickly what you know","toetsen laten snel zien wat je weet","they don't show what you can do in practice","ze niet laten zien wat je in de praktijk kunt"],
+      ["Surely social media make teenagers lonely","sociale media maken jongeren eenzaam","some people compare themselves too much","sommigen zich te veel vergelijken","many teenagers use them to stay in touch with friends","veel jongeren er contact mee houden met vrienden"],
+      ["Surely tourism is good for a city","toerisme is goed voor een stad","it brings in money and jobs","het geld en banen oplevert","too many tourists push up house prices","te veel toeristen huizen duurder maken"],
+      ["Surely cars should be banned from city centres","auto's zouden uit binnensteden moeten","the air would be cleaner","de lucht schoner zou worden","shops may lose customers","winkels klanten kunnen verliezen"],
+      ["Surely e-books will replace printed books","e-books zullen papieren boeken vervangen","e-books are cheap and easy to carry","e-books goedkoop zijn en makkelijk mee te nemen","many readers still prefer paper","veel lezers nog steeds papier verkiezen"]];
+    luisterZinnen(12,"verhaal","Kort gesprek: deels eens, deels oneens",maak(28,(r,i)=>{ const [a,b]=r.shuffle(NAAM).slice(0,2), d=r.pick(debat), o=ander(r,debat,[d],2);
+      const zin=`${a}: ${d[0]}? ${b}: Up to a point. It's true that ${d[2]}, but ${d[4]}.`;
+      if(i%2) return regel(zin,`Wat geeft ${b} toe?`,`dat ${d[3]}`,[[`dat ${d[5]}`,`Dat is juist het bezwaar van ${b}: het komt na [[but]].`]].concat(o.map(x=>[`dat ${x[3]}`,`Over dit onderwerp ging het niet. ${b} geeft toe: [[It's true that ${d[2]}]].`])));
+      return regel(zin,`Wat is het bezwaar van ${b}?`,`dat ${d[5]}`,[[`dat ${d[3]}`,`Dat geeft ${b} juist toe ([[It's true that…]]). Het bezwaar komt na [[but]].`]].concat(o.map(x=>[`dat ${x[5]}`,`Over dit onderwerp ging het niet. ${b} zegt: [[but ${d[4]}]].`]))) }),{id:"K12.gesprek"});
+  }
+})();
+
+// ===== Ronde 12C (12-12-2026): meer spreken. Per niveau 3-12 twee korte spreektaken =====
+// Bestellen, de weg vragen en wijzen, je mening geven, klagen, reserveren en onderhandelen (conceptkerndoelen 33B en
+// 35C: "voert eenvoudige gesprekken in alledaagse situaties"). Elke taak: kies wat je zegt en zeg het hardop
+// (microfoon of nazeggen). De foute keuzes zijn echte valkuilen: een Nederlandse zinsbouw, een onbeleefde vorm, of
+// iets wat niet bij de situatie past. Situaties worden uit vaste bouwstenen samengesteld.
+(function(){
+  const NUM=["nul","één","twee","drie","vier","vijf","zes","zeven","acht"], NUM_EN=["zero","one","two","three","four","five","six","seven","eight"];
+  const regel=(vraag,goed,fouten)=>[vraag,goed].concat(fouten.map(f=>f[0]+"§"+f[1])).join("|");
+  const maak=(n,f)=>{ const uit=[], gezien=new Set(); for(let i=0;uit.length<n&&i<n*40;i++){ const x=f(RNG(i*89+5),i); if(x&&!gezien.has(x)){ gezien.add(x); uit.push(x) } } return uit };
+  const DAG=[["Monday","maandag"],["Tuesday","dinsdag"],["Wednesday","woensdag"],["Thursday","donderdag"],["Friday","vrijdag"]];
+  const groot=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+  // ---------- niveau 3 ----------
+  { const eten=[["an apple","een appel"],["a banana","een banaan"],["an ice cream","een ijsje"],["a cookie","een koekje"],["a sandwich","een broodje"],["a lemonade","een limonade"],["an orange","een sinaasappel"],["a muffin","een muffin"],["a pancake","een pannenkoek"],["a juice","een sapje"],["a pear","een peer"],["an egg","een ei"]];
+    zegEN({id:"M3.bestellen",niv:3,dom:"M",sub:"situaties",naam:"Spreektaak: iets vragen in een winkeltje",opdracht:"Wat zeg je?"},maak(12,(r,i)=>{ const e=eten[i%eten.length], o=r.pick(eten.filter(x=>x!==e));
+      return regel(`Je wilt ${e[1]}. Wat zeg je?`,`${groot(e[0])}, please.`,[[`${groot(o[0])}, please.`,`Dan vraag je om ${o[1]}.`],[`Where is ${e[0]}?`,`Dan vraag je waar ${e[1]} is.`],["No, thank you.","Dan zeg je dat je niets wilt."]]) }).concat(["uitleg:Iets vragen doe je met het woord en [[please]]: [[An apple, please.]] [[Please]] betekent alsjeblieft."]));
+    const leuk=[["football","voetbal","leuk"],["pizza","pizza","lekker"],["cats","katten","leuk"],["swimming","zwemmen","leuk"],["ice cream","ijs","lekker"],["drawing","tekenen","leuk"],["dogs","honden","leuk"],["music","muziek","leuk"]];
+    zegEN({id:"M3.mening",niv:3,dom:"M",sub:"situaties",naam:"Spreektaak: zeggen wat je leuk vindt",opdracht:"Wat zeg je?"},maak(16,(r,i)=>{ const l=leuk[i%leuk.length], ja=i<8, o=r.pick(leuk.filter(x=>x!==l));
+      const goed=ja?`I like ${l[0]}.`:`I don't like ${l[0]}.`, anders=ja?`I don't like ${l[0]}.`:`I like ${l[0]}.`;
+      return regel(`Je vindt ${l[1]} ${ja?"":"niet "}${l[2]}. Wat zeg je?`,goed,[[anders,ja?"Met [[don't]] zeg je dat je het juist niet leuk vindt.":"Zonder [[don't]] zeg je dat je het wél leuk vindt."],[`Do you like ${l[0]}?`,"Dan stel je een vraag aan iemand anders."],[ja?`I like ${o[0]}.`:`I don't like ${o[0]}.`,`Dan heb je het over ${o[1]}, niet over ${l[1]}.`]]) }).concat(["uitleg:Iets leuk vinden is [[I like…]], niet leuk vinden is [[I don't like…]]."]));
+  }
+  // ---------- niveau 4 ----------
+  { const eten=[["a sandwich","een broodje"],["a pizza","een pizza"],["a burger","een hamburger"],["a pancake","een pannenkoek"]], drink=[["an orange juice","een sinaasappelsap"],["a glass of milk","een glas melk"],["a lemonade","een limonade"],["a hot chocolate","een warme chocolademelk"]];
+    zegEN({id:"M4.bestellen",niv:4,dom:"M",sub:"situaties",naam:"Spreektaak: bestellen",opdracht:"Wat zeg je?"},maak(14,(r,i)=>{ const e=eten[i%4], d=drink[(i+Math.floor(i/4))%4], o=r.pick(eten.filter(x=>x!==e));
+      return regel(`Je bent in een café en wilt ${e[1]} en ${d[1]}. Wat zeg je?`,`Can I have ${e[0]} and ${d[0]}, please?`,[[`I have ${e[0]} and ${d[0]}.`,"[[I have]] betekent: ik heb. Je wilt iets vragen: [[Can I have…?]]"],[`Can I have ${o[0]} and ${d[0]}, please?`,`Dan bestel je ${o[1]}.`],[`Where is ${e[0]} and ${d[0]}?`,"Dan vraag je waar het is. Je wilt bestellen."]]) }).concat(["uitleg:Beleefd bestellen doe je met [[Can I have…, please?]]"]));
+    const plek=[["station","het station"],["library","de bibliotheek"],["toilet","de wc"],["museum","het museum"],["park","het park"],["bus stop","de bushalte"],["supermarket","de supermarkt"],["swimming pool","het zwembad"],["post office","het postkantoor"],["beach","het strand"],["hospital","het ziekenhuis"],["school","de school"]];
+    zegEN({id:"M4.weg",niv:4,dom:"M",sub:"situaties",naam:"Spreektaak: de weg vragen",opdracht:"Wat vraag je?"},maak(12,(r,i)=>{ const p=plek[i], o=r.pick(plek.filter(x=>x!==p));
+      return regel(`Je zoekt ${p[1]}. Wat vraag je?`,`Excuse me, where is the ${p[0]}?`,[[`Excuse me, what is the ${p[0]}?`,"[[What]] betekent wat. Je wilt weten waar: [[where]]."],[`Excuse me, who is the ${p[0]}?`,"[[Who]] betekent wie. Je wilt weten waar: [[where]]."],[`Excuse me, where is the ${o[0]}?`,`Dan vraag je naar ${o[1]}.`]]) }).concat(["uitleg:De weg vragen doe je met [[Excuse me, where is…?]] [[Excuse me]] is beleefd: zo vraag je om aandacht."]));
+  }
+  // ---------- niveau 5 ----------
+  { const eten=[["sandwich","sandwiches","broodjes"],["muffin","muffins","muffins"],["pancake","pancakes","pannenkoeken"],["cookie","cookies","koekjes"],["apple","apples","appels"]], drink=[["an orange juice","een sinaasappelsap"],["a lemonade","een limonade"],["a hot chocolate","een warme chocolademelk"]];
+    zegEN({id:"M5.bestellen",niv:5,dom:"M",sub:"situaties",naam:"Spreektaak: beleefd bestellen",opdracht:"Wat zeg je?"},maak(16,(r,i)=>{ const e=r.pick(eten), d=r.pick(drink), n=r.int(2,4), n2=r.pick([2,3,4].filter(x=>x!==n));
+      return regel(`Je wilt ${NUM[n]} ${e[2]} en ${d[1]}. Wat zeg je?`,`Can I have ${NUM_EN[n]} ${e[1]} and ${d[0]}, please?`,[[`Give me ${NUM_EN[n]} ${e[1]} and ${d[0]}.`,"Zo klinkt het als een bevel, en dat is onbeleefd. Vraag het: [[Can I have…, please?]]"],[`Can I have ${NUM_EN[n]} ${e[0]} and ${d[0]}, please?`,`Bij meer dan één komt er -s achter: [[${e[1]}]].`],[`Can I have ${NUM_EN[n2]} ${e[1]} and ${d[0]}, please?`,`[[${NUM_EN[n2]}]] is ${NUM[n2]}. Je wilt er ${NUM[n]}.`]]) }).concat(["uitleg:Beleefd bestellen: [[Can I have…, please?]] Bij meer dan één zet je -s achter het woord: [[two muffins]]."]));
+    const begin=[["Go straight on","ga rechtdoor"],["Go past the church","ga voorbij de kerk"],["Cross the bridge","ga over de brug"],["Go to the end of the road","ga naar het eind van de weg"]];
+    const dan=[["turn left","sla linksaf","turn right"],["turn right","sla rechtsaf","turn left"],["take the first street on the left","neem de eerste straat links","take the first street on the right"],["take the second street on the right","neem de tweede straat rechts","take the second street on the left"]];
+    zegEN({id:"M5.weg",niv:5,dom:"M",sub:"situaties",naam:"Spreektaak: de weg wijzen",opdracht:"Wat zeg je?"},maak(16,(r,i)=>{ const b=begin[i%4], d=dan[Math.floor(i/4)%4], b2=r.pick(begin.filter(x=>x!==b));
+      return regel(`Een toerist vraagt de weg. Je wilt zeggen: ${b[1]} en ${d[1]}.`,`${b[0]} and ${d[0]}.`,[[`${b[0]} and ${d[2]}.`,"[[left]] is links en [[right]] is rechts."],[`${b2[0]} and ${d[0]}.`,`Dan zeg je: ${b2[1]}.`],[`${groot(d[0])} and ${b[0].charAt(0).toLowerCase()+b[0].slice(1)}.`,`Nu staat het in de verkeerde volgorde. Je wilt zeggen: ${b[1]} en ${d[1]}.`]]) }).concat(["uitleg:De weg wijzen: [[Go straight on]] (rechtdoor), [[turn left]] (linksaf), [[turn right]] (rechtsaf), [[take the first street on the left]] (de eerste straat links)."]));
+  }
+  // ---------- niveau 6 ----------
+  { const doen=[["football","voetbal"],["reading","lezen"],["gaming","gamen"],["swimming","zwemmen"],["cooking","koken"],["drawing","tekenen"]], bn=[["fun","leuk"],["exciting","spannend"],["relaxing","ontspannend"]];
+    zegEN({id:"M6.mening",niv:6,dom:"M",sub:"reageren",naam:"Spreektaak: je mening geven met een reden",opdracht:"Wat zeg je?"},maak(18,(r,i)=>{ const a=doen[i%6], b=bn[Math.floor(i/6)%3], b2=r.pick(bn.filter(x=>x!==b));
+      return regel(`Iemand vraagt: [[What do you think of ${a[0]}?]] Je vindt het geweldig, omdat het ${b[1]} is.`,`I think ${a[0]} is great because it's ${b[0]}.`,[[`I think ${a[0]} is boring because it's ${b[0]}.`,"[[boring]] betekent saai. Jij vindt het juist geweldig."],[`I am thinking ${a[0]} is great because it's ${b[0]}.`,"Voor je mening zeg je [[I think]], niet [[I am thinking]]."],[`I think ${a[0]} is great because it's ${b2[0]}.`,`[[${b2[0]}]] betekent ${b2[1]}. Jij wilt zeggen: ${b[1]}.`]]) }).concat(["uitleg:Je mening geef je met [[I think…]] en een reden met [[because…]]: [[I think swimming is great because it's fun.]]"]));
+    const ding=[["T-shirt","dit T-shirt"],["cap","deze pet"],["book","dit boek"],["bag","deze tas"],["ball","deze bal"],["game","dit spel"],["watch","dit horloge"],["pen","deze pen"],["scarf","deze sjaal"],["poster","deze poster"],["mug","deze mok"],["lamp","deze lamp"]];
+    zegEN({id:"M6.winkel",niv:6,dom:"M",sub:"situaties",naam:"Spreektaak: de prijs vragen",opdracht:"Wat vraag je?"},maak(12,(r,i)=>{ const d=ding[i];
+      return regel(`Je wilt weten wat ${d[1]} kost. Wat vraag je?`,`Excuse me, how much is this ${d[0]}?`,[[`Excuse me, how many is this ${d[0]}?`,"[[How many]] gebruik je voor een aantal. Voor een prijs zeg je [[how much]]."],[`Excuse me, how much costs this ${d[0]}?`,"Na [[how much]] komt hier [[is]]: [[How much is this…?]] (of [[How much does this… cost?]])."],[`Excuse me, where is this ${d[0]}?`,"Dan vraag je waar het is, niet wat het kost."]]) }).concat(["uitleg:De prijs vraag je met [[How much is this…?]]"]));
+  }
+  // ---------- niveau 7 ----------
+  { const plek=[["station","het station"],["library","de bibliotheek"],["cinema","de bioscoop"],["museum","het museum"]], rang=[["first","eerste","second"],["second","tweede","first"]], kant=[["left","links","right"],["right","rechts","left"]];
+    const pos=[["next to","naast","opposite","tegenover"],["opposite","tegenover","next to","naast"],["behind","achter","next to","naast"]], bij=[["bank","de bank"],["church","de kerk"],["park","het park"]];
+    zegEN({id:"M7.weg",niv:7,dom:"M",sub:"situaties",naam:"Spreektaak: de weg wijzen met herkenningspunten",opdracht:"Wat zeg je?"},maak(18,(r,i)=>{ const p=r.pick(plek), o=r.pick(rang), k=r.pick(kant), ps=pos[i%3], b=r.pick(bij);
+      return regel(`Een toerist zoekt ${p[1]}. Jij weet: de ${o[1]} straat ${k[1]}, ${ps[1]} ${b[1]}.`,`Take the ${o[0]} street on the ${k[0]}. It's ${ps[0]} the ${b[0]}.`,[[`Take the ${o[0]} street on the ${k[2]}. It's ${ps[0]} the ${b[0]}.`,`[[${k[2]}]] is de andere kant op. ${groot(k[1])} is [[${k[0]}]].`],[`Take the ${o[0]} street on the ${k[0]}. It's ${ps[2]} the ${b[0]}.`,`[[${ps[2]}]] betekent ${ps[3]}. Jij wilt zeggen: ${ps[1]}, [[${ps[0]}]].`],[`Take the ${o[2]} street on the ${k[0]}. It's ${ps[0]} the ${b[0]}.`,`De ${o[1]} straat is [[the ${o[0]} street]].`]]) }).concat(["uitleg:Bij de weg wijzen helpen herkenningspunten: [[next to]] (naast), [[opposite]] (tegenover), [[behind]] (achter)."]));
+    const stel=[
+      ["Homework is useless.","Huiswerk heeft geen zin.",false,"it helps me remember things","het helpt me dingen te onthouden"],
+      ["Summer is the best season.","De zomer is het beste seizoen.",true,"you can be outside all day","je de hele dag buiten kunt zijn"],
+      ["Video games are bad for you.","Gamen is slecht voor je.",false,"some games teach you a lot","je van sommige games veel leert"],
+      ["Dogs are better pets than cats.","Honden zijn betere huisdieren dan katten.",true,"you can play outside with a dog","je met een hond buiten kunt spelen"],
+      ["Reading is boring.","Lezen is saai.",false,"a good book is really exciting","een goed boek heel spannend is"],
+      ["School should start later.","School moet later beginnen.",true,"many students are tired in the morning","veel leerlingen 's ochtends moe zijn"],
+      ["Sport is a waste of time.","Sport is tijdverspilling.",false,"it keeps you fit and healthy","het je fit en gezond houdt"],
+      ["Learning English is useful.","Engels leren is nuttig.",true,"you need it when you travel","je het nodig hebt als je reist"],
+      ["Phones should be banned at school.","Telefoons moeten op school verboden worden.",true,"they distract you in class","ze je afleiden in de les"],
+      ["Breakfast isn't important.","Ontbijt is niet belangrijk.",false,"it gives you energy for the day","het je energie geeft voor de dag"],
+      ["Winter is boring.","De winter is saai.",false,"you can go ice skating","je kunt schaatsen"],
+      ["Cycling to school is a good idea.","Naar school fietsen is een goed idee.",true,"it's healthy and cheap","het gezond en goedkoop is"]];
+    zegEN({id:"M7.mening",niv:7,dom:"M",sub:"reageren",naam:"Spreektaak: het eens of oneens zijn",opdracht:"Wat zeg je?"},stel.map((s,i)=>{ const o=stel[(i+5)%stel.length];
+      const goed=s[2]?`I agree, because ${s[3]}.`:`I don't agree, because ${s[3]}.`;
+      return regel(`Je vriend zegt: [[${s[0]}]] Je bent het er ${s[2]?"mee eens":"niet mee eens"}, want ${s[4]}.`,goed,[[s[2]?`I don't agree, because ${s[3]}.`:`I agree, because ${s[3]}.`,s[2]?"Met [[I don't agree]] zeg je dat je het er niet mee eens bent.":"Met [[I agree]] zeg je dat je het er wél mee eens bent."],[s[2]?`I am agree, because ${s[3]}.`:`I am not agree, because ${s[3]}.`,s[2]?"[[I am agree]] bestaat niet in het Engels. Zeg [[I agree]].":"[[I am not agree]] bestaat niet in het Engels. Zeg [[I don't agree]]."],[s[2]?`I agree, because ${o[3]}.`:`I don't agree, because ${o[3]}.`,"Die reden past niet bij wat jij wilt zeggen."]]) }).concat(["uitleg:Eens zijn: [[I agree]]. Oneens zijn: [[I don't agree]]. Geef er een reden bij met [[because]]. Let op: [[I am agree]] bestaat niet."]));
+  }
+  // ---------- niveau 8 ----------
+  { const gerecht=[["a cheese sandwich","een broodje kaas"],["tomato soup","tomatensoep"],["a chicken salad","een salade met kip"],["chips","patat"],["a veggie burger","een vegaburger"],["pancakes","pannenkoeken"]];
+    zegEN({id:"M8.klagen",niv:8,dom:"M",sub:"situaties",naam:"Spreektaak: beleefd zeggen dat er iets mis is",opdracht:"Wat zeg je?"},maak(16,(r,i)=>{ const [x,y]=r.shuffle(gerecht).slice(0,2);
+      return regel(`Je hebt in een restaurant ${x[1]} besteld, maar je krijgt ${y[1]}. Wat zeg je?`,`Excuse me, I ordered ${x[0]}, but this is ${y[0]}.`,[[`Excuse me, I order ${x[0]}, but this is ${y[0]}.`,"Je hebt het al besteld: dat is verleden tijd, [[ordered]]."],[`Excuse me, I ordered ${y[0]}, but this is ${x[0]}.`,"Nu zeg je het omgekeerd."],[`This is wrong! Bring me ${x[0]} now!`,"Dat is onbeleefd. Begin met [[Excuse me]] en zeg rustig wat er mis is."]]) }).concat(["uitleg:Beleefd klagen: begin met [[Excuse me]] en zeg wat er mis is: [[I ordered…, but this is…]]"]));
+    const plan=[["go swimming","gaan zwemmen"],["watch a film","een film kijken"],["play football","voetballen"],["go to the beach","naar het strand gaan"],["bake a cake","een taart bakken"],["visit the museum","naar het museum gaan"]];
+    zegEN({id:"M8.voorstel",niv:8,dom:"M",sub:"reageren",naam:"Spreektaak: iets anders voorstellen",opdracht:"Wat zeg je?"},maak(16,(r,i)=>{ const [p1,p2]=r.shuffle(plan).slice(0,2);
+      return regel(`Je vriend zegt: [[Let's ${p1[0]}.]] Jij wilt liever ${p2[1]}. Wat zeg je?`,`Why don't we ${p2[0]} instead?`,[[`Why we don't ${p2[0]} instead?`,"In een vraag komt [[don't]] vóór [[we]]: [[Why don't we…?]]"],[`Why don't we ${p1[0]} instead?`,"Dat stelde je vriend al voor. Jij wilt iets anders."],[`We must ${p2[0]}!`,"Zo klinkt het als een bevel. Een voorstel doe je met [[Why don't we…?]]"]]) }).concat(["uitleg:Iets anders voorstellen doe je met [[Why don't we… instead?]] of [[How about…?]]"]));
+  }
+  // ---------- niveau 9 ----------
+  { const tijd=[["seven o'clock","zeven uur","six o'clock"],["half past seven","half acht","half past eight"],["eight o'clock","acht uur","seven o'clock"],["half past six","half zeven","half past five"]];
+    zegEN({id:"M9.reserveren",niv:9,dom:"M",sub:"situaties",naam:"Spreektaak: een tafel reserveren",opdracht:"Wat zeg je?"},maak(18,(r,i)=>{ const n=r.int(2,6), d=r.pick(DAG), t=r.pick(tijd), d2=r.pick(DAG.filter(x=>x!==d));
+      return regel(`Je belt een restaurant. Je wilt een tafel voor ${NUM[n]} personen op ${d[1]} om ${t[1]}.`,`Hello, I'd like to book a table for ${NUM_EN[n]} on ${d[0]} at ${t[0]}, please.`,[[`Hello, I want book a table for ${NUM_EN[n]} on ${d[0]} at ${t[0]}, please.`,"Na [[want]] komt [[to]]. Beleefder is [[I'd like to…]]"],[`Hello, I'd like to book a table for ${NUM_EN[n]} on ${d[0]} at ${t[2]}, please.`,t[0].startsWith("half")?`Let op: ${t[1]} is [[${t[0]}]] (een half uur ná het vorige hele uur).`:`${groot(t[1])} is [[${t[0]}]].`],[`Hello, I'd like to book a table for ${NUM_EN[n]} on ${d2[0]} at ${t[0]}, please.`,`[[${d2[0]}]] is ${d2[1]}. Jij wilt ${d[1]}.`]]) }).concat(["uitleg:Reserveren: [[I'd like to book a table for… on… at…, please.]] Let op de tijd: half acht is [[half past seven]]."]));
+    const stel=[
+      ["Teenagers spend too much time online.","they also learn a lot online","ze online ook veel leren"],
+      ["Homework should be banned.","a little practice at home helps","een beetje oefenen thuis helpt"],
+      ["School uniforms are pointless.","they can stop arguments about clothes","ze ruzies over kleding kunnen voorkomen"],
+      ["Everyone should cycle to school.","not everyone lives close enough","niet iedereen dichtbij genoeg woont"],
+      ["Fast food should be banned.","an occasional burger does no harm","af en toe een hamburger kan geen kwaad"],
+      ["Books are better than films.","some films are better than the book","sommige films beter zijn dan het boek"],
+      ["Tests are a waste of time.","they show you what you still need to practise","ze laten zien wat je nog moet oefenen"],
+      ["Pets are too much work.","they also make you happy","ze je ook blij maken"],
+      ["Summer holidays are too long.","you need time to relax","je tijd nodig hebt om uit te rusten"],
+      ["Everyone should learn to cook.","not everyone has time for it","niet iedereen er tijd voor heeft"],
+      ["Children should do chores at home.","they also need time to play","ze ook tijd nodig hebben om te spelen"],
+      ["Social media are dangerous.","they help you stay in touch with friends","ze helpen contact te houden met vrienden"],
+      ["Everyone should play an instrument.","not everyone is musical","niet iedereen muzikaal is"],
+      ["Weekends should be three days long.","schools would need longer days","scholen dan langere dagen nodig hebben"],
+      ["Zoos should be closed.","some zoos help protect rare animals","sommige dierentuinen zeldzame dieren helpen beschermen"]];
+    zegEN({id:"M9.mening",niv:9,dom:"M",sub:"reageren",naam:"Spreektaak: het deels eens zijn",opdracht:"Wat zeg je?"},stel.map(s=>regel(`Iemand zegt: [[${s[0]}]] Je bent het er deels mee eens, maar je wilt zeggen dat ${s[2]}.`,`I partly agree, but ${s[1]}.`,[[`I completely agree, and ${s[1]}.`,"Met [[I completely agree]] ben je het er helemaal mee eens."],[`I partly agree, so ${s[1]}.`,"[[so]] betekent dus. Je wilt een tegenwerping maken: [[but]]."],[`I don't agree at all, but ${s[1]}.`,"Met [[I don't agree at all]] ben je het er helemaal niet mee eens."]])).concat(["uitleg:Deels eens: [[I partly agree, but…]] of [[That's true to some extent, but…]]"]));
+  }
+  // ---------- niveau 10 ----------
+  { const ding=["kettle","phone charger","lamp","watch","speaker","toaster","backpack","alarm clock","keyboard","hairdryer","calculator","torch","printer","blender","umbrella"];
+    const nl=["deze waterkoker","deze telefoonoplader","deze lamp","dit horloge","deze speaker","deze broodrooster","deze rugzak","deze wekker","dit toetsenbord","deze föhn","deze rekenmachine","deze zaklamp","deze printer","deze blender","deze paraplu"];
+    zegEN({id:"M10.klagen",niv:10,dom:"M",sub:"situaties",naam:"Spreektaak: je geld terugvragen",opdracht:"Wat zeg je?"},ding.map((d,i)=>regel(`Je kocht vorige week ${nl[i]}. Het is kapot en je wilt je geld terug.`,`I bought this ${d} last week, but it's broken. Could I have a refund, please?`,[[`I have bought this ${d} last week, but it's broken. Could I have a refund, please?`,"Met [[last week]] gebruik je de verleden tijd: [[I bought]]."],[`I bought this ${d} last week, but it's broken. Could I have a receipt, please?`,"[[A receipt]] is een kassabon. Je geld terug is [[a refund]]."],[`I bought this ${d} last week, but it's broken. Give me my money back now.`,"Dat klinkt onbeleefd. Vraag het: [[Could I have a refund, please?]]"]])).concat(["uitleg:Je geld terugvragen: zeg wat er mis is en vraag beleefd: [[Could I have a refund, please?]] Bij [[last week]] hoort de verleden tijd."]));
+    const paar=[
+      ["phones are useful in class","telefoons nuttig zijn in de les","they distract most students","ze de meeste leerlingen afleiden","telefoons in de les"],
+      ["tourism brings money","toerisme geld oplevert","too many tourists spoil a city","te veel toeristen een stad bederven","toerisme"],
+      ["online lessons are flexible","online lessen flexibel zijn","students learn more in a classroom","leerlingen meer leren in een klas","online lessen"],
+      ["cars are convenient","auto's handig zijn","cities should have fewer cars","steden minder auto's moeten hebben","auto's in de stad"],
+      ["exams are stressful","examens stress geven","they prepare you for real life","ze je voorbereiden op later","examens"],
+      ["social media can be harmful","sociale media schadelijk kunnen zijn","they help people stay in touch","ze mensen helpen contact te houden","sociale media"],
+      ["fast fashion is cheap","fast fashion goedkoop is","it is bad for the environment","het slecht is voor het milieu","goedkope kleding"],
+      ["homework takes time","huiswerk tijd kost","it helps you practise","het je helpt oefenen","huiswerk"],
+      ["flying is quick","vliegen snel is","trains are better for the climate","treinen beter zijn voor het klimaat","vliegen"],
+      ["video games can be addictive","games verslavend kunnen zijn","they can improve your English","ze je Engels beter kunnen maken","games"],
+      ["e-books are practical","e-books praktisch zijn","many people prefer paper books","veel mensen papieren boeken fijner vinden","e-books"],
+      ["school uniforms are expensive","schooluniformen duur zijn","they make everyone equal","ze iedereen gelijk maken","schooluniformen"],
+      ["sugar taxes raise prices","een suikertaks dingen duurder maakt","they make people eat more healthily","ze mensen gezonder laten eten","een suikertaks"],
+      ["zoos keep animals in cages","dierentuinen dieren opsluiten","they protect rare species","ze zeldzame soorten beschermen","dierentuinen"],
+      ["gap years delay your studies","een tussenjaar je studie uitstelt","they help you choose the right course","het je helpt de goede studie te kiezen","een tussenjaar"]];
+    zegEN({id:"M10.mening",niv:10,dom:"M",sub:"reageren",naam:"Spreektaak: je mening met een tegenargument",opdracht:"Wat zeg je?"},paar.map(p=>regel(`Je geeft je mening over ${p[4]}. Je geeft eerst toe dat ${p[1]}, en zegt dan dat ${p[3]}.`,`Although ${p[0]}, I think ${p[2]}.`,[[`Although ${p[0]}, but I think ${p[2]}.`,"Na een zin met [[although]] komt geen [[but]]. Eén van de twee is genoeg."],[`Despite ${p[0]}, I think ${p[2]}.`,"Na [[despite]] komt geen hele zin. Bij een hele zin gebruik je [[although]]."],[`Because ${p[0]}, I think ${p[2]}.`,"[[Because]] betekent omdat. Je wilt een tegenstelling: [[although]]."]])).concat(["uitleg:Met [[Although…, I think…]] geef je eerst toe en zeg je daarna wat jij vindt. Gebruik niet [[although]] en [[but]] in dezelfde zin."]));
+  }
+  // ---------- niveau 11 ----------
+  { const werk=[["essay","werkstuk"],["presentation","presentatie"],["project","project"]];
+    zegEN({id:"M11.vragen",niv:11,dom:"M",sub:"situaties",naam:"Spreektaak: beleefd om uitstel vragen",opdracht:"Wat zeg je tegen je docent?"},maak(18,(r,i)=>{ const w=werk[i%3], [d1,d2]=r.shuffle(DAG).slice(0,2);
+      return regel(`Je wilt je ${w[1]} op ${d2[1]} inleveren in plaats van op ${d1[1]}. Wat vraag je je docent?`,`Would it be possible to hand in my ${w[0]} on ${d2[0]} instead of ${d1[0]}?`,[[`Would it be possible to hand in my ${w[0]} on ${d1[0]} instead of ${d2[0]}?`,"Nu draai je de dagen om."],[`Would it be possible to hand on my ${w[0]} on ${d2[0]} instead of ${d1[0]}?`,"Inleveren is [[hand in]], niet [[hand on]]."],[`I will hand in my ${w[0]} on ${d2[0]} instead of ${d1[0]}.`,"Dat is geen vraag maar een mededeling. Vraag beleefd om toestemming: [[Would it be possible…?]]"]]) }).concat(["uitleg:Beleefd iets vragen aan een docent: [[Would it be possible to…?]] of [[Could I possibly…?]]"]));
+    const stel=[
+      ["Exams should be abolished.","without exams it is hard to compare students","het zonder examens lastig is om leerlingen te vergelijken"],
+      ["Everyone should become vegetarian.","not everyone can afford special food","niet iedereen speciaal eten kan betalen"],
+      ["Schools should teach only online.","students also learn from each other","leerlingen ook van elkaar leren"],
+      ["Cities should ban all cars.","some people depend on their car","sommige mensen hun auto echt nodig hebben"],
+      ["Teenagers should not have phones.","phones can also keep them safe","telefoons ze ook veiliger kunnen maken"],
+      ["Tourists should pay to enter old cities.","it might keep poorer visitors away","het minder rijke bezoekers kan weren"],
+      ["All homework should be optional.","many students would never practise","veel leerlingen dan nooit zouden oefenen"],
+      ["Grades are the best way to measure progress.","grades don't show what you can actually do","cijfers niet laten zien wat je echt kunt"],
+      ["Everyone should learn Chinese.","English is already enough for most jobs","Engels voor de meeste banen al genoeg is"],
+      ["Celebrities are good role models.","many celebrities show an unrealistic life","veel beroemdheden een onecht leven laten zien"],
+      ["Video calls are just as good as meeting in person.","body language is harder to read on a screen","lichaamstaal lastiger te lezen is op een scherm"],
+      ["Every student should do a sport.","not every student enjoys sport","niet iedere leerling sport leuk vindt"],
+      ["Zoos should be closed.","some zoos help protect rare animals","sommige dierentuinen zeldzame dieren helpen beschermen"],
+      ["Students should choose their own teachers.","popular teachers would get far too many students","populaire docenten dan veel te veel leerlingen krijgen"],
+      ["Robots will replace all teachers.","students need human contact to learn","leerlingen menselijk contact nodig hebben om te leren"]];
+    zegEN({id:"M11.mening",niv:11,dom:"M",sub:"reageren",naam:"Spreektaak: beleefd tegenspreken in een discussie",opdracht:"Wat zeg je?"},stel.map((s,i)=>{ const o=stel[(i+4)%stel.length];
+      return regel(`In een discussie zegt iemand: [[${s[0]}]] Je wilt beleefd zeggen dat ${s[2]}.`,`I see your point, but ${s[1]}.`,[[`I see your point, so ${s[1]}.`,"[[so]] betekent dus. Je wilt een tegenargument: [[but]]."],[`You are completely wrong, because ${s[1]}.`,"Dat is niet beleefd. Begin met [[I see your point, but…]]"],[`I see your point, but ${o[1]}.`,"Dat tegenargument past niet bij wat jij wilt zeggen."]]) }).concat(["uitleg:Beleefd tegenspreken: [[I see your point, but…]] of [[That's a fair point, but…]]"]));
+  }
+  // ---------- niveau 12 ----------
+  { const term=["sustainable fashion","the attention economy","screen time","a fair test","informal learning","media literacy","the gender gap","circular economy","peer pressure","fake news","a gap year","work-life balance","cognitive load","a carbon footprint","confirmation bias"];
+    zegEN({id:"M12.verduidelijking",niv:12,dom:"M",sub:"situaties",naam:"Spreektaak: om verduidelijking vragen",opdracht:"Wat vraag je?"},term.map(t=>regel(`Bij een lezing snap je niet wat de spreker bedoelt met [[${t}]]. Je vraagt beleefd om uitleg.`,`Could you clarify what you mean by ${t}?`,[[`Could you clarify what do you mean by ${t}?`,"In een vraag binnen een vraag gebruik je geen [[do]]: [[what you mean]]."],[`Could you clarify what you mean with ${t}?`,"Je zegt [[mean by]], niet [[mean with]]."],[`What are you talking about? ${groot(t)} makes no sense.`,"Dat is onbeleefd. Vraag het: [[Could you clarify…?]]"]])).concat(["uitleg:Om verduidelijking vragen: [[Could you clarify what you mean by…?]] Let op: [[what you mean]], zonder [[do]]."]));
+    const paar=[
+      ["social media connect people","sociale media mensen verbinden","they can also increase loneliness","ze eenzaamheid ook kunnen vergroten"],
+      ["tourism creates jobs","toerisme banen oplevert","it can drive up housing costs","het huizen duurder kan maken"],
+      ["exams are stressful","examens stress geven","they give a fair picture of what students know","ze een eerlijk beeld geven van wat leerlingen weten"],
+      ["online learning is flexible","online leren flexibel is","many students miss contact with classmates","veel leerlingen het contact met klasgenoten missen"],
+      ["electric cars are cleaner","elektrische auto's schoner zijn","their batteries require scarce materials","hun accu's schaarse grondstoffen nodig hebben"],
+      ["school uniforms limit self-expression","schooluniformen eigen stijl beperken","they reduce pressure to wear expensive clothes","ze de druk verminderen om dure kleren te dragen"],
+      ["fast fashion is affordable","fast fashion betaalbaar is","its environmental cost is enormous","de schade aan het milieu enorm is"],
+      ["artificial sweeteners reduce sugar intake","zoetstoffen minder suiker betekenen","their long-term effects are still debated","er nog discussie is over de effecten op lange termijn"],
+      ["working from home saves time","thuiswerken tijd bespaart","it blurs the line between work and free time","het de grens tussen werk en vrije tijd vager maakt"],
+      ["video games can be addictive","games verslavend kunnen zijn","they can also train problem-solving skills","ze ook kunnen helpen bij problemen oplossen"],
+      ["printed newspapers are declining","papieren kranten minder gelezen worden","quality journalism is more important than ever","goede journalistiek belangrijker is dan ooit"],
+      ["streaming is convenient","streamen handig is","artists often earn very little from it","artiesten er vaak heel weinig aan verdienen"],
+      ["standardised tests are objective","gestandaardiseerde toetsen objectief zijn","they reward only a narrow set of skills","ze maar een klein deel van je vaardigheden belonen"],
+      ["self-driving cars could prevent accidents","zelfrijdende auto's ongelukken kunnen voorkomen","the question of who is responsible remains unsolved","de vraag wie verantwoordelijk is nog niet opgelost is"],
+      ["smartwatches encourage exercise","smartwatches aanzetten tot bewegen","constant tracking can cause stress","het steeds meten stress kan geven"]];
+    zegEN({id:"M12.mening",niv:12,dom:"M",sub:"reageren",naam:"Spreektaak: toegeven en toch tegenspreken",opdracht:"Wat zeg je in het debat?"},paar.map(p=>regel(`In een debat geef je eerst toe dat ${p[1]}. Daarna zeg je dat ${p[3]}.`,`Admittedly, ${p[0]}; nevertheless, ${p[2]}.`,[[`Admittedly, ${p[0]}; therefore, ${p[2]}.`,"[[therefore]] betekent daarom: dat is geen tegenstelling."],[`Nevertheless, ${p[0]}; admittedly, ${p[2]}.`,"Nu staan de woorden omgedraaid: eerst geef je toe ([[admittedly]]), dan volgt je tegenargument ([[nevertheless]])."],[`Admittedly, ${p[0]}; moreover, ${p[2]}.`,"[[moreover]] betekent bovendien: dat voegt iets toe, het is geen tegenstelling."]])).concat(["uitleg:In een debat geef je eerst toe met [[admittedly]] (toegegeven) en spreek je daarna tegen met [[nevertheless]] (toch, desondanks)."]));
+  }
+  // groep 5-6 typt niet: naast meerkeuze koppelen ze de situatie aan wat je zegt
+  for(const id of ["M3.bestellen","M3.mening","M4.bestellen","M4.weg"]){ const ld=LD[id]; if(!ld||!ld.pool) continue;
+    const kaal=s=>String(s).replace(/<[^>]+>/g,"").replace(/\[\[|\]\]/g,"").trim();
+    const paren=[]; const l=new Set(), rr=new Set(); ld.pool.forEach(q=>{ const a=kaal(q.vraag), b=kaal(q.goed); if(l.has(a)||rr.has(b)) return; l.add(a); rr.add(b); paren.push([esc(a.replace(/ Wat (zeg|vraag) je\?$/,"")),E(esc(b)),a]) });
+    if(paren.length<6) continue;
+    ld.koppel=(v,r)=>{ const huidig=paren.find(p=>p[2]===kaal(v&&v.vraag)); const rest=r.shuffle(paren.filter(p=>p!==huidig)).slice(0,huidig?3:4);
+      return {vraag:"Koppel elke situatie aan wat je zegt.",paren:r.shuffle((huidig?[huidig]:[]).concat(rest)).map(p=>[p[0],p[1]])} } }
+})();
+
 // ===== Woordenschat naar ± 3.500 woorden (verbeterronde 4, akkoord Sander 11-12-2026): C1-woorden voor vwo =====
 // Gekozen uit de frequentielijst (wordfreq, rang ± 6.000-12.000) en veelgebruikte woorden uit betogende en wetenschappelijke teksten.
 // Eigen voorbeeldzinnen. Regel: 'woord|betekenis|zin met ~'.
@@ -9627,6 +9984,53 @@ const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?
       if(!ok[id](it.v)) it=_maakItemLeesTik(id,Object.assign({},opt,{seed:it.seed,vorm:'mc'}));
       else it.tekst='';   // de tekst staat al als aantikbare zinnen in beeld
     }
+    return it };
+})();
+
+// ===== Ronde 12C (12-12-2026): lees- en luisterstrategieën =====
+// De conceptkerndoelen noemen strategieën bij elke vaardigheid (33A, 35A, 35B): eerst de vraag lezen, voorspellen,
+// signaalwoorden gebruiken en je antwoord controleren. Twee leerdoelen oefenen die strategieën met een "Wat doe je?"-vraag,
+// en bij een op de drie lees- en luistervragen vanaf niveau 3 staat een korte tip onder de vraag.
+PE({id:'K5.strategie',niv:5,dom:'K',sub:'informatie',naam:'Slim luisteren: wat doe je?',opdracht:'Wat is slim?',
+  uitleg:'Slim luisteren: lees eerst de vraag, bedenk welke woorden je kunt verwachten, en let op woorden als [[but]], [[because]] en [[not]]. Je hoeft niet elk woord te verstaan.'},[
+  'Je gaat een luisterfragment horen met een vraag erbij. Wat doe je eerst?|Je leest eerst de vraag.|Je luistert meteen, zonder de vraag.§Dan weet je niet waar je op moet letten. Lees eerst de vraag.|Je schrijft elk woord op dat je hoort.§Dat lukt niet en het hoeft ook niet. Let op het stukje dat bij de vraag past.|Je kiest alvast een antwoord.§Eerst luisteren, dan kiezen.',
+  'De vraag is: "Hoe laat vertrekt de bus?" Waar let je vooral op?|op getallen en tijden|op de namen van de mensen§Namen helpen hier niet: de vraag gaat over een tijd.|op de kleuren die je hoort§Kleuren helpen hier niet: de vraag gaat over een tijd.|op het allereerste woord§Het eerste woord is meestal niet het antwoord.',
+  'Je verstaat één woord niet. Wat doe je?|Je luistert verder en snapt het uit de rest.|Je stopt met luisteren.§Dan mis je de rest, terwijl je het juist uit de rest kunt snappen.|Je kiest dan maar een willekeurig antwoord.§Gokken hoeft niet. Luister verder of luister nog een keer.|Je denkt dat de hele vraag fout gaat.§Eén woord missen is niet erg. De rest helpt je.',
+  'Je hoort [[but]]. Wat betekent dat voor het verhaal?|Er komt iets anders of een tegenstelling.|Er komt een voorbeeld.§Een voorbeeld begint vaak met [[for example]].|Het verhaal is afgelopen.§Na [[but]] gaat het verhaal juist verder, met iets anders.|Er komt een reden.§Een reden begint met [[because]].',
+  'Je hoort [[because]]. Wat komt er dan?|een reden|een tegenstelling§Een tegenstelling begint met [[but]].|een tijd§Een tijd hoor je bijvoorbeeld na [[at]].|een plaats§Een plaats hoor je bijvoorbeeld na [[in]].',
+  'Je mag het fragment twee keer horen. Hoe doe je dat slim?|Eerst het geheel, dan gericht op het antwoord.|Je luistert maar één keer, dat is genoeg.§Een tweede keer helpt om je antwoord te controleren.|Je zet het geluid de tweede keer zachter.§Dat helpt niet. Let de tweede keer juist op het stukje bij de vraag.|Je let de tweede keer op iets anders.§Dan mis je de kans om je antwoord te controleren.',
+  'Je hoort: [[not on Monday, but on Tuesday]]. De vraag is wanneer het is. Wat is waar?|Het is op dinsdag.|Het is op maandag.§[[not on Monday]]: maandag is het juist niet.|Het is op beide dagen.§Na [[not on Monday]] blijft alleen dinsdag over.|Dat kun je niet weten.§Dat kun je wel weten: [[but on Tuesday]].',
+  'Voor je gaat luisteren, zie je de titel [[At the station]]. Wat doe je?|Je bedenkt welke woorden je kunt verwachten.|Je slaat de titel over.§De titel helpt je voorspellen waar het over gaat, zoals [[train]] en [[platform]].|Je denkt aan woorden over school.§De titel gaat over een station, niet over school.|Je wacht tot de spreker de titel herhaalt.§Je kunt nu al bedenken welke woorden je gaat horen.',
+  'Je hoort twee getallen. Hoe weet je welk getal je nodig hebt?|Je kijkt waar elk getal bij hoort.|Je kiest altijd het eerste getal.§Het eerste getal is niet altijd het antwoord. Kijk waar het bij hoort, zoals een prijs of een tijd.|Je kiest altijd het grootste getal.§Groot of klein zegt niets. Kijk waar elk getal bij hoort.|Je telt de getallen bij elkaar op.§Optellen is meestal niet de bedoeling. Kijk waar elk getal bij hoort.',
+  'Iemand zegt: [[I used to like it, but now I don\'t.]] Wat vindt die persoon nu?|Die vindt het nu niet leuk.|Die vindt het nu wel leuk.§[[I used to]] gaat over vroeger. [[now I don\'t]] gaat over nu.|Die vindt het nu een beetje leuk.§Dat zegt de spreker niet: [[now I don\'t]].|Dat zegt de spreker helemaal niet.§Dat zegt de spreker wel: [[now I don\'t]].',
+  'Waarom is het slim om eerst de antwoordkeuzes te lezen?|Dan weet je op welke woorden je moet letten.|Dan hoef je niet meer te luisteren.§Je moet nog steeds luisteren: de keuzes zeggen niet welke goed is.|Dan kun je het snelst gokken.§Gokken is niet de bedoeling. De keuzes helpen je gericht te luisteren.|Dan duurt het fragment korter.§Het fragment blijft even lang.',
+  'Je hoort [[first]], [[then]] en [[finally]]. Waar helpen die woorden je bij?|bij de volgorde van wat er gebeurt|bij de prijs van iets§Over een prijs zeggen die woorden niets.|bij hoe iemand zich voelt§Over gevoel zeggen die woorden niets.|bij waar het verhaal speelt§Over de plaats zeggen die woorden niets.'
+]);
+PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je?',opdracht:'Wat is slim?',
+  uitleg:'Slim lezen: kijk eerst naar de titel en de vragen, scan de tekst als je één gegeven zoekt, gebruik signaalwoorden ([[however]], [[for example]], [[so]]) en controleer je antwoord in de tekst.'},[
+  'Je krijgt een lange tekst met vragen. Wat doe je eerst?|Je leest de titel en de vragen.|Je leest de tekst woord voor woord.§Dat kost veel tijd. Kijk eerst naar titel en vragen, dan weet je wat je zoekt.|Je zoekt alle moeilijke woorden op.§Dat hoeft niet. Veel woorden snap je uit de zin.|Je begint bij de laatste alinea.§Begin bij titel en vragen: die vertellen waar je op moet letten.',
+  'Je moet één gegeven vinden, zoals een jaartal. Hoe lees je?|Je scant de tekst op getallen.|Je leest de hele tekst heel precies.§Voor één gegeven hoef je niet alles precies te lezen. Scan op getallen.|Je leest alleen de eerste zin.§Het jaartal kan overal staan. Scan de hele tekst.|Je leest alleen de titel.§In de titel staat zelden het jaartal. Scan de tekst.',
+  'Je kent een woord niet. Wat doe je eerst?|Je kijkt of de zin eromheen helpt.|Je stopt met lezen.§Lees verder: de zin eromheen helpt vaak.|Je slaat de hele alinea over.§Dan mis je informatie. Eén woord is niet erg.|Je gokt een betekenis zonder te kijken.§Kijk eerst naar de zin eromheen.',
+  'Waar staat de hoofdgedachte van een alinea meestal?|in de eerste of de laatste zin|altijd in de middelste zin§De middelste zin geeft meestal uitleg of een voorbeeld.|in een voorbeeld§Een voorbeeld ondersteunt de hoofdgedachte.|in de titel van de alinea§Alinea\'s hebben meestal geen eigen titel.',
+  'Een alinea begint met [[However]]. Wat verwacht je?|een tegenstelling met wat ervoor stond|een voorbeeld van het vorige punt§Een voorbeeld begint met [[for example]].|een samenvatting van de hele tekst§Een samenvatting begint met [[in short]] of [[to sum up]].|een reden voor het vorige punt§Een reden begint met [[because]] of [[since]].',
+  'Je leest [[for example]]. Wat komt er?|een voorbeeld dat een punt uitlegt|een nieuw hoofdpunt van de schrijver§Een voorbeeld ondersteunt een punt dat er al stond.|een tegenstelling met het vorige§Een tegenstelling begint met [[however]] of [[but]].|de conclusie van de hele tekst§Een conclusie begint met [[so]] of [[in conclusion]].',
+  'Een vraag gaat over de mening van de schrijver. Waar let je op?|op woorden als should en I think|op de jaartallen en de getallen in de tekst§Getallen zijn feiten, geen mening.|op de namen van plaatsen in de tekst§Plaatsen zijn feiten, geen mening.|op hoe lang de alinea\'s zijn§De lengte zegt niets over een mening.',
+  'Je hebt een antwoord gekozen. Hoe controleer je het?|Je zoekt de zin in de tekst waar het staat.|Je kiest gewoon het langste antwoord.§De lengte van een antwoord zegt niets. Zoek het bewijs in de tekst.|Je gaat ervan uit dat het klopt.§Controleren helpt: zoek de zin waar het staat.|Je kiest het antwoord met de meeste woorden uit de tekst.§Woorden uit de tekst kunnen een valkuil zijn. Kijk of de betekenis klopt.',
+  'Een antwoordkeuze bevat precies dezelfde woorden als de tekst. Is die keuze dan goed?|Niet altijd: kijk of de betekenis klopt.|Ja, die is altijd goed.§Toetsmakers gebruiken soms dezelfde woorden als valkuil.|Nee, die is nooit goed.§Soms is het wel goed. Kijk naar de betekenis.|Alleen als het de eerste keuze is.§De plaats van de keuze zegt niets.',
+  'Wat doe je met een woord als [[they]] in een zin?|Je zoekt naar wie of wat het verwijst.|Je slaat het gewoon over.§Verwijswoorden zijn belangrijk: ze vertellen over wie het gaat.|Je vertaalt het als "wij".§[[they]] betekent zij (meervoud), niet wij.|Je denkt dat het over de lezer gaat.§[[they]] gaat over anderen, niet over jou als lezer.',
+  'Je hebt weinig tijd. Welke vragen doe je eerst?|de vragen die je snel kunt vinden|de moeilijkste vragen§Begin met wat snel lukt. Dan houd je tijd over voor de rest.|alleen de laatste vraag§Zo laat je veel punten liggen.|geen, je leest eerst alles twee keer§Daar heb je geen tijd voor. Begin met wat snel lukt.',
+  'Wat vertelt de titel [[Why we should sleep longer]] je al?|dat de schrijver langer slapen aanraadt|dat de schrijver slapen saai vindt§Dat staat er niet: [[should sleep longer]] is een advies.|dat het een verhaal over een droom is§De titel geeft een mening, geen verhaal.|dat de tekst over sporten gaat§Slaap is het onderwerp, niet sport.'
+]);
+(function(){
+  const TIP={
+    K:['Lees eerst de vraag. Dan weet je waar je op moet letten.','Je hoeft niet elk woord te verstaan. Let op het stukje dat bij de vraag past.',`Let op woorden als ${E('but')}, ${E('because')} en ${E('not')}: die veranderen de betekenis.`,'Hoor je twee getallen of dagen? Kijk welke bij de vraag hoort.'],
+    L:['Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.','Ken je een woord niet? Kijk of de zin eromheen helpt.',`Let op signaalwoorden zoals ${E('however')}, ${E('because')} en ${E('so')}.`,'Controleer je antwoord: in welke zin staat het bewijs?']};
+  const _maakItemTip=maakItem;
+  maakItem=function(id,opt={}){ const it=_maakItemTip(id,opt); const ld=LD[id];
+    if(!it||!ld||!TIP[ld.dom]||ld.niv<3||/\.strategie$/.test(id)||typeof it.vraag!=='string'||!it.seed||it.seed%3!==0) return it;
+    if(it.bron==='toets'||it.bron==='instap') return it;   // geen tip in toetsen en de instaptoets
+    const t=TIP[ld.dom][Math.floor(it.seed/3)%TIP[ld.dom].length];
+    it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
     return it };
 })();
 

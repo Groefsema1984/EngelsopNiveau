@@ -2146,6 +2146,258 @@
    ],
    "ref": ""
   },
+  "K3.bericht": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K3.gesprek": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K4.bericht": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K4.gesprek": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K5.bericht": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K5.gesprek": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K6.bericht": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K6.gesprek": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K7.bericht": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K7.gesprek": {
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "K8.bericht": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K8.gesprek": {
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "K9.bericht": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K9.gesprek": {
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "K10.bericht": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K10.gesprek": {
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "K11.bericht": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K11.gesprek": {
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "K12.bericht": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K12.gesprek": {
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "M3.bestellen": {
+   "kd": [
+    "EN-PO-33B"
+   ],
+   "ref": ""
+  },
+  "M3.mening": {
+   "kd": [
+    "EN-PO-33B"
+   ],
+   "ref": ""
+  },
+  "M4.bestellen": {
+   "kd": [
+    "EN-PO-33B"
+   ],
+   "ref": ""
+  },
+  "M4.weg": {
+   "kd": [
+    "EN-PO-33B"
+   ],
+   "ref": ""
+  },
+  "M5.bestellen": {
+   "kd": [
+    "EN-PO-33B"
+   ],
+   "ref": ""
+  },
+  "M5.weg": {
+   "kd": [
+    "EN-PO-33B"
+   ],
+   "ref": ""
+  },
+  "M6.mening": {
+   "kd": [
+    "EN-PO-33B"
+   ],
+   "ref": ""
+  },
+  "M6.winkel": {
+   "kd": [
+    "EN-PO-33B"
+   ],
+   "ref": ""
+  },
+  "M7.weg": {
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
+  },
+  "M7.mening": {
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
+  },
+  "M8.klagen": {
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
+  },
+  "M8.voorstel": {
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
+  },
+  "M9.reserveren": {
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
+  },
+  "M9.mening": {
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
+  },
+  "M10.klagen": {
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
+  },
+  "M10.mening": {
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
+  },
+  "M11.vragen": {
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
+  },
+  "M11.mening": {
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
+  },
+  "M12.verduidelijking": {
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
+  },
+  "M12.mening": {
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
+  },
   "L3.woordlezen": {
    "kd": [
     "EN-PO-33A"
@@ -2562,6 +2814,19 @@
   "L12.citeren": {
    "kd": [
     "EN-VO-35B"
+   ],
+   "ref": ""
+  },
+  "K5.strategie": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "L7.strategie": {
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
    ],
    "ref": ""
   }
