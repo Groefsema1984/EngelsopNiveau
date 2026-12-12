@@ -198,7 +198,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '24f3837a0f';
+const BOUW = 'ff34a124d2';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -10997,7 +10997,7 @@ function voorleesStukken(el,dom){
   el=el||document.querySelector('#qbody'); if(!el) return [];
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen').forEach(x=>x.remove());
-  if(dom==='L') kloon.querySelectorAll('.leestekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
+  if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)

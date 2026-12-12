@@ -52,7 +52,7 @@ function voorleesStukken(el,dom){
   el=el||document.querySelector('#qbody'); if(!el) return [];
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen').forEach(x=>x.remove());
-  if(dom==='L') kloon.querySelectorAll('.leestekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
+  if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
