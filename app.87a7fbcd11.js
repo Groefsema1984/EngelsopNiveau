@@ -198,7 +198,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd31cd47785';
+const BOUW = '87a7fbcd11';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -710,6 +710,9 @@ function itemHtml(it){
       h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Tik de delen aan in de goede volgorde.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
       break;
     case 'tik':
+      if(it.tik.alineas){ // bewijszin: de tekst zelf bestaat uit aanklikbare zinnen, met titel en alinea's (zelfde weergave als Taal en Begrijpend Lezen)
+        h=`<div class="vraag">${it.tik.vraag}</div><div class="tekst bewijstekst"${it.tik.en?' lang="en"':''}>${it.tik.titel?`<h4>${esc(it.tik.titel)}</h4>`:''}${it.tik.alineas.map(p=>`<p>${p.map(i=>`<span role="button" tabindex="0" class="tikwoord bewijszin" data-i="${i}" onclick="tikWoord(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tikWoord(${i})}">${esc(it.tik.woorden[i])}</span>`).join(' ')}</p>`).join('')}</div><p class="zacht klein">Klik op de zin. Nog een keer klikken = weghalen.</p>`;
+        break; }
       h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin"${it.tik.en?' lang="en"':''}>${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
       break;
     case 'koppel':
@@ -9479,8 +9482,9 @@ const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?
   for(const t of TEKSTEN_EN){ const b=BEWIJS_EN[t.id]; if(!b) continue;
     for(const j in b){ const q=t.vragen[+j]; if(q&&(q[0]==='letterlijk'||q[0]==='afleiden')) opzoek[t.id+'|'+kaal(parseMC(q.slice(1).join('|')).vraag)]=b[j] } }
   const maak=v=>{ if(!v||!v.q) return null; const i=opzoek[v.tid+'|'+kaal(v.q.vraag)]; if(i==null) return null;
-    const t=TEKSTEN_EN.find(x=>x.id===v.tid); const woorden=t.tekst.flatMap(leesZinnenEN); if(i>=woorden.length) return null;
-    return {vraag:`<span class="leestik"></span><b>${esc(t.titel)}</b><br>${v.q.vraag}<br><span class="zacht">Tik in de tekst op de zin waar het antwoord staat.</span>`,
+    const t=TEKSTEN_EN.find(x=>x.id===v.tid); const per=t.tekst.map(leesZinnenEN), woorden=per.flat(); if(i>=woorden.length) return null;
+    let n=0; const alineas=per.map(a=>a.map(()=>n++)).filter(a=>a.length);   // zinnummers per alinea: de tekst houdt zijn alinea's
+    return {vraag:`${v.q.vraag} <b>Tik in de tekst op de zin waar het antwoord staat.</b>`,titel:t.titel,alineas,
       woorden,goed:[i],en:true,tag:'terugzoeken',
       uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waar dat staat, is nu groen.`} };
   const LEEG={vraag:'',woorden:['-'],goed:[0]};
@@ -9928,7 +9932,7 @@ function toonItem(it){ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActi
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;
-  const label = it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
+  const label = it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':(it.tik&&it.tik.alineas?'Klik op de zin in de tekst':TREDE_LABEL[it.vorm]);
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const tk = regelkaartKnop(it);
   const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`

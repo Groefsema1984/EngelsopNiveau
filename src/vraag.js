@@ -152,6 +152,9 @@ function itemHtml(it){
       h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Tik de delen aan in de goede volgorde.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
       break;
     case 'tik':
+      if(it.tik.alineas){ // bewijszin: de tekst zelf bestaat uit aanklikbare zinnen, met titel en alinea's (zelfde weergave als Taal en Begrijpend Lezen)
+        h=`<div class="vraag">${it.tik.vraag}</div><div class="tekst bewijstekst"${it.tik.en?' lang="en"':''}>${it.tik.titel?`<h4>${esc(it.tik.titel)}</h4>`:''}${it.tik.alineas.map(p=>`<p>${p.map(i=>`<span role="button" tabindex="0" class="tikwoord bewijszin" data-i="${i}" onclick="tikWoord(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tikWoord(${i})}">${esc(it.tik.woorden[i])}</span>`).join(' ')}</p>`).join('')}</div><p class="zacht klein">Klik op de zin. Nog een keer klikken = weghalen.</p>`;
+        break; }
       h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin"${it.tik.en?' lang="en"':''}>${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
       break;
     case 'koppel':
