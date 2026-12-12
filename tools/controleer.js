@@ -36,7 +36,8 @@ for(const ld of LDS){
       if(vorm==='open'){ if(typeof it.antw!=='string'||!it.antw.trim()){ meld(ld,'open: geen antwoord'); break }
         const fl=(ld.fouten?ld.fouten(it.v):[]); if(fl.some(f=>normTekst(f[0],ld)===normTekst(it.antw,ld))){ meld(ld,'een "fout" antwoord is gelijk aan het goede: '+it.antw); break } }
       if(vorm==='mc'){ if(it.opties.length<3){ meld(ld,'mc heeft maar '+it.opties.length+' opties: '+tekst(it.vraag).slice(0,100)); break }
-        const t=it.opties.map(o=>tekst(o.t).trim()); // hoofdletters tellen mee (leestekenvragen) if(new Set(t).size!==t.length){ meld(ld,'dubbele mc-opties: '+t.join(' | ')); break }
+        const t=it.opties.map(o=>tekst(o.t).trim()); // hoofdletters tellen mee (leestekenvragen)
+        if(new Set(t).size!==t.length){ meld(ld,'dubbele mc-opties: '+t.join(' | ')); break }
         if(t.some(x=>!x)){ meld(ld,'lege mc-optie'); break }
         if(t.some(x=>x.includes('§'))){ meld(ld,'§ in een optie (feedback op de verkeerde plek): '+t.join(' | ')); break }
         if(it.opties.filter(o=>o.goed).length!==1){ meld(ld,'mc niet precies 1 goed'); break }
@@ -53,7 +54,9 @@ for(const ld of LDS){
         if(sb.stappen.length<3||sb.stappen.length>7){ meld(ld,'sab aantal zinnen '+sb.stappen.length); break } }
       if(vorm==='tik'){ const t=it.tik; if(!t.goed.length||t.goed.some(i=>i<0||i>=t.woorden.length)){ meld(ld,'tik zonder doelwoord: '+t.woorden.join(' ')); break }
         if(t.goed.length===t.woorden.length){ meld(ld,'tik: alle woorden zijn goed'); break } }
-      if(vorm==='volgorde'){ if(it.stappen.length<3){ meld(ld,'volgorde met < 3 delen'); break } }
+      if(vorm==='volgorde'){ if(it.stappen.length<3){ meld(ld,'volgorde met < 3 delen'); break }
+        // ronde 12E (12-12): twee gelijke delen zonder alternatieve volgorde (it.ook) = een goede zin die fout gerekend wordt
+        const dl=it.stappen.map(x=>tekst(x[0]).trim()); if(new Set(dl).size<dl.length&&!(it.ook&&it.ook.length)){ meld(ld,'volgorde met gelijke delen zonder alternatief: '+dl.join(' / ')); break } }
       if(vorm==='koppel'){ const l=it.paren.map(p=>p[0]),r=it.paren.map(p=>p[1]); if(new Set(l).size!==l.length||new Set(r).size!==r.length){ meld(ld,'koppel niet uniek '+JSON.stringify(it.paren)); break } }
     }
   }
