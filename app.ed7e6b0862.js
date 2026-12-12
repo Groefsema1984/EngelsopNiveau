@@ -198,7 +198,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'c1744c8d9f';
+const BOUW = 'ed7e6b0862';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -9496,6 +9496,43 @@ const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?
     return it };
 })();
 
+// ===== Ronde 12A (12-12-2026): kerndoelcode bij elk leerdoel =====
+// Bron: definitieve conceptkerndoelen moderne vreemde talen (SLO, november 2025), Engels. Status: concept, beoogd wettelijk
+// vanaf 1-8-2027; nummers kunnen bij vaststelling nog wijzigen. Codevorm voor alle vakken gelijk (afspraak thread 16):
+// EN-PO-33A (basisschool, niveau 1-6) en EN-VO-35B (onderbouw, niveau 7-8). Kerndoelen gelden niet in de bovenbouw;
+// daar (niveau 9-12) staat het dichtstbijzijnde onderbouwdoel. tools/kerndoelen.js schrijft kerndoelen/koppeling.json.
+const KERNDOELEN_EN={
+  'EN-PO-33A':'Basisschool 33A: begrijpt beluisterde, bekeken en gelezen Engelse teksten, met strategieën en een groeiende woordenschat',
+  'EN-PO-33B':'Basisschool 33B: spreekt en voert gesprekken over vertrouwde, alledaagse onderwerpen',
+  'EN-PO-33C':'Basisschool 33C: schrijft zeer eenvoudige teksten',
+  'EN-PO-34A':'Basisschool 34A: maakt kennis met het leren van Engels en zet het eigen meertalige repertoire en digitale hulpmiddelen in',
+  'EN-PO-34B':'Basisschool 34B: verkent culturen van Engelstalige mensen en gebieden en vergelijkt ze met de eigen leefwereld',
+  'EN-VO-34A':'Onderbouw 34A: doet ervaring op met een rijk aanbod Engelstalige fictie en non-fictie en met taalvariëteiten',
+  'EN-VO-34B':'Onderbouw 34B: gebruikt Engels creatief: speelt met klanken, woorden en zinnen en maakt creatieve producten',
+  'EN-VO-34C':'Onderbouw 34C: verwerkt Engelstalige teksten mondeling en schriftelijk, vat samen, vergelijkt en geeft een mening',
+  'EN-VO-35A':'Onderbouw 35A: begrijpt auditieve en audiovisuele teksten, met kijk- en luisterstrategieën',
+  'EN-VO-35B':'Onderbouw 35B: begrijpt schriftelijke teksten, met leesstrategieën',
+  'EN-VO-35C':'Onderbouw 35C: spreekt en voert gesprekken over vertrouwde onderwerpen',
+  'EN-VO-35D':'Onderbouw 35D: schrijft eenvoudige teksten',
+  'EN-VO-36A':'Onderbouw 36A: kiest passende aanpakken om Engels te leren en zet het meertalige repertoire en digitale middelen in',
+  'EN-VO-36B':'Onderbouw 36B: verkent culturele aspecten en diversiteit, herkent stereotypering en vergelijkt met de eigen leefwereld',
+  'EN-VO-36C':'Onderbouw 36C: gebruikt culturele kennis in (fictieve) interculturele situaties'
+};
+// regel per onderdeel (dom.sub): [basisschool-codes, onderbouw-codes]
+const KD_REGEL_EN={
+  K:[['33A'],['35A']], L:[['33A'],['35B']], W:[['33A'],['35B']], G:[['33C'],['35D']], M:[['33B'],['35C']],
+  'L.fictie':[['33A'],['35B','34A']], 'L.hoofdzaak':[['33A'],['35B','34C']], 'L.kritisch':[['33A'],['35B','34C']],
+  'K.verhaal':[['33A'],['35A','34A']],
+  'W.valkuilen':[['33A','34A'],['35B','36A']], 'W.collocaties':[['33A'],['35B','35D']],
+  'G.schrijven':[['33C'],['35D']],
+  'M.cultuur':[['34B'],['36B']], 'M.situaties':[['33B'],['35C','36C']], 'M.presenteren':[['33B'],['35C','34C']]
+};
+function kerndoelenEN(ld){
+  const r=KD_REGEL_EN[ld.dom+'.'+ld.sub]||KD_REGEL_EN[ld.dom]; if(!r) return [];
+  return ld.niv<=6?r[0].map(c=>'EN-PO-'+c):r[1].map(c=>'EN-VO-'+c);
+}
+for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
+
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de
 // strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
@@ -11312,7 +11349,7 @@ function opdrachtDocentHtml(klas,inst){ const o=inst.opdracht; const nivs=NIVEAU
   return `<div style="margin-top:12px"><b>Opdracht voor de klas</b> ${o?`<span class="chip">${esc(o.titel)}${o.tot?' · tot '+esc(o.tot):''}</span> <button class="knop zacht klein" onclick="opdrachtOpslaan('${esc(klas)}',null)">Opdracht weghalen</button>`:'<span class="zacht klein">geen</span>'}
    <div class="opdrachtform" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><select id="oNiv" onchange="opdrachtLeerdoelen()" aria-label="Niveau">${nivs}</select><select id="oDom" onchange="opdrachtLeerdoelen()" aria-label="Domein"><option value="">Alle domeinen</option>${DOMEINEN.map(d=>`<option value="${d.id}">${d.naam}</option>`).join('')}</select><select id="oLd" aria-label="Leerdoel"><option value="">Alle leerdoelen</option></select><input type="number" id="oN" value="10" min="5" max="40" style="width:80px" aria-label="Aantal opgaven"><input type="date" id="oTot" aria-label="Tot en met"><button class="knop klein" onclick="opdrachtOpslaan('${esc(klas)}')">Klaarzetten</button></div>
    <p class="zacht klein">Leerlingen zien de opdracht bovenaan hun dashboard tot en met de datum. Tip: zet een opdracht klaar bij het blok dat de klas nu in de methode heeft.</p></div>` }
-function opdrachtLeerdoelen(){ const n=+$('#oNiv').value, d=$('#oDom').value; $('#oLd').innerHTML='<option value="">Alle leerdoelen</option>'+LDS.filter(l=>l.niv===n&&(!d||l.dom===d)).map(l=>`<option value="${l.id}">${esc(l.naam)}</option>`).join('') }
+function opdrachtLeerdoelen(){ const n=+$('#oNiv').value, d=$('#oDom').value; $('#oLd').innerHTML='<option value="">Alle leerdoelen</option>'+LDS.filter(l=>l.niv===n&&(!d||l.dom===d)).map(l=>`<option value="${l.id}">${esc(l.naam)}${l.kd&&l.kd.length?' · kerndoel '+esc(l.kd.map(c=>c.slice(6)).join(', ')):''}</option>`).join('') }
 async function opdrachtOpslaan(klas,leeg){
   let opdracht=null;
   if(leeg!==null){ const niv=+$('#oNiv').value, dom=$('#oDom').value, ld=$('#oLd').value; const titel=ld?LD[ld].naam:dom?`${DOM[dom].naam} · Niveau ${niv}`:`Niveau ${niv} gemengd`;
@@ -11369,7 +11406,7 @@ SCHERMEN.docentAnalyse=function(){
    <p class="zacht">Per leerdoel: het percentage goed bij de <b>eerste zelfstandige poging</b> (p-waarde). Tussen 40% en 90% is een opgave goed op niveau. Gebruik dit om instructie te plannen en om de indeling van leerdoelen over niveaus bij te stellen.</p>
    ${a.length?`<div class="kaart tabelwrap"><table><thead><tr><th>Leerdoel</th><th>Niveau</th><th>Pogingen</th><th>Leerlingen</th><th>% goed</th><th>% zeker-fout</th><th>Signaal</th></tr></thead><tbody>${a.map(x=>{ const [t,k]=signaal(x); return `<tr><td>${esc(LD[x.ld].naam)}</td><td>${LD[x.ld].niv}</td><td>${x.pogingen}</td><td>${x.leerlingen}</td><td>${balk(x.p)} ${x.p}%</td><td>${x.zf}%</td><td><span class="chip ${k}">${t}</span></td></tr>` }).join('')}</tbody></table></div>`:'<div class="kaart"><p>Nog geen gegevens. Zodra leerlingen oefenen, verschijnt hier per leerdoel hoe moeilijk het is.</p></div>'}${sjabloonHtml()}</div>${VOET()}`;
 };
-function analyseCsv(){ download('itemanalyse-'+vandaag()+'.csv',['leerdoel;niveau;domein;pogingen;leerlingen;% goed;% zeker-fout'].concat((DOC.analyse||[]).map(x=>[x.ld,LD[x.ld].niv,LD[x.ld].dom,x.pogingen,x.leerlingen,x.p,x.zf].join(';'))).join('\n'),'text/csv') }
+function analyseCsv(){ download('itemanalyse-'+vandaag()+'.csv',['leerdoel;niveau;domein;kerndoel;pogingen;leerlingen;% goed;% zeker-fout'].concat((DOC.analyse||[]).map(x=>[x.ld,LD[x.ld].niv,LD[x.ld].dom,(LD[x.ld].kd||[]).join(' '),x.pogingen,x.leerlingen,x.p,x.zf].join(';'))).join('\n'),'text/csv') }
 
 // ---------- automatische kwaliteitscontrole per opgavesjabloon (leerdoel + vraagvorm) ----------
 const VORMNAAM={open:'Zelf schrijven',mc:'Meerkeuze',sab:'Saboteur',tik:'Woorden aantikken',volgorde:'Volgorde',koppel:'Koppel',v3:'Drie antwoorden',faded1:'Voorbeeld (fase 1)',faded2:'Invuloefening (fase 2)'};

@@ -1,2110 +1,2529 @@
 {
- "versie": "2026",
+ "versie": "2026-12-12",
  "vak": "engels",
- "bron": "https://www.slo.nl/publish/pages/23182/kerndoelen-en-toelichtingsdocument-moderne-vreemde-talen.pdf",
- "toelichting": "Niveau 1-6 basisschool (PO-codes), 7-8 onderbouw vo (VO-codes), 9-12 bovenbouw: examenprogramma. ref = ERK-niveau. Letters achter het kerndoelnummer zijn een eigen indeling.",
+ "status": "concept",
+ "bron": [
+  "https://www.slo.nl/publish/pages/23182/kerndoelen-en-toelichtingsdocument-moderne-vreemde-talen.pdf"
+ ],
+ "toelichting": "Definitieve conceptkerndoelen moderne vreemde talen (SLO, november 2025), Engels: basisschool 33-34, onderbouw vo 34-36. Beoogd wettelijk vanaf 1-8-2027; nummers kunnen bij vaststelling nog wijzigen. Niveau 1-6 = po-codes, niveau 7-8 = onderbouw-vo-codes; kerndoelen gelden alleen in de onderbouw, voor niveau 9-12 staat het dichtstbijzijnde onderbouwdoel. Luistertoetsen, kijktoetsen, gesprekken en schrijfopdrachten staan in \"onderdelen\".",
+ "codes": {
+  "EN-PO-33A": "Basisschool 33A: begrijpt beluisterde, bekeken en gelezen Engelse teksten, met strategieën en een groeiende woordenschat",
+  "EN-PO-33B": "Basisschool 33B: spreekt en voert gesprekken over vertrouwde, alledaagse onderwerpen",
+  "EN-PO-33C": "Basisschool 33C: schrijft zeer eenvoudige teksten",
+  "EN-PO-34A": "Basisschool 34A: maakt kennis met het leren van Engels en zet het eigen meertalige repertoire en digitale hulpmiddelen in",
+  "EN-PO-34B": "Basisschool 34B: verkent culturen van Engelstalige mensen en gebieden en vergelijkt ze met de eigen leefwereld",
+  "EN-VO-34A": "Onderbouw 34A: doet ervaring op met een rijk aanbod Engelstalige fictie en non-fictie en met taalvariëteiten",
+  "EN-VO-34B": "Onderbouw 34B: gebruikt Engels creatief: speelt met klanken, woorden en zinnen en maakt creatieve producten",
+  "EN-VO-34C": "Onderbouw 34C: verwerkt Engelstalige teksten mondeling en schriftelijk, vat samen, vergelijkt en geeft een mening",
+  "EN-VO-35A": "Onderbouw 35A: begrijpt auditieve en audiovisuele teksten, met kijk- en luisterstrategieën",
+  "EN-VO-35B": "Onderbouw 35B: begrijpt schriftelijke teksten, met leesstrategieën",
+  "EN-VO-35C": "Onderbouw 35C: spreekt en voert gesprekken over vertrouwde onderwerpen",
+  "EN-VO-35D": "Onderbouw 35D: schrijft eenvoudige teksten",
+  "EN-VO-36A": "Onderbouw 36A: kiest passende aanpakken om Engels te leren en zet het meertalige repertoire en digitale middelen in",
+  "EN-VO-36B": "Onderbouw 36B: verkent culturele aspecten en diversiteit, herkent stereotypering en vergelijkt met de eigen leefwereld",
+  "EN-VO-36C": "Onderbouw 36C: gebruikt culturele kennis in (fictieve) interculturele situaties"
+ },
  "leerdoelen": {
   "W1.kleuren.horen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W1.kleuren.zin": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W1.dieren.horen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W1.dieren.zin": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W1.getallen.horen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W1.getallen.zin": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "K1.opdrachten": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "K1.woorden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "K1.verhaal": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "M1.groeten": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "M1.tellen": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "M1.reageren": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W2.school.horen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W2.school.zin": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W2.familie.horen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W2.familie.zin": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W2.eten.horen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W2.eten.zin": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W2.kleding.horen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W2.kleding.zin": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "K2.opdrachten": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "K2.informatie": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "K2.verhaal": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "M2.eten": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "M2.mijzelf": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "M2.reageren": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "pre-A1"
+   "ref": ""
   },
   "W3.huis.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.huis.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.weer.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.weer.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.sport.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.sport.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "K3.woorden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "K3.informatie": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "K3.verhaal": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G3.tobe": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G3.aan": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G3.meervoud": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G3.zinnen": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G3.woorden": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "M3.klanken": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "M3.reageren": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "M3.situaties": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.stad.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.stad.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.stad.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.beroepen.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.beroepen.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.beroepen.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.vrijetijd.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.vrijetijd.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.vrijetijd.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "K4.opdrachten": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "K4.verhaal": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "K4.woorden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G4.havegot": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G4.can": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G4.bezit": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G4.vragen": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G4.getallen": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G4.saboteur": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "M4.winkel": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "M4.situaties": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "M4.cultuur": {
    "kd": [
-    "PO-33B",
-    "PO-34B"
+    "EN-PO-34B"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W5.school.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.school.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.school.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.gevoel.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.gevoel.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.gevoel.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.gevoel.relaties": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.gezondheid.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.gezondheid.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.gezondheid.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "K5.verhaal": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "K5.informatie": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "K5.opdrachten": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G5.simple": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G5.ontkennen": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G5.continuous": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G5.thereis": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G5.lastig": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G5.schrijven": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "M5.uitspraak": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "M5.reageren": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "M5.situaties": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "M5.cultuur": {
    "kd": [
-    "PO-33B",
-    "PO-34B"
+    "EN-PO-34B"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.reizen.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.reizen.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.reizen.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.reizen.relaties": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.natuur.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.natuur.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.natuur.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.natuur.relaties": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.media.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.media.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.media.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "K6.verhaal": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "K6.bedoeling": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "K6.informatie": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.past": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.waswere": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.vergelijken": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.vaak": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.voornaamwoorden": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.werkwoorden": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.schrijven": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "M6.situaties": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "M6.reageren": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "M6.presenteren": {
    "kd": [
-    "PO-33B"
+    "EN-PO-33B"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "M6.cultuur": {
    "kd": [
-    "PO-33B",
-    "PO-34B"
+    "EN-PO-34B"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W7.school.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.school.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.school.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.school.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.koken.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.koken.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.koken.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.koken.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.sport.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.sport.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.sport.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.sport.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.valkuilen": {
    "kd": [
-    "VO-35B",
-    "VO-36A"
+    "EN-VO-35B",
+    "EN-VO-36A"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "K7.verhaal": {
    "kd": [
-    "VO-35A"
+    "EN-VO-35A",
+    "EN-VO-34A"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "K7.informatie": {
    "kd": [
-    "VO-35A"
+    "EN-VO-35A"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "K7.bedoeling": {
    "kd": [
-    "VO-35A"
+    "EN-VO-35A"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "G7.simplecont": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "G7.goingto": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "G7.vraagwoorden": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "G7.homofonen": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "G7.schrijven": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "M7.situaties": {
    "kd": [
-    "VO-35C"
+    "EN-VO-35C",
+    "EN-VO-36C"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "M7.reageren": {
    "kd": [
-    "VO-35C"
+    "EN-VO-35C"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "M7.cultuur": {
    "kd": [
-    "VO-35C",
-    "VO-36C"
+    "EN-VO-36B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "M7.presenteren": {
    "kd": [
-    "VO-35C"
+    "EN-VO-35C",
+    "EN-VO-34C"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W8.film.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.film.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.film.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.film.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.werk.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.werk.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.werk.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.werk.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.lijf.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.lijf.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.lijf.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.lijf.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.collocaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B",
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "K8.verhaal": {
    "kd": [
-    "VO-35A"
+    "EN-VO-35A",
+    "EN-VO-34A"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "K8.informatie": {
    "kd": [
-    "VO-35A"
+    "EN-VO-35A"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "K8.bedoeling": {
    "kd": [
-    "VO-35A"
+    "EN-VO-35A"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "G8.pastcont": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "G8.toekomst": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "G8.hoeveel": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "G8.bijwoord": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "G8.saboteur": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "G8.schrijven": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "M8.situaties": {
    "kd": [
-    "VO-35C"
+    "EN-VO-35C",
+    "EN-VO-36C"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "M8.reageren": {
    "kd": [
-    "VO-35C"
+    "EN-VO-35C"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "M8.cultuur": {
    "kd": [
-    "VO-35C",
-    "VO-36C"
+    "EN-VO-36B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "M8.presenteren": {
    "kd": [
-    "VO-35C"
+    "EN-VO-35C",
+    "EN-VO-34C"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W9.klimaat.betekenis": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.klimaat.vertalen": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.klimaat.context": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.klimaat.relaties": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.techniek.betekenis": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.techniek.vertalen": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.techniek.context": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.techniek.relaties": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.reizen.betekenis": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.reizen.vertalen": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.reizen.context": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.reizen.relaties": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W9.valkuilen": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-36A"
+   ],
+   "ref": ""
   },
   "K9.verhaal": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
   },
   "K9.bedoeling": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
   },
   "K9.informatie": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
   },
   "G9.perfect": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G9.perfectpast": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G9.modaal": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G9.betrekkelijk": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G9.schrijven": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "M9.situaties": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
   },
   "M9.reageren": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
   },
   "M9.cultuur": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-36B"
+   ],
+   "ref": ""
   },
   "M9.presenteren": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "W10.samenleving.betekenis": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.samenleving.vertalen": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.samenleving.context": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.samenleving.relaties": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.studie.betekenis": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.studie.vertalen": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.studie.context": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.studie.relaties": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.wetenschap.betekenis": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.wetenschap.vertalen": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.wetenschap.context": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.wetenschap.relaties": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W10.collocaties": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "K10.verhaal": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
   },
   "K10.bedoeling": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
   },
   "K10.informatie": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
   },
   "G10.conditionals": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G10.passief": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G10.gerund": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G10.saboteur": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G10.schrijven": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "M10.situaties": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
   },
   "M10.reageren": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
   },
   "M10.cultuur": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-36B"
+   ],
+   "ref": ""
   },
   "M10.presenteren": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "W11.argument.betekenis": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W11.argument.vertalen": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W11.argument.context": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W11.argument.relaties": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W11.maatschappij.betekenis": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W11.maatschappij.vertalen": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W11.maatschappij.context": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W11.maatschappij.relaties": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W11.idioom": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "W11.valkuilen": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-36A"
+   ],
+   "ref": ""
   },
   "K11.informatie": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
   },
   "K11.bedoeling": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
   },
   "K11.verhaal": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
   },
   "G11.third": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G11.indirect": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G11.verbinden": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G11.saboteur": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G11.schrijven": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "M11.reageren": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
   },
   "M11.presenteren": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "M11.cultuur": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-36B"
+   ],
+   "ref": ""
   },
   "M11.situaties": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
   },
   "W12.academisch.betekenis": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W12.academisch.vertalen": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W12.academisch.context": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W12.academisch.relaties": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W12.idioom.betekenis": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W12.idioom.vertalen": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W12.idioom.context": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W12.idioom.relaties": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "W12.register": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "W12.nuance": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "K12.informatie": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
   },
   "K12.bedoeling": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
   },
   "K12.verhaal": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A"
+   ],
+   "ref": ""
   },
   "G12.inversie": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G12.hedging": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G12.precisie": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G12.saboteur": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G12.schrijven": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "M12.situaties": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-36C"
+   ],
+   "ref": ""
   },
   "M12.reageren": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35C"
+   ],
+   "ref": ""
   },
   "M12.cultuur": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-36B"
+   ],
+   "ref": ""
   },
   "M12.presenteren": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35C",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "G3.foutwoord": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G4.foutwoord": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G4.bouw": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "G5.foutwoord": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G5.bouw": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.foutwoord": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G6.bouw": {
    "kd": [
-    "PO-33C"
+    "EN-PO-33C"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "G7.foutwoord": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "G7.bouw": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "G8.foutwoord": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "G8.bouw": {
    "kd": [
-    "VO-35D"
+    "EN-VO-35D"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "G9.foutwoord": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G9.bouw": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G10.foutwoord": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G10.bouw": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G11.foutwoord": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G11.bouw": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G12.foutwoord": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "G12.bouw": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
   },
   "W3.maanden.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.maanden.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.lichaam.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.lichaam.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.speelgoed.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W3.speelgoed.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.getallen.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.getallen.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.getallen.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.vervoer.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.vervoer.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.vervoer.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.dierentuin.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.dierentuin.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W4.dierentuin.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "W5.feest.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.feest.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.feest.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.winkel.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.winkel.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.winkel.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.karakter.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.karakter.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.karakter.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W5.karakter.relaties": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.wonen.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.wonen.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.wonen.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.wonen.relaties": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.seizoenen.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.seizoenen.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.seizoenen.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.vriendschap.betekenis": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.vriendschap.vertalen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W6.vriendschap.context": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "W7.woonplaats.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.woonplaats.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.woonplaats.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.uiterlijk.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.uiterlijk.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.uiterlijk.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.uiterlijk.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.wild.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.wild.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W7.wild.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "W8.geld.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.geld.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.geld.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.geld.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.praten.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.praten.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.praten.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.praten.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.avontuur.betekenis": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.avontuur.vertalen": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.avontuur.context": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "W8.avontuur.relaties": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
+  },
+  "G6.nl-vragen": {
+   "kd": [
+    "EN-PO-33C"
+   ],
+   "ref": ""
+  },
+  "G7.nl-woordvolgorde": {
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
+  },
+  "G7.nl-voorzetsels": {
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
+  },
+  "W8.nl-verwarwoorden": {
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-36A"
+   ],
+   "ref": ""
+  },
+  "G8.nl-perfect": {
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
+  },
+  "G9.nl-ing": {
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
+  },
+  "L11.begrippen": {
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "L12.begrippen": {
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34A"
+   ],
+   "ref": ""
   },
   "L3.woordlezen": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "L3.letterlijk": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "L3.afleiden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "L4.letterlijk": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "L4.afleiden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "L4.hoofdzaak": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "L4.verbanden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "L4.kritisch": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1−"
+   "ref": ""
   },
   "L5.letterlijk": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L5.afleiden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L5.hoofdzaak": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L5.verbanden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L5.kritisch": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L5.fictie": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L6.letterlijk": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L6.afleiden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L6.hoofdzaak": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L6.verbanden": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L6.kritisch": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L6.fictie": {
    "kd": [
-    "PO-33A"
+    "EN-PO-33A"
    ],
-   "ref": "A1"
+   "ref": ""
   },
   "L7.letterlijk": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "L7.afleiden": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "L7.hoofdzaak": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B",
+    "EN-VO-34C"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "L7.verbanden": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "L7.kritisch": {
    "kd": [
-    "VO-35B",
-    "VO-34B"
+    "EN-VO-35B",
+    "EN-VO-34C"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "L7.fictie": {
    "kd": [
-    "VO-35B",
-    "VO-36B",
-    "VO-34A"
+    "EN-VO-35B",
+    "EN-VO-34A"
    ],
-   "ref": "A1+"
+   "ref": ""
   },
   "L8.letterlijk": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "L8.afleiden": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "L8.hoofdzaak": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B",
+    "EN-VO-34C"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "L8.verbanden": {
    "kd": [
-    "VO-35B"
+    "EN-VO-35B"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "L8.kritisch": {
    "kd": [
-    "VO-35B",
-    "VO-34B"
+    "EN-VO-35B",
+    "EN-VO-34C"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "L8.fictie": {
    "kd": [
-    "VO-35B",
-    "VO-36B",
-    "VO-34A"
+    "EN-VO-35B",
+    "EN-VO-34A"
    ],
-   "ref": "A2−"
+   "ref": ""
   },
   "L9.letterlijk": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L9.afleiden": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L9.hoofdzaak": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "L9.verbanden": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L9.kritisch": {
-   "kd": [],
-   "ref": "A2"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "L10.letterlijk": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L10.afleiden": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L10.hoofdzaak": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "L10.verbanden": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L10.kritisch": {
-   "kd": [],
-   "ref": "B1"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
+   ],
+   "ref": ""
+  },
+  "L10.fictie": {
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34A"
+   ],
+   "ref": ""
   },
   "L11.letterlijk": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L11.afleiden": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L11.hoofdzaak": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "L11.verbanden": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L11.kritisch": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "L11.fictie": {
-   "kd": [],
-   "ref": "B2"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34A"
+   ],
+   "ref": ""
   },
   "L12.letterlijk": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L12.afleiden": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L12.hoofdzaak": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "L12.verbanden": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   },
   "L12.kritisch": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34C"
+   ],
+   "ref": ""
   },
   "L12.fictie": {
-   "kd": [],
-   "ref": "C1"
+   "kd": [
+    "EN-VO-35B",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "K5.gatdictee": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K6.gatdictee": {
+   "kd": [
+    "EN-PO-33A"
+   ],
+   "ref": ""
+  },
+  "K7.gatdictee": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K8.gatdictee": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K9.gatdictee": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K10.gatdictee": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K11.gatdictee": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "K12.gatdictee": {
+   "kd": [
+    "EN-VO-35A"
+   ],
+   "ref": ""
+  },
+  "L9.citeren": {
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
+  },
+  "L10.citeren": {
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
+  },
+  "L11.citeren": {
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
+  },
+  "L12.citeren": {
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
   }
  },
- "kerndoelen": {
-  "PO-33A": "Begrip tonen van beluisterde, bekeken en gelezen Engelse teksten",
-  "PO-33B": "Spreken en gesprekken voeren over vertrouwde onderwerpen",
-  "PO-33C": "Zeer eenvoudige teksten schrijven",
-  "PO-34A": "Passende aanpakken verkennen om Engels te leren",
-  "PO-34B": "Culturen van Engelstalige mensen en gebieden verkennen",
-  "VO-34A": "Ervaring opdoen met rijke Engelse bronnen en creatieve expressie",
-  "VO-34B": "Teksten verwerken voor kennisopbouw en begrip",
-  "VO-35A": "Begrip tonen van gesproken en audiovisuele Engelse teksten",
-  "VO-35B": "Begrip tonen van geschreven Engelse teksten",
-  "VO-35C": "Spreken en gesprekken voeren in het Engels",
-  "VO-35D": "Eenvoudige teksten schrijven en schriftelijk reageren",
-  "VO-36A": "Passende aanpakken kiezen om Engels te leren",
-  "VO-36B": "Culturele aspecten in fictie en non-fictie verkennen",
-  "VO-36C": "Cultuurkennis gebruiken in communicatieve situaties"
+ "onderdelen": {
+  "EN-PO-33A": 11,
+  "EN-VO-35A": 21,
+  "EN-PO-33B": 12,
+  "EN-VO-35C": 33,
+  "EN-PO-33C": 8,
+  "EN-VO-35D": 24
  }
 }

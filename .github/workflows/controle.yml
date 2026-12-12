@@ -31,6 +31,8 @@ jobs:
         run: node tools/erktest.js
       - name: Bewijszinnen bij zin aantikken vast
         run: node tools/bewijszintest.js
+      - name: Kerndoelen per leerdoel en koppeling.json
+        run: node tools/kerndoelen.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Beveiliging (server)
