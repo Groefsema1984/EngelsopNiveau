@@ -120,6 +120,7 @@ ER | er | Waarom staat er You don't have to be fast?
 FILE_EXTENSIONS_CASE | pdf | Printen of als pdf bewaren
 FIRST_OF_ALL | First of all | 2This is a pity, because cooking is one of the most useful skills you can learn. First of all, it saves money. A simple pasta dish made at home costs about a qu
 FIRST_OF_ALL | First of all | Ask a group of sixteen-year-olds what they had for dinner yesterday, and many will name a ready meal, a pizza from the freezer or a takeaway. Only a few will sa
+HAAS_ALTIJD | haas is | Een haas is in het Engels a hare.
 HAVE_PART_AGREEMENT | broke | He has broke his arm.
 HAVE_PART_AGREEMENT | flew | He has never flew in a plane.
 HAVE_PART_AGREEMENT | knew | Had I knew about the problem, I would have helped.
@@ -128,6 +129,7 @@ HAVE_PART_AGREEMENT | wrote | She has wrote three books.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+HET_GET | get | net rijmt op get.
 HE_LIKE | like | ___ she like music?
 HE_THE | he | Die vertelt over he en she, niet over I.
 HE_VERB_AGR | do | She don't like fish.
@@ -292,6 +294,8 @@ NL_SIMPLE_REPLACE_ALL_OVER | all over | De lijdende vorm gebruik je als het bela
 NL_SIMPLE_REPLACE_ALL_OVER | all over | • all over
 NL_SIMPLE_REPLACE_ARTIFICIAL_INTELLIGENCE | artificial intelligence | Schrijf een openingszin voor een essay over: Should artificial intelligence be used to mark school exams? Welk antwoord is het best?
 NL_SIMPLE_REPLACE_BACK_UP | back up | fall through betekent: niet doorgaan, mislukken. back up past daar niet bij.
+NL_SIMPLE_REPLACE_HAT | hat | Een hoed is in het Engels a hat.
+NL_SIMPLE_REPLACE_HAT | hat | Een muts is in het Engels a woolly hat.
 NL_SIMPLE_REPLACE_IN_THE_END | In the end | In the end, eleven companies sponsored us.
 NL_SIMPLE_REPLACE_IS_WE | is we | Jij en je zus: dat is we, dus our.
 NL_SIMPLE_REPLACE_IS_ZON | is zon | Wat is zon in het Engels? ☀️
@@ -309,6 +313,7 @@ NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_RADIO_INTERVIEW | radio interview | A radio interview
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
 NL_SIMPLE_REPLACE_SIT | sit | Present continuous gebruik je voor iets wat nu, op dit moment, bezig is (now, at the moment, look!, listen!). Vorm: am / is / are + werkwoord + -ing: She is rea
+NL_SIMPLE_REPLACE_SIT | sit | knit rijmt op sit.
 NL_SIMPLE_REPLACE_TAX | tax | De prijzen stegen nauwelijks: the tax hardly raised prices.
 NL_SIMPLE_REPLACE_VMBO_BASIS | vmbo basis | A2 · eindniveau vmbo basis
 NL_SIMPLE_REPLACE_VMBO_BASIS | vmbo basis | Examentraining vmbo basis en kader
@@ -456,6 +461,7 @@ STAM_ZONDER_IK | betekent search | Wat betekent search?
 STAM_ZONDER_IK | betekent train | Wat betekent train?
 STAM_ZONDER_IK | betekent win | Wat betekent win?
 STAM_ZONDER_IK | is red | This is Tom. ___ bike is red.
+STAM_ZONDER_IK | op beef | leaf rijmt op beef.
 STAM_ZONDER_IK | over train | Het zegt iets over train (een zelfstandig naamwoord).
 STAM_ZONDER_IK | van cancel | Wat is het tegenovergestelde van cancel?
 STAM_ZONDER_IK | woord walk | Luister nog een keer: op de open plek hoor je het woord walk.
@@ -480,6 +486,7 @@ WIFI | wifi | Is there wifi in the hotel?
 WIJ_LOOP | We is | We is in the garden.
 WIJ_LOOP | We is | We is meer dan één persoon: are.
 WIJ_LOOP | We is | We is meer dan één persoon: our.
+WORD_ZONDER_IK | word | Welk woord rijmt op word?
 XXXYJE | : -er | Kort woord: -er / the -est (tall, taller, the tallest). Lang woord: more / the most (more expensive).
 XXXYJE | : -er | Kort woord: -er.
 XXXYJE | GCSEs | In het VK beginnen kinderen met 4 of 5 jaar op de primary school. Met 11 gaan ze naar de secondary school, waar ze vaak een uniform dragen. Op hun 16e doen ze e

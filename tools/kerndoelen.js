@@ -17,7 +17,7 @@ const {LDS,KD,ONDERDELEN}=ctx;
 let fouten=0, waarsch=0;
 // nog open, wordt gevuld in ronde 12B (akkoord Sander 12-12): taalbewustzijn basisschool (34A) en creatief Engels onderbouw (34B).
 // Haal een code hier weg zodra er leerdoelen bij zijn; daarna faalt de controle weer als het kerndoel leeg raakt.
-const OPEN=new Set(['EN-PO-34A','EN-VO-34B']);
+const OPEN=new Set([]);
 const sec=n=>n<=6?'PO':'VO';
 // losse onderdelen: luister- en kijktoetsen, gesprekken en spreekkaarten, schrijfopdrachten
 const ONDERDEEL_KD={lt:['33A','35A'],kt:['33A','35A'],gs:['33B','35C'],sk:['33B','35C'],sc:['33C','35D']};

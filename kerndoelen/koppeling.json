@@ -2098,6 +2098,54 @@
    ],
    "ref": ""
   },
+  "W3.taalbewust": {
+   "kd": [
+    "EN-PO-33A",
+    "EN-PO-34A"
+   ],
+   "ref": ""
+  },
+  "W4.taalbewust": {
+   "kd": [
+    "EN-PO-33A",
+    "EN-PO-34A"
+   ],
+   "ref": ""
+  },
+  "W5.taalbewust": {
+   "kd": [
+    "EN-PO-33A",
+    "EN-PO-34A"
+   ],
+   "ref": ""
+  },
+  "W6.taalbewust": {
+   "kd": [
+    "EN-PO-33A",
+    "EN-PO-34A"
+   ],
+   "ref": ""
+  },
+  "M7.rijm": {
+   "kd": [
+    "EN-VO-34B",
+    "EN-VO-35C"
+   ],
+   "ref": ""
+  },
+  "W8.creatief": {
+   "kd": [
+    "EN-VO-34B",
+    "EN-VO-35B"
+   ],
+   "ref": ""
+  },
+  "M3.cultuur": {
+   "kd": [
+    "EN-PO-34B"
+   ],
+   "ref": ""
+  },
   "L3.woordlezen": {
    "kd": [
     "EN-PO-33A"
