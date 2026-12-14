@@ -63,6 +63,7 @@ jobs:
           node tools/tweelingtest.js 8765
           node tools/itemtest.js
           node tools/steuntest.js
+          node tools/filmtest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js
