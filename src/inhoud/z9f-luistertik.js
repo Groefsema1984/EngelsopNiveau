@@ -34,7 +34,7 @@
       const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
       const volg=r.shuffle(k.map((x,i)=>i));
       return {vraag:'<span class="eigenhint"></span>🎧 '+(VRAAG[ld.dom]||VRAAG.K)+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
-        audio,uitleg:'Luister nog een keer goed. Je hoort twee zinnen, dus er horen twee plaatjes bij.',tag:''} };
+        audio,uitleg:'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.',tag:''} };
     ld.luisterTik=true; n++;
   }
   // de twee zinnen worden voorgelezen (dictee), niet de plaatjes

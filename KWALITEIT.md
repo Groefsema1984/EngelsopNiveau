@@ -69,3 +69,4 @@ Voeg een term aan deze lijst toe als je hem in een nieuwe app gaat gebruiken.
 - 3-12-2026: deze werkwijze is de standaard voor alle Op Niveau-apps (besluit van Sander).
 - 3-12-2026: twijfelvragen worden niet meer gebruikt en elke maand vervangen door betere (besluit van Sander).
 - 3-12-2026: komma bij directe rede volgens de algemene regel van Taaladvies.net: "Ik ben moe", zei Sem. Periodenamen met kleine letter: de middeleeuwen, de renaissance (Woordenlijst).
+- 14-12-2026 (kwaliteitsronde basis, keuze Sander): leesnorm per Nederlandse zin in groep 3-8: hooguit 8 woorden (groep 3-4), 12 (groep 5-6) of 15 (groep 7-8). Bij meerkeuze verklapt niets het goede antwoord: geen plaatje, hoofdletter, vet, punt of haakje dat alleen het goede antwoord heeft. Het goede antwoord is nooit vaak duidelijk het langst, ook niet bij woordenlijsten. Bewaakt door `tools/leesnorm.js`, `tools/verklapcheck.js` en `tools/controleer.js` in de automatische controle.

@@ -107,7 +107,7 @@ PGO({id:'G3.tobe',niv:3,dom:'G',sub:'werkwoorden',naam:'am, is, are (to be)',opd
   '@He ___ my teacher.|is|are§Bij he (één persoon) hoort is.|am§am hoort alleen bij I.',
   '@The children ___ in the park.|are|is§The children is meervoud: are.|am§am hoort alleen bij I.']);
 PG({id:'G3.aan',niv:3,dom:'G',sub:'woordsoorten',naam:'a of an',opdracht:'Kies <b>a</b> of <b>an</b>.',
-  uitleg:'Voor een woord dat begint met een klinkerklank (a, e, i, o, u) zet je <b>an</b>: [[an apple, an egg]]. Anders <b>a</b>: [[a dog, a banana]]. Het gaat om de klank: [[an hour]] (de h hoor je niet).'},[
+  uitleg:'Begint een woord met een klinkerklank (a, e, i, o, u)? Dan zet je <b>an</b>: [[an apple, an egg]]. Anders <b>a</b>: [[a dog, a banana]]. Het gaat om de klank: [[an hour]] (de h hoor je niet).'},[
   'Welke is goed?|@an apple|@a apple§apple begint met een klinkerklank: an apple.|@an apples§Na a of an komt één ding, geen meervoud.',
   'Welke is goed?|@a dog|@an dog§dog begint met een medeklinker: a dog.|@a dogs§Na a of an komt één ding, geen meervoud.',
   'Welke is goed?|@an egg|@a egg§egg begint met een klinkerklank: an egg.|@an eggs§Na a of an komt één ding, geen meervoud.',
@@ -145,7 +145,7 @@ PG({id:'G3.meervoud',niv:3,dom:'G',sub:'woordsoorten',naam:'Meervoud: -s, -es en
   '@one fox, two ___|foxes|foxs§Na x komt -es.|fox§Bij twee hoort meervoud.',
   '@one book, two ___|books|bookes§Gewoon -s erachter.|book§Bij twee hoort meervoud.']);
 VGE({id:'G3.zinnen',niv:3,dom:'G',sub:'zinsbouw',naam:'Woorden in de goede volgorde',
-  uitleg:'Een gewone Engelse zin begint met wie het doet (het onderwerp), dan het werkwoord, dan de rest: [[I + have + a dog]]. Het bijvoeglijk naamwoord staat vóór het zelfstandig naamwoord: [[a red ball]].'},[
+  uitleg:'Een Engelse zin begint met wie het doet (het onderwerp). Dan komt het werkwoord, dan de rest: [[I + have + a dog]]. Het bijvoeglijk naamwoord staat vóór het zelfstandig naamwoord: [[a red ball]].'},[
   'Zet de woorden in de goede volgorde.|I # have # a # dog',
   'Zet de woorden in de goede volgorde.|My # sister # is # ten',
   'Zet de woorden in de goede volgorde.|I # like # my # school',
@@ -159,12 +159,12 @@ VGE({id:'G3.zinnen',niv:3,dom:'G',sub:'zinsbouw',naam:'Woorden in de goede volgo
   'Zet de woorden in de goede volgorde.|The # sun # is # hot',
   'Zet de woorden in de goede volgorde.|I # have # two # brothers',
   'Zet de woorden in de goede volgorde.|He # is # my # friend']);
-spellingEN(3,'woorden','Bekende woorden schrijven','Engelse woorden schrijf je vaak anders dan je ze hoort. Kijk goed naar het woordbeeld en let op letters die je niet hoort of anders hoort: [[two, school, green, yellow]].',[
+spellingEN(3,'woorden','Bekende woorden schrijven','Engelse woorden schrijf je vaak anders dan je ze hoort. Kijk goed naar het woordbeeld. Let op letters die je niet of anders hoort: [[two, school, green, yellow]].',[
   'two|I have ~ cats.|tu,too,twoo|two (2) klinkt als tu, maar je schrijft t-w-o.',
   'school|I go to ~ by bike.|skool,scool,shool|Na sc komt een h: s-c-h-o-o-l.',
   'green|The grass is ~.|grien,grean,grene|De lange ie-klank schrijf je hier als ee.',
-  'yellow|The sun is ~.|jellow,yelow,yello|De j-klank schrijf je als y, met dubbel l en ow aan het eind.',
-  'house|I live in a big ~.|hous,haus,howse|De au-klank schrijf je hier als ou, en er komt een e achter.',
+  'yellow|The sun is ~.|jellow,yelow,yello|De j-klank schrijf je als y. Aan het eind schrijf je llow.',
+  'house|I live in a big ~.|hous,haus,howse|De au-klank schrijf je hier als ou. Er komt een e achter.',
   'blue|The sky is ~.|bloe,blu,blew|De oe-klank schrijf je hier als ue.',
   'three|One, two, ~.|tree,thre,trie|Begint met th: t-h-r-e-e.',
   'friend|She is my best ~.|frend,freind,frient|Let op de i: f-r-i-e-n-d.',
@@ -199,7 +199,7 @@ zegEN({id:'M3.reageren',niv:3,dom:'M',sub:'reageren',naam:'Antwoord geven op een
   'Iemand zegt: [[Good morning!]]|Good morning! / Morning!|Good night!§Dat zeg je als je gaat slapen.|Goodbye!§Dat zeg je als je weggaat.|You\'re welcome!§Dat zeg je als iemand je bedankt.']);
 zegEN({id:'M3.situaties',niv:3,dom:'M',sub:'situaties',naam:'Iets vragen in de klas',opdracht:'Wat zeg je?'},[
   'Je wilt het potlood van je buurman lenen.|Can I borrow your pencil, please? / Can I have your pencil, please?|Give me your pencil now!§Dat is niet beleefd. Gebruik Can I… please?|Can I borrow your rubber, please?§Je vraagt om een gum, niet om een potlood.|Where is my pencil, please?§Dat vraag je als je je eigen potlood zoekt.',
-  'Je begrijpt niet wat de juf zegt.|Can you say that again, please? / Sorry, can you repeat that, please?|I don\'t like that, teacher.§Dat betekent: dat vind ik niet leuk.|Can you help me with my bag, please?§Je vraagt hulp met je tas, niet om het nog eens te zeggen.|Thank you, teacher, that was nice.§Je bedankt, maar je vraagt niet om het nog eens te zeggen.',
+  'Je begrijpt niet wat de juf zegt.|Can you say that again, please? / Sorry, can you repeat that, please?|I don\'t like that, teacher.§Dat betekent: dat vind ik niet leuk.|Can you help me with my bag, please?§Hier vraag je hulp met je tas. Je vraagt niet om het nog eens te zeggen.|Thank you, teacher, that was nice.§Je bedankt, maar je vraagt niet om het nog eens te zeggen.',
   'Je moet naar de wc.|Can I go to the toilet, please? / May I go to the toilet, please?|Can I go to the kitchen, please?§Je vraagt of je naar de keuken mag.|Where is the classroom, please?§Je vraagt waar het klaslokaal is.|Can I go home now, please?§Je vraagt of je naar huis mag.',
   'Je weet niet hoe je "boek" zegt in het Engels.|How do you say "boek" in English? / What is "boek" in English?|What is your name, please?§Je vraagt hoe iemand heet.|Can I have a book, please?§Je vraagt om een boek.|Do you like books in English?§Je vraagt of iemand Engelse boeken leuk vindt.',
   'Je bent te laat in de klas.|Sorry I\'m late. / Sorry, I am late.|Good night.§Dat zeg je als je gaat slapen.|You are late.§Dan zeg je dat de juf te laat is.|Hello, I am early.§Early betekent: vroeg.',
@@ -275,9 +275,9 @@ TEKSTE(4,{titel:'The school trip',tekst:['On Friday, class 6 goes on a school tr
   ['letterlijk','Hoe laat vertrekt de bus?','om 9 uur','om 3 uur','om 8 uur','om 10 uur'],
   ['letterlijk','Wat moet je meenemen?','eten, drinken en een jas','geld en een boek','een fiets en een helm','een zwembroek en een handdoek'],
   ['afleiden','Waarom moet je een jas meenemen?','Het kan gaan regenen.','Het is koud in de bus.','De dierentuin is binnen.','Het is winter.'],
-  ['hoofdzaak','Wat voor tekst is dit?','een briefje met informatie over een schoolreisje','een verhaal over dieren in een dierentuin§Er komen geen dieren in voor als hoofdpersoon; het briefje vertelt wat je moet weten voor het reisje.','een reclame voor een dierentuin§Een reclame wil je iets laten kopen. Dit briefje vertelt alleen hoe laat de bus gaat en wat je meeneemt.','een gedicht over een uitje met de klas§Een gedicht heeft vaak rijm en korte regels. Dit is een briefje met informatie.'],
-  ['verbanden','Lees: [[Don\'t forget your coat: it can rain!]] Welk Nederlands woord past op de plek van de dubbele punt?','want','maar§Maar geeft een tegenstelling. Hier geeft de tweede helft de reden: het kan regenen.','dus§Dus geeft een gevolg. Het kan regenen is de reden om je jas mee te nemen, niet het gevolg.','of§Of geeft een keuze. Hier wordt niets gekozen; de tweede helft is de reden.'],
-  ['kritisch','Waarom is deze tekst geschreven?','om informatie te geven over het schoolreisje','om een grap te vertellen§Er staat geen grap in de tekst; het is informatie voor de leerlingen.','om reclame te maken voor de dierentuin§De dierentuin wordt niet aangeprezen; de tekst vertelt wat je moet weten.','om te klagen over de bus§Er wordt niet geklaagd; de bus wordt alleen genoemd met de vertrektijd.']]});
+  ['hoofdzaak','Wat voor tekst is dit?','een briefje met informatie over een schoolreisje','een verhaal over dieren in een dierentuin§Er komen geen dieren in voor als hoofdpersoon. Het briefje gaat over het reisje.','een reclame voor een dierentuin§Een reclame wil je iets laten kopen. Dit briefje vertelt alleen wat je moet weten voor het reisje.','een gedicht over een uitje met de klas§Een gedicht heeft vaak rijm en korte regels. Dit is een briefje met informatie.'],
+  ['verbanden','Lees: [[Don\'t forget your coat: it can rain!]] Welk Nederlands woord past op de plek van de dubbele punt?','want','maar§Maar geeft een tegenstelling. Hier geeft de tweede helft de reden: het kan regenen.','dus§Dus geeft een gevolg. Het kan regenen is de reden om je jas mee te nemen.','of§Of geeft een keuze. Hier wordt niets gekozen; de tweede helft is de reden.'],
+  ['kritisch','Waarom is deze tekst geschreven?','om informatie te geven over het schoolreisje','om een grap te vertellen§Er staat geen grap in de tekst. Het is informatie voor de leerlingen.','om reclame te maken voor de dierentuin§De dierentuin wordt niet aangeprezen; de tekst vertelt wat je moet weten.','om te klagen over de bus§Er wordt niet geklaagd; de bus wordt alleen genoemd met de vertrektijd.']]});
 TEKSTE(4,{titel:'My best friend',tekst:['My best friend is Jake. He is eleven, like me. He has short black hair and brown eyes. Jake is very funny. He always tells jokes. We both like football, but Jake does not like swimming. He thinks the water is too cold!'],vragen:[
   ['letterlijk','Hoe oud is Jake?','11','10','12','9'],
   ['letterlijk','Wat voor haar heeft Jake?','kort, zwart haar','lang, zwart haar','kort, bruin haar','blond haar'],
@@ -294,14 +294,14 @@ TEKSTE(4,{titel:'Rules at the swimming pool',tekst:['Welcome to Splash Pool! Ple
   ['letterlijk','Wie moet met een volwassene zwemmen?','kinderen onder de acht jaar','alle kinderen','kinderen boven de acht','niemand'],
   ['hoofdzaak','Waar gaat deze tekst over?','de regels van een zwembad','een zwemwedstrijd§Er wordt niet gezwommen voor een prijs. Het zijn regels.','zwemles§De tekst geeft geen les, maar regels voor iedereen in het zwembad.','een dag op het strand§Het gaat om een zwembad (Splash Pool), niet om het strand.'],
   ['kritisch','Waarom staat deze tekst bij het zwembad?','om te vertellen wat je wel en niet mag','om je aan het lachen te maken met grapjes§Er staat geen grap in. Het zijn regels voor iedereen.','om een verhaal over het zwembad te vertellen§Er is geen hoofdpersoon of verhaal; het is een lijstje regels.','om reclame te maken voor eten§Er wordt geen eten aangeprezen. Er staat juist: No food in the water.'],
-  ['verbanden','Lees: [[Don\'t run! The floor is wet.]] Wat vertelt de tweede zin?','de reden: de vloer is nat','een tegenstelling met de eerste zin§Er staat geen maar of but. De tweede zin legt uit waarom je niet mag rennen.','een voorbeeld van een regel§De vloer is nat is geen voorbeeld, maar de reden.','een nieuwe regel voor het zwembad§Het is geen nieuwe regel; het is de reden van de regel ervoor.']]});
+  ['verbanden','Lees: [[Don\'t run! The floor is wet.]] Wat vertelt de tweede zin?','de reden: de vloer is nat','een tegenstelling met de eerste zin§Er staat geen maar of but. De tweede zin legt uit waarom je niet mag rennen.','een voorbeeld van een regel§De vloer is nat is geen voorbeeld, maar de reden.','een nieuwe regel voor het zwembad§Het is geen nieuwe regel. Het is de reden van de regel ervoor.']]});
 TEKSTE(4,{titel:'A message from Mum',tekst:['Hi Lily! I am at work until six. There is pasta in the fridge. Please walk the dog after school and do your homework. Dad is home at five. Love, Mum xx'],vragen:[
   ['letterlijk','Tot hoe laat werkt mama?','tot 6 uur','tot 5 uur','tot 3 uur','tot 8 uur'],
   ['letterlijk','Waar staat de pasta?','in de koelkast','op tafel in de keuken','in de oven','in de kast naast het brood'],
   ['afleiden','Wie komt er het eerst thuis van de ouders?','papa','mama','oma','niemand'],
   ['hoofdzaak','Waarom schrijft mama dit briefje?','Ze vertelt Lily wat ze moet doen na school.','Ze is boos op Lily omdat ze te laat is.§Mama is niet boos; ze schrijft Love, Mum xx.','Ze nodigt Lily uit voor een feest.§Er staat niets over een feest. Mama vertelt wat Lily moet doen.','Ze vraagt Lily om pasta voor iedereen te koken.§De pasta staat al in de koelkast; Lily hoeft niet te koken.'],
   ['verbanden','Lees: [[Please walk the dog after school and do your homework.]] Wat betekent [[and]]?','en','maar§Maar is but. And betekent en.','want§Want is because. And betekent en.','of§Of is or. And betekent en.'],
-  ['kritisch','Welk woord laat zien dat mama het vriendelijk vraagt?','[[Please]]','[[fridge]]§Fridge (koelkast) zegt niets over hoe vriendelijk mama het vraagt.','[[work]]§Work (werk) zegt waar mama is, niet hoe ze het vraagt.','[[dog]]§Dog (hond) zegt waar het over gaat, niet hoe vriendelijk het gevraagd wordt.']]});
+  ['kritisch','Welk woord laat zien dat mama het vriendelijk vraagt?','[[Please]]','[[fridge]]§Fridge (koelkast) zegt niets over hoe vriendelijk mama het vraagt.','[[work]]§Work (werk) zegt waar mama is, niet hoe ze het vraagt.','[[dog]]§Dog (hond) zegt waar het over gaat. Het zegt niet hoe vriendelijk het is.']]});
 
 // ---------- Niveau 4: grammatica en schrijven ----------
 PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',opdracht:'Kies of schrijf <b>have</b> of <b>has</b>.',
@@ -334,7 +334,7 @@ PGO({id:'G4.can',niv:4,dom:'G',sub:'werkwoorden',naam:'can en can\'t',opdracht:'
   '@I ___ ride a bike. Look!|can|can\'t§Look! Je laat zien dat je het kunt.|cans§Na I komt can.',
   '@My dog can ___ very high.|jump|jumps§Na can komt geen -s.|to jump§Na can komt geen to.']);
 PG({id:'G4.bezit',niv:4,dom:'G',sub:'woordsoorten',naam:'my, your, his, her, our, their',opdracht:'Kies het goede woord.',
-  uitleg:'[[my]] (mijn), [[your]] (jouw / jullie), [[his]] (zijn, van een jongen of man), [[her]] (haar, van een meisje of vrouw), [[its]] (van een ding of dier), [[our]] (ons / onze), [[their]] (hun).'},[
+  uitleg:'[[my]] = mijn<br>[[your]] = jouw of jullie<br>[[his]] = zijn (van een jongen of man)<br>[[her]] = haar (van een meisje of vrouw)<br>[[its]] = zijn of haar (van een ding of dier)<br>[[our]] = ons of onze<br>[[their]] = hun'},[
   '@This is Tom. ___ bike is red.|His|Her§Tom is een jongen: his.|Their§Tom is één persoon: his.',
   '@This is Anna. ___ cat is grey.|Her|His§Anna is een meisje: her.|Their§Anna is één persoon: her.',
   '@We live in London. ___ house is small.|Our|Their§We → our.|My§We is meer dan één persoon: our.',
@@ -414,8 +414,8 @@ zegEN({id:'M4.situaties',niv:4,dom:'M',sub:'situaties',naam:'Boodschappen doen e
   'Je wilt een kaartje voor de bus kopen.|One ticket, please. / Can I have a ticket, please?|One bus, please.§Je koopt geen bus, maar een kaartje.|Where is the ticket?§Je vraagt waar het kaartje is.|I have a ticket, thank you.§Je zegt dat je al een kaartje hebt.',
   'Iemand vraagt de weg naar de bank. Die is tegenover de school.|It\'s opposite the school. / The bank is opposite the school.|It\'s next to the school.§Next to betekent: naast.|It\'s behind the school.§Behind betekent: achter.|It\'s in front of the bank.§De bank zoek je juist; die is tegenover de school.']);
 PE({id:'M4.cultuur',niv:4,dom:'M',sub:'cultuur',naam:'Engeland en andere Engelstalige landen',opdracht:'Wat weet je over landen waar ze Engels spreken?',
-  uitleg:'Engels is de taal van onder meer het Verenigd Koninkrijk (Engeland, Schotland, Wales en Noord-Ierland), Ierland, de Verenigde Staten, Canada, Australië en Nieuw-Zeeland. In elk land zijn eigen gewoontes.'},[
-  'Wat is de hoofdstad van Engeland?|Londen|Manchester§Manchester is een grote stad in het noorden van Engeland, maar niet de hoofdstad.|Liverpool§Liverpool is een havenstad in het noorden van Engeland, maar niet de hoofdstad.|Dublin§Dublin is de hoofdstad van Ierland.',
+  uitleg:'Engels spreken ze in het Verenigd Koninkrijk: Engeland, Schotland, Wales en Noord-Ierland. Ook in Ierland, de Verenigde Staten, Canada, Australië en Nieuw-Zeeland. In elk land zijn eigen gewoontes.'},[
+  'Wat is de hoofdstad van Engeland?|Londen|Manchester§Manchester is een grote stad in het noorden van Engeland. Het is niet de hoofdstad.|Liverpool§Liverpool is een havenstad in het noorden van Engeland. Het is niet de hoofdstad.|Dublin§Dublin is de hoofdstad van Ierland.',
   'Met welk geld betaal je in Engeland?|met ponden (£)|met euro\'s (€)§In het Verenigd Koninkrijk gebruiken ze het pond.|met dollars ($)§Dollars gebruiken ze onder meer in Amerika.|met kronen§Kronen gebruiken ze onder meer in Denemarken en Zweden.',
   'Aan welke kant van de weg rijden auto\'s in Engeland?|links|rechts§In Engeland rijden ze links: kijk eerst naar rechts als je oversteekt.|in het midden§Er rijden geen auto\'s in het midden. In Engeland rijden ze links.|dat mag iedereen zelf kiezen§Dat mag niet: in Engeland rijdt iedereen links.',
   'Wat is een bekend Engels gerecht?|fish and chips|hutspot met worst§Hutspot is een Nederlands gerecht.|spaghetti bolognese§Spaghetti komt uit Italië.|sushi met rijst§Sushi komt uit Japan.',
