@@ -45,6 +45,8 @@ function instapVraag(){
   // nooit twee keer dezelfde vraag in één instaptoets
   const sleutel0=x=>[vraagTekstVan(x),x.tekst,x.antw,(x.opties||[]).filter(o=>o.goed).map(o=>o.t).join(),JSON.stringify([x.paren||null,x.stappen||null,x.tik?x.tik.woorden||null:null])].map(y=>String(y==null?'':y).replace(/<[^>]+>/g,'').trim()).join('|'), sleutel=x=>tweelingSleutels(x).concat(sleutel0(x)), gehad=SES.vragen=SES.vragen||[];
   for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
+  // klein leerdoel (bijv. groep 3 met maar een paar plaatjes): dan een ander leerdoel van dit domein, ook in een andere vorm (maar geen derde meerkeuze)
+  for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<40;poging++){ const x=l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,bron:'instap'}); const mc3=n.vorm==='mc'&&(SES.vormen||[]).slice(-2).length===2&&(SES.vormen||[]).slice(-2).every(v=>v==='mc'); if(['open','mc'].includes(n.vorm)&&!mc3&&!sleutel(n).some(k=>gehad.includes(k))) it=n }catch(e){} }
   gehad.push(...sleutel(it)); vormen.push(it.vorm);
   SES.blok=[it]; SES.bi=0;
 }
