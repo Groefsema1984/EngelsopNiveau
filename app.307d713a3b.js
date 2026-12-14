@@ -205,7 +205,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1dcd5c2c30';
+const BOUW = '307d713a3b';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11853,12 +11853,13 @@ function zegApparaat(z,taal,r){
   });
 }
 // Zin zonder vaste opname: de server van Op Niveau neemt hem één keer op met Aoede (zelfde functie "stem" als de andere vakken).
-// Alleen de zin en de taal gaan mee, niets over het kind. Lukt het niet (geen internet, dagrem vol), dan de stem van het apparaat.
+// Alleen de zin en de taal gaan mee, niets over het kind. Is de dagrem vol, dan geeft de server opgenomen zinnen nog wel.
+// Vaste regel Sander (12-12): nooit de computerstem. Lukt een zin niet, dan stopt het voorlezen met een korte melding.
 const AOEDE_SRV={url:'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem',vol:false,urls:new Map()};
 function aoedeServer(z,taal){
   const t=String(z).replace(/\s+/g,' ').trim(), k=taal+'|'+t;
   if(AOEDE_SRV.urls.has(k)) return AOEDE_SRV.urls.get(k);
-  if(AOEDE_SRV.vol||!t||t.length>300||!/[A-Za-zÀ-ÿ0-9]/.test(t)||typeof fetch!=='function'||!/^https?:/.test(location.protocol)) return Promise.resolve(null);
+  if(!t||t.length>300||!/[A-Za-zÀ-ÿ0-9]/.test(t)||typeof fetch!=='function'||!/^https?:/.test(location.protocol)) return Promise.resolve(null);
   const p=new Promise(ok=>{
     const stop=typeof AbortController==='function'?new AbortController():null;
     const tijd=setTimeout(()=>{ try{ stop&&stop.abort() }catch(e){} AOEDE_SRV.urls.delete(k); ok(null) },12000);
@@ -11886,9 +11887,12 @@ function speelStukken(stukken,tempo,balk){
       if(balk) luisterZin(z.length,{});
       if(url&&await speelOpname(z,x.taal,url)){ if(balk) luisterZinKlaar(); continue }
       if(beurt!==OPNAME.beurt) return;
-      if(balk) luisterZin(z.length,{});
-      await zegApparaat(z,x.taal,r);
-      if(balk) luisterZinKlaar();
+      if(!url&&!AOEDE_SRV.vol){ await new Promise(k=>setTimeout(k,1500)); if(beurt!==OPNAME.beurt) return; const u2=await aoedeServer(z,x.taal); if(beurt!==OPNAME.beurt) return; if(u2&&await speelOpname(z,x.taal,u2)){ if(balk) luisterZinKlaar(); continue } }
+      if(beurt!==OPNAME.beurt) return;
+      // geen computerstem: stoppen met een korte melding
+      STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(false);
+      try{ melding('Voorlezen lukt nu even niet. Probeer het zo nog eens.',4000) }catch(e){}
+      return;
     }
     if(beurt===OPNAME.beurt){ STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(true) }
   });
@@ -12640,8 +12644,9 @@ async function ltSpeelRegels(regels,tempo,traag){
     if(beurt!==OPNAME.beurt) return false;
     if(!ok){ const url=await aoedeServer(r.t,'en'); if(beurt!==OPNAME.beurt) return false; if(url){ luisterZin(r.t.length,{}); ok=await ltSpeelUrl(url,tempo*traag) } }
     if(beurt!==OPNAME.beurt) return false;
-    if(!ok){ luisterZin(r.t.length,{}); await ltApparaat(r,tempo*traag*.95) }
+    if(!ok){ await ltWacht(1500); if(beurt!==OPNAME.beurt) return false; const url=await aoedeServer(r.t,'en'); if(beurt!==OPNAME.beurt) return false; if(url) ok=await ltSpeelUrl(url,tempo*traag) }
     if(beurt!==OPNAME.beurt) return false;
+    if(!ok){ STEM.bezig=false; STEM.audio=null; luisterStop(false); ltSpreker(null); try{ melding('Voorlezen lukt nu even niet. Probeer het zo nog eens.',4000) }catch(e){} return false }   // nooit de computerstem
     luisterZinKlaar();
   }
   STEM.bezig=false; STEM.audio=null; luisterStop(true); ltSpreker(null); return true;
