@@ -304,7 +304,7 @@ TEKSTE(4,{titel:'A message from Mum',tekst:['Hi Lily! I am at work until six. Th
   ['kritisch','Welk woord laat zien dat mama het vriendelijk vraagt?','[[Please]]','[[fridge]]§Fridge (koelkast) zegt niets over hoe vriendelijk mama het vraagt.','[[work]]§Work (werk) zegt waar mama is, niet hoe ze het vraagt.','[[dog]]§Dog (hond) zegt waar het over gaat. Het zegt niet hoe vriendelijk het is.']]});
 
 // ---------- Niveau 4: grammatica en schrijven ----------
-PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',opdracht:'Kies of schrijf <b>have</b> of <b>has</b>.',
+PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',opdracht:'Kies of schrijf het goede woord.',
   uitleg:'Bezit (hebben): [[I have got, you have got, we have got, they have got]]. Bij he, she, it en één persoon of ding: [[has got]]. Kort: [[I\'ve got, she\'s got]].'},[
   '@I ___ got a sister.|have|has§Bij I hoort have.|am§Bezit is have got, niet am got.',
   '@She ___ got long hair.|has|have§Bij she hoort has.|is§Bezit is has got.',

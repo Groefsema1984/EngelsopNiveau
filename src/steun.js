@@ -63,11 +63,13 @@ function voorleesStukken(el,dom){
   kloon.querySelectorAll('.gat').forEach(g=>{ g.textContent='…' });   // beginletter als hint niet voorlezen ("Don't t…")
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
   kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
-  kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.?!,;:]?$/,'. '); if(en) sp.setAttribute('lang','en'); o.append(sp) });
+  // keuzes: vraagteken blijft staan, zodat een vraag als vraag klinkt
+  kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.,;:]$/,'').replace(/([^?!])$/,'$1.')+' '; if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
   const stukken=[]; const w=document.createTreeWalker(kloon,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode; const lg=n.parentElement&&n.parentElement.closest('[lang]'); const taal=(lg&&lg.getAttribute('lang')==='en')||(!lg&&lijktEngels(n.nodeValue))?'en':'nl';
-    const t=n.nodeValue.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
+    let t0=n.nodeValue; if(taal==='nl') t0=t0.replace(/(?<!\p{L})(\p{L}*(?:nul|één|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|tig|honderd|duizend))\s*\(\d+\)/giu,'$1').replace(/£\s?(\d+(?:[.,]\d+)?)/g,'$1 pond');   // 'nul (0)' niet dubbel, '£10' als '10 pond'
+    const t=t0.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
     const l=stukken[stukken.length-1]; if(l&&l.taal===taal) l.t+=t; else stukken.push({taal,t}) }
   return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
 }

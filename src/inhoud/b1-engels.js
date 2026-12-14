@@ -190,7 +190,7 @@ function SBE(def,regels){
 }
 function VGE(def,regels){
   const ld=VG(def,regels);
-  ld.vraag=v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${E(esc(d))}`).join('<br>')}<br><b>Wat komt eerst?</b>`;
+  ld.vraag=v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${E(esc(kleinBegin(d)))}`).join('<br>')}<br><b>Wat komt eerst?</b>`;
   const o=ld.opties; ld.opties=v=>o(v).map(x=>[E(x[0]),x[1],x[2],x[3]]);
   const vo=ld.volg; ld.volg=v=>{ const x=vo(v); x.delen=x.delen.map(E); return x };
   return ld;

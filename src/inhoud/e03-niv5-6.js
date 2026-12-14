@@ -182,7 +182,7 @@ V3E({id:'G5.schrijven',niv:5,dom:'G',sub:'schrijven',naam:'Een kort berichtje sc
 
 // ---------- Niveau 5: spreken ----------
 nazeggen(5,'uitspraak','Lastige woorden uitspreken',[
-  'Thursday the third of three.|Donderdag de derde van drie.','I would like a glass of water.|Ik wil graag een glas water.|i\'d like a glass of water','Excuse me, where is the bathroom?|Pardon, waar is de wc?',
+  'I think it is Thursday.|Ik denk dat het donderdag is.|i think it\'s thursday','I would like a glass of water.|Ik wil graag een glas water.|i\'d like a glass of water','Excuse me, where is the bathroom?|Pardon, waar is de wc?',
   'My favourite subject is history.|Mijn lievelingsvak is geschiedenis.|my favorite subject is history','I usually walk to school.|Ik loop meestal naar school.','What do you think?|Wat vind jij?',
   'The weather is lovely today.|Het weer is heerlijk vandaag.','Could you help me, please?|Zou je me kunnen helpen?',
   'The theatre is near the church.|Het theater is vlak bij de kerk.|the theater is near the church',
@@ -236,7 +236,7 @@ PE({id:'M5.cultuur',niv:5,dom:'M',sub:'cultuur',naam:'Feestdagen en gewoontes',o
   'Wat eten veel Britten met kerst?|gebraden kalkoen met groenten|stamppot boerenkool met rookworst§Dat is een Nederlands wintergerecht.|gourmetten aan een grote tafel§Gourmetten is een Nederlandse gewoonte.|pepernoten en chocoladeletters§Die horen bij het Nederlandse sinterklaasfeest.',
   'Wat is [[Pancake Day]]?|de dinsdag voor de vastentijd, waarop veel Britten pannenkoeken eten|de verjaardag van de koning§Op de verjaardag van de koning draait het niet om pannenkoeken.|de eerste dag van de zomervakantie§Pancake Day valt in februari of maart.|een feest op 31 oktober§Op 31 oktober is Halloween.',
   'Wat is een [[Christmas cracker]]?|een kartonnen rolletje dat met een knal opengaat als je eraan trekt|een koekje dat je met kerst bakt§Een cracker is hier geen koekje. Er zit een papieren kroontje en een grapje in.|vuurwerk dat je buiten afsteekt§Een cracker trek je aan tafel open, niet buiten.|een kerstlied§Een cracker is een ding, geen lied.',
-  'Wanneer is Moederdag in Engeland ([[Mothering Sunday]])?|in maart|in mei, net als in Nederland§In Nederland is Moederdag in mei. In Engeland valt hij in maart.|op 25 december§Op 25 december is het eerste kerstdag.|op 31 oktober§Op 31 oktober is het Halloween.',
+  'Wanneer is Moederdag in Engeland ([[Mothering Sunday]])?|meestal in maart|in mei, net als in Nederland§In Nederland is Moederdag in mei. In Engeland valt hij drie weken voor Pasen, meestal in maart.|op 25 december§Op 25 december is het eerste kerstdag.|op 31 oktober§Op 31 oktober is het Halloween.',
   'Wat is [[Boxing Day]]?|26 december, de dag na eerste kerstdag|een dag met bokswedstrijden op school§Boxing Day heeft niets met boksen te maken.|de dag waarop je oude dozen weggooit§Het is gewoon een vrije dag na kerst.|1 januari§1 januari is Nieuwjaarsdag (New Year\'s Day).',
   'Wat doen de meeste Britten in hun thee?|een scheutje melk|een schijfje komkommer§Komkommer eten ze wel op sandwiches, maar niet in thee.|een snufje zout§Zout gaat niet in thee.|een eetlepel honing en peper§Peper gaat niet in thee.']);
 
@@ -328,7 +328,7 @@ TEKSTE(6,{titel:'A blog: my first week at secondary school',tekst:['Hi everyone!
   ['hoofdzaak','Waar gaat de blog over?','de eerste week op een nieuwe school','de toneelclub op de nieuwe school§De toneelclub is maar één ding uit de eerste week.','verdwalen in een grote stad§Verdwalen gebeurde in het schoolgebouw, niet in een stad.','vrienden maken op vakantie§Het gaat over een nieuwe school, niet over vakantie.']]});
 
 // ---------- Niveau 6: grammatica en schrijven ----------
-PGO({id:'G6.past',niv:6,dom:'G',sub:'werkwoorden',naam:'Past simple: regelmatig en onregelmatig',opdracht:'Schrijf de verleden tijd (past simple).',
+PGO({id:'G6.past',niv:6,dom:'G',sub:'werkwoorden',naam:'Past simple: regelmatig en onregelmatig',opdracht:'Kies of schrijf de verleden tijd (past simple).',
   uitleg:'Past simple gebruik je voor iets wat in het verleden gebeurde en klaar is ([[yesterday, last week, ago, in 2020]]). Regelmatige werkwoorden: <b>-ed</b> ([[play → played, stop → stopped, study → studied]]). Onregelmatige moet je leren: [[go → went, see → saw, have → had, buy → bought, eat → ate]].'},[
   '@Yesterday I ___ (play) football with my friends.|played|play§Yesterday: verleden tijd.|playd§Regelmatig: -ed.',
   '@Last summer we ___ (go) to Italy.|went|goed§go is onregelmatig: went.|go§Last summer: verleden tijd.',
@@ -358,7 +358,7 @@ PG({id:'G6.waswere',niv:6,dom:'G',sub:'werkwoorden',naam:'was en were, did en di
   '@___ she happy with her present?|Was|Were§Bij she hoort was.|Did§Bij happy (blij zijn) gebruik je to be: Was.',
   '@They didn\'t ___ the bus.|catch|caught§Na didn\'t komt het hele werkwoord.|catches§Na didn\'t komt het hele werkwoord.',
   '@___ you watch the match last night?|Did|Were§Bij watch (een gewoon werkwoord) gebruik je Did.|Do§Last night: verleden tijd, dus Did.']);
-PGO({id:'G6.vergelijken',niv:6,dom:'G',sub:'vergelijken',naam:'Vergelijken: bigger, the biggest, more beautiful',opdracht:'Schrijf de goede vorm.',
+PGO({id:'G6.vergelijken',niv:6,dom:'G',sub:'vergelijken',naam:'Vergelijken: bigger, the biggest, more beautiful',opdracht:'Kies of schrijf de goede vorm.',
   uitleg:'Korte woorden: <b>-er</b> en <b>the -est</b> ([[tall, taller, the tallest]]; [[big, bigger, the biggest]]; [[happy, happier, the happiest]]). Lange woorden: <b>more</b> en <b>the most</b> ([[more expensive, the most expensive]]). Onregelmatig: [[good, better, the best]]; [[bad, worse, the worst]]. Vergelijken doe je met [[than]]: [[taller than]].'},[
   '@An elephant is ___ (big) than a horse.|bigger|biger§Korte klinker + medeklinker: verdubbelen. bigger.|more big§Kort woord: -er.',
   '@Mount Everest is the ___ (high) mountain in the world.|highest|most high§Kort woord: the -est.|higher§Met the: overtreffende trap.',
