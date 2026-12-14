@@ -5,6 +5,9 @@
 //   @tekst     de hele tekst is Engels
 // Bij leerdoelen met optEN:true zijn alle antwoordopties Engels (grammatica, woorden vertalen).
 const E = s => `<span lang="en">${s}</span>`;
+// voorbeeldzin met het woord ingevuld; begint de zin met het woord, dan met een hoofdletter ("Eight birds in a tree.")
+const vulZinEN=(z,w)=>{ z=String(z||''); const s=z.replace('~',w); return z.charAt(0)==='~'?s.charAt(0).toUpperCase()+s.slice(1):s };
+const hoofdW=(z,w)=>String(z||'').charAt(0)==='~'?w.charAt(0).toUpperCase()+w.slice(1):w;
 const enM = s => { if(s==null) return s; s=String(s); if(s.charAt(0)==='@') return E(s.slice(1).replace(/\[\[|\]\]/g,'')); return s.replace(/\[\[([^\]]+)\]\]/g,(m,x)=>E(x)) };
 const enKaal = s => String(s==null?'':s).replace(/^@/,'').replace(/\[\[|\]\]/g,'');
 const heeftEN = s => /lang="en"/.test(String(s));
@@ -66,7 +69,7 @@ function woordenEN(niv,thema,naam,regels){
     if(metZin.length>=4) L({id:id+'.zin',niv,dom:'W',sub:'context',naam:`${naam}: in een zinnetje`,
       uitleg:'Je hoort een kort Engels zinnetje. Luister naar het woord dat je kent. Kies dan het plaatje.',
       gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet)).slice(0,3)} },
-      dictee:v=>v.e.zin.replace('~',v.e.w),
+      dictee:v=>vulZinEN(v.e.zin,v.e.w),
       vraag:()=>'🎧 Luister naar het zinnetje. Welk plaatje hoort erbij?',
       opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het zinnetje ging over: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
       goedUitleg:v=>`Goed: ${esc(v.e.bet)} ${v.e.pic||''}`});
@@ -82,7 +85,7 @@ function woordenEN(niv,thema,naam,regels){
       const t=b=>`${met?pic(b)+' ':''}${esc(b)}`;
       return [[t(v.e.bet),true]].concat(v.f.map(b=>[t(b),false,`Dat is een ander woord. ${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}.`,'woord'])) },
     koppel:(v,r)=>({vraag:'Koppel elk Engels woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[E(esc(x.w)),esc(x.bet)])}),
-    goedUitleg:v=>v.e.zin?E(esc(v.e.zin.replace('~',v.e.w))):''});
+    goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
@@ -90,7 +93,7 @@ function woordenEN(niv,thema,naam,regels){
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     antw:v=>v.e.w, alt:v=>ookGoed(v.e),
     fouten:v=>v.f.map(x=>[x,`${x} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord']),
-    goedUitleg:v=>v.e.zin?E(esc(v.e.zin.replace('~',v.e.w))):''});
+    goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   const metZin=lijst.filter(x=>x.zin&&x.zin.includes('~'));
   if(niv>=4&&metZin.length>=4) L({id:id+'.context',niv,dom:'W',sub:'context',naam:`${naam}: het goede woord in de zin`,
     uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter en de Nederlandse betekenis staan er al.',
@@ -166,11 +169,11 @@ function spellingEN(niv,thema,naam,uitleg,regels){
   return L({id:`G${niv}.${thema}`,niv,dom:'G',sub:'spelling',naam,uitleg:enM(uitleg),flits:true,hoofd:lijst.some(x=>/[A-Z]/.test(x.w)),
     gen:r=>Object.assign({},r.pick(lijst)),
     vraag:v=>`🎧 Luister en schrijf het Engelse woord.<br>${E(esc(v.zin).replace('~','<span class="gat"></span>'))}`,
-    dictee:v=>`${v.w}. ${v.zin.replace('~',v.w)}`,
+    dictee:v=>`${v.w}. ${vulZinEN(v.zin,v.w)}`,
     antw:v=>v.w,
     fouten:v=>v.f.map(x=>[x,`Zo schrijf je het niet. Het is ${E('<b>'+esc(v.w)+'</b>')}.${v.tip?' '+enM(v.tip):''}`,'spelling']),
     opties:v=>[[E(esc(v.w)),true]].concat(v.f.slice(0,3).map(x=>[E(esc(x)),false,`Het is ${E('<b>'+esc(v.w)+'</b>')}.${v.tip?' '+enM(v.tip):''}`,'spelling'])),
-    goedUitleg:v=>v.tip?enM(v.tip):E(esc(v.zin.replace('~',v.w))), lijst});
+    goedUitleg:v=>v.tip?enM(v.tip):E(esc(vulZinEN(v.zin,v.w))), lijst});
 }
 // in meerkeuze bij spelling: welk woord is goed geschreven? (dan geen dictee, het woord staat in de opties)
 const _maakItemSpEN=maakItem;
@@ -219,11 +222,13 @@ const TEKSTEN_EN=[];
 function TEKSTEN_EN_tel(niv){ return TEKSTEN_EN.filter(x=>x.niv===niv).length }
 function TEKSTE(niv,t){ t.niv=niv; t.id='e'+niv+'.'+(TEKSTEN_EN_tel(niv)+1); TEKSTEN_EN.push(t); if(typeof TEKSTEN!=='undefined') TEKSTEN.push(t); return t }
 function tekstHtmlEN(t,nummer){ return `<div lang="en"><h4>${esc(t.titel)}</h4>${t.tekst.map((a,i)=>`<p>${nummer&&t.tekst.length>2?`<span class="nr">${i+1}</span>`:''}${a}</p>`).join('')}</div>${t.bron?`<p class="zacht klein">${esc(t.bron)}</p>`:''}` }
+// Engelse examenvraag ('EN:' vooraan): vraag en keuzes Engels tonen en met de Engelse stem lezen, zonder 'EN:' in beeld
+const enVraag=q=>{ if(!/^EN:/.test(q.vraag)) return q; q.vraag='[['+q.vraag.slice(3).replace(/\[\[|\]\]/g,'').trim()+']]'; q.goed='@'+q.goed; q.fout=q.fout.map(f=>{ f=f.slice(); f[0]='@'+f[0]; return f }); return q };
 function leesLeerdoelenEN(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch','fictie'];
   for(let niv=1;niv<=12;niv++){
    const pools={}; soorten.forEach(s=>pools[s]=[]);
-   TEKSTEN_EN.filter(t=>t.niv===niv).forEach(t=>t.vragen.forEach(q=>{ const s=t.fictie&&q[0]!=='woordlezen'?'fictie':q[0]; pools[s].push({t,q:parseMC(q.slice(1).join('|'))}) }));
+   TEKSTEN_EN.filter(t=>t.niv===niv).forEach(t=>t.vragen.forEach(q=>{ const s=t.fictie&&q[0]!=='woordlezen'?'fictie':q[0]; pools[s].push({t,q:enVraag(parseMC(q.slice(1).join('|')))}) }));
    const klein=soorten.filter(s=>pools[s].length&&pools[s].length<3), groot=soorten.filter(s=>s!=='woordlezen'&&s!=='fictie'&&pools[s].length>=3).sort((a,b)=>pools[b].length-pools[a].length)[0];
    if(groot) klein.filter(s=>s!=='woordlezen').forEach(s=>{ pools[groot].push(...pools[s]); pools[s]=[] });
    soorten.forEach(s=>{

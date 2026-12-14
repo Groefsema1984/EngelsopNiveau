@@ -135,7 +135,7 @@ function woordenschat(niv,regels){
     vraag:v=>`Wat betekent <b>${esc(v.e.w)}</b>?`,
     opties:v=>[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${v.e.w}" betekent: ${v.e.bet}.`,'woord'])),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[esc(x.w),esc(x.bet)])}),
-    goedUitleg:v=>`Bijvoorbeeld: ${esc(v.e.zin.replace('~',v.e.w))}`});
+    goedUitleg:v=>`Bijvoorbeeld: ${esc(vulZinEN(v.e.zin,v.e.w))}`});
   L({id:`W${niv}.context`,niv,dom:'W',sub:'context',naam:'Het goede woord in de zin',
     uitleg:'Lees de hele zin. Welk woord past bij de betekenis van de zin? De eerste letter staat er al.',
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w')} },
@@ -162,7 +162,7 @@ function SP(def,cat,regels){
     uitleg:cat.uitleg, flits:true,
     gen:r=>Object.assign({},r.pick(lijst)),
     vraag:v=>`Luister en schrijf het woord op.<br><i>${esc(v.zin).replace('~','<span class="gat"></span>')}</i>`,
-    dictee:v=>`${v.w}. ${v.zin.replace('~',v.w)}`,
+    dictee:v=>`${v.w}. ${vulZinEN(v.zin,v.w)}`,
     antw:v=>v.w,
     fouten:v=>v.f.map(x=>{ const [t,fb]=splitOpt(x); return [t,fb||cat.fb(v,t),cat.tag] }),
     opties:v=>[[esc(v.w),true]].concat(v.f.slice(0,3).map(x=>{ const [t,fb]=splitOpt(x); return [esc(t),false,fb||cat.fb(v,t),cat.tag] })),

@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f965ffd23a';
+const BOUW = 'd92f56b4fd';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1307,7 +1307,7 @@ function woordenschat(niv,regels){
     vraag:v=>`Wat betekent <b>${esc(v.e.w)}</b>?`,
     opties:v=>[[esc(v.e.bet),true]].concat(v.f.map(b=>[esc(b),false,`Dat is de betekenis van een ander woord. "${v.e.w}" betekent: ${v.e.bet}.`,'woord'])),
     koppel:(v,r)=>({vraag:'Koppel elk woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[esc(x.w),esc(x.bet)])}),
-    goedUitleg:v=>`Bijvoorbeeld: ${esc(v.e.zin.replace('~',v.e.w))}`});
+    goedUitleg:v=>`Bijvoorbeeld: ${esc(vulZinEN(v.e.zin,v.e.w))}`});
   L({id:`W${niv}.context`,niv,dom:'W',sub:'context',naam:'Het goede woord in de zin',
     uitleg:'Lees de hele zin. Welk woord past bij de betekenis van de zin? De eerste letter staat er al.',
     gen:r=>{ const e=r.pick(lijst.filter(x=>x.zin.includes('~'))); return {e,f:anderen(r,e,'w')} },
@@ -1334,7 +1334,7 @@ function SP(def,cat,regels){
     uitleg:cat.uitleg, flits:true,
     gen:r=>Object.assign({},r.pick(lijst)),
     vraag:v=>`Luister en schrijf het woord op.<br><i>${esc(v.zin).replace('~','<span class="gat"></span>')}</i>`,
-    dictee:v=>`${v.w}. ${v.zin.replace('~',v.w)}`,
+    dictee:v=>`${v.w}. ${vulZinEN(v.zin,v.w)}`,
     antw:v=>v.w,
     fouten:v=>v.f.map(x=>{ const [t,fb]=splitOpt(x); return [t,fb||cat.fb(v,t),cat.tag] }),
     opties:v=>[[esc(v.w),true]].concat(v.f.slice(0,3).map(x=>{ const [t,fb]=splitOpt(x); return [esc(t),false,fb||cat.fb(v,t),cat.tag] })),
@@ -1479,6 +1479,9 @@ function leesLeerdoelen(){
 //   @tekst     de hele tekst is Engels
 // Bij leerdoelen met optEN:true zijn alle antwoordopties Engels (grammatica, woorden vertalen).
 const E = s => `<span lang="en">${s}</span>`;
+// voorbeeldzin met het woord ingevuld; begint de zin met het woord, dan met een hoofdletter ("Eight birds in a tree.")
+const vulZinEN=(z,w)=>{ z=String(z||''); const s=z.replace('~',w); return z.charAt(0)==='~'?s.charAt(0).toUpperCase()+s.slice(1):s };
+const hoofdW=(z,w)=>String(z||'').charAt(0)==='~'?w.charAt(0).toUpperCase()+w.slice(1):w;
 const enM = s => { if(s==null) return s; s=String(s); if(s.charAt(0)==='@') return E(s.slice(1).replace(/\[\[|\]\]/g,'')); return s.replace(/\[\[([^\]]+)\]\]/g,(m,x)=>E(x)) };
 const enKaal = s => String(s==null?'':s).replace(/^@/,'').replace(/\[\[|\]\]/g,'');
 const heeftEN = s => /lang="en"/.test(String(s));
@@ -1540,7 +1543,7 @@ function woordenEN(niv,thema,naam,regels){
     if(metZin.length>=4) L({id:id+'.zin',niv,dom:'W',sub:'context',naam:`${naam}: in een zinnetje`,
       uitleg:'Je hoort een kort Engels zinnetje. Luister naar het woord dat je kent. Kies dan het plaatje.',
       gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet)).slice(0,3)} },
-      dictee:v=>v.e.zin.replace('~',v.e.w),
+      dictee:v=>vulZinEN(v.e.zin,v.e.w),
       vraag:()=>'🎧 Luister naar het zinnetje. Welk plaatje hoort erbij?',
       opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het zinnetje ging over: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
       goedUitleg:v=>`Goed: ${esc(v.e.bet)} ${v.e.pic||''}`});
@@ -1556,7 +1559,7 @@ function woordenEN(niv,thema,naam,regels){
       const t=b=>`${met?pic(b)+' ':''}${esc(b)}`;
       return [[t(v.e.bet),true]].concat(v.f.map(b=>[t(b),false,`Dat is een ander woord. ${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}.`,'woord'])) },
     koppel:(v,r)=>({vraag:'Koppel elk Engels woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[E(esc(x.w)),esc(x.bet)])}),
-    goedUitleg:v=>v.e.zin?E(esc(v.e.zin.replace('~',v.e.w))):''});
+    goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
@@ -1564,7 +1567,7 @@ function woordenEN(niv,thema,naam,regels){
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     antw:v=>v.e.w, alt:v=>ookGoed(v.e),
     fouten:v=>v.f.map(x=>[x,`${x} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord']),
-    goedUitleg:v=>v.e.zin?E(esc(v.e.zin.replace('~',v.e.w))):''});
+    goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   const metZin=lijst.filter(x=>x.zin&&x.zin.includes('~'));
   if(niv>=4&&metZin.length>=4) L({id:id+'.context',niv,dom:'W',sub:'context',naam:`${naam}: het goede woord in de zin`,
     uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter en de Nederlandse betekenis staan er al.',
@@ -1640,11 +1643,11 @@ function spellingEN(niv,thema,naam,uitleg,regels){
   return L({id:`G${niv}.${thema}`,niv,dom:'G',sub:'spelling',naam,uitleg:enM(uitleg),flits:true,hoofd:lijst.some(x=>/[A-Z]/.test(x.w)),
     gen:r=>Object.assign({},r.pick(lijst)),
     vraag:v=>`🎧 Luister en schrijf het Engelse woord.<br>${E(esc(v.zin).replace('~','<span class="gat"></span>'))}`,
-    dictee:v=>`${v.w}. ${v.zin.replace('~',v.w)}`,
+    dictee:v=>`${v.w}. ${vulZinEN(v.zin,v.w)}`,
     antw:v=>v.w,
     fouten:v=>v.f.map(x=>[x,`Zo schrijf je het niet. Het is ${E('<b>'+esc(v.w)+'</b>')}.${v.tip?' '+enM(v.tip):''}`,'spelling']),
     opties:v=>[[E(esc(v.w)),true]].concat(v.f.slice(0,3).map(x=>[E(esc(x)),false,`Het is ${E('<b>'+esc(v.w)+'</b>')}.${v.tip?' '+enM(v.tip):''}`,'spelling'])),
-    goedUitleg:v=>v.tip?enM(v.tip):E(esc(v.zin.replace('~',v.w))), lijst});
+    goedUitleg:v=>v.tip?enM(v.tip):E(esc(vulZinEN(v.zin,v.w))), lijst});
 }
 // in meerkeuze bij spelling: welk woord is goed geschreven? (dan geen dictee, het woord staat in de opties)
 const _maakItemSpEN=maakItem;
@@ -1693,11 +1696,13 @@ const TEKSTEN_EN=[];
 function TEKSTEN_EN_tel(niv){ return TEKSTEN_EN.filter(x=>x.niv===niv).length }
 function TEKSTE(niv,t){ t.niv=niv; t.id='e'+niv+'.'+(TEKSTEN_EN_tel(niv)+1); TEKSTEN_EN.push(t); if(typeof TEKSTEN!=='undefined') TEKSTEN.push(t); return t }
 function tekstHtmlEN(t,nummer){ return `<div lang="en"><h4>${esc(t.titel)}</h4>${t.tekst.map((a,i)=>`<p>${nummer&&t.tekst.length>2?`<span class="nr">${i+1}</span>`:''}${a}</p>`).join('')}</div>${t.bron?`<p class="zacht klein">${esc(t.bron)}</p>`:''}` }
+// Engelse examenvraag ('EN:' vooraan): vraag en keuzes Engels tonen en met de Engelse stem lezen, zonder 'EN:' in beeld
+const enVraag=q=>{ if(!/^EN:/.test(q.vraag)) return q; q.vraag='[['+q.vraag.slice(3).replace(/\[\[|\]\]/g,'').trim()+']]'; q.goed='@'+q.goed; q.fout=q.fout.map(f=>{ f=f.slice(); f[0]='@'+f[0]; return f }); return q };
 function leesLeerdoelenEN(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch','fictie'];
   for(let niv=1;niv<=12;niv++){
    const pools={}; soorten.forEach(s=>pools[s]=[]);
-   TEKSTEN_EN.filter(t=>t.niv===niv).forEach(t=>t.vragen.forEach(q=>{ const s=t.fictie&&q[0]!=='woordlezen'?'fictie':q[0]; pools[s].push({t,q:parseMC(q.slice(1).join('|'))}) }));
+   TEKSTEN_EN.filter(t=>t.niv===niv).forEach(t=>t.vragen.forEach(q=>{ const s=t.fictie&&q[0]!=='woordlezen'?'fictie':q[0]; pools[s].push({t,q:enVraag(parseMC(q.slice(1).join('|')))}) }));
    const klein=soorten.filter(s=>pools[s].length&&pools[s].length<3), groot=soorten.filter(s=>s!=='woordlezen'&&s!=='fictie'&&pools[s].length>=3).sort((a,b)=>pools[b].length-pools[a].length)[0];
    if(groot) klein.filter(s=>s!=='woordlezen').forEach(s=>{ pools[groot].push(...pools[s]); pools[s]=[] });
    soorten.forEach(s=>{
@@ -2023,7 +2028,7 @@ TEKSTE(3,{titel:'My school day',tekst:['Hi! I am Noah. I go to school by bike. S
   ['letterlijk','Wat eet Noah als lunch?','een boterham en een appel','een stuk pizza en een peer','een banaan en een koekje','soep met brood'],
   ['letterlijk','Hoe laat begint school?','half negen','acht uur','negen uur','half acht'],
   ['afleiden','Wat doet Noah graag?','sporten met vrienden','tekenen met zijn zus','lezen in de tuin','gamen op de computer'],
-  ['afleiden','Om twelve o\'clock is het…','middag (lunchtijd)','ochtend (ontbijttijd)','avond (etenstijd)','nacht (slaaptijd)']]});
+  ['afleiden','Om [[twelve o\'clock]] is het…','middag (lunchtijd)','ochtend (ontbijttijd)','avond (etenstijd)','nacht (slaaptijd)']]});
 TEKSTE(3,{titel:'A postcard',tekst:['Dear Grandma, We are in London! The weather is good. It is sunny and warm. Today we saw a big red bus. Tomorrow we go to the zoo. Love, Tim'],vragen:[
   ['letterlijk','Waar is Tim?','in Londen','in Parijs','thuis','in de dierentuin'],
   ['letterlijk','Hoe is het weer?','zonnig en warm','koud en bewolkt','regenachtig en koel','winderig en koud'],
@@ -4213,11 +4218,11 @@ woordenEN(12,'academisch','Academisch en formeel Engels',[
   'advocate|pleitbezorger, bepleiten|She is a strong ~ of free speech.|📣|supporter|opponent','notion|begrip, idee|The ~ that money brings happiness is questionable.|💡|idea|','unprecedented|ongekend|The pandemic caused ~ disruption.|⚠️|unparalleled|common','detrimental|schadelijk|Lack of sleep is ~ to health.|☠️|harmful|beneficial',
   'coherent|logisch, consistent|Her argument was clear and ~.|🧩|logical|incoherent','substantial|aanzienlijk|A ~ amount of money was spent.|🏋️|considerable|negligible','explicit|uitdrukkelijk, expliciet|The rules are ~ about this.|📢|clear|implicit','diminish|verminderen, afnemen|The pain will slowly ~.|📉|lessen|intensify']);
 woordenEN(12,'idioom','Phrasal verbs en idioom op C1-niveau',[
-  'bring about|teweegbrengen|The internet brought ~ huge changes.|🔄|cause|','come across|tegenkomen; overkomen|She ~s as very confident.|🗺️|encounter|','put forward|voorstellen, naar voren brengen|He ~ a new theory.|📤|propose|withdraw','rule out|uitsluiten|The police have not ~d out murder.|🚫|exclude|include',
-  'look into|onderzoeken|We will ~ the matter.|🔍|investigate|ignore','carry out|uitvoeren|The research was ~ by students.|⚙️|conduct|','account for|verklaren; uitmaken|Young people ~ 30% of users.|🧮|explain|','set out|uiteenzetten; op pad gaan|The report ~s the main risks.|📋|outline|',
-  'turn out|blijken|It ~ed that he was right.|🎭|prove|','fall through|niet doorgaan, mislukken|Our plans fell ~.|🕳️|collapse|succeed',
-  'call off|afgelasten|The match was ~ed off because of snow.|📵|cancel|','back up|ondersteunen, onderbouwen|Can you ~ up that claim with data?|📚|support|contradict','phase out|geleidelijk afschaffen|Coal power will be ~d out by 2030.|🌅|discontinue|introduce','give in|toegeven, zwichten|The government refused to ~ in.|🏳️|yield|resist',
-  'cut back on|bezuinigen op, minderen met|We need to ~ back on spending.|✂️|reduce|increase','stem from|voortkomen uit|Many health problems ~ from poverty.|🌱|arise from|']);
+  'bring about|teweegbrengen|New technology can ~ huge changes.|🔄|cause|','come across|tegenkomen; overkomen|She wants to ~ as confident.|🗺️|encounter|','put forward|voorstellen, naar voren brengen|He wants to ~ a new theory.|📤|propose|withdraw','rule out|uitsluiten|The police cannot ~ murder yet.|🚫|exclude|include',
+  'look into|onderzoeken|We will ~ the matter.|🔍|investigate|ignore','carry out|uitvoeren|Students will ~ the research.|⚙️|conduct|','account for|verklaren; uitmaken|Young people ~ 30% of users.|🧮|explain|','set out|uiteenzetten; op pad gaan|The report will ~ the main risks.|📋|outline|',
+  'turn out|blijken|Things often ~ better than expected.|🎭|prove|','fall through|niet doorgaan, mislukken|Our plans might ~.|🕳️|collapse|succeed',
+  'call off|afgelasten|They had to ~ the match because of snow.|📵|cancel|','back up|ondersteunen, onderbouwen|Can you ~ that claim with data?|📚|support|contradict','phase out|geleidelijk afschaffen|The country will ~ coal power by 2030.|🌅|discontinue|introduce','give in|toegeven, zwichten|The government refused to ~.|🏳️|yield|resist',
+  'cut back on|bezuinigen op, minderen met|We need to ~ spending.|✂️|reduce|increase','stem from|voortkomen uit|Many health problems ~ poverty.|🌱|arise from|']);
 PG({id:'W12.register',niv:12,dom:'W',sub:'collocaties',naam:'Register: formeel of informeel',opdracht:'Welke formulering past het best in een formele tekst?',
   uitleg:'In formele teksten (essay, sollicitatie, rapport) gebruik je geen afkortingen of spreektaal en kies je vaak woorden van Latijnse oorsprong: [[get → obtain]], [[ask for → request]], [[find out → discover]], [[a lot of → a great deal of / numerous]], [[help → assist]], [[need → require]].'},[
   'Informeel: [[We need more money.]] Formeel:|@Additional funding is required.|@We gotta get more cash.§Spreektaal.|@We need loads more money.§Informeel.|@Money, please!§Dat is geen zin voor een rapport.',
@@ -5134,35 +5139,35 @@ PE({id:'G7.nl-woordvolgorde',niv:7,dom:'G',sub:'zinsbouw',naam:'Engels voor Nede
 ]);
 POE({id:'G7.nl-voorzetsels',niv:7,dom:'G',sub:'woordsoorten',naam:'Engels voor Nederlanders: voorzetsels',optEN:true,opdracht:'Welk voorzetsel is goed?',
   uitleg:'Voorzetsels zijn de grootste valkuil voor Nederlanders: ze lijken op het Nederlands, maar vaak net niet. Leer ze vast met het woord erbij: [[on Monday]], [[in July]], [[at night]], [[good at]], [[afraid of]], [[depend on]], [[listen to]], [[wait for]].'},[
-  'My birthday is ___ Monday.|on|in§In is voor maanden en jaren (in July). Voor dagen gebruik je on.|at§At gebruik je voor tijden (at six). Voor dagen: on Monday.',
-  'School starts ___ September.|in|on§On is voor dagen en datums. Voor maanden: in September.|at§At is voor kloktijden. Voor maanden: in September.',
-  'I don\'t like walking alone ___ night.|at|in§In het Nederlands zeg je \'s nachts of in de nacht, maar in het Engels is het vast: at night.|on§Vaste combinatie: at night.',
-  'She is very good ___ maths.|at|in§Goed in is in het Nederlands in, maar in het Engels good at.|on§Vaste combinatie: good at.',
-  'I\'m afraid ___ spiders.|of|for§Bang voor is in het Engels afraid of.|from§Vaste combinatie: afraid of.',
-  'It depends ___ the weather.|on|of§In het Nederlands afhankelijk van, maar in het Engels depend on.|from§Vaste combinatie: depend on.',
-  'Listen ___ the teacher.|to|at§Luisteren naar is in het Engels listen to.|on§Vaste combinatie: listen to.',
-  'We\'re waiting ___ the bus.|for|on§Wachten op is in het Engels wait for.|at§Wait at gebruik je voor een plek (wait at the bus stop). Wachten op iets: wait for.',
-  'I\'m interested ___ history.|in|for§Geïnteresseerd in is in het Engels ook in: interested in.|on§Vaste combinatie: interested in.',
-  'He arrived ___ the station at ten.|at|on§Aankomen op een plek: arrive at (een gebouw, station) of arrive in (een stad of land).|to§Arrive to bestaat niet. Je zegt arrive at the station.',
-  'This book is different ___ that one.|from|with§Different with is geen vaste combinatie. Gebruik different from.|of§Het Nederlandse anders dan wordt in het Engels different from.',
-  'Thanks ___ your help!|for|of§Bedankt voor is in het Engels thanks for.|to§Thanks to betekent dankzij. Bedankt voor: thanks for.'
+  '@My birthday is ___ Monday.|on|in§In is voor maanden en jaren (in July). Voor dagen gebruik je on.|at§At gebruik je voor tijden (at six). Voor dagen: on Monday.',
+  '@School starts ___ September.|in|on§On is voor dagen en datums. Voor maanden: in September.|at§At is voor kloktijden. Voor maanden: in September.',
+  '@I don\'t like walking alone ___ night.|at|in§In het Nederlands zeg je \'s nachts of in de nacht, maar in het Engels is het vast: at night.|on§Vaste combinatie: at night.',
+  '@She is very good ___ maths.|at|in§Goed in is in het Nederlands in, maar in het Engels good at.|on§Vaste combinatie: good at.',
+  '@I\'m afraid ___ spiders.|of|for§Bang voor is in het Engels afraid of.|from§Vaste combinatie: afraid of.',
+  '@It depends ___ the weather.|on|of§In het Nederlands afhankelijk van, maar in het Engels depend on.|from§Vaste combinatie: depend on.',
+  '@Listen ___ the teacher.|to|at§Luisteren naar is in het Engels listen to.|on§Vaste combinatie: listen to.',
+  '@We\'re waiting ___ the bus.|for|on§Wachten op is in het Engels wait for.|at§Wait at gebruik je voor een plek (wait at the bus stop). Wachten op iets: wait for.',
+  '@I\'m interested ___ history.|in|for§Geïnteresseerd in is in het Engels ook in: interested in.|on§Vaste combinatie: interested in.',
+  '@He arrived ___ the station at ten.|at|on§Aankomen op een plek: arrive at (een gebouw, station) of arrive in (een stad of land).|to§Arrive to bestaat niet. Je zegt arrive at the station.',
+  '@This book is different ___ that one.|from|with§Different with is geen vaste combinatie. Gebruik different from.|of§Het Nederlandse anders dan wordt in het Engels different from.',
+  '@Thanks ___ your help!|for|of§Bedankt voor is in het Engels thanks for.|to§Thanks to betekent dankzij. Bedankt voor: thanks for.'
 ]);
 POE({id:'W8.nl-verwarwoorden',niv:8,dom:'W',sub:'valkuilen',naam:'Engels voor Nederlanders: woorden die je snel verwart',optEN:true,opdracht:'Welk woord past?',
   uitleg:'Deze woordparen gaan bij Nederlandse leerlingen het vaakst mis: live (wonen, leven) en life (het leven), to en too (ook, te), then (dan, toen) en than (dan bij vergelijken), lend (uitlenen) en borrow (lenen van), make en do, say en tell, learn en teach.'},[
-  'I want to ___ in a big city one day.|live|life§Life is een zelfstandig naamwoord (het leven). Na to komt een werkwoord: live.|lives§Na to komt het werkwoord zonder -s: live.',
-  'She has had an amazing ___.|life|live§Live is een werkwoord (wonen, leven). Het leven is life.|living§Living kan ook, maar bij an amazing hoort het zelfstandig naamwoord life.',
-  'This tea is ___ hot. I can\'t drink it.|too|to§To is naar of te (voor een werkwoord). Te heet is too hot.|two§Two is het getal 2.',
-  'I like pizza, and my sister likes it ___.|too|to§To is naar. Ook is too.|two§Two is het getal 2.',
-  'My brother is taller ___ me.|than|then§Then is dan in de betekenis van daarna of toen. Bij vergelijken gebruik je than.|as§As gebruik je in as tall as. Na een vergrotende trap (bigger, taller) gebruik je than.',
-  'First we had dinner, and ___ we watched a film.|then|than§Than gebruik je alleen bij vergelijken (bigger than). Daarna is then.|that§That is dat of die, niet daarna.',
-  'Can I ___ your pen, please?|borrow|lend§Lend is uitlenen aan iemand. Iets lenen van iemand is borrow.|rent§Rent is huren, met geld.',
-  'Can you ___ me your pen, please?|lend|borrow§Borrow is lenen van iemand. Iets uitlenen aan iemand is lend: lend me your pen.|loan§Loan gebruik je vooral bij geld van een bank.',
-  'Don\'t forget to ___ your homework.|do|make§Huiswerk maken is in het Engels do your homework.|take§Vaste combinatie: do your homework.',
-  'I always ___ mistakes in my spelling.|make|do§Fouten maken is in het Engels make mistakes.|have§Vaste combinatie: make mistakes.',
-  'Can you ___ me the time, please?|tell|say§Na say komt geen persoon direct. Iemand iets vertellen is tell: tell me.|speak§Speak is spreken of praten, niet iemand iets vertellen.',
-  'My mum ___ me how to swim.|taught|learned§Learn is zelf leren. Iemand iets leren is teach (taught).|studied§Study is studeren of leren voor school.',
-  'Be careful, don\'t ___ your keys.|lose|loose§Loose betekent los of wijd (loose trousers). Kwijtraken is lose.|miss§Miss is missen (de bus missen). Kwijtraken is lose.',
-  'Can you ___ the lights off?|turn|make§Het licht uitdoen is turn off.|do§Vaste combinatie: turn off the lights.'
+  '@I want to ___ in a big city one day.|live|life§Life is een zelfstandig naamwoord (het leven). Na to komt een werkwoord: live.|lives§Na to komt het werkwoord zonder -s: live.',
+  '@She has had an amazing ___.|life|live§Live is een werkwoord (wonen, leven). Het leven is life.|living§Living kan ook, maar bij an amazing hoort het zelfstandig naamwoord life.',
+  '@This tea is ___ hot. I can\'t drink it.|too|to§To is naar of te (voor een werkwoord). Te heet is too hot.|two§Two is het getal 2.',
+  '@I like pizza, and my sister likes it ___.|too|to§To is naar. Ook is too.|two§Two is het getal 2.',
+  '@My brother is taller ___ me.|than|then§Then is dan in de betekenis van daarna of toen. Bij vergelijken gebruik je than.|as§As gebruik je in as tall as. Na een vergrotende trap (bigger, taller) gebruik je than.',
+  '@First we had dinner, and ___ we watched a film.|then|than§Than gebruik je alleen bij vergelijken (bigger than). Daarna is then.|that§That is dat of die, niet daarna.',
+  '@Can I ___ your pen, please?|borrow|lend§Lend is uitlenen aan iemand. Iets lenen van iemand is borrow.|rent§Rent is huren, met geld.',
+  '@Can you ___ me your pen, please?|lend|borrow§Borrow is lenen van iemand. Iets uitlenen aan iemand is lend: lend me your pen.|loan§Loan gebruik je vooral bij geld van een bank.',
+  '@Don\'t forget to ___ your homework.|do|make§Huiswerk maken is in het Engels do your homework.|take§Vaste combinatie: do your homework.',
+  '@I always ___ mistakes in my spelling.|make|do§Fouten maken is in het Engels make mistakes.|have§Vaste combinatie: make mistakes.',
+  '@Can you ___ me the time, please?|tell|say§Na say komt geen persoon direct. Iemand iets vertellen is tell: tell me.|speak§Speak is spreken of praten, niet iemand iets vertellen.',
+  '@My mum ___ me how to swim.|taught|learned§Learn is zelf leren. Iemand iets leren is teach (taught).|studied§Study is studeren of leren voor school.',
+  '@Be careful, don\'t ___ your keys.|lose|loose§Loose betekent los of wijd (loose trousers). Kwijtraken is lose.|miss§Miss is missen (de bus missen). Kwijtraken is lose.',
+  '@Can you ___ the lights off?|turn|make§Het licht uitdoen is turn off.|do§Vaste combinatie: turn off the lights.'
 ]);
 PE({id:'G8.nl-perfect',niv:8,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederlanders: since, for en de present perfect',optEN:true,opdracht:'Welke zin is goed Engels?',
   uitleg:'In het Nederlands zeg je "Ik woon hier al drie jaar". In het Engels gebruik je dan de present perfect, omdat het in het verleden begon en nu nog zo is: [[I have lived here for three years.]] For gebruik je voor een periode (for three years), since voor een beginpunt (since 2020). Gebeurde het op een afgelopen moment (yesterday, in 2019)? Dan de past simple: [[I visited London in 2019.]]'},[
@@ -7275,7 +7280,7 @@ WT_THEMAS.push(
 {id:"b2-vaak-6",niv:11,band:"B2",naam:"B2: woorden voor havo 6",w:[
  "regime|regime|The ~ did not allow free elections.","seal|zegel, afsluiten|~ the envelope before you post it.","shield|schild, beschermen|Sunglasses ~ your eyes from the sun.",
  "summit|top, topconferentie|World leaders met at the climate ~.","talented|getalenteerd|She is a very ~ musician.","throat|keel|I have a sore ~.",
- "awkward|ongemakkelijk, onhandig|There was an ~ silence.","celebrity|beroemdheid|A famous ~ opened the new shop.","construct|bouwen, construeren|They plan to ~ a new bridge.",
+ "awkward|ongemakkelijk, onhandig|There was an ~ silence.","celebrity|beroemdheid|A ~ opened the new shop.","construct|bouwen, construeren|They plan to ~ a new bridge.",
  "derive|afleiden, ontlenen|Many English words are ~d from Latin.","dialogue|dialoog|The ~ in this film is very funny.","educate|opvoeden, onderwijzen|Schools ~ children about health.",
  "eligible|in aanmerking komend|You are ~ to vote at eighteen.","framework|kader, raamwerk|The law gives a ~ for schools.","integrate|integreren|New students need time to ~.",
  "interaction|interactie, wisselwerking|There is little ~ between the two groups.","lifestyle|levensstijl|A healthy ~ includes sport and sleep.","overseas|overzee, in het buitenland|She studied ~ for a year.",
@@ -10071,7 +10076,7 @@ const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?
     for(const j in b){ const q=t.vragen[+j]; if(q&&(q[0]==='letterlijk'||q[0]==='afleiden')) opzoek[t.id+'|'+kaal(parseMC(q.slice(1).join('|')).vraag)]=b[j] } }
   const maak=v=>{ if(!v||!v.q) return null; const i=opzoek[v.tid+'|'+kaal(v.q.vraag)]; if(i==null) return null;
     const t=TEKSTEN_EN.find(x=>x.id===v.tid); const woorden=t.tekst.flatMap(leesZinnenEN); if(i>=woorden.length) return null;
-    return {vraag:`<span class="leestik"></span><b>${esc(t.titel)}</b><br>${v.q.vraag}<br><span class="zacht">Tik in de tekst op de zin waar het antwoord staat.</span>`,
+    return {vraag:`<span class="leestik"></span><b lang="en">${esc(t.titel)}</b><br>${enM(v.q.vraag)}<br><span class="zacht">Tik in de tekst op de zin waar het antwoord staat.</span>`,
       woorden,goed:[i],en:true,tag:'terugzoeken',
       uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waar dat staat, is nu groen.`} };
   const LEEG={vraag:'',woorden:['-'],goed:[0]};
@@ -11791,6 +11796,11 @@ function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
 // De serverstem (ElevenLabs) van de andere apps is Nederlands; die staat hier uit. Engels leest het apparaat voor met een Britse stem.
 let STEM={uit:true,audio:null,bezig:false,actief:false};
 // stukken tekst met hun taal, in leesvolgorde
+// Engelse tekst zonder lang="en" (titels, Engelse examenvragen, losse keuzes) toch met de Engelse stem lezen.
+// Alleen als er geen enkel Nederlands woordje in staat en wel minstens één typisch Engels woord (kwaliteitsronde 14-12).
+const EN_HERKEN=/\b(the|you|are|my|your|don't|doesn't|didn't|i'm|can't|won't|isn't|aren't|it's|what|where|which|who|why|how|they|this|these|those|have|has|was|were|with|at|to|he|she|it|and|for|from|did|does|do|o'clock|please|a|an|i|we|our|their|his|her|be|been|will|would|should|could|can|not|there|about|after|before|when|if|or|but|by|on|into|than|that|then|very|all|some|any)\b/gi;
+const NL_HERKEN=/\b(de|het|een|je|jij|jouw|en|wat|welk|welke|wie|waar|waarom|hoe|zin|kies|tik|van|niet|bij|voor|met|aan|dat|die|zijn|wordt|moet|er|ook|als|naar|uit|door|om|maar|dan|nog|wel|geen|heeft|hebben|kun|kan|wil|staat|betekent|woord|tekst|zeg|goed|fout|engels|nederlands|ik|hij|zij|we|wij|ze|deze|dit|mijn|u|over|na|tot|zo|al|meer|was)\b/gi;
+function lijktEngels(t){ const s=String(t||'').replace(/\u2019/g,"'"); const en=(s.match(EN_HERKEN)||[]).length, nl=(s.match(NL_HERKEN)||[]).length; return nl===0&&(en>=2||(en>=1&&s.trim().split(/\s+/).length>=2)) }
 function voorleesStukken(el,dom){
   el=el||document.querySelector('#qbody'); if(!el) return [];
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
@@ -11798,12 +11808,13 @@ function voorleesStukken(el,dom){
   if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
+  kloon.querySelectorAll('.gat').forEach(g=>{ g.textContent='…' });   // beginletter als hint niet voorlezen ("Don't t…")
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
   kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
   kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.?!,;:]?$/,'. '); if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
   const stukken=[]; const w=document.createTreeWalker(kloon,NodeFilter.SHOW_TEXT);
-  while(w.nextNode()){ const n=w.currentNode; const taal=(n.parentElement&&n.parentElement.closest('[lang]')&&n.parentElement.closest('[lang]').getAttribute('lang')==='en')?'en':'nl';
+  while(w.nextNode()){ const n=w.currentNode; const lg=n.parentElement&&n.parentElement.closest('[lang]'); const taal=(lg&&lg.getAttribute('lang')==='en')||(!lg&&lijktEngels(n.nodeValue))?'en':'nl';
     const t=n.nodeValue.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
     const l=stukken[stukken.length-1]; if(l&&l.taal===taal) l.t+=t; else stukken.push({taal,t}) }
   return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
@@ -12810,7 +12821,7 @@ function wtAfleiders(e,veld){
   const gekozen=shuffle(zelfde).slice(0,2).concat(shuffle(rest)).filter((x,i,a)=>a.findIndex(y=>y[veld]===x[veld])===i&&x[veld]!==e[veld]).slice(0,3);
   return gekozen.map(x=>x[veld]);
 }
-const wtZin=(e,gat)=>e.zin?esc(e.zin).replace('~',gat?'<span class="gat">…</span>':`<b>${esc(e.w)}</b>`):'';
+const wtZin=(e,gat)=>e.zin?esc(e.zin).replace('~',gat?'<span class="gat">…</span>':`<b>${esc(hoofdW(e.zin,e.w))}</b>`):'';
 SCHERMEN.wtKaart=function(){
   if(!WT) return SCHERMEN.woorden();
   const k=WT.rij[WT.i], e=k.e, n=WT.rij.length;
