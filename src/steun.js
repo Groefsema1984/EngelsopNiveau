@@ -57,7 +57,7 @@ function voorleesStukken(el,dom){
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
   kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
-  kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.?!,;:]?$/,'. '); if(en) sp.setAttribute('lang','en'); o.append(sp) });
+  kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.?!,;:]?$/,m=>m==='?'||m==='!'?m+' ':'. '); if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
   const stukken=[]; const w=document.createTreeWalker(kloon,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode; const taal=(n.parentElement&&n.parentElement.closest('[lang]')&&n.parentElement.closest('[lang]').getAttribute('lang')==='en')?'en':'nl';
