@@ -205,7 +205,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5adb0f38b1';
+const BOUW = '21f314fab2';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2760,7 +2760,7 @@ PE({id:'M6.presenteren',niv:6,dom:'M',sub:'presenteren',naam:'Een korte presenta
   'Je wilt je tweede punt aankondigen. Wat zeg je?|@Secondly, I\'d like to tell you about…|@In conclusion, dogs are great pets.§Daarmee begin je de afsluiting.|@Goodbye, everyone! See you!§Dan stop je ineens.|@Good morning, everyone.§Daarmee begin je.',
   'Iemand stelt een vraag die je niet verstaat. Wat zeg je?|@Sorry, could you repeat the question, please?|@No questions, thank you very much, everyone.§Er is wel een vraag.|@Good question! Goodbye, everyone, and thank you!§Je beantwoordt de vraag niet.|@I don\'t like questions, sorry. Next one.§Dat is onbeleefd.',
   'Je wilt laten zien dat je bij een plaatje bent. Wat zeg je?|@As you can see in this picture…|@As you can hear in this picture…§Een plaatje kun je niet horen.|@This is the end.§Dan stop je.|@Listen to the picture.§Een plaatje kun je niet horen.',
-  'Je wilt je publiek een vraag stellen om ze erbij te betrekken. Wat zeg je?|@Who of you has ever been to London?|@Thank you all for listening to me.§Dat zeg je aan het eind.|@I have ever been to London with my family.§Dat is geen vraag en geen goed Engels.|@Questions are boring, so let\'s go on.§Dat past niet in een presentatie.',
+  'Je wilt je publiek een vraag stellen om ze erbij te betrekken. Wat zeg je?|@Have any of you ever been to London?|@Thank you all for listening to me.§Dat zeg je aan het eind.|@I have ever been to London with my family.§Dat is geen vraag en geen goed Engels.|@Questions are boring, so let\'s go on.§Dat past niet in een presentatie.',
   'Je wilt je laatste punt aankondigen. Wat zeg je?|@Finally, I want to tell you about my favourite place.|@Firstly, I want to tell you about my family.§Daarmee begin je het eerste punt.|@Good morning, everyone. My name is Tim.§Dat zeg je aan het begin.|@Are there any questions? Thank you!§Dat vraag je na het laatste punt.',
   'Je wilt uitleggen waarom je dit onderwerp koos. Wat zeg je?|@I chose this topic because I love animals.|@I chose this topic but I love animals.§But geeft een tegenstelling, geen reden.|@This topic is chose by me.§Dat is geen goed Engels.|@Because animals.§Dit is geen hele zin.',
   'Je wilt zeggen waar je presentatie over gaat. Wat zeg je?|@Today I\'m going to talk about my favourite animal: the panda.|@Yesterday I talked about pandas.§Dat is verleden tijd. Je presentatie begint nu.|@Thank you for listening to my talk.§Dat zeg je aan het eind.',
@@ -9766,7 +9766,7 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
 })();
 
 // Engels op Niveau © 2026 Op Niveau. Verbeterronde 7 (11-12, akkoord Sander): bij spreken zelf het antwoord bouwen.
-// M5-M12 reageren en situaties krijgen de vorm 'volgorde': de delen van het goede antwoord staan door elkaar en de
+// M5-M12 reageren en situaties (en sinds ronde 13 de spreektaken) krijgen de vorm 'volgorde': de delen van het goede antwoord staan door elkaar en de
 // leerling zet ze in de goede volgorde. Het eerste deel begint met een hoofdletter en het laatste eindigt met een
 // leesteken. Bij een antwoord van meer zinnen staan de eerste zinnen er al en orden je alleen de laatste zin.
 (()=>{
@@ -9790,12 +9790,19 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
     const begin=voor.length?`<br>Je antwoord begint met: <b>${E(esc(voor.join(' ')))}</b>`:'';
     return {vraag:vraag+begin+'<br><i>Zet de stukjes van je antwoord in de goede volgorde.</i>',delen:delen.map(d=>E(esc(d))),ook};
   };
+  // ronde 13 (14-12, akkoord Sander): ook de spreektaken uit h13-spreken.js (bestellen, de weg, mening, klagen enz.)
+  const SPREEKTAAK=/^M\d+\.(bestellen|weg|mening|winkel|klagen|voorstel|reserveren|vragen|verduidelijking|presenteren)$/;
   for(const ld of LDS){
-    if(ld.dom!=='M'||ld.niv<5||!/\.(reageren|situaties)$/.test(ld.id)||ld.volg||!ld.opties) continue;
+    if(ld.dom!=='M'||ld.niv<5||!(/\.(reageren|situaties)$/.test(ld.id)||SPREEKTAAK.test(ld.id))||ld.volg||!ld.opties) continue;
     // alleen als elk goed antwoord in de pool minstens 3 woorden heeft (anders valt er niets te ordenen)
     const goedVan=v=>ld.opties(Object.assign({},v)).find(o=>o[1])[0];
-    if(!ld.pool||ld.pool.some(p=>kaal(goedVan(p)).split(/\s+/).length<3)) continue;
-    ld.volg=v=>{ const g=ld.opties(Object.assign({},v)).find(o=>o[1]); return volgVan(typeof ld.vraag==='function'?ld.vraag(v):String(ld.vraag||''),g[0]) };
+    if(!ld.pool) continue;
+    const kort=p=>kaal(goedVan(p)).split(/\s+/).length<3;
+    // ronde 13: zijn sommige antwoorden te kort (zoals "Well done!"), dan krijgen alleen de langere de volgorde-vorm;
+    // bij de korte geeft volg null en valt maakItem terug op meerkeuze (zie z9e-jong.js, jongVolg)
+    const nKort=ld.pool.filter(kort).length; if(nKort>ld.pool.length/2) continue;
+    ld.volg=v=>{ const g=ld.opties(Object.assign({},v)).find(o=>o[1]); if(kaal(g[0]).split(/\s+/).length<3) return null; return volgVan(typeof ld.vraag==='function'?ld.vraag(v):String(ld.vraag||''),g[0]) };
+    if(nKort) ld.jongVolg=true;
   }
 })();
 
@@ -9997,7 +10004,7 @@ const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?
 // ===== Ronde 12C (12-12-2026): lees- en luisterstrategieën =====
 // De conceptkerndoelen noemen strategieën bij elke vaardigheid (33A, 35A, 35B): eerst de vraag lezen, voorspellen,
 // signaalwoorden gebruiken en je antwoord controleren. Twee leerdoelen oefenen die strategieën met een "Wat doe je?"-vraag,
-// en bij een op de drie lees- en luistervragen vanaf niveau 3 staat een korte tip onder de vraag.
+// en bij een op de drie lees- en luistervragen vanaf niveau 5 staat een korte tip onder de vraag (ronde 13: eerder was 3; de tips zijn voor groep 7 en hoger).
 PE({id:'K5.strategie',niv:5,dom:'K',sub:'informatie',naam:'Slim luisteren: wat doe je?',opdracht:'Wat is slim?',
   uitleg:'Slim luisteren: lees eerst de vraag, bedenk welke woorden je kunt verwachten, en let op woorden als [[but]], [[because]] en [[not]]. Je hoeft niet elk woord te verstaan.'},[
   'Je gaat een luisterfragment horen met een vraag erbij. Wat doe je eerst?|Je leest eerst de vraag.|Je luistert meteen, zonder de vraag.§Dan weet je niet waar je op moet letten. Lees eerst de vraag.|Je schrijft elk woord op dat je hoort.§Dat lukt niet en het hoeft ook niet. Let op het stukje dat bij de vraag past.|Je kiest alvast een antwoord.§Eerst luisteren, dan kiezen.',
@@ -10034,8 +10041,10 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     L:['Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.','Ken je een woord niet? Kijk of de zin eromheen helpt.',`Let op signaalwoorden zoals ${E('however')}, ${E('because')} en ${E('so')}.`,'Controleer je antwoord: in welke zin staat het bewijs?']};
   const _maakItemTip=maakItem;
   maakItem=function(id,opt={}){ const it=_maakItemTip(id,opt); const ld=LD[id];
-    if(!it||!ld||!TIP[ld.dom]||ld.niv<3||/\.strategie$/.test(id)||typeof it.vraag!=='string'||!it.seed||it.seed%3!==0) return it;
+    if(!it||!ld||!TIP[ld.dom]||ld.niv<5||/\.strategie$/.test(id)||typeof it.vraag!=='string'||!it.seed||it.seed%3!==0) return it;
     if(it.bron==='toets'||it.bron==='instap') return it;   // geen tip in toetsen en de instaptoets
+    // ronde 13: geen tip meer als je dit leerdoel al twee keer achter elkaar goed had (de tip is voor wie nog zoekt)
+    if(typeof S!=='undefined'&&S&&S.ld&&S.ld[id]&&(S.ld[id].rij||0)>=2) return it;
     const t=TIP[ld.dom][Math.floor(it.seed/3)%TIP[ld.dom].length];
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
     return it };
@@ -10077,6 +10086,60 @@ function kerndoelenEN(ld){
   return ld.niv<=6?r[0].map(c=>'EN-PO-'+c):r[1].map(c=>'EN-VO-'+c);
 }
 for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
+
+// ===== Verbeterronde 13 (14-12-2026, akkoord Sander) =====
+// 1) Luisterberichten en -gesprekken K3-K12 (h12-luisteren.js): is het antwoord kort (een getal, een gate, een spoor,
+//    een dag), dan typ je het zelf in plaats van te kiezen. Bij langere antwoorden blijft het meerkeuze.
+// 2) M5-M12 cultuur: ook koppelen (vraag aan antwoord).
+// 3) L3.woordlezen: uitleg bij elke foute keuze.
+// Past de gedeelde motor niet aan: alleen eigenschappen per leerdoel en een omhulsel om maakItem.
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+  const DAG={maandag:'monday',dinsdag:'tuesday',woensdag:'wednesday',donderdag:'thursday',vrijdag:'friday',zaterdag:'saturday',zondag:'sunday'};
+  // kort antwoord → {a: wat je typt, soort, ook: andere goede vormen}
+  const kort=goed=>{ const g=kaal(goed); let m;
+    if(m=g.match(/^(?:om )?(\d+)( pond| pence| euro| weken| dagen| minuten| uur| jaar| kilometer| meter| keer| boeken| procent)?$/)) return {a:m[1],soort:'getal',ook:[g]};
+    if(m=g.match(/^(gate|spoor|gangpad) (\d+)$/)) return {a:m[2],soort:'getal',ook:[g]};
+    if(m=g.match(/^(?:op )?(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)$/)) return {a:m[1],soort:'dag',ook:[g,DAG[m[1]]]};
+    return null };
+  const OPEN13=new Set();
+  for(const ld of LDS){
+    if(!/^K\d+\.(bericht|gesprek)$/.test(ld.id)||ld.antw||!ld.pool) continue;
+    if(ld.pool.filter(p=>kort(p.goed)).length<6) continue;   // te weinig korte antwoorden: blijft meerkeuze
+    if(ld.niv<=4&&ld.pool.some(p=>{ const k=kort(p.goed); return k&&k.soort==='dag' })) continue; // groep 5-6: geen dagen spellen
+    ld.antw=v=>{ const k=kort(v.goed); return k?k.a:kaal(v.goed) };
+    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook:[] };
+    ld.fouten=v=>v.fout.map(f=>{ const k=kort(f[0]); return k?[k.a,f[1]||'Luister nog een keer.',f[2]||'luisteren']:null }).filter(Boolean);
+    OPEN13.add(ld.id);
+  }
+  // M5-M12 cultuur: koppel vier vragen aan hun antwoord (naast meerkeuze). Alleen korte antwoorden (max 6 woorden),
+  // en nooit twee keer hetzelfde antwoord of dezelfde vraag in één opgave.
+  for(const ld of LDS){
+    if(ld.dom!=='M'||ld.niv<5||!/\.cultuur$/.test(ld.id)||ld.koppel||!ld.pool) continue;
+    const gezienL=new Set(), gezienR=new Set(), paren=[];
+    ld.pool.forEach(q=>{ const a=kaal(q.vraag), b=kaal(q.goed); if(!a||!b||b.split(/\s+/).length>6||gezienL.has(a)||gezienR.has(b.toLowerCase())) return;
+      gezienL.add(a); gezienR.add(b.toLowerCase()); paren.push([enM(q.vraag),enM(q.goed),a]) });
+    if(paren.length<6) continue;
+    ld.koppel=(v,r)=>{ const nu=paren.find(p=>p[2]===kaal(v&&v.vraag)); const rest=r.shuffle(paren.filter(p=>p!==nu)).slice(0,nu?3:4);
+      return {vraag:'Koppel elke vraag aan het goede antwoord.',paren:r.shuffle((nu?[nu]:[]).concat(rest)).map(p=>[p[0],p[1]])} };
+  }
+  // L3.woordlezen: foute keuze zonder uitleg krijgt uitleg met de zin zelf
+  const ZONDER=new Set(LDS.filter(l=>l.dom==='L'&&/\.woordlezen$/.test(l.id)).map(l=>l.id));
+  const _maakItem13=maakItem;
+  maakItem=function(id,opt={}){
+    let it=_maakItem13(id,opt);
+    if(!it) return it;
+    if(OPEN13.has(id)&&it.vorm==='open'){
+      const k=kort(it.v&&it.v.goed);
+      if(!k) return _maakItem13(id,Object.assign({},opt,{vorm:'mc'}));   // lang antwoord: meerkeuze met hetzelfde zaadje
+      it.vraag+=k.soort==='getal'?'<br><i>Typ alleen het getal.</i>':'<br><i>Typ de dag.</i>';
+    }
+    if(ZONDER.has(id)&&it.vorm==='mc'&&it.opties&&it.v&&it.v.q){
+      const m=String(it.v.q.vraag).match(/\[\[(.+?)\]\]/);
+      if(m) it.opties.forEach(o=>{ if(!o.goed&&!o.fb) o.fb=`Lees het nog eens woord voor woord: ${E(esc(m[1]))}. Kijk welk plaatje precies dat laat zien.` });
+    }
+    return it };
+})();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de

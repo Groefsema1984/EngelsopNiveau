@@ -1,5 +1,5 @@
 // Engels op Niveau © 2026 Op Niveau. Verbeterronde 7 (11-12, akkoord Sander): bij spreken zelf het antwoord bouwen.
-// M5-M12 reageren en situaties krijgen de vorm 'volgorde': de delen van het goede antwoord staan door elkaar en de
+// M5-M12 reageren en situaties (en sinds ronde 13 de spreektaken) krijgen de vorm 'volgorde': de delen van het goede antwoord staan door elkaar en de
 // leerling zet ze in de goede volgorde. Het eerste deel begint met een hoofdletter en het laatste eindigt met een
 // leesteken. Bij een antwoord van meer zinnen staan de eerste zinnen er al en orden je alleen de laatste zin.
 (()=>{
@@ -23,11 +23,18 @@
     const begin=voor.length?`<br>Je antwoord begint met: <b>${E(esc(voor.join(' ')))}</b>`:'';
     return {vraag:vraag+begin+'<br><i>Zet de stukjes van je antwoord in de goede volgorde.</i>',delen:delen.map(d=>E(esc(d))),ook};
   };
+  // ronde 13 (14-12, akkoord Sander): ook de spreektaken uit h13-spreken.js (bestellen, de weg, mening, klagen enz.)
+  const SPREEKTAAK=/^M\d+\.(bestellen|weg|mening|winkel|klagen|voorstel|reserveren|vragen|verduidelijking|presenteren)$/;
   for(const ld of LDS){
-    if(ld.dom!=='M'||ld.niv<5||!/\.(reageren|situaties)$/.test(ld.id)||ld.volg||!ld.opties) continue;
+    if(ld.dom!=='M'||ld.niv<5||!(/\.(reageren|situaties)$/.test(ld.id)||SPREEKTAAK.test(ld.id))||ld.volg||!ld.opties) continue;
     // alleen als elk goed antwoord in de pool minstens 3 woorden heeft (anders valt er niets te ordenen)
     const goedVan=v=>ld.opties(Object.assign({},v)).find(o=>o[1])[0];
-    if(!ld.pool||ld.pool.some(p=>kaal(goedVan(p)).split(/\s+/).length<3)) continue;
-    ld.volg=v=>{ const g=ld.opties(Object.assign({},v)).find(o=>o[1]); return volgVan(typeof ld.vraag==='function'?ld.vraag(v):String(ld.vraag||''),g[0]) };
+    if(!ld.pool) continue;
+    const kort=p=>kaal(goedVan(p)).split(/\s+/).length<3;
+    // ronde 13: zijn sommige antwoorden te kort (zoals "Well done!"), dan krijgen alleen de langere de volgorde-vorm;
+    // bij de korte geeft volg null en valt maakItem terug op meerkeuze (zie z9e-jong.js, jongVolg)
+    const nKort=ld.pool.filter(kort).length; if(nKort>ld.pool.length/2) continue;
+    ld.volg=v=>{ const g=ld.opties(Object.assign({},v)).find(o=>o[1]); if(kaal(g[0]).split(/\s+/).length<3) return null; return volgVan(typeof ld.vraag==='function'?ld.vraag(v):String(ld.vraag||''),g[0]) };
+    if(nKort) ld.jongVolg=true;
   }
 })();
