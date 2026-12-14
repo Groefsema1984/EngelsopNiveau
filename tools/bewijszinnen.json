@@ -1,0 +1,578 @@
+{
+ "e3.2 Q0": {
+  "vraag": "Hoe oud is Emma?",
+  "zin": "I am nine years old."
+ },
+ "e3.2 Q1": {
+  "vraag": "Welke kleuren heeft Luna?",
+  "zin": "Luna is black and white."
+ },
+ "e3.2 Q2": {
+  "vraag": "Wat eet Luna graag?",
+  "zin": "She likes fish and she sleeps on my bed."
+ },
+ "e3.2 Q3": {
+  "vraag": "Wat voor dier is Luna?",
+  "zin": "I have a cat."
+ },
+ "e3.3 Q0": {
+  "vraag": "Hoe gaat Noah naar school?",
+  "zin": "I go to school by bike."
+ },
+ "e3.3 Q1": {
+  "vraag": "Wat eet Noah als lunch?",
+  "zin": "At twelve o'clock I eat my lunch: a sandwich and an apple."
+ },
+ "e3.3 Q2": {
+  "vraag": "Hoe laat begint school?",
+  "zin": "School starts at half past eight."
+ },
+ "e3.3 Q3": {
+  "vraag": "Wat doet Noah graag?",
+  "zin": "After school I play football with my friends."
+ },
+ "e3.3 Q4": {
+  "vraag": "Om twelve o'clock is het…",
+  "zin": "At twelve o'clock I eat my lunch: a sandwich and an apple."
+ },
+ "e3.4 Q0": {
+  "vraag": "Waar is Tim?",
+  "zin": "Dear Grandma, We are in London!"
+ },
+ "e3.4 Q1": {
+  "vraag": "Hoe is het weer?",
+  "zin": "It is sunny and warm."
+ },
+ "e3.4 Q2": {
+  "vraag": "Aan wie schrijft Tim?",
+  "zin": "Dear Grandma, We are in London!"
+ },
+ "e3.4 Q3": {
+  "vraag": "Wat gaat Tim morgen zien?",
+  "zin": "Tomorrow we go to the zoo."
+ },
+ "e4.1 Q0": {
+  "vraag": "Waar gaat klas 6 naartoe?",
+  "zin": "On Friday, class 6 goes on a school trip to the zoo."
+ },
+ "e4.1 Q1": {
+  "vraag": "Hoe laat vertrekt de bus?",
+  "zin": "The bus leaves at nine o'clock."
+ },
+ "e4.1 Q3": {
+  "vraag": "Waarom moet je een jas meenemen?",
+  "zin": "Don't forget your coat: it can rain!"
+ },
+ "e4.2 Q0": {
+  "vraag": "Hoe oud is Jake?",
+  "zin": "He is eleven, like me."
+ },
+ "e4.2 Q1": {
+  "vraag": "Wat voor haar heeft Jake?",
+  "zin": "He has short black hair and brown eyes."
+ },
+ "e4.2 Q2": {
+  "vraag": "Waarom is Jake grappig?",
+  "zin": "He always tells jokes."
+ },
+ "e4.2 Q3": {
+  "vraag": "Waarom houdt Jake niet van zwemmen?",
+  "zin": "He thinks the water is too cold!"
+ },
+ "e4.3 Q0": {
+  "vraag": "Wat moet je doen voordat je gaat zwemmen?",
+  "zin": "Take a shower before you swim."
+ },
+ "e4.3 Q1": {
+  "vraag": "Waarom mag je niet rennen?",
+  "zin": "The floor is wet."
+ },
+ "e4.3 Q2": {
+  "vraag": "Wie moet met een volwassene zwemmen?",
+  "zin": "Children under eight must swim with an adult."
+ },
+ "e4.4 Q0": {
+  "vraag": "Tot hoe laat werkt mama?",
+  "zin": "I am at work until six."
+ },
+ "e4.4 Q1": {
+  "vraag": "Waar staat de pasta?",
+  "zin": "There is pasta in the fridge."
+ },
+ "e4.4 Q2": {
+  "vraag": "Wie komt er het eerst thuis van de ouders?",
+  "zin": "Dad is home at five."
+ },
+ "e5.1 Q0": {
+  "vraag": "Waar woont Olivia?",
+  "zin": "I live in Bristol, a city in the west of England."
+ },
+ "e5.1 Q1": {
+  "vraag": "Wat is Olivia's lievelingsvak?",
+  "zin": "At school my favourite subject is science, because we do lots of experiments."
+ },
+ "e5.1 Q2": {
+  "vraag": "Wat doet Olivia in haar vrije tijd?",
+  "zin": "In my free time I go horse riding."
+ },
+ "e5.1 Q3": {
+  "vraag": "Wat vindt Olivia waarschijnlijk van haar broer?",
+  "zin": "He is fourteen and he is always playing computer games!"
+ },
+ "e5.2 Q0": {
+  "vraag": "Waar leven koala's?",
+  "zin": "Koalas live in Australia."
+ },
+ "e5.2 Q1": {
+  "vraag": "Hoeveel uur per dag slaapt een koala soms?",
+  "zin": "A koala sleeps up to twenty hours a day!"
+ },
+ "e5.2 Q3": {
+  "vraag": "Wat zijn koala's NIET?",
+  "zin": "They look like small bears, but they are not bears at all."
+ },
+ "e5.3 Q0": {
+  "vraag": "Voor welke leeftijd is het kamp?",
+  "zin": "SUNNY HILLS SUMMER CAMP · for children aged 9 to 14"
+ },
+ "e5.3 Q1": {
+  "vraag": "Wat moet je zelf meenemen?",
+  "zin": "Dates: 21 to 28 July · Price: £250 (food included) · Bring: a sleeping bag, warm clothes and a torch."
+ },
+ "e5.3 Q2": {
+  "vraag": "Hoeveel moet je extra betalen voor eten?",
+  "zin": "Dates: 21 to 28 July · Price: £250 (food included) · Bring: a sleeping bag, warm clothes and a torch."
+ },
+ "e5.4 Q0": {
+  "vraag": "Wat doe je met de aardbeien?",
+  "zin": "Wash the strawberries and remove the green leaves."
+ },
+ "e5.4 Q1": {
+  "vraag": "Hoe lang moet je mixen?",
+  "zin": "Blend for one minute."
+ },
+ "e6.1 Q0": {
+  "vraag": "Hoeveel tijd per dag kijken de meeste Britse kinderen naar een scherm?",
+  "zin": "Most children in Britain spend more than three hours a day looking at a screen."
+ },
+ "e6.1 Q5": {
+  "vraag": "Wat zouden de dokters vinden van gamen tot vlak voor het slapen?",
+  "zin": "That is why they advise turning off all screens one hour before bedtime."
+ },
+ "e6.3 Q0": {
+  "vraag": "Wanneer is het museum dicht?",
+  "zin": "Opening hours: daily 10.00 – 18.00 (closed 24–26 December)."
+ },
+ "e6.3 Q1": {
+  "vraag": "Wat kost een gewone toegang?",
+  "zin": "Entry is free, but some special exhibitions cost £12."
+ },
+ "e6.3 Q2": {
+  "vraag": "Een gezin met een kind van 9 wil naar Wonderlab. Wat moeten ze doen?",
+  "zin": "Don't miss: the Space Zone, where you can see a real rocket, and Wonderlab, our interactive gallery for children aged 7 to 14 (tickets £10)."
+ },
+ "e6.3 Q4": {
+  "vraag": "Je wilt niet de hele dag met je jas lopen. Wat kun je doen?",
+  "zin": "Lockers available for bags and coats (£1)."
+ },
+ "e6.4 Q0": {
+  "vraag": "Waarom was de schrijver zenuwachtig op de eerste dag?",
+  "zin": "I was really nervous on my first day, because I didn't know anybody."
+ },
+ "e6.4 Q1": {
+  "vraag": "Waarom verdwaalde de schrijver drie keer?",
+  "zin": "The building is huge and I got lost three times!"
+ },
+ "e7.1 Q0": {
+  "vraag": "Wat viel Tom op in de tuin van zijn oma?",
+  "zin": "When Tom Harris was twelve, he noticed something strange: there were hardly any bees in his grandmother's garden."
+ },
+ "e7.1 Q2": {
+  "vraag": "Wat deed Tom met de zaadjes?",
+  "zin": "He collected seeds, put them in small paper bags and sold them at school for 50p each."
+ },
+ "e7.3 Q0": {
+  "vraag": "Hoeveel boeken mag je tegelijk lenen?",
+  "zin": "You can borrow up to six books at a time for three weeks."
+ },
+ "e7.3 Q1": {
+  "vraag": "Je brengt een boek vijf dagen te laat terug. Wat betaal je?",
+  "zin": "If you return a book late, you pay 20p per day."
+ },
+ "e7.3 Q2": {
+  "vraag": "Wat mag je meenemen in de bibliotheek?",
+  "zin": "Food is not allowed, but you may bring a bottle of water."
+ },
+ "e7.4 Q0": {
+  "vraag": "Wat zag Jade in Schotland?",
+  "zin": "It rained every single day, but we saw dolphins and ate the best fish and chips ever."
+ },
+ "e7.4 Q2": {
+  "vraag": "Wat vond Noor minder fijn aan Marokko?",
+  "zin": "The only problem: it was 42 degrees!"
+ },
+ "e7.4 Q4": {
+  "vraag": "Waarom noemt Jade haar vakantie [[weird, but amazing]]?",
+  "zin": "It rained every single day, but we saw dolphins and ate the best fish and chips ever."
+ },
+ "e8.1 Q0": {
+  "vraag": "Wanneer krijgen leerlingen hun telefoon terug?",
+  "zin": "Pupils have to hand in their phones in the morning and get them back after their last lesson."
+ },
+ "e8.1 Q3": {
+  "vraag": "Waarom willen sommige ouders dat kinderen hun telefoon houden?",
+  "zin": "Some parents want to be able to contact their children in case of an emergency."
+ },
+ "e8.3 Q0": {
+  "vraag": "Hoe oud moet je minstens zijn?",
+  "zin": "Are you over 14?"
+ },
+ "e8.3 Q1": {
+  "vraag": "Wat hoef je NIET te hebben?",
+  "zin": "No experience needed: we will train you."
+ },
+ "e8.3 Q4": {
+  "vraag": "Je bent 15 en wilt vrijwilliger worden. Wat moet je nu doen?",
+  "zin": "Fill in the form on our website before 1 March."
+ },
+ "e8.4 Q1": {
+  "vraag": "Waarom spinnen kittens?",
+  "zin": "Kittens purr to tell their mother that they are OK."
+ },
+ "e8.4 Q3": {
+  "vraag": "Waarom noemt de schrijver aan het eind het gezegde over negen levens?",
+  "zin": "Some researchers even think that purring helps cats to heal."
+ },
+ "e3.5 Q0": {
+  "vraag": "Wat doen de leeuwen?",
+  "zin": "The lions are sleeping in the sun."
+ },
+ "e3.5 Q1": {
+  "vraag": "Wat heeft een aap?",
+  "zin": "One monkey has a banana."
+ },
+ "e3.5 Q2": {
+  "vraag": "Wat is Sams lievelingsdier?",
+  "zin": "Sam's favourite animal is the elephant."
+ },
+ "e3.5 Q3": {
+  "vraag": "Met wie is Sam in de dierentuin?",
+  "zin": "Today Sam and his dad are at the zoo."
+ },
+ "e3.5 Q4": {
+  "vraag": "Wat vindt Sam van de apen?",
+  "zin": "The monkeys are funny!"
+ },
+ "e3.6 Q0": {
+  "vraag": "Hoeveel zussen heeft Lily?",
+  "zin": "I have one brother and two sisters."
+ },
+ "e3.6 Q1": {
+  "vraag": "Wat vindt Lily's broer leuk?",
+  "zin": "My brother is ten and he likes football."
+ },
+ "e3.6 Q2": {
+  "vraag": "Welke kleur heeft Max?",
+  "zin": "His name is Max and he is brown."
+ },
+ "e3.6 Q3": {
+  "vraag": "Wat zijn [[twins]]?",
+  "zin": "They are twins!"
+ },
+ "e4.6 Q0": {
+  "vraag": "Waarom konden Finn en Zoe niet buiten spelen?",
+  "zin": "On Saturday it was raining all day, so Finn and his sister Zoe could not play outside."
+ },
+ "e4.6 Q1": {
+  "vraag": "Wat gebruikten ze voor de hut?",
+  "zin": "They used chairs, blankets and lots of cushions."
+ },
+ "e4.6 Q2": {
+  "vraag": "Wie zat er ook in de hut?",
+  "zin": "Their hut was big enough for two children and the cat."
+ },
+ "e4.7 Q0": {
+  "vraag": "Sinds wanneer is Smokey weg?",
+  "zin": "Our cat Smokey has been missing since Monday."
+ },
+ "e4.7 Q1": {
+  "vraag": "Hoe ziet Smokey eruit?",
+  "zin": "He is grey with white paws and he has a red collar."
+ },
+ "e4.7 Q2": {
+  "vraag": "Waar kun je het best zoeken naar Smokey?",
+  "zin": "He likes fish and he often sleeps in sheds and garages."
+ },
+ "e5.7 Q0": {
+  "vraag": "Wat doet een egel als hij bang is?",
+  "zin": "When they are scared, they roll into a ball."
+ },
+ "e5.7 Q1": {
+  "vraag": "Wat mag je een egel NIET geven?",
+  "zin": "Never give them milk, because it makes them ill."
+ },
+ "e5.7 Q2": {
+  "vraag": "Waarom zijn tuinmannen blij met egels?",
+  "zin": "They eat insects, worms and snails, so gardeners like them a lot."
+ },
+ "e5.8 Q0": {
+  "vraag": "Hoe laat vertrekken de kinderen?",
+  "zin": "We will leave school at 8.30 and come back at about 4 o'clock."
+ },
+ "e5.8 Q1": {
+  "vraag": "Wat moeten de kinderen meenemen?",
+  "zin": "Children need a packed lunch, a drink and a coat."
+ },
+ "e5.8 Q2": {
+  "vraag": "Voor wie is deze brief bedoeld?",
+  "zin": "Dear parents,"
+ },
+ "e5.8 Q3": {
+  "vraag": "Wanneer moet het uitje betaald zijn?",
+  "zin": "Please pay before 7 March."
+ },
+ "e6.6 Q0": {
+  "vraag": "Wat deden veel families toen het water kwam?",
+  "zin": "Many families climbed onto their roofs and waited in the cold for help."
+ },
+ "e6.6 Q1": {
+  "vraag": "Wie kwamen de mensen redden?",
+  "zin": "Fishermen, soldiers and volunteers came with boats to rescue them."
+ },
+ "e6.7 Q0": {
+  "vraag": "Welk voordeel van huiswerk noemt meneer Evans?",
+  "zin": "\"It also teaches you to plan your time."
+ },
+ "e6.7 Q1": {
+  "vraag": "Waarom is Ruby tegen huiswerk?",
+  "zin": "\"After school I want to play outside and see my friends."
+ },
+ "e7.6 Q0": {
+  "vraag": "Waarom koos de school voor een vierdaagse schoolweek?",
+  "zin": "The head teacher, Mrs Collins, says the change was necessary because the school could not find enough teachers."
+ },
+ "e7.6 Q1": {
+  "vraag": "Wat ruilen de leerlingen in voor hun vrije vrijdag?",
+  "zin": "Since September, pupils have had lessons from Monday to Thursday only, with slightly longer school days."
+ },
+ "e7.7 Q0": {
+  "vraag": "Wat is de opdracht van de speler in Starfall?",
+  "zin": "You are a young pilot who has to save a planet from a mysterious storm."
+ },
+ "e7.7 Q1": {
+  "vraag": "Welk nadeel noemt de schrijver?",
+  "zin": "The story is quite short – I finished it in about eight hours – and the controls are difficult at the beginning."
+ },
+ "e8.6 Q0": {
+  "vraag": "Hoeveel mensen op de wereld zijn volgens het onderzoek uit 2016 in 2050 misschien bijziend?",
+  "zin": "One large study from 2016 predicted that by 2050 about half of the world's population could be short-sighted."
+ },
+ "e8.7 Q0": {
+  "vraag": "Waarom gaat het jongerencentrum dicht?",
+  "zin": "The roof has been leaking since the big storm in May, and it is finally being fixed."
+ },
+ "e8.7 Q1": {
+  "vraag": "Wanneer is het voetbaltoernooi nu?",
+  "zin": "The football tournament has moved to Saturday 12 July because the hall is not available on the 5th."
+ },
+ "e8.7 Q2": {
+  "vraag": "Hoe laat eindigen de avondactiviteiten normaal?",
+  "zin": "Please note that the hall closes at 9 p.m., so evening sessions will finish an hour earlier than usual."
+ },
+ "e3.8 Q0": {
+  "vraag": "Welke dag is het?",
+  "zin": "It is Sunday."
+ },
+ "e3.8 Q1": {
+  "vraag": "Wat wil Max eerst doen?",
+  "zin": "Max wants to play football in the park, but he can't."
+ },
+ "e3.8 Q2": {
+  "vraag": "Waarom is Max eerst verdrietig?",
+  "zin": "Max wants to play football in the park, but he can't."
+ },
+ "e3.9 Q0": {
+  "vraag": "Wat doen de leeuwen?",
+  "zin": "They are sleeping in the sun."
+ },
+ "e3.9 Q1": {
+  "vraag": "Waar eet de klas de lunch?",
+  "zin": "At twelve o'clock we eat our lunch next to the penguins."
+ },
+ "e3.9 Q2": {
+  "vraag": "Waarom lacht Sam?",
+  "zin": "They jump and play."
+ },
+ "e3.9 Q3": {
+  "vraag": "Hoe is het weer in de dierentuin?",
+  "zin": "They are sleeping in the sun."
+ },
+ "e4.8 Q0": {
+  "vraag": "Welke kleur heeft de halsband van Ginger?",
+  "zin": "She has a blue collar."
+ },
+ "e4.9 Q0": {
+  "vraag": "Hoeveel koeien heeft opa?",
+  "zin": "He has a farm with forty cows, ten pigs and lots of chickens."
+ },
+ "e4.9 Q2": {
+  "vraag": "Wanneer is de schrijver bij opa?",
+  "zin": "Every summer I stay with my grandpa for a week."
+ },
+ "e4.10 Q0": {
+  "vraag": "Wat eten mensen op Pancake Day?",
+  "zin": "On this day people eat pancakes."
+ },
+ "e4.11 Q0": {
+  "vraag": "Welke kleur heeft de nieuwe fiets?",
+  "zin": "It is green and it has a bell and a light."
+ },
+ "e4.11 Q1": {
+  "vraag": "Waarom kreeg de schrijver een nieuwe fiets?",
+  "zin": "My old bike was too small."
+ },
+ "e5.9 Q0": {
+  "vraag": "Wanneer werkt de klas in de tuin?",
+  "zin": "Every Friday afternoon, our class works in it for one hour."
+ },
+ "e5.9 Q1": {
+  "vraag": "Hoe groot worden de zonnebloemen?",
+  "zin": "The sunflowers are the best part, because they grow taller than our teacher!"
+ },
+ "e5.9 Q2": {
+  "vraag": "Wat vonden de kinderen van de bonen in de soep?",
+  "zin": "It was delicious, but nobody wanted to eat the beans!"
+ },
+ "e5.10 Q0": {
+  "vraag": "Hoe lang is de Junior Park Run?",
+  "zin": "It is a two-kilometre run in Greenfield Park for children from 6 to 12 years old."
+ },
+ "e5.10 Q1": {
+  "vraag": "Mag een kind van 13 meedoen?",
+  "zin": "It is a two-kilometre run in Greenfield Park for children from 6 to 12 years old."
+ },
+ "e5.10 Q2": {
+  "vraag": "Wat krijgt een kind dat vijf keer heeft meegedaan?",
+  "zin": "Every runner gets a time, and after five runs you get a blue T-shirt."
+ },
+ "e5.11 Q0": {
+  "vraag": "Waarom hebben pinguïns een dikke laag vet?",
+  "zin": "It is very cold there, so penguins have a thick layer of fat and lots of small feathers."
+ },
+ "e5.11 Q1": {
+  "vraag": "Wat is krill?",
+  "zin": "Krill are very small animals that look like tiny shrimps."
+ },
+ "e6.9 Q0": {
+  "vraag": "Hoeveel stukken plastic vonden de leerlingen op de laatste dag?",
+  "zin": "On the last day, there were only 35."
+ },
+ "e6.9 Q1": {
+  "vraag": "Hoe ging de eerste dag?",
+  "zin": "On Monday, half of the class had a sandwich in a plastic bag."
+ },
+ "e6.10 Q0": {
+  "vraag": "Hoe vaak moet je een goudvis voeren?",
+  "zin": "Feed your fish once or twice a day, but only a little."
+ },
+ "e6.10 Q1": {
+  "vraag": "Waarom is een kleine ronde kom geen goed idee?",
+  "zin": "A goldfish grows bigger than you think, and it needs space to swim."
+ },
+ "e6.10 Q2": {
+  "vraag": "Wat betekent [[a quarter of the water]]?",
+  "zin": "Every week, change about a quarter of the water."
+ },
+ "e6.11 Q0": {
+  "vraag": "Wat had de eerste fiets niet?",
+  "zin": "It had two wheels, a seat and handlebars, but no pedals."
+ },
+ "e6.11 Q1": {
+  "vraag": "Waarom heette de eerste fiets [[the running machine]]?",
+  "zin": "To move forward, the rider pushed his feet against the ground, a bit like a child on a balance bike."
+ },
+ "e6.11 Q2": {
+  "vraag": "Wat was het probleem van fietsen met een heel groot voorwiel?",
+  "zin": "These bikes were fast, but riders often fell off."
+ },
+ "e6.12 Q0": {
+  "vraag": "Wat is het probleem van Lucy?",
+  "zin": "Now Zoe always sits with Mia at lunch, and I feel left out."
+ },
+ "e6.12 Q1": {
+  "vraag": "Hoe voelt Lucy zich?",
+  "zin": "Now Zoe always sits with Mia at lunch, and I feel left out."
+ },
+ "e7.9 Q0": {
+  "vraag": "Wat doen sommige Engelse scholen?",
+  "zin": "But some schools in England have decided to switch their bells off."
+ },
+ "e7.9 Q1": {
+  "vraag": "Wat bedoelen de voorstanders met [[calmer]]?",
+  "zin": "Pupils no longer rush out of the classroom the moment they hear the sound, and teachers can finish what they are saying."
+ },
+ "e7.10 Q0": {
+  "vraag": "Waar staat de doos met gevonden voorwerpen?",
+  "zin": "Please check the box, which is next to the school office, before Friday 14 March."
+ },
+ "e7.10 Q1": {
+  "vraag": "Wat gebeurt er met een trui die na 14 maart nog in de doos ligt?",
+  "zin": "Everything that is not collected by then will be given to a charity shop."
+ },
+ "e7.11 Q0": {
+  "vraag": "In welke maanden zie je het noorderlicht het best?",
+  "zin": "The best places to see them are Norway, Sweden, Finland and Iceland, between September and March."
+ },
+ "e7.11 Q1": {
+  "vraag": "Waarom kun je het noorderlicht in een stad slecht zien?",
+  "zin": "You need a dark, clear sky, far away from city lights."
+ },
+ "e7.12 Q0": {
+  "vraag": "Hoe lang moest de familie op het eten wachten?",
+  "zin": "We waited forty minutes for our food, and the waiter forgot our drinks twice."
+ },
+ "e7.12 Q1": {
+  "vraag": "Waarom is het bijzonder dat het broertje een pizza met paprika probeerde?",
+  "zin": "My little brother, who normally only eats plain cheese pizza, even tried one with peppers."
+ },
+ "e7.12 Q2": {
+  "vraag": "Wat vindt de schrijver van het excuus dat het druk was?",
+  "zin": "The restaurant was very busy, but that is not really an excuse."
+ },
+ "e8.9 Q0": {
+  "vraag": "Hoeveel uur slaap hebben tieners volgens experts nodig?",
+  "zin": "A teenager who falls asleep at eleven and gets up at seven only sleeps eight hours, while experts say teenagers need between eight and ten hours."
+ },
+ "e8.9 Q1": {
+  "vraag": "Wat vinden de wetenschappers van het idee dat tieners lui zijn?",
+  "zin": "Scientists, however, have a different explanation."
+ },
+ "e8.9 Q2": {
+  "vraag": "Wat is melatonine?",
+  "zin": "In the evening, the brain produces a substance called melatonin, which makes us feel sleepy."
+ },
+ "e8.10 Q2": {
+  "vraag": "Hoe staat de schrijver tegenover tweedehandswinkels?",
+  "zin": "Or even better: try a second-hand shop."
+ },
+ "e8.11 Q0": {
+  "vraag": "Hoe lang doet een leerling dezelfde sport?",
+  "zin": "They will stay with the same sport for six weeks, and then choose again."
+ },
+ "e8.11 Q2": {
+  "vraag": "Waarom lopen de klimmers samen met een leraar?",
+  "zin": "Please note that climbing takes place at the climbing centre on Mill Road."
+ },
+ "e8.12 Q0": {
+  "vraag": "Wat kregen de winnaars in de oudheid?",
+  "zin": "Instead, they got a crown made of olive leaves."
+ },
+ "e8.12 Q1": {
+  "vraag": "Hoe vaak werden de oude Olympische Spelen gehouden?",
+  "zin": "For centuries they were held every four years, in honour of the god Zeus."
+ },
+ "e8.12 Q2": {
+  "vraag": "Wat betekent [[they were treated like heroes]]?",
+  "zin": "Back home, however, they were treated like heroes."
+ }
+}

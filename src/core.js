@@ -46,7 +46,7 @@ const NIVEAUS = [
 const SUBDOMEINEN = {
   K:[{id:'woorden',naam:'Woorden verstaan'},{id:'opdrachten',naam:'Opdrachten en vragen'},{id:'verhaal',naam:'Verhalen en dialogen'},{id:'informatie',naam:'Informatie zoeken'},{id:'bedoeling',naam:'Bedoeling en toon'}],
   L:[{id:'woordlezen',naam:'Woorden en zinnen lezen'},{id:'letterlijk',naam:'Wat staat er?'},{id:'afleiden',naam:'Tussen de regels'},{id:'hoofdzaak',naam:'Hoofdgedachte en opbouw'},{id:'verbanden',naam:'Signaalwoorden en verwijzingen'},{id:'kritisch',naam:'Doel, mening en argumenten'},{id:'fictie',naam:'Fictie en literatuur'}],
-  W:[{id:'betekenis',naam:'Woordbetekenis'},{id:'vertalen',naam:'Zelf het Engelse woord'},{id:'context',naam:'Woord in de zin'},{id:'relaties',naam:'Synoniemen en tegenstellingen'},{id:'collocaties',naam:'Vaste combinaties en idioom'},{id:'valkuilen',naam:'Valse vrienden'}],
+  W:[{id:'betekenis',naam:'Woordbetekenis'},{id:'vertalen',naam:'Zelf het Engelse woord'},{id:'context',naam:'Woord in de zin'},{id:'relaties',naam:'Synoniemen en tegenstellingen'},{id:'collocaties',naam:'Vaste combinaties en idioom'},{id:'valkuilen',naam:'Lijkende woorden en valse vrienden'}],
   G:[{id:'werkwoorden',naam:'Werkwoordstijden'},{id:'zinsbouw',naam:'Zinsbouw en vragen'},{id:'woordsoorten',naam:'Lidwoorden, meervoud en voornaamwoorden'},{id:'vergelijken',naam:'Bijvoeglijk naamwoord en bijwoord'},{id:'spelling',naam:'Spelling'},{id:'schrijven',naam:'Schrijven'}],
   M:[{id:'nazeggen',naam:'Uitspraak en nazeggen'},{id:'reageren',naam:'Reageren in een gesprek'},{id:'situaties',naam:'Gesprekken in situaties'},{id:'presenteren',naam:'Spreken en presenteren'},{id:'cultuur',naam:'Taal en cultuur'}]
 };

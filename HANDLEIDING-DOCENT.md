@@ -46,6 +46,10 @@ met een open vorm geldt pas als beheerst na een goed zelf getypt of gezegd antwo
   kaartjes printen. Een code is maar één keer te zien; kwijt? Maak een nieuwe (de oude werkt dan niet meer, de voortgang blijft).
 - **Leerkrachten** worden door de schoolbeheerder uitgenodigd met hun e-mailadres en de klassen die ze mogen zien.
 
+## Kerndoelen
+
+Elk leerdoel heeft een kerndoelcode uit de conceptkerndoelen moderne vreemde talen (SLO, november 2025). Op de basisschool (niveau 1-6) zijn dat EN-PO-33A tot en met 34B, in de onderbouw (niveau 7-8) EN-VO-34A tot en met 36C. Kerndoelen gelden niet in de bovenbouw. Op niveau 9-12 staat daarom het dichtstbijzijnde onderbouwdoel. De codes staan bij het kiezen van een leerdoel voor een opdracht en in de itemanalyse (CSV). Het hele overzicht staat in `kerndoelen/koppeling.json`. Let op: de kerndoelen zijn nog een concept en worden naar verwachting vanaf 1 augustus 2027 wettelijk.
+
 ## Docentenscherm
 Klik op **Docent** en log in met uw e-mailadres: u krijgt een code per e-mail, een wachtwoord is niet nodig. U ziet alleen uw eigen klassen. U ziet per klas niveau en domeinscores (Luisteren, Woordenschat, Lezen, Grammatica en
 schrijven, Spreken), de hardnekkigste fouten, denkfouten per categorie (bijv. "-s vergeten bij he/she/it", "valse vriend",
