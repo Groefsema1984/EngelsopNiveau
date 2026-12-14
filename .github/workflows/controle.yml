@@ -35,6 +35,10 @@ jobs:
         run: node tools/kerndoelen.js
       - name: Verbodencheck (nooit hangen)
         run: node tools/verbodencheck.js
+      - name: Leesnorm per zin (groep 3-8)
+        run: node tools/leesnorm.js
+      - name: Verklappers bij meerkeuze
+        run: node tools/verklapcheck.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Beveiliging (server)

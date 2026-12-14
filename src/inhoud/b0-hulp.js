@@ -45,6 +45,7 @@ function T(def,regels){
     goedUitleg:v=>v.uitleg
   },def,{pool}));
 }
+const kleinBegin=(d,alle=[])=>{ if(/^I(\b|')/.test(d)) return d; const k=d.charAt(0).toLowerCase()+d.slice(1); return k!==d&&alle.includes(k)?d:k };   // 'They … they': dan blijft de hoofdletter
 // ---------- zinsdelen: zinnen met haakjes, bv. '[o:Mijn broer] [pv:speelt] [bb:elke dag] [lv:voetbal].' ----------
 const ROLNAAM={o:'het onderwerp',pv:'de persoonsvorm',lv:'het lijdend voorwerp',mv:'het meewerkend voorwerp',bb:'de bijwoordelijke bepaling',wg:'het werkwoordelijk gezegde',ng:'het naamwoordelijk gezegde',vv:'het voorzetselvoorwerp',bz:'de bijzin'};
 function zinParse(z){
@@ -93,7 +94,7 @@ function SB(def,regels){
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     vraag:v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="nr">${i+1}</span>${esc(z)}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`,
-    opties:v=>v.zinnen.map((z,i)=>[`Zin ${i+1}`,i===v.fout,i===v.fout?'':'Deze zin is goed. Tip voor de foute zin: '+v.uitleg,v.tag||def.tag||'']),
+    opties:v=>v.zinnen.map((z,i)=>[`Zin ${i+1}`,i===v.fout,i===v.fout?'':'Deze zin is goed. Tip: '+v.uitleg,v.tag||def.tag||'']),
     sab:v=>({intro:v.intro,stappen:v.zinnen.map(esc),fout:v.fout,juist:v.juist,alt:sabAlt(v),vrij:!!def.vrij,fw:v.fw,vraag:def.vrij?`Herschrijf "${v.fw}" zodat het goed is.`:`Hoe moet "${v.fw}" wel?`,uitleg:v.uitleg,goed:v.goed,tag:v.tag||def.tag||''}),
     goedUitleg:v=>`Het moet zijn: <b>${esc(v.juist)}</b>. ${v.uitleg}`
   },def,{pool}));
@@ -103,8 +104,9 @@ function VG(def,regels){
   const pool=regels.map(x=>{ const [vraag,delen,ook]=x.split('|').map(y=>(y||'').trim()); return {vraag,delen:delen.split('#').map(y=>y.trim()),ook:ook?ook.replace(/^ook=/,'').split(';').map(o=>o.split(',').map(Number)):[]} });
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
-    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
-    opties:v=>v.delen.slice(0,4).map((d,i)=>[esc(d),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat het begin vormt: het noemt het onderwerp of het eerste wat er gebeurt.','verband']),
+    // kleine letter vooraan (behalve I): anders verklapt de hoofdletter welk deel eerst komt (kwaliteitsronde 14-12)
+    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(kleinBegin(d,v.delen))}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
+    opties:v=>v.delen.slice(0,4).map((d,i)=>[esc(kleinBegin(d,v.delen)),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat vooraan hoort. Dat noemt het onderwerp of wat er eerst gebeurt.','verband']),
     volg:v=>({vraag:v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }

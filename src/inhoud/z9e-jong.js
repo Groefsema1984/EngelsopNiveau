@@ -54,7 +54,7 @@
         ld.tik=v=>{ const r=RNG([...kaal(v&&v.goed)].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)); let k;
           do{ k=r.shuffle(zn).slice(0,6) }while(!(k.some(z=>z.an)&&k.some(z=>!z.an)));
           return {vraag:'Voor welke woorden zet je <b>an</b>? Tik ze allemaal aan.',woorden:k.map(z=>z.w),goed:k.map((z,i)=>z.an?i:-1).filter(i=>i>=0),en:true,
-            uitleg:'Begint een woord met een klinkerklank (a, e, i, o, u), dan zet je er an voor: an apple, an egg. Bij de andere woorden zet je a: a banana, a house.',tag:''} };
+            uitleg:'Begint een woord met een klinkerklank (a, e, i, o, u)? Dan zet je er an voor: an apple, an egg. Bij de andere woorden zet je a: a banana, a house.',tag:''} };
         n++ }
       continue }
     // meervoud: koppel enkelvoud en meervoud

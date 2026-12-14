@@ -53,7 +53,7 @@ tikEN(4,'Tik de foute vorm aan: present simple en can','Bij [[he, she, it]] krij
   'My brother *watch* TV every day.|My brother = he, dus -es (na ch): [[My brother watches TV every day.]]|s3',
   'There *are* a cat in the garden.|Eén kat: [[There is a cat in the garden.]]|vorm',
   'They *plays* football after school.|Bij [[they]] geen -s: [[They play football after school.]]|s3']);
-bouwEN(4,'Bouw de zin','Een Engelse zin: eerst wie het doet, dan het werkwoord, dan de rest: [[She + can swim + very well]]. Een vraag begint met [[Do]], [[Can]] of een vraagwoord: [[Do you like pizza?]]',[
+bouwEN(4,'Bouw de zin','Een Engelse zin: eerst wie het doet. Dan het werkwoord, dan de rest: [[She + can swim + very well]]. Een vraag begint met [[Do]], [[Can]] of een vraagwoord: [[Do you like pizza?]]',[
   'Do # you # like # pizza?',
   'She # can swim # very well',
   'My dad # works # in # a hospital',
