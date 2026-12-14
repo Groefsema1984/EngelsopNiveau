@@ -148,6 +148,8 @@ IETS_KLEINS | closes | The shop closes in ___ minutes.
 IETS_KLEINS | closes | The shop closes in fifteen ___.
 IETS_KLEINS | corrects | She mainly corrects machine translations now.
 IETS_KLEINS | indoors | Because children spend more hours indoors, … their eyes rarely focus on things far away. Welk verband staat hier?
+IETS_KLEINS | uniforms | Admittedly, school uniforms
+IETS_KLEINS | uniforms | Although school uniforms
 IETS_KLEINS | uniforms | Je vriend zegt: I think school uniforms are a great idea. Je bent het niet met hem eens en geeft een reden.
 INTERJECTIONS_PUNCTUATION | Oh | Oh dear. OK, you can hand it in next Friday instead.
 INTERJECTIONS_PUNCTUATION | Oh | Oh no! I've lost my ___ again!
@@ -407,6 +409,7 @@ PRP_PAST_PART | ever ridden | ___ you ever ridden a horse?
 PRP_THE | We a | We a… at ten o'clock.
 PRP_VB | she en | Bij he, she en it komt er in de tegenwoordige tijd een -s achter het werkwoord: she likes, he has, it goes.
 PRP_VB | we en | Bij you, we en they gebruik je were: they were, we were.
+PRP_VB | you energy | you energy for
 QUESTION_MARK | . | Have you ever been, niet were.
 SEND_AN_EMAIL | Send an email to | 5Interested? Send an email to jobs@seaviewpark.example with a short message about yourself. Tell us which job you want and when you can start. Please do not pho
 SEND_AN_EMAIL | Send an email to | Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.,We have jo

@@ -153,7 +153,7 @@ WT_THEMAS.push(
  "strongly|sterk|I ~ believe that everybody should learn to swim.","atmosphere|sfeer, dampkring|The café has a cosy ~.","belief|overtuiging, geloof|It is a common ~ that cats hate water.",
  "carefully|voorzichtig, zorgvuldig|Read the question ~.","contrast|contrast, tegenstelling|In ~ to his sister, he is very quiet.","founder|oprichter|The ~ of the company is only 25.",
  "loose|los|One of my teeth is ~.","moral|moreel, moraal|The ~ of the story is: be kind.","package|pakket|A ~ arrived for you this morning.",
- "qualify|zich plaatsen, in aanmerking komen|Our team hopes to ~ for the final.","silence|stilte|There was a long ~ after the question.","supporter|aanhanger, supporter|Ajax ~s sang all through the match.",
+ "qualify|zich plaatsen, in aanmerking komen|Our team hopes to ~ for the final.","silence|stilte|There was a long ~ after the question.","supporter|supporter, voorstander|Ajax ~s sang all through the match.",
  "violent|gewelddadig|The film is too ~ for children.","formal|formeel|Use ~ language in a letter of application.","innocent|onschuldig|The court decided that he was ~."]},
 {id:"b1-vaak-18",niv:10,band:"B1",naam:"B1: veelgebruikte woorden 18",w:[
  "inform|informeren, op de hoogte brengen|Please ~ us if you are ill.","mystery|mysterie, raadsel|How the cat got on the roof is a ~.","palace|paleis|The king lives in a ~.",
