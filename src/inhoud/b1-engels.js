@@ -56,7 +56,7 @@ function woordenEN(niv,thema,naam,regels){
   const plaatje=e=>`<span class="plaatje" aria-hidden="true">${e.pic||''}</span> ${esc(e.bet)}`;
   if(niv<=2){
     L({id:id+'.horen',niv,dom:'W',sub:'betekenis',naam:`${naam}: luister en kies`,
-      uitleg:'Luister goed naar het Engelse woord. Druk nog een keer op 🔊 als je het niet zeker weet. Kies dan het plaatje dat erbij hoort.',
+      uitleg:'Luister goed naar het Engelse woord. Niet zeker? Druk dan nog een keer op de luisterknop 🔊. Kies dan het plaatje dat erbij hoort.',
       gen:r=>{ const e=r.pick(lijst); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet)).slice(0,3)} },
       dictee:v=>v.e.w,
       vraag:()=>'🎧 Luister. Welk plaatje hoort bij het Engelse woord?',
@@ -64,11 +64,11 @@ function woordenEN(niv,thema,naam,regels){
       goedUitleg:v=>`Goed: ${esc(v.e.bet)} ${v.e.pic||''}`, lijst});
     const metZin=lijst.filter(x=>x.zin);
     if(metZin.length>=4) L({id:id+'.zin',niv,dom:'W',sub:'context',naam:`${naam}: in een zinnetje`,
-      uitleg:'Je hoort een kort Engels zinnetje. Luister naar het woord dat je kent en kies het plaatje.',
+      uitleg:'Je hoort een kort Engels zinnetje. Luister naar het woord dat je kent. Kies dan het plaatje.',
       gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet)).slice(0,3)} },
       dictee:v=>v.e.zin.replace('~',v.e.w),
       vraag:()=>'🎧 Luister naar het zinnetje. Welk plaatje hoort erbij?',
-      opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. In het zinnetje ging het over: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
+      opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het zinnetje ging over: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
       goedUitleg:v=>`Goed: ${esc(v.e.bet)} ${v.e.pic||''}`});
     return lijst;
   }
@@ -77,11 +77,14 @@ function woordenEN(niv,thema,naam,regels){
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'bet')} },
     vraag:v=>`Wat betekent ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     dictee:v=>niv<=4?v.e.w:'',
-    opties:v=>[[`${v.e.pic&&niv<=5?v.e.pic+' ':''}${esc(v.e.bet)}`,true]].concat(v.f.map(b=>[esc(b),false,`Dat is een ander woord. ${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}.`,'woord'])),
+    // plaatje alleen als alle keuzes er een hebben: anders verklapt het plaatje het goede antwoord (kwaliteitsronde 14-12)
+    opties:v=>{ const pic=b=>{ const x=lijst.find(y=>y.bet===b); return x&&x.pic||'' }; const met=niv<=5&&[v.e.bet].concat(v.f).every(b=>pic(b));
+      const t=b=>`${met?pic(b)+' ':''}${esc(b)}`;
+      return [[t(v.e.bet),true]].concat(v.f.map(b=>[t(b),false,`Dat is een ander woord. ${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}.`,'woord'])) },
     koppel:(v,r)=>({vraag:'Koppel elk Engels woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[E(esc(x.w)),esc(x.bet)])}),
     goedUitleg:v=>v.e.zin?E(esc(v.e.zin.replace('~',v.e.w))):''});
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
-    uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort: leer het woordbeeld.',
+    uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
     gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
@@ -100,8 +103,9 @@ function woordenEN(niv,thema,naam,regels){
     goedUitleg:v=>`${E(esc(v.e.w))} = ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(niv>=5&&rel.length>=4) L({id:id+'.relaties',niv,dom:'W',sub:'relaties',naam:`${naam}: hetzelfde of het tegenovergestelde`,flits:true,
-    uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin: klopt de zin nog, of zegt hij nu het omgekeerde?',
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!(soort==='syn'&&synVan(e.syn).has(x))); return {e,soort,f:r.shuffle([...new Set(pool)]).slice(0,3)} },
+    uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin. Klopt de zin nog, of zegt hij nu het omgekeerde?',
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!(soort==='syn'&&synVan(e.syn).has(x))); const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
+      return {e,soort,f:sch.filter(x=>x.length>=g.length*.8).concat(sch.filter(x=>x.length<g.length*.8)).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     opties:v=>[[E(esc(v.e[v.soort])),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}. ${E(esc(x))} past daar niet bij.`,'woord'])),
     goedUitleg:v=>`${E(esc(v.e.w))} (${esc(v.e.bet)}) ${v.soort==='syn'?'≈':'↔'} ${E(esc(v.e[v.soort]))}`});
@@ -112,7 +116,7 @@ function woordenEN(niv,thema,naam,regels){
 // Fragmenten worden voorgelezen met de Britse stem; de tekst staat niet in beeld (pas na het antwoord, onder "Lees wat je hoorde").
 // fragment: {titel, soort, tekst (Engels), vragen:['vraag|goed|fout§feedback|…'], sub (optioneel)}
 const LUISTERUITLEG_EN={
-  laag:'Luister naar het hele stukje. Je hoeft niet elk woord te verstaan: let op de woorden die je kent. Druk op "Luister nog een keer" als je het niet zeker weet.',
+  laag:'Luister naar het hele stukje. Je hoeft niet elk woord te verstaan. Let op de woorden die je kent. Niet zeker? Druk dan op "Luister nog een keer".',
   midden:'Lees eerst de vraag. Luister dan gericht naar dat stukje. Let op woorden als but, because en so: die vertellen hoe het verhaal loopt.',
   hoog:'Lees eerst de vragen. Luister naar de opbouw: wat is de hoofdzaak, welke argumenten hoor je, en wat is de toon (serieus, grappig, kritisch)? Bij twijfel: luister nog een keer naar het begin en het eind.'
 };
@@ -146,7 +150,7 @@ function luisterZinnen(niv,sub,naam,regels,extra={}){
 function nazeggen(niv,thema,naam,regels){
   const lijst=regels.map(x=>{ const [en,nl,ook]=x.split('|').map(y=>(y||'').trim()); return {en,nl,ook:ook?ook.split(';').map(y=>y.trim()):[]} });
   return L({id:`M${niv}.${thema}`,niv,dom:'M',sub:'nazeggen',naam,
-    uitleg:'Luister goed naar de Engelse stem. Zeg het daarna hardop na, rustig en duidelijk. Let op klanken die het Nederlands niet heeft, zoals de th in [[thank you]] en de w in [[water]].',
+    uitleg:'Luister goed naar de Engelse stem. Zeg het daarna hardop na, rustig en duidelijk. Let op Engelse klanken. Bijvoorbeeld de th in [[thank you]]. En de w in [[water]].',
     gen:r=>{ const e=r.pick(lijst); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.nl!==e.nl)).slice(0,3)} },
     dictee:v=>v.e.en,
     zeg:v=>({opdracht:'🎧 Luister en zeg het na in het Engels.',toon:niv>=3?v.e.en:'',nl:`Het betekent: ${esc(v.e.nl)}`,horen:v.e.en,doel:v.e.en,ook:v.e.ook}),
@@ -204,12 +208,12 @@ function V3E(def,regels){
 const LEESNAAM_EN={woordlezen:'Woorden en zinnen lezen',letterlijk:'Wat staat er in de tekst?',afleiden:'Tussen de regels lezen',hoofdzaak:'Onderwerp, hoofdgedachte en opbouw',verbanden:'Signaalwoorden en verwijswoorden',kritisch:'Doel, mening en argumenten',fictie:'Verhalen, gedichten en literatuur'};
 const LEESUITLEG_EN={
   woordlezen:'Lees het woord of zinnetje rustig. Kijk naar het plaatje en naar woorden die je al kent.',
-  letterlijk:'Lees eerst de vraag. Zoek in de tekst het stukje waar het over gaat (kijk naar namen, getallen en woorden uit de vraag). Je hoeft niet elk woord te kennen.',
-  afleiden:'Het antwoord staat er niet letterlijk. Zoek aanwijzingen in de tekst en kies het antwoord dat je met de tekst kunt bewijzen.',
-  hoofdzaak:'Kijk naar de titel, de eerste en de laatste alinea en de eerste zin van elke alinea. Het onderwerp is waar de hele tekst over gaat; een antwoord dat maar bij één alinea past, is een detail.',
+  letterlijk:'Lees eerst de vraag. Zoek in de tekst het stukje waar het over gaat. Kijk naar namen, getallen en woorden uit de vraag. Je hoeft niet elk woord te kennen.',
+  afleiden:'Het antwoord staat er niet letterlijk. Zoek aanwijzingen in de tekst. Kies het antwoord dat je met de tekst kunt bewijzen.',
+  hoofdzaak:'Kijk naar de titel en naar de eerste en laatste alinea. Lees ook de eerste zin van elke alinea. Het onderwerp is waar de hele tekst over gaat. Past een antwoord maar bij één alinea? Dan is het een detail.',
   verbanden:'Signaalwoorden laten het verband zien: [[but, however, although]] (tegenstelling), [[because, since]] (reden), [[so, therefore, as a result]] (gevolg), [[for example, such as]] (voorbeeld), [[moreover, in addition]] (aanvulling). Verwijswoorden ([[it, they, this, which]]) verwijzen terug: zoek waarnaar.',
-  kritisch:'Vraag je af waarom de schrijver dit schreef: informeren, overtuigen, amuseren of waarschuwen? Let op woorden die een mening of toon laten zien ([[surely, absurd, sadly, of course]]). Een standpunt is wat de schrijver vindt, een argument is de reden.',
-  fictie:'Bij een verhaal of gedicht: wie zijn de personages, wat willen ze, wat is het probleem? Let op hoe iemand zich voelt (dat staat er vaak niet letterlijk) en op beeldspraak.'
+  kritisch:'Waarom schreef de schrijver dit? Om te informeren, overtuigen, amuseren of waarschuwen? Let op woorden die een mening of toon laten zien ([[surely, absurd, sadly, of course]]). Een standpunt is wat de schrijver vindt, een argument is de reden.',
+  fictie:'Bij een verhaal of gedicht: wie zijn de personages? Wat willen ze, en wat is het probleem? Let op hoe iemand zich voelt (dat staat er vaak niet letterlijk) en op beeldspraak.'
 };
 const TEKSTEN_EN=[];
 function TEKSTEN_EN_tel(niv){ return TEKSTEN_EN.filter(x=>x.niv===niv).length }
@@ -243,7 +247,7 @@ function zegEN(def,regels){
   const alg=regels.filter(x=>/^uitleg:/.test(x)).map(x=>x.slice(7).trim()).join(' ');
   const pool=regels.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const q=parseMC(x); const [g,...ook]=q.goed.split(' / ').map(y=>y.trim()); q.goed=g; q.ook=ook; if(!q.uitleg) q.uitleg=alg; return q });
   const opdr=def.opdracht||'Wat zeg je?';
-  const ld=L(Object.assign({sub:'reageren',uitleg:'Lees of luister goed: wie praat er, en wat wil die persoon? Kies een antwoord dat past bij de vraag én bij de situatie (vriendelijk, beleefd). Zeg het daarna hardop.',
+  const ld=L(Object.assign({sub:'reageren',uitleg:'Lees of luister goed: wie praat er, en wat wil die persoon? Kies een antwoord dat past bij de vraag én bij de situatie. Is het vriendelijk en beleefd? Zeg het daarna hardop.',
     gen:r=>Object.assign({},r.pick(pool)),
     dictee:v=>hoorDeel(v.vraag),
     vraag:v=>`${opdr}<br>${enM(v.vraag)}`,

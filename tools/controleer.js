@@ -16,7 +16,8 @@ const N=+process.env.N||300;
 // Langst = uniek langst en minstens 1,25 x de langste foute keuze (alleen als een optie 12+ tekens heeft). Grens per leerdoel: 40%.
 // Uitgezonderd: woordbetekenissen die automatisch uit woordenlijsten komen (W) en losse winkelzinnen (M4.winkel).
 const VARIANT_MIN=15, VARIANT_MIN_58=12;
-const LANG_GRENS=0.4, LANG_UIT=ld=>/^W\d+\.|^M4\.winkel$|^G\d+\.bouw$/.test(ld.id);
+// Kwaliteitsronde 14-12: geen uitzonderingen meer, ook woordenlijsten en winkelzinnen moeten onder de grens blijven.
+const LANG_GRENS=0.4, LANG_UIT=ld=>false;
 const UITLEG_PER_KEUZE=ld=>/^L\d+\.(hoofdzaak|verbanden|kritisch|fictie)$|^G\d+\.foutwoord$|^M\d+\.cultuur$/.test(ld.id);
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);

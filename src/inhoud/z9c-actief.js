@@ -24,7 +24,7 @@
     const woorden=[...new Set(items.map(i=>i.w))];
     const gat=v=>E(esc(v.zin.replace(new RegExp('\\b'+v.w+'\\b'),'___')));
     L({id:`K${n}.gatdictee`,niv:n,dom:'K',sub:'woorden',naam:'Woorden opvangen: luister en vul in',ctx:n>=7,
-      uitleg:'Luister naar de hele zin, ook als je het woord op de open plek al denkt te weten. Let op klanken die samensmelten ([[going to]] klinkt als [[gonna]]). Schrijf het woord zoals je het hoort en controleer daarna de spelling: past het in de zin?',
+      uitleg:'Luister naar de hele zin, ook als je het woord al denkt te weten. Let op klanken die samensmelten ([[going to]] klinkt als [[gonna]]). Schrijf het woord zoals je het hoort. Controleer daarna de spelling: past het in de zin?',
       gen:r=>{ const it=r.pick(items); const f=r.shuffle(woorden.filter(x=>x!==it.w&&Math.abs(x.length-it.w.length)<=3&&!new RegExp('\\b'+x+'\\b','i').test(it.zin))).slice(0,3); return {zin:it.zin,w:it.w,f} },
       dictee:v=>v.zin,
       vraag:v=>`🎧 Luister naar de zin. Welk woord hoort op de open plek?<br>${gat(v)}`,

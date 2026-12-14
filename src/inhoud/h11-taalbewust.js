@@ -5,7 +5,7 @@
 PE({id:'W3.taalbewust',niv:3,dom:'W',sub:'valkuilen',naam:'Engelse woorden die op Nederlands lijken',optEN:false,opdracht:'Dit Engelse woord lijkt op een Nederlands woord. Welk woord is het?',
   uitleg:'Engels en Nederlands zijn familie van elkaar. Daarom lijken veel woorden op elkaar: [[house]] = huis, [[book]] = boek, [[milk]] = melk. Zo kun je veel Engelse woorden raden!'},[
   '@house|huis|hoes§Een hoes is in het Engels [[a cover]].|hoed§Een hoed is in het Engels [[a hat]].|haas§Een haas is in het Engels [[a hare]].',
-  '@mouse|muis|mus§Een mus is in het Engels [[a sparrow]].|mos§Mos is in het Engels [[moss]].|mes§Een mes is in het Engels [[a knife]].',
+  '@mouse|muis|mais§Mais is in het Engels [[corn]].|muur§Een muur is in het Engels [[a wall]].|mens§Een mens is in het Engels [[a person]].',
   '@book|boek|buik§Je buik is in het Engels [[your belly]].|beek§Een beek is in het Engels [[a stream]].|boot§Een boot is in het Engels [[a boat]].',
   '@apple|appel|aap§Een aap is in het Engels [[a monkey]].|anker§Een anker is in het Engels [[an anchor]].|akker§Een akker is in het Engels [[a field]].',
   '@milk|melk|mok§Een mok is in het Engels [[a mug]].|molen§Een molen is in het Engels [[a mill]].|muts§Een muts is in het Engels [[a woolly hat]].',
@@ -14,14 +14,14 @@ PE({id:'W3.taalbewust',niv:3,dom:'W',sub:'valkuilen',naam:'Engelse woorden die o
   '@green|groen|gras§Gras is in het Engels [[grass]].|grond§De grond is in het Engels [[the ground]].|grijs§Grijs is in het Engels [[grey]].',
   '@fish|vis|vos§Een vos is in het Engels [[a fox]].|vuur§Vuur is in het Engels [[fire]].|vies§Vies is in het Engels [[dirty]].',
   '@swim|zwemmen|zwaaien§Zwaaien is in het Engels [[to wave]].|zingen§Zingen is in het Engels [[to sing]].|zweten§Zweten is in het Engels [[to sweat]].',
-  '@sister|zus (zuster)|zak§Een zak is in het Engels [[a bag]].|zon§De zon is in het Engels [[the sun]].|zeep§Zeep is in het Engels [[soap]].',
+  '@sister|zus|zak§Een zak is in het Engels [[a bag]].|zon§De zon is in het Engels [[the sun]].|zeep§Zeep is in het Engels [[soap]].',
   '@brother|broer|broek§Een broek is in het Engels [[trousers]].|brug§Een brug is in het Engels [[a bridge]].|bril§Een bril is in het Engels [[glasses]].',
   '@father|vader|veer§Een veer is in het Engels [[a feather]].|vinger§Een vinger is in het Engels [[a finger]].|vlag§Een vlag is in het Engels [[a flag]].',
   '@mother|moeder|modder§Modder is in het Engels [[mud]].|maan§De maan is in het Engels [[the moon]].|molen§Een molen is in het Engels [[a mill]].',
   '@summer|zomer|zolder§Een zolder is in het Engels [[an attic]].|zout§Zout is in het Engels [[salt]].|zwaan§Een zwaan is in het Engels [[a swan]].'
 ]);
 PG({id:'W4.taalbewust',niv:4,dom:'W',sub:'valkuilen',naam:'Nederlandse woorden die op Engels lijken',opdracht:'Welk Engels woord lijkt op het Nederlandse woord en betekent hetzelfde?',
-  uitleg:'Veel Nederlandse woorden hebben een Engels broertje: koud = [[cold]], voet = [[foot]], dag = [[day]]. Let goed op: een woord dat er bijna hetzelfde uitziet, kan toch iets anders betekenen.'},[
+  uitleg:'Veel Nederlandse woorden hebben een Engels broertje. Bijvoorbeeld: koud = [[cold]], voet = [[foot]], dag = [[day]]. Let goed op. Een woord dat er bijna hetzelfde uitziet, betekent soms iets anders.'},[
   'Wat is <b>koud</b> in het Engels?|cold|cool§[[cool]] betekent koel of gaaf.|hot§[[hot]] betekent heet: het tegenovergestelde.|cloud§[[cloud]] betekent wolk.',
   'Wat is <b>drinken</b> in het Engels?|drink|dream§[[dream]] betekent dromen.|dress§[[dress]] betekent jurk.|drive§[[drive]] betekent rijden.',
   'Wat is <b>zingen</b> in het Engels?|sing|sink§[[sink]] betekent gootsteen of zinken.|sit§[[sit]] betekent zitten.|sun§[[sun]] betekent zon.',
@@ -105,9 +105,9 @@ PG({id:'W8.creatief',niv:8,dom:'W',sub:'betekenis',naam:'Spelen met woorden: nie
   'Hoe noem je de kamer waar je bed staat?|bedroom|roombed§Het hoofdwoord staat achteraan: het is een soort kamer, dus bedroom.|bathroom§[[bathroom]] is de badkamer.|bedside§[[bedside]] is de plek naast je bed.'
 ]);
 PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spreken',opdracht:'Wat weet je over landen waar ze Engels spreken?',
-  uitleg:'In veel landen spreken mensen Engels: in Engeland, Schotland, Wales en Noord-Ierland (samen het Verenigd Koninkrijk), in Ierland, Amerika, Canada, Australië en Nieuw-Zeeland. Elk land heeft eigen feesten, eten en gewoontes.'},[
+  uitleg:'In veel landen spreken mensen Engels. Bijvoorbeeld in Engeland, Schotland, Wales en Noord-Ierland: samen het Verenigd Koninkrijk. En in Ierland, Amerika, Canada, Australië en Nieuw-Zeeland. Elk land heeft eigen feesten, eten en gewoontes.'},[
   'Welke kleur hebben de bekende dubbeldekkerbussen in Londen?|rood|geel§Gele bussen zijn bekend als schoolbus in Amerika. In Londen zijn ze rood.|groen§De bekende bussen in Londen zijn rood.|blauw§De bekende bussen in Londen zijn rood.',
-  'In welk land ligt de stad New York?|Amerika|Engeland§In Engeland ligt wel de stad York, maar New York ligt in Amerika.|Canada§Canada ligt boven Amerika. New York ligt in Amerika.|Australië§Australië ligt aan de andere kant van de wereld.',
+  'In welk land ligt de stad New York?|Amerika|Engeland§In Engeland ligt wel de stad York. New York ligt in Amerika.|Canada§Canada ligt boven Amerika. New York ligt in Amerika.|Australië§Australië ligt aan de andere kant van de wereld.',
   'In welk land leven kangoeroes in het wild?|Australië|Engeland§In Engeland leven geen kangoeroes in het wild.|Amerika§In Amerika leven geen kangoeroes in het wild.|Ierland§In Ierland leven geen kangoeroes in het wild.',
   'Welk feest vieren ze in Amerika in november met kalkoen?|Thanksgiving|Kerstmis§Kerstmis is in december.|Pasen§Pasen is in het voorjaar.|Koningsdag§Koningsdag vieren we in Nederland, op 27 april.',
   'Wat staat er op de vlag van Canada?|een esdoornblad|een ster§Op de vlag van Canada staat een rood blad van de esdoorn.|een leeuw§Op de vlag van Canada staat een rood blad van de esdoorn.|een kangoeroe§De kangoeroe hoort bij Australië.',
@@ -116,9 +116,9 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
   'Wat drinken veel Engelsen graag, vaak met een scheutje melk?|thee|soep§Soep is eten, geen drankje met een scheutje melk.|sinaasappelsap§Sinaasappelsap drink je niet met melk.|limonade§Limonade drink je niet met melk.',
   'Wie is sinds 2022 de koning van het Verenigd Koninkrijk?|koning Charles|koning Willem-Alexander§Willem-Alexander is de koning van Nederland.|koning Philippe§Philippe is de koning van België.|prins Harry§Harry is een prins, geen koning.',
   'Welk plantje is een symbool van Ierland?|het klavertje drie|de tulp§De tulp is een bekend symbool van Nederland.|de roos§De roos is een symbool van Engeland.|de distel§De distel is een symbool van Schotland.',
-  'Welke held uit oude Engelse verhalen pakte geld van rijke mensen en gaf het aan arme mensen?|Robin Hood|Peter Pan§Peter Pan is de jongen die nooit groot wil worden.|Harry Potter§Harry Potter is een tovenaarsleerling.|Sherlock Holmes§Sherlock Holmes is een detective.',
+  'Een held uit oude Engelse verhalen nam geld van rijke mensen. Hij gaf het aan arme mensen. Wie is dat?|Robin Hood|Peter Pan§Peter Pan is de jongen die nooit groot wil worden.|Harry Potter§Harry Potter is een tovenaarsleerling.|Sherlock Holmes§Sherlock Holmes is een detective.',
   'Wat is de hoofdstad van Schotland?|Edinburgh|Londen§Londen is de hoofdstad van Engeland en van het Verenigd Koninkrijk.|Dublin§Dublin is de hoofdstad van Ierland.|Cardiff§Cardiff is de hoofdstad van Wales.',
-  'Wat is Big Ben?|een beroemde klok in Londen|een groot hotel§Big Ben is geen hotel, maar de bekende klok bij het parlement in Londen.|een rivier§De rivier in Londen heet de Theems.|een voetbalclub§Big Ben is geen club, maar de bekende klok in Londen.'
+  'Wat is Big Ben?|een beroemde klok in Londen|een groot hotel§Big Ben is geen hotel. Het is de bekende klok in Londen.|een rivier§De rivier in Londen heet de Theems.|een voetbalclub§Big Ben is geen club, maar de bekende klok in Londen.'
 ]);
 // Groep 5-6 typt niet: naast meerkeuze koppelen ze het Engelse woord aan het Nederlandse woord dat erop lijkt.
 (function(){
