@@ -197,8 +197,9 @@ async function ltSpeelRegels(regels,tempo,traag){
     if(beurt!==OPNAME.beurt) return false;
     if(!ok){ const url=await aoedeServer(r.t,'en'); if(beurt!==OPNAME.beurt) return false; if(url){ luisterZin(r.t.length,{}); ok=await ltSpeelUrl(url,tempo*traag) } }
     if(beurt!==OPNAME.beurt) return false;
-    if(!ok){ luisterZin(r.t.length,{}); await ltApparaat(r,tempo*traag*.95) }
+    if(!ok){ await ltWacht(1500); if(beurt!==OPNAME.beurt) return false; const url=await aoedeServer(r.t,'en'); if(beurt!==OPNAME.beurt) return false; if(url) ok=await ltSpeelUrl(url,tempo*traag) }
     if(beurt!==OPNAME.beurt) return false;
+    if(!ok){ STEM.bezig=false; STEM.audio=null; luisterStop(false); ltSpreker(null); try{ melding('Voorlezen lukt nu even niet. Probeer het zo nog eens.',4000) }catch(e){} return false }   // nooit de computerstem
     luisterZinKlaar();
   }
   STEM.bezig=false; STEM.audio=null; luisterStop(true); ltSpreker(null); return true;

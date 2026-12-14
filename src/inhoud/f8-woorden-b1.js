@@ -16,7 +16,7 @@ WT_THEMAS.push(
  'describe|beschrijven|Can you ~ the man you saw?','destroy|vernietigen|The fire ~ed the whole building.','develop|ontwikkelen|Children ~ quickly.','disappear|verdwijnen|The sun began to ~ behind the clouds.',
  'earn|verdienen|How much do you ~ a week?','establish|oprichten, vaststellen|The school was ~ed in 1950.','examine|onderzoeken|The doctor will ~ your leg.','fail|zakken, mislukken|I hope I don\'t ~ the test.',
  'forgive|vergeven|Please ~ me.','gain|winnen, krijgen|You ~ experience with every job.','hire|huren, in dienst nemen|We ~d bikes for the day.','ignore|negeren|Just ~ him.',
- 'influence|beïnvloeden|Friends can ~ your choices.','invent|uitvinden|Who did ~ the telephone?','involve|betrekken, inhouden|The job does ~ a lot of travel.','owe|schuldig zijn|I ~ you ten pounds.',
+ 'influence|beïnvloeden|Friends can ~ your choices.','invent|uitvinden|Who ~ed the telephone?','involve|betrekken, inhouden|The job does ~ a lot of travel.','owe|schuldig zijn|I ~ you ten pounds.',
  'protect|beschermen|Sunscreen helps to ~ your skin.','provide|zorgen voor, leveren|The hotel does ~ towels.','remind|herinneren aan|~ me to call Grandma.','replace|vervangen|We need to ~ the battery.',
  'solve|oplossen|Can you ~ this puzzle?','survive|overleven|Few plants ~ in the desert.']},
 {id:'b1bn',niv:10,band:'B1',naam:'B1 bijvoeglijke naamwoorden',w:[

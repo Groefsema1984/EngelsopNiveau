@@ -45,5 +45,14 @@ if(kleinMc.length){ console.log('✗ op niveau 1-2 alleen meerkeuze bij: '+klein
 const zonderLeesTik=[3,4,5,6,7,8].filter(n=>!LDS.some(x=>x.niv===n&&x.dom==='L'&&x.leesTik&&(()=>{ for(let s=1;s<=60;s++){ if(maakItem(x.id,{seed:s*104729,vorm:'tik'}).vorm==='tik') return true } return false })()));
 if(zonderLeesTik.length){ console.log('✗ geen leesvraag met zin aantikken op niveau: '+zonderLeesTik.join(' ')); process.exit(1) }
 console.log('niveau 1-2: luisteren en plaatjes tikken; niveau 3-8: zin aantikken bij lezen');
+// ronde 13 (14-12, akkoord Sander): over ALLE leerdoelen (ook lezen, luisteren, spreken) per niveau hooguit 50% meerkeuze,
+// gemeten zoals de app vragen maakt (30 vragen per leerdoel, wisselende trede, de app kiest zelf de vorm)
+const MAX_MC_NIV=.50, perNiv={};
+for(const ld of LDS){ if(ld.oefen&&ld.vorm==='opdracht') continue; const t=(perNiv[ld.niv]=perNiv[ld.niv]||{mc:0,n:0});
+  for(let i=0;i<30;i++){ let it; try{ it=maakItem(ld.id,{seed:900+i*7919,trede:i%5}) }catch(e){ continue } t.n++; if(it.opties) t.mc++ } }
+const nivTekst=Object.keys(perNiv).sort((a,b)=>a-b).map(k=>k+':'+Math.round(100*perNiv[k].mc/perNiv[k].n)+'%');
+console.log('meerkeuze per niveau (alle domeinen): '+nivTekst.join(' '));
+const teVeel=Object.keys(perNiv).filter(k=>perNiv[k].mc/perNiv[k].n>MAX_MC_NIV);
+if(teVeel.length){ console.log('✗ meer dan 50% meerkeuze op niveau: '+teVeel.join(' ')); process.exit(1) }
 if(pA>MAX_ALLEEN_MC||pM>MAX_MC){ console.log('✗ te weinig afwisseling. Alleen meerkeuze: '+alleen.join(' ')); process.exit(1) }
 console.log('✓ genoeg afwisseling in vraagvormen');

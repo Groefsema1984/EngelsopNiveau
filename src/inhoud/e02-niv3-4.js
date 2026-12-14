@@ -120,7 +120,15 @@ PG({id:'G3.aan',niv:3,dom:'G',sub:'woordsoorten',naam:'a of an',opdracht:'Kies <
   'Welke is goed?|@a cat|@an cat§cat begint met een medeklinker: a cat.|@a cats§Na a of an komt één ding, geen meervoud.',
   'Welke is goed?|@an owl|@a owl§owl begint met een klinkerklank: an owl.|@an owls§Na a of an komt één ding, geen meervoud.',
   'Welke is goed?|@a pencil|@an pencil§pencil begint met een medeklinker: a pencil.|@a pencils§Na a of an komt één ding, geen meervoud.',
-  'Welke is goed?|@an ant|@a ant§ant begint met een klinkerklank: an ant.|@an ants§Na a of an komt één ding, geen meervoud.']);
+  'Welke is goed?|@an ant|@a ant§ant begint met een klinkerklank: an ant.|@an ants§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@an insect|@a insect§insect begint met een klinkerklank: an insect.|@an insects§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@a rabbit|@an rabbit§rabbit begint met een medeklinker: a rabbit.|@a rabbits§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@an onion|@a onion§onion begint met een klinkerklank: an onion.|@an onions§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@a tiger|@an tiger§tiger begint met een medeklinker: a tiger.|@a tigers§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@an octopus|@a octopus§octopus begint met een klinkerklank: an octopus.|@an octopuses§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@a lemon|@an lemon§lemon begint met een medeklinker: a lemon.|@a lemons§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@an igloo|@a igloo§igloo begint met een klinkerklank: an igloo.|@an igloos§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@a sandwich|@an sandwich§sandwich begint met een medeklinker: a sandwich.|@a sandwiches§Na a of an komt één ding, geen meervoud.']);
 PG({id:'G3.meervoud',niv:3,dom:'G',sub:'woordsoorten',naam:'Meervoud: -s, -es en uitzonderingen',opdracht:'Wat is het meervoud?',
   uitleg:'Meestal zet je <b>-s</b> achter het woord: [[cat → cats]]. Na s, sh, ch, x: <b>-es</b> ([[box → boxes]]). Medeklinker + y wordt <b>-ies</b> ([[baby → babies]]). Een paar woorden zijn anders: [[child → children, man → men, woman → women, foot → feet, mouse → mice]].'},[
   '@one cat, two ___|cats|cates§Gewoon -s erachter.|cat§Bij twee hoort meervoud.',

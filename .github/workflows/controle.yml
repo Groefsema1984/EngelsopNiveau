@@ -29,6 +29,12 @@ jobs:
         run: node tools/vormmeting.js
       - name: ERK-meter (toetsen en opdrachten tellen mee)
         run: node tools/erktest.js
+      - name: Bewijszinnen bij zin aantikken vast
+        run: node tools/bewijszintest.js
+      - name: Kerndoelen per leerdoel en koppeling.json
+        run: node tools/kerndoelen.js
+      - name: Verbodencheck (nooit hangen)
+        run: node tools/verbodencheck.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Beveiliging (server)
@@ -54,8 +60,10 @@ jobs:
           node tools/apptest.js
           node tools/afwisseltest.js
           node tools/noodremtest.js
+          node tools/tweelingtest.js 8765
           node tools/itemtest.js
           node tools/steuntest.js
+          node tools/filmtest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js

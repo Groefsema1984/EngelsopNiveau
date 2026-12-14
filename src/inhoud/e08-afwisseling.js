@@ -254,7 +254,7 @@ bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would
   'By the time # we arrived, # the shop # had closed',
   'If it # rains # tomorrow, # we will # stay # at home',
   'They # said # they # would come # the next day',
-  'I # wish # I # had # listened # to you']);
+  'I wish # I # had # listened # to you']);
 
 // ---------- niveau 11 (eind havo, B2) ----------
 tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkwoord past bij de kern van het onderwerp: [[The number of students has…]], [[Everybody has…]]. Na [[It\'s time]] en [[I\'d rather (you)]] volgt de verleden tijd. Na [[deny]] de -ing-vorm. Na [[Hardly]] vooraan volgt inversie: [[Hardly had I…]]',[

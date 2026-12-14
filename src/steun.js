@@ -52,8 +52,8 @@ function voorleesStukken(el,dom){
   el=el||document.querySelector('#qbody'); if(!el) return [];
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen').forEach(x=>x.remove());
-  if(dom==='L') kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
-  kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
+  if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
+  kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
   kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(' '));   // losse woorden van één zin: met spaties
@@ -143,12 +143,13 @@ function zegApparaat(z,taal,r){
   });
 }
 // Zin zonder vaste opname: de server van Op Niveau neemt hem één keer op met Aoede (zelfde functie "stem" als de andere vakken).
-// Alleen de zin en de taal gaan mee, niets over het kind. Lukt het niet (geen internet, dagrem vol), dan de stem van het apparaat.
+// Alleen de zin en de taal gaan mee, niets over het kind. Is de dagrem vol, dan geeft de server opgenomen zinnen nog wel.
+// Vaste regel Sander (12-12): nooit de computerstem. Lukt een zin niet, dan stopt het voorlezen met een korte melding.
 const AOEDE_SRV={url:'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem',vol:false,urls:new Map()};
 function aoedeServer(z,taal){
   const t=String(z).replace(/\s+/g,' ').trim(), k=taal+'|'+t;
   if(AOEDE_SRV.urls.has(k)) return AOEDE_SRV.urls.get(k);
-  if(AOEDE_SRV.vol||!t||t.length>300||!/[A-Za-zÀ-ÿ0-9]/.test(t)||typeof fetch!=='function'||!/^https?:/.test(location.protocol)) return Promise.resolve(null);
+  if(!t||t.length>300||!/[A-Za-zÀ-ÿ0-9]/.test(t)||typeof fetch!=='function'||!/^https?:/.test(location.protocol)) return Promise.resolve(null);
   const p=new Promise(ok=>{
     const stop=typeof AbortController==='function'?new AbortController():null;
     const tijd=setTimeout(()=>{ try{ stop&&stop.abort() }catch(e){} AOEDE_SRV.urls.delete(k); ok(null) },12000);
@@ -176,9 +177,12 @@ function speelStukken(stukken,tempo,balk){
       if(balk) luisterZin(z.length,{});
       if(url&&await speelOpname(z,x.taal,url)){ if(balk) luisterZinKlaar(); continue }
       if(beurt!==OPNAME.beurt) return;
-      if(balk) luisterZin(z.length,{});
-      await zegApparaat(z,x.taal,r);
-      if(balk) luisterZinKlaar();
+      if(!url&&!AOEDE_SRV.vol){ await new Promise(k=>setTimeout(k,1500)); if(beurt!==OPNAME.beurt) return; const u2=await aoedeServer(z,x.taal); if(beurt!==OPNAME.beurt) return; if(u2&&await speelOpname(z,x.taal,u2)){ if(balk) luisterZinKlaar(); continue } }
+      if(beurt!==OPNAME.beurt) return;
+      // geen computerstem: stoppen met een korte melding
+      STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(false);
+      try{ melding('Voorlezen lukt nu even niet. Probeer het zo nog eens.',4000) }catch(e){}
+      return;
     }
     if(beurt===OPNAME.beurt){ STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(true) }
   });
