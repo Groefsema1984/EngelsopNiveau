@@ -148,8 +148,12 @@ IETS_KLEINS | closes | The shop closes in ___ minutes.
 IETS_KLEINS | closes | The shop closes in fifteen ___.
 IETS_KLEINS | corrects | She mainly corrects machine translations now.
 IETS_KLEINS | indoors | Because children spend more hours indoors, … their eyes rarely focus on things far away. Welk verband staat hier?
+IETS_KLEINS | uniforms | Admittedly, school uniforms
+IETS_KLEINS | uniforms | Although school uniforms
 IETS_KLEINS | uniforms | Je vriend zegt: I think school uniforms are a great idea. Je bent het niet met hem eens en geeft een reden.
+INTERJECTIONS_PUNCTUATION | Oh | Oh ___, another meeting that could have been an email.
 INTERJECTIONS_PUNCTUATION | Oh | Oh dear. OK, you can hand it in next Friday instead.
+INTERJECTIONS_PUNCTUATION | Oh | Oh no! I've ___ my keys again!
 INTERJECTIONS_PUNCTUATION | Oh | Oh no! I've lost my ___ again!
 IN_WEEKDAY | in next Friday | Oh dear. OK, you can hand it in next Friday instead.
 IN_WEEKDAY | in next Friday | You can hand it in next Friday instead.
@@ -165,6 +169,7 @@ KOMMA_HE | : he | Dit woord klopt wel: he.
 KOMMA_MAAR | komen maar | Docenten komen maar kort voor in alinea 5.
 LARGE_NUMBER_OF | a large number of | 4The strongest criticism concerns orphanages. Research by child protection organisations has shown that a large number of children in so-called orphanages in so
 LARGE_NUMBER_OF | a large number of | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
+LETS_LET | Let's | Brilliant idea. Let's all work through the ___.
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je uitleg in het Nederlands, met de regel en een voorbeeld erbij. Daarna komt meteen een vergelijkbare opgave.
 MD_BASEFORM | built | The new school will built next year.
@@ -407,6 +412,7 @@ PRP_PAST_PART | ever ridden | ___ you ever ridden a horse?
 PRP_THE | We a | We a… at ten o'clock.
 PRP_VB | she en | Bij he, she en it komt er in de tegenwoordige tijd een -s achter het werkwoord: she likes, he has, it goes.
 PRP_VB | we en | Bij you, we en they gebruik je were: they were, we were.
+PRP_VB | you energy | you energy for
 QUESTION_MARK | . | Have you ever been, niet were.
 SEND_AN_EMAIL | Send an email to | 5Interested? Send an email to jobs@seaviewpark.example with a short message about yourself. Tell us which job you want and when you can start. Please do not pho
 SEND_AN_EMAIL | Send an email to | Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.,We have jo

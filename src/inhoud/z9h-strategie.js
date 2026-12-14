@@ -1,7 +1,7 @@
 // ===== Ronde 12C (12-12-2026): lees- en luisterstrategieën =====
 // De conceptkerndoelen noemen strategieën bij elke vaardigheid (33A, 35A, 35B): eerst de vraag lezen, voorspellen,
 // signaalwoorden gebruiken en je antwoord controleren. Twee leerdoelen oefenen die strategieën met een "Wat doe je?"-vraag,
-// en bij een op de drie lees- en luistervragen vanaf niveau 3 staat een korte tip onder de vraag.
+// en bij een op de drie lees- en luistervragen vanaf niveau 5 staat een korte tip onder de vraag (ronde 13: eerder was 3; de tips zijn voor groep 7 en hoger).
 PE({id:'K5.strategie',niv:5,dom:'K',sub:'informatie',naam:'Slim luisteren: wat doe je?',opdracht:'Wat is slim?',
   uitleg:'Slim luisteren: lees eerst de vraag, bedenk welke woorden je kunt verwachten, en let op woorden als [[but]], [[because]] en [[not]]. Je hoeft niet elk woord te verstaan.'},[
   'Je gaat een luisterfragment horen met een vraag erbij. Wat doe je eerst?|Je leest eerst de vraag.|Je luistert meteen, zonder de vraag.§Dan weet je niet waar je op moet letten. Lees eerst de vraag.|Je schrijft elk woord op dat je hoort.§Dat lukt niet en het hoeft ook niet. Let op het stukje dat bij de vraag past.|Je kiest alvast een antwoord.§Eerst luisteren, dan kiezen.',
@@ -38,8 +38,10 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     L:['Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.','Ken je een woord niet? Kijk of de zin eromheen helpt.',`Let op signaalwoorden zoals ${E('however')}, ${E('because')} en ${E('so')}.`,'Controleer je antwoord: in welke zin staat het bewijs?']};
   const _maakItemTip=maakItem;
   maakItem=function(id,opt={}){ const it=_maakItemTip(id,opt); const ld=LD[id];
-    if(!it||!ld||!TIP[ld.dom]||ld.niv<3||/\.strategie$/.test(id)||typeof it.vraag!=='string'||!it.seed||it.seed%3!==0) return it;
+    if(!it||!ld||!TIP[ld.dom]||ld.niv<5||/\.strategie$/.test(id)||typeof it.vraag!=='string'||!it.seed||it.seed%3!==0) return it;
     if(it.bron==='toets'||it.bron==='instap') return it;   // geen tip in toetsen en de instaptoets
+    // ronde 13: geen tip meer als je dit leerdoel al twee keer achter elkaar goed had (de tip is voor wie nog zoekt)
+    if(typeof S!=='undefined'&&S&&S.ld&&S.ld[id]&&(S.ld[id].rij||0)>=2) return it;
     const t=TIP[ld.dom][Math.floor(it.seed/3)%TIP[ld.dom].length];
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
     return it };
