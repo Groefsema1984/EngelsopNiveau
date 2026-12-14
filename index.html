@@ -6,7 +6,7 @@
 <meta name="copyright" content="© 2026 Op Niveau. Alle rechten voorbehouden.">
 <meta charset="utf-8">
 <!-- Beveiligingsregel: scripts alleen van de eigen site (inline nodig voor de knoppen), verbinding alleen met de eigen servers -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://cdn.jsdelivr.net https://pgdnappzbdlukhtjpkhk.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://op-niveau.nl https://raw.githack.com https://pgdnappzbdlukhtjpkhk.supabase.co https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://images.unsplash.com https://op-niveau.nl https://raw.githack.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://cdn.jsdelivr.net https://op-niveau.nl https://raw.githack.com https://pgdnappzbdlukhtjpkhk.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -943,6 +943,22 @@ body.leessteun .exwn,body.leessteun .etfrag,body.leessteun .ettabel{letter-spaci
 .vraag:has(.leestik) + .tikzin .tikwoord.fout{background:color-mix(in srgb,var(--fout) 16%,transparent);border-bottom-color:var(--fout)}
 .vraag:has(.leestik,.eigenhint) ~ p.zacht.klein{display:none}
 
+/* uitlegfilmpjes (films.js, zoals Rekenen) */
+.filmkaart{margin-top:12px;padding:12px 16px;border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,var(--kaart))}
+.filmkaart p{margin:6px 0}
+.filmlaag{position:fixed;inset:0;z-index:1000;background:rgba(10,20,40,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.filmvak{background:var(--kaart);border-radius:12px;padding:16px;width:min(760px,100%);max-height:100%;overflow:auto}
+.filmvak h2{margin:0 0 10px;font-size:20px}
+.filmvak video{width:100%;border-radius:8px;background:#000;display:block}
+.filmvak .knoppen{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+body.filmopen{overflow:hidden}
+.filmrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
+.filmtegel{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--lijn,#ddd);border-radius:8px;background:var(--kaart);cursor:pointer;overflow:hidden;font:inherit;color:inherit}
+.filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eee}
+.filmtegel span{padding:8px 10px}
+.filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
+.filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}
+
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand als in Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
    Lettertypen en logo's staan in huisstijl/ (kopie van het huisstijlpakket). Schoolthema's (schoolthema.js) gaan hier boven. */
@@ -1028,7 +1044,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.b8444f1c63.js"></script>
+<script src="app.740176cc97.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

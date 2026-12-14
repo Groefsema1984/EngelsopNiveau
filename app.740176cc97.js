@@ -205,7 +205,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b8444f1c63';
+const BOUW = '740176cc97';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -9842,6 +9842,7 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
     const begin=voor.length?`<br>Je antwoord begint met: <b>${E(esc(voor.join(' ')))}</b>`:'';
     return {vraag:vraag+begin+'<br><i>Zet de stukjes van je antwoord in de goede volgorde.</i>',delen:delen.map(d=>E(esc(d))),ook};
   };
+  globalThis.volgAntwoordEN=volgVan;   // ronde 14: ook gebruikt door z9m-ronde14.js voor niveau 4
   // ronde 13 (14-12, akkoord Sander): ook de spreektaken uit h13-spreken.js (bestellen, de weg, mening, klagen enz.)
   const SPREEKTAAK=/^M\d+\.(bestellen|weg|mening|winkel|klagen|voorstel|reserveren|vragen|verduidelijking|presenteren)$/;
   for(const ld of LDS){
@@ -10190,6 +10191,55 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
       const m=String(it.v.q.vraag).match(/\[\[(.+?)\]\]/);
       if(m) it.opties.forEach(o=>{ if(!o.goed&&!o.fb) o.fb=`Lees het nog eens woord voor woord: ${E(esc(m[1]))}. Kijk welk plaatje precies dat laat zien.` });
     }
+    return it };
+})();
+
+// ===== Verbeterronde 14 (14-12-2026, keuze Sander "V1 en V4 nu") =====
+// V1. Luisteren naar informatie, bedoeling, opdrachten en gesprekken (niveau 5-12): naast meerkeuze een tweede vorm
+//     "luister en vul aan". Je hoort de zin en typt het woord dat op de open plek hoort. De antwoorden van deze
+//     leerdoelen zijn bijna nooit één kort woord (ze vragen naar de bedoeling of de hoofdzaak), dus kernwoord typen
+//     uit het advies werkt hier niet; het ontbrekende woord uit de zin wel. Bij een lange tekst blijft het meerkeuze.
+// V4. Niveau 4: spreektaken ook in volgorde zetten (zie onder).
+// Past de gedeelde motor niet aan: alleen eigenschappen per leerdoel en een omhulsel om maakItem.
+(function(){
+  const STOP=new Set(('about above after again also always another anyone anything around because been before being below between both '+
+    'came come could does doing done down during each else even ever every from have having here into just know like made make many '+
+    'more most much must never next only other over really said same should some something still such take than that their them then '+
+    'there these they thing think this those through very want were what when where which while will with would your yours you\'re '+
+    'going gonna today tomorrow please thank thanks sorry okay yeah well right sure').split(' '));
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  // het woord voor de open plek: het langste gewone woord (4-12 letters) dat maar één keer in de zin staat
+  const gatVan=zin=>{ const w=kaal(zin).split(/\s+/).map(x=>x.replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g,''));
+    const kand=w.filter(x=>/^[a-z]{4,12}$/.test(x)&&!STOP.has(x)&&w.filter(y=>y.toLowerCase()===x).length===1);
+    if(!kand.length) return null; return kand.slice().sort((a,b)=>b.length-a.length||w.indexOf(a)-w.indexOf(b))[0] };
+  const bruikbaar=p=>p&&p.zin&&(()=>{ const n=kaal(p.zin).split(/\s+/).length; return n>=5&&n<=30 })()&&!/["“”]/.test(p.zin)&&gatVan(p.zin);
+  const VUL=new Set();
+  for(const ld of LDS){
+    if(ld.dom!=='K'||ld.niv<5||!ld.pool||ld.antw||/(gatdictee|strategie)$/.test(ld.id)) continue;
+    if(ld.pool.filter(bruikbaar).length<ld.pool.length/2) continue;   // vooral lange teksten: blijft meerkeuze
+    ld.antw=v=>(bruikbaar(v)&&gatVan(v.zin))||'';
+    VUL.add(ld.id);
+  }
+  // V4. Niveau 4 meer marge: spreektaken en situaties (M4) krijgen naast koppelen ook "zet je antwoord in volgorde".
+  // Korte antwoorden (minder dan 3 woorden) blijven meerkeuze (via jongVolg in z9e-jong.js).
+  const kaalAntw=s=>kaal(s).replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+  for(const ld of LDS){
+    if(ld.dom!=='M'||ld.niv!==4||ld.volg||!ld.opties||!ld.pool||!/\.(situaties|bestellen|weg|winkel)$/.test(ld.id)) continue;
+    const goedVan=v=>{ const g=ld.opties(Object.assign({},v)).find(o=>o[1]); return g?g[0]:'' };
+    const lang=v=>kaalAntw(goedVan(v)).split(/\s+/).length>=3;
+    if(ld.pool.filter(lang).length<ld.pool.length/2) continue;
+    ld.volg=v=>lang(v)?volgAntwoordEN(typeof ld.vraag==='function'?ld.vraag(v):String(ld.vraag||''),goedVan(v)):{vraag:'',delen:[]};
+    ld.jongVolg=true;
+  }
+  const _maakItem14=maakItem;
+  maakItem=function(id,opt={}){
+    const it=_maakItem14(id,opt);
+    if(!it||!VUL.has(id)||it.vorm!=='open') return it;
+    const w=bruikbaar(it.v)&&gatVan(it.v.zin);
+    if(!w) return _maakItem14(id,Object.assign({},opt,{vorm:'mc'}));   // geen goede open plek: meerkeuze met hetzelfde zaadje
+    const gat=kaal(it.v.zin).replace(new RegExp('\\b'+w+'\\b'),'___');
+    it.vraag=`🎧 Luister naar de zin. Welk woord hoort op de open plek?<br>${E(esc(gat))}`;
+    it.antw=w;
     return it };
 })();
 
@@ -10904,6 +10954,8 @@ async function gezinStart(){
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,demoAcc:!!j.demo,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
+    // demo voor scholen: de proefleerling zit in de groep die op het startscherm is gekozen (?groep=3..8)
+    if(j.demo&&globalThis.OPN_GROEP>=3&&globalThis.OPN_GROEP<=8) S.klas='groep '+globalThis.OPN_GROEP;
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
     if(j.steun) steunVanServer(j.steun);
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
@@ -13730,6 +13782,126 @@ function demoFilm(){
 function demoFilmToets(e){ if(e.key==='Escape') demoFilmSluit() }
 function demoFilmSluit(){ const d=document.getElementById('filmVenster'); if(!d) return; try{ $('#demoVideo').pause() }catch(e){} d.remove(); document.removeEventListener('keydown',demoFilmToets) }
 const demoFilmKnop=(licht)=>!DEMOFILM?'':`<button class="knop groot ${licht?'':'filmknop'}" onclick="demoFilm()" type="button">▶ Bekijk hoe het werkt <span style="opacity:.75;font-weight:600">(${DEMOFILM.duur})</span></button>`;
+
+// ===== Uitlegfilmpjes (overgenomen uit Rekenen op Niveau PR 179, 14-12-2026) =====
+// In Engels haakt dit bestand in met omhulsels om toonFeedback, leeropdrachtHtml, het beginscherm en start, zodat
+// ui.js en vraag.js (gedeelde motor) niet veranderen.
+// De filmpjes staan op op-niveau.nl/uitleg/films (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
+// koppeling.json per vak: film-id -> lijst leerdoel-id's. Lukt het laden niet (offline, nog niet live), dan is er
+// gewoon geen filmknop. Wat het kind bekeken heeft, blijft alleen op dit apparaat (localStorage, nooit naar de server).
+// Adaptief: na 2 fouten op hetzelfde leerdoel in één sessie een kaartje met één zin uitleg en "Bekijk de uitleg"
+// (nooit verplicht, hoogstens 1x per dag per leerdoel). Na het filmpje: een makkelijkere vraag van hetzelfde leerdoel.
+// testlink (raw.githack.com): films van een testtak van doorsturen-op-niveau, kies met ?filmref=<tak of commit>
+const FILM_TEST=location.hostname==='raw.githack.com'?(new URLSearchParams(location.search).get('filmref')||'claude/project-thread-n6mjf8').replace(/[^\w./-]/g,''):'';
+const FILM_BASIS=FILM_TEST?'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/'+FILM_TEST+'/uitleg/films/':'https://op-niveau.nl/uitleg/films/', FILM_VAK='engels', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
+let FILMS=null;   // null = nog niet geladen, false = niet beschikbaar, anders {lijst,perLd,perId}
+function filmsLaden(){
+  if(FILMS!==null||filmsLaden.bezig||typeof fetch!=='function') return; filmsLaden.bezig=true;
+  const haal=f=>fetch(FILM_BASIS+f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+  Promise.all([haal('films.json'),haal('koppeling.json')]).then(([lijst,kop])=>{
+    const k=(kop&&kop[FILM_VAK])||{}, perLd={}, perId={};
+    const eigen=(Array.isArray(lijst)?lijst:[]).filter(f=>f&&f.vak===FILM_VAK&&/^[a-z0-9-]+$/.test(f.id||'')&&f.titel);
+    eigen.forEach(f=>{ perId[f.id]=f; (Array.isArray(k[f.id])?k[f.id]:[]).forEach(ld=>{ if(LD[ld]) (perLd[ld]=perLd[ld]||[]).push(f) }) });
+    FILMS=eigen.length?{lijst:eigen,perLd,perId}:false;
+  }).catch(()=>{ FILMS=false }).finally(()=>{ filmsLaden.bezig=false; filmKaartVullen(); if(scherm==='films') go('films') });
+}
+const filmLocal=()=>{ try{ return JSON.parse(localStorage.getItem(FILM_SLEUTEL))||{} }catch(e){ return {} } };
+function filmLocalZet(f){ const d=filmLocal(); f(d); try{ localStorage.setItem(FILM_SLEUTEL,JSON.stringify(d)) }catch(e){} }
+const filmDag=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const filmUrl=(f,ext)=>FILM_BASIS+FILM_VAK+'/'+f.id+ext;
+const filmGroep=niv=>(niv||1)+2;   // niveau 1 = groep 3
+// bij meer films voor één leerdoel: de film waarvan de groep het dichtst bij het niveau van het leerdoel ligt
+function filmVoorLd(ld){
+  const l=FILMS&&FILMS.perLd[ld]; if(!l||!l.length||!LD[ld]) return null; const g=filmGroep(LD[ld].niv);
+  return l.slice().sort((a,b)=>Math.abs(a.groep-g)-Math.abs(b.groep-g)||a.groep-b.groep)[0];
+}
+// één zin uitleg: de eerste zin van de uitleg van het leerdoel, zonder opmaak
+function filmZin(ld){
+  const t=String((LD[ld]&&LD[ld].uitleg)||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  const m=t.match(/^.{10,160}?[.!?](\s|$)/); return m?m[0].trim():t.length<=160?t:'';
+}
+// kaartje in de feedback bij een fout antwoord (ui.js toonFeedback)
+function filmNaFout(it){
+  if(!it||!FILMS||typeof SES==='undefined'||!SES||it.bron==='voorbeeld') return '';
+  SES.ldFout=SES.ldFout||{}; const n=SES.ldFout[it.ld]=(SES.ldFout[it.ld]||0)+1;
+  if(n<FILM_FOUTEN) return ''; const f=filmVoorLd(it.ld); if(!f) return '';
+  const d=filmLocal(); if(d.a&&d.a[it.ld]===filmDag()) return '';
+  filmLocalZet(x=>{ x.a=Object.assign({},x.a,{[it.ld]:filmDag()}) });
+  const zin=filmZin(it.ld);
+  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p><button class="knop zacht klein" type="button" onclick="filmOpen('${f.id}','${it.ld}')">▶ Bekijk de uitleg</button></div>`;
+}
+// knop bij de leeropdracht van een nieuw leerdoel (vraag.js leeropdrachtHtml)
+function filmBijNieuw(ld){
+  const f=filmVoorLd(ld); if(!f) return '';
+  return `<p><button class="knop zacht klein" type="button" onclick="filmOpen('${f.id}')">▶ Bekijk ook het uitlegfilmpje</button></p>`;
+}
+function filmOpen(id,ld){
+  const f=FILMS&&FILMS.perId[id]; if(!f) return;
+  try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
+  filmSluit(); const terug=document.activeElement;
+  const probeer=ld&&LD[ld]&&scherm==='quiz'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen';
+  const laag=document.createElement('div'); laag.className='filmlaag'; laag.id='filmLaag';
+  laag.setAttribute('role','dialog'); laag.setAttribute('aria-modal','true'); laag.setAttribute('aria-label',f.titel);
+  laag.innerHTML=`<div class="filmvak"><h2>${esc(f.titel)}</h2>
+    <video controls playsinline preload="metadata" crossorigin="anonymous" poster="${filmUrl(f,'-poster.jpg')}"><source src="${filmUrl(f,'.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f,'.vtt')}" default></video>
+    <div class="knoppen">${probeer?`<button class="knop" type="button" onclick="filmProbeer('${ld}')">Probeer er nu zelf een →</button>`:''}<button class="knop zacht" type="button" onclick="filmSluit()">Sluiten</button></div></div>`;
+  laag.addEventListener('click',e=>{ if(e.target===laag) filmSluit() });
+  laag._terug=terug; document.body.appendChild(laag); document.body.classList.add('filmopen');
+  const v=laag.querySelector('video'); v.addEventListener('play',()=>filmLocalZet(x=>{ x.b=Object.assign({},x.b,{[id]:1}) }),{once:true});
+  try{ v.focus() }catch(e){}
+}
+function filmSluit(){
+  const l=document.getElementById('filmLaag'); if(!l) return;
+  try{ l.querySelector('video').pause() }catch(e){}
+  l.remove(); document.body.classList.remove('filmopen'); try{ l._terug&&l._terug.focus() }catch(e){}
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('filmLaag')) filmSluit() });
+// na het filmpje: een makkelijkere vraag van hetzelfde leerdoel (trede 2)
+function filmProbeer(ld){
+  filmSluit(); let it; try{ it=maakItem(ld,{trede:2,bron:'film'}) }catch(e){ return }
+  Q={it,keuze:null,klaar:false}; go('quiz');
+}
+// kaart op het beginscherm (gevuld zodra de lijst geladen is)
+function filmKaartHtml(){
+  if(!FILMS) return '';
+  const g=filmGroep(S&&S.niv), n=FILMS.lijst.filter(f=>f.groep===g).length;
+  return `<div class="kaart"><h3 class="kaartkop">Uitlegfilmpjes</h3><p class="klein" style="margin:0 0 10px">${n?`${n} filmpjes bij jouw niveau.`:'Korte filmpjes die stap voor stap uitleggen hoe het werkt.'}</p><button class="knop zacht klein vol" onclick="go('films')">Bekijk de uitlegfilmpjes</button></div>`;
+}
+function filmKaartVullen(){ const el=document.getElementById('filmKaart'); if(el) el.innerHTML=filmKaartHtml() }
+// de uitlegbibliotheek: filmpjes van het eigen niveau bovenaan, de rest per groep om door te bladeren
+SCHERMEN.films=function(){
+  const kop=`<div class="wrap smal"><span class="eyebrow">Uitlegfilmpjes</span><h1>Kijk hoe het werkt</h1></div>`;
+  if(FILMS===null){ filmsLaden(); return kop+`<div class="wrap smal"><div class="kaart"><p>Even laden…</p></div></div>` }
+  if(!FILMS) return kop+`<div class="wrap smal"><div class="kaart"><p>De filmpjes zijn nu niet te laden. Probeer het later nog eens.</p><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
+  const b=filmLocal().b||{}, g=filmGroep(S&&S.niv);
+  const tegel=f=>`<button class="filmtegel" type="button" onclick="filmOpen('${f.id}')"><img src="${filmUrl(f,'-poster.jpg')}" alt="" loading="lazy"><span><b>${esc(f.titel)}</b>${b[f.id]?'<small>✓ bekeken</small>':''}</span></button>`;
+  const groepen=[...new Set(FILMS.lijst.map(f=>f.groep))].sort((x,y)=>Math.abs(x-g)-Math.abs(y-g)||x-y);
+  const naam=x=>x<=8?'groep '+x:'klas '+(x-8);
+  const blok=x=>{ const l=FILMS.lijst.filter(f=>f.groep===x); return `<div class="filmrij">${l.map(tegel).join('')}</div>` };
+  const eigen=groepen[0];
+  return kop+`<div class="wrap smal"><div class="kaart"><h3 class="kaartkop">${eigen===g?'Bij jouw niveau':'Het dichtst bij jouw niveau'} <span class="zacht">(${naam(eigen)})</span></h3>${blok(eigen)}</div>
+    ${groepen.slice(1).map(x=>`<details class="kaart"><summary class="kaartkop">${naam(x)}</summary>${blok(x)}</details>`).join('')}
+    <p><button class="knop zacht" onclick="go('home')">Terug</button></p></div>`;
+};
+
+// ---- inhaken zonder de gedeelde bestanden te wijzigen ----
+(function(){
+  const _fb=toonFeedback;
+  toonFeedback=function(it,res){ _fb(it,res);
+    if(res&&!res.goed){ try{ const h=filmNaFout(it); const fb=document.getElementById('qfb'); if(h&&fb) fb.insertAdjacentHTML('beforeend',h) }catch(e){} } };
+  const _lo=leeropdrachtHtml;
+  leeropdrachtHtml=function(it){ const h=_lo(it); let f=''; try{ f=filmBijNieuw(it.ld) }catch(e){}
+    return f?h.replace('</div><p class="eyebrow">Nu jij!</p>',f+'</div><p class="eyebrow">Nu jij!</p>'):h };
+  const _home=SCHERMEN.home;
+  SCHERMEN.home=function(...a){ const h=_home.apply(this,a); const k=`<div id="filmKaart">${filmKaartHtml()}</div>`;
+    const plek=h.indexOf('<div class="kaart"><h3 class="kaartkop">Jouw niveautoets');
+    return plek>0?h.slice(0,plek)+k+h.slice(plek):h };
+  const _quiz=quizHtml;
+  quizHtml=function(...a){ const h=_quiz.apply(this,a);
+    return Q&&Q.it&&Q.it.bron==='film'?h.replace('<div class="wrap" id="qz">','<div class="wrap" id="qz"><p class="eyebrow">Na het filmpje · probeer het zelf</p>'):h };
+  const _start=start;
+  start=function(...a){ const r=_start.apply(this,a); setTimeout(()=>{ try{ filmsLaden() }catch(e){} },1200); return r };
+})();
 
 // ===== Voorpagina en inlogpagina =====
 // engelsopniveau.nl opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
