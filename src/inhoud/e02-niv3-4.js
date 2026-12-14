@@ -362,19 +362,19 @@ PGO({id:'G4.vragen',niv:4,dom:'G',sub:'zinsbouw',naam:'Vragen met is, are, can e
   '@___ you happy?|Are|Do§Bij happy (to be) begin je met Are.|Is§Bij you hoort are.',
   '@___ the children at school?|Are|Is§The children is meervoud: are.|Do§Bij to be begin je met Are.']);
 spellingEN(4,'getallen','Getallen en dagen schrijven','Dagen van de week schrijf je in het Engels met een hoofdletter: [[Monday, Tuesday]]. Let op stille letters en lastige klanken: [[Wednesday, eight, eleven, twelve]].',[
-  'Monday|On ~ I go swimming.|monday,Mondey,Munday|Dagen schrijf je met een hoofdletter.',
-  'Tuesday|See you on ~.|Tuseday,Teusday,tuesday|T-u-e-s-day.',
+  'Monday|On ~ I go swimming.|Mondai,Mondey,Munday|Dagen schrijf je met een hoofdletter.',
+  'Tuesday|See you on ~.|Tuseday,Teusday,Tusday|T-u-e-s-day.',
   'Wednesday|On ~ we have art.|Wensday,Wendsday,Wednesdag|Je hoort de d niet, maar schrijft hem wel: Wed-nes-day.',
   'Thursday|~ is after Wednesday.|Thurtsday,Thirsday,Tursday|Th-u-r-s-day.',
   'eight|I am ~ years old.|eigt,ate,eiht|e-i-g-h-t: de gh hoor je niet.',
   'twelve|There are ~ months in a year.|twelf,twelv,twelfe|t-w-e-l-v-e.',
   'eleven|My brother is ~.|elefen,elevan,elleven|e-l-e-v-e-n.',
   'twenty|I have ~ books.|twendy,twentie,twenti|t-w-e-n-t-y.',
-  'Friday|On ~ we eat fish.|friday,Fryday,Fridey|Dagen schrijf je met een hoofdletter: F-r-i-d-a-y.',
-  'Saturday|On ~ I play football.|Saterday,Saturdey,saturday|S-a-t-u-r-d-a-y, met een hoofdletter.',
+  'Friday|On ~ we eat fish.|Fraiday,Fryday,Fridey|Dagen schrijf je met een hoofdletter: F-r-i-d-a-y.',
+  'Saturday|On ~ I play football.|Saterday,Saturdey,Satterday|S-a-t-u-r-d-a-y, met een hoofdletter.',
   'thirteen|My sister is ~.|thirtien,therteen,thirdteen|t-h-i-r-t-e-e-n.',
   'forty|There are ~ children in the hall.|fourty,forthy,fortie|forty schrijf je zonder u: f-o-r-t-y.',
-  'Sunday|On ~ we visit grandma.|sunday,Sundey,Zunday|S-u-n-d-a-y, met een hoofdletter.']);
+  'Sunday|On ~ we visit grandma.|Sonday,Sundey,Zunday|S-u-n-d-a-y, met een hoofdletter.']);
 SBE({id:'G4.saboteur',niv:4,dom:'G',sub:'schrijven',naam:'Vind de fout in het briefje',tag:'grammatica',
   uitleg:'Lees elke zin hardop. Let op am/is/are, have/has, a/an en hoofdletters bij namen en dagen.'},[
   'Een berichtje van Sam:|Hi, I am Sam. # I {is→am} ten years old. # I have a sister. # Her name is Mia.|Bij I hoort am.',

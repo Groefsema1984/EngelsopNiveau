@@ -159,7 +159,7 @@ spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die
   'listen|~ to the teacher.|lisen,lissen,listn|Je hoort de t niet, maar hij staat er wel: lis-ten.',
   'write|~ your name here.|rite,wright,writ|Je hoort de w niet: w-r-i-t-e.',
   'knee|I hurt my ~.|nee,kne,knie|Je hoort de k niet: k-n-e-e.',
-  'Wednesday|We have art on ~.|Wensday,Wednesdag,wednesday|Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.',
+  'Wednesday|We have art on ~.|Wensday,Wednesdag,Wedensday|Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.',
   'favourite|Blue is my ~ colour.|favorite,favourit,faveourite|Brits-Engels: favourite, met ou. (Amerikaans: favorite.)',
   'friend|My best ~ is called Sam.|freind,frend,friendd|i voor e: f-r-i-e-n-d.',
   'school|We go to ~ by bike.|scool,shool,skool|Je hoort de h niet: s-c-h-o-o-l.',

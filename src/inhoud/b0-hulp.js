@@ -105,8 +105,8 @@ function VG(def,regels){
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     // kleine letter vooraan (behalve I): anders verklapt de hoofdletter welk deel eerst komt (kwaliteitsronde 14-12)
-    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(kleinBegin(d,v.delen))}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
-    opties:v=>v.delen.slice(0,4).map((d,i)=>[esc(kleinBegin(d,v.delen)),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat vooraan hoort. Dat noemt het onderwerp of wat er eerst gebeurt.','verband']),
+    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(kleinBegin(d))}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
+    opties:v=>v.delen.filter((d,i,a)=>a.findIndex(x=>x.toLowerCase()===d.toLowerCase())===i).slice(0,4).map((d,i)=>[esc(kleinBegin(d)),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat vooraan hoort. Dat noemt het onderwerp of wat er eerst gebeurt.','verband']),
     volg:v=>({vraag:v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }

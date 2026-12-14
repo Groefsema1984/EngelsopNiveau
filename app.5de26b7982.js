@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd92f56b4fd';
+const BOUW = '5de26b7982';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1277,8 +1277,8 @@ function VG(def,regels){
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     // kleine letter vooraan (behalve I): anders verklapt de hoofdletter welk deel eerst komt (kwaliteitsronde 14-12)
-    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(kleinBegin(d,v.delen))}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
-    opties:v=>v.delen.slice(0,4).map((d,i)=>[esc(kleinBegin(d,v.delen)),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat vooraan hoort. Dat noemt het onderwerp of wat er eerst gebeurt.','verband']),
+    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(kleinBegin(d))}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
+    opties:v=>v.delen.filter((d,i,a)=>a.findIndex(x=>x.toLowerCase()===d.toLowerCase())===i).slice(0,4).map((d,i)=>[esc(kleinBegin(d)),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat vooraan hoort. Dat noemt het onderwerp of wat er eerst gebeurt.','verband']),
     volg:v=>({vraag:v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }
@@ -2307,19 +2307,19 @@ PGO({id:'G4.vragen',niv:4,dom:'G',sub:'zinsbouw',naam:'Vragen met is, are, can e
   '@___ you happy?|Are|Do§Bij happy (to be) begin je met Are.|Is§Bij you hoort are.',
   '@___ the children at school?|Are|Is§The children is meervoud: are.|Do§Bij to be begin je met Are.']);
 spellingEN(4,'getallen','Getallen en dagen schrijven','Dagen van de week schrijf je in het Engels met een hoofdletter: [[Monday, Tuesday]]. Let op stille letters en lastige klanken: [[Wednesday, eight, eleven, twelve]].',[
-  'Monday|On ~ I go swimming.|monday,Mondey,Munday|Dagen schrijf je met een hoofdletter.',
-  'Tuesday|See you on ~.|Tuseday,Teusday,tuesday|T-u-e-s-day.',
+  'Monday|On ~ I go swimming.|Mondai,Mondey,Munday|Dagen schrijf je met een hoofdletter.',
+  'Tuesday|See you on ~.|Tuseday,Teusday,Tusday|T-u-e-s-day.',
   'Wednesday|On ~ we have art.|Wensday,Wendsday,Wednesdag|Je hoort de d niet, maar schrijft hem wel: Wed-nes-day.',
   'Thursday|~ is after Wednesday.|Thurtsday,Thirsday,Tursday|Th-u-r-s-day.',
   'eight|I am ~ years old.|eigt,ate,eiht|e-i-g-h-t: de gh hoor je niet.',
   'twelve|There are ~ months in a year.|twelf,twelv,twelfe|t-w-e-l-v-e.',
   'eleven|My brother is ~.|elefen,elevan,elleven|e-l-e-v-e-n.',
   'twenty|I have ~ books.|twendy,twentie,twenti|t-w-e-n-t-y.',
-  'Friday|On ~ we eat fish.|friday,Fryday,Fridey|Dagen schrijf je met een hoofdletter: F-r-i-d-a-y.',
-  'Saturday|On ~ I play football.|Saterday,Saturdey,saturday|S-a-t-u-r-d-a-y, met een hoofdletter.',
+  'Friday|On ~ we eat fish.|Fraiday,Fryday,Fridey|Dagen schrijf je met een hoofdletter: F-r-i-d-a-y.',
+  'Saturday|On ~ I play football.|Saterday,Saturdey,Satterday|S-a-t-u-r-d-a-y, met een hoofdletter.',
   'thirteen|My sister is ~.|thirtien,therteen,thirdteen|t-h-i-r-t-e-e-n.',
   'forty|There are ~ children in the hall.|fourty,forthy,fortie|forty schrijf je zonder u: f-o-r-t-y.',
-  'Sunday|On ~ we visit grandma.|sunday,Sundey,Zunday|S-u-n-d-a-y, met een hoofdletter.']);
+  'Sunday|On ~ we visit grandma.|Sonday,Sundey,Zunday|S-u-n-d-a-y, met een hoofdletter.']);
 SBE({id:'G4.saboteur',niv:4,dom:'G',sub:'schrijven',naam:'Vind de fout in het briefje',tag:'grammatica',
   uitleg:'Lees elke zin hardop. Let op am/is/are, have/has, a/an en hoofdletters bij namen en dagen.'},[
   'Een berichtje van Sam:|Hi, I am Sam. # I {is→am} ten years old. # I have a sister. # Her name is Mia.|Bij I hoort am.',
@@ -2534,7 +2534,7 @@ spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die
   'listen|~ to the teacher.|lisen,lissen,listn|Je hoort de t niet, maar hij staat er wel: lis-ten.',
   'write|~ your name here.|rite,wright,writ|Je hoort de w niet: w-r-i-t-e.',
   'knee|I hurt my ~.|nee,kne,knie|Je hoort de k niet: k-n-e-e.',
-  'Wednesday|We have art on ~.|Wensday,Wednesdag,wednesday|Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.',
+  'Wednesday|We have art on ~.|Wensday,Wednesdag,Wedensday|Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.',
   'favourite|Blue is my ~ colour.|favorite,favourit,faveourite|Brits-Engels: favourite, met ou. (Amerikaans: favorite.)',
   'friend|My best ~ is called Sam.|freind,frend,friendd|i voor e: f-r-i-e-n-d.',
   'school|We go to ~ by bike.|scool,shool,skool|Je hoort de h niet: s-c-h-o-o-l.',
