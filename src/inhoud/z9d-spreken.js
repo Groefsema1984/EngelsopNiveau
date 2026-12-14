@@ -23,6 +23,7 @@
     const begin=voor.length?`<br>Je antwoord begint met: <b>${E(esc(voor.join(' ')))}</b>`:'';
     return {vraag:vraag+begin+'<br><i>Zet de stukjes van je antwoord in de goede volgorde.</i>',delen:delen.map(d=>E(esc(d))),ook};
   };
+  globalThis.volgAntwoordEN=volgVan;   // ronde 14: ook gebruikt door z9m-ronde14.js voor niveau 4
   // ronde 13 (14-12, akkoord Sander): ook de spreektaken uit h13-spreken.js (bestellen, de weg, mening, klagen enz.)
   const SPREEKTAAK=/^M\d+\.(bestellen|weg|mening|winkel|klagen|voorstel|reserveren|vragen|verduidelijking|presenteren)$/;
   for(const ld of LDS){
