@@ -106,7 +106,7 @@ WT_THEMAS.push(
  "bypass|omzeilen, rondweg|They built a ~ around the village.","cruelty|wreedheid|Animal ~ is a crime.","mentality|mentaliteit|The team has a winning ~.",
  "phenomenal|fenomenaal|Her performance was ~.","predictable|voorspelbaar|The ending of the film was ~.","reckon|denken, schatten|I ~ it will rain later.",
  "stubborn|koppig|He is too ~ to admit he was wrong.","summon|ontbieden, oproepen|The headteacher ~ed the boys to his office.","unveil|onthullen|The mayor ~ed the new statue.",
- "accelerate|versnellen|Rising temperatures ~ the melting of ice.","accomplishment|prestatie|Finishing the marathon was a real ~.","counterpart|tegenhanger, collega|The minister met her German ~.",
+ "accelerate|versnellen|Rising temperatures ~ the melting of ice.","accomplishment|prestatie|Finishing the marathon was a real ~.","counterpart|ambtgenoot, collega|The minister met her German ~.",
  "enact|uitvaardigen, invoeren|Parliament ~ed a new law.","forthcoming|aanstaand, bereid|Details will be announced in the ~ weeks.","infamous|berucht|The prison is ~ for its harsh conditions.",
  "naive|naïef|It was ~ of me to believe him.","prestige|aanzien, prestige|The job brings a lot of ~.","rigid|star, onbuigzaam|The rules are too ~.",
  "terminate|beëindigen|The contract was ~d.","vivid|levendig|She has a ~ imagination.","arrogant|arrogant|He is clever but ~."]},

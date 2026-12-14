@@ -188,7 +188,15 @@ nazeggen(5,'uitspraak','Lastige woorden uitspreken',[
   'The theatre is near the church.|Het theater is vlak bij de kerk.|the theater is near the church',
   'I have three brothers and one sister.|Ik heb drie broers en één zus.',
   'What time does the film start?|Hoe laat begint de film?',
-  'These shoes are too small for me.|Deze schoenen zijn te klein voor mij.']);
+  'These shoes are too small for me.|Deze schoenen zijn te klein voor mij.',
+  'I think it will rain this afternoon.|Ik denk dat het vanmiddag gaat regenen.',
+  'Three thin thieves thought a thousand thoughts.|Drie dunne dieven dachten duizend gedachten.',
+  'We went to the library on Wednesday.|We gingen woensdag naar de bibliotheek.',
+  'The answer to question four is wrong.|Het antwoord op vraag vier is fout.',
+  'My brother is thirteen years old.|Mijn broer is dertien jaar oud.',
+  'Do you want to watch a film tonight?|Wil je vanavond een film kijken?',
+  'Breakfast is the most important meal.|Het ontbijt is de belangrijkste maaltijd.',
+  'There are thirty children in my class.|Er zitten dertig kinderen in mijn klas.']);
 zegEN({id:'M5.reageren',niv:5,dom:'M',sub:'reageren',naam:'Reageren op wat iemand vertelt',opdracht:'Wat zeg je terug?'},[
   'Je vriendin zegt: [[I\'m going to Disneyland tomorrow!]]|Wow, that\'s great! Have fun! / That\'s great! Have fun!|Oh, I\'m so sorry to hear that.§Dat zeg je als iemand iets naars vertelt.|Yes, I am going tomorrow.§Jij gaat niet: zij vertelt over haar uitje.|Me too, I\'m ill today.§Dat past niet bij wat zij vertelt.',
   'Een klasgenoot zegt: [[My cat died yesterday.]]|Oh no, I\'m so sorry. / I\'m so sorry.|Great, have a lot of fun!§Dat is heel onaardig bij slecht nieuws.|That\'s cool! Well done!§Dat past niet bij verdrietig nieuws.|Yes, please, thank you.§Dat betekent: ja, graag, dank je.',
@@ -379,7 +387,15 @@ PG({id:'G6.vaak',niv:6,dom:'G',sub:'zinsbouw',naam:'always, often, never: waar i
   'Welke zin is goed?|@She often reads in bed.|@She reads often in bed.§often staat vóór het werkwoord.|@She often read in bed.§Bij she: reads.',
   'Welke zin is goed?|@The bus is sometimes late.|@The bus sometimes is late.§Bij is staat sometimes erachter.|@The bus is late sometimes always.§Sometimes en always samen kan niet.',
   'Welke zin is goed?|@They always eat breakfast together.|@They eat always breakfast together.§always staat vóór het werkwoord.|@Always they eats breakfast together.§Bij they: eat, zonder -s.',
-  'Welke zin is goed?|@He is usually very tired on Fridays.|@He usually is very tired on Fridays.§Bij is staat usually erachter.|@He is very tired usually on Fridays.§usually staat direct achter is.']);
+  'Welke zin is goed?|@He is usually very tired on Fridays.|@He usually is very tired on Fridays.§Bij is staat usually erachter.|@He is very tired usually on Fridays.§usually staat direct achter is.',
+  'Welke zin is goed?|@My sister often helps me with my homework.|@My sister helps often me with my homework.§often staat vóór het werkwoord.|@Often my sister help me with my homework.§Bij my sister: helps.',
+  'Welke zin is goed?|@We are never bored at the beach.|@We never are bored at the beach.§Bij are staat never erachter.|@We are bored never at the beach.§never staat direct achter are.',
+  'Welke zin is goed?|@I usually get up at seven o\'clock.|@I get usually up at seven o\'clock.§usually staat vóór het werkwoord.|@I get up usually at seven o\'clock.§usually staat vóór get up, niet erachter.',
+  'Welke zin is goed?|@Our teacher is always friendly.|@Our teacher always is friendly.§Bij is staat always erachter.|@Always our teacher friendly.§Er ontbreekt een werkwoord.',
+  'Welke zin is goed?|@Tom never forgets his lunch.|@Tom forgets never his lunch.§never staat vóór het werkwoord.|@Tom doesn\'t never forget his lunch.§Dubbele ontkenning: never alleen is genoeg.',
+  'Welke zin is goed?|@They sometimes visit their grandparents.|@They visit sometimes their grandparents.§sometimes staat vóór het werkwoord.|@They sometimes visits their grandparents.§Bij they: visit, zonder -s.',
+  'Welke zin is goed?|@The shop is usually closed on Mondays.|@The shop usually is closed on Mondays.§Bij is staat usually erachter.|@The shop is closed usually on Mondays.§usually staat direct achter is.',
+  'Welke zin is goed?|@I often listen to music in the car.|@I listen often to music in the car.§often staat vóór het werkwoord.|@Often listen I to music in the car.§Na often komt eerst wie het doet: I often listen.']);
 PG({id:'G6.voornaamwoorden',niv:6,dom:'G',sub:'woordsoorten',naam:'me, him, her, us, them',opdracht:'Kies het goede woord.',
   uitleg:'Als onderwerp: [[I, you, he, she, it, we, they]]. Na een werkwoord of voorzetsel: [[me, you, him, her, it, us, them]]: [[Can you help me? I like them. This is for her.]]'},[
   '@Can you help ___, please?|me|I§Na help (werkwoord) gebruik je me.|my§my staat voor een zelfstandig naamwoord (my bag).',

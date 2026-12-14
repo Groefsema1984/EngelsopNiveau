@@ -205,7 +205,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '95859440b8';
+const BOUW = '1c19cc8838';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2027,7 +2027,15 @@ PG({id:'G3.aan',niv:3,dom:'G',sub:'woordsoorten',naam:'a of an',opdracht:'Kies <
   'Welke is goed?|@a cat|@an cat§cat begint met een medeklinker: a cat.|@a cats§Na a of an komt één ding, geen meervoud.',
   'Welke is goed?|@an owl|@a owl§owl begint met een klinkerklank: an owl.|@an owls§Na a of an komt één ding, geen meervoud.',
   'Welke is goed?|@a pencil|@an pencil§pencil begint met een medeklinker: a pencil.|@a pencils§Na a of an komt één ding, geen meervoud.',
-  'Welke is goed?|@an ant|@a ant§ant begint met een klinkerklank: an ant.|@an ants§Na a of an komt één ding, geen meervoud.']);
+  'Welke is goed?|@an ant|@a ant§ant begint met een klinkerklank: an ant.|@an ants§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@an insect|@a insect§insect begint met een klinkerklank: an insect.|@an insects§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@a rabbit|@an rabbit§rabbit begint met een medeklinker: a rabbit.|@a rabbits§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@an onion|@a onion§onion begint met een klinkerklank: an onion.|@an onions§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@a tiger|@an tiger§tiger begint met een medeklinker: a tiger.|@a tigers§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@an octopus|@a octopus§octopus begint met een klinkerklank: an octopus.|@an octopuses§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@a lemon|@an lemon§lemon begint met een medeklinker: a lemon.|@a lemons§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@an igloo|@a igloo§igloo begint met een klinkerklank: an igloo.|@an igloos§Na a of an komt één ding, geen meervoud.',
+  'Welke is goed?|@a sandwich|@an sandwich§sandwich begint met een medeklinker: a sandwich.|@a sandwiches§Na a of an komt één ding, geen meervoud.']);
 PG({id:'G3.meervoud',niv:3,dom:'G',sub:'woordsoorten',naam:'Meervoud: -s, -es en uitzonderingen',opdracht:'Wat is het meervoud?',
   uitleg:'Meestal zet je <b>-s</b> achter het woord: [[cat → cats]]. Na s, sh, ch, x: <b>-es</b> ([[box → boxes]]). Medeklinker + y wordt <b>-ies</b> ([[baby → babies]]). Een paar woorden zijn anders: [[child → children, man → men, woman → women, foot → feet, mouse → mice]].'},[
   '@one cat, two ___|cats|cates§Gewoon -s erachter.|cat§Bij twee hoort meervoud.',
@@ -2517,7 +2525,15 @@ nazeggen(5,'uitspraak','Lastige woorden uitspreken',[
   'The theatre is near the church.|Het theater is vlak bij de kerk.|the theater is near the church',
   'I have three brothers and one sister.|Ik heb drie broers en één zus.',
   'What time does the film start?|Hoe laat begint de film?',
-  'These shoes are too small for me.|Deze schoenen zijn te klein voor mij.']);
+  'These shoes are too small for me.|Deze schoenen zijn te klein voor mij.',
+  'I think it will rain this afternoon.|Ik denk dat het vanmiddag gaat regenen.',
+  'Three thin thieves thought a thousand thoughts.|Drie dunne dieven dachten duizend gedachten.',
+  'We went to the library on Wednesday.|We gingen woensdag naar de bibliotheek.',
+  'The answer to question four is wrong.|Het antwoord op vraag vier is fout.',
+  'My brother is thirteen years old.|Mijn broer is dertien jaar oud.',
+  'Do you want to watch a film tonight?|Wil je vanavond een film kijken?',
+  'Breakfast is the most important meal.|Het ontbijt is de belangrijkste maaltijd.',
+  'There are thirty children in my class.|Er zitten dertig kinderen in mijn klas.']);
 zegEN({id:'M5.reageren',niv:5,dom:'M',sub:'reageren',naam:'Reageren op wat iemand vertelt',opdracht:'Wat zeg je terug?'},[
   'Je vriendin zegt: [[I\'m going to Disneyland tomorrow!]]|Wow, that\'s great! Have fun! / That\'s great! Have fun!|Oh, I\'m so sorry to hear that.§Dat zeg je als iemand iets naars vertelt.|Yes, I am going tomorrow.§Jij gaat niet: zij vertelt over haar uitje.|Me too, I\'m ill today.§Dat past niet bij wat zij vertelt.',
   'Een klasgenoot zegt: [[My cat died yesterday.]]|Oh no, I\'m so sorry. / I\'m so sorry.|Great, have a lot of fun!§Dat is heel onaardig bij slecht nieuws.|That\'s cool! Well done!§Dat past niet bij verdrietig nieuws.|Yes, please, thank you.§Dat betekent: ja, graag, dank je.',
@@ -2708,7 +2724,15 @@ PG({id:'G6.vaak',niv:6,dom:'G',sub:'zinsbouw',naam:'always, often, never: waar i
   'Welke zin is goed?|@She often reads in bed.|@She reads often in bed.§often staat vóór het werkwoord.|@She often read in bed.§Bij she: reads.',
   'Welke zin is goed?|@The bus is sometimes late.|@The bus sometimes is late.§Bij is staat sometimes erachter.|@The bus is late sometimes always.§Sometimes en always samen kan niet.',
   'Welke zin is goed?|@They always eat breakfast together.|@They eat always breakfast together.§always staat vóór het werkwoord.|@Always they eats breakfast together.§Bij they: eat, zonder -s.',
-  'Welke zin is goed?|@He is usually very tired on Fridays.|@He usually is very tired on Fridays.§Bij is staat usually erachter.|@He is very tired usually on Fridays.§usually staat direct achter is.']);
+  'Welke zin is goed?|@He is usually very tired on Fridays.|@He usually is very tired on Fridays.§Bij is staat usually erachter.|@He is very tired usually on Fridays.§usually staat direct achter is.',
+  'Welke zin is goed?|@My sister often helps me with my homework.|@My sister helps often me with my homework.§often staat vóór het werkwoord.|@Often my sister help me with my homework.§Bij my sister: helps.',
+  'Welke zin is goed?|@We are never bored at the beach.|@We never are bored at the beach.§Bij are staat never erachter.|@We are bored never at the beach.§never staat direct achter are.',
+  'Welke zin is goed?|@I usually get up at seven o\'clock.|@I get usually up at seven o\'clock.§usually staat vóór het werkwoord.|@I get up usually at seven o\'clock.§usually staat vóór get up, niet erachter.',
+  'Welke zin is goed?|@Our teacher is always friendly.|@Our teacher always is friendly.§Bij is staat always erachter.|@Always our teacher friendly.§Er ontbreekt een werkwoord.',
+  'Welke zin is goed?|@Tom never forgets his lunch.|@Tom forgets never his lunch.§never staat vóór het werkwoord.|@Tom doesn\'t never forget his lunch.§Dubbele ontkenning: never alleen is genoeg.',
+  'Welke zin is goed?|@They sometimes visit their grandparents.|@They visit sometimes their grandparents.§sometimes staat vóór het werkwoord.|@They sometimes visits their grandparents.§Bij they: visit, zonder -s.',
+  'Welke zin is goed?|@The shop is usually closed on Mondays.|@The shop usually is closed on Mondays.§Bij is staat usually erachter.|@The shop is closed usually on Mondays.§usually staat direct achter is.',
+  'Welke zin is goed?|@I often listen to music in the car.|@I listen often to music in the car.§often staat vóór het werkwoord.|@Often listen I to music in the car.§Na often komt eerst wie het doet: I often listen.']);
 PG({id:'G6.voornaamwoorden',niv:6,dom:'G',sub:'woordsoorten',naam:'me, him, her, us, them',opdracht:'Kies het goede woord.',
   uitleg:'Als onderwerp: [[I, you, he, she, it, we, they]]. Na een werkwoord of voorzetsel: [[me, you, him, her, it, us, them]]: [[Can you help me? I like them. This is for her.]]'},[
   '@Can you help ___, please?|me|I§Na help (werkwoord) gebruik je me.|my§my staat voor een zelfstandig naamwoord (my bag).',
@@ -8011,7 +8035,7 @@ WT_THEMAS.push(
  "bypass|omzeilen, rondweg|They built a ~ around the village.","cruelty|wreedheid|Animal ~ is a crime.","mentality|mentaliteit|The team has a winning ~.",
  "phenomenal|fenomenaal|Her performance was ~.","predictable|voorspelbaar|The ending of the film was ~.","reckon|denken, schatten|I ~ it will rain later.",
  "stubborn|koppig|He is too ~ to admit he was wrong.","summon|ontbieden, oproepen|The headteacher ~ed the boys to his office.","unveil|onthullen|The mayor ~ed the new statue.",
- "accelerate|versnellen|Rising temperatures ~ the melting of ice.","accomplishment|prestatie|Finishing the marathon was a real ~.","counterpart|tegenhanger, collega|The minister met her German ~.",
+ "accelerate|versnellen|Rising temperatures ~ the melting of ice.","accomplishment|prestatie|Finishing the marathon was a real ~.","counterpart|ambtgenoot, collega|The minister met her German ~.",
  "enact|uitvaardigen, invoeren|Parliament ~ed a new law.","forthcoming|aanstaand, bereid|Details will be announced in the ~ weeks.","infamous|berucht|The prison is ~ for its harsh conditions.",
  "naive|naïef|It was ~ of me to believe him.","prestige|aanzien, prestige|The job brings a lot of ~.","rigid|star, onbuigzaam|The rules are too ~.",
  "terminate|beëindigen|The contract was ~d.","vivid|levendig|She has a ~ imagination.","arrogant|arrogant|He is clever but ~."]},
@@ -8217,7 +8241,7 @@ WT_THEMAS.push(
  "strongly|sterk|I ~ believe that everybody should learn to swim.","atmosphere|sfeer, dampkring|The café has a cosy ~.","belief|overtuiging, geloof|It is a common ~ that cats hate water.",
  "carefully|voorzichtig, zorgvuldig|Read the question ~.","contrast|contrast, tegenstelling|In ~ to his sister, he is very quiet.","founder|oprichter|The ~ of the company is only 25.",
  "loose|los|One of my teeth is ~.","moral|moreel, moraal|The ~ of the story is: be kind.","package|pakket|A ~ arrived for you this morning.",
- "qualify|zich plaatsen, in aanmerking komen|Our team hopes to ~ for the final.","silence|stilte|There was a long ~ after the question.","supporter|aanhanger, supporter|Ajax ~s sang all through the match.",
+ "qualify|zich plaatsen, in aanmerking komen|Our team hopes to ~ for the final.","silence|stilte|There was a long ~ after the question.","supporter|supporter, voorstander|Ajax ~s sang all through the match.",
  "violent|gewelddadig|The film is too ~ for children.","formal|formeel|Use ~ language in a letter of application.","innocent|onschuldig|The court decided that he was ~."]},
 {id:"b1-vaak-18",niv:10,band:"B1",naam:"B1: veelgebruikte woorden 18",w:[
  "inform|informeren, op de hoogte brengen|Please ~ us if you are ill.","mystery|mysterie, raadsel|How the cat got on the roof is a ~.","palace|paleis|The king lives in a ~.",
