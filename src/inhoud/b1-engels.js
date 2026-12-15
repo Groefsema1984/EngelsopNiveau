@@ -218,6 +218,14 @@ const LEESUITLEG_EN={
   kritisch:'Waarom schreef de schrijver dit? Om te informeren, overtuigen, amuseren of waarschuwen? Let op woorden die een mening of toon laten zien ([[surely, absurd, sadly, of course]]). Een standpunt is wat de schrijver vindt, een argument is de reden.',
   fictie:'Bij een verhaal of gedicht: wie zijn de personages? Wat willen ze, en wat is het probleem? Let op hoe iemand zich voelt (dat staat er vaak niet letterlijk) en op beeldspraak.'
 };
+// uitleg vooraf per niveau: groep 3-8 alleen de signaalwoorden die in de vragen voorkomen, met vertaling (keuze Sander 15-12)
+function leesUitlegEN(s,niv){
+  if(s==='verbanden'&&niv<=6) return 'Signaalwoorden laten het verband zien: [[but]] (maar: tegenstelling), [[because]] (omdat: reden), [[so]] (dus: gevolg), [[for example]] (bijvoorbeeld). Verwijswoorden zoals [[it]] en [[they]] verwijzen terug: zoek waarnaar.';
+  if(s==='verbanden'&&niv<=8) return 'Signaalwoorden laten het verband zien: [[but, however]] (maar: tegenstelling), [[because]] (omdat: reden), [[so, therefore]] (dus: gevolg), [[for example]] (bijvoorbeeld). Verwijswoorden ([[it, they, this]]) verwijzen terug: zoek waarnaar.';
+  if(s==='kritisch'&&niv<=6) return 'Waarom schreef de schrijver dit? Om te informeren, over te halen of om je te laten lachen? Welke woorden laten zien wat de schrijver vindt? Bijvoorbeeld [[great]] (geweldig) of [[sadly]] (helaas).';
+  if(s==='kritisch'&&niv<=8) return 'Waarom schreef de schrijver dit? Om te informeren, overtuigen, amuseren of waarschuwen? Let op woorden die een mening laten zien, zoals [[of course]] (natuurlijk) en [[sadly]] (helaas). Een standpunt is wat de schrijver vindt, een argument is de reden.';
+  return LEESUITLEG_EN[s];
+}
 const TEKSTEN_EN=[];
 function TEKSTEN_EN_tel(niv){ return TEKSTEN_EN.filter(x=>x.niv===niv).length }
 function TEKSTE(niv,t){ t.niv=niv; t.id='e'+niv+'.'+(TEKSTEN_EN_tel(niv)+1); TEKSTEN_EN.push(t); if(typeof TEKSTEN!=='undefined') TEKSTEN.push(t); return t }
@@ -233,7 +241,7 @@ function leesLeerdoelenEN(){
    if(groot) klein.filter(s=>s!=='woordlezen').forEach(s=>{ pools[groot].push(...pools[s]); pools[s]=[] });
    soorten.forEach(s=>{
     const pool=pools[s]; if(!pool.length) return;
-    EN(L({id:`L${niv}.${s}`,niv,dom:'L',sub:s,naam:LEESNAAM_EN[s],uitleg:LEESUITLEG_EN[s],ctx:true,
+    EN(L({id:`L${niv}.${s}`,niv,dom:'L',sub:s,naam:LEESNAAM_EN[s],uitleg:leesUitlegEN(s,niv),ctx:true,
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN_EN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtmlEN(t,niv>=7):'' },
       vraag:v=>v.q.vraag,
