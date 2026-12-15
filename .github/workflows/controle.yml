@@ -21,7 +21,7 @@ jobs:
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
           node tools/taalcheck/taalcheck.mjs
-      - name: Alle opgaven (vorm)
+      - name: Alle opgaven (vorm, één goed antwoord) en lengte-cue (goede antwoord per leerdoel hoogstens 40% het langst)
         run: node tools/controleer.js
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js

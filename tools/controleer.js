@@ -17,7 +17,7 @@ const N=+process.env.N||300;
 // Uitgezonderd: woordbetekenissen die automatisch uit woordenlijsten komen (W) en losse winkelzinnen (M4.winkel).
 const VARIANT_MIN=15, VARIANT_MIN_58=12;
 // Kwaliteitsronde 14-12: geen uitzonderingen meer, ook woordenlijsten en winkelzinnen moeten onder de grens blijven.
-const LANG_GRENS=0.4, LANG_UIT=ld=>false;
+const LANG_GRENS=0.4, LANG_UIT=ld=>false; let totMc=0, totLang=0, maxLang=0;   // lengte-cue totaal (kwaliteitsnorm 6)
 const UITLEG_PER_KEUZE=ld=>/^L\d+\.(hoofdzaak|verbanden|kritisch|fictie)$|^G\d+\.foutwoord$|^M\d+\.cultuur$/.test(ld.id);
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
@@ -61,6 +61,7 @@ for(const ld of LDS){
       if(vorm==='koppel'){ const l=it.paren.map(p=>p[0]),r=it.paren.map(p=>p[1]); if(new Set(l).size!==l.length||new Set(r).size!==r.length){ meld(ld,'koppel niet uniek '+JSON.stringify(it.paren)); break } }
     }
   }
+  totMc+=lmc; totLang+=llang; if(lmc>=6) maxLang=Math.max(maxLang,llang/lmc);
   if(lmc>=6&&llang/lmc>LANG_GRENS){ if(LANG_UIT(ld)){ console.log('⚠',ld.id,'goede antwoord vaak het langst ('+Math.round(100*llang/lmc)+'%, woordenlijst)'); waarsch++ } else meld(ld,'goede antwoord te vaak duidelijk het langst: '+Math.round(100*llang/lmc)+'% (grens '+100*LANG_GRENS+'%)') }
   // afspraak verbeterronde 5 (11-12): op havo/vwo (niveau 9-12) heeft elk leerdoel minstens 15 verschillende vragen,
   // anders onthoudt een leerling bij herhalen het antwoord in plaats van de stof. Verschillend = andere vraag, tekst of goed antwoord.
@@ -75,5 +76,6 @@ for(const ld of LDS){
 const tel={}; LDS.forEach(l=>{ const k=l.niv+'.'+l.dom; tel[k]=(tel[k]||0)+1 });
 for(let n=1;n<=NIVEAUS.length;n++) for(const d of DOMEINEN.filter(x=>n>=(x.vanaf||1)).map(x=>x.id)){ const k=tel[n+'.'+d]||0; if(k<1){ console.log('✗ Niveau '+n+' '+d+': geen leerdoelen'); fouten++ } else if(k<3){ console.log('⚠ Niveau '+n+' '+d+': '+k+' leerdoelen'); waarsch++ } }
 const perNiv=NIVEAUS.map(x=>LDS.filter(l=>l.niv===x.n).length).join(' · ');
+console.log('lengte-cue (norm 6): goede antwoord duidelijk het langst in '+(totMc?Math.round(100*totLang/totMc):0)+'% van '+totMc+' meerkeuzevragen; hoogste per leerdoel '+Math.round(100*maxLang)+'% (grens '+100*LANG_GRENS+'%)');
 console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten gecontroleerd: '+fouten+' fouten, '+waarsch+' waarschuwingen');
 process.exit(fouten?1:0);
