@@ -55,6 +55,14 @@ jobs:
             echo "::error::index.html is niet bijgewerkt. Draai: python3 src/build.py"
             exit 1
           fi
+      - name: Voorleestest (geen emoji, niets dubbel of verborgen, niets aan elkaar geplakt, antwoord niet verklapt, lege plek, tekens)
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          sleep 1
+          node tools/voorleestest.js http://127.0.0.1:8765/index.html 6
+          kill %1
       - name: App in de browser
         run: |
           npm install --no-save playwright@1.49.1
