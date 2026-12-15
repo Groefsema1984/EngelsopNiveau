@@ -28,7 +28,7 @@ const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?
     for(const j in b){ const q=t.vragen[+j]; if(q&&(q[0]==='letterlijk'||q[0]==='afleiden')) opzoek[t.id+'|'+kaal(parseMC(q.slice(1).join('|')).vraag)]=b[j] } }
   const maak=v=>{ if(!v||!v.q) return null; const i=opzoek[v.tid+'|'+kaal(v.q.vraag)]; if(i==null) return null;
     const t=TEKSTEN_EN.find(x=>x.id===v.tid); const woorden=t.tekst.flatMap(leesZinnenEN); if(i>=woorden.length) return null;
-    return {vraag:`<span class="leestik"></span><b>${esc(t.titel)}</b><br>${v.q.vraag}<br><span class="zacht">Tik in de tekst op de zin waar het antwoord staat.</span>`,
+    return {vraag:`<span class="leestik"></span><b lang="en">${esc(t.titel)}</b><br>${enM(v.q.vraag)}<br><span class="zacht">Tik in de tekst op de zin waar het antwoord staat.</span>`,
       woorden,goed:[i],en:true,tag:'terugzoeken',
       uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waar dat staat, is nu groen.`} };
   const LEEG={vraag:'',woorden:['-'],goed:[0]};

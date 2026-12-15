@@ -78,7 +78,7 @@ function wtAfleiders(e,veld){
   const gekozen=shuffle(zelfde).slice(0,2).concat(shuffle(rest)).filter((x,i,a)=>a.findIndex(y=>y[veld]===x[veld])===i&&x[veld]!==e[veld]).slice(0,3);
   return gekozen.map(x=>x[veld]);
 }
-const wtZin=(e,gat)=>e.zin?esc(e.zin).replace('~',gat?'<span class="gat">…</span>':`<b>${esc(e.w)}</b>`):'';
+const wtZin=(e,gat)=>e.zin?esc(e.zin).replace('~',gat?'<span class="gat">…</span>':`<b>${esc(hoofdW(e.zin,e.w))}</b>`):'';
 SCHERMEN.wtKaart=function(){
   if(!WT) return SCHERMEN.woorden();
   const k=WT.rij[WT.i], e=k.e, n=WT.rij.length;

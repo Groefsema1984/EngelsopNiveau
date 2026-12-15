@@ -83,7 +83,7 @@ TEKSTE(3,{titel:'My school day',tekst:['Hi! I am Noah. I go to school by bike. S
   ['letterlijk','Wat eet Noah als lunch?','een boterham en een appel','een stuk pizza en een peer','een banaan en een koekje','soep met brood'],
   ['letterlijk','Hoe laat begint school?','half negen','acht uur','negen uur','half acht'],
   ['afleiden','Wat doet Noah graag?','sporten met vrienden','tekenen met zijn zus','lezen in de tuin','gamen op de computer'],
-  ['afleiden','Om twelve o\'clock is het…','middag (lunchtijd)','ochtend (ontbijttijd)','avond (etenstijd)','nacht (slaaptijd)']]});
+  ['afleiden','Om [[twelve o\'clock]] is het…','middag (lunchtijd)','ochtend (ontbijttijd)','avond (etenstijd)','nacht (slaaptijd)']]});
 TEKSTE(3,{titel:'A postcard',tekst:['Dear Grandma, We are in London! The weather is good. It is sunny and warm. Today we saw a big red bus. Tomorrow we go to the zoo. Love, Tim'],vragen:[
   ['letterlijk','Waar is Tim?','in Londen','in Parijs','thuis','in de dierentuin'],
   ['letterlijk','Hoe is het weer?','zonnig en warm','koud en bewolkt','regenachtig en koel','winderig en koud'],
@@ -304,7 +304,7 @@ TEKSTE(4,{titel:'A message from Mum',tekst:['Hi Lily! I am at work until six. Th
   ['kritisch','Welk woord laat zien dat mama het vriendelijk vraagt?','[[Please]]','[[fridge]]§Fridge (koelkast) zegt niets over hoe vriendelijk mama het vraagt.','[[work]]§Work (werk) zegt waar mama is, niet hoe ze het vraagt.','[[dog]]§Dog (hond) zegt waar het over gaat. Het zegt niet hoe vriendelijk het is.']]});
 
 // ---------- Niveau 4: grammatica en schrijven ----------
-PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',opdracht:'Kies of schrijf <b>have</b> of <b>has</b>.',
+PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',opdracht:'Kies of schrijf het goede woord.',
   uitleg:'Bezit (hebben): [[I have got, you have got, we have got, they have got]]. Bij he, she, it en één persoon of ding: [[has got]]. Kort: [[I\'ve got, she\'s got]].'},[
   '@I ___ got a sister.|have|has§Bij I hoort have.|am§Bezit is have got, niet am got.',
   '@She ___ got long hair.|has|have§Bij she hoort has.|is§Bezit is has got.',
@@ -362,19 +362,19 @@ PGO({id:'G4.vragen',niv:4,dom:'G',sub:'zinsbouw',naam:'Vragen met is, are, can e
   '@___ you happy?|Are|Do§Bij happy (to be) begin je met Are.|Is§Bij you hoort are.',
   '@___ the children at school?|Are|Is§The children is meervoud: are.|Do§Bij to be begin je met Are.']);
 spellingEN(4,'getallen','Getallen en dagen schrijven','Dagen van de week schrijf je in het Engels met een hoofdletter: [[Monday, Tuesday]]. Let op stille letters en lastige klanken: [[Wednesday, eight, eleven, twelve]].',[
-  'Monday|On ~ I go swimming.|monday,Mondey,Munday|Dagen schrijf je met een hoofdletter.',
-  'Tuesday|See you on ~.|Tuseday,Teusday,tuesday|T-u-e-s-day.',
+  'Monday|On ~ I go swimming.|Mondai,Mondey,Munday|Dagen schrijf je met een hoofdletter.',
+  'Tuesday|See you on ~.|Tuseday,Teusday,Tusday|T-u-e-s-day.',
   'Wednesday|On ~ we have art.|Wensday,Wendsday,Wednesdag|Je hoort de d niet, maar schrijft hem wel: Wed-nes-day.',
   'Thursday|~ is after Wednesday.|Thurtsday,Thirsday,Tursday|Th-u-r-s-day.',
   'eight|I am ~ years old.|eigt,ate,eiht|e-i-g-h-t: de gh hoor je niet.',
   'twelve|There are ~ months in a year.|twelf,twelv,twelfe|t-w-e-l-v-e.',
   'eleven|My brother is ~.|elefen,elevan,elleven|e-l-e-v-e-n.',
   'twenty|I have ~ books.|twendy,twentie,twenti|t-w-e-n-t-y.',
-  'Friday|On ~ we eat fish.|friday,Fryday,Fridey|Dagen schrijf je met een hoofdletter: F-r-i-d-a-y.',
-  'Saturday|On ~ I play football.|Saterday,Saturdey,saturday|S-a-t-u-r-d-a-y, met een hoofdletter.',
+  'Friday|On ~ we eat fish.|Fraiday,Fryday,Fridey|Dagen schrijf je met een hoofdletter: F-r-i-d-a-y.',
+  'Saturday|On ~ I play football.|Saterday,Saturdey,Satterday|S-a-t-u-r-d-a-y, met een hoofdletter.',
   'thirteen|My sister is ~.|thirtien,therteen,thirdteen|t-h-i-r-t-e-e-n.',
   'forty|There are ~ children in the hall.|fourty,forthy,fortie|forty schrijf je zonder u: f-o-r-t-y.',
-  'Sunday|On ~ we visit grandma.|sunday,Sundey,Zunday|S-u-n-d-a-y, met een hoofdletter.']);
+  'Sunday|On ~ we visit grandma.|Sonday,Sundey,Zunday|S-u-n-d-a-y, met een hoofdletter.']);
 SBE({id:'G4.saboteur',niv:4,dom:'G',sub:'schrijven',naam:'Vind de fout in het briefje',tag:'grammatica',
   uitleg:'Lees elke zin hardop. Let op am/is/are, have/has, a/an en hoofdletters bij namen en dagen.'},[
   'Een berichtje van Sam:|Hi, I am Sam. # I {is→am} ten years old. # I have a sister. # Her name is Mia.|Bij I hoort am.',

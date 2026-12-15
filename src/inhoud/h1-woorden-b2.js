@@ -50,7 +50,7 @@ WT_THEMAS.push(
 {id:"b2-vaak-6",niv:11,band:"B2",naam:"B2: woorden voor havo 6",w:[
  "regime|regime|The ~ did not allow free elections.","seal|zegel, afsluiten|~ the envelope before you post it.","shield|schild, beschermen|Sunglasses ~ your eyes from the sun.",
  "summit|top, topconferentie|World leaders met at the climate ~.","talented|getalenteerd|She is a very ~ musician.","throat|keel|I have a sore ~.",
- "awkward|ongemakkelijk, onhandig|There was an ~ silence.","celebrity|beroemdheid|A famous ~ opened the new shop.","construct|bouwen, construeren|They plan to ~ a new bridge.",
+ "awkward|ongemakkelijk, onhandig|There was an ~ silence.","celebrity|beroemdheid|A ~ opened the new shop.","construct|bouwen, construeren|They plan to ~ a new bridge.",
  "derive|afleiden, ontlenen|Many English words are ~d from Latin.","dialogue|dialoog|The ~ in this film is very funny.","educate|opvoeden, onderwijzen|Schools ~ children about health.",
  "eligible|in aanmerking komend|You are ~ to vote at eighteen.","framework|kader, raamwerk|The law gives a ~ for schools.","integrate|integreren|New students need time to ~.",
  "interaction|interactie, wisselwerking|There is little ~ between the two groups.","lifestyle|levensstijl|A healthy ~ includes sport and sleep.","overseas|overzee, in het buitenland|She studied ~ for a year.",
