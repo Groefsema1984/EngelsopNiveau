@@ -1,6 +1,9 @@
 // ===== Actief luisteren en lezen (verbeterronde 6, akkoord Sander 11-12) =====
 // 1) Gatendictee (K5-K12, leerdoel K{n}.gatdictee): je hoort een zin uit de luisterfragmenten van het niveau en typt
 //    het woord dat op de open plek hoort. Meerkeuze blijft als tweede vorm (toetsen, dyslexiemodus).
+// getallen als woord: ook goed als cijfer
+const GETAL_GAT_EN=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100,thousand:1000};
 // 2) Citeren en kort antwoord (L9-L12, leerdoel L{n}.citeren): zoals op het centraal examen. Citeer de eerste twee woorden
 //    van de zin die het antwoord geeft, of typ een kort antwoord (getal, jaartal, naam).
 // 3) Synoniemen en tegenstellingen zelf typen (W9-W12 .relaties), met beginletter en aantal letters als steun.
@@ -29,7 +32,7 @@
       dictee:v=>v.zin,
       vraag:v=>`🎧 Luister naar de zin. Welk woord hoort op de open plek?<br>${gat(v)}`,
       opties:v=>[[E(esc(v.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren'])),
-      antw:v=>v.w, fouten:v=>v.f.map(x=>[x,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren']),
+      antw:v=>v.w, alt:v=>{ const g=GETAL_GAT_EN.indexOf(v.w.toLowerCase()); return g>0?[String(g)]:(GETAL_TIENTAL_EN[v.w.toLowerCase()]?[String(GETAL_TIENTAL_EN[v.w.toLowerCase()])]:[]) },   // 'fifteen' of '15' is allebei goed gehoord fouten:v=>v.f.map(x=>[x,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren']),
       goedUitleg:v=>`Je hoorde: ${E(esc(v.zin))}`, gatPool:items});
   }
 

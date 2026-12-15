@@ -76,7 +76,7 @@
 // Brits Engels is de standaard, maar een Amerikaans woord of Amerikaanse spelling rekenen we niet fout.
 // Niet bij de spellingsdictees: daar oefen je juist de Britse spelling van het woord dat je hoort.
 (function(){
-  const ANDERS={ maths:['math'], headteacher:['head teacher','head','principal'], sofa:['couch','settee'], bike:['bicycle'], football:['soccer'],
+  const ANDERS={ maths:['math'], headteacher:['head teacher','headmaster','headmistress','head','principal'], sofa:['couch','settee'], bike:['bicycle'], football:['soccer'],
     shop:['store'], 'police officer':['policeman','policewoman'], 'shop assistant':['sales assistant','salesperson'], firefighter:['fireman','firewoman'],
     vet:['veterinarian'], 'watch TV':['watch television'], underground:['tube','subway'], plane:['aeroplane','airplane'], motorbike:['motorcycle'],
     lorry:['truck'], holiday:['vacation'], luggage:['baggage'], rubbish:['garbage','trash'], flat:['apartment'], autumn:['fall'], attic:['loft'],
@@ -105,7 +105,7 @@
     if(!ld.antw||ld.sub==='spelling'||!(ld.dom==='W'||ld.dom==='G')) continue;
     const oud=ld.alt;
     ld.alt=function(v){ const basis=[ld.antw(v)].concat(oud?oud(v):[]).map(x=>String(x));
-      const extra=[]; basis.forEach(b=>{ if(ld.sub==='vertalen') (ANDERS[b]||[]).forEach(x=>extra.push(x));
+      const extra=[]; basis.forEach(b=>{ if(ld.sub==='vertalen'||ld.sub==='context') (ANDERS[b]||[]).forEach(x=>extra.push(x));
         if(!/\s/.test(b)||b.split(' ').length<=3) extra.push(...amVormen(b)) });
       const fout=new Set((ld.fouten?ld.fouten(v):[]).map(f=>String(f[0]).toLowerCase()));
       return [...new Set(basis.slice(1).concat(extra))].filter(x=>x&&!fout.has(x.toLowerCase())) };

@@ -9,7 +9,7 @@ woordenEN(1,'kleuren','Kleuren',[
   'brown|bruin|The dog is ~.|🟤','pink|roze|The pig is ~.|🩷',
   'grey|grijs|The mouse is ~.|🩶',
   'gold|goud|The crown is ~.|👑',
-  'silver|zilver|The spoon is ~.|🥄']);
+  'silver|zilver|The spoon is ~.|🥈']);
 woordenEN(1,'dieren','Dieren',[
   'cat|kat|Look, a ~!|🐱','dog|hond|I have a ~.|🐶','bird|vogel|The ~ can fly.|🐦','fish|vis|The ~ can swim.|🐟',
   'horse|paard|I can ride a ~.|🐴','cow|koe|The ~ says moo.|🐮','pig|varken|The ~ is pink.|🐷','rabbit|konijn|My ~ can jump.|🐰',
@@ -122,7 +122,7 @@ woordenEN(2,'eten','Eten en drinken',[
   'tea|thee|A cup of ~.|🍵']);
 woordenEN(2,'kleding','Kleren',[
   'shirt|shirt, bloes|My ~ is white.|👕','trousers|lange broek|My ~ are blue.|👖','dress|jurk|A pink ~.|👗','shoes|schoenen|Put on your ~.|👟',
-  'hat|hoed, muts|A hat on my head: a ~.|🎩','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
+  'hat|hoed, muts|I wear a ~ on my head.|🎩','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
   'shorts|korte broek|I wear ~ in summer.|🩳',
   'boots|laarzen|It is wet. Put on your ~.|🥾',
   'gloves|handschoenen|Cold hands? Put on your ~.|🧤',
@@ -142,7 +142,7 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Point to the door.|👉🚪 naar de deur wijzen|👉🪟 naar het raam wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen',
   'Cut out the circle.|✂️ het rondje uitknippen|✏️ een rondje tekenen|🖍️ het rondje kleuren|📏 een lijn trekken',
   'Write your name.|✍️ je naam schrijven|🗣️ je naam zeggen|✏️ een tekening maken|📖 je naam lezen',
-  'Pack your bag.|🎒 je tas inpakken|🎒 je tas uitpakken|📖 je boek openen|🪑 gaan zitten',
+  'Pack your bag.|🎒 je tas inpakken|📚 je boeken uit je tas halen|📖 je boek openen|🪑 gaan zitten',
   'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|🪟 het raam opendoen',
   'Line up at the door.|🚶 in de rij gaan staan bij de deur|🚪 de deur opendoen|🪑 bij de deur gaan zitten|👉🚪 naar de deur wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(2,'informatie','Hoeveel en welke?',[
@@ -158,7 +158,7 @@ luisterZinnen(2,'informatie','Hoeveel en welke?',[
   'I have fourteen crayons.|?Hoeveel waskrijtjes heeft de spreker?|14|40|4|15',
   'My coat is green.|?Welke kleur heeft de jas?|🟢 groen|🟡 geel|🔵 blauw|⚪ wit',
   'There are nineteen chairs.|?Hoeveel stoelen zijn er?|19|9|90|17',
-  'I drink orange juice.|?Wat drinkt de spreker?|🧃 sinaasappelsap|🥛 een glas melk|💧 een glas water|🍵 een kopje thee'],{opdracht:'🎧 Luister goed. Wat hoor je?'});
+  'I drink orange juice.|?Wat drinkt het kind?|🧃 sinaasappelsap|🥛 een glas melk|💧 een glas water|🍵 een kopje thee'],{opdracht:'🎧 Luister goed. Wat hoor je?'});
 luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
   {titel:'Lunch met Ben',soort:'verhaaltje',tekst:'This is Ben. Ben is hungry. He has bread with cheese and an apple. He drinks milk. Yummy!',
    vragen:['Wat heeft Ben op zijn brood?|🧀 kaas|🥚 een ei|🍫 chocola|🍓 jam','Wat drinkt Ben?|🥛 melk|💧 water|🧃 sap|🍵 thee','Hoe voelt Ben zich eerst?|🍽️ hij heeft honger|😴 hij is moe|😢 hij is verdrietig|🥶 hij heeft het koud']},
@@ -172,15 +172,15 @@ luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
 // ---------- Niveau 2: spreken ----------
 nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[
   'Can I have some water, please?|Mag ik wat water, alsjeblieft?|can i have water please','I like pizza.|Ik vind pizza lekker.','I don\'t like cheese.|Ik vind kaas niet lekker.|i do not like cheese',
-  'An apple, please.|Een appel, alsjeblieft.','Yes, please.|Ja, graag.','No, thank you.|Nee, dank je.|no thanks','I am hungry.|Ik heb honger.|i\'m hungry','Yummy!|Lekker!',
+  'Apples are my favourite.|Appels vind ik het lekkerst.|apples are my favorite','Yes, please.|Ja, graag.','No, thank you.|Nee, dank je.|no thanks','I am hungry.|Ik heb honger.|i\'m hungry','Yummy!|Lekker!',
   'Can I have an apple, please?|Mag ik een appel, alsjeblieft?|can i have an apple',
   'I am thirsty.|Ik heb dorst.|i\'m thirsty',
   'I love chocolate.|Ik ben dol op chocola.',
   'More milk, please.|Meer melk, alsjeblieft.',
-  'This is delicious!|Dit is heel lekker!|this is yummy']);
+  'I am full.|Ik zit vol.|i\'m full']);
 nazeggen(2,'mijzelf','Over mezelf vertellen',[
   'I am eight years old.|Ik ben acht jaar.|i\'m eight;i am eight','I have a brother.|Ik heb een broer.','I have a sister.|Ik heb een zus.','My favourite colour is blue.|Mijn lievelingskleur is blauw.|my favorite colour is blue',
-  'This is my mum.|Dit is mijn mama.|this is my mom','I live in Holland.|Ik woon in Nederland.|i live in the netherlands','I can swim.|Ik kan zwemmen.','I like football.|Ik vind voetbal leuk.',
+  'This is my mum.|Dit is mijn mama.|this is my mom','I live in the Netherlands.|Ik woon in Nederland.|i live in holland','I can swim.|Ik kan zwemmen.','I like football.|Ik vind voetbal leuk.',
   'My name is Lotte.|Ik heet Lotte.|i\'m lotte;i am lotte',
   'I have got a dog.|Ik heb een hond.|i have a dog;i\'ve got a dog',
   'I like drawing.|Ik teken graag.|i like to draw',
