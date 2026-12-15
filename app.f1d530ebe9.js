@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '174839faf6';
+const BOUW = 'f1d530ebe9';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1919,7 +1919,7 @@ nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[
   'I am thirsty.|Ik heb dorst.|i\'m thirsty',
   'I love chocolate.|Ik ben dol op chocola.',
   'More milk, please.|Meer melk, alsjeblieft.',
-  'This is delicious!|Dit is heel lekker!|this is yummy']);
+  'I am full.|Ik zit vol.|i\'m full']);
 nazeggen(2,'mijzelf','Over mezelf vertellen',[
   'I am eight years old.|Ik ben acht jaar.|i\'m eight;i am eight','I have a brother.|Ik heb een broer.','I have a sister.|Ik heb een zus.','My favourite colour is blue.|Mijn lievelingskleur is blauw.|my favorite colour is blue',
   'This is my mum.|Dit is mijn mama.|this is my mom','I live in the Netherlands.|Ik woon in Nederland.|i live in holland','I can swim.|Ik kan zwemmen.','I like football.|Ik vind voetbal leuk.',

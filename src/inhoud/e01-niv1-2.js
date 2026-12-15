@@ -177,7 +177,7 @@ nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[
   'I am thirsty.|Ik heb dorst.|i\'m thirsty',
   'I love chocolate.|Ik ben dol op chocola.',
   'More milk, please.|Meer melk, alsjeblieft.',
-  'This is delicious!|Dit is heel lekker!|this is yummy']);
+  'I am full.|Ik zit vol.|i\'m full']);
 nazeggen(2,'mijzelf','Over mezelf vertellen',[
   'I am eight years old.|Ik ben acht jaar.|i\'m eight;i am eight','I have a brother.|Ik heb een broer.','I have a sister.|Ik heb een zus.','My favourite colour is blue.|Mijn lievelingskleur is blauw.|my favorite colour is blue',
   'This is my mum.|Dit is mijn mama.|this is my mom','I live in the Netherlands.|Ik woon in Nederland.|i live in holland','I can swim.|Ik kan zwemmen.','I like football.|Ik vind voetbal leuk.',
