@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e7df1ef8f5';
+const BOUW = 'f61f2670d0';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1533,12 +1533,14 @@ const synVan=w=>SYN_EN[w]||new Set();
 const TEG_EN={}; const tegEN=(a,b)=>{ (TEG_EN[a]=TEG_EN[a]||new Set()).add(b); (TEG_EN[b]=TEG_EN[b]||new Set()).add(a) };
 const NIET_AFL_EN={angry:['happy','glad','pleased','cheerful','upset','mad','annoyed','furious','cross'],cross:['angry','upset','mad','annoyed','furious','happy','glad','pleased'],
   calm:['relaxed','quiet','peaceful','nervous','worried','stressed'],happy:['glad','pleased','cheerful','sad','unhappy','upset','angry','thrilled'],sad:['unhappy','upset','happy','glad','cheerful','thrilled','excited'],
-  clean:['messy','untidy','tidy','mess','order'],dirty:['tidy','neat'],crowded:['quiet','cramped','busy','packed','spacious','roomy'],casual:['smart'],smart:['casual','fashionable','stylish','elegant'],
+  clean:['messy','untidy','tidy','mess','order'],dirty:['tidy','neat'],crowded:['quiet','cramped','busy','packed','spacious','roomy'],casual:['smart'],smart:['casual','fashionable','stylish','elegant','formal'],
   cosy:['comfy','comfortable','warm'],comfortable:['cosy','comfy'],mitigate:['intensify','worsen','increase'],explicit:['unclear','ambiguous','vague','unambiguous'],clear:['unambiguous','explicit'],
-  cure:['treatment','therapy'],claim:['maintain','state','argue'],diminish:['weaken','mitigate','reduce'],undermine:['diminish','damage'],weaken:['diminish','undermine'],
+  cure:['treatment','therapy'],claim:['maintain','state','argue'],diminish:['weaken','mitigate','reduce','strengthen'],undermine:['diminish','damage'],weaken:['diminish','undermine'],
   scared:['anxious','nervous','calm','relaxed'],afraid:['anxious','nervous'],worried:['afraid','scared'],anxious:['afraid','scared'],nervous:['scared','afraid'],
   excited:['calm','relaxed'],kind:['rude','selfish','unkind'],mess:['messy','tidy','untidy','clean','dirty'],messy:['mess','order','dirty','clean'],
-  shout:['mumble','mutter'],whisper:['mumble','mutter'],mumble:['whisper'],mutter:['whisper'],strong:['tired','exhausted']};
+  shout:['mumble','mutter'],whisper:['mumble','mutter'],mumble:['whisper'],mutter:['whisper'],strong:['tired','exhausted'],
+  funny:['boring','dull'],boring:['brilliant','interesting','funny'],abroad:['domestic'],reject:['support','back'],stressed:['chill out','calm','relax'],
+  'pay back':['refund'],hoover:['clean'],'set out':['explain'],busy:['hard-working']};
 const relBuren=w=>{ const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y);
   // ook de tegenstellingen van synoniemen (crowded ≈ busy ↔ quiet) en de afleider-lijst van synoniemen
   for(const y of synVan(w)){ for(const t of (TEG_EN[y]||[])) s.add(t); for(const t of (NIET_AFL_EN[y]||[])) s.add(t) }
@@ -11912,7 +11914,8 @@ function voorleesStukken(el,dom){
     // herkeuring 17-12: woordpatroon 'w____' (beginletter als hint) niet als losse letter voorlezen, alleen als open plek
     t0=t0.replace(/(?<![A-Za-z])[A-Za-z]?_{2,}[_ ]*/g,'____ ');
     // herkeuring ronde 3: een open plek aan het eind van een Engelse zin ('two ____') krijgt een punt, anders loopt hij door in de eerste keuze
-    if(taal==='en') t0=t0.replace(/(_{2,}|…+)\s*$/,'$1.');
+    // (alleen in een gewoon tekststuk dat met de open plek eindigt, niet in een .gat-plek midden in de zin: 'The … puts out the fire')
+    if(taal==='en'&&!(n.parentElement&&n.parentElement.closest('.gat'))&&!(()=>{ let x=n.nextSibling; while(x&&x.nodeType===3&&!x.nodeValue.trim()) x=x.nextSibling; return x })()) t0=t0.replace(/([A-Za-z,]\s*)(_{2,}|…+)\s*$/,'$1$2.');
     t0=t0.replace(/\s*[•·]\s*/g,'. ').replace(/\s*→\s*/g,', ').replace(/\s*\([€£$]\)/g,'').replace(/\b0\d{4,}\b/g,x=>x.split('').join(' '));
     const t=t0.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|\.{3,}|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
     // checkronde 17-12: een stukje met alleen leestekens ('?' na een Engels woord, '•' of '·' tussen keuzes) hoort bij het vorige stuk,
