@@ -14,7 +14,7 @@ function TE(def,regels){
   ld.goedUitleg=v=>enM(v.uitleg);
   return ld;
 }
-const TIK_OPDRACHT='Tik het woord aan dat niet klopt.';
+const TIK_OPDRACHT='Tik het woord of de woorden aan die niet kloppen.';
 function tikEN(niv,naam,uitleg,regels){
   TE({id:`G${niv}.foutwoord`,niv,dom:'G',sub:'werkwoorden',naam,tag:'vorm',uitleg},regels.map(r=>TIK_OPDRACHT+'|'+r));
 }
@@ -64,7 +64,7 @@ bouwEN(4,'Bouw de zin','Een Engelse zin: eerst wie het doet. Dan het werkwoord, 
   'My sister # has got # a red bike',
   'I # go to school # by bike',
   'Do # you # like # apples?',
-  'We # play football # in the park',
+  'My sister # likes # ice cream',
   'Where # is # the # station?',
   'He # can play # the piano']);
 
@@ -86,7 +86,7 @@ tikEN(5,'Tik de foute vorm aan: present simple en continuous','Iets wat je vaak 
 bouwEN(5,'Bouw de zin','Vragen in de present simple maak je met [[do/does]]: [[Where + do + you + live?]] Een ontkenning met [[don\'t/doesn\'t]]: [[She + doesn\'t + like + tomatoes]].',[
   'She # doesn\'t # like # tomatoes',
   'Where # do # you # live?',
-  'They # are playing # football # in the park',
+  'They # are playing # football # in the park|ook=3,0,1,2',
   'What time # do # you # get up?',
   'My brother # is # taller # than me',
   'Does # your sister # speak # English?',
@@ -184,7 +184,7 @@ bouwEN(8,'Bouw de zin','Present perfect met [[for]] (een periode) of [[since]] (
   'This # is # the most # expensive # bag',
   'Have # you # finished # your # homework?',
   'You # shouldn\'t # eat # so many # sweets',
-  'She # has # already # left',
+  'She # has # already # left|ook=0,1,3,2',
   'Which # is # the biggest # city?',
   'How long # have # you # lived # here?']);
 
@@ -201,7 +201,7 @@ tikEN(9,'Tik de foute vorm aan: passive, used to en -ing','Lijdende vorm: [[be +
   'We *use* to live in a flat, but now we have a house.|Vroeger wel, nu niet meer: [[used to]]. [[We used to live in a flat.]]|tijd',
   'English *is speak* in many countries.|Lijdende vorm: [[is spoken]]. [[English is spoken in many countries.]]|vorm',
   'She is good at *draw* animals.|Na een voorzetsel ([[at]]) komt de -ing-vorm: [[She is good at drawing animals.]]|vorm',
-  'The new school *will built* next year.|Lijdende vorm in de toekomst: [[will be built]]. [[The new school will be built next year.]]|vorm',
+  'The new school will be *build* next year.|Lijdende vorm in de toekomst: will be + voltooid deelwoord, dus [[built]]. [[The new school will be built next year.]]|vorm',
   'He gave up *smoke* last year.|Na [[give up]] komt de -ing-vorm: [[He gave up smoking last year.]]|vorm',
   'My bike *was stole* yesterday.|Lijdende vorm: [[was stolen]]. [[My bike was stolen yesterday.]]|vorm',
   'Did you *used* to play the piano?|Na [[did]] staat [[use to]] zonder -d: [[Did you use to play the piano?]]|vorm']);
@@ -288,7 +288,7 @@ bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([
   'Never # have I # seen # such # a beautiful sunset',
   'It\'s time # we # went # home',
   'I\'d rather # you # didn\'t # tell # anyone',
-  'The number of # cars # in the city # has increased',
+  'The number of # cars # in the city # has increased|ook=0,1,3,2',
   'Only then # did he # realise # his mistake',
   'Rarely # do we # see # snow # in April',
   'No sooner # had she # left # than # the phone rang']);

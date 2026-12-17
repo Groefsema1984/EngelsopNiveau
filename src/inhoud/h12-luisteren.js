@@ -40,7 +40,7 @@
       return regel(zin,`Wat wil ${n} eten?`,f[1],[[d[1],`Dat wil ${n} drinken: [[${d[0]}]].`]].concat(ander(r,eten,[f],2).map(x=>[x[1],`Dat is [[a ${x[0]}]]. Je hoorde [[a ${f[0]}]].`]))) }),{id:"K4.gesprek"});
   }
   // ---------- niveau 5 ----------
-  { const waar=[["apples","de appels"],["T-shirts","de T-shirts"],["footballs","de voetballen"],["notebooks","de schriften"],["sunglasses","de zonnebrillen"],["umbrellas","de paraplu's"]];
+  { const waar=[["lunchboxes","de broodtrommels"],["T-shirts","de T-shirts"],["footballs","de voetballen"],["notebooks","de schriften"],["sunglasses","de zonnebrillen"],["umbrellas","de paraplu's"]];
     luisterZinnen(5,"informatie","Kort bericht: omroep in de winkel",maak(26,(r,i)=>{ const w=r.pick(waar), [p,g]=r.shuffle([2,3,4,5,6,7,8,9]).slice(0,2);
       const zin=`Good morning, shoppers! Today ${w[0]} are only ${p} pounds each. You can find them in aisle ${g}.`;
       const rest=ander(r,[2,3,4,5,6,7,8,9],[p,g],2);
@@ -168,10 +168,10 @@
       if(i%2) return regel(zin,`Waarom moet je voorzichtig zijn met het onderzoek over ${s[4]}?`,`omdat ${s[3]}`,ander(r,studie,[s],3).map(x=>[`omdat ${x[3]}`,`Dat zeggen de onderzoekers niet. Je hoorde [[the study ${s[2]}]].`]));
       return regel(zin,`Welk percentage noemt het bericht over ${s[4]}?`,`${pct} procent`,[[`${pct+10} procent`,`Je hoorde [[${pct} percent]], niet ${pct+10}.`],[`${100-pct} procent`,`Je hoorde [[${pct} percent]], niet ${100-pct}.`],[`${pct-20} procent`,`Je hoorde [[${pct} percent]].`]]) }),{id:"K12.bericht"});
     const debat=[
-      ["Surely everyone should learn to code","iedereen zou moeten leren programmeren","coding teaches you to think logically","programmeren leert je logisch denken","not everyone needs it for their future job","niet iedereen het nodig heeft voor later"],
+      ["Surely everyone should learn to code","iedereen zou moeten leren programmeren","coding teaches you to think logically","je van programmeren logisch leert denken","not everyone needs it for their future job","niet iedereen het nodig heeft voor later"],
       ["Surely schools should ban fast food","scholen zouden fastfood moeten verbieden","healthy food helps students concentrate","gezond eten helpt bij concentreren","banning things rarely changes habits","verbieden gewoonten zelden verandert"],
       ["Surely tests are the best way to measure learning","toetsen zijn de beste manier om leren te meten","tests show quickly what you know","toetsen laten snel zien wat je weet","they don't show what you can do in practice","ze niet laten zien wat je in de praktijk kunt"],
-      ["Surely social media make teenagers lonely","sociale media maken jongeren eenzaam","some people compare themselves too much","sommigen zich te veel vergelijken","many teenagers use them to stay in touch with friends","veel jongeren er contact mee houden met vrienden"],
+      ["Surely social media make teenagers lonely","sociale media maken jongeren eenzaam","some people compare themselves too much","sommigen zich te veel vergelijken","many teenagers use them to stay in touch with friends","veel jongeren zo contact houden met vrienden"],
       ["Surely tourism is good for a city","toerisme is goed voor een stad","it brings in money and jobs","het geld en banen oplevert","too many tourists push up house prices","te veel toeristen huizen duurder maken"],
       ["Surely cars should be banned from city centres","auto's zouden uit binnensteden moeten","the air would be cleaner","de lucht schoner zou worden","shops may lose customers","winkels klanten kunnen verliezen"],
       ["Surely e-books will replace printed books","e-books zullen papieren boeken vervangen","e-books are cheap and easy to carry","e-books goedkoop zijn en makkelijk mee te nemen","many readers still prefer paper","veel lezers nog steeds papier verkiezen"]];

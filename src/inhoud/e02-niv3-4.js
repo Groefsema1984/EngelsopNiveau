@@ -43,7 +43,7 @@ luisterZinnen(3,'informatie','Getallen en tijd',[
   'I am eleven years old.|?Hoe oud is de spreker?|11|7|12|17',
   'It is three o\'clock.|?Hoe laat is het?|🕒 3 uur|🕗 8 uur|🕐 1 uur|🕕 6 uur',
   'There are thirty children in my class.|?Hoeveel kinderen zitten er in de klas?|30|13|20|33',
-  'My phone number is two, five, nine.|?Welke cijfers hoor je in het telefoonnummer?|2-5-9|2-9-5|5-2-9|2-5-1',
+  'My phone number is two, five, nine.|?Welke cijfers hoor je in het telefoonnummer?|2, 5, 9|2, 9, 5|5, 2, 9|2, 5, 1',
   'The bus comes at eight o\'clock.|?Hoe laat komt de bus?|🕗 8 uur|🕒 3 uur|🕙 10 uur|🕓 4 uur',
   'I have fifteen books.|?Hoeveel boeken heeft de spreker?|15|50|5|16',
   'It costs four pounds.|?Hoeveel kost het?|£4|£14|£40|£2',
@@ -100,12 +100,12 @@ PGO({id:'G3.tobe',niv:3,dom:'G',sub:'werkwoorden',naam:'am, is, are (to be)',opd
   '@We ___ friends.|are|is§We is meer dan één persoon: are.|am§am hoort alleen bij I.',
   '@You ___ my best friend.|are|is§Bij you hoort altijd are.|am§am hoort alleen bij I.',
   '@It ___ cold today.|is|are§It is één ding: is.|am§am hoort alleen bij I.',
-  '@My brothers ___ tall.|are|is§My brothers is meervoud: are.|am§am hoort alleen bij I.',
+  '@My brothers ___ tall.|are|is§My brothers = meer dan één. Dus: are.|am§am hoort alleen bij I.',
   '@Tom ___ in my class.|is|are§Tom is één persoon: is.|am§am hoort alleen bij I.',
   '@I ___ happy today.|am|is§Bij I hoort am: I am.|are§Bij I hoort am: I am.',
-  '@The dogs ___ hungry.|are|is§The dogs is meervoud: are.|am§am hoort alleen bij I.',
+  '@The dogs ___ hungry.|are|is§The dogs = meer dan één. Dus: are.|am§am hoort alleen bij I.',
   '@He ___ my teacher.|is|are§Bij he (één persoon) hoort is.|am§am hoort alleen bij I.',
-  '@The children ___ in the park.|are|is§The children is meervoud: are.|am§am hoort alleen bij I.']);
+  '@The children ___ in the park.|are|is§The children = meer dan één. Dus: are.|am§am hoort alleen bij I.']);
 PG({id:'G3.aan',niv:3,dom:'G',sub:'woordsoorten',naam:'a of an',opdracht:'Kies <b>a</b> of <b>an</b>.',
   uitleg:'Begint een woord met een klinkerklank (a, e, i, o, u)? Dan zet je <b>an</b>: [[an apple, an egg]]. Anders <b>a</b>: [[a dog, a banana]]. Het gaat om de klank: [[an hour]] (de h hoor je niet).'},[
   'Welke is goed?|@an apple|@a apple§apple begint met een klinkerklank: an apple.|@an apples§Na a of an komt één ding, geen meervoud.',
@@ -247,7 +247,7 @@ luisterZinnen(4,'opdrachten','De weg vragen en wijzen',[
   'The shop is opposite the bank.|?Waar is de winkel?|🏪 tegenover de bank|🏪 naast de bank|🏪 achter de bank|🏪 in de bank',
   'It is the first street on the right.|?Welke straat moet je nemen?|de eerste straat rechts|de eerste straat links|de tweede straat rechts|de derde straat rechts'],{opdracht:'🎧 Luister. Waar moet je heen?'});
 luisterEN(4,'verhaal','Gesprekken in de winkel en thuis',[
-  {titel:'In de bakkerij',soort:'gesprek',tekst:'Shop assistant: Hello, can I help you? Boy: Yes, please. Can I have two rolls and a chocolate cake? Shop assistant: Here you are. That\'s five pounds, please. Boy: Here you are. Thank you! Shop assistant: Thank you. Bye!',
+  {titel:'Boodschappen doen',soort:'gesprek',tekst:'Shop assistant: Hello, can I help you? Boy: Yes, please. Can I have two rolls and a chocolate cake? Shop assistant: Here you are. That\'s five pounds, please. Boy: Here you are. Thank you! Shop assistant: Thank you. Bye!',
    vragen:['Wat koopt de jongen?|twee broodjes en een chocoladetaart|een groot brood en een appeltaart|twee taarten en een broodje|chocola en een grote fles melk','Hoeveel moet hij betalen?|£5|£2|£15|£50','Waar zijn ze?|in een bakkerij|op school|in een restaurant|in de bibliotheek']},
   {titel:'Een nieuwe vriendin',soort:'gesprek',tekst:'Amy: Hi, I\'m Amy. What\'s your name? Lotte: I\'m Lotte. I\'m from the Netherlands. Amy: Cool! Do you like swimming? Lotte: Yes, I do. I swim every Wednesday. Amy: Me too! Let\'s go together!',
    vragen:['Waar komt Lotte vandaan?|uit Nederland|uit Engeland|uit Spanje|uit Duitsland','Wanneer zwemt Lotte?|elke woensdag|elke zaterdag|elke maandag|nooit','Wat stelt Amy voor?|samen gaan zwemmen|samen naar school gaan|samen tekenen|samen voetballen']},
@@ -316,7 +316,7 @@ PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',
   '@The house ___ got a big garden.|has|have§The house is één ding: has.|is§Bezit is has got.',
   '@I ___ got a red bag.|have|has§Bij I hoort have.|am§Bezit is have got, niet am got.',
   '@He ___ got a cold.|has|have§Bij he hoort has.|is§Bezit is has got.',
-  '@My friends ___ got a dog.|have|has§My friends is meervoud: have.|are§Bezit is have got.',
+  '@My friends ___ got a dog.|have|has§My friends = meer dan één. Dus: have.|are§Bezit is have got.',
   '@The cat ___ got green eyes.|has|have§The cat is één dier: has.|is§Bezit is has got.',
   '@We ___ got two bikes.|have|has§Bij we hoort have.|are§Bezit is have got.']);
 PGO({id:'G4.can',niv:4,dom:'G',sub:'werkwoorden',naam:'can en can\'t',opdracht:'Kies het goede woord.',
@@ -338,7 +338,7 @@ PG({id:'G4.bezit',niv:4,dom:'G',sub:'woordsoorten',naam:'my, your, his, her, our
   '@This is Tom. ___ bike is red.|His|Her§Tom is een jongen: his.|Their§Tom is één persoon: his.',
   '@This is Anna. ___ cat is grey.|Her|His§Anna is een meisje: her.|Their§Anna is één persoon: her.',
   '@We live in London. ___ house is small.|Our|Their§We → our.|My§We is meer dan één persoon: our.',
-  '@My parents love ___ garden.|their|his§Parents is meervoud: their.|our§De tuin is van hen (my parents): their.',
+  '@My parents love ___ garden.|their|his§Parents = meer dan één. Dus: their.|our§De tuin is van hen (my parents): their.',
   '@My sister and I share a room. ___ room is blue.|Our|Their§Jij en je zus: dat is we, dus our.|My§De kamer is van jullie allebei: our.',
   '@Is this ___ pen, Sara?|your|her§Je praat tegen Sara: your.|my§Het is niet van jou maar van Sara: your.',
   '@The tree is very old. ___ leaves are brown.|Its|It\'s§it\'s betekent it is.|Their§The tree is één ding: its.',
@@ -360,7 +360,7 @@ PGO({id:'G4.vragen',niv:4,dom:'G',sub:'zinsbouw',naam:'Vragen met is, are, can e
   '@___ you got a pet?|Have|Do§Bij got begin je met Have: Have you got…?|Are§Bij got begin je met Have: Have you got…?',
   '@___ she like music?|Does|Do§Bij she hoort Does.|Is§Bij like (een gewoon werkwoord) begin je met Does.',
   '@___ you happy?|Are|Do§Bij happy (to be) begin je met Are.|Is§Bij you hoort are.',
-  '@___ the children at school?|Are|Is§The children is meervoud: are.|Do§Bij to be begin je met Are.']);
+  '@___ the children at school?|Are|Is§The children = meer dan één. Dus: are.|Do§Bij to be begin je met Are.']);
 spellingEN(4,'getallen','Getallen en dagen schrijven','Dagen van de week schrijf je in het Engels met een hoofdletter: [[Monday, Tuesday]]. Let op stille letters en lastige klanken: [[Wednesday, eight, eleven, twelve]].',[
   'Monday|On ~ I go swimming.|Mondai,Mondey,Munday|Dagen schrijf je met een hoofdletter.',
   'Tuesday|See you on ~.|Tuseday,Teusday,Tusday|T-u-e-s-day.',

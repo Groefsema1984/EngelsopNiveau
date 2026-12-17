@@ -20,7 +20,7 @@ const BEWIJS_EN={
   'e7.10':{0:2,1:3}, 'e7.11':{0:6,1:7}, 'e7.12':{0:6,1:4,2:7}, 'e8.9':{0:8,1:2,2:4}, 'e8.10':{2:14},
   'e8.11':{0:2,2:5}, 'e8.12':{0:7,1:2,2:8}
 };
-const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?=[A-Z])/g,'$1').split(/(?<=[.!?]["”]?)\s+(?=[A-Z"“])/).map(x=>x.trim()).filter(Boolean);
+const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|[.!?:]\s+)\d+\.\s+(?=[A-Z])/g,'$1').split(/(?<=[.!?]["”]?)\s+(?=[A-Z"“])/).map(x=>x.trim()).filter(Boolean);
 (function(){
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const opzoek={};   // tid|vraag → zinnummer

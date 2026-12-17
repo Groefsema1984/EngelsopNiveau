@@ -26,13 +26,19 @@ function EN(ld,optEN){
   w('antw',x=>enKaal(x));
   w('fouten',x=>x.map(f=>[enKaal(f[0]),f[1]?enM(f[1]):f[1],f[2]]));
   w('alt',x=>x.map(enKaal));
+  // checkronde 17-12: twee gaten in één vak ("have … had"): ook goed zonder of met drie puntjes ("have had", "have ... had")
+  if(typeof ld.antw==='function'){ const oa=ld.alt, an=ld.antw;
+    ld.alt=function(v){ const a=typeof oa==='function'?oa.apply(this,arguments):[]; const g=String(an.apply(this,arguments)||'');
+      return /…/.test(g)?a.concat([g.replace(/\s*…\s*/g,' ').trim(),g.replace(/…/g,'...')]):a } }
   return ld;
 }
 
 // ---------- meerkeuze en open, Engels ----------
 // PE: meerkeuze. regel: 'vraag|goed|fout§feedback|…|uitleg:…' (zoals P). def.opdracht staat boven de vraag.
 const punt=s=>/[.!?…]$/.test(s)?s:s+'.';   // zin netjes met één punt afsluiten
-const opdrEN=(def,v)=>`${def.opdracht&&def.opdracht!==v.vraag?def.opdracht+'<br>':''}${enM(v.vraag)}`;   // opdracht niet herhalen als de regel dezelfde vraag heeft
+// checkronde 17-12: ook geen dubbele vraag als de opdracht de vraag al bevat ("Welke zin is goed Engels?" + "Welke zin is goed?")
+const zelfdeVraag=(o,q)=>{ const k=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/[?.!\s]+$/,'').trim().toLowerCase(); return !!o&&!!k(q)&&k(o).startsWith(k(q)) };
+const opdrEN=(def,v)=>zelfdeVraag(def.opdracht,v.vraag)?def.opdracht:`${def.opdracht?def.opdracht+'<br>':''}${enM(v.vraag)}`;   // opdracht niet herhalen als de regel dezelfde vraag heeft
 function PE(def,regels){ const ld=P(Object.assign({},def,{vraag:v=>opdrEN(def,v)}),regels); return EN(ld,def.optEN) }
 // POE: meerkeuze én zelf typen (het goede antwoord is het getypte antwoord)
 function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>opdrEN(def,v)}),regels); return EN(ld,def.optEN!==false) }
@@ -57,10 +63,13 @@ function woordenEN(niv,thema,naam,regels){
   // ook goed bij zelf typen: het synoniem en woorden uit de lijst met dezelfde betekenis
   const ookGoed=e=>[...new Set([e.syn].concat(lijst.filter(x=>x!==e&&x.w!==e.w&&deeltBet(x,e)).map(x=>x.w)).filter(x=>x&&x!==e.w))];
   const plaatje=e=>`<span class="plaatje" aria-hidden="true">${e.pic||''}</span> ${esc(e.bet)}`;
+  // checkronde 17-12: geen foute keuze die het goede antwoord ook is (een kip is ook een vogel)
+  const OVERLAP={bird:['chicken','duck','owl','parrot','penguin'],fish:['shark','goldfish'],grandparents:['grandma','grandpa']};
+  const overlap=(a,b)=>(OVERLAP[a.w]||[]).includes(b.w)||(OVERLAP[b.w]||[]).includes(a.w);
   if(niv<=2){
     L({id:id+'.horen',niv,dom:'W',sub:'betekenis',naam:`${naam}: luister en kies`,
       uitleg:'Luister goed naar het Engelse woord. Niet zeker? Druk dan nog een keer op de luisterknop 🔊. Kies dan het plaatje dat erbij hoort.',
-      gen:r=>{ const e=r.pick(lijst); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet)).slice(0,3)} },
+      gen:r=>{ const e=r.pick(lijst); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet&&!overlap(x,e))).slice(0,3)} },
       dictee:v=>v.e.w,
       vraag:()=>'🎧 Luister. Welk plaatje hoort bij het Engelse woord?',
       opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het woord betekent: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
@@ -68,27 +77,30 @@ function woordenEN(niv,thema,naam,regels){
     const metZin=lijst.filter(x=>x.zin);
     if(metZin.length>=4) L({id:id+'.zin',niv,dom:'W',sub:'context',naam:`${naam}: in een zinnetje`,
       uitleg:'Je hoort een kort Engels zinnetje. Luister naar het woord dat je kent. Kies dan het plaatje.',
-      gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet)).slice(0,3)} },
+      gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet&&!overlap(x,e))).slice(0,3)} },
       dictee:v=>vulZinEN(v.e.zin,v.e.w),
       vraag:()=>'🎧 Luister naar het zinnetje. Welk plaatje hoort erbij?',
       opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het zinnetje ging over: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
       goedUitleg:v=>`Goed: ${esc(v.e.bet)} ${v.e.pic||''}`});
     return lijst;
   }
+  // checkronde 17-12: woorden die in het Nederlands hetzelfde zijn (museum, laptop, winter) niet vragen bij betekenis en vertalen:
+  // het antwoord staat dan al in de vraag. In de zin (context) blijven ze wel.
+  const leer=(()=>{ const l=lijst.filter(x=>!delen(x).includes(String(x.w).toLowerCase())); return l.length>=(niv>=9?15:12)?l:lijst })();   // te weinig woorden over: lijst blijft zoals hij was
   L({id:id+'.betekenis',niv,dom:'W',sub:'betekenis',naam:`${naam}: wat betekent het?`,flits:true,
     uitleg:'Lees het Engelse woord en zeg het zacht voor jezelf. Lijkt het op een Nederlands woord? Pas op: soms lijkt het erop, maar betekent het iets anders.',
-    gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'bet')} },
+    gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'bet')} },
     vraag:v=>`Wat betekent ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     dictee:v=>niv<=4?v.e.w:'',
     // plaatje alleen als alle keuzes er een hebben: anders verklapt het plaatje het goede antwoord (kwaliteitsronde 14-12)
     opties:v=>{ const pic=b=>{ const x=lijst.find(y=>y.bet===b); return x&&x.pic||'' }; const met=niv<=5&&[v.e.bet].concat(v.f).every(b=>pic(b));
       const t=b=>`${met?pic(b)+' ':''}${esc(b)}`;
       return [[t(v.e.bet),true]].concat(v.f.map(b=>[t(b),false,`Dat is een ander woord. ${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}.`,'woord'])) },
-    koppel:(v,r)=>({vraag:'Koppel elk Engels woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[E(esc(x.w)),esc(x.bet)])}),
+    koppel:(v,r)=>({vraag:'Koppel elk Engels woord aan de betekenis.',paren:r.shuffle(leer).slice(0,4).map(x=>[E(esc(x.w)),esc(x.bet)])}),
     goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
-    gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
+    gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     antw:v=>v.e.w, alt:v=>ookGoed(v.e),
@@ -97,17 +109,21 @@ function woordenEN(niv,thema,naam,regels){
   const metZin=lijst.filter(x=>x.zin&&x.zin.includes('~'));
   if(niv>=4&&metZin.length>=4) L({id:id+'.context',niv,dom:'W',sub:'context',naam:`${naam}: het goede woord in de zin`,
     uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter en de Nederlandse betekenis staan er al.',
-    gen:r=>{ const e=r.pick(metZin); return {e,f:anderen(r,e,'w')} },
+    // checkronde 17-12: foute keuzes bij voorkeur met dezelfde beginletter, anders is de eerste letter al het antwoord
+    gen:r=>{ const e=r.pick(metZin); const k=x=>x[0].toLowerCase(); const f=anderen(r,e,'w',lijst.length); return {e,f:f.filter(x=>k(x)===k(e.w)).concat(f.filter(x=>k(x)!==k(e.w))).slice(0,3)} },
     // de Nederlandse betekenis erbij: anders passen vaak meer woorden (I a… with you: agree, am, …)
-    vraag:v=>`Welk Engels woord past op de open plek? Het betekent: <b>${esc(v.e.bet)}</b>.<br>${E(esc(v.e.zin).replace('~',`<span class="gat">${esc(v.e.w[0])}…</span>`))}`,
+    vraag:v=>`Welk Engels woord past op de open plek? Het betekent: <b>${esc(v.e.bet)}</b>.<br>${E(esc(v.e.zin).replace('~',`<span class="gat">${esc(hoofdW(v.e.zin,v.e.w)[0])}…</span>`))}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord'])),
-    antw:v=>v.e.w, alt:v=>ookGoed(v.e).filter(x=>x[0].toLowerCase()===v.e.w[0].toLowerCase()&&!/\s/.test(x)===!/\s/.test(v.e.w)),
+    // checkronde 17-12: staat er een uitgang achter de open plek (~s, ~ed), dan is de vervoegde vorm ook goed (emphasises, rejected)
+    antw:v=>v.e.w, alt:v=>{ const suf=(String(v.e.zin).match(/~([a-z]+)/)||[])[1]; return ookGoed(v.e).filter(x=>x[0].toLowerCase()===v.e.w[0].toLowerCase()&&!/\s/.test(x)===!/\s/.test(v.e.w)).concat(suf?[v.e.w+suf]:[]) },
     fouten:v=>v.f.map(x=>[x,`${x} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${E(esc(v.e.w))} = ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(niv>=5&&rel.length>=4) L({id:id+'.relaties',niv,dom:'W',sub:'relaties',naam:`${naam}: hetzelfde of het tegenovergestelde`,flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin. Klopt de zin nog, of zegt hij nu het omgekeerde?',
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!(soort==='syn'&&synVan(e.syn).has(x))); const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
+    // checkronde 17-12: ook bij tegenstellingen geen synoniem van het goede woord als foute keuze (leave/depart, calm/relaxed)
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x));
+      const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
       return {e,soort,f:sch.filter(x=>x.length>=g.length*.8).concat(sch.filter(x=>x.length<g.length*.8)).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     opties:v=>[[E(esc(v.e[v.soort])),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}. ${E(esc(x))} past daar niet bij.`,'woord'])),
@@ -153,7 +169,7 @@ function luisterZinnen(niv,sub,naam,regels,extra={}){
 function nazeggen(niv,thema,naam,regels){
   const lijst=regels.map(x=>{ const [en,nl,ook]=x.split('|').map(y=>(y||'').trim()); return {en,nl,ook:ook?ook.split(';').map(y=>y.trim()):[]} });
   return L({id:`M${niv}.${thema}`,niv,dom:'M',sub:'nazeggen',naam,
-    uitleg:'Luister goed naar de Engelse stem. Zeg het daarna hardop na, rustig en duidelijk. Let op Engelse klanken. Bijvoorbeeld de th in [[thank you]]. En de w in [[water]].',
+    uitleg:'Luister goed naar de Engelse stem. Kies wat het betekent. Zeg het woord daarna zelf ook even. Let op Engelse klanken. Bijvoorbeeld de th in [[thank you]]. En de w in [[water]].',
     gen:r=>{ const e=r.pick(lijst); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.nl!==e.nl)).slice(0,3)} },
     dictee:v=>v.e.en,
     zeg:v=>({opdracht:'🎧 Luister en zeg het na in het Engels.',toon:niv>=3?v.e.en:'',nl:`Het betekent: ${esc(v.e.nl)}`,horen:v.e.en,doel:v.e.en,ook:v.e.ook}),
@@ -183,14 +199,15 @@ maakItem=function(id,opt={}){ const it=_maakItemSpEN(id,opt); const ld=LD[id]; i
 function SBE(def,regels){
   const ld=SB(Object.assign({vrij:false},def),regels);
   ld.vraag=v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="nr">${i+1}</span>${E(esc(z))}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`;
-  const s=ld.sab; ld.sab=v=>{ const x=s(v); x.stappen=x.stappen.map(E); x.goed=x.goed.map(E); x.uitleg=enM(x.uitleg); x.vraag=`Hoe moet ${E('"'+esc(v.fw)+'"')} wel?`; return x };
+  // vraag als platte tekst: vraag.js toont hem met esc() (checkronde 17-12: <span> stond in beeld)
+  const s=ld.sab; ld.sab=v=>{ const x=s(v); x.stappen=x.stappen.map(E); x.goed=x.goed.map(E); x.uitleg=enM(x.uitleg); x.vraag=`Hoe moet "${v.fw}" wel?`; return x };
   const o=ld.opties; ld.opties=v=>o(v).map(x=>[x[0],x[1],x[2]?enM(x[2]):x[2],x[3]]);
   const g=ld.goedUitleg; ld.goedUitleg=v=>enM(g(v));
   return ld;
 }
 function VGE(def,regels){
   const ld=VG(def,regels);
-  ld.vraag=v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${E(esc(kleinBegin(d)))}`).join('<br>')}<br><b>Wat komt eerst?</b>`;
+  ld.vraag=v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen.map((d,i)=>i===0?kleinBegin(d):d)).map(d=>`• ${E(esc(d))}`).join('<br>')}<br><b>Wat komt eerst?</b>`;
   const o=ld.opties; ld.opties=v=>o(v).map(x=>[E(x[0]),x[1],x[2],x[3]]);
   const vo=ld.volg; ld.volg=v=>{ const x=vo(v); x.delen=x.delen.map(E); return x };
   return ld;

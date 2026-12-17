@@ -9,7 +9,7 @@
   const DAG={maandag:'monday',dinsdag:'tuesday',woensdag:'wednesday',donderdag:'thursday',vrijdag:'friday',zaterdag:'saturday',zondag:'sunday'};
   // kort antwoord → {a: wat je typt, soort, ook: andere goede vormen}
   const kort=goed=>{ const g=kaal(goed); let m;
-    if(m=g.match(/^(?:om )?(\d+)( pond| pence| euro| weken| dagen| minuten| uur| jaar| kilometer| meter| keer| boeken| procent)?$/)) return {a:m[1],soort:'getal',ook:[g]};
+    if(m=g.match(/^(?:om )?(\d+)( pond| pence| euro| weken| dagen| minuten| uur| jaar| kilometer| meter| keer| boeken| procent)?$/)) return {a:m[1],soort:'getal',ook:[g].concat(m[2]===' pence'?[m[1]+'p',m[1]+' p']:m[2]===' pond'?['£'+m[1],m[1]+' pounds']:[])};
     if(m=g.match(/^(gate|spoor|gangpad) (\d+)$/)) return {a:m[2],soort:'getal',ook:[g]};
     if(m=g.match(/^(?:op )?(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)$/)) return {a:m[1],soort:'dag',ook:[g,DAG[m[1]]]};
     return null };
@@ -43,11 +43,11 @@
     if(OPEN13.has(id)&&it.vorm==='open'){
       const k=kort(it.v&&it.v.goed);
       if(!k) return _maakItem13(id,Object.assign({},opt,{vorm:'mc'}));   // lang antwoord: meerkeuze met hetzelfde zaadje
-      it.vraag+=k.soort==='getal'?'<br><i>Typ alleen het getal.</i>':'<br><i>Typ de dag.</i>';
+      it.vraag+=k.soort==='getal'?'<br><i>Typ alleen het getal.</i>':'<br><i>Typ de dag, in het Nederlands of in het Engels.</i>';
     }
     if(ZONDER.has(id)&&it.vorm==='mc'&&it.opties&&it.v&&it.v.q){
       const m=String(it.v.q.vraag).match(/\[\[(.+?)\]\]/);
-      if(m) it.opties.forEach(o=>{ if(!o.goed&&!o.fb) o.fb=`Lees het nog eens woord voor woord: ${E(esc(m[1]))}. Kijk welk plaatje precies dat laat zien.` });
+      if(m) it.opties.forEach(o=>{ if(!o.goed&&!o.fb) o.fb=`Lees het nog eens woord voor woord: ${E(esc(m[1]))}. Welk antwoord past daar precies bij?` });
     }
     return it };
 })();

@@ -287,6 +287,7 @@ MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigen
 MORFOLOGIK_RULE_NL_NL | th | Engelse klanken: th, w en r
 MORFOLOGIK_RULE_NL_NL | th | Het is three. Begint met th: t-h-r-e-e.
 MORFOLOGIK_RULE_NL_NL | th | Laat leerlingen eerst luisteren en dan in kleine stukjes nazeggen (back-chaining: van achter naar voren). Let op th, w en de klinkers.
+MORFOLOGIK_RULE_NL_NL | th | Luister goed naar de Engelse stem. Kies wat het betekent. Zeg het woord daarna zelf ook even. Let op Engelse klanken. Bijvoorbeeld de th in thank you. En de w i
 MORFOLOGIK_RULE_NL_NL | th | Luister goed naar de Engelse stem. Zeg het daarna hardop na, rustig en duidelijk. Let op Engelse klanken. Bijvoorbeeld de th in thank you. En de w in water.
 MORFOLOGIK_RULE_NL_NL | th | Luister goed naar de Engelse stem. Zeg het daarna hardop na, rustig en duidelijk. Let op klanken die het Nederlands niet heeft, zoals de th in thank you en de w
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
@@ -305,6 +306,7 @@ NL_MULTITOKEN_SPELLING_TWO | any more | not on Friday any more: daar was de trai
 NL_MULTITOKEN_SPELLING_TWO | any more | not on Monday any more: daar was de training eerst.
 NL_MULTITOKEN_SPELLING_TWO | any more | not on Tuesday any more: daar was de training eerst.
 NL_MULTITOKEN_SPELLING_TWO | but not | Some homework is useful, but not too much.
+NL_MULTITOKEN_SPELLING_TWO | call off | call off past hier niet. Het goede woord betekent: uitvoeren.
 NL_MULTITOKEN_SPELLING_TWO | go ahead | Het programma gaat wel door: will still go ahead!
 NL_MULTITOKEN_SPELLING_TWO | little energy | De tekst zegt niet dat koala's lui zijn. Er staat: That is because their food gives them very little energy.
 NL_MULTITOKEN_SPELLING_TWO | new school | Je Engelse vriendin Amy schreef: What is your new school like? Do you like your teachers? Je antwoordt. Welk antwoord is het best?
@@ -315,6 +317,7 @@ NL_SIMPLE_REPLACE_ALL_IN | All in | Een korte opiniërende tekst: noem je standp
 NL_SIMPLE_REPLACE_ALL_OVER | all over | De lijdende vorm gebruik je als het belangrijker is wat er gebeurt dan wie het doet: be + voltooid deelwoord. English is spoken all over the world. The bridge w
 NL_SIMPLE_REPLACE_ALL_OVER | all over | • all over
 NL_SIMPLE_REPLACE_ARTIFICIAL_INTELLIGENCE | artificial intelligence | Schrijf een openingszin voor een essay over: Should artificial intelligence be used to mark school exams? Welk antwoord is het best?
+NL_SIMPLE_REPLACE_BACK_UP | back up | back up past hier niet. Het goede woord betekent: teweegbrengen.
 NL_SIMPLE_REPLACE_BACK_UP | back up | fall through betekent: niet doorgaan, mislukken. back up past daar niet bij.
 NL_SIMPLE_REPLACE_CHILL_OUT | chill out | active betekent: actief. chill out past daar niet bij.
 NL_SIMPLE_REPLACE_CHILL_OUT | chill out | tired betekent: moe. chill out past daar niet bij.

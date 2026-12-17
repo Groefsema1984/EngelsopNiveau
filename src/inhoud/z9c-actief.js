@@ -28,11 +28,15 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
     const gat=v=>E(esc(v.zin.replace(new RegExp('\\b'+v.w+'\\b'),'___')));
     L({id:`K${n}.gatdictee`,niv:n,dom:'K',sub:'woorden',naam:'Woorden opvangen: luister en vul in',ctx:n>=7,
       uitleg:'Luister naar de hele zin, ook als je het woord al denkt te weten. Let op klanken die samensmelten ([[going to]] klinkt als [[gonna]]). Schrijf het woord zoals je het hoort. Controleer daarna de spelling: past het in de zin?',
-      gen:r=>{ const it=r.pick(items); const f=r.shuffle(woorden.filter(x=>x!==it.w&&Math.abs(x.length-it.w.length)<=3&&!new RegExp('\\b'+x+'\\b','i').test(it.zin))).slice(0,3); return {zin:it.zin,w:it.w,f} },
+      // checkronde 17-12: eerst foute keuzes die erop lijken (zelfde beginletter, zelfde uitgang -ed/-ing/-s), dan pas de rest
+      gen:r=>{ const it=r.pick(items); const w=it.w.toLowerCase(), lijk=x=>{ x=x.toLowerCase(); return (x[0]===w[0]?2:0)+(x.slice(-2)===w.slice(-2)?2:0)+(x.slice(-1)===w.slice(-1)?1:0) };
+        const f=r.shuffle(woorden.filter(x=>x!==it.w&&Math.abs(x.length-it.w.length)<=3&&!new RegExp('\\b'+x+'\\b','i').test(it.zin))).sort((a,b)=>lijk(b)-lijk(a)).slice(0,3); return {zin:it.zin,w:it.w,f} },
       dictee:v=>v.zin,
       vraag:v=>`🎧 Luister naar de zin. Welk woord hoort op de open plek?<br>${gat(v)}`,
       opties:v=>[[E(esc(v.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren'])),
-      antw:v=>v.w, alt:v=>{ const g=GETAL_GAT_EN.indexOf(v.w.toLowerCase()); return g>0?[String(g)]:(GETAL_TIENTAL_EN[v.w.toLowerCase()]?[String(GETAL_TIENTAL_EN[v.w.toLowerCase()])]:[]) },   // 'fifteen' of '15' is allebei goed gehoord fouten:v=>v.f.map(x=>[x,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren']),
+      // 'fifteen' of '15' is allebei goed gehoord
+      antw:v=>v.w, alt:v=>{ const g=GETAL_GAT_EN.indexOf(v.w.toLowerCase()); return g>0?[String(g)]:(GETAL_TIENTAL_EN[v.w.toLowerCase()]?[String(GETAL_TIENTAL_EN[v.w.toLowerCase()])]:[]) },
+      fouten:v=>v.f.map(x=>[x,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren']),
       goedUitleg:v=>`Je hoorde: ${E(esc(v.zin))}`, gatPool:items});
   }
 
