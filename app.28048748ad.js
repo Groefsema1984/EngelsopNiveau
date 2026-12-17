@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b9b9fcda86';
+const BOUW = '28048748ad';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11881,7 +11881,7 @@ function voorleesStukken(el,dom){
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));   // een nieuwe regel is een pauze (checkronde 17-12: '• is Wat komt eerst?')
   kloon.querySelectorAll('.gat').forEach(g=>{ g.textContent='…'; const n=g.nextSibling; if(n&&n.nodeType===3) n.nodeValue=n.nodeValue.replace(/^[a-z]{1,3}\b/,'') });   // uitgang achter de open plek ('e… s') niet los voorlezen   // beginletter als hint niet voorlezen ("Don't t…")
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
-  kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
+  kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)||/\s/.test(o.textContent.trim())?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
   // keuzes: vraagteken blijft staan, zodat een vraag als vraag klinkt
   kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.,;:]$/,'').replace(/([^?!])$/,'$1.')+' '; if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
