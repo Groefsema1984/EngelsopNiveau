@@ -56,8 +56,17 @@ const synVan=w=>SYN_EN[w]||new Set();
 // (angry ↔ happy is voor een kind net zo goed een tegenstelling als angry ↔ calm; upset betekent ook boos)
 const TEG_EN={}; const tegEN=(a,b)=>{ (TEG_EN[a]=TEG_EN[a]||new Set()).add(b); (TEG_EN[b]=TEG_EN[b]||new Set()).add(a) };
 const NIET_AFL_EN={angry:['happy','glad','pleased','cheerful','upset','mad','annoyed','furious','cross'],cross:['angry','upset','mad','annoyed','furious','happy','glad','pleased'],
-  calm:['relaxed','quiet','peaceful','nervous','worried','stressed'],happy:['glad','pleased','cheerful','sad','unhappy','upset','angry'],sad:['unhappy','upset','happy','glad','cheerful']};
-const relBuren=w=>{ const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y); return s };
+  calm:['relaxed','quiet','peaceful','nervous','worried','stressed'],happy:['glad','pleased','cheerful','sad','unhappy','upset','angry','thrilled'],sad:['unhappy','upset','happy','glad','cheerful','thrilled','excited'],
+  clean:['messy','untidy','tidy','mess','order'],dirty:['tidy','neat'],crowded:['quiet','cramped','busy','packed','spacious','roomy'],casual:['smart'],smart:['casual','fashionable','stylish','elegant'],
+  cosy:['comfy','comfortable','warm'],comfortable:['cosy','comfy'],mitigate:['intensify','worsen','increase'],explicit:['unclear','ambiguous','vague','unambiguous'],clear:['unambiguous','explicit'],
+  cure:['treatment','therapy'],claim:['maintain','state','argue'],diminish:['weaken','mitigate','reduce'],undermine:['diminish','damage'],weaken:['diminish','undermine'],
+  scared:['anxious','nervous','calm','relaxed'],afraid:['anxious','nervous'],worried:['afraid','scared'],anxious:['afraid','scared'],nervous:['scared','afraid'],
+  excited:['calm','relaxed'],kind:['rude','selfish','unkind'],mess:['messy','tidy','untidy','clean','dirty'],messy:['mess','order','dirty','clean'],
+  shout:['mumble','mutter'],whisper:['mumble','mutter'],mumble:['whisper'],mutter:['whisper'],strong:['tired','exhausted']};
+const relBuren=w=>{ const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y);
+  // ook de tegenstellingen van synoniemen (crowded ≈ busy ↔ quiet) en de afleider-lijst van synoniemen
+  for(const y of synVan(w)){ for(const t of (TEG_EN[y]||[])) s.add(t); for(const t of (NIET_AFL_EN[y]||[])) s.add(t) }
+  return s };
 const WT_BESTAAND=[];   // alle woordlijsten van de leerdoelen, ook voor de woordtrainer (woordtrainer.js)
 function woordenEN(niv,thema,naam,regels){
   const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`; WT_BESTAAND.push({niv,thema,naam,lijst});
@@ -128,7 +137,7 @@ function woordenEN(niv,thema,naam,regels){
   if(niv>=5&&rel.length>=4) L({id:id+'.relaties',niv,dom:'W',sub:'relaties',naam:`${naam}: hetzelfde of het tegenovergestelde`,flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin. Klopt de zin nog, of zegt hij nu het omgekeerde?',
     // checkronde 17-12: ook bij tegenstellingen geen synoniem van het goede woord als foute keuze (leave/depart, calm/relaxed)
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x)&&!relBuren(e.w).has(x)&&!relBuren(e[soort]).has(x));
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x)&&!relBuren(e.w).has(x)&&!relBuren(e[soort]).has(x)&&!relBuren(x).has(e.w)&&!relBuren(x).has(e[soort]));
       const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
       return {e,soort,f:sch.filter(x=>x.length>=g.length*.8).concat(sch.filter(x=>x.length<g.length*.8)).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,

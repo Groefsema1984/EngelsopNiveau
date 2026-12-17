@@ -35,7 +35,14 @@
     const GET=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
     const feit=p=>{ const d=(p.lab.match(/\d+/)||[])[0]; return d!=null?[d,GET[+d]].filter(Boolean):[...wrd(p.fb||p.zin)].filter(x=>opvallend(x)&&!GETALW.test(x)) };
     const opvallend=x=>!NAMEN.test(x)&&(GETALW.test(x)||(x.length>=3&&tel[x]<=paren.length*0.4));
-    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const alle=r.shuffle(paren), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
+    const naam=p=>(p.zin.match(/\b(Tom|Emma|Sam|Lily|Max|Mia|Jack|Zoe)\b/)||[])[1]||'';
+    const soort=/bericht$/.test(ld.id)?'berichten':/gesprek$/.test(ld.id)?'gesprekjes':'';
+    const opdracht=ld.dom==='K'&&soort?'Je hoort twee korte '+soort+'. Tik aan wat je hoort.':(VRAAG[ld.dom]||VRAAG.K);
+    const uitleg=soort?'Luister nog een keer goed. Je hoort twee '+soort+'. Bij elk '+(soort==='berichten'?'bericht':'gesprekje')+' hoort één keuze.':'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.';
+    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const gemengd=r.shuffle(paren), eerste=gemengd[0];
+      // herkeuring 17-12: de twee berichten of gesprekjes komen van twee verschillende kinderen
+      const tweede=gemengd.slice(1).find(p=>!naam(eerste)||naam(p)!==naam(eerste))||gemengd[1];
+      const alle=[eerste,tweede].concat(gemengd.slice(1).filter(p=>p!==tweede)), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
       // een ander plaatje mag niet ook in de zinnen voorkomen (bijvoorbeeld kaas in "bread with cheese")
       const aw=wrd(audio);
       const komtVoor=p=>(p.w&&new RegExp('\\b'+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(audio))||(ld.dom==='K'&&feit(p).some(x=>aw.has(x)));
@@ -46,8 +53,8 @@
       const zelfdeTeken=p=>(teken(p)&&twee.some(t=>teken(t)===teken(p)))||twee.some(t=>woord(t)===woord(p));
       const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
       const volg=r.shuffle(k.map((x,i)=>i));
-      return {vraag:'<span class="eigenhint"></span>🎧 '+(VRAAG[ld.dom]||VRAAG.K)+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
-        audio,uitleg:'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.',tag:''} };
+      return {vraag:'<span class="eigenhint"></span>🎧 '+opdracht+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
+        audio,uitleg,tag:''} };
     // herkeuring 17-12: blijven er te weinig foute keuzes over (alles uit de zinnen hoor je ook), dan geen tik-vorm
     let teWeinig=false; for(let i=1;i<=60&&!teWeinig;i++){ const x=ld.tik({proef:i}); if(x.woorden.length<5) teWeinig=true }
     if(teWeinig){ delete ld.tik; continue }

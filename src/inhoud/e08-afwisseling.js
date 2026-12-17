@@ -209,7 +209,7 @@ bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: 
   'The bridge # was built # by the Romans',
   'I # used to # live # in Spain',
   'She # is # interested # in # photography',
-  'Football # is played # all over # the world',
+  'Football # is played # all over # the world|ook=2,3,0,1',
   'He # enjoys # playing # the guitar',
   'Could # you # tell me # where # the station is?',
   'The museum # was opened # by the Queen',
@@ -240,20 +240,20 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
   'I wish I *didn\'t say* that yesterday.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
 bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
-  'If I had more money, # I # would # travel # the world',
+  'I # would # travel # the world # if I had more money|ook=4,0,1,2,3',
   'She # told me # that # she # was tired',
   'The film # had already # started # when we arrived|ook=3,0,1,2',
   'I wish # I # could # speak # Japanese',
   'He # asked me # where # I lived',
   'You # don\'t have to # come # if you don\'t want to|ook=3,0,1,2',
-  'If I # had # more time, # I would # learn # to play the guitar',
+  'I would # learn # to play the guitar # if I had # more time|ook=3,4,0,1,2',
   'She # told me # that # she # had lost # her keys',
   'I wish # I # could # fly',
-  'If we # had left # earlier, # we would have # caught # the train',
+  'We would have # caught # the train # if we had # left earlier|ook=3,4,0,1,2',
   'He # asked me # whether # I # liked # jazz',
-  'By the time # we arrived, # the shop # had closed',
-  'If it # rains # tomorrow, # we will # stay # at home',
-  'They # said # they # would come # the next day',
+  'The shop # had closed # by the time # we arrived|ook=2,3,0,1',
+  'We will # go # to the beach # if it is sunny tomorrow|ook=3,0,1,2',
+  'They # said # that they # would come # to the party',
   'I wish # I # had # listened # to you']);
 
 // ---------- niveau 11 (eind havo, B2) ----------

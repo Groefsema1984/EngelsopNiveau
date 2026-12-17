@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '28048748ad';
+const BOUW = 'e7df1ef8f5';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1532,8 +1532,17 @@ const synVan=w=>SYN_EN[w]||new Set();
 // (angry ↔ happy is voor een kind net zo goed een tegenstelling als angry ↔ calm; upset betekent ook boos)
 const TEG_EN={}; const tegEN=(a,b)=>{ (TEG_EN[a]=TEG_EN[a]||new Set()).add(b); (TEG_EN[b]=TEG_EN[b]||new Set()).add(a) };
 const NIET_AFL_EN={angry:['happy','glad','pleased','cheerful','upset','mad','annoyed','furious','cross'],cross:['angry','upset','mad','annoyed','furious','happy','glad','pleased'],
-  calm:['relaxed','quiet','peaceful','nervous','worried','stressed'],happy:['glad','pleased','cheerful','sad','unhappy','upset','angry'],sad:['unhappy','upset','happy','glad','cheerful']};
-const relBuren=w=>{ const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y); return s };
+  calm:['relaxed','quiet','peaceful','nervous','worried','stressed'],happy:['glad','pleased','cheerful','sad','unhappy','upset','angry','thrilled'],sad:['unhappy','upset','happy','glad','cheerful','thrilled','excited'],
+  clean:['messy','untidy','tidy','mess','order'],dirty:['tidy','neat'],crowded:['quiet','cramped','busy','packed','spacious','roomy'],casual:['smart'],smart:['casual','fashionable','stylish','elegant'],
+  cosy:['comfy','comfortable','warm'],comfortable:['cosy','comfy'],mitigate:['intensify','worsen','increase'],explicit:['unclear','ambiguous','vague','unambiguous'],clear:['unambiguous','explicit'],
+  cure:['treatment','therapy'],claim:['maintain','state','argue'],diminish:['weaken','mitigate','reduce'],undermine:['diminish','damage'],weaken:['diminish','undermine'],
+  scared:['anxious','nervous','calm','relaxed'],afraid:['anxious','nervous'],worried:['afraid','scared'],anxious:['afraid','scared'],nervous:['scared','afraid'],
+  excited:['calm','relaxed'],kind:['rude','selfish','unkind'],mess:['messy','tidy','untidy','clean','dirty'],messy:['mess','order','dirty','clean'],
+  shout:['mumble','mutter'],whisper:['mumble','mutter'],mumble:['whisper'],mutter:['whisper'],strong:['tired','exhausted']};
+const relBuren=w=>{ const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y);
+  // ook de tegenstellingen van synoniemen (crowded ≈ busy ↔ quiet) en de afleider-lijst van synoniemen
+  for(const y of synVan(w)){ for(const t of (TEG_EN[y]||[])) s.add(t); for(const t of (NIET_AFL_EN[y]||[])) s.add(t) }
+  return s };
 const WT_BESTAAND=[];   // alle woordlijsten van de leerdoelen, ook voor de woordtrainer (woordtrainer.js)
 function woordenEN(niv,thema,naam,regels){
   const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`; WT_BESTAAND.push({niv,thema,naam,lijst});
@@ -1604,7 +1613,7 @@ function woordenEN(niv,thema,naam,regels){
   if(niv>=5&&rel.length>=4) L({id:id+'.relaties',niv,dom:'W',sub:'relaties',naam:`${naam}: hetzelfde of het tegenovergestelde`,flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin. Klopt de zin nog, of zegt hij nu het omgekeerde?',
     // checkronde 17-12: ook bij tegenstellingen geen synoniem van het goede woord als foute keuze (leave/depart, calm/relaxed)
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x)&&!relBuren(e.w).has(x)&&!relBuren(e[soort]).has(x));
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x)&&!relBuren(e.w).has(x)&&!relBuren(e[soort]).has(x)&&!relBuren(x).has(e.w)&&!relBuren(x).has(e[soort]));
       const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
       return {e,soort,f:sch.filter(x=>x.length>=g.length*.8).concat(sch.filter(x=>x.length<g.length*.8)).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,
@@ -4788,7 +4797,7 @@ bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: 
   'The bridge # was built # by the Romans',
   'I # used to # live # in Spain',
   'She # is # interested # in # photography',
-  'Football # is played # all over # the world',
+  'Football # is played # all over # the world|ook=2,3,0,1',
   'He # enjoys # playing # the guitar',
   'Could # you # tell me # where # the station is?',
   'The museum # was opened # by the Queen',
@@ -4819,20 +4828,20 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
   'I wish I *didn\'t say* that yesterday.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
 bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
-  'If I had more money, # I # would # travel # the world',
+  'I # would # travel # the world # if I had more money|ook=4,0,1,2,3',
   'She # told me # that # she # was tired',
   'The film # had already # started # when we arrived|ook=3,0,1,2',
   'I wish # I # could # speak # Japanese',
   'He # asked me # where # I lived',
   'You # don\'t have to # come # if you don\'t want to|ook=3,0,1,2',
-  'If I # had # more time, # I would # learn # to play the guitar',
+  'I would # learn # to play the guitar # if I had # more time|ook=3,4,0,1,2',
   'She # told me # that # she # had lost # her keys',
   'I wish # I # could # fly',
-  'If we # had left # earlier, # we would have # caught # the train',
+  'We would have # caught # the train # if we had # left earlier|ook=3,4,0,1,2',
   'He # asked me # whether # I # liked # jazz',
-  'By the time # we arrived, # the shop # had closed',
-  'If it # rains # tomorrow, # we will # stay # at home',
-  'They # said # they # would come # the next day',
+  'The shop # had closed # by the time # we arrived|ook=2,3,0,1',
+  'We will # go # to the beach # if it is sunny tomorrow|ook=3,0,1,2',
+  'They # said # that they # would come # to the party',
   'I wish # I # had # listened # to you']);
 
 // ---------- niveau 11 (eind havo, B2) ----------
@@ -9657,7 +9666,7 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
   const kaal=s=>enKaal(String(s==null?'':s)).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
   const zonderHaken=s=>String(s).replace(/\[\[|\]\]/g,'');
   // linksVan(q) → [tekst om te meten, html om te tonen]; rEN: rechterkant is Engels
-  function maakKoppel(ld,vraag,linksVan,max,rEN){
+  function maakKoppel(ld,vraag,linksVan,max,rEN,apart){
     if(!ld||ld.koppel||!ld.pool) return false;
     const paren=[], l=new Set(), r=new Set();
     for(const q of ld.pool){ const [links,html]=linksVan(q)||[]; const g=kaal(q.goed);
@@ -9665,7 +9674,9 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
       const lk=links.toLowerCase(), rk=g.toLowerCase(); if(l.has(lk)||r.has(rk)) continue; l.add(lk); r.add(rk);
       paren.push([html, (rEN===true||/^@/.test(String(q.goed)))?E(esc(g)):esc(g)]) }
     if(paren.length<5) return false;
-    ld.koppel=(v,rng)=>({vraag,paren:rng.shuffle(paren).slice(0,4)}); ld.koppelParen=paren; return true;
+    // apart: situaties die op elkaar lijken (twee keer 'verband') komen nooit samen in één koppelset
+    ld.koppel=(v,rng)=>{ let al=false; const set=rng.shuffle(paren).filter(p=>{ if(!apart||!apart.test(p[0])) return true; if(al) return false; al=true; return true });
+      return {vraag,paren:set.slice(0,4)} }; ld.koppelParen=paren; return true;
   }
   let kp=0, ty=0;
   // 1a) spreken: welke reactie past bij welke situatie?
@@ -9677,7 +9688,7 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
   // 1b) register: informeel ↔ formeel
   if(maakKoppel(LD['W12.register'],'Koppel elke informele zin aan de formele versie.',q=>{ const m=String(q.vraag).match(/\[\[([^\]]+)\]\]/); return m?[m[1],E(esc(m[1]))]:null },[60,80],true)) kp++;
   // 1c) hedging: wat wil je zeggen ↔ de academische formulering
-  if(maakKoppel(LD['G12.hedging'],'Koppel elke bedoeling aan de academische formulering.',q=>[kaal(q.vraag),esc(kaal(q.vraag))],[90,90],true)) kp++;
+  if(maakKoppel(LD['G12.hedging'],'Koppel elke bedoeling aan de academische formulering.',q=>[kaal(q.vraag),esc(kaal(q.vraag))],[90,90],true,/verband/i)) kp++;
   // 1d) literatuur: beschrijving ↔ begrip, schrijver of stroming
   for(const id of ['L11.begrippen','L12.begrippen']) if(maakKoppel(LD[id],'Koppel elke beschrijving aan het goede antwoord.',q=>[kaal(q.vraag),enM(String(q.vraag))],[130,45],false)) kp++;
   // 2) nuance: zelf het woord typen, met de keuzes erbij (typGat-routine uit y9-vormen)
@@ -10075,7 +10086,14 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
     const GET=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
     const feit=p=>{ const d=(p.lab.match(/\d+/)||[])[0]; return d!=null?[d,GET[+d]].filter(Boolean):[...wrd(p.fb||p.zin)].filter(x=>opvallend(x)&&!GETALW.test(x)) };
     const opvallend=x=>!NAMEN.test(x)&&(GETALW.test(x)||(x.length>=3&&tel[x]<=paren.length*0.4));
-    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const alle=r.shuffle(paren), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
+    const naam=p=>(p.zin.match(/\b(Tom|Emma|Sam|Lily|Max|Mia|Jack|Zoe)\b/)||[])[1]||'';
+    const soort=/bericht$/.test(ld.id)?'berichten':/gesprek$/.test(ld.id)?'gesprekjes':'';
+    const opdracht=ld.dom==='K'&&soort?'Je hoort twee korte '+soort+'. Tik aan wat je hoort.':(VRAAG[ld.dom]||VRAAG.K);
+    const uitleg=soort?'Luister nog een keer goed. Je hoort twee '+soort+'. Bij elk '+(soort==='berichten'?'bericht':'gesprekje')+' hoort één keuze.':'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.';
+    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const gemengd=r.shuffle(paren), eerste=gemengd[0];
+      // herkeuring 17-12: de twee berichten of gesprekjes komen van twee verschillende kinderen
+      const tweede=gemengd.slice(1).find(p=>!naam(eerste)||naam(p)!==naam(eerste))||gemengd[1];
+      const alle=[eerste,tweede].concat(gemengd.slice(1).filter(p=>p!==tweede)), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
       // een ander plaatje mag niet ook in de zinnen voorkomen (bijvoorbeeld kaas in "bread with cheese")
       const aw=wrd(audio);
       const komtVoor=p=>(p.w&&new RegExp('\\b'+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(audio))||(ld.dom==='K'&&feit(p).some(x=>aw.has(x)));
@@ -10086,8 +10104,8 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
       const zelfdeTeken=p=>(teken(p)&&twee.some(t=>teken(t)===teken(p)))||twee.some(t=>woord(t)===woord(p));
       const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
       const volg=r.shuffle(k.map((x,i)=>i));
-      return {vraag:'<span class="eigenhint"></span>🎧 '+(VRAAG[ld.dom]||VRAAG.K)+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
-        audio,uitleg:'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.',tag:''} };
+      return {vraag:'<span class="eigenhint"></span>🎧 '+opdracht+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
+        audio,uitleg,tag:''} };
     // herkeuring 17-12: blijven er te weinig foute keuzes over (alles uit de zinnen hoor je ook), dan geen tik-vorm
     let teWeinig=false; for(let i=1;i<=60&&!teWeinig;i++){ const x=ld.tik({proef:i}); if(x.woorden.length<5) teWeinig=true }
     if(teWeinig){ delete ld.tik; continue }
@@ -10191,7 +10209,8 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     // ronde 13: geen tip meer als je dit leerdoel al twee keer achter elkaar goed had (de tip is voor wie nog zoekt)
     if(typeof S!=='undefined'&&S&&S.ld&&S.ld[id]&&(S.ld[id].rij||0)>=2) return it;
     // herkeuring 17-12: de tip over twee getallen of dagen alleen als je echt getallen of dagen hoort
-    const getal=/\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i.test(String(it.dictee||''));
+    // herkeuring ronde 3: pas vanaf twee getallen of dagen ('one' telt niet mee: a one-way ticket, the blue one)
+    const getal=(String(it.dictee||'').match(/\d+|\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi)||[]).length>=2;
     const tips=TIP[ld.dom].filter(x=>getal||!/getallen of dagen/.test(x));
     const t=tips[Math.floor(it.seed/3)%tips.length];
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
@@ -11879,9 +11898,9 @@ function voorleesStukken(el,dom){
   if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));   // een nieuwe regel is een pauze (checkronde 17-12: '• is Wat komt eerst?')
-  kloon.querySelectorAll('.gat').forEach(g=>{ g.textContent='…'; const n=g.nextSibling; if(n&&n.nodeType===3) n.nodeValue=n.nodeValue.replace(/^[a-z]{1,3}\b/,'') });   // uitgang achter de open plek ('e… s') niet los voorlezen   // beginletter als hint niet voorlezen ("Don't t…")
+  kloon.querySelectorAll('.gat').forEach(g=>{ const n=g.nextSibling; g.textContent=(!n||(n.nodeType===3&&!n.nodeValue.trim()))?'… .':'…'; if(n&&n.nodeType===3) n.nodeValue=n.nodeValue.replace(/^[a-z]{1,3}\b/,'') });   // uitgang achter de open plek ('e… s') niet los voorlezen   // beginletter als hint niet voorlezen ("Don't t…")
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
-  kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)||/\s/.test(o.textContent.trim())?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
+  kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)||!o.closest('.tikzin[lang="en"]')?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
   // keuzes: vraagteken blijft staan, zodat een vraag als vraag klinkt
   kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.,;:]$/,'').replace(/([^?!])$/,'$1.')+' '; if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
@@ -11892,12 +11911,14 @@ function voorleesStukken(el,dom){
     t0=t0.replace(taal==='nl'?/(\b(?:met|speelde)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g:/(\b(?:was|won|lost|the)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g,'$1$2 $3');
     // herkeuring 17-12: woordpatroon 'w____' (beginletter als hint) niet als losse letter voorlezen, alleen als open plek
     t0=t0.replace(/(?<![A-Za-z])[A-Za-z]?_{2,}[_ ]*/g,'____ ');
+    // herkeuring ronde 3: een open plek aan het eind van een Engelse zin ('two ____') krijgt een punt, anders loopt hij door in de eerste keuze
+    if(taal==='en') t0=t0.replace(/(_{2,}|…+)\s*$/,'$1.');
     t0=t0.replace(/\s*[•·]\s*/g,'. ').replace(/\s*→\s*/g,', ').replace(/\s*\([€£$]\)/g,'').replace(/\b0\d{4,}\b/g,x=>x.split('').join(' '));
     const t=t0.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|\.{3,}|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
     // checkronde 17-12: een stukje met alleen leestekens ('?' na een Engels woord, '•' of '·' tussen keuzes) hoort bij het vorige stuk,
     // anders valt het weg en lopen vraag en eerste keuze, of de keuzes, in elkaar over
     const l=stukken[stukken.length-1]; if(l&&(l.taal===taal||!/[A-Za-z0-9À-ÿ]/.test(t))) l.t+=t; else stukken.push({taal,t}) }
-  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').replace(/\s*,(\s*\.)+(?=\s|$)/g,'.').replace(/([.!?:;…])(\s*\.)+(?=\s|$)/g,'$1').replace(/^\s*\.\s*/,'').replace(/([.!?:])\s*,\s*$/,'$1').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
+  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').replace(/,(\s*,)+/g,',').replace(/\s*,(\s*\.)+(?=\s|$)/g,'.').replace(/([.!?:;…])(\s*\.)+(?=\s|$)/g,'$1').replace(/^\s*\.\s*/,'').replace(/([.!?:])\s*,\s*$/,'$1').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
 }
 function voorleesTekst(){ return voorleesStukken().map(x=>x.t).join(' ') }
 function stopVoorlezen(){ try{ if(typeof LBALK!=='undefined'&&LBALK.aan) luisterStop(false) }catch(e){} OPNAME.beurt++; try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ if(OPNAME.klaar) OPNAME.klaar(false) }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }

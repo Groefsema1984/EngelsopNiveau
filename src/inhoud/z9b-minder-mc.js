@@ -11,7 +11,7 @@
   const kaal=s=>enKaal(String(s==null?'':s)).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
   const zonderHaken=s=>String(s).replace(/\[\[|\]\]/g,'');
   // linksVan(q) → [tekst om te meten, html om te tonen]; rEN: rechterkant is Engels
-  function maakKoppel(ld,vraag,linksVan,max,rEN){
+  function maakKoppel(ld,vraag,linksVan,max,rEN,apart){
     if(!ld||ld.koppel||!ld.pool) return false;
     const paren=[], l=new Set(), r=new Set();
     for(const q of ld.pool){ const [links,html]=linksVan(q)||[]; const g=kaal(q.goed);
@@ -19,7 +19,9 @@
       const lk=links.toLowerCase(), rk=g.toLowerCase(); if(l.has(lk)||r.has(rk)) continue; l.add(lk); r.add(rk);
       paren.push([html, (rEN===true||/^@/.test(String(q.goed)))?E(esc(g)):esc(g)]) }
     if(paren.length<5) return false;
-    ld.koppel=(v,rng)=>({vraag,paren:rng.shuffle(paren).slice(0,4)}); ld.koppelParen=paren; return true;
+    // apart: situaties die op elkaar lijken (twee keer 'verband') komen nooit samen in één koppelset
+    ld.koppel=(v,rng)=>{ let al=false; const set=rng.shuffle(paren).filter(p=>{ if(!apart||!apart.test(p[0])) return true; if(al) return false; al=true; return true });
+      return {vraag,paren:set.slice(0,4)} }; ld.koppelParen=paren; return true;
   }
   let kp=0, ty=0;
   // 1a) spreken: welke reactie past bij welke situatie?
@@ -31,7 +33,7 @@
   // 1b) register: informeel ↔ formeel
   if(maakKoppel(LD['W12.register'],'Koppel elke informele zin aan de formele versie.',q=>{ const m=String(q.vraag).match(/\[\[([^\]]+)\]\]/); return m?[m[1],E(esc(m[1]))]:null },[60,80],true)) kp++;
   // 1c) hedging: wat wil je zeggen ↔ de academische formulering
-  if(maakKoppel(LD['G12.hedging'],'Koppel elke bedoeling aan de academische formulering.',q=>[kaal(q.vraag),esc(kaal(q.vraag))],[90,90],true)) kp++;
+  if(maakKoppel(LD['G12.hedging'],'Koppel elke bedoeling aan de academische formulering.',q=>[kaal(q.vraag),esc(kaal(q.vraag))],[90,90],true,/verband/i)) kp++;
   // 1d) literatuur: beschrijving ↔ begrip, schrijver of stroming
   for(const id of ['L11.begrippen','L12.begrippen']) if(maakKoppel(LD[id],'Koppel elke beschrijving aan het goede antwoord.',q=>[kaal(q.vraag),enM(String(q.vraag))],[130,45],false)) kp++;
   // 2) nuance: zelf het woord typen, met de keuzes erbij (typGat-routine uit y9-vormen)

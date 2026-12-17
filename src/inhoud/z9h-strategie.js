@@ -43,7 +43,8 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     // ronde 13: geen tip meer als je dit leerdoel al twee keer achter elkaar goed had (de tip is voor wie nog zoekt)
     if(typeof S!=='undefined'&&S&&S.ld&&S.ld[id]&&(S.ld[id].rij||0)>=2) return it;
     // herkeuring 17-12: de tip over twee getallen of dagen alleen als je echt getallen of dagen hoort
-    const getal=/\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i.test(String(it.dictee||''));
+    // herkeuring ronde 3: pas vanaf twee getallen of dagen ('one' telt niet mee: a one-way ticket, the blue one)
+    const getal=(String(it.dictee||'').match(/\d+|\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi)||[]).length>=2;
     const tips=TIP[ld.dom].filter(x=>getal||!/getallen of dagen/.test(x));
     const t=tips[Math.floor(it.seed/3)%tips.length];
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
