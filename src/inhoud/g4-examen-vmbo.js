@@ -27,7 +27,7 @@ TEKSTE(9,{titel:'Hi from Manchester!',examen:true,bron:'Eigen tekst (e-mail).',t
  ['kritisch','Wat is het belangrijkste doel van deze e-mail?','Noor vertellen wat ze tijdens het bezoek gaan doen.','Noor uitnodigen om naar Manchester te komen.§Noor had al geschreven dat ze komt. Ellie reageert op haar e-mail.','Noor vragen geld mee te nemen voor het eten.§Ellie schrijft juist dat Noor niet veel geld nodig heeft.','Klagen over het weer in Manchester.§Het weer is maar één tip. Het gaat vooral om de plannen.']]});
 
 TEKSTE(9,{titel:'No phones at lunch',examen:true,bron:'Eigen tekst (krantenbericht).',tekst:[
- 'Since September, students at Hilltop School in Leeds are not allowed to use their phones during the lunch break. Between 12.30 and 1.15, their phones have to stay in their bags or lockers.',
+ 'Since September, students at Hilltop School in Leeds have not been allowed to use their phones during the lunch break. Between 12.30 and 1.15, their phones have to stay in their bags or lockers.',
  'Head teacher Mr Patel explains why. "Before, the canteen was very quiet. Everybody was looking at a screen. Students did not talk to each other, and some did not even eat their lunch."',
  'At first, many students were angry. "I thought it was unfair," says Maya, 14. "My phone is my own. But now I actually like it. I play table tennis with my friends, and I have met new people."',
  'The school has also opened a games room and a small library corner for the lunch break. Every Friday there is a quiz in the canteen. The winners get a free lunch.',

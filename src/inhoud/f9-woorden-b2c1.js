@@ -41,7 +41,7 @@ WT_THEMAS.push(
  'detrimental|schadelijk|Stress is ~ to health.','diminish|verminderen|The noise began to ~.','discrepancy|tegenstrijdigheid, verschil|There is a ~ between the two reports.','eloquent|welsprekend|She gave an ~ speech.',
  'empirical|empirisch|There is little ~ evidence.','exacerbate|verergeren|The drought will ~ the problem.','feasible|haalbaar|Is the plan ~?','implicit|impliciet|There was an ~ threat in his words.',
  'inherent|inherent, wezenlijk|There are risks ~ in every sport.','meticulous|zeer nauwgezet|She is ~ in her work.','mitigate|verzachten, beperken|Trees can ~ the heat in cities.','notion|begrip, idee|The ~ of free will is complex.',
- 'paradox|paradox|It\'s a ~ that more choice can make us less happy.','plausible|aannemelijk|That\'s a ~ explanation.','prevalent|veel voorkomend|The disease is ~ in the tropics.','scrutinise|nauwkeurig onderzoeken|Journalists ~ the government.',
+ 'paradox|paradox|It\'s a ~ that more choice can make us less happy.','plausible|aannemelijk|That\'s a ~ explanation.','prevalent|veelvoorkomend|The disease is ~ in the tropics.','scrutinise|nauwkeurig onderzoeken|Journalists ~ the government.',
  'subtle|subtiel|There is a ~ difference.','superficial|oppervlakkig|His knowledge is ~.','tentative|voorlopig, voorzichtig|We made a ~ plan.','ubiquitous|alomtegenwoordig|Smartphones are ~.',
  'undermine|ondermijnen|The scandal could ~ public trust.','unprecedented|ongekend|The crisis was ~.']},
 {id:'c1uitdr',niv:12,band:'C1',naam:'C1 uitdrukkingen en nuance',w:[

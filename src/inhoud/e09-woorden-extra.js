@@ -10,7 +10,7 @@ woordenEN(3,'maanden','De maanden van het jaar',[
 woordenEN(3,'lichaam','Mijn hoofd en lijf',[
   'head|hoofd|Put your hat on your ~.|🙂','eye|oog|I have blue ~s.|👁️','ear|oor|I can hear with my ~s.|👂','nose|neus|My ~ is cold.|👃',
   'mouth|mond|Open your ~, please.|👄','hair|haar|She has long ~.|💇','hand|hand|Raise your ~.|✋','foot|voet|My ~ hurts.|🦶',
-  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.|🔙']);
+  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.']);
 woordenEN(3,'speelgoed','Speelgoed en buiten spelen',[
   'toy|speelgoed|This is my favourite ~.|🧸','doll|pop|My ~ has a red dress.|🪆','kite|vlieger|Let\'s fly a ~!|🪁','swing|schommel|I love the ~ in the park.|🌳',
   'slide|glijbaan|Go down the ~!|🛝','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',

@@ -12,6 +12,9 @@
     K:'Je hoort twee Engelse zinnen. Tik aan wat je hoort.',M:'Je hoort twee Engelse zinnen. Tik aan wat ze betekenen.'};
   const knop='<br><button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 Luister nog een keer</button>';
   let n=0;
+  // herkeuring 17-12: berichten en gesprekken (K3/K4) noemen meer dingen in één zin (tijd, spullen, plek). Een foute keuze mag
+  // daarom niet uit een zin komen die een opvallend woord deelt met wat je hoort (six, swimsuit, grapes): dat zou je ook horen.
+  const GETALW=/^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
   for(const ld of LDS){
     if((ld.niv>2&&!(ld.niv<=4&&ld.dom==='K'))||ld.tik||ld.koppel||ld.volg||/verhaal$/.test(ld.id)||!vormen(ld).every(x=>x==='mc')) continue;
     // paren (zin die je hoort, plaatje met betekenis) uit de gewone meerkeuzevragen
@@ -21,11 +24,28 @@
       let zin=kaal(it.dictee); if(!eind(zin)&&it.v&&it.v.e&&it.v.e.zin&&it.v.e.w) zin=kaal(String(it.v.e.zin).replace('~',it.v.e.w));
       const lab=kaal(g.t); if(!eind(zin)||!lab||zinnen.has(zin)||labels.has(lab.toLowerCase())) continue;
       zin=zin.charAt(0).toUpperCase()+zin.slice(1);
-      zinnen.add(zin); labels.add(lab.toLowerCase()); paren.push({zin,lab,w:it.v&&it.v.e&&it.v.e.w||''}) }
+      zinnen.add(zin); labels.add(lab.toLowerCase()); // het stukje dat het antwoord geeft, staat in de uitleg bij een foute keuze ("Je hoorde [[the park]]", "Tom zegt: [[I like pears.]]")
+      const fb=(it.opties||[]).filter(o=>!o.goed).map(o=>kaal(o.fb||'')).map(f=>(f.match(/(?:Je hoorde|zegt:|vraagt:)\s*(.+)$/)||[])[1]).find(Boolean)||'';
+      paren.push({zin,lab,w:it.v&&it.v.e&&it.v.e.w||'',fb}) }
     if(paren.length<6) continue;
-    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const alle=r.shuffle(paren), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
+    const wrd=z=>new Set(z.toLowerCase().match(/[a-z0-9']+/g)||[]), tel={};
+    paren.forEach(p=>wrd(p.zin).forEach(x=>tel[x]=(tel[x]||0)+1));
+    const NAMEN=/^(tom|emma|sam|lily|max|mia|jack|zoe|monday|tuesday|wednesday|thursday|friday|hello|class|waiter|please)$/;   // namen en vaste woorden zijn geen antwoord
+    // het feit achter een keuze: een getal ('om 6 uur' → six, 6), anders de opvallende woorden uit de zin zonder getallen
+    const GET=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+    const feit=p=>{ const d=(p.lab.match(/\d+/)||[])[0]; return d!=null?[d,GET[+d]].filter(Boolean):[...wrd(p.fb||p.zin)].filter(x=>opvallend(x)&&!GETALW.test(x)) };
+    const opvallend=x=>!NAMEN.test(x)&&(GETALW.test(x)||(x.length>=3&&tel[x]<=paren.length*0.4));
+    const naam=p=>(p.zin.match(/\b(Tom|Emma|Sam|Lily|Max|Mia|Jack|Zoe)\b/)||[])[1]||'';
+    const soort=/bericht$/.test(ld.id)?'berichten':/gesprek$/.test(ld.id)?'gesprekjes':'';
+    const opdracht=ld.dom==='K'&&soort?'Je hoort twee korte '+soort+'. Tik aan wat je hoort.':(VRAAG[ld.dom]||VRAAG.K);
+    const uitleg=soort?'Luister nog een keer goed. Je hoort twee '+soort+'. Bij elk '+(soort==='berichten'?'bericht':'gesprekje')+' hoort één keuze.':'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.';
+    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const gemengd=r.shuffle(paren), eerste=gemengd[0];
+      // herkeuring 17-12: de twee berichten of gesprekjes komen van twee verschillende kinderen
+      const tweede=gemengd.slice(1).find(p=>!naam(eerste)||naam(p)!==naam(eerste))||gemengd[1];
+      const alle=[eerste,tweede].concat(gemengd.slice(1).filter(p=>p!==tweede)), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
       // een ander plaatje mag niet ook in de zinnen voorkomen (bijvoorbeeld kaas in "bread with cheese")
-      const komtVoor=p=>p.w&&new RegExp('\\b'+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(audio);
+      const aw=wrd(audio);
+      const komtVoor=p=>(p.w&&new RegExp('\\b'+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(audio))||(ld.dom==='K'&&feit(p).some(x=>aw.has(x)));
       // en geen ander plaatje met hetzelfde plaatje-teken (been en benen, oog en ogen)
       const teken=p=>{ const m=p.lab.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)/u); return m?m[1]:'' };
       const ENKEL={ogen:'oog',oren:'oor',benen:'been',handen:'hand',voeten:'voet',vingers:'vinger',tanden:'tand'};
@@ -33,8 +53,11 @@
       const zelfdeTeken=p=>(teken(p)&&twee.some(t=>teken(t)===teken(p)))||twee.some(t=>woord(t)===woord(p));
       const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
       const volg=r.shuffle(k.map((x,i)=>i));
-      return {vraag:'<span class="eigenhint"></span>🎧 '+(VRAAG[ld.dom]||VRAAG.K)+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
-        audio,uitleg:'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.',tag:''} };
+      return {vraag:'<span class="eigenhint"></span>🎧 '+opdracht+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
+        audio,uitleg,tag:''} };
+    // herkeuring 17-12: blijven er te weinig foute keuzes over (alles uit de zinnen hoor je ook), dan geen tik-vorm
+    let teWeinig=false; for(let i=1;i<=60&&!teWeinig;i++){ const x=ld.tik({proef:i}); if(x.woorden.length<5) teWeinig=true }
+    if(teWeinig){ delete ld.tik; continue }
     ld.luisterTik=true; n++;
   }
   // de twee zinnen worden voorgelezen (dictee), niet de plaatjes

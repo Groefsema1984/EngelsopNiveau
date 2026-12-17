@@ -74,7 +74,7 @@ TEKSTE(5,{titel:'Animal facts: the koala',tekst:['Koalas live in Australia. They
   ['letterlijk','Waar leven koala\'s?','in Australië','in Afrika','in Amerika','in Azië'],
   ['letterlijk','Hoeveel uur per dag slaapt een koala soms?','tot wel twintig uur','tot wel twaalf uur','tot wel twee uur','de hele dag niet'],
   ['verbanden','Waarom slaapt een koala zo veel?','Hun eten geeft weinig energie.','Ze zijn erg lui.§De tekst zegt niet dat koala\'s lui zijn. Er staat: That is because their food gives them very little energy.','Het is te warm in Australië.§Over warmte staat niets in de tekst.','Ze wonen in bomen.§Ze wonen wel in bomen, maar dat is niet de reden dat ze veel slapen.'],
-  ['afleiden','Wat zijn koala\'s NIET?','beren','dieren','boombewoners','planteneters'],
+  ['letterlijk','Wat zijn koala\'s NIET?','beren','dieren§Koala\'s zijn wel dieren. Er staat: [[they are not bears at all]].','boombewoners§Koala\'s leven wel in bomen. Dat staat in de tekst.','planteneters§Koala\'s eten wel bladeren. Dat staat in de tekst.'],
   ['hoofdzaak','Wat is het onderwerp van deze tekst?','de koala','beren in Australië§Koala\'s zijn juist géén beren: they are not bears at all.','eucalyptusbomen§Eucalyptusbomen komen voor, maar de hele tekst gaat over de koala.','dieren die veel slapen§Slapen is maar één feit. De tekst gaat over de koala als dier.'],
   ['verbanden','[[They look like small bears, but they are not bears at all.]] Wat laat [[but]] hier zien?','een tegenstelling','een reden (waarom)§Een reden herken je aan because.','een gevolg (daarom)§Een gevolg herken je aan so of that is why.','een voorbeeld (bijvoorbeeld)§Een voorbeeld herken je aan for example.']]});
 TEKSTE(5,{titel:'Summer camp',tekst:['SUNNY HILLS SUMMER CAMP · for children aged 9 to 14','Do you love the outdoors? Join us for a week of fun! Go canoeing on the lake, climb our high climbing wall and sleep in a tent under the stars.','Dates: 21 to 28 July · Price: £250 (food included) · Bring: a sleeping bag, warm clothes and a torch.','Book now at sunnyhillscamp.co.uk. Only 40 places left!'],vragen:[
@@ -140,17 +140,17 @@ PGO({id:'G5.continuous',niv:5,dom:'G',sub:'werkwoorden',naam:'Present continuous
 PG({id:'G5.thereis',niv:5,dom:'G',sub:'zinsbouw',naam:'there is, there are, some en any',opdracht:'Kies het goede woord.',
   uitleg:'[[There is]] (er is) bij één ding, [[there are]] (er zijn) bij meer dingen. [[some]] gebruik je in een gewone zin, [[any]] in vragen en ontkenningen: [[There are some apples. Are there any apples? There aren\'t any apples.]]'},[
   '@___ a cat in the garden.|There is|There are§Een kat is één dier: there is.|It is§Er is = there is.',
-  '@___ three books on the table.|There are|There is§Drie boeken is meervoud: there are.|They are§Er zijn = there are.',
+  '@___ three books on the table.|There are|There is§Drie boeken = meer dan één. Dus: there are.|They are§Er zijn = there are.',
   '@There isn\'t ___ milk in the fridge.|any|some§In een ontkennende zin (isn\'t) gebruik je any.|a§Milk kun je niet tellen, en na isn\'t gebruik je any.',
   '@There aren\'t ___ chairs in the room.|any|some§In een ontkenning gebruik je any.|no§Aren\'t + no is dubbel ontkennend.',
   '@I would like ___ water, please.|some|any§In een gewone zin (en een aanbod of verzoek) gebruik je some.|a§Water kun je niet tellen.',
   '@___ two bathrooms in our house.|There are|There is§Twee badkamers is meervoud.|Has§In het Engels: there are.',
   '@There aren\'t ___ good films on TV tonight.|any|some§In een ontkennende zin (aren\'t) gebruik je any.|a§Films is meervoud, en na aren\'t gebruik je any.',
   '@___ a big tree in our garden.|There is|There are§Eén boom: there is.|It has§Er is = there is.',
-  '@___ any shops in your street?|Are there|Is there§Shops is meervoud: Are there.|There are§In een vraag zet je are vooraan: Are there.',
+  '@___ any shops in your street?|Are there|Is there§Shops = meer dan één. Dus: Are there.|There are§In een vraag zet je are vooraan: Are there.',
   '@Is there ___ bread in the kitchen?|any|some§In een vraag gebruik je meestal any.|many§Bread kun je niet tellen.',
   '@There are ___ children in the park.|some|any§In een gewone zin gebruik je some.|a§Children is meervoud.',
-  '@___ twenty pupils in my class.|There are|There is§Twintig leerlingen is meervoud: there are.|They are§Er zijn = there are.',
+  '@___ twenty pupils in my class.|There are|There is§Twintig leerlingen = meer dan één. Dus: there are.|They are§Er zijn = there are.',
   '@We need ___ eggs for the cake.|some|any§In een gewone zin gebruik je some.|a§Eggs is meervoud.']);
 spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die je niet hoort ([[knee, write, listen]]). Soms schrijf je een klank op een andere manier ([[because, beautiful, people]]). Leer het woordbeeld: kijk, zeg, dek af, schrijf, controleer.",[
   'because|I stay home ~ I am ill.|becouse,becaus,beacause|be-cause: de au schrijf je als au.',
@@ -164,7 +164,7 @@ spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die
   'friend|My best ~ is called Sam.|freind,frend,friendd|i voor e: f-r-i-e-n-d.',
   'school|We go to ~ by bike.|scool,shool,skool|Je hoort de h niet: s-c-h-o-o-l.',
   'answer|Do you know the ~?|anser,answere,ansewer|Je hoort de w niet: an-swer.',
-  'island|We went to an ~ in the sea.|iland,eyeland,islend|Je hoort de s niet: is-land.']);
+  'island|We went to an ~ in the sea.|iland,eyeland,islend|Je zegt eye-land, maar je schrijft island, met een stille s.']);
 V3E({id:'G5.schrijven',niv:5,dom:'G',sub:'schrijven',naam:'Een kort berichtje schrijven',
   uitleg:'Een goed berichtje begint met een groet ([[Hi …, Dear …]]). Schrijf in hele zinnen en beantwoord de vraag. Sluit af met bijvoorbeeld [[See you, Love, Bye]]. Let op hoofdletters bij namen en I.'},[
   'Je vriend Jake vraagt: [[Can you come to my party on Saturday?]] Je kunt helaas niet, want je gaat naar je oma.|Hi Jake, thanks for the invitation! Sorry, I can\'t come. I am visiting my grandma on Saturday. Have a great party!|Hi Jake, thanks for the invitation! Yes, I can come. I am visiting my grandma on Saturday. Have a great party!§Je schrijft Yes, I can come. Maar je kunt juist niet: je gaat naar je oma.|i go grandma saturday no party§Geen groet, geen hele zinnen, geen hoofdletters.|Groet de ander en bedank voor de uitnodiging.;Zeg duidelijk dat je niet kunt en waarom.;Sluit vriendelijk af.',
@@ -400,12 +400,12 @@ PG({id:'G6.voornaamwoorden',niv:6,dom:'G',sub:'woordsoorten',naam:'me, him, her,
   uitleg:'Als onderwerp: [[I, you, he, she, it, we, they]]. Na een werkwoord of voorzetsel: [[me, you, him, her, it, us, them]]: [[Can you help me? I like them. This is for her.]]'},[
   '@Can you help ___, please?|me|I§Na help (werkwoord) gebruik je me.|my§my staat voor een zelfstandig naamwoord (my bag).',
   '@I like Tom. I play football with ___.|him|he§Na with gebruik je him.|his§his staat voor een zelfstandig naamwoord.',
-  '@Where are my keys? I can\'t find ___.|them|they§Na find gebruik je them.|it§Keys is meervoud: them.',
+  '@Where are my keys? I can\'t find ___.|them|they§Na find gebruik je them.|it§Keys = meer dan één. Dus: them.',
   '@This present is for Anna. Give it to ___.|her|she§Na to gebruik je her.|him§Anna is een meisje: her.',
   '@Our teacher always helps ___.|us|we§Na helps gebruik je us.|our§our staat voor een zelfstandig naamwoord.',
   '@___ and my sister went to the cinema.|I|Me§Als onderwerp (wie gingen?) gebruik je I.|My§Wie gingen? I.',
   '@My grandma lives far away. We visit ___ in the summer.|her|she§Na visit gebruik je her.|him§Grandma is een vrouw: her.',
-  '@Look at those birds! Can you see ___?|them|they§Na see gebruik je them.|it§Birds is meervoud: them.',
+  '@Look at those birds! Can you see ___?|them|they§Na see gebruik je them.|it§Birds = meer dan één. Dus: them.',
   '@___ went to the beach with our friends.|We|Us§Als onderwerp (wie gingen?) gebruik je We.|Our§Wie gingen? We.',
   '@Peter is nice. I sit next to ___ in class.|him|he§Na next to gebruik je him.|her§Peter is een jongen: him.',
   '@Can you come with ___ to the shop? I don\'t want to go alone.|me|I§Na with gebruik je me.|my§my staat voor een zelfstandig naamwoord (my bag).',
@@ -423,7 +423,7 @@ spellingEN(6,'werkwoorden','Werkwoordsvormen schrijven','Let op de spelling als 
   'dancing|We are ~ at the party.|danceing,dansing,danccing|De e valt weg: dancing.',
   'cried|The baby ~ all night.|cryed,cride,cryd|Medeklinker + y wordt -ied.',
   'shopping|My mum likes ~.|shoping,shopeing,shoppping|Korte klinker + medeklinker: verdubbel de p.',
-  'hoped|I ~ you would come.|hopped,hopeed,hopet|hope eindigt op e: alleen -d (hoped). Hopped komt van hop (springen).']);
+  'hoped|I ~ you would come.|hopped,hopeed,hopet|Hope eindigt al op e: je zet er alleen -d achter (hoped). De verleden tijd eindigt nooit op -t of -eed. Hopped is een ander woord (hop = springen).']);
 V3E({id:'G6.schrijven',niv:6,dom:'G',sub:'schrijven',naam:'Een e-mail of verslagje schrijven',
   uitleg:'Beantwoord wat er gevraagd wordt en schrijf in hele zinnen. Gebruik signaalwoorden ([[and, but, because, then]]). Kies de goede tijd: over vroeger de past simple ([[went, saw, played]]).'},[
   'Je schrijft je Engelse penvriend wat je afgelopen weekend hebt gedaan.|Hi Sam! Last weekend I went to the beach with my family. The weather was sunny, so we swam in the sea. In the evening we ate fish and chips. What did you do?|Hi Sam! Last weekend I go to the beach with my family. The weather is sunny, so we swim in the sea. In the evening we eat fish and chips. What did you do?§Het ging over vorig weekend: gebruik de verleden tijd (went, was, swam, ate).|beach sea fish chips weekend good§Dit zijn losse woorden, geen zinnen.|Gebruik de verleden tijd voor vorig weekend.;Vertel wat, waar en met wie.;Gebruik signaalwoorden zoals and, so, then.',

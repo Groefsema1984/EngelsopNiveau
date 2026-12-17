@@ -19,7 +19,7 @@ woordenEN(7,'koken','Eten en koken',[
   'starving|uitgehongerd|I haven\'t eaten all day. I\'m ~!|🍽️|very hungry|full',
   'thick|dik (soep, saus)|This soup is too ~. Add some water.|🥣||thin']);
 woordenEN(7,'sport','Sport en wedstrijden',[
-  'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|🧑‍⚖️','coach|trainer, coach|Our ~ is very strict.|📣',
+  'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|🧑‍⚖️','coach|trainer (van een sportteam)|Our ~ is very strict.|📣',
   'win|winnen|I hope we ~ today.|🏆|beat|lose','lose|verliezen|Nobody likes to ~.|😞||win','fit|fit, in vorm|Swimming keeps you ~.|💪|healthy|unfit','champion|kampioen|She is the national ~.|🥇|winner|',
   'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🩹','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|',
   'opponent|tegenstander|Our ~ was very strong.|🤼|rival|teammate']);
@@ -360,7 +360,7 @@ PGO({id:'G8.pastcont',niv:8,dom:'G',sub:'werkwoorden',naam:'Past simple en past 
   '@We ___ (sit) in the garden when it started to snow.|were sitting|sat§Het zitten was bezig: past continuous.|was sitting§Bij we: were.',
   '@He ___ (see) an accident while he was cycling to school.|saw|was seeing§Korte actie: past simple. see → saw.|seed§see is onregelmatig: saw.',
   '@At ten o\'clock last night I ___ (sleep).|was sleeping|slept§Om tien uur was je bezig met slapen: past continuous.|were sleeping§Bij I: was.',
-  '@While Mum was driving, the children ___ (sing) songs.|were singing|was singing§Bij the children (they): were.|sang§Na while: allebei bezig, dus past continuous.',
+  '@At this time yesterday, the children ___ (sing) in the school choir.|were singing|was singing§Bij the children (they): were.|sang§At this time yesterday: ze waren op dat moment bezig, dus past continuous.',
   '@I ___ (lose) my keys while I was running in the park.|lost|was losing§Korte actie: past simple. lose → lost.|losed§lose is onregelmatig: lost.',
   '@___ it raining when you left school?|Was|Were§Bij it: was.|Did§Bij raining hoort was.']);
 PGO({id:'G8.toekomst',niv:8,dom:'G',sub:'werkwoorden',naam:'will of going to?',opdracht:'Kies de beste vorm.',

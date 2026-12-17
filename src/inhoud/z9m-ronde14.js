@@ -12,14 +12,16 @@
     'there these they thing think this those through very want were what when where which while will with would your yours you\'re '+
     'going gonna today tomorrow please thank thanks sorry okay yeah well right sure').split(' '));
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  // checkronde 17-12: geen getal of rangtelwoord als open plek ("thirtieth" typ je liever als 30th; dat zou fout tellen)
+  const GETALWOORD=/^(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[a-z]+teen|[a-z]+ty|first|second|third|hundred|thousand|million|(four|fif|six|seven|eigh|nin|ten|eleven|twelf|[a-z]+teen|[a-z]+tie|hundred|thousand)th)$/;
   // het woord voor de open plek: het langste gewone woord (4-12 letters) dat maar één keer in de zin staat
   const gatVan=zin=>{ const w=kaal(zin).split(/\s+/).map(x=>x.replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g,''));
-    const kand=w.filter(x=>/^[a-z]{4,12}$/.test(x)&&!STOP.has(x)&&w.filter(y=>y.toLowerCase()===x).length===1);
+    const kand=w.filter(x=>/^[a-z]{4,12}$/.test(x)&&!STOP.has(x)&&!GETALWOORD.test(x)&&w.filter(y=>y.toLowerCase()===x).length===1);
     if(!kand.length) return null; return kand.slice().sort((a,b)=>b.length-a.length||w.indexOf(a)-w.indexOf(b))[0] };
   const bruikbaar=p=>p&&p.zin&&(()=>{ const n=kaal(p.zin).split(/\s+/).length; return n>=5&&n<=30 })()&&!/["“”]/.test(p.zin)&&gatVan(p.zin);
   const VUL=new Set();
   for(const ld of LDS){
-    if(ld.dom!=='K'||ld.niv<5||!ld.pool||ld.antw||/(gatdictee|strategie)$/.test(ld.id)) continue;
+    if(ld.dom!=='K'||ld.niv<5||!ld.pool||ld.antw||/(gatdictee|strategie|bedoeling)$/.test(ld.id)) continue;   // checkronde 17-12: bedoeling niet als invulwoord (toetst dan geen bedoeling)
     if(ld.pool.filter(bruikbaar).length<ld.pool.length/2) continue;   // vooral lange teksten: blijft meerkeuze
     ld.antw=v=>(bruikbaar(v)&&gatVan(v.zin))||'';
     VUL.add(ld.id);

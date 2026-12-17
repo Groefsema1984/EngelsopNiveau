@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'dad7569eaf';
+const BOUW = 'f61f2670d0';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1277,8 +1277,10 @@ function VG(def,regels){
   return L(Object.assign({
     gen:r=>Object.assign({},r.pick(pool)),
     // kleine letter vooraan (behalve I): anders verklapt de hoofdletter welk deel eerst komt (kwaliteitsronde 14-12)
-    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${esc(kleinBegin(d))}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
-    opties:v=>v.delen.filter((d,i,a)=>a.findIndex(x=>x.toLowerCase()===d.toLowerCase())===i).slice(0,4).map((d,i)=>[esc(kleinBegin(d)),i===0,i===0?'':'Dit deel komt later. Zoek het deel dat vooraan hoort. Dat noemt het onderwerp of wat er eerst gebeurt.','verband']),
+    // alleen het eerste deel krijgt een kleine letter (anders verklapt de hoofdletter het); namen als Japanese houden hun hoofdletter
+    vraag:v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen.map((d,i)=>i===0?kleinBegin(d):d)).map(d=>`• ${esc(d)}`).join('<br>')}<br><b>Wat komt eerst?</b>`,
+    // checkronde 17-12: een deel dat in een andere goede volgorde (ook=) vooraan mag staan, is geen foute keuze ('Tomorrow it is going to rain')
+    opties:v=>{ const mag=new Set((v.ook||[]).map(o=>o[0])); return v.delen.map((d,i)=>({d,i})).filter(x=>x.i===0||!mag.has(x.i)).filter((x,j,a)=>a.findIndex(y=>y.d.toLowerCase()===x.d.toLowerCase())===j).slice(0,4).map(({d,i})=>[esc(i===0?kleinBegin(d):d),i===0,i===0?'':'Dit deel komt later in de zin. Met welk deel begint de zin?','verband']) },
     volg:v=>({vraag:v.vraag,delen:v.delen.map(esc),ook:v.ook}),
   },def,{pool}));
 }
@@ -1500,13 +1502,19 @@ function EN(ld,optEN){
   w('antw',x=>enKaal(x));
   w('fouten',x=>x.map(f=>[enKaal(f[0]),f[1]?enM(f[1]):f[1],f[2]]));
   w('alt',x=>x.map(enKaal));
+  // checkronde 17-12: twee gaten in één vak ("have … had"): ook goed zonder of met drie puntjes ("have had", "have ... had")
+  if(typeof ld.antw==='function'){ const oa=ld.alt, an=ld.antw;
+    ld.alt=function(v){ const a=typeof oa==='function'?oa.apply(this,arguments):[]; const g=String(an.apply(this,arguments)||'');
+      return /…/.test(g)?a.concat([g.replace(/\s*…\s*/g,' ').trim(),g.replace(/…/g,'...')]):a } }
   return ld;
 }
 
 // ---------- meerkeuze en open, Engels ----------
 // PE: meerkeuze. regel: 'vraag|goed|fout§feedback|…|uitleg:…' (zoals P). def.opdracht staat boven de vraag.
 const punt=s=>/[.!?…]$/.test(s)?s:s+'.';   // zin netjes met één punt afsluiten
-const opdrEN=(def,v)=>`${def.opdracht&&def.opdracht!==v.vraag?def.opdracht+'<br>':''}${enM(v.vraag)}`;   // opdracht niet herhalen als de regel dezelfde vraag heeft
+// checkronde 17-12: ook geen dubbele vraag als de opdracht de vraag al bevat ("Welke zin is goed Engels?" + "Welke zin is goed?")
+const zelfdeVraag=(o,q)=>{ const k=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/[?.!\s]+$/,'').trim().toLowerCase(); return !!o&&!!k(q)&&k(o).startsWith(k(q)) };
+const opdrEN=(def,v)=>zelfdeVraag(def.opdracht,v.vraag)?def.opdracht:`${def.opdracht?def.opdracht+'<br>':''}${enM(v.vraag)}`;   // opdracht niet herhalen als de regel dezelfde vraag heeft
 function PE(def,regels){ const ld=P(Object.assign({},def,{vraag:v=>opdrEN(def,v)}),regels); return EN(ld,def.optEN) }
 // POE: meerkeuze én zelf typen (het goede antwoord is het getypte antwoord)
 function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>opdrEN(def,v)}),regels); return EN(ld,def.optEN!==false) }
@@ -1520,10 +1528,27 @@ function parseWoordEN(x){ const [w,bet,zin,pic,syn,teg]=x.split('|').map(y=>(y||
 // alle synoniemparen uit alle woordlijsten: een synoniem uit een ander thema is ook geen foute keuze (rubbish ≈ waste)
 const SYN_EN={}; const synEN=(a,b)=>{ (SYN_EN[a]=SYN_EN[a]||new Set()).add(b); (SYN_EN[b]=SYN_EN[b]||new Set()).add(a) };
 const synVan=w=>SYN_EN[w]||new Set();
+// herkeuring 17-12: alle tegenstellingen uit alle lijsten, en woorden die bij een relatievraag nooit een foute keuze mogen zijn
+// (angry ↔ happy is voor een kind net zo goed een tegenstelling als angry ↔ calm; upset betekent ook boos)
+const TEG_EN={}; const tegEN=(a,b)=>{ (TEG_EN[a]=TEG_EN[a]||new Set()).add(b); (TEG_EN[b]=TEG_EN[b]||new Set()).add(a) };
+const NIET_AFL_EN={angry:['happy','glad','pleased','cheerful','upset','mad','annoyed','furious','cross'],cross:['angry','upset','mad','annoyed','furious','happy','glad','pleased'],
+  calm:['relaxed','quiet','peaceful','nervous','worried','stressed'],happy:['glad','pleased','cheerful','sad','unhappy','upset','angry','thrilled'],sad:['unhappy','upset','happy','glad','cheerful','thrilled','excited'],
+  clean:['messy','untidy','tidy','mess','order'],dirty:['tidy','neat'],crowded:['quiet','cramped','busy','packed','spacious','roomy'],casual:['smart'],smart:['casual','fashionable','stylish','elegant','formal'],
+  cosy:['comfy','comfortable','warm'],comfortable:['cosy','comfy'],mitigate:['intensify','worsen','increase'],explicit:['unclear','ambiguous','vague','unambiguous'],clear:['unambiguous','explicit'],
+  cure:['treatment','therapy'],claim:['maintain','state','argue'],diminish:['weaken','mitigate','reduce','strengthen'],undermine:['diminish','damage'],weaken:['diminish','undermine'],
+  scared:['anxious','nervous','calm','relaxed'],afraid:['anxious','nervous'],worried:['afraid','scared'],anxious:['afraid','scared'],nervous:['scared','afraid'],
+  excited:['calm','relaxed'],kind:['rude','selfish','unkind'],mess:['messy','tidy','untidy','clean','dirty'],messy:['mess','order','dirty','clean'],
+  shout:['mumble','mutter'],whisper:['mumble','mutter'],mumble:['whisper'],mutter:['whisper'],strong:['tired','exhausted'],
+  funny:['boring','dull'],boring:['brilliant','interesting','funny'],abroad:['domestic'],reject:['support','back'],stressed:['chill out','calm','relax'],
+  'pay back':['refund'],hoover:['clean'],'set out':['explain'],busy:['hard-working']};
+const relBuren=w=>{ const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y);
+  // ook de tegenstellingen van synoniemen (crowded ≈ busy ↔ quiet) en de afleider-lijst van synoniemen
+  for(const y of synVan(w)){ for(const t of (TEG_EN[y]||[])) s.add(t); for(const t of (NIET_AFL_EN[y]||[])) s.add(t) }
+  return s };
 const WT_BESTAAND=[];   // alle woordlijsten van de leerdoelen, ook voor de woordtrainer (woordtrainer.js)
 function woordenEN(niv,thema,naam,regels){
   const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`; WT_BESTAAND.push({niv,thema,naam,lijst});
-  lijst.forEach(e=>{ if(e.syn) synEN(e.w,e.syn) });
+  lijst.forEach(e=>{ if(e.syn) synEN(e.w,e.syn); if(e.teg) tegEN(e.w,e.teg) });
   // betekenisdelen ('wedstrijd, competitie' -> ['wedstrijd','competitie']): woorden die een betekenis delen zijn geen foute keuze
   const delen=e=>e.bet.split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
   const deeltBet=(a,b)=>{ const p=delen(a); return delen(b).some(x=>p.includes(x)) };
@@ -1531,10 +1556,13 @@ function woordenEN(niv,thema,naam,regels){
   // ook goed bij zelf typen: het synoniem en woorden uit de lijst met dezelfde betekenis
   const ookGoed=e=>[...new Set([e.syn].concat(lijst.filter(x=>x!==e&&x.w!==e.w&&deeltBet(x,e)).map(x=>x.w)).filter(x=>x&&x!==e.w))];
   const plaatje=e=>`<span class="plaatje" aria-hidden="true">${e.pic||''}</span> ${esc(e.bet)}`;
+  // checkronde 17-12: geen foute keuze die het goede antwoord ook is (een kip is ook een vogel)
+  const OVERLAP={bird:['chicken','duck','owl','parrot','penguin'],fish:['shark','goldfish'],grandparents:['grandma','grandpa']};
+  const overlap=(a,b)=>(OVERLAP[a.w]||[]).includes(b.w)||(OVERLAP[b.w]||[]).includes(a.w);
   if(niv<=2){
     L({id:id+'.horen',niv,dom:'W',sub:'betekenis',naam:`${naam}: luister en kies`,
       uitleg:'Luister goed naar het Engelse woord. Niet zeker? Druk dan nog een keer op de luisterknop 🔊. Kies dan het plaatje dat erbij hoort.',
-      gen:r=>{ const e=r.pick(lijst); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet)).slice(0,3)} },
+      gen:r=>{ const e=r.pick(lijst); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet&&!overlap(x,e))).slice(0,3)} },
       dictee:v=>v.e.w,
       vraag:()=>'🎧 Luister. Welk plaatje hoort bij het Engelse woord?',
       opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het woord betekent: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
@@ -1542,27 +1570,30 @@ function woordenEN(niv,thema,naam,regels){
     const metZin=lijst.filter(x=>x.zin);
     if(metZin.length>=4) L({id:id+'.zin',niv,dom:'W',sub:'context',naam:`${naam}: in een zinnetje`,
       uitleg:'Je hoort een kort Engels zinnetje. Luister naar het woord dat je kent. Kies dan het plaatje.',
-      gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet)).slice(0,3)} },
+      gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet&&!overlap(x,e))).slice(0,3)} },
       dictee:v=>vulZinEN(v.e.zin,v.e.w),
       vraag:()=>'🎧 Luister naar het zinnetje. Welk plaatje hoort erbij?',
       opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het zinnetje ging over: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
       goedUitleg:v=>`Goed: ${esc(v.e.bet)} ${v.e.pic||''}`});
     return lijst;
   }
+  // checkronde 17-12: woorden die in het Nederlands hetzelfde zijn (museum, laptop, winter) niet vragen bij betekenis en vertalen:
+  // het antwoord staat dan al in de vraag. In de zin (context) blijven ze wel.
+  const leer=(()=>{ const l=lijst.filter(x=>!delen(x).includes(String(x.w).toLowerCase())); return l.length>=(niv>=9?15:12)?l:lijst })();   // te weinig woorden over: lijst blijft zoals hij was
   L({id:id+'.betekenis',niv,dom:'W',sub:'betekenis',naam:`${naam}: wat betekent het?`,flits:true,
     uitleg:'Lees het Engelse woord en zeg het zacht voor jezelf. Lijkt het op een Nederlands woord? Pas op: soms lijkt het erop, maar betekent het iets anders.',
-    gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'bet')} },
+    gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'bet')} },
     vraag:v=>`Wat betekent ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     dictee:v=>niv<=4?v.e.w:'',
     // plaatje alleen als alle keuzes er een hebben: anders verklapt het plaatje het goede antwoord (kwaliteitsronde 14-12)
     opties:v=>{ const pic=b=>{ const x=lijst.find(y=>y.bet===b); return x&&x.pic||'' }; const met=niv<=5&&[v.e.bet].concat(v.f).every(b=>pic(b));
       const t=b=>`${met?pic(b)+' ':''}${esc(b)}`;
       return [[t(v.e.bet),true]].concat(v.f.map(b=>[t(b),false,`Dat is een ander woord. ${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}.`,'woord'])) },
-    koppel:(v,r)=>({vraag:'Koppel elk Engels woord aan de betekenis.',paren:r.shuffle(lijst).slice(0,4).map(x=>[E(esc(x.w)),esc(x.bet)])}),
+    koppel:(v,r)=>({vraag:'Koppel elk Engels woord aan de betekenis.',paren:r.shuffle(leer).slice(0,4).map(x=>[E(esc(x.w)),esc(x.bet)])}),
     goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
-    gen:r=>{ const e=r.pick(lijst); return {e,f:anderen(r,e,'w')} },
+    gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     antw:v=>v.e.w, alt:v=>ookGoed(v.e),
@@ -1571,17 +1602,21 @@ function woordenEN(niv,thema,naam,regels){
   const metZin=lijst.filter(x=>x.zin&&x.zin.includes('~'));
   if(niv>=4&&metZin.length>=4) L({id:id+'.context',niv,dom:'W',sub:'context',naam:`${naam}: het goede woord in de zin`,
     uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter en de Nederlandse betekenis staan er al.',
-    gen:r=>{ const e=r.pick(metZin); return {e,f:anderen(r,e,'w')} },
+    // checkronde 17-12: foute keuzes bij voorkeur met dezelfde beginletter, anders is de eerste letter al het antwoord
+    gen:r=>{ const e=r.pick(metZin); const k=x=>x[0].toLowerCase(); const f=anderen(r,e,'w',lijst.length); return {e,f:f.filter(x=>k(x)===k(e.w)).concat(f.filter(x=>k(x)!==k(e.w))).slice(0,3)} },
     // de Nederlandse betekenis erbij: anders passen vaak meer woorden (I a… with you: agree, am, …)
-    vraag:v=>`Welk Engels woord past op de open plek? Het betekent: <b>${esc(v.e.bet)}</b>.<br>${E(esc(v.e.zin).replace('~',`<span class="gat">${esc(v.e.w[0])}…</span>`))}`,
+    vraag:v=>`Welk Engels woord past op de open plek? Het betekent: <b>${esc(v.e.bet)}</b>.<br>${E(esc(v.e.zin).replace('~',`<span class="gat">${esc(hoofdW(v.e.zin,v.e.w)[0])}…</span>`))}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord'])),
-    antw:v=>v.e.w, alt:v=>ookGoed(v.e).filter(x=>x[0].toLowerCase()===v.e.w[0].toLowerCase()&&!/\s/.test(x)===!/\s/.test(v.e.w)),
+    // checkronde 17-12: staat er een uitgang achter de open plek (~s, ~ed), dan is de vervoegde vorm ook goed (emphasises, rejected)
+    antw:v=>v.e.w, alt:v=>{ const suf=(String(v.e.zin).match(/~([a-z]+)/)||[])[1]; return ookGoed(v.e).filter(x=>x[0].toLowerCase()===v.e.w[0].toLowerCase()&&!/\s/.test(x)===!/\s/.test(v.e.w)).concat(suf?[v.e.w+suf]:[]) },
     fouten:v=>v.f.map(x=>[x,`${x} past hier niet. Het goede woord betekent: ${esc(v.e.bet)}.`,'woord']),
     goedUitleg:v=>`${E(esc(v.e.w))} = ${esc(v.e.bet)}.`});
   const rel=lijst.filter(x=>x.syn||x.teg);
   if(niv>=5&&rel.length>=4) L({id:id+'.relaties',niv,dom:'W',sub:'relaties',naam:`${naam}: hetzelfde of het tegenovergestelde`,flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin. Klopt de zin nog, of zegt hij nu het omgekeerde?',
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!(soort==='syn'&&synVan(e.syn).has(x))); const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
+    // checkronde 17-12: ook bij tegenstellingen geen synoniem van het goede woord als foute keuze (leave/depart, calm/relaxed)
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x)&&!relBuren(e.w).has(x)&&!relBuren(e[soort]).has(x)&&!relBuren(x).has(e.w)&&!relBuren(x).has(e[soort]));
+      const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
       return {e,soort,f:sch.filter(x=>x.length>=g.length*.8).concat(sch.filter(x=>x.length<g.length*.8)).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     opties:v=>[[E(esc(v.e[v.soort])),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}. ${E(esc(x))} past daar niet bij.`,'woord'])),
@@ -1627,7 +1662,7 @@ function luisterZinnen(niv,sub,naam,regels,extra={}){
 function nazeggen(niv,thema,naam,regels){
   const lijst=regels.map(x=>{ const [en,nl,ook]=x.split('|').map(y=>(y||'').trim()); return {en,nl,ook:ook?ook.split(';').map(y=>y.trim()):[]} });
   return L({id:`M${niv}.${thema}`,niv,dom:'M',sub:'nazeggen',naam,
-    uitleg:'Luister goed naar de Engelse stem. Zeg het daarna hardop na, rustig en duidelijk. Let op Engelse klanken. Bijvoorbeeld de th in [[thank you]]. En de w in [[water]].',
+    uitleg:'Luister goed naar de Engelse stem. Kies wat het betekent. Zeg het woord daarna zelf ook even. Let op Engelse klanken. Bijvoorbeeld de th in [[thank you]]. En de w in [[water]].',
     gen:r=>{ const e=r.pick(lijst); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.nl!==e.nl)).slice(0,3)} },
     dictee:v=>v.e.en,
     zeg:v=>({opdracht:'🎧 Luister en zeg het na in het Engels.',toon:niv>=3?v.e.en:'',nl:`Het betekent: ${esc(v.e.nl)}`,horen:v.e.en,doel:v.e.en,ook:v.e.ook}),
@@ -1657,14 +1692,15 @@ maakItem=function(id,opt={}){ const it=_maakItemSpEN(id,opt); const ld=LD[id]; i
 function SBE(def,regels){
   const ld=SB(Object.assign({vrij:false},def),regels);
   ld.vraag=v=>`${v.intro}<br>${v.zinnen.map((z,i)=>`<span class="nr">${i+1}</span>${E(esc(z))}`).join('<br>')}<br><b>In welke zin staat een fout?</b>`;
-  const s=ld.sab; ld.sab=v=>{ const x=s(v); x.stappen=x.stappen.map(E); x.goed=x.goed.map(E); x.uitleg=enM(x.uitleg); x.vraag=`Hoe moet ${E('"'+esc(v.fw)+'"')} wel?`; return x };
+  // vraag als platte tekst: vraag.js toont hem met esc() (checkronde 17-12: <span> stond in beeld)
+  const s=ld.sab; ld.sab=v=>{ const x=s(v); x.stappen=x.stappen.map(E); x.goed=x.goed.map(E); x.uitleg=enM(x.uitleg); x.vraag=`Hoe moet "${v.fw}" wel?`; return x };
   const o=ld.opties; ld.opties=v=>o(v).map(x=>[x[0],x[1],x[2]?enM(x[2]):x[2],x[3]]);
   const g=ld.goedUitleg; ld.goedUitleg=v=>enM(g(v));
   return ld;
 }
 function VGE(def,regels){
   const ld=VG(def,regels);
-  ld.vraag=v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen).map(d=>`• ${E(esc(kleinBegin(d)))}`).join('<br>')}<br><b>Wat komt eerst?</b>`;
+  ld.vraag=v=>`${v.vraag}<br>${RNG(v.delen.join('').length).shuffle(v.delen.map((d,i)=>i===0?kleinBegin(d):d)).map(d=>`• ${E(esc(d))}`).join('<br>')}<br><b>Wat komt eerst?</b>`;
   const o=ld.opties; ld.opties=v=>o(v).map(x=>[E(x[0]),x[1],x[2],x[3]]);
   const vo=ld.volg; ld.volg=v=>{ const x=vo(v); x.delen=x.delen.map(E); return x };
   return ld;
@@ -1758,8 +1794,7 @@ woordenEN(1,'kleuren','Kleuren',[
   'orange|oranje|I like ~.|🟠','purple|paars|My bag is ~.|🟣','black|zwart|The cat is ~.|⚫','white|wit|The snow is ~.|⚪',
   'brown|bruin|The dog is ~.|🟤','pink|roze|The pig is ~.|🩷',
   'grey|grijs|The mouse is ~.|🩶',
-  'gold|goud|The crown is ~.|👑',
-  'silver|zilver|The spoon is ~.|🥈']);
+  'gold|goud|The crown is ~.|👑']);
 woordenEN(1,'dieren','Dieren',[
   'cat|kat|Look, a ~!|🐱','dog|hond|I have a ~.|🐶','bird|vogel|The ~ can fly.|🐦','fish|vis|The ~ can swim.|🐟',
   'horse|paard|I can ride a ~.|🐴','cow|koe|The ~ says moo.|🐮','pig|varken|The ~ is pink.|🐷','rabbit|konijn|My ~ can jump.|🐰',
@@ -1803,7 +1838,7 @@ luisterZinnen(1,'woorden','Mijn lichaam',[
   'This is my arm.|💪 arm|🦵 been|🦶 voet|👃 neus',
   'Touch your ears.|👂 oren|👀 ogen|✋ handen|🦵 benen',
   'These are my teeth.|🦷 tanden|👄 mond|👃 neus|✋ handen',
-  'Show me your fingers.|🖐️ vingers|🦶 tenen|👂 oren|👀 ogen'],{opdracht:'🎧 Luister. Over welk deel van je lichaam gaat het?'});
+  'Show me your nose.|👃 neus|👂 oren|👀 ogen|🦵 benen'],{opdracht:'🎧 Luister. Over welk deel van je lichaam gaat het?'});
 luisterEN(1,'verhaal','Korte verhaaltjes',[
   {titel:'Tom en zijn huisdier',soort:'verhaaltje',tekst:'Hello! I am Tom. I have a dog. My dog is brown. His name is Max. Max can jump!',
    vragen:['Welk dier heeft Tom?|🐶 een hond|🐱 een kat|🐟 een vis|🐰 een konijn','Welke kleur heeft het dier?|🟤 bruin|⚫ zwart|⚪ wit|🔴 rood','Wat kan Max?|🦘 springen|🐟 zwemmen|🐦 vliegen|🎤 zingen']},
@@ -1850,19 +1885,16 @@ luisterZinnen(1,'reageren','Wat vraagt de juf?',[
 // ---------- Niveau 2: woordenschat ----------
 woordenEN(2,'school','In de klas',[
   'pen|pen|I write with a ~.|🖊️','pencil|potlood|Can I have a ~?|✏️','book|boek|Open your ~.|📕','bag|tas|My ~ is heavy.|🎒',
-  'chair|stoel|Sit on your ~.|🪑','table|tafel|The book is on the ~.|🟫','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
+  'chair|stoel|Sit on your ~.|🪑','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
   'teacher|juf of meester|Listen to the ~.|🧑‍🏫','computer|computer|Play a game on the ~.|💻',
-  'crayon|waskrijtje|Draw with a ~.|🖍️',
-  'clock|klok|Look at the ~.|🕒',
-  'classroom|klaslokaal|This is our ~.|🏫']);
+  'crayon|waskrijtje|Draw with a ~.|🖍️','notebook|schrift|Write in your ~.|📓',
+  'clock|klok|Look at the ~.|🕒']);
 woordenEN(2,'familie','Mijn familie',[
   'mother|moeder|This is my ~.|👩','father|vader|My ~ is tall.|👨','sister|zus|My ~ is ten.|👧','brother|broer|My ~ plays football.|👦',
   'baby|baby|The ~ is sleeping.|👶','grandma|oma|I visit my ~.|👵','grandpa|opa|My ~ has a dog.|👴','family|gezin, familie|This is my ~.|👨‍👩‍👧‍👦',
   'aunt|tante|My ~ lives in London.|👩‍🦰',
   'uncle|oom|My ~ has a boat.|🧔',
-  'cousin|neef of nicht|My ~ is six.|🧒',
-  'twins|tweeling|The ~ look the same.|👯',
-  'parents|ouders|My ~ are at work.|👫']);
+  'twins|tweeling|The ~ look the same.|👯','grandparents|opa en oma|My ~ live near the sea.|👵👴']);
 woordenEN(2,'eten','Eten en drinken',[
   'apple|appel|I eat an ~.|🍎','banana|banaan|The monkey likes a ~.|🍌','bread|brood|I have ~ with cheese.|🍞','milk|melk|A glass of ~, please.|🥛',
   'cheese|kaas|I like ~.|🧀','egg|ei|An ~ for breakfast.|🥚','water|water|I drink ~.|💧','cake|taart|Happy birthday! Have some ~.|🎂',
@@ -1872,7 +1904,7 @@ woordenEN(2,'eten','Eten en drinken',[
   'tea|thee|A cup of ~.|🍵']);
 woordenEN(2,'kleding','Kleren',[
   'shirt|shirt, bloes|My ~ is white.|👕','trousers|lange broek|My ~ are blue.|👖','dress|jurk|A pink ~.|👗','shoes|schoenen|Put on your ~.|👟',
-  'hat|hoed, muts|I wear a ~ on my head.|🎩','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
+  'hat|hoed|I wear a ~ on my head.|🎩','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
   'shorts|korte broek|I wear ~ in summer.|🩳',
   'boots|laarzen|It is wet. Put on your ~.|🥾',
   'gloves|handschoenen|Cold hands? Put on your ~.|🧤',
@@ -1996,7 +2028,7 @@ luisterZinnen(3,'informatie','Getallen en tijd',[
   'I am eleven years old.|?Hoe oud is de spreker?|11|7|12|17',
   'It is three o\'clock.|?Hoe laat is het?|🕒 3 uur|🕗 8 uur|🕐 1 uur|🕕 6 uur',
   'There are thirty children in my class.|?Hoeveel kinderen zitten er in de klas?|30|13|20|33',
-  'My phone number is two, five, nine.|?Welke cijfers hoor je in het telefoonnummer?|2-5-9|2-9-5|5-2-9|2-5-1',
+  'My phone number is two, five, nine.|?Welke cijfers hoor je in het telefoonnummer?|2, 5, 9|2, 9, 5|5, 2, 9|2, 5, 1',
   'The bus comes at eight o\'clock.|?Hoe laat komt de bus?|🕗 8 uur|🕒 3 uur|🕙 10 uur|🕓 4 uur',
   'I have fifteen books.|?Hoeveel boeken heeft de spreker?|15|50|5|16',
   'It costs four pounds.|?Hoeveel kost het?|£4|£14|£40|£2',
@@ -2053,12 +2085,12 @@ PGO({id:'G3.tobe',niv:3,dom:'G',sub:'werkwoorden',naam:'am, is, are (to be)',opd
   '@We ___ friends.|are|is§We is meer dan één persoon: are.|am§am hoort alleen bij I.',
   '@You ___ my best friend.|are|is§Bij you hoort altijd are.|am§am hoort alleen bij I.',
   '@It ___ cold today.|is|are§It is één ding: is.|am§am hoort alleen bij I.',
-  '@My brothers ___ tall.|are|is§My brothers is meervoud: are.|am§am hoort alleen bij I.',
+  '@My brothers ___ tall.|are|is§My brothers = meer dan één. Dus: are.|am§am hoort alleen bij I.',
   '@Tom ___ in my class.|is|are§Tom is één persoon: is.|am§am hoort alleen bij I.',
   '@I ___ happy today.|am|is§Bij I hoort am: I am.|are§Bij I hoort am: I am.',
-  '@The dogs ___ hungry.|are|is§The dogs is meervoud: are.|am§am hoort alleen bij I.',
+  '@The dogs ___ hungry.|are|is§The dogs = meer dan één. Dus: are.|am§am hoort alleen bij I.',
   '@He ___ my teacher.|is|are§Bij he (één persoon) hoort is.|am§am hoort alleen bij I.',
-  '@The children ___ in the park.|are|is§The children is meervoud: are.|am§am hoort alleen bij I.']);
+  '@The children ___ in the park.|are|is§The children = meer dan één. Dus: are.|am§am hoort alleen bij I.']);
 PG({id:'G3.aan',niv:3,dom:'G',sub:'woordsoorten',naam:'a of an',opdracht:'Kies <b>a</b> of <b>an</b>.',
   uitleg:'Begint een woord met een klinkerklank (a, e, i, o, u)? Dan zet je <b>an</b>: [[an apple, an egg]]. Anders <b>a</b>: [[a dog, a banana]]. Het gaat om de klank: [[an hour]] (de h hoor je niet).'},[
   'Welke is goed?|@an apple|@a apple§apple begint met een klinkerklank: an apple.|@an apples§Na a of an komt één ding, geen meervoud.',
@@ -2200,7 +2232,7 @@ luisterZinnen(4,'opdrachten','De weg vragen en wijzen',[
   'The shop is opposite the bank.|?Waar is de winkel?|🏪 tegenover de bank|🏪 naast de bank|🏪 achter de bank|🏪 in de bank',
   'It is the first street on the right.|?Welke straat moet je nemen?|de eerste straat rechts|de eerste straat links|de tweede straat rechts|de derde straat rechts'],{opdracht:'🎧 Luister. Waar moet je heen?'});
 luisterEN(4,'verhaal','Gesprekken in de winkel en thuis',[
-  {titel:'In de bakkerij',soort:'gesprek',tekst:'Shop assistant: Hello, can I help you? Boy: Yes, please. Can I have two rolls and a chocolate cake? Shop assistant: Here you are. That\'s five pounds, please. Boy: Here you are. Thank you! Shop assistant: Thank you. Bye!',
+  {titel:'Boodschappen doen',soort:'gesprek',tekst:'Shop assistant: Hello, can I help you? Boy: Yes, please. Can I have two rolls and a chocolate cake? Shop assistant: Here you are. That\'s five pounds, please. Boy: Here you are. Thank you! Shop assistant: Thank you. Bye!',
    vragen:['Wat koopt de jongen?|twee broodjes en een chocoladetaart|een groot brood en een appeltaart|twee taarten en een broodje|chocola en een grote fles melk','Hoeveel moet hij betalen?|£5|£2|£15|£50','Waar zijn ze?|in een bakkerij|op school|in een restaurant|in de bibliotheek']},
   {titel:'Een nieuwe vriendin',soort:'gesprek',tekst:'Amy: Hi, I\'m Amy. What\'s your name? Lotte: I\'m Lotte. I\'m from the Netherlands. Amy: Cool! Do you like swimming? Lotte: Yes, I do. I swim every Wednesday. Amy: Me too! Let\'s go together!',
    vragen:['Waar komt Lotte vandaan?|uit Nederland|uit Engeland|uit Spanje|uit Duitsland','Wanneer zwemt Lotte?|elke woensdag|elke zaterdag|elke maandag|nooit','Wat stelt Amy voor?|samen gaan zwemmen|samen naar school gaan|samen tekenen|samen voetballen']},
@@ -2269,7 +2301,7 @@ PGO({id:'G4.havegot',niv:4,dom:'G',sub:'werkwoorden',naam:'have got en has got',
   '@The house ___ got a big garden.|has|have§The house is één ding: has.|is§Bezit is has got.',
   '@I ___ got a red bag.|have|has§Bij I hoort have.|am§Bezit is have got, niet am got.',
   '@He ___ got a cold.|has|have§Bij he hoort has.|is§Bezit is has got.',
-  '@My friends ___ got a dog.|have|has§My friends is meervoud: have.|are§Bezit is have got.',
+  '@My friends ___ got a dog.|have|has§My friends = meer dan één. Dus: have.|are§Bezit is have got.',
   '@The cat ___ got green eyes.|has|have§The cat is één dier: has.|is§Bezit is has got.',
   '@We ___ got two bikes.|have|has§Bij we hoort have.|are§Bezit is have got.']);
 PGO({id:'G4.can',niv:4,dom:'G',sub:'werkwoorden',naam:'can en can\'t',opdracht:'Kies het goede woord.',
@@ -2291,7 +2323,7 @@ PG({id:'G4.bezit',niv:4,dom:'G',sub:'woordsoorten',naam:'my, your, his, her, our
   '@This is Tom. ___ bike is red.|His|Her§Tom is een jongen: his.|Their§Tom is één persoon: his.',
   '@This is Anna. ___ cat is grey.|Her|His§Anna is een meisje: her.|Their§Anna is één persoon: her.',
   '@We live in London. ___ house is small.|Our|Their§We → our.|My§We is meer dan één persoon: our.',
-  '@My parents love ___ garden.|their|his§Parents is meervoud: their.|our§De tuin is van hen (my parents): their.',
+  '@My parents love ___ garden.|their|his§Parents = meer dan één. Dus: their.|our§De tuin is van hen (my parents): their.',
   '@My sister and I share a room. ___ room is blue.|Our|Their§Jij en je zus: dat is we, dus our.|My§De kamer is van jullie allebei: our.',
   '@Is this ___ pen, Sara?|your|her§Je praat tegen Sara: your.|my§Het is niet van jou maar van Sara: your.',
   '@The tree is very old. ___ leaves are brown.|Its|It\'s§it\'s betekent it is.|Their§The tree is één ding: its.',
@@ -2313,7 +2345,7 @@ PGO({id:'G4.vragen',niv:4,dom:'G',sub:'zinsbouw',naam:'Vragen met is, are, can e
   '@___ you got a pet?|Have|Do§Bij got begin je met Have: Have you got…?|Are§Bij got begin je met Have: Have you got…?',
   '@___ she like music?|Does|Do§Bij she hoort Does.|Is§Bij like (een gewoon werkwoord) begin je met Does.',
   '@___ you happy?|Are|Do§Bij happy (to be) begin je met Are.|Is§Bij you hoort are.',
-  '@___ the children at school?|Are|Is§The children is meervoud: are.|Do§Bij to be begin je met Are.']);
+  '@___ the children at school?|Are|Is§The children = meer dan één. Dus: are.|Do§Bij to be begin je met Are.']);
 spellingEN(4,'getallen','Getallen en dagen schrijven','Dagen van de week schrijf je in het Engels met een hoofdletter: [[Monday, Tuesday]]. Let op stille letters en lastige klanken: [[Wednesday, eight, eleven, twelve]].',[
   'Monday|On ~ I go swimming.|Mondai,Mondey,Munday|Dagen schrijf je met een hoofdletter.',
   'Tuesday|See you on ~.|Tuseday,Teusday,Tusday|T-u-e-s-day.',
@@ -2457,7 +2489,7 @@ TEKSTE(5,{titel:'Animal facts: the koala',tekst:['Koalas live in Australia. They
   ['letterlijk','Waar leven koala\'s?','in Australië','in Afrika','in Amerika','in Azië'],
   ['letterlijk','Hoeveel uur per dag slaapt een koala soms?','tot wel twintig uur','tot wel twaalf uur','tot wel twee uur','de hele dag niet'],
   ['verbanden','Waarom slaapt een koala zo veel?','Hun eten geeft weinig energie.','Ze zijn erg lui.§De tekst zegt niet dat koala\'s lui zijn. Er staat: That is because their food gives them very little energy.','Het is te warm in Australië.§Over warmte staat niets in de tekst.','Ze wonen in bomen.§Ze wonen wel in bomen, maar dat is niet de reden dat ze veel slapen.'],
-  ['afleiden','Wat zijn koala\'s NIET?','beren','dieren','boombewoners','planteneters'],
+  ['letterlijk','Wat zijn koala\'s NIET?','beren','dieren§Koala\'s zijn wel dieren. Er staat: [[they are not bears at all]].','boombewoners§Koala\'s leven wel in bomen. Dat staat in de tekst.','planteneters§Koala\'s eten wel bladeren. Dat staat in de tekst.'],
   ['hoofdzaak','Wat is het onderwerp van deze tekst?','de koala','beren in Australië§Koala\'s zijn juist géén beren: they are not bears at all.','eucalyptusbomen§Eucalyptusbomen komen voor, maar de hele tekst gaat over de koala.','dieren die veel slapen§Slapen is maar één feit. De tekst gaat over de koala als dier.'],
   ['verbanden','[[They look like small bears, but they are not bears at all.]] Wat laat [[but]] hier zien?','een tegenstelling','een reden (waarom)§Een reden herken je aan because.','een gevolg (daarom)§Een gevolg herken je aan so of that is why.','een voorbeeld (bijvoorbeeld)§Een voorbeeld herken je aan for example.']]});
 TEKSTE(5,{titel:'Summer camp',tekst:['SUNNY HILLS SUMMER CAMP · for children aged 9 to 14','Do you love the outdoors? Join us for a week of fun! Go canoeing on the lake, climb our high climbing wall and sleep in a tent under the stars.','Dates: 21 to 28 July · Price: £250 (food included) · Bring: a sleeping bag, warm clothes and a torch.','Book now at sunnyhillscamp.co.uk. Only 40 places left!'],vragen:[
@@ -2523,17 +2555,17 @@ PGO({id:'G5.continuous',niv:5,dom:'G',sub:'werkwoorden',naam:'Present continuous
 PG({id:'G5.thereis',niv:5,dom:'G',sub:'zinsbouw',naam:'there is, there are, some en any',opdracht:'Kies het goede woord.',
   uitleg:'[[There is]] (er is) bij één ding, [[there are]] (er zijn) bij meer dingen. [[some]] gebruik je in een gewone zin, [[any]] in vragen en ontkenningen: [[There are some apples. Are there any apples? There aren\'t any apples.]]'},[
   '@___ a cat in the garden.|There is|There are§Een kat is één dier: there is.|It is§Er is = there is.',
-  '@___ three books on the table.|There are|There is§Drie boeken is meervoud: there are.|They are§Er zijn = there are.',
+  '@___ three books on the table.|There are|There is§Drie boeken = meer dan één. Dus: there are.|They are§Er zijn = there are.',
   '@There isn\'t ___ milk in the fridge.|any|some§In een ontkennende zin (isn\'t) gebruik je any.|a§Milk kun je niet tellen, en na isn\'t gebruik je any.',
   '@There aren\'t ___ chairs in the room.|any|some§In een ontkenning gebruik je any.|no§Aren\'t + no is dubbel ontkennend.',
   '@I would like ___ water, please.|some|any§In een gewone zin (en een aanbod of verzoek) gebruik je some.|a§Water kun je niet tellen.',
   '@___ two bathrooms in our house.|There are|There is§Twee badkamers is meervoud.|Has§In het Engels: there are.',
   '@There aren\'t ___ good films on TV tonight.|any|some§In een ontkennende zin (aren\'t) gebruik je any.|a§Films is meervoud, en na aren\'t gebruik je any.',
   '@___ a big tree in our garden.|There is|There are§Eén boom: there is.|It has§Er is = there is.',
-  '@___ any shops in your street?|Are there|Is there§Shops is meervoud: Are there.|There are§In een vraag zet je are vooraan: Are there.',
+  '@___ any shops in your street?|Are there|Is there§Shops = meer dan één. Dus: Are there.|There are§In een vraag zet je are vooraan: Are there.',
   '@Is there ___ bread in the kitchen?|any|some§In een vraag gebruik je meestal any.|many§Bread kun je niet tellen.',
   '@There are ___ children in the park.|some|any§In een gewone zin gebruik je some.|a§Children is meervoud.',
-  '@___ twenty pupils in my class.|There are|There is§Twintig leerlingen is meervoud: there are.|They are§Er zijn = there are.',
+  '@___ twenty pupils in my class.|There are|There is§Twintig leerlingen = meer dan één. Dus: there are.|They are§Er zijn = there are.',
   '@We need ___ eggs for the cake.|some|any§In een gewone zin gebruik je some.|a§Eggs is meervoud.']);
 spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die je niet hoort ([[knee, write, listen]]). Soms schrijf je een klank op een andere manier ([[because, beautiful, people]]). Leer het woordbeeld: kijk, zeg, dek af, schrijf, controleer.",[
   'because|I stay home ~ I am ill.|becouse,becaus,beacause|be-cause: de au schrijf je als au.',
@@ -2547,7 +2579,7 @@ spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die
   'friend|My best ~ is called Sam.|freind,frend,friendd|i voor e: f-r-i-e-n-d.',
   'school|We go to ~ by bike.|scool,shool,skool|Je hoort de h niet: s-c-h-o-o-l.',
   'answer|Do you know the ~?|anser,answere,ansewer|Je hoort de w niet: an-swer.',
-  'island|We went to an ~ in the sea.|iland,eyeland,islend|Je hoort de s niet: is-land.']);
+  'island|We went to an ~ in the sea.|iland,eyeland,islend|Je zegt eye-land, maar je schrijft island, met een stille s.']);
 V3E({id:'G5.schrijven',niv:5,dom:'G',sub:'schrijven',naam:'Een kort berichtje schrijven',
   uitleg:'Een goed berichtje begint met een groet ([[Hi …, Dear …]]). Schrijf in hele zinnen en beantwoord de vraag. Sluit af met bijvoorbeeld [[See you, Love, Bye]]. Let op hoofdletters bij namen en I.'},[
   'Je vriend Jake vraagt: [[Can you come to my party on Saturday?]] Je kunt helaas niet, want je gaat naar je oma.|Hi Jake, thanks for the invitation! Sorry, I can\'t come. I am visiting my grandma on Saturday. Have a great party!|Hi Jake, thanks for the invitation! Yes, I can come. I am visiting my grandma on Saturday. Have a great party!§Je schrijft Yes, I can come. Maar je kunt juist niet: je gaat naar je oma.|i go grandma saturday no party§Geen groet, geen hele zinnen, geen hoofdletters.|Groet de ander en bedank voor de uitnodiging.;Zeg duidelijk dat je niet kunt en waarom.;Sluit vriendelijk af.',
@@ -2783,12 +2815,12 @@ PG({id:'G6.voornaamwoorden',niv:6,dom:'G',sub:'woordsoorten',naam:'me, him, her,
   uitleg:'Als onderwerp: [[I, you, he, she, it, we, they]]. Na een werkwoord of voorzetsel: [[me, you, him, her, it, us, them]]: [[Can you help me? I like them. This is for her.]]'},[
   '@Can you help ___, please?|me|I§Na help (werkwoord) gebruik je me.|my§my staat voor een zelfstandig naamwoord (my bag).',
   '@I like Tom. I play football with ___.|him|he§Na with gebruik je him.|his§his staat voor een zelfstandig naamwoord.',
-  '@Where are my keys? I can\'t find ___.|them|they§Na find gebruik je them.|it§Keys is meervoud: them.',
+  '@Where are my keys? I can\'t find ___.|them|they§Na find gebruik je them.|it§Keys = meer dan één. Dus: them.',
   '@This present is for Anna. Give it to ___.|her|she§Na to gebruik je her.|him§Anna is een meisje: her.',
   '@Our teacher always helps ___.|us|we§Na helps gebruik je us.|our§our staat voor een zelfstandig naamwoord.',
   '@___ and my sister went to the cinema.|I|Me§Als onderwerp (wie gingen?) gebruik je I.|My§Wie gingen? I.',
   '@My grandma lives far away. We visit ___ in the summer.|her|she§Na visit gebruik je her.|him§Grandma is een vrouw: her.',
-  '@Look at those birds! Can you see ___?|them|they§Na see gebruik je them.|it§Birds is meervoud: them.',
+  '@Look at those birds! Can you see ___?|them|they§Na see gebruik je them.|it§Birds = meer dan één. Dus: them.',
   '@___ went to the beach with our friends.|We|Us§Als onderwerp (wie gingen?) gebruik je We.|Our§Wie gingen? We.',
   '@Peter is nice. I sit next to ___ in class.|him|he§Na next to gebruik je him.|her§Peter is een jongen: him.',
   '@Can you come with ___ to the shop? I don\'t want to go alone.|me|I§Na with gebruik je me.|my§my staat voor een zelfstandig naamwoord (my bag).',
@@ -2806,7 +2838,7 @@ spellingEN(6,'werkwoorden','Werkwoordsvormen schrijven','Let op de spelling als 
   'dancing|We are ~ at the party.|danceing,dansing,danccing|De e valt weg: dancing.',
   'cried|The baby ~ all night.|cryed,cride,cryd|Medeklinker + y wordt -ied.',
   'shopping|My mum likes ~.|shoping,shopeing,shoppping|Korte klinker + medeklinker: verdubbel de p.',
-  'hoped|I ~ you would come.|hopped,hopeed,hopet|hope eindigt op e: alleen -d (hoped). Hopped komt van hop (springen).']);
+  'hoped|I ~ you would come.|hopped,hopeed,hopet|Hope eindigt al op e: je zet er alleen -d achter (hoped). De verleden tijd eindigt nooit op -t of -eed. Hopped is een ander woord (hop = springen).']);
 V3E({id:'G6.schrijven',niv:6,dom:'G',sub:'schrijven',naam:'Een e-mail of verslagje schrijven',
   uitleg:'Beantwoord wat er gevraagd wordt en schrijf in hele zinnen. Gebruik signaalwoorden ([[and, but, because, then]]). Kies de goede tijd: over vroeger de past simple ([[went, saw, played]]).'},[
   'Je schrijft je Engelse penvriend wat je afgelopen weekend hebt gedaan.|Hi Sam! Last weekend I went to the beach with my family. The weather was sunny, so we swam in the sea. In the evening we ate fish and chips. What did you do?|Hi Sam! Last weekend I go to the beach with my family. The weather is sunny, so we swim in the sea. In the evening we eat fish and chips. What did you do?§Het ging over vorig weekend: gebruik de verleden tijd (went, was, swam, ate).|beach sea fish chips weekend good§Dit zijn losse woorden, geen zinnen.|Gebruik de verleden tijd voor vorig weekend.;Vertel wat, waar en met wie.;Gebruik signaalwoorden zoals and, so, then.',
@@ -2903,7 +2935,7 @@ woordenEN(7,'koken','Eten en koken',[
   'starving|uitgehongerd|I haven\'t eaten all day. I\'m ~!|🍽️|very hungry|full',
   'thick|dik (soep, saus)|This soup is too ~. Add some water.|🥣||thin']);
 woordenEN(7,'sport','Sport en wedstrijden',[
-  'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|🧑‍⚖️','coach|trainer, coach|Our ~ is very strict.|📣',
+  'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|🧑‍⚖️','coach|trainer (van een sportteam)|Our ~ is very strict.|📣',
   'win|winnen|I hope we ~ today.|🏆|beat|lose','lose|verliezen|Nobody likes to ~.|😞||win','fit|fit, in vorm|Swimming keeps you ~.|💪|healthy|unfit','champion|kampioen|She is the national ~.|🥇|winner|',
   'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🩹','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|',
   'opponent|tegenstander|Our ~ was very strong.|🤼|rival|teammate']);
@@ -3244,7 +3276,7 @@ PGO({id:'G8.pastcont',niv:8,dom:'G',sub:'werkwoorden',naam:'Past simple en past 
   '@We ___ (sit) in the garden when it started to snow.|were sitting|sat§Het zitten was bezig: past continuous.|was sitting§Bij we: were.',
   '@He ___ (see) an accident while he was cycling to school.|saw|was seeing§Korte actie: past simple. see → saw.|seed§see is onregelmatig: saw.',
   '@At ten o\'clock last night I ___ (sleep).|was sleeping|slept§Om tien uur was je bezig met slapen: past continuous.|were sleeping§Bij I: was.',
-  '@While Mum was driving, the children ___ (sing) songs.|were singing|was singing§Bij the children (they): were.|sang§Na while: allebei bezig, dus past continuous.',
+  '@At this time yesterday, the children ___ (sing) in the school choir.|were singing|was singing§Bij the children (they): were.|sang§At this time yesterday: ze waren op dat moment bezig, dus past continuous.',
   '@I ___ (lose) my keys while I was running in the park.|lost|was losing§Korte actie: past simple. lose → lost.|losed§lose is onregelmatig: lost.',
   '@___ it raining when you left school?|Was|Were§Bij it: was.|Did§Bij raining hoort was.']);
 PGO({id:'G8.toekomst',niv:8,dom:'G',sub:'werkwoorden',naam:'will of going to?',opdracht:'Kies de beste vorm.',
@@ -3392,7 +3424,7 @@ woordenEN(9,'klimaat','Klimaat en milieu',[
   'pollute|vervuilen|Factories ~ the river.|🏭|contaminate|clean','scarce|schaars|Water is ~ in the desert.|🚱|rare|plentiful','emission|uitstoot|Cars produce harmful ~s.|💨|release|','preserve|behouden, beschermen|We must ~ the rainforest.|🌳|conserve|destroy']);
 woordenEN(9,'techniek','Technologie',[
   'device|apparaat|Switch off all electronic ~s.|📱|gadget|','invent|uitvinden|Who ~ed the telephone?|💡||','robot|robot|A ~ can clean the floor.|🤖','battery|batterij, accu|My phone ~ is almost empty.|🔋',
-  'update|bijwerken, update|You need to ~ the app.|🔄','connection|verbinding|The internet ~ is very slow.|📶','digital|digitaal|We use ~ textbooks at school.|💻||analogue','delete|verwijderen|Did you ~ that photo?|🗑️|remove|save',
+  'update|bijwerken, update|You need to ~ the app.|🔄','connection|verbinding|The internet ~ is very slow.|📶','digital|digitaal|We use ~ textbooks at school.|💻||analogue','delete|verwijderen|Did you ~ that photo?|🗑️|remove|',
   'reliable|betrouwbaar|Is this website ~?|✅|trustworthy|unreliable','screen time|schermtijd|Parents worry about ~.|⏱️','user|gebruiker|The app has millions of ~s.|👤','privacy|privacy|Protect your ~ online.|🔒',
   'install|installeren|You have to ~ the app first.|⬇️|set up|uninstall','wireless|draadloos|I use ~ headphones.|🎧|cordless|wired','online|online, met internet|Are you ~ right now?|🌐|connected|offline','repair|repareren|Can you ~ my laptop?|🔧|fix|break','upload|uploaden|She ~ed the video to YouTube.|⬆️||download','advanced|geavanceerd|This is a very ~ computer.|🚀|sophisticated|basic']);
 woordenEN(9,'reizen','Reizen en vervoer',[
@@ -3669,11 +3701,11 @@ woordenEN(10,'studie','Studie en loopbaan',[
   'career|carrière, loopbaan|She wants a ~ in medicine.|📈','degree|(universitaire) graad, diploma|He has a ~ in law.|🎓|qualification|','qualification|kwalificatie, diploma|You need the right ~s for this job.|📜|certificate|','apprenticeship|leerwerktraject, leerlingplaats|He started an ~ as an electrician.|🔧',
   'employer|werkgever|My ~ pays for my training.|🏢||employee','employee|werknemer|The company has 200 ~s.|👷||employer','responsible|verantwoordelijk|Who is ~ for this project?|🫡|in charge|','achieve|bereiken, behalen|She ~d her goal.|🏆|accomplish|fail',
   'ambitious|ambitieus|He is very ~ and works hard.|🚀|driven|lazy','skill|vaardigheid|Communication is an important ~.|🛠️|ability|','deadline|deadline, uiterste datum|The ~ is next Friday.|📅','improve|verbeteren|I want to ~ my English.|📈|enhance|worsen',
-  'experienced|ervaren|We need an ~ teacher.|🧑‍🏫|skilled|inexperienced','hire|aannemen (personeel), huren|The shop ~d two new staff.|🤝|employ|fire','salary|salaris|Her ~ is paid monthly.|💶|wage|','temporary|tijdelijk|It is only a ~ job.|⏳|short-term|permanent']);
+  'experienced|ervaren (met veel ervaring)|We need an ~ teacher.|🧑‍🏫|skilled|inexperienced','hire|aannemen (personeel), huren|The shop ~d two new staff.|🤝|employ|fire','salary|salaris|Her ~ is paid monthly.|💶|wage|','temporary|tijdelijk|It is only a ~ job.|⏳|short-term|permanent']);
 woordenEN(10,'wetenschap','Gezondheid en wetenschap',[
   'research|onderzoek|New ~ shows that sleep is important.|🔬|study|','scientist|wetenschapper|~s are studying the virus.|🧪','evidence|bewijs|There is no ~ that this works.|🔎|proof|','discover|ontdekken|They ~ed a new planet.|🔭|find|',
-  'cause|veroorzaken, oorzaak|Smoking can ~ cancer.|➡️|lead to|prevent','prevent|voorkomen|Vaccines ~ disease.|🛡️|stop|cause','treatment|behandeling|The ~ worked well.|💉|therapy|','patient|patiënt|The doctor is with a ~.|🛏️',
-  'common|veel voorkomend, gewoon|Colds are very ~ in winter.|🔁|usual|rare','rare|zeldzaam|This is a very ~ disease.|💎|unusual|common','risk|risico|Exercise reduces the ~ of heart disease.|⚠️|danger|','benefit|voordeel|Sport has many ~s.|➕|advantage|disadvantage',
+  'cause|veroorzaken, oorzaak|Smoking can ~ cancer.|➡️|lead to|prevent','prevent|voorkomen (tegenhouden)|Vaccines ~ disease.|🛡️|stop|cause','treatment|behandeling|The ~ worked well.|💉|therapy|','patient|patiënt|The doctor is with a ~.|🛏️',
+  'common|veelvoorkomend, gewoon|Colds are very ~ in winter.|🔁|usual|rare','rare|zeldzaam|This is a very ~ disease.|💎|unusual|common','risk|risico|Exercise reduces the ~ of heart disease.|⚠️|danger|','benefit|voordeel|Sport has many ~s.|➕|advantage|disadvantage',
   'cure|genezen, geneesmiddel|There is no ~ for a cold.|💊|remedy|','accurate|nauwkeurig|The test is very ~.|🎯|precise|inaccurate','harmless|onschadelijk|Most spiders are ~.|🕷️|safe|harmful','increase|toename, toenemen|There is an ~ in allergies.|📈|rise|decrease']);
 PG({id:'W10.collocaties',niv:10,dom:'W',sub:'collocaties',naam:'Vaste combinaties en phrasal verbs',opdracht:'Welk woord maakt de combinatie af?',
   uitleg:'Engels heeft veel vaste combinaties ([[make a decision, take a risk, pay a visit]]) en phrasal verbs, werkwoorden met een voorzetsel die samen een nieuwe betekenis hebben: [[give up]] (opgeven, stoppen met), [[look after]] (zorgen voor), [[find out]] (ontdekken), [[put off]] (uitstellen), [[turn down]] (afwijzen, zachter zetten).'},[
@@ -3690,7 +3722,7 @@ PG({id:'W10.collocaties',niv:10,dom:'W',sub:'collocaties',naam:'Vaste combinatie
   '@Please ___ attention to the instructions.|pay|give§Opletten: pay attention.|make§Vaste combinatie: pay attention.',
   '@Let\'s ___ a break; we\'ve been working for hours.|take|make§Pauze nemen: take a break.|do§Vaste combinatie: take a break.',
   '@The plane ___ off at seven o\'clock.|took|went§Opstijgen: take off.|put§Put off = uitstellen.',
-  '@Could you turn ___ the music? It\'s too loud.|down|off§Turn off = uitzetten. Zachter zetten = turn down.|up§Turn up = harder zetten.',
+  '@Could you turn ___ the music a bit? It\'s too loud.|down|off§Turn off = helemaal uitzetten. A bit zachter zetten = turn down.|up§Turn up = harder zetten.',
   '@It\'s important to ___ an effort if you want to improve.|make|do§Moeite doen: make an effort.|take§Vaste combinatie: make an effort.',
   '@My brother and I get ___ really well.|on|up§Get up = opstaan. Goed met elkaar overweg kunnen = get on.|off§Get off = uitstappen.',
   '@Have you ___ your homework yet?|done|made§Huiswerk maken: do homework.|taken§Vaste combinatie: do homework.']);
@@ -3756,15 +3788,15 @@ TEKSTE(10,{titel:'Review: The Last Lighthouse',tekst:['★★★★☆ It is not
   ['kritisch','Welk punt van kritiek heeft de recensent?','Het einde gaat te snel.','Het eiland wordt slecht beschreven.§De recensent schrijft juist: Ross describes the wild island beautifully.','Kit is geen sympathiek personage.§Kit is a character you instantly care about: dat is lof.','Het verhaal is te kort.§De recensent zegt niets over de lengte, alleen dat het einde te snel gaat.'],
   ['verbanden','[[Even so, this is a gripping read…]] Wat betekent [[Even so]] hier?','toch, ondanks dat','daarom, om die reden§Daarom is that is why of so.','bijvoorbeeld, zoals§Bijvoorbeeld is for example.','bovendien, daarnaast§Bovendien is moreover of what is more.'],
   ['kritisch','Wat is het oordeel van de recensent in het kort?','positief, met één punt van kritiek','heel negatief§Vier sterren en a gripping read: dat is niet negatief.','neutraal, zonder mening§De recensent geeft duidelijk een mening en een advies.','alleen negatief over het einde§Het einde is de enige kritiek. De rest van het oordeel is positief.']]});
-TEKSTE(10,{titel:'Why we should all eat less sugar',tekst:['The average British teenager eats about three times the recommended amount of sugar every day. Much of it is hidden: a single can of cola contains nine teaspoons, and even "healthy" yoghurts and cereals are often full of it.','Too much sugar is bad for your teeth, of course. But it can also lead to obesity and type 2 diabetes. ____ , sugar gives you a quick burst of energy followed by a crash, which makes it harder to concentrate at school.','The good news is that small changes make a big difference. Swap fizzy drinks for water, check food labels and choose fruit instead of sweets. Your body will thank you for it.'],vragen:[
-  ['verbanden','Welk woord past het best op de open plek in alinea 2?','Moreover','However§However geeft een tegenstelling, maar er volgt nog een nadeel.','For example§Er volgt geen voorbeeld van het vorige.','Therefore§Er volgt geen gevolg van het vorige.'],
+TEKSTE(10,{titel:'Why we should all eat less sugar',tekst:['The average British teenager eats about three times the recommended amount of sugar every day. Much of it is hidden: a single can of cola contains nine teaspoons, and even "healthy" yoghurts and cereals are often full of it.','Too much sugar is bad for your teeth, of course. But it can also lead to obesity and type 2 diabetes. Moreover, sugar gives you a quick burst of energy followed by a crash, which makes it harder to concentrate at school.','The good news is that small changes make a big difference. Swap fizzy drinks for water, check food labels and choose fruit instead of sweets. Your body will thank you for it.'],vragen:[
+  ['verbanden','In alinea 2 staat [[Moreover]]. Welk woord kan daar ook staan, zonder dat de betekenis verandert?','Furthermore','However§However geeft een tegenstelling, maar er volgt nog een nadeel.','For example§Er volgt geen voorbeeld van het vorige.','Therefore§Er volgt geen gevolg van het vorige.'],
   ['letterlijk','Wat staat er over [[healthy]] yoghurts?','Er zit vaak veel suiker in.','Ze bevatten geen suiker.','Ze zijn beter dan fruit.','Ze zijn goed voor je tanden.'],
   ['afleiden','Waarom staat [[healthy]] tussen aanhalingstekens?','De schrijver bedoelt dat ze niet echt gezond zijn.','Het is een citaat van een dokter uit de tekst.','Het is de merknaam van de snacks in de winkel.','Het woord is Engels, geen Nederlands.'],
   ['kritisch','Wat is het doel van deze tekst?','lezers overtuigen minder suiker te eten','uitleggen hoe suiker gemaakt wordt§Er staat niet hoe suiker gemaakt wordt.','reclame maken voor yoghurt§Yoghurt wordt juist genoemd als voorbeeld van verborgen suiker.','vertellen over diabetes bij ouderen§Diabetes is één gevolg. De tekst richt zich op tieners.'],
   ['hoofdzaak','Wat is de functie van de laatste alinea?','tips geven als oplossing','een nieuw probleem noemen§De laatste alinea begint met The good news: er komt geen nieuw probleem.','de cijfers herhalen§De cijfers staan in alinea 1 en worden niet herhaald.','een tegenargument geven§Er staat geen argument tegen minder suiker.']]});
 TEKSTE(10,{titel:'Job advert: Summer staff wanted',tekst:['Sunny Bay Holiday Park is looking for friendly and energetic staff for the summer season (June – September).','Positions: kids\' club assistant, café staff, reception. Requirements: minimum age 18; good English; experience with customers is an advantage but not essential. For the kids\' club you need a first aid certificate (we can provide training).','We offer: £11.50 per hour, free accommodation on the park, staff discounts and a great team! To apply, send your CV and a short cover letter to jobs@sunnybay.co.uk before 15 April.'],vragen:[
   ['letterlijk','Wat heb je extra nodig voor de kinderclub?','een EHBO-diploma','een rijbewijs','ervaring als leraar','een diploma horeca'],
-  ['afleiden','Lisa is 18, spreekt goed Engels, maar heeft nooit met klanten gewerkt. Kan ze solliciteren?','Ja, ervaring is een voordeel, maar niet verplicht.','Nee, ervaring met klanten is altijd verplicht.','Nee, ze moet minstens 21 jaar oud zijn.','Alleen als ze een EHBO-diploma heeft.'],
+  ['afleiden','Lisa is 18, spreekt goed Engels, maar heeft nooit met klanten gewerkt. Kan ze solliciteren?','Ja, ervaring is een voordeel, maar niet verplicht.','Nee, ervaring met klanten is altijd verplicht.§Er staat dat ervaring niet verplicht is: [[not essential]].','Nee, ze moet minstens 21 jaar oud zijn.§De minimumleeftijd is 18 ([[minimum age 18]]), en Lisa is 18.','Alleen als ze een EHBO-diploma heeft.§Een EHBO-diploma is alleen nodig voor de kids\' club, niet voor elke baan.'],
   ['letterlijk','Wat krijgen medewerkers naast het loon?','gratis verblijf, personeelskorting','gratis maaltijden en een auto','een bonus aan het eind','vrije toegang tot alle pretparken'],
   ['afleiden','Wat moet je meesturen met je sollicitatie?','je cv en een korte motivatiebrief','alleen je EHBO-diploma en je paspoort','een foto en je cijferlijst van school','niets, je belt gewoon op'],
   ['kritisch','Wat wil het vakantiepark met deze tekst bereiken?','dat geschikte mensen gaan solliciteren','dat gezinnen een vakantie boeken§Het is een vacature, geen aanbieding voor gezinnen.','dat medewerkers langer blijven§Het gaat om nieuwe medewerkers voor de zomer.','dat kinderen naar de kinderclub komen§De kinderclub zoekt een assistent; er worden geen kinderen uitgenodigd.']]});
@@ -3947,7 +3979,7 @@ woordenEN(11,'argument','Woorden in betogen en artikelen',[
   'emphasise|benadrukken|The report ~s the risks.|❗|stress|downplay','obvious|duidelijk, voor de hand liggend|The answer seems ~.|👁️|evident|obscure','reject|verwerpen, afwijzen|The council ~ed the plan.|🚫|dismiss|accept','support|ondersteunen, steunen|The data ~ this theory.|🤲|back|undermine']);
 woordenEN(11,'maatschappij','Maatschappij en politiek',[
   'inequality|ongelijkheid|Income ~ is rising.|⚖️||equality','welfare|welzijn, sociale zekerheid|The ~ state supports people without work.|🤝','immigrant|immigrant|Many ~s came to Britain after the war.|🧳|newcomer|emigrant','policy|beleid|The government changed its ~ on energy.|📑|strategy|',
-  'vote|stemmen, stem|Young people should ~ more.|🗳️','legislation|wetgeving|New ~ will protect workers.|📜|laws|','debate|debat, debatteren|The ~ in Parliament lasted hours.|🎙️|discussion|','minority|minderheid|The rights of ~ groups must be protected.|👥||majority',
+  'vote|stemmen, stem|Young people should ~ more.|🗳️','legislation|wetgeving|New ~ will protect workers.|📜|law|','debate|debat, debatteren|The ~ in Parliament lasted hours.|🎙️|discussion|','minority|minderheid|The rights of ~ groups must be protected.|👥||majority',
   'tolerance|verdraagzaamheid|~ is the basis of a free society.|☮️|acceptance|intolerance','privacy|privacy|Social media threaten our ~.|🔒','surveillance|toezicht, bewaking|Cameras increase ~ in public spaces.|📹|monitoring|','sustainable|duurzaam|We need ~ solutions.|🌱|green|unsustainable',
   'abolish|afschaffen|They want to ~ the monarchy.|🗑️|scrap|introduce','corrupt|corrupt|The ~ official took bribes.|💰|dishonest|honest','prosperous|welvarend|It is a ~ country.|💹|wealthy|poor','oppose|zich verzetten tegen|Many people ~ the new tax.|✋|resist|support']);
 PG({id:'W11.idioom',optEN:false,niv:11,dom:'W',sub:'collocaties',naam:'Uitdrukkingen en idioom',opdracht:'Wat betekent de uitdrukking?',
@@ -4025,14 +4057,14 @@ luisterEN(11,'verhaal','Een interview met een schrijver',[
   {titel:"Writing for children",soort:"podcast",tekst:"Host: A lot of people think writing for children is easier than writing for adults. Author: I hear that all the time, and it makes me smile. Children are the toughest readers there are. An adult will politely finish a boring book. A child will put it down after two pages and never pick it up again. Host: So how do you keep them reading? Author: Every chapter has to end with a question. Not a literal question, but something the reader needs to know. And you must never, ever talk down to them. Children can deal with sad things in a story. What they can't stand is being treated as if they were stupid.",
    vragen:["Hoe reageert de schrijver op het idee dat schrijven voor kinderen makkelijker is?|Ze is het er niet mee eens: kinderen zijn juist de strengste lezers.|Ze is het ermee eens: kinderboeken zijn korter en eenvoudiger.§Ze glimlacht erom omdat het niet klopt.|Ze vindt het moeilijk te zeggen, want ze schrijft niet voor volwassenen.§Dat zegt ze niet.|Ze wordt er boos om en wil er niet over praten.§Ze glimlacht juist.","Wat doet een kind volgens haar met een saai boek?|Het legt het na twee bladzijden weg.|Het leest het beleefd uit tot het einde.§Dat doet volgens haar een volwassene.|Het vraagt een volwassene om het voor te lezen.§Dat noemt ze niet.|Het slaat de saaie hoofdstukken over en leest verder.§Het kind legt het boek helemaal weg.","Wat bedoelt ze met een hoofdstuk dat eindigt met een vraag?|Er moet iets zijn wat de lezer wil weten.|Elk hoofdstuk eindigt letterlijk met een vraagteken.§Ze zegt juist: geen letterlijke vraag.|De lezer moet na elk hoofdstuk een quizvraag maken.§Het gaat om spanning, niet om een quiz.|De schrijver stelt de lezer een vraag over het boek.§Het gaat om iets wat de lezer wil weten.","Wat kunnen kinderen volgens haar niet uitstaan?|dat ze behandeld worden alsof ze dom zijn|dat er verdrietige dingen in een verhaal gebeuren§Daar kunnen ze volgens haar juist goed mee omgaan.|dat hoofdstukken te lang zijn§Dat zegt ze niet.|dat een boek geen plaatjes heeft§Dat noemt ze niet."]},
   {titel:"Translating a bestseller",soort:"radio-interview",tekst:"Interviewer: You've translated over thirty novels into English. What's the hardest part? Translator: Jokes and puns, without a doubt. A joke that works in Dutch often means nothing in English, so you have to invent a new joke that does the same job. Interviewer: Isn't that cheating? Translator: Some purists would say so. But a translation that is accurate word for word and completely dead is a worse betrayal of the author than a translation that takes a few liberties and keeps the book alive. Interviewer: Do authors ever complain? Translator: Rarely. Most of them are just grateful someone cares so much about their sentences.",
-   vragen:["Wat vindt de vertaler het moeilijkst om te vertalen?|grappen en woordspelingen|lange zinnen met veel bijzinnen§Die noemt ze niet.|namen van personen en plaatsen§Die noemt ze niet.|gesprekken tussen personages§Ze noemt grappen en woordspelingen.","Wat doet ze met een grap die in het Engels niet werkt?|Ze verzint een nieuwe grap die hetzelfde effect heeft.|Ze laat de grap gewoon weg uit de vertaling.§Ze verzint juist een nieuwe.|Ze vertaalt de grap woord voor woord.§Dan werkt hij niet; dat zegt ze juist.|Ze legt de grap uit in een voetnoot.§Dat noemt ze niet.","Wat vindt zij erger verraad aan de schrijver?|een letterlijk juiste maar levenloze vertaling|een vertaling met een paar vrijheden§Die houdt het boek volgens haar juist levend.|een vertaling die te lang duurt§Dat noemt ze niet.|een vertaling zonder grappen§Dat noemt ze niet.","Hoe reageren schrijvers meestal op haar werk?|Ze zijn vooral dankbaar.|Ze klagen vaak over de vrijheden die ze neemt.§Ze zegt dat ze zelden klagen.|Ze lezen de vertaling meestal niet.§Dat zegt ze niet.|Ze willen alles eerst zelf controleren.§Dat noemt ze niet."]}]);
+   vragen:["Wat vindt de vertaler het moeilijkst om te vertalen?|grappen en woordspelingen|lange zinnen met veel bijzinnen§Die noemt ze niet.|namen van personen en plaatsen§Die noemt ze niet.|gesprekken tussen personages§Ze noemt grappen en woordspelingen.","Wat doet ze met een grap die in het Engels niet werkt?|Ze verzint een nieuwe grap die hetzelfde effect heeft.|Ze laat de grap gewoon weg uit de vertaling.§Ze verzint juist een nieuwe.|Ze vertaalt de grap woord voor woord.§Dan werkt hij niet; dat zegt ze juist.|Ze legt de grap uit in een voetnoot.§Dat noemt ze niet.","Wat vindt zij een groter verraad aan de schrijver?|een letterlijk juiste maar levenloze vertaling|een vertaling met een paar vrijheden§Die houdt het boek volgens haar juist levend.|een vertaling die te lang duurt§Dat noemt ze niet.|een vertaling zonder grappen§Dat noemt ze niet.","Hoe reageren schrijvers meestal op haar werk?|Ze zijn vooral dankbaar.|Ze klagen vaak over de vrijheden die ze neemt.§Ze zegt dat ze zelden klagen.|Ze lezen de vertaling meestal niet.§Dat zegt ze niet.|Ze willen alles eerst zelf controleren.§Dat noemt ze niet."]}]);
 
 // ---------- Niveau 11: lezen (examenstijl havo) ----------
-TEKSTE(11,{titel:'The loneliness of the connected generation',tekst:['Today\'s teenagers are the most connected generation in history. They can message friends at any hour, follow the lives of hundreds of people and share every moment of their own. And yet, according to a growing number of surveys, they are also among the loneliest.','How can this be? Part of the answer lies in the difference between contact and connection. Scrolling through a friend\'s photos is not the same as talking to them. Psychologists point out that online interaction often lacks the things that make relationships meaningful: eye contact, shared silence, the effort of being physically present.','There is also the problem of comparison. Social media show us carefully selected highlights of other people\'s lives, which can make our own seem dull and disappointing. A teenager sitting alone on a Saturday night does not see the friends who are also at home; they see the ones at the party.','____ , it would be too simple to blame technology alone. Online communities can be a lifeline for young people who feel isolated in their everyday surroundings, such as LGBTQ+ teenagers in small towns. The question, then, is not whether teenagers should be online, but how they can use technology to strengthen their relationships rather than replace them.'],vragen:[
+TEKSTE(11,{titel:'The loneliness of the connected generation',tekst:['Today\'s teenagers are the most connected generation in history. They can message friends at any hour, follow the lives of hundreds of people and share every moment of their own. And yet, according to a growing number of surveys, they are also among the loneliest.','How can this be? Part of the answer lies in the difference between contact and connection. Scrolling through a friend\'s photos is not the same as talking to them. Psychologists point out that online interaction often lacks the things that make relationships meaningful: eye contact, shared silence, the effort of being physically present.','There is also the problem of comparison. Social media show us carefully selected highlights of other people\'s lives, which can make our own seem dull and disappointing. A teenager sitting alone on a Saturday night does not see the friends who are also at home; they see the ones at the party.','However, it would be too simple to blame technology alone. Online communities can be a lifeline for young people who feel isolated in their everyday surroundings, such as LGBTQ+ teenagers in small towns. The question, then, is not whether teenagers should be online, but how they can use technology to strengthen their relationships rather than replace them.'],vragen:[
   ['hoofdzaak','Welke tegenstelling staat centraal in alinea 1?','Tieners zijn sterk verbonden, maar voelen zich toch vaak eenzaam.','Tieners hebben meer vrienden dan vroeger, maar minder tijd.§Tijd wordt in alinea 1 niet genoemd. Het gaat om verbonden zijn en toch eenzaam.','Volwassenen zijn eenzamer dan tieners.§Volwassenen komen in alinea 1 niet voor.','Tieners gebruiken minder sociale media dan vroeger.§Ze zijn juist de most connected generation, dus niet minder online.'],
   ['verbanden','Wat is de functie van alinea 2 ten opzichte van alinea 1?','Alinea 2 geeft een eerste verklaring voor het probleem uit alinea 1.','Alinea 2 weerlegt de bewering uit alinea 1 met cijfers.§Alinea 2 spreekt alinea 1 niet tegen, maar zoekt een verklaring: How can this be?','Alinea 2 geeft een voorbeeld van een eenzame tiener.§Er wordt geen bepaalde tiener beschreven. Dat gebeurt pas in alinea 3.','Alinea 2 trekt al een conclusie uit het onderzoek.§Een conclusie komt pas in alinea 4.'],
   ['afleiden','Wat wil de schrijver duidelijk maken met het voorbeeld van de tiener op zaterdagavond?','Sociale media geven een vertekend beeld, waardoor je je eenzamer voelt.','Tieners gaan tegenwoordig veel te weinig naar feestjes.','Tieners moeten op zaterdag vaker thuisblijven.','Vrienden nodigen elkaar niet meer uit voor feestjes in het weekend.'],
-  ['verbanden','Which of the following fits the gap at the start of paragraph 4?','@However','@Therefore§Er volgt geen gevolg, maar een nuancering.','@For example§Er volgt geen voorbeeld bij alinea 3.','@In addition§Er volgt geen extra argument in dezelfde richting.'],
+  ['verbanden','Paragraph 4 starts with [[However]]. Which word could replace it without changing the meaning?','@Nevertheless','@Therefore§Er volgt geen gevolg, maar een nuancering.','@For example§Er volgt geen voorbeeld bij alinea 3.','@In addition§Er volgt geen extra argument in dezelfde richting.'],
   ['kritisch','Welke uitspraak past het best bij de conclusie van de schrijver?','Het gaat erom hoe tieners technologie gebruiken, niet óf ze die gebruiken.','Tieners moeten veel minder tijd online doorbrengen dan nu.§De schrijver zegt juist: the question is not whether teenagers should be online.','Technologie is de enige oorzaak van eenzaamheid.§It would be too simple to blame technology alone: dus niet de enige oorzaak.','Online gemeenschappen zijn gevaarlijk voor de meeste jongeren.§Online gemeenschappen worden juist a lifeline genoemd.'],
   ['letterlijk','Voor wie kunnen online gemeenschappen volgens de tekst juist belangrijk zijn?','jongeren die zich in hun eigen omgeving geïsoleerd voelen','jongeren met veel vrienden op school en in de buurt','ouders die zich zorgen maken over hun tieners','psychologen die eenzaamheid onderzoeken'],
   ['letterlijk','Wat ontbreekt volgens psychologen vaak bij online contact?','oogcontact, samen stil zijn en fysieke aanwezigheid','snelheid en een goede internetverbinding','foto\'s, video\'s en emoji\'s','het aantal vrienden en volgers dat je hebt']]});
@@ -4102,7 +4134,7 @@ PG({id:'G11.verbinden',niv:11,dom:'G',sub:'zinsbouw',naam:'Verbindingswoorden: a
   '@___ it was raining, we went for a walk.|Although|Despite§Na despite komt geen hele zin.|Unless§Unless = tenzij.',
   '@You won\'t pass ___ you study harder.|unless|if§Je bedoelt: tenzij. If zou betekenen: je zakt als je harder leert.|although§Er is geen tegenstelling.',
   '@My brother loves sport, ___ I prefer reading.|whereas|despite§Despite past niet voor een hele zin.|therefore§Er is geen gevolg.',
-  '@The company lost money. ___, it had to close two shops.|As a result|Despite this§Er is een gevolg, geen tegenstelling.|Unless§Unless = tenzij.',
+  '@The company lost money. ___, it had to close two shops.|As a result|Despite this§Er is een gevolg, geen tegenstelling.|Unless§Unless betekent tenzij en leidt een voorwaarde in. Hier volgt een gevolg.',
   '@The plan is cheap. ___, it is easy to carry out.|Moreover|However§Er volgt geen tegenstelling maar nog een voordeel.|Otherwise§Otherwise = anders.',
   '@She went to work ___ feeling ill.|in spite of|although§Na although komt een hele zin.|because of§Er is een tegenstelling.',
   '@She stayed calm, ___ she was very nervous.|even though|despite§Na despite komt geen hele zin.|unless§Unless = tenzij.',
@@ -4216,7 +4248,7 @@ zegEN({id:'M11.situaties',niv:11,dom:'M',sub:'situaties',naam:'Formele gesprekke
   'Je wilt bij een onderhandeling een tegenbod doen.|Would you accept 450 instead? / I can see where you\'re coming from. How about we settle on 450 euros instead?|450 or nothing. Take it or leave it.§Dat is geen onderhandeling, maar een ultimatum.|OK, 600 is fine. Deal.§Je doet geen tegenbod.|I don\'t negotiate. Just give me the lowest price.§Dat is onbeleefd.',
   'Je hebt een afspraak met een begeleider en komt te laat.|Apologies for the delay, my bus didn\'t turn up. / I\'m very sorry I\'m late. The train was delayed.|Hi, sorry. Anyway, let\'s start.§Je excuses klinken niet gemeend.|I\'m not late, your clock is wrong.§Je geeft de schuld aan de ander.|Why didn\'t you wait for me outside?§Dat is onbeleefd.',
   'Je wilt aan het eind van een formeel gesprek de afspraken bevestigen.|To summarise, we\'ll meet again on the 14th. / So, just to confirm, I\'ll send you the report by Friday.|OK, bye then, see you whenever.§Je bevestigt niets.|Let\'s not agree on anything for now.§Je wilt juist afspraken bevestigen.|Just to confirm, what was this meeting about?§Dat laat zien dat je niet hebt opgelet.',
-  'Je stelt jezelf voor bij een open dag van een universiteit.|Hi, I\'m thinking of studying psychology here. / Hello, I\'m Lisa. I\'m interested in the psychology programme. Could you tell me more about it?|Hey, what\'s this uni like? Is it fun?§Te informeel.|Hello, I\'m Lisa. I\'d like to teach psychology here.§Je bent een aankomende student, geen docent.|Hello. Bye.§Je zegt niets over je interesse.',
+  'Je stelt jezelf voor bij een open dag van een universiteit.|Hello, I\'m Lisa. I\'m thinking of studying psychology here. / Hello, I\'m Lisa. I\'m interested in the psychology programme. Could you tell me more about it?|Hey, what\'s this uni like? Is it fun?§Te informeel.|Hello, I\'m Lisa. I\'d like to teach psychology here.§Je bent een aankomende student, geen docent.|Hello. Bye.§Je zegt niets over je interesse.',
   'Je wilt in een sollicitatie- of selectiegesprek tijd winnen om na te denken.|Could I take a second to think about that? / That\'s an interesting question. Let me think about that for a moment.|I don\'t know. Next question.§Je neemt geen tijd om na te denken.|Why are you asking me such difficult questions?§Dat is onbeleefd.|Erm… erm… erm…§Je zegt niets zinvols.']);
 
 // ---------- Niveau 12: woordenschat ----------
@@ -4224,7 +4256,7 @@ woordenEN(12,'academisch','Academisch en formeel Engels',[
   'undermine|ondermijnen|Such comments ~ public trust.|🕳️|weaken|strengthen','mitigate|verzachten, beperken|Measures were taken to ~ the damage.|🩹|alleviate|aggravate','ubiquitous|alomtegenwoordig|Smartphones have become ~.|🌐|omnipresent|rare','ambiguous|dubbelzinnig|The wording of the law is ~.|❔|unclear|unambiguous',
   'scrutinise|nauwkeurig onderzoeken|Journalists ~d the minister\'s claims.|🔍|examine|ignore','plausible|aannemelijk|That is a ~ explanation.|✔️|credible|implausible','inevitable|onvermijdelijk|Change is ~.|⏳|unavoidable|avoidable','profound|diepgaand|The war had a ~ effect on him.|🌊|deep|superficial',
   'advocate|pleitbezorger, bepleiten|She is a strong ~ of free speech.|📣|supporter|opponent','notion|begrip, idee|The ~ that money brings happiness is questionable.|💡|idea|','unprecedented|ongekend|The pandemic caused ~ disruption.|⚠️|unparalleled|common','detrimental|schadelijk|Lack of sleep is ~ to health.|☠️|harmful|beneficial',
-  'coherent|logisch, consistent|Her argument was clear and ~.|🧩|logical|incoherent','substantial|aanzienlijk|A ~ amount of money was spent.|🏋️|considerable|negligible','explicit|uitdrukkelijk, expliciet|The rules are ~ about this.|📢|clear|implicit','diminish|verminderen, afnemen|The pain will slowly ~.|📉|lessen|intensify']);
+  'coherent|samenhangend, logisch opgebouwd|Her argument was clear and ~.|🧩|logical|incoherent','substantial|aanzienlijk|A ~ amount of money was spent.|🏋️|considerable|negligible','explicit|uitdrukkelijk, expliciet|The rules are ~ about this.|📢|clear|implicit','diminish|verminderen, afnemen|The pain will slowly ~.|📉|lessen|intensify']);
 woordenEN(12,'idioom','Phrasal verbs en idioom op C1-niveau',[
   'bring about|teweegbrengen|New technology can ~ huge changes.|🔄|cause|','come across|tegenkomen; overkomen|She wants to ~ as confident.|🗺️|encounter|','put forward|voorstellen, naar voren brengen|He wants to ~ a new theory.|📤|propose|withdraw','rule out|uitsluiten|The police cannot ~ murder yet.|🚫|exclude|include',
   'look into|onderzoeken|We will ~ the matter.|🔍|investigate|ignore','carry out|uitvoeren|Students will ~ the research.|⚙️|conduct|','account for|verklaren; uitmaken|Young people ~ 30% of users.|🧮|explain|','set out|uiteenzetten; op pad gaan|The report will ~ the main risks.|📋|outline|',
@@ -4274,7 +4306,7 @@ luisterEN(12,'informatie','Colleges en debatten',[
   {titel:'The paradox of choice',soort:'college',tekst:'Conventional economic wisdom holds that more choice is always better: if you don\'t want an option, you can simply ignore it. Yet a growing body of research challenges this assumption. In a now famous study, shoppers who were offered twenty-four varieties of jam were far less likely to buy anything than those offered only six. Psychologists argue that an abundance of options increases the cognitive effort required to decide and, crucially, the anticipated regret: the more alternatives we reject, the more likely we are to wonder whether we chose wrongly. That said, later attempts to replicate the jam study have produced mixed results, which suggests the effect depends heavily on context.',
    vragen:['Welke aanname wordt in het college ter discussie gesteld?|dat meer keuze altijd beter is|dat jam populair is|dat mensen rationeel winkelen|dat economen gelijk hebben over prijzen','Wat is volgens psychologen een reden dat veel keuze verlamt?|De verwachte spijt neemt toe.|Producten worden duurder.|Mensen houden niet van jam.|Winkels worden te druk.','Welke nuance brengt de spreker aan het eind aan?|Herhalingen van het onderzoek gaven wisselende resultaten.|Het onderzoek is vervalst door de onderzoekers.|Meer keuze is toch altijd beter voor klanten.|Het effect geldt alleen voor jam, niet voor andere producten.']},
   {titel:'Should we colonise Mars?',soort:'debat',tekst:'Speaker A: Becoming a multi-planetary species is the ultimate insurance policy. If a catastrophe strikes Earth, humanity survives. Speaker B: With respect, that argument is seductive but deeply flawed. Even after a nuclear war or an asteroid strike, Earth would remain far more habitable than Mars, which has no breathable air, lethal radiation and soil laced with toxic chemicals. If our goal is survival, every pound spent on Mars would be better spent protecting the planet we already have. Speaker A: But those aren\'t mutually exclusive goals. Space research has given us everything from water purification to solar panels.',
-   vragen:['Wat is het hoofdargument van spreker A?|Mars als uitwijkplaats is een verzekering voor het voortbestaan van de mensheid.|Mars is mooier en rustiger dan de drukke aarde.|Ruimtevaart is goedkoop en kost bijna niets.|De aarde wordt binnenkort onbewoonbaar door het klimaat en de oorlogen.','Hoe weerlegt spreker B dit?|Zelfs na een ramp is de aarde leefbaarder dan Mars.|Mars is te ver weg om ooit te bereiken.|Er is geen geld voor ruimtevaart naar Mars.|Asteroïden bestaan niet en zijn geen gevaar.','Wat bedoelt spreker A met [[those aren\'t mutually exclusive goals]]?|Je kunt aan Mars werken én de aarde beschermen.|De doelen zijn onmogelijk.|Mars en de aarde zijn even belangrijk.|Ruimteonderzoek is mislukt.']},
+   vragen:['Wat is het hoofdargument van spreker A?|Mars als uitwijkplaats is een verzekering voor het voortbestaan van de mensheid.|Mars is mooier en rustiger dan de drukke aarde.|Ruimtevaart is goedkoop en kost bijna niets.|De aarde wordt binnenkort onbewoonbaar door het klimaat en de oorlogen.','Spreker A noemt Mars een verzekering voor als er op aarde een ramp gebeurt. Hoe weerlegt spreker B dat?|Zelfs na een ramp is de aarde leefbaarder dan Mars.|Mars is te ver weg om ooit te bereiken.|Er is geen geld voor ruimtevaart naar Mars.|Een ramp op aarde is zo onwaarschijnlijk dat je je er niet op hoeft voor te bereiden.','Wat bedoelt spreker A met [[those aren\'t mutually exclusive goals]]?|Je kunt aan Mars werken én de aarde beschermen.|De doelen zijn onmogelijk.|Mars en de aarde zijn even belangrijk.|Ruimteonderzoek is mislukt.']},
   {titel:"Why we remember the unfinished",soort:"college",tekst:"In the 1920s, the psychologist Bluma Zeigarnik noticed something curious in a Berlin café: waiters could remember complicated orders perfectly until the bill was paid, after which they seemed to forget them almost instantly. In experiments, she found that people tended to remember interrupted tasks better than completed ones. This became known as the Zeigarnik effect. I should add a note of caution, however: later studies have produced mixed results, and the effect is far from universal. Still, the idea has proved remarkably popular, from television writers who end episodes at the most exciting moment to teachers who stop a lesson halfway through a story.",
    vragen:["Wat viel Zeigarnik op in het café?|Obers onthielden bestellingen tot ze betaald waren.|Obers vergaten bestellingen vaak al voordat ze betaald waren.§Ze onthielden ze juist tot de rekening betaald was.|Gasten onthielden de rekening beter dan de bestelling.§Het ging om de obers.|Obers schreven alle bestellingen zorgvuldig op.§Ze onthielden ze juist uit hun hoofd.","Wat ontdekte ze in haar experimenten?|Onderbroken taken werden beter onthouden dan afgemaakte taken.|Afgemaakte taken werden beter onthouden dan onderbroken taken.§Het was juist andersom.|Mensen onthielden helemaal niets van onderbroken taken.§Ze onthielden ze juist beter.|Obers onthielden meer dan andere mensen.§Het experiment ging over taken, niet over obers.","Welke kanttekening maakt de spreker?|Later onderzoek gaf wisselende resultaten.|Het effect werkt alleen bij obers in cafés.§Dat zegt de spreker niet.|Zeigarnik heeft haar resultaten verzonnen.§Dat beweert de spreker niet.|Het effect is in elk later onderzoek bevestigd.§Het is juist niet altijd bevestigd.","Welk voorbeeld van het gebruik van het idee noemt de spreker?|tv-afleveringen die eindigen op het spannendste moment|reclames die steeds hetzelfde liedje herhalen§Dat noemt de spreker niet.|obers die bestellingen opschrijven§Dat is geen voorbeeld van het gebruik van het idee.|leerlingen die huiswerk in één keer afmaken§Dat noemt de spreker niet."]},
   {titel:"Should voting be compulsory?",soort:"debat",tekst:"Speaker A: In Australia, voting has been compulsory since 1924, and turnout is consistently above ninety per cent. A democracy in which everyone takes part is simply more legitimate. Speaker B: More legitimate, perhaps, but is it better informed? Forcing people to vote doesn't force them to think. You may simply get more random votes. Speaker A: That assumes people who don't vote now are less informed. Often they're just poorer or busier. Speaker B: I accept that turnout is unequal. But the answer is to make voting easier, with more polling stations and weekend elections, not to fine people who stay at home.",
@@ -4291,7 +4323,7 @@ luisterZinnen(12,'bedoeling','Impliciete betekenis en ironie',[
   'What a surprise. The train is late again.|ironisch: het is helemaal geen verrassing|oprecht verrast door de vertraging§Het gebeurt vaker; het is ironisch.|blij dat de trein er is§De trein is te laat.|neutraal: hij meldt de vertraging§De toon is ironisch.',
   'I\'m not saying he\'s lying. I\'m just saying his story keeps changing.|De spreker suggereert dat hij niet de waarheid spreekt.|De spreker gelooft hem volledig.§Hij twijfelt juist.|De spreker beschuldigt hem openlijk van liegen.§Hij zegt het juist niet openlijk.|De spreker vindt het verhaal saai.§Het gaat om betrouwbaarheid.',
   'Far be it from me to tell you how to do your job, but…|De spreker gaat toch kritiek geven, met valse bescheidenheid.|De spreker heeft geen mening over het werk.§Hij gaat juist kritiek geven.|De spreker biedt hulp aan.§Het is ingeleide kritiek.|De spreker prijst het werk.§Het leidt kritiek in.',
-  'Thanks for letting me know so far in advance.|sarcastisch: het werd veel te laat gemeld|oprecht dankbaar voor de vroege melding§Het is sarcastisch.|bezorgd over de planning§Hij is vooral geërgerd.|neutraal: hij bevestigt de melding§De toon is sarcastisch.',
+  'The test is tomorrow? Thanks for letting me know so far in advance.|sarcastisch: het werd veel te laat gemeld|oprecht dankbaar voor de vroege melding§Het is sarcastisch.|bezorgd over de planning§Hij is vooral geërgerd.|neutraal: hij bevestigt de melding§De toon is sarcastisch.',
   'Some might call it ambitious. I\'d call it reckless.|De spreker vindt het plan onverantwoord.|De spreker vindt het plan ambitieus en goed.§Hij noemt het juist roekeloos.|De spreker heeft geen mening.§Hij geeft een duidelijke mening.|De spreker bewondert het lef.§Reckless is negatief.',
   'Brilliant idea. Let\'s all work through the weekend.|sarcastisch: hij vindt het een slecht idee|oprecht enthousiast over het idee§Het is sarcastisch.|bezorgd om de deadline§Hij spot met het idee.|neutraal: hij vat het plan samen§De toon is sarcastisch.',
   'I wouldn\'t go so far as to call it a failure.|De spreker vindt het niet geslaagd, maar ook geen mislukking.|De spreker noemt het een groot succes.§Hij zegt alleen dat het geen mislukking is.|De spreker noemt het een totale mislukking.§Hij zegt juist van niet.|De spreker heeft het resultaat niet gezien.§Hij geeft een oordeel.',
@@ -4357,7 +4389,7 @@ PG({id:'G12.inversie',niv:12,dom:'G',sub:'zinsbouw',naam:'Inversie en nadruk',op
   'Welke zin is correct?|@Were I in your position, I would accept the offer.|@Was I in your position, I would accept the offer.§Formele inversie voor If I were: Were I.|@If were I in your position, I would accept the offer.§If en inversie gaan niet samen.',
   'Welke zin is correct?|@Little did she know that her life was about to change.|@Little she knew that her life was about to change.§Na little vooraan (= helemaal niet): inversie met did.|@Little knew she that her life was about to change.§Gebruik did + onderwerp + werkwoord.',
   'Welke zin is correct?|@It is the cost that worries most people.|@It is the cost who worries most people.§Bij een ding: that of which, niet who.|@It are the cost that worries most people.§It is, niet it are.',
-  'Welke zin is correct?|@Hardly had the film started when the power went off.|@Hardly the film had started when the power went off.§Na hardly vooraan: inversie (had the film).|@Hardly had the film started than the power went off.§Hardly … when, niet than.',
+  'Welke zin is correct?|@Hardly had the film started when the power went off.|@Hardly the film had started when the power went off.§Na hardly vooraan: inversie (had the film).|@Hardly had the film start when the power went off.§Na had komt het voltooid deelwoord: started.',
   'Welke zin is correct?|@Only then did I understand what she meant.|@Only then I understood what she meant.§Na only then vooraan: inversie met did.|@Only then understood I what she meant.§Gebruik did + onderwerp + werkwoord.',
   'Welke zin is correct?|@Should you need any help, please contact us.|@Should you needed any help, please contact us.§Na should: het hele werkwoord, need.|@If should you need any help, please contact us.§If en inversie gaan niet samen.',
   'Welke zin is correct?|@What surprised me most was the silence.|@What surprised me most it was the silence.§Er komt geen it na what surprised me most.|@What most surprised was me the silence.§De volgorde klopt niet.']);
@@ -4367,7 +4399,7 @@ PG({id:'G12.hedging',niv:12,dom:'G',sub:'schrijven',naam:'Voorzichtig formuleren
   'Je wilt zeggen dat iets meestal zo is.|@Young people tend to use social media more than older generations.|@All young people without exception are addicted to social media.§Te absoluut.|@Young people never stop using social media, day or night.§Te absoluut.|@Young people use social media loads more than old people.§Te informeel.',
   'Je wilt aangeven dat iets gedeeltelijk waar is.|@To some extent, the policy has achieved its aims.|@The policy has been a total success in every way.§Te stellig.|@The policy totally failed, as everybody expected.§Te stellig.|@The policy is kinda OK, I guess, sort of.§Te informeel.',
   'Je wilt een mogelijke verklaring geven.|@One possible explanation is that the sample was too small.|@The reason is obviously that the sample was too small.§Te stellig.|@The sample was stupid.§Niet academisch.|@It\'s because of the sample, I guess.§Te informeel.',
-  'Je wilt een conclusie voorzichtig formuleren.|@It would appear that the treatment is effective in most cases.|@The treatment works for absolutely everyone who tries it.§Te absoluut.|@The treatment is totally awesome and really works.§Te informeel.|@The treatment always works perfectly, without exception.§Te absoluut.',
+  'Je wilt een conclusie voorzichtig formuleren.|@It would appear that the treatment is effective.|@The treatment works for absolutely everyone who tries it.§Te absoluut.|@The treatment is totally awesome and really works.§Te informeel.|@The treatment always works perfectly, without exception.§Te absoluut.',
   'Je wilt zeggen dat de resultaten waarschijnlijk ook voor andere scholen gelden.|@It is likely that these results also apply to other schools.|@These results definitely apply to every school in the whole world.§Te absoluut: je hebt maar een paar scholen onderzocht.|@These results are probably true for other schools too, I reckon.§Voorzichtig, maar I reckon is spreektaal.|@Other schools are exactly the same, so the results are true there.§Te stellig en niet onderbouwd.',
   'Je wilt aangeven dat een verband nog niet zeker is.|@The relationship between screen time and anxiety remains unclear.|@Screen time is without doubt the main cause of anxiety in teenagers.§Te stellig: het verband is niet bewezen.|@Nobody really knows if screens make people anxious or not, lol.§Te informeel.|@Screen time causes anxiety, as all scientists have shown.§Te absoluut.',
   'Je wilt een bewering beperken tot een bepaalde groep.|@This appears to be particularly true for younger participants.|@This is true for absolutely every single participant in the study.§Te absoluut.|@Younger people especially, I think, kind of show this effect.§Te informeel en vaag.|@This only happens with young people and never with older ones.§Te absoluut.',
@@ -4375,7 +4407,7 @@ PG({id:'G12.hedging',niv:12,dom:'G',sub:'schrijven',naam:'Voorzichtig formuleren
   'Je wilt een voorzichtige voorspelling doen.|@Sea levels could rise by up to one metre by the end of the century.|@Sea levels will definitely rise by exactly one metre by 2100.§Te stellig: een voorspelling is nooit zeker.|@Sea levels are gonna go up loads in the next hundred years.§Te informeel.|@Sea levels will rise one metre, and nothing can change that fact.§Te absoluut.',
   'Je wilt een tegenstrijdig resultaat voorzichtig bespreken.|@This finding seems to contradict earlier research on the topic.|@This finding proves that all earlier research on the topic was wrong.§Te stellig: één onderzoek bewijst niet dat al het eerdere onderzoek fout is.|@This finding is totally different from the old stuff, weirdly.§Te informeel.|@Earlier research was clearly badly done, as this finding shows.§Te stellig.',
   'Je wilt zeggen dat een maatregel waarschijnlijk niet genoeg is.|@On its own, this measure is unlikely to solve the problem.|@This measure will never solve anything, and it is a complete waste.§Te absoluut.|@This measure probably won\'t do much, to be honest.§Voorzichtig, maar te informeel (won\'t, to be honest).|@This measure is useless and nobody should support it at all.§Te stellig.',
-  'Je wilt aangeven dat iets vaak, maar niet altijd voorkomt.|@In many cases, students who read more tend to write better.|@Students who read more always write better, without any exception.§Te absoluut.|@Students who read loads usually write better stuff.§Te informeel.|@Every student who reads will automatically become a great writer.§Te absoluut.',
+  'Je wilt aangeven dat iets vaak, maar niet altijd voorkomt.|@In many cases, students who read more write better.|@Students who read more always write better, without any exception.§Te absoluut.|@Students who read loads usually write better stuff.§Te informeel.|@Every student who reads will automatically become a great writer.§Te absoluut.',
   'Je wilt een interpretatie als mogelijkheid presenteren.|@The poem could be read as a criticism of modern city life.|@The poem is obviously and only about the problems of modern city life.§Te stellig: een gedicht kan meer betekenissen hebben.|@I guess the poem is maybe about cities or something.§Te informeel en vaag.|@Everyone agrees that the poem attacks modern city life.§Te absoluut.',
   'Je wilt aangeven dat een bron het niet helemaal met je eens is.|@Smith (2019), however, offers a somewhat different interpretation.|@Smith (2019), however, is completely wrong about this whole topic.§Te stellig en niet academisch.|@Smith (2019) kind of sees it differently, though.§Te informeel.|@Smith (2019) disagrees, but that is not important at all.§Je wuift de bron weg in plaats van haar te bespreken.']);
 PG({id:'G12.precisie',niv:12,dom:'G',sub:'werkwoorden',naam:'Lastige grammatica op C1-niveau',opdracht:'Welke vorm is correct?',
@@ -4572,7 +4604,7 @@ function TE(def,regels){
   ld.goedUitleg=v=>enM(v.uitleg);
   return ld;
 }
-const TIK_OPDRACHT='Tik het woord aan dat niet klopt.';
+const TIK_OPDRACHT='Tik het woord of de woorden aan die niet kloppen.';
 function tikEN(niv,naam,uitleg,regels){
   TE({id:`G${niv}.foutwoord`,niv,dom:'G',sub:'werkwoorden',naam,tag:'vorm',uitleg},regels.map(r=>TIK_OPDRACHT+'|'+r));
 }
@@ -4622,7 +4654,7 @@ bouwEN(4,'Bouw de zin','Een Engelse zin: eerst wie het doet. Dan het werkwoord, 
   'My sister # has got # a red bike',
   'I # go to school # by bike',
   'Do # you # like # apples?',
-  'We # play football # in the park',
+  'My sister # likes # ice cream',
   'Where # is # the # station?',
   'He # can play # the piano']);
 
@@ -4644,7 +4676,7 @@ tikEN(5,'Tik de foute vorm aan: present simple en continuous','Iets wat je vaak 
 bouwEN(5,'Bouw de zin','Vragen in de present simple maak je met [[do/does]]: [[Where + do + you + live?]] Een ontkenning met [[don\'t/doesn\'t]]: [[She + doesn\'t + like + tomatoes]].',[
   'She # doesn\'t # like # tomatoes',
   'Where # do # you # live?',
-  'They # are playing # football # in the park',
+  'They # are playing # football # in the park|ook=3,0,1,2',
   'What time # do # you # get up?',
   'My brother # is # taller # than me',
   'Does # your sister # speak # English?',
@@ -4732,17 +4764,17 @@ tikEN(8,'Tik de foute vorm aan: present perfect of past simple?','Staat er een a
   'I *am wanting* a new bike.|[[want]] gebruik je niet met -ing: [[I want a new bike.]]|tijd',
   'They *have* moved to Spain in 2020.|[[in 2020]] is een afgelopen tijdstip: [[They moved to Spain in 2020.]]|tijd']);
 bouwEN(8,'Bouw de zin','Present perfect met [[for]] (een periode) of [[since]] (een beginpunt): [[I + have lived + here + for ten years]]. Overtreffende trap: [[the best player]]. Advies: [[should + hele werkwoord]].',[
-  'I # have lived # here # for ten years',
+  'I # have lived # here # for ten years|ook=3,0,1,2',
   'She # is # the best # player # in the team',
   'How many # countries # have # you # visited?',
   'He # has just # finished # his homework',
   'You # should # wear # a helmet',
-  'If it rains, # we # will stay # at home',
-  'We # have known # each other # for years',
+  'We # will stay # at home # if it rains|ook=3,0,1,2',
+  'We # have known # each other # for years|ook=3,0,1,2',
   'This # is # the most # expensive # bag',
   'Have # you # finished # your # homework?',
   'You # shouldn\'t # eat # so many # sweets',
-  'She # has # already # left',
+  'She # has # already # left|ook=0,1,3,2',
   'Which # is # the biggest # city?',
   'How long # have # you # lived # here?']);
 
@@ -4759,26 +4791,26 @@ tikEN(9,'Tik de foute vorm aan: passive, used to en -ing','Lijdende vorm: [[be +
   'We *use* to live in a flat, but now we have a house.|Vroeger wel, nu niet meer: [[used to]]. [[We used to live in a flat.]]|tijd',
   'English *is speak* in many countries.|Lijdende vorm: [[is spoken]]. [[English is spoken in many countries.]]|vorm',
   'She is good at *draw* animals.|Na een voorzetsel ([[at]]) komt de -ing-vorm: [[She is good at drawing animals.]]|vorm',
-  'The new school *will built* next year.|Lijdende vorm in de toekomst: [[will be built]]. [[The new school will be built next year.]]|vorm',
+  'The new school will be *build* next year.|Lijdende vorm in de toekomst: will be + voltooid deelwoord, dus [[built]]. [[The new school will be built next year.]]|vorm',
   'He gave up *smoke* last year.|Na [[give up]] komt de -ing-vorm: [[He gave up smoking last year.]]|vorm',
   'My bike *was stole* yesterday.|Lijdende vorm: [[was stolen]]. [[My bike was stolen yesterday.]]|vorm',
   'Did you *used* to play the piano?|Na [[did]] staat [[use to]] zonder -d: [[Did you use to play the piano?]]|vorm']);
 bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: [[The bridge + was built + in 1890]]. In een beleefde, ingesloten vraag staat de gewone woordvolgorde: [[Could you tell me where the station is?]]',[
-  'The bridge # was built # in 1890',
+  'The bridge # was built # by the Romans',
   'I # used to # live # in Spain',
   'She # is # interested # in # photography',
-  'Football # is played # all over # the world',
+  'Football # is played # all over # the world|ook=2,3,0,1',
   'He # enjoys # playing # the guitar',
   'Could # you # tell me # where # the station is?',
   'The museum # was opened # by the Queen',
-  'We # used to # go # camping # every summer',
+  'We # used to # go # camping # every summer|ook=4,0,1,2,3',
   'I # am # looking forward # to # the holidays',
   'Could # you # tell me # what time # the film starts?',
-  'The windows # are cleaned # every week',
+  'The windows # are cleaned # by the caretaker',
   'She # is # afraid # of # spiders',
-  'They # stopped # talking # when the teacher # came in',
+  'They # stopped # talking # when the teacher # came in|ook=3,4,0,1,2',
   'Do you know # where # the nearest # bank is?',
-  'This song # was written # in 1985']);
+  'This song # was written # by my aunt']);
 
 // ---------- niveau 10 (eind vmbo kader en mavo, B1) ----------
 tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnlijk of onwerkelijk: [[If I had…, I would…]] (geen [[would]] na [[if]]). Eerder in het verleden: [[had + voltooid deelwoord]]. Na [[I wish]] een stap terug in de tijd: [[I wish I could…]]',[
@@ -4798,20 +4830,20 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
   'I wish I *didn\'t say* that yesterday.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
 bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
-  'If I had more money, # I # would # travel # the world',
+  'I # would # travel # the world # if I had more money|ook=4,0,1,2,3',
   'She # told me # that # she # was tired',
-  'The film # had already # started # when we arrived',
+  'The film # had already # started # when we arrived|ook=3,0,1,2',
   'I wish # I # could # speak # Japanese',
   'He # asked me # where # I lived',
-  'You # don\'t have to # come # if you don\'t want to',
-  'If I # had # more time, # I would # learn # to play the guitar',
+  'You # don\'t have to # come # if you don\'t want to|ook=3,0,1,2',
+  'I would # learn # to play the guitar # if I had # more time|ook=3,4,0,1,2',
   'She # told me # that # she # had lost # her keys',
   'I wish # I # could # fly',
-  'If we # had left # earlier, # we would have # caught # the train',
+  'We would have # caught # the train # if we had # left earlier|ook=3,4,0,1,2',
   'He # asked me # whether # I # liked # jazz',
-  'By the time # we arrived, # the shop # had closed',
-  'If it # rains # tomorrow, # we will # stay # at home',
-  'They # said # they # would come # the next day',
+  'The shop # had closed # by the time # we arrived|ook=2,3,0,1',
+  'We will # go # to the beach # if it is sunny tomorrow|ook=3,0,1,2',
+  'They # said # that they # would come # to the party',
   'I wish # I # had # listened # to you']);
 
 // ---------- niveau 11 (eind havo, B2) ----------
@@ -4846,7 +4878,7 @@ bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([
   'Never # have I # seen # such # a beautiful sunset',
   'It\'s time # we # went # home',
   'I\'d rather # you # didn\'t # tell # anyone',
-  'The number of # cars # in the city # has increased',
+  'The number of # cars # in the city # has increased|ook=0,1,3,2',
   'Only then # did he # realise # his mistake',
   'Rarely # do we # see # snow # in April',
   'No sooner # had she # left # than # the phone rang']);
@@ -4897,7 +4929,7 @@ woordenEN(3,'maanden','De maanden van het jaar',[
 woordenEN(3,'lichaam','Mijn hoofd en lijf',[
   'head|hoofd|Put your hat on your ~.|🙂','eye|oog|I have blue ~s.|👁️','ear|oor|I can hear with my ~s.|👂','nose|neus|My ~ is cold.|👃',
   'mouth|mond|Open your ~, please.|👄','hair|haar|She has long ~.|💇','hand|hand|Raise your ~.|✋','foot|voet|My ~ hurts.|🦶',
-  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.|🔙']);
+  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.']);
 woordenEN(3,'speelgoed','Speelgoed en buiten spelen',[
   'toy|speelgoed|This is my favourite ~.|🧸','doll|pop|My ~ has a red dress.|🪆','kite|vlieger|Let\'s fly a ~!|🪁','swing|schommel|I love the ~ in the park.|🌳',
   'slide|glijbaan|Go down the ~!|🛝','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',
@@ -6397,7 +6429,7 @@ WT_THEMAS.push(
  'detrimental|schadelijk|Stress is ~ to health.','diminish|verminderen|The noise began to ~.','discrepancy|tegenstrijdigheid, verschil|There is a ~ between the two reports.','eloquent|welsprekend|She gave an ~ speech.',
  'empirical|empirisch|There is little ~ evidence.','exacerbate|verergeren|The drought will ~ the problem.','feasible|haalbaar|Is the plan ~?','implicit|impliciet|There was an ~ threat in his words.',
  'inherent|inherent, wezenlijk|There are risks ~ in every sport.','meticulous|zeer nauwgezet|She is ~ in her work.','mitigate|verzachten, beperken|Trees can ~ the heat in cities.','notion|begrip, idee|The ~ of free will is complex.',
- 'paradox|paradox|It\'s a ~ that more choice can make us less happy.','plausible|aannemelijk|That\'s a ~ explanation.','prevalent|veel voorkomend|The disease is ~ in the tropics.','scrutinise|nauwkeurig onderzoeken|Journalists ~ the government.',
+ 'paradox|paradox|It\'s a ~ that more choice can make us less happy.','plausible|aannemelijk|That\'s a ~ explanation.','prevalent|veelvoorkomend|The disease is ~ in the tropics.','scrutinise|nauwkeurig onderzoeken|Journalists ~ the government.',
  'subtle|subtiel|There is a ~ difference.','superficial|oppervlakkig|His knowledge is ~.','tentative|voorlopig, voorzichtig|We made a ~ plan.','ubiquitous|alomtegenwoordig|Smartphones are ~.',
  'undermine|ondermijnen|The scandal could ~ public trust.','unprecedented|ongekend|The crisis was ~.']},
 {id:'c1uitdr',niv:12,band:'C1',naam:'C1 uitdrukkingen en nuance',w:[
@@ -6451,7 +6483,7 @@ PE({id:'L12.begrippen',niv:12,dom:'L',sub:'fictie',naam:'Literatuur: begrippen, 
  'Een verteller die je niet helemaal kunt geloven, bijvoorbeeld omdat hij zichzelf mooier voorstelt, heet een …|@unreliable narrator|@omniscient narrator§Een alwetende verteller weet juist alles en is betrouwbaar.|@antagonist§Dat is de tegenstander.|@chorus§Een koor komt vooral in toneel voor.',
  'Een gedicht van veertien regels, zoals Shakespeare er 154 schreef, heet een …|@sonnet|@ballad§Een ballade is een verhalend lied of gedicht, niet vast veertien regels.|@limerick§Een limerick heeft vijf regels.|@haiku§Een haiku heeft drie regels.',
  'Gedachten die ongeordend op papier komen, zoals bij Virginia Woolf, heten …|@stream of consciousness|@dialogue between characters§Dialoog is een gesprek tussen personages.|@free verse§Vrije verzen zijn gedichten zonder vast metrum.|@soliloquy§Een monoloog op het toneel.',
- 'Een personage op het toneel zegt hardop wat hij denkt, alleen voor het publiek. Dat heet een …|@soliloquy|@dialogue§Bij een dialoog praten personages met elkaar.|@stage direction§Een toneelaanwijzing wordt niet uitgesproken.|@epilogue§Een epiloog is een slotwoord.',
+ 'Een personage staat alleen op het toneel en spreekt hardop zijn gedachten uit. Dat heet een …|@soliloquy|@dialogue§Bij een dialoog praten personages met elkaar.|@stage direction§Een toneelaanwijzing wordt niet uitgesproken.|@epilogue§Een epiloog is een slotwoord.',
  'Welke stroming zette gevoel, verbeelding en natuur centraal (rond 1800)?|de romantiek|het modernisme§Het modernisme kwam na 1900.|de renaissance§De renaissance was rond 1500-1670.|de Victoriaanse tijd§Die begon pas in 1837.',
  'Wie schreef Frankenstein (1818)?|Mary Shelley|Jane Austen§Austen schreef onder andere Pride and Prejudice.|Charlotte Brontë§Brontë schreef Jane Eyre.|Virginia Woolf§Woolf leefde in de twintigste eeuw.',
  'Wie schreef [[Oliver Twist]] en [[A Christmas Carol]]?|Charles Dickens|Oscar Wilde§Wilde schreef The Picture of Dorian Gray.|William Shakespeare§Shakespeare schreef toneelstukken en gedichten, rond 1600.|George Orwell§Orwell schreef Nineteen Eighty-Four.',
@@ -6746,7 +6778,7 @@ TEKSTE(9,{titel:'Hi from Manchester!',examen:true,bron:'Eigen tekst (e-mail).',t
  ['kritisch','Wat is het belangrijkste doel van deze e-mail?','Noor vertellen wat ze tijdens het bezoek gaan doen.','Noor uitnodigen om naar Manchester te komen.§Noor had al geschreven dat ze komt. Ellie reageert op haar e-mail.','Noor vragen geld mee te nemen voor het eten.§Ellie schrijft juist dat Noor niet veel geld nodig heeft.','Klagen over het weer in Manchester.§Het weer is maar één tip. Het gaat vooral om de plannen.']]});
 
 TEKSTE(9,{titel:'No phones at lunch',examen:true,bron:'Eigen tekst (krantenbericht).',tekst:[
- 'Since September, students at Hilltop School in Leeds are not allowed to use their phones during the lunch break. Between 12.30 and 1.15, their phones have to stay in their bags or lockers.',
+ 'Since September, students at Hilltop School in Leeds have not been allowed to use their phones during the lunch break. Between 12.30 and 1.15, their phones have to stay in their bags or lockers.',
  'Head teacher Mr Patel explains why. "Before, the canteen was very quiet. Everybody was looking at a screen. Students did not talk to each other, and some did not even eat their lunch."',
  'At first, many students were angry. "I thought it was unfair," says Maya, 14. "My phone is my own. But now I actually like it. I play table tennis with my friends, and I have met new people."',
  'The school has also opened a games room and a small library corner for the lunch break. Every Friday there is a quiz in the canteen. The winners get a free lunch.',
@@ -7055,7 +7087,7 @@ TEKSTE(11,{titel:'The House on Mill Lane',fictie:true,examen:true,bron:'Eigen ve
  'Thomas folded the letter and put it back in his pocket. It no longer seemed necessary. He wiped his shoes carefully on the mat, as his mother had always told him to, and went inside.'],vragen:[
  ['fictie','Wat laat de eerste alinea zien over Thomas?','Hij twijfelt of hij wel terug wil gaan.','Hij heeft haast en wil snel weer weg.§Hij blijft juist een tijd in de auto zitten.','Hij is boos op de mensen in het dorp.§Er staat niets over boosheid.','Hij is verdwaald en zoekt de weg naar de kerk.§Hij parkeert juist bij de kerk.'],
  ['fictie','Waarom voelt de rest van de straat volgens alinea 2 erger door de oude molen?','De molen is onveranderd, waardoor de veranderingen eromheen meer opvallen.','De molen is helemaal kapot en wordt binnenkort door de gemeente gesloopt voor nieuwe huizen.§Er staat dat de molen er precies hetzelfde uitziet.','De molen is nu een kapperszaak geworden.§Dat gebeurde met de snoepwinkel.','Thomas was vroeger bang voor de oude molen.§Daar staat niets over in het verhaal.'],
- ['fictie','Wat zegt de zin over de brief in alinea 3 over Thomas?','Hij weet zelf niet goed wat hij met zijn terugkeer wil zeggen.','Hij wil de nieuwe bewoners vragen het huis te verkopen.§Er staat niets over kopen.','Hij heeft de brief geschreven om zijn moeder uit te nodigen voor een bezoek.§Hij twijfelt juist voor wie de brief is.','Hij schrijft brieven voor zijn werk.§De brief is persoonlijk, niet voor zijn werk.'],
+ ['fictie','Wat laat de zin over de brief (alinea 3) zien over Thomas?','Hij weet zelf niet goed wat hij met zijn terugkeer wil zeggen.','Hij wil de nieuwe bewoners vragen het huis te verkopen.§Er staat niets over kopen.','Hij heeft de brief geschreven om zijn moeder uit te nodigen voor een bezoek.§Hij twijfelt juist voor wie de brief is.','Hij schrijft brieven voor zijn werk.§De brief is persoonlijk, niet voor zijn werk.'],
  ['fictie','Hoe reageert de jonge vrouw eerst als ze Thomas ziet?','beleefd, maar wat wantrouwig','meteen hartelijk en blij§Ze kijkt eerst met polite suspicion; pas later glimlacht ze.','boos en onvriendelijk§Ze is beleefd, niet boos.','angstig, ze doet de deur snel weer dicht§Ze doet de deur juist verder open.'],
  ['fictie','Waarom stopt Thomas de brief aan het eind weer in zijn zak?','Hij voelt zich welkom en hoeft niets meer uit te leggen.','Hij is vergeten wat hij in de brief had geschreven.§Er staat dat de brief niet meer nodig lijkt.','De vrouw wil de brief niet hebben.§Thomas geeft de brief niet eens.','Hij wil de brief later thuis alsnog aan zijn moeder geven.§Daar staat niets over.'],
  ['fictie','Wat laat het detail over het afvegen van zijn schoenen zien?','Thomas voelt zich weer even het kind dat hier woonde.','Thomas vindt het huis van de nieuwe bewoners vies.§Het gaat om een herinnering aan zijn moeder.','Thomas wil een goede indruk maken voor zijn nieuwe werk.§Daar heeft het detail niets mee te maken.','De nieuwe bewoners hebben strenge regels.§Het was een regel van zijn moeder.']]});
@@ -7573,7 +7605,7 @@ PG({id:'M7.rijm',niv:7,dom:'M',sub:'nazeggen',naam:'Spelen met klanken: wat rijm
   'Welk woord rijmt op [[come]]?|some|home§[[home]] rijmt op [[phone]].|comb§[[comb]] rijmt op [[home]]: de b hoor je niet.|came§[[came]] rijmt op [[name]].'
 ]);
 PG({id:'W8.creatief',niv:8,dom:'W',sub:'betekenis',naam:'Spelen met woorden: nieuwe woorden maken',kd:['EN-VO-34B','EN-VO-35B'],opdracht:'Welk Engels woord is het?',
-  uitleg:'Engels maakt graag nieuwe woorden door twee woorden in elkaar te schuiven: [[breakfast]] + [[lunch]] = [[brunch]]. En bij samengestelde woorden staat het belangrijkste woord achteraan, net als in het Nederlands: [[a starfish]] is een soort vis.'},[
+  uitleg:'Engels maakt graag nieuwe woorden door twee woorden in elkaar te schuiven: [[breakfast]] + [[lunch]] = [[brunch]]. En bij samengestelde woorden staat het belangrijkste woord achteraan, net als in het Nederlands: [[a goldfish]] is een soort vis.'},[
   'Welk woord is een mix van [[breakfast]] en [[lunch]]?|brunch|bunch§[[bunch]] betekent bos of groepje. Het is geen mix van de twee woorden.|lunchfast§Dat woord bestaat niet. Het begin van breakfast en het eind van lunch geeft brunch.|breaklunch§Dat woord bestaat niet. Het begin van breakfast en het eind van lunch geeft brunch.',
   'Welk woord is een mix van [[smoke]] (rook) en [[fog]] (mist)?|smog|smock§[[smock]] is een soort werkschort.|smoky§[[smoky]] betekent rokerig. Daar zit geen fog in.|fog§[[fog]] is alleen de mist. Je zoekt een mix van de twee.',
   'Welk woord is een mix van [[motor]] en [[hotel]]?|motel|model§[[model]] is iemand die kleren showt, of een voorbeeld.|hostel§[[hostel]] is een goedkoop logeeradres. Daar zit geen motor in.|hotel§Je zoekt een mix van de twee woorden, niet alleen hotel.',
@@ -7582,7 +7614,7 @@ PG({id:'W8.creatief',niv:8,dom:'W',sub:'betekenis',naam:'Spelen met woorden: nie
   'Welk woord is een mix van [[emotion]] en [[icon]]?|emoticon|emotive§[[emotive]] betekent: het raakt je gevoel.|iconic§[[iconic]] betekent beroemd of heel typisch.|emicon§Dat woord bestaat niet. Je plakt emoti- en icon aan elkaar.',
   'Welk woord is een mix van [[situation]] en [[comedy]]?|sitcom|sitter§[[sitter]] is een oppas.|comic§[[comic]] is een stripboek of iets grappigs.|situate§[[situate]] betekent ergens neerzetten.',
   'Welk woord is een mix van [[camera]] en [[recorder]]?|camcorder|camper§[[camper]] is een kampeerauto.|recorder§[[recorder]] is alleen het opnameapparaat, of een blokfluit.|camrecord§Dat woord bestaat niet. Het is cam- + -corder.',
-  'Hoe noem je een vis met de vorm van een ster?|starfish|fishstar§In het Engels staat het hoofdwoord achteraan: het is een soort vis, dus starfish.|sunfish§[[sunfish]] is een andere vis: de maanvis.|goldfish§[[goldfish]] is een goudvis.',
+  'Hoe noem je een glazen bak met water waar vissen in zwemmen?|fish tank|tank fish§Het hoofdwoord staat achteraan: het is een soort bak, dus fish tank.|fishing§[[fishing]] betekent vissen, als hobby.|fish shop§[[fish shop]] is een viswinkel.',
   'Hoe noem je een lamp langs de straat?|streetlight|lightstreet§Het hoofdwoord staat achteraan: het is een soort lamp, dus streetlight.|headlight§[[headlight]] is een koplamp van een auto.|spotlight§[[spotlight]] is een schijnwerper.',
   'Hoe noem je iemand die heel veel leest?|bookworm|wormbook§Het hoofdwoord staat achteraan: het is een soort worm, dus bookworm.|bookshop§[[bookshop]] is een boekwinkel.|notebook§[[notebook]] is een schrift.',
   'Hoe noem je een pop die je van sneeuw maakt?|snowman|mansnow§Het hoofdwoord staat achteraan: het is een soort man, dus snowman.|snowball§[[snowball]] is een sneeuwbal.|snowflake§[[snowflake]] is een sneeuwvlok.',
@@ -7593,7 +7625,7 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
   'Welke kleur hebben de bekende dubbeldekkerbussen in Londen?|rood|geel§Gele bussen zijn bekend als schoolbus in Amerika. In Londen zijn ze rood.|groen§De bekende bussen in Londen zijn rood.|blauw§De bekende bussen in Londen zijn rood.',
   'In welk land ligt de stad New York?|Amerika|Engeland§In Engeland ligt wel de stad York. New York ligt in Amerika.|Canada§Canada ligt boven Amerika. New York ligt in Amerika.|Australië§Australië ligt aan de andere kant van de wereld.',
   'In welk land leven kangoeroes in het wild?|Australië|Engeland§In Engeland leven geen kangoeroes in het wild.|Amerika§In Amerika leven geen kangoeroes in het wild.|Ierland§In Ierland leven geen kangoeroes in het wild.',
-  'Welk feest vieren ze in Amerika in november met kalkoen?|Thanksgiving|Kerstmis§Kerstmis is in december.|Pasen§Pasen is in het voorjaar.|Koningsdag§Koningsdag vieren we in Nederland, op 27 april.',
+  'Welk feest vieren ze in Amerika in november met kalkoen?|Thanksgiving|Kerstmis§Kerstmis is in december.|Pasen§Pasen is in het voorjaar.|Koningsdag§Koningsdag vieren we in Nederland, eind april.',
   'Wat staat er op de vlag van Canada?|een esdoornblad|een ster§Op de vlag van Canada staat een rood blad van de esdoorn.|een leeuw§Op de vlag van Canada staat een rood blad van de esdoorn.|een kangoeroe§De kangoeroe hoort bij Australië.',
   'Op welke dag is Halloween?|31 oktober|25 december§Op 25 december is het Kerstmis.|1 januari§Op 1 januari is het Nieuwjaarsdag.|14 februari§Op 14 februari is het Valentijnsdag.',
   'Met welk geld betaal je in Amerika?|met dollars ($)|met ponden (£)§Ponden gebruiken ze in het Verenigd Koninkrijk.|met euro\'s (€)§Euro\'s gebruiken we in Nederland en Ierland.|met kronen§Kronen gebruiken ze onder meer in Denemarken.',
@@ -7658,7 +7690,7 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
       return regel(zin,`Wat wil ${n} eten?`,f[1],[[d[1],`Dat wil ${n} drinken: [[${d[0]}]].`]].concat(ander(r,eten,[f],2).map(x=>[x[1],`Dat is [[a ${x[0]}]]. Je hoorde [[a ${f[0]}]].`]))) }),{id:"K4.gesprek"});
   }
   // ---------- niveau 5 ----------
-  { const waar=[["apples","de appels"],["T-shirts","de T-shirts"],["footballs","de voetballen"],["notebooks","de schriften"],["sunglasses","de zonnebrillen"],["umbrellas","de paraplu's"]];
+  { const waar=[["lunchboxes","de broodtrommels"],["T-shirts","de T-shirts"],["footballs","de voetballen"],["notebooks","de schriften"],["sunglasses","de zonnebrillen"],["umbrellas","de paraplu's"]];
     luisterZinnen(5,"informatie","Kort bericht: omroep in de winkel",maak(26,(r,i)=>{ const w=r.pick(waar), [p,g]=r.shuffle([2,3,4,5,6,7,8,9]).slice(0,2);
       const zin=`Good morning, shoppers! Today ${w[0]} are only ${p} pounds each. You can find them in aisle ${g}.`;
       const rest=ander(r,[2,3,4,5,6,7,8,9],[p,g],2);
@@ -7786,17 +7818,17 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
       if(i%2) return regel(zin,`Waarom moet je voorzichtig zijn met het onderzoek over ${s[4]}?`,`omdat ${s[3]}`,ander(r,studie,[s],3).map(x=>[`omdat ${x[3]}`,`Dat zeggen de onderzoekers niet. Je hoorde [[the study ${s[2]}]].`]));
       return regel(zin,`Welk percentage noemt het bericht over ${s[4]}?`,`${pct} procent`,[[`${pct+10} procent`,`Je hoorde [[${pct} percent]], niet ${pct+10}.`],[`${100-pct} procent`,`Je hoorde [[${pct} percent]], niet ${100-pct}.`],[`${pct-20} procent`,`Je hoorde [[${pct} percent]].`]]) }),{id:"K12.bericht"});
     const debat=[
-      ["Surely everyone should learn to code","iedereen zou moeten leren programmeren","coding teaches you to think logically","programmeren leert je logisch denken","not everyone needs it for their future job","niet iedereen het nodig heeft voor later"],
-      ["Surely schools should ban fast food","scholen zouden fastfood moeten verbieden","healthy food helps students concentrate","gezond eten helpt bij concentreren","banning things rarely changes habits","verbieden gewoonten zelden verandert"],
-      ["Surely tests are the best way to measure learning","toetsen zijn de beste manier om leren te meten","tests show quickly what you know","toetsen laten snel zien wat je weet","they don't show what you can do in practice","ze niet laten zien wat je in de praktijk kunt"],
-      ["Surely social media make teenagers lonely","sociale media maken jongeren eenzaam","some people compare themselves too much","sommigen zich te veel vergelijken","many teenagers use them to stay in touch with friends","veel jongeren er contact mee houden met vrienden"],
-      ["Surely tourism is good for a city","toerisme is goed voor een stad","it brings in money and jobs","het geld en banen oplevert","too many tourists push up house prices","te veel toeristen huizen duurder maken"],
-      ["Surely cars should be banned from city centres","auto's zouden uit binnensteden moeten","the air would be cleaner","de lucht schoner zou worden","shops may lose customers","winkels klanten kunnen verliezen"],
-      ["Surely e-books will replace printed books","e-books zullen papieren boeken vervangen","e-books are cheap and easy to carry","e-books goedkoop zijn en makkelijk mee te nemen","many readers still prefer paper","veel lezers nog steeds papier verkiezen"]];
-    luisterZinnen(12,"verhaal","Kort gesprek: deels eens, deels oneens",maak(28,(r,i)=>{ const [a,b]=r.shuffle(NAAM).slice(0,2), d=r.pick(debat), o=ander(r,debat,[d],2);
+      ["Surely everyone should learn to code","iedereen zou moeten leren programmeren","coding teaches you to think logically","je van programmeren logisch leert denken","not everyone needs it for their future job","niet iedereen het nodig heeft voor later","programmeren saai is voor de meeste leerlingen","computers het programmeren straks zelf doen"],
+      ["Surely schools should ban fast food","scholen zouden fastfood moeten verbieden","healthy food helps students concentrate","gezond eten helpt bij concentreren","banning things rarely changes habits","verbieden gewoonten zelden verandert","fastfood te duur is voor leerlingen","leerlingen dan buiten school gaan eten"],
+      ["Surely tests are the best way to measure learning","toetsen zijn de beste manier om leren te meten","tests show quickly what you know","toetsen snel laten zien wat je weet","they don't show what you can do in practice","ze niet laten zien wat je in de praktijk kunt","toetsen veel stress geven","leraren te veel tijd kwijt zijn aan nakijken"],
+      ["Surely social media make teenagers lonely","sociale media maken jongeren eenzaam","some people compare themselves too much","sommigen zich te veel vergelijken","many teenagers use them to stay in touch with friends","veel jongeren zo contact houden met vrienden","jongeren te veel tijd online doorbrengen","sociale media slecht zijn voor je slaap"],
+      ["Surely tourism is good for a city","toerisme is goed voor een stad","it brings in money and jobs","het geld en banen oplevert","too many tourists push up house prices","te veel toeristen huizen duurder maken","toeristen veel afval achterlaten","de stad er te druk door wordt"],
+      ["Surely cars should be banned from city centres","auto's zouden uit binnensteden moeten","the air would be cleaner","de lucht schoner zou worden","shops may lose customers","winkels klanten kunnen verliezen","fietsers dan veiliger zijn","bewoners hun auto nergens kwijt kunnen"],
+      ["Surely e-books will replace printed books","e-books zullen papieren boeken vervangen","e-books are cheap and easy to carry","e-books goedkoop zijn en makkelijk mee te nemen","many readers still prefer paper","veel lezers nog steeds papier verkiezen","e-books slecht zijn voor je ogen","boekwinkels dan verdwijnen"]];
+    luisterZinnen(12,"verhaal","Kort gesprek: deels eens, deels oneens",maak(28,(r,i)=>{ const [a,b]=r.shuffle(NAAM).slice(0,2), d=r.pick(debat);   // herkeuring 17-12: foute keuzes uit hetzelfde gesprek (d[6], d[7]: niet gezegd)
       const zin=`${a}: ${d[0]}? ${b}: Up to a point. It's true that ${d[2]}, but ${d[4]}.`;
-      if(i%2) return regel(zin,`Wat geeft ${b} toe?`,`dat ${d[3]}`,[[`dat ${d[5]}`,`Dat is juist het bezwaar van ${b}: het komt na [[but]].`]].concat(o.map(x=>[`dat ${x[3]}`,`Over dit onderwerp ging het niet. ${b} geeft toe: [[It's true that ${d[2]}]].`])));
-      return regel(zin,`Wat is het bezwaar van ${b}?`,`dat ${d[5]}`,[[`dat ${d[3]}`,`Dat geeft ${b} juist toe ([[It's true that…]]). Het bezwaar komt na [[but]].`]].concat(o.map(x=>[`dat ${x[5]}`,`Over dit onderwerp ging het niet. ${b} zegt: [[but ${d[4]}]].`]))) }),{id:"K12.gesprek"});
+      if(i%2) return regel(zin,`Wat geeft ${b} toe?`,`dat ${d[3]}`,[[`dat ${d[5]}`,`Dat is juist het bezwaar van ${b}: het komt na [[but]].`]].concat([d[6],d[7]].map(x=>[`dat ${x}`,`Dat zegt ${b} niet. ${b} geeft toe: [[It's true that ${d[2]}]].`])));
+      return regel(zin,`Wat is het bezwaar van ${b}?`,`dat ${d[5]}`,[[`dat ${d[3]}`,`Dat geeft ${b} juist toe ([[It's true that…]]). Het bezwaar komt na [[but]].`]].concat([d[6],d[7]].map(x=>[`dat ${x}`,`Dat zegt ${b} niet. ${b} zegt: [[but ${d[4]}]].`]))) }),{id:"K12.gesprek"});
   }
 })();
 
@@ -7852,7 +7884,7 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
     zegEN({id:"M7.weg",niv:7,dom:"M",sub:"situaties",naam:"Spreektaak: de weg wijzen met herkenningspunten",opdracht:"Wat zeg je?"},maak(18,(r,i)=>{ const p=r.pick(plek), o=r.pick(rang), k=r.pick(kant), ps=pos[i%3], b=r.pick(bij);
       return regel(`Een toerist zoekt ${p[1]}. Jij weet: de ${o[1]} straat ${k[1]}, ${ps[1]} ${b[1]}.`,`Take the ${o[0]} street on the ${k[0]}. It's ${ps[0]} the ${b[0]}.`,[[`Take the ${o[0]} street on the ${k[2]}. It's ${ps[0]} the ${b[0]}.`,`[[${k[2]}]] is de andere kant op. ${groot(k[1])} is [[${k[0]}]].`],[`Take the ${o[0]} street on the ${k[0]}. It's ${ps[2]} the ${b[0]}.`,`[[${ps[2]}]] betekent ${ps[3]}. Jij wilt zeggen: ${ps[1]}, [[${ps[0]}]].`],[`Take the ${o[2]} street on the ${k[0]}. It's ${ps[0]} the ${b[0]}.`,`De ${o[1]} straat is [[the ${o[0]} street]].`]]) }).concat(["uitleg:Bij de weg wijzen helpen herkenningspunten: [[next to]] (naast), [[opposite]] (tegenover), [[behind]] (achter)."]));
     const stel=[
-      ["Homework is useless.","Huiswerk heeft geen zin.",false,"it helps me remember things","het helpt me dingen te onthouden"],
+      ["Homework is useless.","Huiswerk heeft geen zin.",false,"it helps me remember things","het me helpt dingen te onthouden"],
       ["Summer is the best season.","De zomer is het beste seizoen.",true,"you can be outside all day","je de hele dag buiten kunt zijn"],
       ["Video games are bad for you.","Gamen is slecht voor je.",false,"some games teach you a lot","je van sommige games veel leert"],
       ["Dogs are better pets than cats.","Honden zijn betere huisdieren dan katten.",true,"you can play outside with a dog","je met een hond buiten kunt spelen"],
@@ -7862,14 +7894,14 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
       ["Learning English is useful.","Engels leren is nuttig.",true,"you need it when you travel","je het nodig hebt als je reist"],
       ["Phones should be banned at school.","Telefoons moeten op school verboden worden.",true,"they distract you in class","ze je afleiden in de les"],
       ["Breakfast isn't important.","Ontbijt is niet belangrijk.",false,"it gives you energy for the day","het je energie geeft voor de dag"],
-      ["Winter is boring.","De winter is saai.",false,"you can go ice skating","je kunt schaatsen"],
+      ["Winter is boring.","De winter is saai.",false,"you can go ice skating","je dan kunt schaatsen"],
       ["Cycling to school is a good idea.","Naar school fietsen is een goed idee.",true,"it's healthy and cheap","het gezond en goedkoop is"]];
     zegEN({id:"M7.mening",niv:7,dom:"M",sub:"reageren",naam:"Spreektaak: het eens of oneens zijn",opdracht:"Wat zeg je?"},stel.map((s,i)=>{ const o=stel[(i+5)%stel.length];
       const goed=s[2]?`I agree, because ${s[3]}.`:`I don't agree, because ${s[3]}.`;
-      return regel(`Je vriend zegt: [[${s[0]}]] Je bent het er ${s[2]?"mee eens":"niet mee eens"}, want ${s[4]}.`,goed,[[s[2]?`I don't agree, because ${s[3]}.`:`I agree, because ${s[3]}.`,s[2]?"Met [[I don't agree]] zeg je dat je het er niet mee eens bent.":"Met [[I agree]] zeg je dat je het er wél mee eens bent."],[s[2]?`I am agree, because ${s[3]}.`:`I am not agree, because ${s[3]}.`,s[2]?"[[I am agree]] bestaat niet in het Engels. Zeg [[I agree]].":"[[I am not agree]] bestaat niet in het Engels. Zeg [[I don't agree]]."],[s[2]?`I agree, because ${o[3]}.`:`I don't agree, because ${o[3]}.`,"Die reden past niet bij wat jij wilt zeggen."]]) }).concat(["uitleg:Eens zijn: [[I agree]]. Oneens zijn: [[I don't agree]]. Geef er een reden bij met [[because]]. Let op: [[I am agree]] bestaat niet."]));
+      return regel(`Je vriend zegt: [[${s[0]}]] Je bent het ${s[2]?"ermee eens":"er niet mee eens"}, omdat ${s[4]}.`,goed,[[s[2]?`I don't agree, because ${s[3]}.`:`I agree, because ${s[3]}.`,s[2]?"Met [[I don't agree]] zeg je dat je het er niet mee eens bent.":"Met [[I agree]] zeg je dat je het er wél mee eens bent."],[s[2]?`I am agree, because ${s[3]}.`:`I am not agree, because ${s[3]}.`,s[2]?"[[I am agree]] bestaat niet in het Engels. Zeg [[I agree]].":"[[I am not agree]] bestaat niet in het Engels. Zeg [[I don't agree]]."],[s[2]?`I agree, because ${o[3]}.`:`I don't agree, because ${o[3]}.`,"Die reden past niet bij wat jij wilt zeggen."]]) }).concat(["uitleg:Eens zijn: [[I agree]]. Oneens zijn: [[I don't agree]]. Geef er een reden bij met [[because]]. Let op: [[I am agree]] bestaat niet."]));
   }
   // ---------- niveau 8 ----------
-  { const gerecht=[["a cheese sandwich","een broodje kaas"],["tomato soup","tomatensoep"],["a chicken salad","een salade met kip"],["chips","patat"],["a veggie burger","een vegaburger"],["pancakes","pannenkoeken"]];
+  { const gerecht=[["a cheese sandwich","een broodje kaas"],["tomato soup","tomatensoep"],["a chicken salad","een salade met kip"],["fish and chips","vis met patat"],["a veggie burger","een vegaburger"],["a pancake","een pannenkoek"]];
     zegEN({id:"M8.klagen",niv:8,dom:"M",sub:"situaties",naam:"Spreektaak: beleefd zeggen dat er iets mis is",opdracht:"Wat zeg je?"},maak(16,(r,i)=>{ const [x,y]=r.shuffle(gerecht).slice(0,2);
       return regel(`Je hebt in een restaurant ${x[1]} besteld, maar je krijgt ${y[1]}. Wat zeg je?`,`Excuse me, I ordered ${x[0]}, but this is ${y[0]}.`,[[`Excuse me, I order ${x[0]}, but this is ${y[0]}.`,"Je hebt het al besteld: dat is verleden tijd, [[ordered]]."],[`Excuse me, I ordered ${y[0]}, but this is ${x[0]}.`,"Nu zeg je het omgekeerd."],[`This is wrong! Bring me ${x[0]} now!`,"Dat is onbeleefd. Begin met [[Excuse me]] en zeg rustig wat er mis is."]]) }).concat(["uitleg:Beleefd klagen: begin met [[Excuse me]] en zeg wat er mis is: [[I ordered…, but this is…]]"]));
     const plan=[["go swimming","gaan zwemmen"],["watch a film","een film kijken"],["play football","voetballen"],["go to the beach","naar het strand gaan"],["bake a cake","een taart bakken"],["visit the museum","naar het museum gaan"]];
@@ -7901,7 +7933,7 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
   // ---------- niveau 10 ----------
   { const ding=["kettle","phone charger","lamp","watch","speaker","toaster","backpack","alarm clock","keyboard","hairdryer","calculator","torch","printer","blender","umbrella"];
     const nl=["deze waterkoker","deze telefoonoplader","deze lamp","dit horloge","deze speaker","deze broodrooster","deze rugzak","deze wekker","dit toetsenbord","deze föhn","deze rekenmachine","deze zaklamp","deze printer","deze blender","deze paraplu"];
-    zegEN({id:"M10.klagen",niv:10,dom:"M",sub:"situaties",naam:"Spreektaak: je geld terugvragen",opdracht:"Wat zeg je?"},ding.map((d,i)=>regel(`Je kocht vorige week ${nl[i]}. Het is kapot en je wilt je geld terug.`,`I bought this ${d} last week, but it's broken. Could I have a refund, please?`,[[`I have bought this ${d} last week, but it's broken. Could I have a refund, please?`,"Met [[last week]] gebruik je de verleden tijd: [[I bought]]."],[`I bought this ${d} last week, but it's broken. Could I have a receipt, please?`,"[[A receipt]] is een kassabon. Je geld terug is [[a refund]]."],[`I bought this ${d} last week, but it's broken. Give me my money back now.`,"Dat klinkt onbeleefd. Vraag het: [[Could I have a refund, please?]]"]])).concat(["uitleg:Je geld terugvragen: zeg wat er mis is en vraag beleefd: [[Could I have a refund, please?]] Bij [[last week]] hoort de verleden tijd."]));
+    zegEN({id:"M10.klagen",niv:10,dom:"M",sub:"situaties",naam:"Spreektaak: je geld terugvragen",opdracht:"Wat zeg je?"},ding.map((d,i)=>regel(`Je kocht vorige week ${nl[i]}. ${nl[i].startsWith("dit ")?"Het":"Hij"} is kapot en je wilt je geld terug.`,`I bought this ${d} last week, but it's broken. Could I have a refund, please?`,[[`I have bought this ${d} last week, but it's broken. Could I have a refund, please?`,"Met [[last week]] gebruik je de verleden tijd: [[I bought]]."],[`I bought this ${d} last week, but it's broken. Could I have a receipt, please?`,"[[A receipt]] is een kassabon. Je geld terug is [[a refund]]."],[`I bought this ${d} last week, but it's broken. Give me my money back now.`,"Dat klinkt onbeleefd. Vraag het: [[Could I have a refund, please?]]"]])).concat(["uitleg:Je geld terugvragen: zeg wat er mis is en vraag beleefd: [[Could I have a refund, please?]] Bij [[last week]] hoort de verleden tijd."]));
     const paar=[
       ["phones are useful in class","telefoons nuttig zijn in de les","they distract most students","ze de meeste leerlingen afleiden","telefoons in de les"],
       ["tourism brings money","toerisme geld oplevert","too many tourists spoil a city","te veel toeristen een stad bederven","toerisme"],
@@ -9348,7 +9380,7 @@ TEKSTE(6,{titel:"The first bicycle",tekst:[
  ["afleiden","Wat was het probleem van fietsen met een heel groot voorwiel?","Je viel er vaak af.","Ze waren heel langzaam.§Er staat: These bikes were fast.","Ze hadden geen trappers.§De trappers zaten juist aan het voorwiel.","Ze waren te klein.§Het voorwiel was juist heel groot."],
  ["hoofdzaak","Wat is een goede titel voor alinea 3 en 4 samen?","Hoe de fiets steeds beter werd","Waarom fietsen gevaarlijk is§Alleen de fietsen met een groot voorwiel waren gevaarlijk.","Het leven van Karl Drais§Karl Drais komt alleen in alinea 1 voor.","Fietsen in Duitsland§Er staat niets over waar mensen fietsten."],
  ["verbanden","[[To go faster, they made the front wheel bigger]]. Wat was het doel van een groter voorwiel?","sneller gaan","veiliger fietsen§Het werd juist minder veilig: riders often fell off.","makkelijker opstappen§Daar staat niets over.","een ketting gebruiken§De ketting kwam pas later, bij de safety bicycle."],
- ["verbanden","Welke fiets kwam als laatste?","de safety bicycle","de running machine§Dat was juist de eerste, in 1817.","de fiets met trappers aan het voorwiel§Die kwam vóór de safety bicycle.","de fiets met een groot voorwiel§Die kwam vóór de safety bicycle, in de jaren 1880."],
+ ["verbanden","Welke fiets kwam als laatste?","de safety bicycle","de running machine§Dat was juist de eerste, in 1817.","de fiets met trappers aan het voorwiel§Die kwam vóór de safety bicycle.","de fiets met een groot voorwiel§Die kwam eerder. De safety bicycle kwam pas in de jaren 1880."],
  ["kritisch","Waarom vergelijkt de schrijver de eerste fiets met [[a balance bike]]?","Zo kan de lezer zich makkelijk voorstellen hoe hij werkte.","Om te laten zien dat de fiets voor kinderen was.§De fiets was voor volwassenen. De vergelijking maakt het duidelijk.","Om reclame te maken voor loopfietsjes.§De tekst verkoopt niets.","Om te zeggen dat Karl Drais een kind was.§Karl Drais was een man."],
  ["kritisch","Welke zin is een feit?","In 1817 Karl Drais built a new machine.","It was a strange new machine.§Strange is een mening: iets vreemd vinden.","The safety bicycle is the best bike ever.§Dat staat er niet, en het is een mening.","Cycling is more fun than walking.§Dat staat er niet, en het is een mening."]]});
 TEKSTE(6,{titel:"Ask Amy: help, my best friend has a new friend!",tekst:[
@@ -9467,9 +9499,9 @@ TEKSTE(8,{titel:"Fast fashion: think before you buy",tekst:[
  ["kritisch","Waarom stelt de schrijver aan het eind vragen aan de lezer?","om de lezer zelf te laten nadenken voordat hij iets koopt","omdat de schrijver het antwoord niet weet§De vragen zijn bedoeld voor de lezer.","om een quiz te houden§Het zijn geen quizvragen met punten.","om de lezer uit te nodigen in een winkel§De schrijver zegt juist: laat het in de winkel liggen."],
  ["kritisch","Wat voor tekst is dit?","een betoog: de schrijver wil de lezer overtuigen","een verhaal over een winkel§Er is geen hoofdpersoon en geen verhaal.","een advertentie voor goedkope kleren§De schrijver waarschuwt juist voor goedkope kleren.","een handleiding om een spijkerbroek te maken§Er staan geen stappen in."]]});
 TEKSTE(8,{titel:"New: sports afternoon on Wednesdays",tekst:[
- "Dear pupils and parents, from 1 February we are making a change to the timetable for Years 7 and 8. Every Wednesday afternoon will become a sports afternoon.",
+ "Dear pupils and parents, from 1 February the timetable for Years 7 and 8 will change: every Wednesday afternoon will become a sports afternoon.",
  "Pupils can choose between football, dance, climbing, table tennis and yoga. They will stay with the same sport for six weeks, and then choose again. Sign-up forms will be available from the PE office next week.",
- "Lessons will finish at 12.30 on Wednesdays, and the sports afternoon will run from 13.30 to 15.30. Please note that climbing takes place at the climbing centre on Mill Road. Pupils will walk there together with a teacher.",
+ "Lessons will finish at 12.30 on Wednesdays, and the sports afternoon will run from 13.30 to 15.30. Please note that climbing takes place at the climbing centre on Mill Road, so pupils will walk there together with a teacher.",
  "We hope this will help everyone to stay active and try something new. If you have any questions, please contact Mr Hughes, head of PE."],vragen:[
  ["letterlijk","Hoe lang doet een leerling dezelfde sport?","zes weken","één week§Er staat: for six weeks.","het hele schooljaar§Na zes weken kies je opnieuw.","twee uur§Twee uur duurt de sportmiddag zelf."],
  ["afleiden","Wat moet een leerling uit Year 9 op woensdagmiddag?","gewoon naar zijn lessen, want de sportmiddag is voor Year 7 en 8","naar de klimhal§De sportmiddag is alleen voor Year 7 en 8.","zelf een sport kiezen§De sportmiddag is alleen voor Year 7 en 8.","naar Mr Hughes§Daar staat niets over."],
@@ -9580,7 +9612,7 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
 // Brits Engels is de standaard, maar een Amerikaans woord of Amerikaanse spelling rekenen we niet fout.
 // Niet bij de spellingsdictees: daar oefen je juist de Britse spelling van het woord dat je hoort.
 (function(){
-  const ANDERS={ maths:['math'], headteacher:['head teacher','headmaster','headmistress','head','principal'], sofa:['couch','settee'], bike:['bicycle'], football:['soccer'],
+  const ANDERS={ propose:['suggest'], convince:['persuade'], maths:['math'], headteacher:['head teacher','headmaster','headmistress','head','principal'], sofa:['couch','settee'], bike:['bicycle'], football:['soccer'],
     shop:['store'], 'police officer':['policeman','policewoman'], 'shop assistant':['sales assistant','salesperson'], firefighter:['fireman','firewoman'],
     vet:['veterinarian'], 'watch TV':['watch television'], underground:['tube','subway'], plane:['aeroplane','airplane'], motorbike:['motorcycle'],
     lorry:['truck'], holiday:['vacation'], luggage:['baggage'], rubbish:['garbage','trash'], flat:['apartment'], autumn:['fall'], attic:['loft'],
@@ -9588,7 +9620,9 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
     trainers:['sneakers'], pavement:['sidewalk'], crossroads:['crossing','junction','intersection'], 'town hall':['city hall'], harbour:['port'],
     'pocket money':['allowance'], wallet:['purse'], queue:['line'], present:['gift'], biscuit:['cookie'], 'skipping rope':['jump rope'],
     sandpit:['sandbox'], 'teddy bear':['teddy'], 'go shopping':['shop'], cook:['chef'], 'stomach ache':['stomachache','tummy ache'],
-    ill:['sick'], test:['exam'], mark:['grade'], pupil:['student'], canteen:['cafeteria'], 'bus stop':['bus station'] };
+    ill:['sick'], test:['exam'], mark:['grade'], pupil:['student'], canteen:['cafeteria'], 'bus stop':['bus station'],
+    // checkronde 17-12: ook deze vertalingen zijn goed
+    worried:['anxious'], noisy:['loud'], fever:['temperature','a fever','a temperature'], persuade:['convince'], suggest:['propose'], coach:['trainer'], harbour:['port'], 'tidy up':['tidy'], present:['gift'] };
   // per woord, voorzichtig: alleen bekende Britse uitgangen (colour, organise, centre, catalogue, travelled, defence…)
   const GEEN_OUR=/^(four|your|hour|tour|pour|flour|sour|detour|devour|contour|our)$/;
   const GEEN_ISE=/(practise|advise|exercise|surprise|promise|rise|wise|noise|raise|praise|despise|compromise|advertise|televise|supervise|revise|improvise|enterprise|expertise|premise|disguise|devise|cruise|paradise|concise|precise|treatise|chemise|demise|reprise|incise|excise)$/;
@@ -9634,7 +9668,7 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
   const kaal=s=>enKaal(String(s==null?'':s)).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
   const zonderHaken=s=>String(s).replace(/\[\[|\]\]/g,'');
   // linksVan(q) → [tekst om te meten, html om te tonen]; rEN: rechterkant is Engels
-  function maakKoppel(ld,vraag,linksVan,max,rEN){
+  function maakKoppel(ld,vraag,linksVan,max,rEN,apart){
     if(!ld||ld.koppel||!ld.pool) return false;
     const paren=[], l=new Set(), r=new Set();
     for(const q of ld.pool){ const [links,html]=linksVan(q)||[]; const g=kaal(q.goed);
@@ -9642,7 +9676,9 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
       const lk=links.toLowerCase(), rk=g.toLowerCase(); if(l.has(lk)||r.has(rk)) continue; l.add(lk); r.add(rk);
       paren.push([html, (rEN===true||/^@/.test(String(q.goed)))?E(esc(g)):esc(g)]) }
     if(paren.length<5) return false;
-    ld.koppel=(v,rng)=>({vraag,paren:rng.shuffle(paren).slice(0,4)}); ld.koppelParen=paren; return true;
+    // apart: situaties die op elkaar lijken (twee keer 'verband') komen nooit samen in één koppelset
+    ld.koppel=(v,rng)=>{ let al=false; const set=rng.shuffle(paren).filter(p=>{ if(!apart||!apart.test(p[0])) return true; if(al) return false; al=true; return true });
+      return {vraag,paren:set.slice(0,4)} }; ld.koppelParen=paren; return true;
   }
   let kp=0, ty=0;
   // 1a) spreken: welke reactie past bij welke situatie?
@@ -9654,7 +9690,7 @@ LDS.forEach(l=>{ if(typeof l.uitleg==='string'&&/\[\[|^@/.test(l.uitleg)) l.uitl
   // 1b) register: informeel ↔ formeel
   if(maakKoppel(LD['W12.register'],'Koppel elke informele zin aan de formele versie.',q=>{ const m=String(q.vraag).match(/\[\[([^\]]+)\]\]/); return m?[m[1],E(esc(m[1]))]:null },[60,80],true)) kp++;
   // 1c) hedging: wat wil je zeggen ↔ de academische formulering
-  if(maakKoppel(LD['G12.hedging'],'Koppel elke bedoeling aan de academische formulering.',q=>[kaal(q.vraag),esc(kaal(q.vraag))],[90,90],true)) kp++;
+  if(maakKoppel(LD['G12.hedging'],'Koppel elke bedoeling aan de academische formulering.',q=>[kaal(q.vraag),esc(kaal(q.vraag))],[90,90],true,/verband/i)) kp++;
   // 1d) literatuur: beschrijving ↔ begrip, schrijver of stroming
   for(const id of ['L11.begrippen','L12.begrippen']) if(maakKoppel(LD[id],'Koppel elke beschrijving aan het goede antwoord.',q=>[kaal(q.vraag),enM(String(q.vraag))],[130,45],false)) kp++;
   // 2) nuance: zelf het woord typen, met de keuzes erbij (typGat-routine uit y9-vormen)
@@ -9700,11 +9736,15 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
     const gat=v=>E(esc(v.zin.replace(new RegExp('\\b'+v.w+'\\b'),'___')));
     L({id:`K${n}.gatdictee`,niv:n,dom:'K',sub:'woorden',naam:'Woorden opvangen: luister en vul in',ctx:n>=7,
       uitleg:'Luister naar de hele zin, ook als je het woord al denkt te weten. Let op klanken die samensmelten ([[going to]] klinkt als [[gonna]]). Schrijf het woord zoals je het hoort. Controleer daarna de spelling: past het in de zin?',
-      gen:r=>{ const it=r.pick(items); const f=r.shuffle(woorden.filter(x=>x!==it.w&&Math.abs(x.length-it.w.length)<=3&&!new RegExp('\\b'+x+'\\b','i').test(it.zin))).slice(0,3); return {zin:it.zin,w:it.w,f} },
+      // checkronde 17-12: eerst foute keuzes die erop lijken (zelfde beginletter, zelfde uitgang -ed/-ing/-s), dan pas de rest
+      gen:r=>{ const it=r.pick(items); const w=it.w.toLowerCase(), lijk=x=>{ x=x.toLowerCase(); return (x[0]===w[0]?2:0)+(x.slice(-2)===w.slice(-2)?2:0)+(x.slice(-1)===w.slice(-1)?1:0) };
+        const f=r.shuffle(woorden.filter(x=>x!==it.w&&Math.abs(x.length-it.w.length)<=3&&!new RegExp('\\b'+x+'\\b','i').test(it.zin))).sort((a,b)=>lijk(b)-lijk(a)).slice(0,3); return {zin:it.zin,w:it.w,f} },
       dictee:v=>v.zin,
       vraag:v=>`🎧 Luister naar de zin. Welk woord hoort op de open plek?<br>${gat(v)}`,
       opties:v=>[[E(esc(v.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren'])),
-      antw:v=>v.w, alt:v=>{ const g=GETAL_GAT_EN.indexOf(v.w.toLowerCase()); return g>0?[String(g)]:(GETAL_TIENTAL_EN[v.w.toLowerCase()]?[String(GETAL_TIENTAL_EN[v.w.toLowerCase()])]:[]) },   // 'fifteen' of '15' is allebei goed gehoord fouten:v=>v.f.map(x=>[x,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren']),
+      // 'fifteen' of '15' is allebei goed gehoord
+      antw:v=>v.w, alt:v=>{ const g=GETAL_GAT_EN.indexOf(v.w.toLowerCase()); return g>0?[String(g)]:(GETAL_TIENTAL_EN[v.w.toLowerCase()]?[String(GETAL_TIENTAL_EN[v.w.toLowerCase()])]:[]) },
+      fouten:v=>v.f.map(x=>[x,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren']),
       goedUitleg:v=>`Je hoorde: ${E(esc(v.zin))}`, gatPool:items});
   }
 
@@ -10025,6 +10065,9 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
     K:'Je hoort twee Engelse zinnen. Tik aan wat je hoort.',M:'Je hoort twee Engelse zinnen. Tik aan wat ze betekenen.'};
   const knop='<br><button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 Luister nog een keer</button>';
   let n=0;
+  // herkeuring 17-12: berichten en gesprekken (K3/K4) noemen meer dingen in één zin (tijd, spullen, plek). Een foute keuze mag
+  // daarom niet uit een zin komen die een opvallend woord deelt met wat je hoort (six, swimsuit, grapes): dat zou je ook horen.
+  const GETALW=/^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
   for(const ld of LDS){
     if((ld.niv>2&&!(ld.niv<=4&&ld.dom==='K'))||ld.tik||ld.koppel||ld.volg||/verhaal$/.test(ld.id)||!vormen(ld).every(x=>x==='mc')) continue;
     // paren (zin die je hoort, plaatje met betekenis) uit de gewone meerkeuzevragen
@@ -10034,11 +10077,28 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
       let zin=kaal(it.dictee); if(!eind(zin)&&it.v&&it.v.e&&it.v.e.zin&&it.v.e.w) zin=kaal(String(it.v.e.zin).replace('~',it.v.e.w));
       const lab=kaal(g.t); if(!eind(zin)||!lab||zinnen.has(zin)||labels.has(lab.toLowerCase())) continue;
       zin=zin.charAt(0).toUpperCase()+zin.slice(1);
-      zinnen.add(zin); labels.add(lab.toLowerCase()); paren.push({zin,lab,w:it.v&&it.v.e&&it.v.e.w||''}) }
+      zinnen.add(zin); labels.add(lab.toLowerCase()); // het stukje dat het antwoord geeft, staat in de uitleg bij een foute keuze ("Je hoorde [[the park]]", "Tom zegt: [[I like pears.]]")
+      const fb=(it.opties||[]).filter(o=>!o.goed).map(o=>kaal(o.fb||'')).map(f=>(f.match(/(?:Je hoorde|zegt:|vraagt:)\s*(.+)$/)||[])[1]).find(Boolean)||'';
+      paren.push({zin,lab,w:it.v&&it.v.e&&it.v.e.w||'',fb}) }
     if(paren.length<6) continue;
-    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const alle=r.shuffle(paren), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
+    const wrd=z=>new Set(z.toLowerCase().match(/[a-z0-9']+/g)||[]), tel={};
+    paren.forEach(p=>wrd(p.zin).forEach(x=>tel[x]=(tel[x]||0)+1));
+    const NAMEN=/^(tom|emma|sam|lily|max|mia|jack|zoe|monday|tuesday|wednesday|thursday|friday|hello|class|waiter|please)$/;   // namen en vaste woorden zijn geen antwoord
+    // het feit achter een keuze: een getal ('om 6 uur' → six, 6), anders de opvallende woorden uit de zin zonder getallen
+    const GET=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+    const feit=p=>{ const d=(p.lab.match(/\d+/)||[])[0]; return d!=null?[d,GET[+d]].filter(Boolean):[...wrd(p.fb||p.zin)].filter(x=>opvallend(x)&&!GETALW.test(x)) };
+    const opvallend=x=>!NAMEN.test(x)&&(GETALW.test(x)||(x.length>=3&&tel[x]<=paren.length*0.4));
+    const naam=p=>(p.zin.match(/\b(Tom|Emma|Sam|Lily|Max|Mia|Jack|Zoe)\b/)||[])[1]||'';
+    const soort=/bericht$/.test(ld.id)?'berichten':/gesprek$/.test(ld.id)?'gesprekjes':'';
+    const opdracht=ld.dom==='K'&&soort?'Je hoort twee korte '+soort+'. Tik aan wat je hoort.':(VRAAG[ld.dom]||VRAAG.K);
+    const uitleg=soort?'Luister nog een keer goed. Je hoort twee '+soort+'. Bij elk '+(soort==='berichten'?'bericht':'gesprekje')+' hoort één keuze.':'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.';
+    ld.tik=v=>{ const r=RNG(hash(JSON.stringify(v))); const gemengd=r.shuffle(paren), eerste=gemengd[0];
+      // herkeuring 17-12: de twee berichten of gesprekjes komen van twee verschillende kinderen
+      const tweede=gemengd.slice(1).find(p=>!naam(eerste)||naam(p)!==naam(eerste))||gemengd[1];
+      const alle=[eerste,tweede].concat(gemengd.slice(1).filter(p=>p!==tweede)), twee=alle.slice(0,2), audio=twee[0].zin+' '+twee[1].zin;
       // een ander plaatje mag niet ook in de zinnen voorkomen (bijvoorbeeld kaas in "bread with cheese")
-      const komtVoor=p=>p.w&&new RegExp('\\b'+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(audio);
+      const aw=wrd(audio);
+      const komtVoor=p=>(p.w&&new RegExp('\\b'+p.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(audio))||(ld.dom==='K'&&feit(p).some(x=>aw.has(x)));
       // en geen ander plaatje met hetzelfde plaatje-teken (been en benen, oog en ogen)
       const teken=p=>{ const m=p.lab.match(/^(\p{Extended_Pictographic}[\uFE0F\u200D\p{Extended_Pictographic}]*)/u); return m?m[1]:'' };
       const ENKEL={ogen:'oog',oren:'oor',benen:'been',handen:'hand',voeten:'voet',vingers:'vinger',tanden:'tand'};
@@ -10046,8 +10106,11 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
       const zelfdeTeken=p=>(teken(p)&&twee.some(t=>teken(t)===teken(p)))||twee.some(t=>woord(t)===woord(p));
       const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
       const volg=r.shuffle(k.map((x,i)=>i));
-      return {vraag:'<span class="eigenhint"></span>🎧 '+(VRAAG[ld.dom]||VRAAG.K)+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
-        audio,uitleg:'Luister nog een keer goed. Je hoort twee zinnen. Dus horen er twee plaatjes bij.',tag:''} };
+      return {vraag:'<span class="eigenhint"></span>🎧 '+opdracht+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
+        audio,uitleg,tag:''} };
+    // herkeuring 17-12: blijven er te weinig foute keuzes over (alles uit de zinnen hoor je ook), dan geen tik-vorm
+    let teWeinig=false; for(let i=1;i<=60&&!teWeinig;i++){ const x=ld.tik({proef:i}); if(x.woorden.length<5) teWeinig=true }
+    if(teWeinig){ delete ld.tik; continue }
     ld.luisterTik=true; n++;
   }
   // de twee zinnen worden voorgelezen (dictee), niet de plaatjes
@@ -10079,7 +10142,7 @@ const BEWIJS_EN={
   'e7.10':{0:2,1:3}, 'e7.11':{0:6,1:7}, 'e7.12':{0:6,1:4,2:7}, 'e8.9':{0:8,1:2,2:4}, 'e8.10':{2:14},
   'e8.11':{0:2,2:5}, 'e8.12':{0:7,1:2,2:8}
 };
-const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|\s)\d+\.\s+(?=[A-Z])/g,'$1').split(/(?<=[.!?]["”]?)\s+(?=[A-Z"“])/).map(x=>x.trim()).filter(Boolean);
+const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|[.!?:]\s+)\d+\.\s+(?=[A-Z])/g,'$1').split(/(?<=[.!?]["”]?)\s+(?=[A-Z"“])/).map(x=>x.trim()).filter(Boolean);
 (function(){
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const opzoek={};   // tid|vraag → zinnummer
@@ -10143,11 +10206,15 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     L:['Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.','Ken je een woord niet? Kijk of de zin eromheen helpt.',`Let op signaalwoorden zoals ${E('however')}, ${E('because')} en ${E('so')}.`,'Controleer je antwoord: in welke zin staat het bewijs?']};
   const _maakItemTip=maakItem;
   maakItem=function(id,opt={}){ const it=_maakItemTip(id,opt); const ld=LD[id];
-    if(!it||!ld||!TIP[ld.dom]||ld.niv<5||/\.strategie$/.test(id)||typeof it.vraag!=='string'||!it.seed||it.seed%3!==0) return it;
+    if(!it||!ld||!TIP[ld.dom]||ld.niv<5||/\.(strategie|gatdictee|citeren)$/.test(id)||typeof it.vraag!=='string'||!it.seed||it.seed%3!==0) return it;
     if(it.bron==='toets'||it.bron==='instap') return it;   // geen tip in toetsen en de instaptoets
     // ronde 13: geen tip meer als je dit leerdoel al twee keer achter elkaar goed had (de tip is voor wie nog zoekt)
     if(typeof S!=='undefined'&&S&&S.ld&&S.ld[id]&&(S.ld[id].rij||0)>=2) return it;
-    const t=TIP[ld.dom][Math.floor(it.seed/3)%TIP[ld.dom].length];
+    // herkeuring 17-12: de tip over twee getallen of dagen alleen als je echt getallen of dagen hoort
+    // herkeuring ronde 3: pas vanaf twee getallen of dagen ('one' telt niet mee: a one-way ticket, the blue one)
+    const getal=(String(it.dictee||'').match(/\d+|\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi)||[]).length>=2;
+    const tips=TIP[ld.dom].filter(x=>getal||!/getallen of dagen/.test(x));
+    const t=tips[Math.floor(it.seed/3)%tips.length];
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
     return it };
 })();
@@ -10200,7 +10267,7 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
   const DAG={maandag:'monday',dinsdag:'tuesday',woensdag:'wednesday',donderdag:'thursday',vrijdag:'friday',zaterdag:'saturday',zondag:'sunday'};
   // kort antwoord → {a: wat je typt, soort, ook: andere goede vormen}
   const kort=goed=>{ const g=kaal(goed); let m;
-    if(m=g.match(/^(?:om )?(\d+)( pond| pence| euro| weken| dagen| minuten| uur| jaar| kilometer| meter| keer| boeken| procent)?$/)) return {a:m[1],soort:'getal',ook:[g]};
+    if(m=g.match(/^(?:om )?(\d+)( pond| pence| euro| weken| dagen| minuten| uur| jaar| kilometer| meter| keer| boeken| procent)?$/)) return {a:m[1],soort:'getal',ook:[g].concat(m[2]===' pence'?[m[1]+'p',m[1]+' p']:m[2]===' pond'?['£'+m[1],m[1]+' pounds']:[])};
     if(m=g.match(/^(gate|spoor|gangpad) (\d+)$/)) return {a:m[2],soort:'getal',ook:[g]};
     if(m=g.match(/^(?:op )?(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)$/)) return {a:m[1],soort:'dag',ook:[g,DAG[m[1]]]};
     return null };
@@ -10234,11 +10301,11 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     if(OPEN13.has(id)&&it.vorm==='open'){
       const k=kort(it.v&&it.v.goed);
       if(!k) return _maakItem13(id,Object.assign({},opt,{vorm:'mc'}));   // lang antwoord: meerkeuze met hetzelfde zaadje
-      it.vraag+=k.soort==='getal'?'<br><i>Typ alleen het getal.</i>':'<br><i>Typ de dag.</i>';
+      it.vraag+=k.soort==='getal'?'<br><i>Typ alleen het getal.</i>':'<br><i>Typ de dag, in het Nederlands of in het Engels.</i>';
     }
     if(ZONDER.has(id)&&it.vorm==='mc'&&it.opties&&it.v&&it.v.q){
       const m=String(it.v.q.vraag).match(/\[\[(.+?)\]\]/);
-      if(m) it.opties.forEach(o=>{ if(!o.goed&&!o.fb) o.fb=`Lees het nog eens woord voor woord: ${E(esc(m[1]))}. Kijk welk plaatje precies dat laat zien.` });
+      if(m) it.opties.forEach(o=>{ if(!o.goed&&!o.fb) o.fb=`Lees het nog eens woord voor woord: ${E(esc(m[1]))}. Welk antwoord past daar precies bij?` });
     }
     return it };
 })();
@@ -10257,14 +10324,16 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     'there these they thing think this those through very want were what when where which while will with would your yours you\'re '+
     'going gonna today tomorrow please thank thanks sorry okay yeah well right sure').split(' '));
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  // checkronde 17-12: geen getal of rangtelwoord als open plek ("thirtieth" typ je liever als 30th; dat zou fout tellen)
+  const GETALWOORD=/^(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[a-z]+teen|[a-z]+ty|first|second|third|hundred|thousand|million|(four|fif|six|seven|eigh|nin|ten|eleven|twelf|[a-z]+teen|[a-z]+tie|hundred|thousand)th)$/;
   // het woord voor de open plek: het langste gewone woord (4-12 letters) dat maar één keer in de zin staat
   const gatVan=zin=>{ const w=kaal(zin).split(/\s+/).map(x=>x.replace(/^[^a-zA-Z]+|[^a-zA-Z]+$/g,''));
-    const kand=w.filter(x=>/^[a-z]{4,12}$/.test(x)&&!STOP.has(x)&&w.filter(y=>y.toLowerCase()===x).length===1);
+    const kand=w.filter(x=>/^[a-z]{4,12}$/.test(x)&&!STOP.has(x)&&!GETALWOORD.test(x)&&w.filter(y=>y.toLowerCase()===x).length===1);
     if(!kand.length) return null; return kand.slice().sort((a,b)=>b.length-a.length||w.indexOf(a)-w.indexOf(b))[0] };
   const bruikbaar=p=>p&&p.zin&&(()=>{ const n=kaal(p.zin).split(/\s+/).length; return n>=5&&n<=30 })()&&!/["“”]/.test(p.zin)&&gatVan(p.zin);
   const VUL=new Set();
   for(const ld of LDS){
-    if(ld.dom!=='K'||ld.niv<5||!ld.pool||ld.antw||/(gatdictee|strategie)$/.test(ld.id)) continue;
+    if(ld.dom!=='K'||ld.niv<5||!ld.pool||ld.antw||/(gatdictee|strategie|bedoeling)$/.test(ld.id)) continue;   // checkronde 17-12: bedoeling niet als invulwoord (toetst dan geen bedoeling)
     if(ld.pool.filter(bruikbaar).length<ld.pool.length/2) continue;   // vooral lange teksten: blijft meerkeuze
     ld.antw=v=>(bruikbaar(v)&&gatVan(v.zin))||'';
     VUL.add(ld.id);
@@ -11827,13 +11896,13 @@ function lijktEngels(t){ const s=String(t||'').replace(/\u2019/g,"'"); const en=
 function voorleesStukken(el,dom){
   el=el||document.querySelector('#qbody'); if(!el) return [];
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
-  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen').forEach(x=>x.remove());
+  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen,button.knop,[onclick^="wisVolg"]').forEach(x=>x.remove());
   if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
-  kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
-  kloon.querySelectorAll('.gat').forEach(g=>{ g.textContent='…' });   // beginletter als hint niet voorlezen ("Don't t…")
+  kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));   // een nieuwe regel is een pauze (checkronde 17-12: '• is Wat komt eerst?')
+  kloon.querySelectorAll('.gat').forEach(g=>{ const n=g.nextSibling; g.textContent=(!n||(n.nodeType===3&&!n.nodeValue.trim()))?'… .':'…'; if(n&&n.nodeType===3) n.nodeValue=n.nodeValue.replace(/^[a-z]{1,3}\b/,'') });   // uitgang achter de open plek ('e… s') niet los voorlezen   // beginletter als hint niet voorlezen ("Don't t…")
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
-  kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
+  kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)||!o.closest('.tikzin[lang="en"]')?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
   // keuzes: vraagteken blijft staan, zodat een vraag als vraag klinkt
   kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.,;:]$/,'').replace(/([^?!])$/,'$1.')+' '; if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
@@ -11842,10 +11911,17 @@ function voorleesStukken(el,dom){
     let t0=n.nodeValue; if(taal==='nl') t0=t0.replace(/(?<!\p{L})(\p{L}*(?:nul|één|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|tig|honderd|duizend))\s*\(\d+\)/giu,'$1').replace(/£\s?(\d+(?:[.,]\d+)?)/g,'$1 pond');   // 'nul (0)' niet dubbel, '£10' als '10 pond'
     // voorleestest (15-12): pijl als pauze, '(€)' na het woord niet dubbel, uitslag '4–0' als 'vier nul', telefoonnummer cijfer voor cijfer
     t0=t0.replace(taal==='nl'?/(\b(?:met|speelde)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g:/(\b(?:was|won|lost|the)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g,'$1$2 $3');
-    t0=t0.replace(/\s*→\s*/g,', ').replace(/\s*\([€£$]\)/g,'').replace(/\b0\d{4,}\b/g,x=>x.split('').join(' '));
+    // herkeuring 17-12: woordpatroon 'w____' (beginletter als hint) niet als losse letter voorlezen, alleen als open plek
+    t0=t0.replace(/(?<![A-Za-z])[A-Za-z]?_{2,}[_ ]*/g,'____ ');
+    // herkeuring ronde 3: een open plek aan het eind van een Engelse zin ('two ____') krijgt een punt, anders loopt hij door in de eerste keuze
+    // (alleen in een gewoon tekststuk dat met de open plek eindigt, niet in een .gat-plek midden in de zin: 'The … puts out the fire')
+    if(taal==='en'&&!(n.parentElement&&n.parentElement.closest('.gat'))&&!(()=>{ let x=n.nextSibling; while(x&&x.nodeType===3&&!x.nodeValue.trim()) x=x.nextSibling; return x })()) t0=t0.replace(/([A-Za-z,]\s*)(_{2,}|…+)\s*$/,'$1$2.');
+    t0=t0.replace(/\s*[•·]\s*/g,'. ').replace(/\s*→\s*/g,', ').replace(/\s*\([€£$]\)/g,'').replace(/\b0\d{4,}\b/g,x=>x.split('').join(' '));
     const t=t0.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|\.{3,}|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
-    const l=stukken[stukken.length-1]; if(l&&l.taal===taal) l.t+=t; else stukken.push({taal,t}) }
-  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
+    // checkronde 17-12: een stukje met alleen leestekens ('?' na een Engels woord, '•' of '·' tussen keuzes) hoort bij het vorige stuk,
+    // anders valt het weg en lopen vraag en eerste keuze, of de keuzes, in elkaar over
+    const l=stukken[stukken.length-1]; if(l&&(l.taal===taal||!/[A-Za-z0-9À-ÿ]/.test(t))) l.t+=t; else stukken.push({taal,t}) }
+  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').replace(/,(\s*,)+/g,',').replace(/\s*,(\s*\.)+(?=\s|$)/g,'.').replace(/([.!?:;…])(\s*\.)+(?=\s|$)/g,'$1').replace(/^\s*\.\s*/,'').replace(/([.!?:])\s*,\s*$/,'$1').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
 }
 function voorleesTekst(){ return voorleesStukken().map(x=>x.t).join(' ') }
 function stopVoorlezen(){ try{ if(typeof LBALK!=='undefined'&&LBALK.aan) luisterStop(false) }catch(e){} OPNAME.beurt++; try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ if(OPNAME.klaar) OPNAME.klaar(false) }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }

@@ -8,8 +8,7 @@ woordenEN(1,'kleuren','Kleuren',[
   'orange|oranje|I like ~.|🟠','purple|paars|My bag is ~.|🟣','black|zwart|The cat is ~.|⚫','white|wit|The snow is ~.|⚪',
   'brown|bruin|The dog is ~.|🟤','pink|roze|The pig is ~.|🩷',
   'grey|grijs|The mouse is ~.|🩶',
-  'gold|goud|The crown is ~.|👑',
-  'silver|zilver|The spoon is ~.|🥈']);
+  'gold|goud|The crown is ~.|👑']);
 woordenEN(1,'dieren','Dieren',[
   'cat|kat|Look, a ~!|🐱','dog|hond|I have a ~.|🐶','bird|vogel|The ~ can fly.|🐦','fish|vis|The ~ can swim.|🐟',
   'horse|paard|I can ride a ~.|🐴','cow|koe|The ~ says moo.|🐮','pig|varken|The ~ is pink.|🐷','rabbit|konijn|My ~ can jump.|🐰',
@@ -53,7 +52,7 @@ luisterZinnen(1,'woorden','Mijn lichaam',[
   'This is my arm.|💪 arm|🦵 been|🦶 voet|👃 neus',
   'Touch your ears.|👂 oren|👀 ogen|✋ handen|🦵 benen',
   'These are my teeth.|🦷 tanden|👄 mond|👃 neus|✋ handen',
-  'Show me your fingers.|🖐️ vingers|🦶 tenen|👂 oren|👀 ogen'],{opdracht:'🎧 Luister. Over welk deel van je lichaam gaat het?'});
+  'Show me your nose.|👃 neus|👂 oren|👀 ogen|🦵 benen'],{opdracht:'🎧 Luister. Over welk deel van je lichaam gaat het?'});
 luisterEN(1,'verhaal','Korte verhaaltjes',[
   {titel:'Tom en zijn huisdier',soort:'verhaaltje',tekst:'Hello! I am Tom. I have a dog. My dog is brown. His name is Max. Max can jump!',
    vragen:['Welk dier heeft Tom?|🐶 een hond|🐱 een kat|🐟 een vis|🐰 een konijn','Welke kleur heeft het dier?|🟤 bruin|⚫ zwart|⚪ wit|🔴 rood','Wat kan Max?|🦘 springen|🐟 zwemmen|🐦 vliegen|🎤 zingen']},
@@ -100,19 +99,16 @@ luisterZinnen(1,'reageren','Wat vraagt de juf?',[
 // ---------- Niveau 2: woordenschat ----------
 woordenEN(2,'school','In de klas',[
   'pen|pen|I write with a ~.|🖊️','pencil|potlood|Can I have a ~?|✏️','book|boek|Open your ~.|📕','bag|tas|My ~ is heavy.|🎒',
-  'chair|stoel|Sit on your ~.|🪑','table|tafel|The book is on the ~.|🟫','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
+  'chair|stoel|Sit on your ~.|🪑','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
   'teacher|juf of meester|Listen to the ~.|🧑‍🏫','computer|computer|Play a game on the ~.|💻',
-  'crayon|waskrijtje|Draw with a ~.|🖍️',
-  'clock|klok|Look at the ~.|🕒',
-  'classroom|klaslokaal|This is our ~.|🏫']);
+  'crayon|waskrijtje|Draw with a ~.|🖍️','notebook|schrift|Write in your ~.|📓',
+  'clock|klok|Look at the ~.|🕒']);
 woordenEN(2,'familie','Mijn familie',[
   'mother|moeder|This is my ~.|👩','father|vader|My ~ is tall.|👨','sister|zus|My ~ is ten.|👧','brother|broer|My ~ plays football.|👦',
   'baby|baby|The ~ is sleeping.|👶','grandma|oma|I visit my ~.|👵','grandpa|opa|My ~ has a dog.|👴','family|gezin, familie|This is my ~.|👨‍👩‍👧‍👦',
   'aunt|tante|My ~ lives in London.|👩‍🦰',
   'uncle|oom|My ~ has a boat.|🧔',
-  'cousin|neef of nicht|My ~ is six.|🧒',
-  'twins|tweeling|The ~ look the same.|👯',
-  'parents|ouders|My ~ are at work.|👫']);
+  'twins|tweeling|The ~ look the same.|👯','grandparents|opa en oma|My ~ live near the sea.|👵👴']);
 woordenEN(2,'eten','Eten en drinken',[
   'apple|appel|I eat an ~.|🍎','banana|banaan|The monkey likes a ~.|🍌','bread|brood|I have ~ with cheese.|🍞','milk|melk|A glass of ~, please.|🥛',
   'cheese|kaas|I like ~.|🧀','egg|ei|An ~ for breakfast.|🥚','water|water|I drink ~.|💧','cake|taart|Happy birthday! Have some ~.|🎂',
@@ -122,7 +118,7 @@ woordenEN(2,'eten','Eten en drinken',[
   'tea|thee|A cup of ~.|🍵']);
 woordenEN(2,'kleding','Kleren',[
   'shirt|shirt, bloes|My ~ is white.|👕','trousers|lange broek|My ~ are blue.|👖','dress|jurk|A pink ~.|👗','shoes|schoenen|Put on your ~.|👟',
-  'hat|hoed, muts|I wear a ~ on my head.|🎩','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
+  'hat|hoed|I wear a ~ on my head.|🎩','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
   'shorts|korte broek|I wear ~ in summer.|🩳',
   'boots|laarzen|It is wet. Put on your ~.|🥾',
   'gloves|handschoenen|Cold hands? Put on your ~.|🧤',
