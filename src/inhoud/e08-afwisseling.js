@@ -174,13 +174,13 @@ tikEN(8,'Tik de foute vorm aan: present perfect of past simple?','Staat er een a
   'I *am wanting* a new bike.|[[want]] gebruik je niet met -ing: [[I want a new bike.]]|tijd',
   'They *have* moved to Spain in 2020.|[[in 2020]] is een afgelopen tijdstip: [[They moved to Spain in 2020.]]|tijd']);
 bouwEN(8,'Bouw de zin','Present perfect met [[for]] (een periode) of [[since]] (een beginpunt): [[I + have lived + here + for ten years]]. Overtreffende trap: [[the best player]]. Advies: [[should + hele werkwoord]].',[
-  'I # have lived # here # for ten years',
+  'I # have lived # here # for ten years|ook=3,0,1,2',
   'She # is # the best # player # in the team',
   'How many # countries # have # you # visited?',
   'He # has just # finished # his homework',
   'You # should # wear # a helmet',
-  'If it rains, # we # will stay # at home',
-  'We # have known # each other # for years',
+  'We # will stay # at home # if it rains|ook=3,0,1,2',
+  'We # have known # each other # for years|ook=3,0,1,2',
   'This # is # the most # expensive # bag',
   'Have # you # finished # your # homework?',
   'You # shouldn\'t # eat # so many # sweets',
@@ -206,21 +206,21 @@ tikEN(9,'Tik de foute vorm aan: passive, used to en -ing','Lijdende vorm: [[be +
   'My bike *was stole* yesterday.|Lijdende vorm: [[was stolen]]. [[My bike was stolen yesterday.]]|vorm',
   'Did you *used* to play the piano?|Na [[did]] staat [[use to]] zonder -d: [[Did you use to play the piano?]]|vorm']);
 bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: [[The bridge + was built + in 1890]]. In een beleefde, ingesloten vraag staat de gewone woordvolgorde: [[Could you tell me where the station is?]]',[
-  'The bridge # was built # in 1890',
+  'The bridge # was built # by the Romans',
   'I # used to # live # in Spain',
   'She # is # interested # in # photography',
   'Football # is played # all over # the world',
   'He # enjoys # playing # the guitar',
   'Could # you # tell me # where # the station is?',
   'The museum # was opened # by the Queen',
-  'We # used to # go # camping # every summer',
+  'We # used to # go # camping # every summer|ook=4,0,1,2,3',
   'I # am # looking forward # to # the holidays',
   'Could # you # tell me # what time # the film starts?',
-  'The windows # are cleaned # every week',
+  'The windows # are cleaned # by the caretaker',
   'She # is # afraid # of # spiders',
-  'They # stopped # talking # when the teacher # came in',
+  'They # stopped # talking # when the teacher # came in|ook=3,4,0,1,2',
   'Do you know # where # the nearest # bank is?',
-  'This song # was written # in 1985']);
+  'This song # was written # by my aunt']);
 
 // ---------- niveau 10 (eind vmbo kader en mavo, B1) ----------
 tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnlijk of onwerkelijk: [[If I had…, I would…]] (geen [[would]] na [[if]]). Eerder in het verleden: [[had + voltooid deelwoord]]. Na [[I wish]] een stap terug in de tijd: [[I wish I could…]]',[
@@ -242,10 +242,10 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
 bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
   'If I had more money, # I # would # travel # the world',
   'She # told me # that # she # was tired',
-  'The film # had already # started # when we arrived',
+  'The film # had already # started # when we arrived|ook=3,0,1,2',
   'I wish # I # could # speak # Japanese',
   'He # asked me # where # I lived',
-  'You # don\'t have to # come # if you don\'t want to',
+  'You # don\'t have to # come # if you don\'t want to|ook=3,0,1,2',
   'If I # had # more time, # I would # learn # to play the guitar',
   'She # told me # that # she # had lost # her keys',
   'I wish # I # could # fly',

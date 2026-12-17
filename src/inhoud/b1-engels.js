@@ -52,10 +52,16 @@ function parseWoordEN(x){ const [w,bet,zin,pic,syn,teg]=x.split('|').map(y=>(y||
 // alle synoniemparen uit alle woordlijsten: een synoniem uit een ander thema is ook geen foute keuze (rubbish ≈ waste)
 const SYN_EN={}; const synEN=(a,b)=>{ (SYN_EN[a]=SYN_EN[a]||new Set()).add(b); (SYN_EN[b]=SYN_EN[b]||new Set()).add(a) };
 const synVan=w=>SYN_EN[w]||new Set();
+// herkeuring 17-12: alle tegenstellingen uit alle lijsten, en woorden die bij een relatievraag nooit een foute keuze mogen zijn
+// (angry ↔ happy is voor een kind net zo goed een tegenstelling als angry ↔ calm; upset betekent ook boos)
+const TEG_EN={}; const tegEN=(a,b)=>{ (TEG_EN[a]=TEG_EN[a]||new Set()).add(b); (TEG_EN[b]=TEG_EN[b]||new Set()).add(a) };
+const NIET_AFL_EN={angry:['happy','glad','pleased','cheerful','upset','mad','annoyed','furious','cross'],cross:['angry','upset','mad','annoyed','furious','happy','glad','pleased'],
+  calm:['relaxed','quiet','peaceful','nervous','worried','stressed'],happy:['glad','pleased','cheerful','sad','unhappy','upset','angry'],sad:['unhappy','upset','happy','glad','cheerful']};
+const relBuren=w=>{ const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y); return s };
 const WT_BESTAAND=[];   // alle woordlijsten van de leerdoelen, ook voor de woordtrainer (woordtrainer.js)
 function woordenEN(niv,thema,naam,regels){
   const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`; WT_BESTAAND.push({niv,thema,naam,lijst});
-  lijst.forEach(e=>{ if(e.syn) synEN(e.w,e.syn) });
+  lijst.forEach(e=>{ if(e.syn) synEN(e.w,e.syn); if(e.teg) tegEN(e.w,e.teg) });
   // betekenisdelen ('wedstrijd, competitie' -> ['wedstrijd','competitie']): woorden die een betekenis delen zijn geen foute keuze
   const delen=e=>e.bet.split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
   const deeltBet=(a,b)=>{ const p=delen(a); return delen(b).some(x=>p.includes(x)) };
@@ -122,7 +128,7 @@ function woordenEN(niv,thema,naam,regels){
   if(niv>=5&&rel.length>=4) L({id:id+'.relaties',niv,dom:'W',sub:'relaties',naam:`${naam}: hetzelfde of het tegenovergestelde`,flits:true,
     uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin. Klopt de zin nog, of zegt hij nu het omgekeerde?',
     // checkronde 17-12: ook bij tegenstellingen geen synoniem van het goede woord als foute keuze (leave/depart, calm/relaxed)
-    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x));
+    gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x)&&!relBuren(e.w).has(x)&&!relBuren(e[soort]).has(x));
       const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
       return {e,soort,f:sch.filter(x=>x.length>=g.length*.8).concat(sch.filter(x=>x.length<g.length*.8)).slice(0,3)} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,

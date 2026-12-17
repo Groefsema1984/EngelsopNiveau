@@ -71,12 +71,14 @@ function voorleesStukken(el,dom){
     let t0=n.nodeValue; if(taal==='nl') t0=t0.replace(/(?<!\p{L})(\p{L}*(?:nul|één|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|tig|honderd|duizend))\s*\(\d+\)/giu,'$1').replace(/£\s?(\d+(?:[.,]\d+)?)/g,'$1 pond');   // 'nul (0)' niet dubbel, '£10' als '10 pond'
     // voorleestest (15-12): pijl als pauze, '(€)' na het woord niet dubbel, uitslag '4–0' als 'vier nul', telefoonnummer cijfer voor cijfer
     t0=t0.replace(taal==='nl'?/(\b(?:met|speelde)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g:/(\b(?:was|won|lost|the)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g,'$1$2 $3');
+    // herkeuring 17-12: woordpatroon 'w____' (beginletter als hint) niet als losse letter voorlezen, alleen als open plek
+    t0=t0.replace(/(?<![A-Za-z])[A-Za-z]?_{2,}[_ ]*/g,'____ ');
     t0=t0.replace(/\s*[•·]\s*/g,'. ').replace(/\s*→\s*/g,', ').replace(/\s*\([€£$]\)/g,'').replace(/\b0\d{4,}\b/g,x=>x.split('').join(' '));
     const t=t0.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|\.{3,}|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
     // checkronde 17-12: een stukje met alleen leestekens ('?' na een Engels woord, '•' of '·' tussen keuzes) hoort bij het vorige stuk,
     // anders valt het weg en lopen vraag en eerste keuze, of de keuzes, in elkaar over
     const l=stukken[stukken.length-1]; if(l&&(l.taal===taal||!/[A-Za-z0-9À-ÿ]/.test(t))) l.t+=t; else stukken.push({taal,t}) }
-  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').replace(/([.!?:;,…])(\s*\.)+(?=\s|$)/g,'$1').replace(/^\s*\.\s*/,'').replace(/([.!?:])\s*,\s*$/,'$1').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
+  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').replace(/\s*,(\s*\.)+(?=\s|$)/g,'.').replace(/([.!?:;…])(\s*\.)+(?=\s|$)/g,'$1').replace(/^\s*\.\s*/,'').replace(/([.!?:])\s*,\s*$/,'$1').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
 }
 function voorleesTekst(){ return voorleesStukken().map(x=>x.t).join(' ') }
 function stopVoorlezen(){ try{ if(typeof LBALK!=='undefined'&&LBALK.aan) luisterStop(false) }catch(e){} OPNAME.beurt++; try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ if(OPNAME.klaar) OPNAME.klaar(false) }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }

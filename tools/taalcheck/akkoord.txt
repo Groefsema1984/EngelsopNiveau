@@ -339,6 +339,7 @@ NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl 
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
 NL_SIMPLE_REPLACE_OH_ | Oh, | Oh, OK. Then let's go bowling after all.
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
+NL_SIMPLE_REPLACE_PUSH_UP | push up | Dat zegt Emma niet. Emma zegt: but too many tourists push up house prices.
 NL_SIMPLE_REPLACE_PUSH_UP | push up | Over dit onderwerp ging het niet. Emma zegt: but too many tourists push up house prices.
 NL_SIMPLE_REPLACE_RADIO_INTERVIEW | radio interview | A radio interview
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
