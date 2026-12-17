@@ -66,7 +66,9 @@ function voorleesStukken(el,dom){
   const isZin=tz=>{ const w=[...tz.querySelectorAll('.tikwoord')].map(x=>x.textContent.trim()); return /^[A-Z]/.test(w[0]||'')||/[.!?]$/.test(w[w.length-1]||'') };
   kloon.querySelectorAll('.tikwoord').forEach(o=>{ const tz=o.closest('.tikzin[lang="en"]'); o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)||!tz||!isZin(tz)?'. ':' ') });   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
   // keuzes: vraagteken blijft staan, zodat een vraag als vraag klinkt
-  kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.,;:]$/,'').replace(/([^?!])$/,'$1.')+' '; if(en) sp.setAttribute('lang','en'); o.append(sp) });
+  // herkeuring r6: een keuze of kaart met Engels én Nederlands ('Her eyes were like stars.' + 'Dit is een …') houdt de taal per stukje
+  const gemengd=o=>{ if(!o.querySelector('[lang="en"]')||o.closest('[lang="en"]')) return false; const k=o.cloneNode(true); k.querySelectorAll('[lang="en"]').forEach(x=>x.remove()); return /\p{L}{2,}/u.test(k.textContent) };
+  kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ if(gemengd(o)){ o.prepend(' '); o.append(' . '); return } const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.,;:]$/,'').replace(/([^?!])$/,'$1.')+' '; if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
   const stukken=[]; const w=document.createTreeWalker(kloon,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode; const lg=n.parentElement&&n.parentElement.closest('[lang]'); const taal=(lg&&lg.getAttribute('lang')==='en')||(!lg&&lijktEngels(n.nodeValue))?'en':'nl';
@@ -78,7 +80,7 @@ function voorleesStukken(el,dom){
     // herkeuring ronde 3: een open plek aan het eind van een Engelse zin ('two ____') krijgt een punt, anders loopt hij door in de eerste keuze
     // (alleen in een gewoon tekststuk dat met de open plek eindigt, niet in een .gat-plek midden in de zin: 'The … puts out the fire')
     // ook in het Nederlands ('Om twelve o'clock is het …'), en ook als er een los blok volgt (Tip, uitleg)
-    if(!(n.parentElement&&n.parentElement.closest('.gat'))&&(()=>{ let x=n.nextSibling; while(x&&x.nodeType===3&&!x.nodeValue.trim()) x=x.nextSibling; return !x||/^(P|DIV|BR|UL|OL)$/.test(x.nodeName) })()) t0=t0.replace(/([A-Za-z,]\s*)(_{2,}|…+)\s*$/,'$1$2.');
+    if(!(n.parentElement&&n.parentElement.closest('.gat'))&&(()=>{ let e=n; for(;;){ let x=e.nextSibling; while(x&&x.nodeType===3&&!x.nodeValue.trim()) x=x.nextSibling; if(x) return /^(P|DIV|BR|UL|OL)$/.test(x.nodeName); e=e.parentNode; if(!e||e.nodeType!==1||!/^(SPAN|B|I|EM|STRONG|Q)$/.test(e.nodeName)) return true } })()) t0=t0.replace(/([A-Za-z,]\s*)(_{2,}|…+)\s*$/,'$1$2.');
     t0=t0.replace(/\s*[•·]\s*/g,'. ').replace(/\s*→\s*/g,', ').replace(/\s*\([€£$]\)/g,'').replace(/\b0\d{4,}\b/g,x=>x.split('').join(' '));
     const t=t0.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|\.{3,}|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
     // checkronde 17-12: een stukje met alleen leestekens ('?' na een Engels woord, '•' of '·' tussen keuzes) hoort bij het vorige stuk,
