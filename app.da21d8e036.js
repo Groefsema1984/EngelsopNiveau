@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f61f2670d0';
+const BOUW = 'da21d8e036';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -3642,7 +3642,7 @@ zegEN({id:'M9.situaties',niv:9,dom:'M',sub:'situaties',naam:'Klagen, informatie 
 zegEN({id:'M9.reageren',niv:9,dom:'M',sub:'reageren',naam:'Een gesprek gaande houden',opdracht:'Wat zeg je?'},[
   'Je gesprekspartner vertelt: [[I just got back from a trip to Iceland.]] Je wilt meer horen.|Really? How was it? What did you do there? / That sounds amazing! What was the best part?|Oh. OK. Well, I have to go now, see you later.§Dan stop je het gesprek, terwijl je meer wilt horen.|Really? I have never been to Ireland.§Iceland is IJsland, niet Ierland, en je vraagt niets.|Iceland? I think it\'s far too cold there.§Je vraagt niet door.',
   'Je wilt checken of je iets goed begrepen hebt.|So, if I understand correctly, the meeting is on Tuesday? / Do you mean the meeting is on Tuesday?|Sorry, I don\'t understand anything you\'re saying.§Je checkt niets concreets.|I think meetings on Tuesday are always really boring.§Dat is een mening, geen controlevraag.|Tuesday! Great, that\'s my favourite day of the week.§Je checkt niet of je het goed begrepen hebt.',
-  'Je weet een woord niet. Je wilt [[blikopener]] zeggen.|Sorry, I don\'t know the word. It\'s a thing you use to open a tin. / What do you call the thing you use to open tins?|I can\'t say it in English, so let\'s go to the next question.§Probeer het te omschrijven in plaats van op te geven.|I need a blikopener. Do you know what a blikopener is?§Blikopener is Nederlands. Omschrijf het in het Engels.|Sorry, I don\'t know the word. It\'s a tin with soup in it.§Een blik is niet het ding dat je bedoelt: je zoekt het ding om het open te maken.',
+  'Je weet het Engelse woord voor blikopener niet. Je wilt het toch zeggen.|Sorry, I don\'t know the word. It\'s a thing you use to open a tin. / What do you call the thing you use to open tins?|I can\'t say it in English, so let\'s go to the next question.§Probeer het te omschrijven in plaats van op te geven.|I need a blikopener. Do you know what a blikopener is?§Blikopener is Nederlands. Omschrijf het in het Engels.|Sorry, I don\'t know the word. It\'s a tin with soup in it.§Een blik is niet het ding dat je bedoelt: je zoekt het ding om het open te maken.',
   'Iemand vraagt je mening en je hebt even tijd nodig om na te denken.|Hmm, that\'s a good question. Let me think. / Well, let me see…|I don\'t know and I don\'t really care either.§Dat is onbeleefd.|Good question. Anyway, I have to go now, bye!§Je beantwoordt de vraag niet en loopt weg.|Next question, please. I don\'t want to answer.§Dat is onbeleefd, en je wilde juist nadenken.',
   'Je vriend vertelt: [[I failed my driving test again.]] Je wilt laten merken dat je meeleeft.|Oh no, that\'s a shame. You\'ll pass next time, I\'m sure. / Oh, I\'m sorry to hear that. What went wrong?|Oh, great! Congratulations, that\'s fantastic news!§Je reageert alsof het goed nieuws is.|Again? You\'re probably the worst driver in town.§Dat is gemeen, niet meelevend.|I passed my driving test the first time, actually.§Je praat over jezelf in plaats van mee te leven.',
   'Je gesprekspartner praat te snel.|Sorry, could you speak a bit more slowly, please? / Sorry, could you say that again a bit slower?|Sorry, could you speak a bit louder, please?§Het probleem is de snelheid, niet het volume.|Sorry, I don\'t speak English at all.§Dat klopt niet: je spreekt wel Engels.|Stop talking so fast, it\'s really annoying!§Dat is onbeleefd.',
@@ -11892,7 +11892,7 @@ let STEM={uit:true,audio:null,bezig:false,actief:false};
 // Alleen als er geen enkel Nederlands woordje in staat en wel minstens één typisch Engels woord (kwaliteitsronde 14-12).
 const EN_HERKEN=/\b(the|you|are|my|your|don't|doesn't|didn't|i'm|can't|won't|isn't|aren't|it's|what|where|which|who|why|how|they|this|these|those|have|has|was|were|with|at|to|he|she|it|and|for|from|did|does|do|o'clock|please|a|an|i|we|our|their|his|her|be|been|will|would|should|could|can|not|there|about|after|before|when|if|or|but|by|on|into|than|that|then|very|all|some|any)\b/gi;
 const NL_HERKEN=/\b(de|het|een|je|jij|jouw|en|wat|welk|welke|wie|waar|waarom|hoe|zin|kies|tik|van|niet|bij|voor|met|aan|dat|die|zijn|wordt|moet|er|ook|als|naar|uit|door|om|maar|dan|nog|wel|geen|heeft|hebben|kun|kan|wil|staat|betekent|woord|tekst|zeg|goed|fout|engels|nederlands|ik|hij|zij|we|wij|ze|deze|dit|mijn|u|over|na|tot|zo|al|meer|was)\b/gi;
-function lijktEngels(t){ const s=String(t||'').replace(/\u2019/g,"'"); const en=(s.match(EN_HERKEN)||[]).length, nl=(s.match(NL_HERKEN)||[]).length; return nl===0&&(en>=2||(en>=1&&s.trim().split(/\s+/).length>=2)) }
+function lijktEngels(t){ const s=String(t||'').replace(/\u2019/g,"'"); const en=(s.match(EN_HERKEN)||[]).length, nl=(s.match(NL_HERKEN)||[]).length; return nl===0&&(en>=2||(en>=1&&s.trim().split(/\s+/).filter(x=>/\p{L}/u.test(x)).length>=2)) }
 function voorleesStukken(el,dom){
   el=el||document.querySelector('#qbody'); if(!el) return [];
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
@@ -11902,7 +11902,9 @@ function voorleesStukken(el,dom){
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));   // een nieuwe regel is een pauze (checkronde 17-12: '• is Wat komt eerst?')
   kloon.querySelectorAll('.gat').forEach(g=>{ const n=g.nextSibling; g.textContent=(!n||(n.nodeType===3&&!n.nodeValue.trim()))?'… .':'…'; if(n&&n.nodeType===3) n.nodeValue=n.nodeValue.replace(/^[a-z]{1,3}\b/,'') });   // uitgang achter de open plek ('e… s') niet los voorlezen   // beginletter als hint niet voorlezen ("Don't t…")
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
-  kloon.querySelectorAll('.tikwoord').forEach(o=>o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)||!o.closest('.tikzin[lang="en"]')?'. ':' '));   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
+  // een rij losse Engelse woorden (geen zin: geen hoofdletter vooraan, geen punt aan het eind) krijgt ook pauzes ('cat. ant. insect.')
+  const isZin=tz=>{ const w=[...tz.querySelectorAll('.tikwoord')].map(x=>x.textContent.trim()); return /^[A-Z]/.test(w[0]||'')||/[.!?]$/.test(w[w.length-1]||'') };
+  kloon.querySelectorAll('.tikwoord').forEach(o=>{ const tz=o.closest('.tikzin[lang="en"]'); o.append(/\p{Extended_Pictographic}|\u20E3/u.test(o.textContent)||!tz||!isZin(tz)?'. ':' ') });   // losse woorden van één zin: met spaties; plaatjes met hun woord: los, met een pauze
   // keuzes: vraagteken blijft staan, zodat een vraag als vraag klinkt
   kloon.querySelectorAll('.optie,.sabstap,li,.kp,.vstap').forEach(o=>{ const en=!!(o.querySelector('[lang="en"]')||o.closest('[lang="en"]')); const t=o.textContent.trim(); o.textContent=''; const sp=o.ownerDocument.createElement('span'); sp.textContent=' '+t.replace(/[.,;:]$/,'').replace(/([^?!])$/,'$1.')+' '; if(en) sp.setAttribute('lang','en'); o.append(sp) });
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
@@ -11915,13 +11917,14 @@ function voorleesStukken(el,dom){
     t0=t0.replace(/(?<![A-Za-z])[A-Za-z]?_{2,}[_ ]*/g,'____ ');
     // herkeuring ronde 3: een open plek aan het eind van een Engelse zin ('two ____') krijgt een punt, anders loopt hij door in de eerste keuze
     // (alleen in een gewoon tekststuk dat met de open plek eindigt, niet in een .gat-plek midden in de zin: 'The … puts out the fire')
-    if(taal==='en'&&!(n.parentElement&&n.parentElement.closest('.gat'))&&!(()=>{ let x=n.nextSibling; while(x&&x.nodeType===3&&!x.nodeValue.trim()) x=x.nextSibling; return x })()) t0=t0.replace(/([A-Za-z,]\s*)(_{2,}|…+)\s*$/,'$1$2.');
+    // ook in het Nederlands ('Om twelve o'clock is het …'), en ook als er een los blok volgt (Tip, uitleg)
+    if(!(n.parentElement&&n.parentElement.closest('.gat'))&&(()=>{ let x=n.nextSibling; while(x&&x.nodeType===3&&!x.nodeValue.trim()) x=x.nextSibling; return !x||/^(P|DIV|BR|UL|OL)$/.test(x.nodeName) })()) t0=t0.replace(/([A-Za-z,]\s*)(_{2,}|…+)\s*$/,'$1$2.');
     t0=t0.replace(/\s*[•·]\s*/g,'. ').replace(/\s*→\s*/g,', ').replace(/\s*\([€£$]\)/g,'').replace(/\b0\d{4,}\b/g,x=>x.split('').join(' '));
     const t=t0.replace(/[0-9#*]\uFE0F?\u20E3|\u200D|\uFE0F/g,' ').replace(/\p{Extended_Pictographic}\uFE0F?/gu,' ').replace(/…+|\.{3,}|_{2,}/g,taal==='en'?' , ':' puntje puntje puntje '); if(!t.trim()) { if(stukken.length) stukken[stukken.length-1].t+=' '; continue }
     // checkronde 17-12: een stukje met alleen leestekens ('?' na een Engels woord, '•' of '·' tussen keuzes) hoort bij het vorige stuk,
     // anders valt het weg en lopen vraag en eerste keuze, of de keuzes, in elkaar over
     const l=stukken[stukken.length-1]; if(l&&(l.taal===taal||!/[A-Za-z0-9À-ÿ]/.test(t))) l.t+=t; else stukken.push({taal,t}) }
-  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').replace(/,(\s*,)+/g,',').replace(/\s*,(\s*\.)+(?=\s|$)/g,'.').replace(/([.!?:;…])(\s*\.)+(?=\s|$)/g,'$1').replace(/^\s*\.\s*/,'').replace(/([.!?:])\s*,\s*$/,'$1').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
+  return stukken.map(x=>({taal:x.taal,t:x.t.replace(/\s+/g,' ').replace(/,(\s*,)+/g,',').replace(/\s*,(\s*\.)+(?=\s|$)/g,'.').replace(/([.!?:;…])(\s*\.)+(?=\s|$)/g,'$1').replace(/^\s*\.\s*/,'').replace(/([.!?:])\s*,\s*$/,'$1').replace(/(\p{L})\s+\.(?=\s|$)/gu,'$1.').trim()})).filter(x=>x.t&&/[A-Za-z0-9À-ÿ]/.test(x.t));
 }
 function voorleesTekst(){ return voorleesStukken().map(x=>x.t).join(' ') }
 function stopVoorlezen(){ try{ if(typeof LBALK!=='undefined'&&LBALK.aan) luisterStop(false) }catch(e){} OPNAME.beurt++; try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ if(OPNAME.klaar) OPNAME.klaar(false) }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
