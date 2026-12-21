@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f856250e39';
+const BOUW = '571ed58586';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -772,7 +772,7 @@ const AANTAL_WOORD=['nul','één','twee','drie','vier','vijf','zes','zeven','ach
 // het aantal staat in de opdracht zelf ("Tik de twee plaatjes aan", "Kies 3 zinnen"), niet alleen ergens anders ("Je hoort twee zinnen")
 function noemtAantal(v,n){ const t=String(v).replace(/<[^>]+>/g,' ').toLowerCase(); return new RegExp('(tik|kies|klik)[^.?!]*?(^|[^0-9a-zà-ÿ])('+n+'|'+AANTAL_WOORD[n]+')([^0-9a-zà-ÿ]|$)').test(t) }
 function tikVraagMetAantal(t){ const n=t.goed.length; if(n<2||noemtAantal(t.vraag,n)) return t.vraag;
-  const v=String(t.vraag), k=v.search(/(<br>\s*)?<button/), z=` Tik er ${AANTAL_WOORD[n]} aan.`;   // vóór een luisterknop in de vraag
+  const v=String(t.vraag), k=v.search(/(<br>\s*)?<button/), los=t.woorden.every(w=>!/\s/.test(String(w).trim())&&!/\p{Extended_Pictographic}/u.test(w)), z=` Tik er ${AANTAL_WOORD[n]}${los?' woorden':''} aan.`;   // vóór een luisterknop in de vraag
   return k>=0?v.slice(0,k).replace(/\s+$/,'')+z+v.slice(k):v+z }
 function leegMelding(){ const it=Q&&Q.it; if(it&&it.vorm==='tik'){ const n=it.tik.goed.length, k=(Q.tik||[]).length; if(n>1) return `Tik er ${AANTAL_WOORD[n]} aan. Je hebt er nu ${k}.` } return 'Vul eerst je antwoord in.' }
 function tikKop(kant,i){
