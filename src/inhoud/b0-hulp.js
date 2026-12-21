@@ -174,8 +174,10 @@ function SP(def,cat,regels){
   },def,{lijst}));
 }
 // in de flits en bij meerkeuze is de vraag: welk woord is goed geschreven? (dictee alleen bij open)
+// De keuzes klinken hetzelfde (its / its' / it's): de stem leest ze niet voor, zelf lezen is hier de oefening (voorleesstandaard regel 6, monitor 21-12).
+function spellingKeuzesZelfLezen(it){ if(it&&Array.isArray(it.opties)) it.opties=it.opties.map(o=>o&&typeof o.t==='string'&&!o.t.includes('nietvoorlezen')?Object.assign({},o,{t:`<span class="nietvoorlezen">${o.t}</span>`}):o); return it }
 const _maakItemSp=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&ld.sub==='spelling'&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&ld.sub==='spelling'&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>`; spellingKeuzesZelfLezen(it) } return it };
 
 // ---------- werkwoordspelling: werkwoorden met hun vormen, zinnen worden gebouwd ----------
 // regel: 'hele werkwoord|stam|verleden tijd (enkelvoud)|voltooid deelwoord|hulpwerkwoord h/z|aanvulling|bijvoeglijk: zelfst. naamwoord'

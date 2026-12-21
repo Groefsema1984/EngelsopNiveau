@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9ada6b3ab5';
+const BOUW = 'd504cb18d5';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1346,8 +1346,10 @@ function SP(def,cat,regels){
   },def,{lijst}));
 }
 // in de flits en bij meerkeuze is de vraag: welk woord is goed geschreven? (dictee alleen bij open)
+// De keuzes klinken hetzelfde (its / its' / it's): de stem leest ze niet voor, zelf lezen is hier de oefening (voorleesstandaard regel 6, monitor 21-12).
+function spellingKeuzesZelfLezen(it){ if(it&&Array.isArray(it.opties)) it.opties=it.opties.map(o=>o&&typeof o.t==='string'&&!o.t.includes('nietvoorlezen')?Object.assign({},o,{t:`<span class="nietvoorlezen">${o.t}</span>`}):o); return it }
 const _maakItemSp=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&ld.sub==='spelling'&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>` } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSp(id,opt); const ld=LD[id]; if(ld&&ld.lijst&&ld.dictee&&ld.sub==='spelling'&&it.vorm!=='open'&&it.vorm!=='faded2'){ it.dictee=''; it.vraag=`Welk woord is goed geschreven?<br><i>${esc(it.v.zin).replace('~','<span class="gat"></span>')}</i>`; spellingKeuzesZelfLezen(it) } return it };
 
 // ---------- werkwoordspelling: werkwoorden met hun vormen, zinnen worden gebouwd ----------
 // regel: 'hele werkwoord|stam|verleden tijd (enkelvoud)|voltooid deelwoord|hulpwerkwoord h/z|aanvulling|bijvoeglijk: zelfst. naamwoord'
@@ -1686,7 +1688,7 @@ function spellingEN(niv,thema,naam,uitleg,regels){
 }
 // in meerkeuze bij spelling: welk woord is goed geschreven? (dan geen dictee, het woord staat in de opties)
 const _maakItemSpEN=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSpEN(id,opt); const ld=LD[id]; if(ld&&ld.dom==='G'&&ld.sub==='spelling'&&ld.lijst&&it.vorm==='mc'){ it.vraag=`Welk woord is goed geschreven?<br>${E(esc(it.v.zin).replace('~','<span class="gat"></span>'))}`; it.dictee=it.v.zin.replace('~',it.v.w) } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSpEN(id,opt); const ld=LD[id]; if(ld&&ld.dom==='G'&&ld.sub==='spelling'&&ld.lijst&&it.vorm==='mc'){ it.vraag=`Welk woord is goed geschreven?<br>${E(esc(it.v.zin).replace('~','<span class="gat"></span>'))}`; it.dictee=it.v.zin.replace('~',it.v.w); spellingKeuzesZelfLezen(it) } return it };
 
 // ---------- Saboteur, volgorde en drie antwoorden vergelijken, in het Engels ----------
 function SBE(def,regels){

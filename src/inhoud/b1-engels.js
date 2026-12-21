@@ -210,7 +210,7 @@ function spellingEN(niv,thema,naam,uitleg,regels){
 }
 // in meerkeuze bij spelling: welk woord is goed geschreven? (dan geen dictee, het woord staat in de opties)
 const _maakItemSpEN=maakItem;
-maakItem=function(id,opt={}){ const it=_maakItemSpEN(id,opt); const ld=LD[id]; if(ld&&ld.dom==='G'&&ld.sub==='spelling'&&ld.lijst&&it.vorm==='mc'){ it.vraag=`Welk woord is goed geschreven?<br>${E(esc(it.v.zin).replace('~','<span class="gat"></span>'))}`; it.dictee=it.v.zin.replace('~',it.v.w) } return it };
+maakItem=function(id,opt={}){ const it=_maakItemSpEN(id,opt); const ld=LD[id]; if(ld&&ld.dom==='G'&&ld.sub==='spelling'&&ld.lijst&&it.vorm==='mc'){ it.vraag=`Welk woord is goed geschreven?<br>${E(esc(it.v.zin).replace('~','<span class="gat"></span>'))}`; it.dictee=it.v.zin.replace('~',it.v.w); spellingKeuzesZelfLezen(it) } return it };
 
 // ---------- Saboteur, volgorde en drie antwoorden vergelijken, in het Engels ----------
 function SBE(def,regels){
