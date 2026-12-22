@@ -69,11 +69,12 @@ verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoed
 Engels op Niveau is anoniem door ontwerp, net als de andere vakken van Op Niveau. Er zijn geen tracking- of advertentiecookies.
 Alleen als een ouder een koppellink opent op een iPad of iPhone, bewaart de app de koppelcode 7 dagen in een cookie, zodat de
 koppeling ook lukt in de app op het beginscherm.
-- Thuis zonder ouderaccount blijft alles op het apparaat. Met een ouderaccount gaat de voortgang (getallen, zonder naam) naar de
+- Thuis zonder ouderaccount blijft alles op het apparaat. Met een ouderaccount gaat de voortgang (scores en foute antwoorden, zonder naam) naar de
   ouderomgeving van Op Niveau (Supabase, in de EU). Een naam die het kind in de app kiest, gaat nooit naar de server.
-- Op school staat op de server van een leerling alleen een nummer in de klas, met de oefengegevens (getallen). Namen koppelt de school
+- Op school staat op de server van een leerling alleen een nummer in de klas, met de oefengegevens (scores en foute antwoorden). Namen koppelt de school
   zelf, op papier of in een eigen lijst; die komen niet bij Op Niveau.
-- Schrijfteksten en wat een leerling hardop zegt, worden niet door de app opgeslagen. Bij spreken bewaart de app alleen of het goed,
+- Schrijfteksten en antwoorden in het leesdossier blijven alleen op het apparaat en gaan nooit naar de server. Wat een leerling
+  hardop zegt, slaat de app niet op. Bij spreken bewaart de app alleen of het goed,
   bijna goed of fout was. Zie hierboven voor de spraakdienst van de browser: daarom staat de microfoon op school uit tot de school
   hem aanzet.
 - De app laat sommige foto's zien van Unsplash (images.unsplash.com). Die dienst ziet dan het IP-adres van het apparaat, maar geen

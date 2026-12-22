@@ -195,7 +195,7 @@ function spraakOpschonenEN(){
   let breed=false; try{ breed=!localStorage.getItem(SPRAAK_SCHOON) }catch(e){}
   const spreekLd=k=>!!(LD[k]&&LD[k].zeg);
   let anders=false;
-  Object.values(S.fb||{}).forEach(f=>{ if(f&&(f.vorm==='zeg'||(breed&&spreekLd(f.ld)))&&!vast(f.gegeven,f.juist)){ f.gegeven='fout'; anders=true } });
+  Object.values(S.fb||{}).forEach(f=>{ if(f&&(f.vorm==='zeg'||(breed&&spreekLd(f.ld)))&&!vast(f.gegeven,f.juist)){ f.gegeven='fout'; f.u=Date.now(); anders=true } });
   if(breed){
     try{
       const l=outbox(); let ob=false;
