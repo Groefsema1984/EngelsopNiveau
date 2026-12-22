@@ -241,7 +241,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '57b5cb7427';
+const BOUW = '18bc20c010';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -14562,8 +14562,8 @@ function vpNaad() {
 // De spraakherkenning van de browser (Chrome, Edge, Safari) zet het gesprokene om in tekst; de app vergelijkt die tekst
 // met wat er gezegd moest worden. Let op privacy: de audio gaat naar de spraakdienst van de browsermaker
 // (Apple in Safari op iPad en iPhone, Google in Chrome en op Android, Microsoft in Edge).
-// Daarom (besluit 2-12-2026): thuis staat de microfoon aan, op school staat hij uit tot de school hem aanzet
-// (klasinstelling 'microfoon' in het docentendashboard). De leerling kan hem zelf altijd uitzetten.
+// Daarom: op school staat de microfoon uit tot de school hem aanzet (klasinstelling 'microfoon' in het docentendashboard).
+// Thuis staat hij uit tot de ouder hem in het portaal aanzet (besluit Sander 22-12). De leerling kan hem zelf altijd uitzetten.
 // Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze, met daarna een kaartje "Zeg het hardop" (zie onder).
 const Spraak = (typeof window!=='undefined')&&(window.SpeechRecognition||window.webkitSpeechRecognition)||null;
 const spraakKan = () => !!Spraak;
@@ -14571,10 +14571,16 @@ function micToegestaan(){
   if(typeof S==='undefined'||!S) return false;
   if(S.micUit) return false;                                         // leerling of ouder zette hem uit
   if(S.klasinst&&S.klasinst.microfoon!==undefined) return !!S.klasinst.microfoon;   // de school beslist
-  if(S.gezin||S.demo||!S.id||DEV) return true;                      // thuis (ouderaccount), demo, testmodus: aan
-  return false;                                                      // schoolaccount zonder instelling: uit
+  if(S.demo||DEV) return true;                                       // demo en testmodus: aan
+  // thuis (besluit Sander 22-12, thread 19): standaard uit; aan alleen als de ouder het in het portaal aanzet
+  // (steun.spreken van de server bij koppelen en elke sync, zie spreekVanServer hieronder)
+  if(S.gezin) return S.spreekOuder===true;
+  return false;                                                      // zonder ouderaccount of schoolaccount zonder instelling: uit
 }
 const micAan = () => spraakKan()&&micToegestaan();
+// steun.spreken uit het ouderportaal (thread 13): de ouder zet hardop spreken per kind aan of uit. Ontbreekt het veld, dan blijft het uit.
+function spreekVanServer(st){ if(!S||!st||typeof st!=='object') return; const nu=st.spreken===true; if(S.spreekOuder===nu) return; S.spreekOuder=nu; try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){} }
+(function(){ if(typeof steunVanServer!=='function') return; const oud=steunVanServer; steunVanServer=function(st){ const r=oud.apply(this,arguments); try{ spreekVanServer(st) }catch(e){} return r } })();
 function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven met keuzes, en daarna oefen je hardop.'); if(scherm==='account') go('account') }
 
 // woorden vergelijken: hoeveel woorden van de doelzin zitten (in volgorde) in wat de herkenning hoorde?
@@ -14669,6 +14675,7 @@ function hardopHtml(it){
     <fieldset class="hardopset"><legend class="klein">Zeg het nog een keer. Wat lukte er?</legend>
     ${HARDOP_LIJST.map(t=>`<label class="hardopvink"><input type="checkbox"> ${t}</label>`).join('')}</fieldset>
     <button type="button" class="knop zacht klein" onclick="hardopKlaar(this)">Klaar</button>
+    ${S&&S.gezin&&!micToegestaan()&&!S.micUit?'<p class="klein zacht">Wil je ook met de microfoon oefenen? Vraag je ouder om hardop spreken aan te zetten.</p>':''}
     <p class="klein hardopmelding" role="status" aria-live="polite"></p></div>`;
 }
 function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.horen||Q.hardop.doel) }catch(e){} }

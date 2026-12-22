@@ -47,6 +47,19 @@ const VRIJ='my name is Anna Jansen';
   ok(s&&!/anna|jansen/i.test(na.s),'opschoning: oude spraaktekst is weg uit de foutenbank in het geheugen');
   ok(!/anna|jansen/i.test(na.st),'opschoning: oude spraaktekst is weg uit de bewaarde staat');
   ok(!/anna|jansen/i.test(na.ob),'opschoning: oude spraaktekst is weg uit de outbox');
+  // thuis standaard uit (besluit Sander 22-12): aan alleen als de ouder het aanzet (steun.spreken)
+  const th=await p.evaluate(()=>{ const k=JSON.stringify(S); const o={};
+    Object.assign(S,{id:'G1',gezin:true,demo:false,micUit:false,klasinst:undefined,toegang:{ok:true,tot:0},spreekOuder:undefined}); o.dev=DEV; o.uit=micToegestaan();
+    steunVanServer({lezen:false,rekenen:false,spreken:true}); o.aan=micToegestaan();
+    S.micUit=true; o.kindUit=micToegestaan(); S.micUit=false;
+    steunVanServer({lezen:false,rekenen:false,spreken:false}); o.weer=micToegestaan();
+    Object.assign(S,{gezin:false,toegang:null,id:''}); o.zonder=micToegestaan();
+    S=Object.assign(nieuweStaat(),JSON.parse(k)); return o });
+  ok(th.dev||(th.uit===false),'thuis met ouderaccount: spreken staat standaard uit');
+  ok(th.aan===true,'de ouder zet spreken aan in het portaal: dan staat het aan');
+  ok(th.kindUit===false,'het kind kan spreken zelf altijd uitzetten');
+  ok(th.dev||(th.weer===false),'zet de ouder het weer uit, dan staat het uit');
+  ok(th.dev||(th.zonder===false),'zonder ouderaccount en zonder school: uit');
   await b.close();
   if(fouten){ console.log('✗ spreekprivacytest: '+fouten+' fouten'); process.exit(1) }
   console.log('Spreken en privacy: alles goed');

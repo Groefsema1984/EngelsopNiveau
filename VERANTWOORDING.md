@@ -76,7 +76,7 @@ koppeling ook lukt in de app op het beginscherm.
 - Schrijfteksten en antwoorden in het leesdossier blijven alleen op het apparaat en gaan nooit naar de server. Wat een leerling
   hardop zegt, slaat de app niet op. Bij spreken bewaart de app alleen of het goed,
   bijna goed of fout was. Zie hierboven voor de spraakdienst van de browser: daarom staat de microfoon op school uit tot de school
-  hem aanzet.
+  hem aanzet, en thuis tot de ouder hem op op-niveau.nl aanzet.
 - De app laat sommige foto's zien van Unsplash (images.unsplash.com). Die dienst ziet dan het IP-adres van het apparaat, maar geen
   gegevens van het kind.
 Het volledige privacybeleid staat op [op-niveau.nl/privacy](https://op-niveau.nl/privacy.html).
