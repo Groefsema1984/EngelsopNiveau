@@ -56,7 +56,7 @@ luisterEN(1,'verhaal','Korte verhaaltjes',[
   {titel:'Tom en zijn huisdier',soort:'verhaaltje',tekst:'Hello! I am Tom. I have a dog. My dog is brown. His name is Max. Max can jump!',
    vragen:['Welk dier heeft Tom?|🐶 een hond|🐱 een kat|🐟 een vis|🐰 een konijn','Welke kleur heeft het dier?|🟤 bruin|⚫ zwart|⚪ wit|🔴 rood','Wat kan Max?|🦘 springen|🐟 zwemmen|🐦 vliegen|🎤 zingen']},
   {titel:'Op de boerderij',soort:'verhaaltje',tekst:'Look! A farm. I see a cow. I see a pig. The pig is pink. And I see three ducks.',
-   vragen:['Hoeveel eenden zie je?|3️⃣ drie|1️⃣ één|5️⃣ vijf|🔟 tien','Welke kleur heeft het varken?|🩷 roze|🟤 bruin|⚫ zwart|🟢 groen','Waar zijn de dieren?|🚜 op de boerderij|🏫 op school|🏖️ op het strand|🏠 in de keuken']},
+   vragen:['Hoeveel eenden zie je?|3️⃣ drie|1️⃣ één|5️⃣ vijf|🔟 tien','Welke kleur heeft het varken?|💗 roze|🟤 bruin|⚫ zwart|🟢 groen','Waar zijn de dieren?|🚜 op de boerderij|🏫 op school|🏖️ op het strand|🏠 in de keuken']},
   {titel:'Mia is jarig',soort:'verhaaltje',tekst:'Hi, I am Mia. Today I am seven! I have a cake. The cake is yellow. Happy birthday, Mia!',
    vragen:['Hoe oud is Mia vandaag?|7️⃣ zeven|6️⃣ zes|8️⃣ acht|🔟 tien','Welke kleur heeft de taart?|🟡 geel|🔵 blauw|🟢 groen|🟣 paars','Wat is er vandaag?|🎂 Mia is jarig|🏫 Mia gaat naar school|🐶 Mia krijgt een hond|🌧️ Het regent']},
   {titel:'In het park',soort:'verhaaltje',tekst:'Look! I am in the park. I see a big tree. I see a bird in the tree. The bird is blue. I have a ball. My ball is red. I play with my dog.',
@@ -99,7 +99,7 @@ luisterZinnen(1,'reageren','Wat vraagt de juf?',[
 woordenEN(2,'school','In de klas',[
   'pen|pen|I write with a ~.|🖊️','pencil|potlood|Can I have a ~?|✏️','book|boek|Open your ~.|📖','bag|tas|My ~ is heavy.|🎒',
   'chair|stoel|Sit on your ~.|🪑','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
-  'teacher|juf of meester|Listen to the ~.|🧑‍🏫','computer|computer|Play a game on the ~.|💻',
+  'teacher|juf of meester|Listen to the ~.|👩‍🏫','computer|computer|Play a game on the ~.|💻',
   'crayon|waskrijtje|Draw with a ~.|🖍️','notebook|schrift|Write in your ~.|📓',
   'clock|klok|Look at the ~.|🕒']);
 woordenEN(2,'familie','Mijn familie',[
@@ -129,16 +129,16 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Open your book.|📖 je boek openen|📕 je boek dichtdoen|✏️ je potlood pakken|🎒 je tas inpakken',
   'Close your book.|📕 je boek dichtdoen|📖 je boek openen|🖊️ schrijven|✂️ knippen',
   'Take out your pencil.|✏️ je potlood pakken|📏 je liniaal pakken|✂️ je schaar pakken|🎒 je tas pakken',
-  'Close the door, please.|🚪 de deur dichtdoen|🪟 het raam opendoen|💡 het licht aandoen|🪑 gaan zitten',
-  'Open the window, please.|🪟 het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
+  'Close the door, please.|🚪 de deur dichtdoen|🌬️ het raam opendoen|💡 het licht aandoen|🪑 gaan zitten',
+  'Open the window, please.|🌬️ het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
   'Put your hand up.|✋ je vinger opsteken|👏 in je handen klappen|👋 naar iemand zwaaien|🦶 met je voeten stampen',
   'Draw a cat.|🐱 een kat tekenen|🐶 een hond tekenen|🐱 een kat kleuren|✂️ een kat knippen',
   'Colour the apple red.|🍎 de appel rood kleuren|🍏 de appel groen kleuren|🍎 een appel tekenen|🍌 de banaan geel kleuren',
-  'Point to the door.|👉🚪 naar de deur wijzen|👉🪟 naar het raam wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen',
+  'Point to the door.|👉🚪 naar de deur wijzen|👉📖 naar het boek wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen',
   'Cut out the circle.|✂️ het rondje uitknippen|✏️ een rondje tekenen|🖍️ het rondje kleuren|📏 een lijn trekken',
   'Write your name.|✍️ je naam schrijven|🗣️ je naam zeggen|✏️ een tekening maken|📖 je naam lezen',
   'Pack your bag.|🎒 je tas inpakken|📚 je boeken uit je tas halen|📖 je boek openen|🪑 gaan zitten',
-  'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|🪟 het raam opendoen',
+  'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|🌬️ het raam opendoen',
   'Line up at the door.|🚶 in de rij gaan staan bij de deur|🚪 de deur opendoen|🪑 bij de deur gaan zitten|👉🚪 naar de deur wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(2,'informatie','Hoeveel en welke?',[
   'I have twelve pencils.|?Hoeveel potloden heeft de spreker?|12 potloden|2 potloden|20 potloden|11 potloden',
@@ -162,7 +162,7 @@ luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
   {titel:'Het is koud',soort:'verhaaltje',tekst:'Brrr, it is cold today! Put on your coat. Put on your hat and your scarf. My scarf is red.',
    vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een jas|👒 een muts|🧣 een sjaal']},
   {titel:'Naar school',soort:'verhaaltje',tekst:'Good morning! It is Monday. I put on my coat and my shoes. I take my bag. In my bag is a book and a pencil. My mum takes me to school. My teacher is Mr Green.',
-   vragen:['Welke dag is het?|maandag|zaterdag|zondag|vrijdag','Wat zit er in de tas?|📕✏️ een boek en een potlood|🍎🥛 een appel en melk|✂️📏 een schaar en een liniaal|🧸🎈 een beer en een ballon','Wie brengt het kind naar school?|👩 mama|👨 papa|👵 oma|🧑‍🏫 de meester']}]);
+   vragen:['Welke dag is het?|maandag|zaterdag|zondag|vrijdag','Wat zit er in de tas?|📕✏️ een boek en een potlood|🍎🥛 een appel en melk|✂️📏 een schaar en een liniaal|🧸🎈 een beer en een ballon','Wie brengt het kind naar school?|👩 mama|👨 papa|👵 oma|👨‍🏫 de meester']}]);
 
 // ---------- Niveau 2: spreken ----------
 nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[

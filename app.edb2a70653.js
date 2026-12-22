@@ -241,7 +241,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '40e31820b4';
+const BOUW = 'edb2a70653';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1881,7 +1881,7 @@ luisterEN(1,'verhaal','Korte verhaaltjes',[
   {titel:'Tom en zijn huisdier',soort:'verhaaltje',tekst:'Hello! I am Tom. I have a dog. My dog is brown. His name is Max. Max can jump!',
    vragen:['Welk dier heeft Tom?|🐶 een hond|🐱 een kat|🐟 een vis|🐰 een konijn','Welke kleur heeft het dier?|🟤 bruin|⚫ zwart|⚪ wit|🔴 rood','Wat kan Max?|🦘 springen|🐟 zwemmen|🐦 vliegen|🎤 zingen']},
   {titel:'Op de boerderij',soort:'verhaaltje',tekst:'Look! A farm. I see a cow. I see a pig. The pig is pink. And I see three ducks.',
-   vragen:['Hoeveel eenden zie je?|3️⃣ drie|1️⃣ één|5️⃣ vijf|🔟 tien','Welke kleur heeft het varken?|🩷 roze|🟤 bruin|⚫ zwart|🟢 groen','Waar zijn de dieren?|🚜 op de boerderij|🏫 op school|🏖️ op het strand|🏠 in de keuken']},
+   vragen:['Hoeveel eenden zie je?|3️⃣ drie|1️⃣ één|5️⃣ vijf|🔟 tien','Welke kleur heeft het varken?|💗 roze|🟤 bruin|⚫ zwart|🟢 groen','Waar zijn de dieren?|🚜 op de boerderij|🏫 op school|🏖️ op het strand|🏠 in de keuken']},
   {titel:'Mia is jarig',soort:'verhaaltje',tekst:'Hi, I am Mia. Today I am seven! I have a cake. The cake is yellow. Happy birthday, Mia!',
    vragen:['Hoe oud is Mia vandaag?|7️⃣ zeven|6️⃣ zes|8️⃣ acht|🔟 tien','Welke kleur heeft de taart?|🟡 geel|🔵 blauw|🟢 groen|🟣 paars','Wat is er vandaag?|🎂 Mia is jarig|🏫 Mia gaat naar school|🐶 Mia krijgt een hond|🌧️ Het regent']},
   {titel:'In het park',soort:'verhaaltje',tekst:'Look! I am in the park. I see a big tree. I see a bird in the tree. The bird is blue. I have a ball. My ball is red. I play with my dog.',
@@ -1924,7 +1924,7 @@ luisterZinnen(1,'reageren','Wat vraagt de juf?',[
 woordenEN(2,'school','In de klas',[
   'pen|pen|I write with a ~.|🖊️','pencil|potlood|Can I have a ~?|✏️','book|boek|Open your ~.|📖','bag|tas|My ~ is heavy.|🎒',
   'chair|stoel|Sit on your ~.|🪑','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
-  'teacher|juf of meester|Listen to the ~.|🧑‍🏫','computer|computer|Play a game on the ~.|💻',
+  'teacher|juf of meester|Listen to the ~.|👩‍🏫','computer|computer|Play a game on the ~.|💻',
   'crayon|waskrijtje|Draw with a ~.|🖍️','notebook|schrift|Write in your ~.|📓',
   'clock|klok|Look at the ~.|🕒']);
 woordenEN(2,'familie','Mijn familie',[
@@ -1954,16 +1954,16 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Open your book.|📖 je boek openen|📕 je boek dichtdoen|✏️ je potlood pakken|🎒 je tas inpakken',
   'Close your book.|📕 je boek dichtdoen|📖 je boek openen|🖊️ schrijven|✂️ knippen',
   'Take out your pencil.|✏️ je potlood pakken|📏 je liniaal pakken|✂️ je schaar pakken|🎒 je tas pakken',
-  'Close the door, please.|🚪 de deur dichtdoen|🪟 het raam opendoen|💡 het licht aandoen|🪑 gaan zitten',
-  'Open the window, please.|🪟 het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
+  'Close the door, please.|🚪 de deur dichtdoen|🌬️ het raam opendoen|💡 het licht aandoen|🪑 gaan zitten',
+  'Open the window, please.|🌬️ het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
   'Put your hand up.|✋ je vinger opsteken|👏 in je handen klappen|👋 naar iemand zwaaien|🦶 met je voeten stampen',
   'Draw a cat.|🐱 een kat tekenen|🐶 een hond tekenen|🐱 een kat kleuren|✂️ een kat knippen',
   'Colour the apple red.|🍎 de appel rood kleuren|🍏 de appel groen kleuren|🍎 een appel tekenen|🍌 de banaan geel kleuren',
-  'Point to the door.|👉🚪 naar de deur wijzen|👉🪟 naar het raam wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen',
+  'Point to the door.|👉🚪 naar de deur wijzen|👉📖 naar het boek wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen',
   'Cut out the circle.|✂️ het rondje uitknippen|✏️ een rondje tekenen|🖍️ het rondje kleuren|📏 een lijn trekken',
   'Write your name.|✍️ je naam schrijven|🗣️ je naam zeggen|✏️ een tekening maken|📖 je naam lezen',
   'Pack your bag.|🎒 je tas inpakken|📚 je boeken uit je tas halen|📖 je boek openen|🪑 gaan zitten',
-  'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|🪟 het raam opendoen',
+  'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|🌬️ het raam opendoen',
   'Line up at the door.|🚶 in de rij gaan staan bij de deur|🚪 de deur opendoen|🪑 bij de deur gaan zitten|👉🚪 naar de deur wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(2,'informatie','Hoeveel en welke?',[
   'I have twelve pencils.|?Hoeveel potloden heeft de spreker?|12 potloden|2 potloden|20 potloden|11 potloden',
@@ -1987,7 +1987,7 @@ luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
   {titel:'Het is koud',soort:'verhaaltje',tekst:'Brrr, it is cold today! Put on your coat. Put on your hat and your scarf. My scarf is red.',
    vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een jas|👒 een muts|🧣 een sjaal']},
   {titel:'Naar school',soort:'verhaaltje',tekst:'Good morning! It is Monday. I put on my coat and my shoes. I take my bag. In my bag is a book and a pencil. My mum takes me to school. My teacher is Mr Green.',
-   vragen:['Welke dag is het?|maandag|zaterdag|zondag|vrijdag','Wat zit er in de tas?|📕✏️ een boek en een potlood|🍎🥛 een appel en melk|✂️📏 een schaar en een liniaal|🧸🎈 een beer en een ballon','Wie brengt het kind naar school?|👩 mama|👨 papa|👵 oma|🧑‍🏫 de meester']}]);
+   vragen:['Welke dag is het?|maandag|zaterdag|zondag|vrijdag','Wat zit er in de tas?|📕✏️ een boek en een potlood|🍎🥛 een appel en melk|✂️📏 een schaar en een liniaal|🧸🎈 een beer en een ballon','Wie brengt het kind naar school?|👩 mama|👨 papa|👵 oma|👨‍🏫 de meester']}]);
 
 // ---------- Niveau 2: spreken ----------
 nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[
@@ -2027,8 +2027,8 @@ luisterZinnen(2,'reageren','Wat zeg je terug?',[
 // ---------- Niveau 3: woordenschat ----------
 woordenEN(3,'huis','In huis',[
   'house|huis|I live in a big ~.|🏠','kitchen|keuken|Mum is cooking in the ~.|🍳','bedroom|slaapkamer|My ~ is upstairs.|🛌','bathroom|badkamer|Wash your hands in the ~.|🛁',
-  'garden|tuin|We play in the ~.|🌳','door|deur|Close the ~, please.|🚪','window|raam|Open the ~.|🪟','bed|bed|Go to ~!|🛏️',
-  'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|🪜',
+  'garden|tuin|We play in the ~.|🌳','door|deur|Close the ~, please.|🚪','window|raam|Open the ~.|','bed|bed|Go to ~!|🛏️',
+  'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|',
   'toilet|wc|Where is the ~, please?|🚽',
   'lamp|lamp|Turn on the ~.|💡',
   'floor|vloer|My toys are on the ~.|🟫']);
@@ -2241,10 +2241,10 @@ woordenEN(4,'stad','In de stad',[
   'library|bibliotheek|I get books at the ~.|📚','bridge|brug|We walk over the ~.|🌉','car|auto|My dad has a new ~.|🚗','bus stop|bushalte|Wait at the ~.|🚏',
   'left|links|Turn ~ at the shop.|⬅️','right|rechts|Turn ~ at the bridge.|➡️','money|geld|I have no ~.|💷','cheap|goedkoop|This T-shirt is ~.|🏷️']);
 woordenEN(4,'beroepen','Beroepen',[
-  'doctor|dokter|The ~ helps sick people.|🧑‍⚕️','farmer|boer|The ~ has cows.|🧑‍🌾','police officer|politieagent|The ~ stops the car.|👮','cook|kok|The ~ makes soup.|🧑‍🍳',
-  'nurse|verpleegkundige|The ~ works in a hospital.|💉','firefighter|brandweerman of brandweervrouw|The ~ puts out the fire.|🧑‍🚒','pilot|piloot|The ~ flies the plane.|🧑‍✈️','shop assistant|verkoper|The ~ helps me find shoes.|🛍️',
+  'doctor|dokter|The ~ helps sick people.|👩‍⚕️','farmer|boer|The ~ has cows.|👨‍🌾','police officer|politieagent|The ~ stops the car.|👮','cook|kok|The ~ makes soup.|👨‍🍳',
+  'nurse|verpleegkundige|The ~ works in a hospital.|💉','firefighter|brandweerman of brandweervrouw|The ~ puts out the fire.|👨‍🚒','pilot|piloot|The ~ flies the plane.|👩‍✈️','shop assistant|verkoper|The ~ helps me find shoes.|🛍️',
   'builder|bouwvakker|The ~ builds a house.|👷','vet|dierenarts|My dog goes to the ~.|🐕',
-  'teacher|juf of meester|The ~ helps the children.|🧑‍🏫',
+  'teacher|juf of meester|The ~ helps the children.|👩‍🏫',
   'dentist|tandarts|The ~ looks at my teeth.|🦷',
   'baker|bakker|The ~ makes bread.|🥖']);
 woordenEN(4,'vrijetijd','Vrije tijd',[
@@ -2705,7 +2705,7 @@ woordenEN(6,'reizen','Op reis',[
 woordenEN(6,'natuur','Natuur en milieu',[
   'environment|milieu|We must protect the ~.|🌱','rubbish|afval|Put your ~ in the bin.|🗑️|litter|','recycle|recyclen|We ~ paper and glass.|♻️','pollution|vervuiling|Cars cause air ~.|🏭',
   'forest|bos|Many animals live in the ~.|🌲|woods|','plastic|plastic|There is too much ~ in the sea.|🧴','save|redden, besparen|Turn off the light to ~ energy.|💡|protect|waste','waste|verspillen|Don\'t ~ water!|🚰||save',
-  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|🛟||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
+  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|✅||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
 woordenEN(6,'media','Telefoon, internet en media',[
   'screen|scherm|Don\'t look at a ~ before bed.|📱','download|downloaden|You can ~ the app for free.|⬇️','password|wachtwoord|Never share your ~.|🔑','message|bericht|I sent you a ~.|💬',
   'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|I ~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
@@ -2959,7 +2959,7 @@ PE({id:'M6.cultuur',niv:6,dom:'M',sub:'cultuur',naam:'Brits- en Amerikaans-Engel
 // ---------- Niveau 7: woordenschat ----------
 woordenEN(7,'school','De middelbare school',[
   'subject|vak|My favourite ~ is biology.|📚','uniform|schooluniform|In Britain most pupils wear a school ~.|👔','lesson|les|The first ~ starts at 8.30.|🕣','canteen|kantine|We have lunch in the ~.|🍽️',
-  'detention|nablijven (straf)|He got a ~ for being late.|⏰','mark|cijfer|I got a good ~ for my test.|💯|grade|','exam|examen|She is studying for her final ~s.|📝|test|','pupil|leerling|There are 900 ~s at my school.|🧑‍🎓|student|teacher',
+  'detention|nablijven (straf)|He got a ~ for being late.|⏰','mark|cijfer|I got a good ~ for my test.|💯|grade|','exam|examen|She is studying for her final ~s.|📝|test|','pupil|leerling|There are 900 ~s at my school.|👩‍🎓|student|teacher',
   'strict|streng|Our maths teacher is very ~.|😠||easy-going','fail|zakken, niet halen|Did you ~ the test?|❌||pass','pass|halen (een toets)|I hope I ~ my exam.|✅|succeed|fail','borrow|lenen (van iemand)|Can I ~ your ruler?|🤲||lend',
   'absent|afwezig|Tom is ~ today because he is ill.|🚫|away|present',
   'correct|goed, juist|Your answer is ~.|✅|right|wrong']);
@@ -2973,7 +2973,7 @@ woordenEN(7,'koken','Eten en koken',[
   'starving|uitgehongerd|I haven\'t eaten all day. I\'m ~!|🍽️|very hungry|full',
   'thick|dik (soep, saus)|This soup is too ~. Add some water.|🥣||thin']);
 woordenEN(7,'sport','Sport en wedstrijden',[
-  'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|🧑‍⚖️','coach|trainer (van een sportteam)|Our ~ is very strict.|📣',
+  'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|👨‍⚖️','coach|trainer (van een sportteam)|Our ~ is very strict.|📣',
   'win|winnen|I hope we ~ today.|🏆|beat|lose','lose|verliezen|Nobody likes to ~.|😞||win','fit|fit, in vorm|Swimming keeps you ~.|💪|healthy|unfit','champion|kampioen|She is the national ~.|🥇|winner|',
   'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🩹','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|',
   'opponent|tegenstander|Our ~ was very strong.|🤼|rival|teammate']);
@@ -3732,14 +3732,14 @@ PE({id:'M9.presenteren',niv:9,dom:'M',sub:'presenteren',naam:'Iets uitleggen of 
 // ---------- Niveau 10: woordenschat ----------
 woordenEN(10,'samenleving','Samenleving en nieuws',[
   'government|regering, overheid|The ~ wants to build more houses.|🏛️','election|verkiezing|Who will win the next ~?|🗳️||','law|wet|There is a new ~ against smoking.|⚖️|rule|','crime|misdaad|~ in the city has fallen.|🚨',
-  'citizen|burger|Every ~ has the right to vote.|🧑‍🤝‍🧑','protest|protesteren, protest|Students ~ed against the plans.|📢|demonstrate|support','poverty|armoede|Millions of children live in ~.|🪙||wealth','equal|gelijk|Men and women should get ~ pay.|🟰||unequal',
+  'citizen|burger|Every ~ has the right to vote.|🧑‍🤝‍🧑','protest|protesteren, protest|Students ~ed against the plans.|📢|demonstrate|support','poverty|armoede|Millions of children live in ~.|🏚️||wealth','equal|gelijk|Men and women should get ~ pay.|⚖️||unequal',
   'decrease|afnemen, verminderen|The number of smokers has ~d.|📉|decline|increase','opinion|mening|In my ~, the law is unfair.|💭|view|','issue|kwestie, probleem|Climate change is an important ~.|❗|problem|','reliable|betrouwbaar|Is this news source ~?|✅|trustworthy|unreliable',
   'accuse|beschuldigen|He was ~d of theft.|👉|blame|defend','legal|legaal, wettelijk|Is it ~ to cycle on the pavement?|✔️|lawful|illegal','victim|slachtoffer|The ~ was taken to hospital.|🤕||offender','rural|landelijk, op het platteland|Many ~ areas have no bus.|🌾||urban']);
 woordenEN(10,'studie','Studie en loopbaan',[
   'career|carrière, loopbaan|She wants a ~ in medicine.|📈','degree|(universitaire) graad, diploma|He has a ~ in law.|🎓|qualification|','qualification|kwalificatie, diploma|You need the right ~s for this job.|📜|certificate|','apprenticeship|leerwerktraject, leerlingplaats|He started an ~ as an electrician.|🔧',
-  'employer|werkgever|My ~ pays for my training.|🏢||employee','employee|werknemer|The company has 200 ~s.|👷||employer','responsible|verantwoordelijk|Who is ~ for this project?|🫡|in charge|','achieve|bereiken, behalen|She ~d her goal.|🏆|accomplish|fail',
+  'employer|werkgever|My ~ pays for my training.|🏢||employee','employee|werknemer|The company has 200 ~s.|👷||employer','responsible|verantwoordelijk|Who is ~ for this project?|🙋|in charge|','achieve|bereiken, behalen|She ~d her goal.|🏆|accomplish|fail',
   'ambitious|ambitieus|He is very ~ and works hard.|🚀|driven|lazy','skill|vaardigheid|Communication is an important ~.|🛠️|ability|','deadline|deadline, uiterste datum|The ~ is next Friday.|📅','improve|verbeteren|I want to ~ my English.|📈|enhance|worsen',
-  'experienced|ervaren (met veel ervaring)|We need an ~ teacher.|🧑‍🏫|skilled|inexperienced','hire|aannemen (personeel), huren|The shop ~d two new staff.|🤝|employ|fire','salary|salaris|Her ~ is paid monthly.|💶|wage|','temporary|tijdelijk|It is only a ~ job.|⏳|short-term|permanent']);
+  'experienced|ervaren (met veel ervaring)|We need an ~ teacher.|👩‍🏫|skilled|inexperienced','hire|aannemen (personeel), huren|The shop ~d two new staff.|🤝|employ|fire','salary|salaris|Her ~ is paid monthly.|💶|wage|','temporary|tijdelijk|It is only a ~ job.|⏳|short-term|permanent']);
 woordenEN(10,'wetenschap','Gezondheid en wetenschap',[
   'research|onderzoek|New ~ shows that sleep is important.|🔬|study|','scientist|wetenschapper|~s are studying the virus.|🧪','evidence|bewijs|There is no ~ that this works.|🔎|proof|','discover|ontdekken|They ~ed a new planet.|🔭|find|',
   'cause|veroorzaken, oorzaak|Smoking can ~ cancer.|➡️|lead to|prevent','prevent|voorkomen (tegenhouden)|Vaccines ~ disease.|🛡️|stop|cause','treatment|behandeling|The ~ worked well.|💉|therapy|','patient|patiënt|The doctor is with a ~.|🛏️',
@@ -4969,9 +4969,9 @@ woordenEN(3,'lichaam','Mijn hoofd en lijf',[
   'mouth|mond|Open your ~, please.|👄','hair|haar|She has long ~.|💇','hand|hand|Raise your ~.|✋','foot|voet|My ~ hurts.|🦶',
   'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.']);
 woordenEN(3,'speelgoed','Speelgoed en buiten spelen',[
-  'roller skates|rolschaatsen|I go to the park on my ~.|🛼','doll|pop|My ~ has a red dress.|🪆','kite|vlieger|Let\'s fly a ~!|🪁','swing|schommel|I love the ~ in the park.',
-  'slide|glijbaan|Go down the ~!|🛝','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',
-  'skipping rope|springtouw|Can you jump with a ~?|🪢','marbles|knikkers|We play ~ in the playground.|🔵','sandpit|zandbak|The little children play in the ~.|🏖️','playground|schoolplein, speelplaats|We play tag in the ~.|🏫']);
+  'roller skates|rolschaatsen|I go to the park on my ~.|','doll|pop|My ~ has a red dress.|🎎','kite|vlieger|Let\'s fly a ~!|🪁','swing|schommel|I love the ~ in the park.',
+  'slide|glijbaan|Go down the ~!|','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',
+  'skipping rope|springtouw|Can you jump with a ~?|','marbles|knikkers|We play ~ in the playground.|🔵','sandpit|zandbak|The little children play in the ~.|🏖️','playground|schoolplein, speelplaats|We play tag in the ~.|🏫']);
 
 // ---------- Niveau 4 (groep 6) ----------
 woordenEN(4,'getallen','Getallen tot honderd',[
@@ -4994,7 +4994,7 @@ woordenEN(5,'feest','Feest vieren',[
   'Easter|Pasen|At ~ we look for chocolate eggs.|🐣','decorate|versieren|Let\'s ~ the room with balloons.|🎈','wrap|inpakken|Can you help me ~ this present?|🎁||unwrap','card|kaart(je)|I wrote a birthday ~ for my aunt.|💌']);
 woordenEN(5,'winkel','In de winkel',[
   'supermarket|supermarkt|We buy our food at the ~.|🛒','bakery|bakkerij|I buy bread at the ~.|🥖','price|prijs|What is the ~ of this T-shirt?|🏷️','pay|betalen|Can I ~ by card?|💳',
-  'change|wisselgeld|Here is your ~.|🪙','queue|rij (wachtrij)|There is a long ~ at the till.|🧍','sale|uitverkoop|Everything is cheaper in the ~.|🏷️','size|maat|What ~ are you? Medium?|👕',
+  'change|wisselgeld|Here is your ~.|💰','queue|rij (wachtrij)|There is a long ~ at the till.|🧍','sale|uitverkoop|Everything is cheaper in the ~.|🏷️','size|maat|What ~ are you? Medium?|👕',
   'try on|passen (kleding)|Can I ~ these jeans?|👖','expensive|duur|This bike is too ~.|💰||cheap','cash|contant geld|Do you want to pay in ~?|💶','basket|mandje|Put the apples in the ~.|🧺']);
 woordenEN(5,'karakter','Hoe is iemand?',[
   'kind|aardig|My neighbour is very ~. She always helps me.|🤗|nice|mean','shy|verlegen|He is ~ and doesn\'t talk much.|🙈||confident','brave|dapper|The ~ girl saved the cat.|🦸||scared','lazy|lui|My brother is ~. He stays in bed all day.|😴||hard-working',
@@ -5035,17 +5035,17 @@ woordenEN(7,'uiterlijk','Kleding en uiterlijk',[
   'smart|netjes gekleed|You look very ~ in that suit.|👔|well-dressed|scruffy',
   'casual|vrijetijds-, informeel|On Fridays we can wear ~ clothes.|👕|informal|formal']);
 woordenEN(7,'wild','Wilde dieren en natuur',[
-  'wild|wild|Wolves are ~ animals.|🐺||tame','tail|staart|The dog is wagging its ~.|🐕','wing|vleugel|A bird has two ~s.|🪽','feather|veer|This ~ is from a peacock.|🪶',
-  'fur|vacht|The cat has soft ~.|🐈','nest|nest|The birds built a ~ in the tree.|🪺','hunt|jagen|Owls ~ at night.|🦉','insect|insect|An ant is an ~.|🐜',
+  'wild|wild|Wolves are ~ animals.|🐺||tame','tail|staart|The dog is wagging its ~.|🐕','wing|vleugel|A bird has two ~s.|🕊️','feather|veer|This ~ is from a peacock.|🦚',
+  'fur|vacht|The cat has soft ~.|🐈','nest|nest|The birds built a ~ in the tree.|🐣','hunt|jagen|Owls ~ at night.|🦉','insect|insect|An ant is an ~.|🐜',
   'field|veld, weiland|The cows are in the ~.|🐄','river|rivier|We swam in the ~.|🏞️','mountain|berg|Ben Nevis is the highest ~ in Britain.|⛰️','island|eiland|Texel is an ~.|🏝️']);
 
 // ---------- Niveau 8 (klas 2) ----------
 woordenEN(8,'geld','Geld en zakgeld',[
-  'spend|uitgeven|How much do you ~ on sweets?|💸||save','afford|betalen kunnen, je kunnen veroorloven|I can\'t ~ a new phone.|🤷','pocket money|zakgeld|I get ten euros ~ a week.|🪙|allowance|','cost|kosten|How much does this jacket ~?|🏷️',
+  'spend|uitgeven|How much do you ~ on sweets?|💸||save','afford|betalen kunnen, je kunnen veroorloven|I can\'t ~ a new phone.|🤷','pocket money|zakgeld|I get ten euros ~ a week.|💶|allowance|','cost|kosten|How much does this jacket ~?|🏷️',
   'bargain|koopje|Only five pounds? What a ~!|🤑','discount|korting|Students get a 10% ~.|🏷️','refund|je geld terug|The shoes were broken, so I asked for a ~.|↩️','budget|budget|We have a ~ of 50 euros for the party.|📊',
-  'wallet|portemonnee|I lost my ~ on the bus.|👛|purse|','coin|munt|I found a two-euro ~.|🪙||note','owe|schuldig zijn|You still ~ me five euros!|🧾','worth|waard|This old coin is ~ a lot of money.|💎',
+  'wallet|portemonnee|I lost my ~ on the bus.|👛|purse|','coin|munt|I found a two-euro ~.|||note','owe|schuldig zijn|You still ~ me five euros!|🧾','worth|waard|This old coin is ~ a lot of money.|💎',
   'rich|rijk|He became ~ after he sold his company.|💰|wealthy|poor',
-  'poor|arm|Many families in the city are ~.|🪙||rich',
+  'poor|arm|Many families in the city are ~.|🏚️||rich',
   'income|inkomen|My sister has a small ~ from her weekend job.|📈|earnings|expenses',
   'pay back|terugbetalen|Can you ~ the ten euros tomorrow?|🔁|repay|',
   'worthless|waardeloos|This old coin is ~.|🗑️||valuable',
@@ -6548,7 +6548,7 @@ const KIJKTOETSEN = [
 // ---------- groep 5 en 6 ----------
 {id:'kg56',kijk:true,naam:'Kijk en luister groep 5 en 6',voor:'Groep 5 en 6',klassen:['groep 5','groep 6'],niv:4,ref:'A1−',taal:'nl',tempo:.88,fragmenten:[
  {titel:'In de snackbar',beeld:'🍟',situatie:'Een jongen bestelt iets te eten. Kijk ook naar het menu.',wie:{Boy:'gbM2',Waitress:'gbV2'},
-  scene:{plek:'🍟',personen:{Boy:'🧒',Waitress:'🧑‍🍳'},info:[{kop:'MENU',regels:['Chips · £2','Burger · £4','Pizza slice · £3','Orange juice · £1','Milkshake · £2']}]},
+  scene:{plek:'🍟',personen:{Boy:'🧒',Waitress:'👩‍🍳'},info:[{kop:'MENU',regels:['Chips · £2','Burger · £4','Pizza slice · £3','Orange juice · £1','Milkshake · £2']}]},
   tekst:"Waitress: Hello! What would you like?\nBoy: Hello. Can I have a burger, please?\nWaitress: Sorry, we have no burgers today.\nBoy: Oh. Then a pizza slice, please. And an orange juice.\nWaitress: Here you are.",
   vragen:[{v:'Wat eet de jongen?',o:['🍕 een stuk pizza','🍔 een hamburger§Hij vraagt eerst om een burger, maar die zijn er vandaag niet: we have no burgers today.','🍟 patat§Patat (chips) staat op het menu, maar hij bestelt het niet.'],s:'detail',u:'Er zijn geen burgers, dus hij neemt a pizza slice: een stuk pizza.'},
    {v:'Kijk op het menu. Hoeveel moet de jongen betalen?',o:['£4','£3§Dat is alleen de pizza. Het sinaasappelsap (£1) komt erbij.','£5§Dat zou een burger (£4) en sap (£1) zijn. Maar er zijn geen burgers.'],s:'beeld',u:'Pizza slice £3 + orange juice £1 = £4.'}]},
@@ -6565,8 +6565,8 @@ const KIJKTOETSEN = [
  {titel:'In de dierentuin',beeld:'🦁',situatie:'Ben en zijn vader zijn in de dierentuin. Kijk ook naar het bord met voedertijden.',wie:{Ben:'gbM2',Dad:'gbM'},
   scene:{plek:'🦁',personen:{Ben:'👦',Dad:'👨'},info:[{kop:'FEEDING TIMES',regels:['Penguins · 11:00','Lions · 1:00','Monkeys · 2:30','Seals · 3:00']}]},
   tekst:"Ben: Dad, look! What's next?\nDad: It's half past two now. Let's see the monkeys!\nBen: Yes! And after the monkeys, the seals!\nDad: Good idea. The penguins are finished.",
-  vragen:[{v:'Kijk op het bord. Welke dieren krijgen om half drie eten?',o:['🐒 de apen','🦭 de zeehonden§De zeehonden krijgen om 3:00 eten, een half uur later.','🦁 de leeuwen§De leeuwen kregen om 1:00 al eten.'],s:'beeld',u:'Op het bord: Monkeys · 2:30. Half past two is half drie.'},
-   {v:'Waar gaan Ben en zijn vader daarna naartoe?',o:['🦭 naar de zeehonden','🐧 naar de pinguïns§Papa zegt: The penguins are finished. Daar zijn ze al geweest.','🦁 naar de leeuwen§Ben en papa noemen de leeuwen niet.'],s:'detail',u:'And after the monkeys, the seals!'}]}
+  vragen:[{v:'Kijk op het bord. Welke dieren krijgen om half drie eten?',o:['de apen','de zeehonden§De zeehonden krijgen om 3:00 eten, een half uur later.','de leeuwen§De leeuwen kregen om 1:00 al eten.'],s:'beeld',u:'Op het bord: Monkeys · 2:30. Half past two is half drie.'},
+   {v:'Waar gaan Ben en zijn vader daarna naartoe?',o:['naar de zeehonden','naar de pinguïns§Papa zegt: The penguins are finished. Daar zijn ze al geweest.','naar de leeuwen§Ben en papa noemen de leeuwen niet.'],s:'detail',u:'And after the monkeys, the seals!'}]}
 ]},
 // ---------- groep 7 en 8 ----------
 {id:'kg78',kijk:true,naam:'Kijk en luister groep 7 en 8',voor:'Groep 7 en 8',klassen:['groep 7','groep 8'],niv:6,ref:'A1',taal:'nl',tempo:.92,fragmenten:[
@@ -6582,13 +6582,13 @@ const KIJKTOETSEN = [
   vragen:[{v:'Waarom gaan ze niet naar The Dark Lake?',o:['Noah is te jong.','Het is te laat.§The Dark Lake begint om 7:00. Dat is niet de reden.','Zara vindt het eng.§Zara stelt deze film juist zelf voor.'],s:'detail',u:'You have to be twelve, and I\'m only eleven.'},
    {v:'Kijk op het bord. Hoe laat begint hun film?',o:['5:15','8:00§Zara moet om acht uur thuis zijn. Daarom kiezen ze de vroege voorstelling.','6:30§Om 6:30 draait Space Dogs.'],s:'beeld',u:'Ze kiezen Robot Friends en nemen the early one: 5:15.'}]},
  {titel:'Het weerbericht',beeld:'🗺️',situatie:'Je ziet het weerbericht van de Australische tv. Kijk ook naar de weerkaart.',wie:{Forecaster:'auV'},
-  scene:{plek:'🗺️',personen:{Forecaster:'🧑‍💼'},info:[{kop:'WEATHER TOMORROW',regels:['Sydney · 🌧️ 19°','Melbourne · ☀️ 24°','Brisbane · ⛈️ 28°','Perth · ☀️ 31°']}]},
+  scene:{plek:'🗺️',personen:{Forecaster:'👩‍💼'},info:[{kop:'WEATHER TOMORROW',regels:['Sydney · 🌧️ 19°','Melbourne · ☀️ 24°','Brisbane · ⛈️ 28°','Perth · ☀️ 31°']}]},
   tekst:"Forecaster: Good evening. Tomorrow it will be a lovely day in Melbourne, with lots of sunshine. In Sydney, take your umbrella: there will be rain all day. Brisbane will be hot, but watch out for storms in the afternoon. And Perth? Perth will be the hottest place of all.",
   vragen:[{v:'Waar heb je morgen een paraplu nodig?',o:['in Sydney','in Melbourne§In Melbourne schijnt de zon: lots of sunshine.','in Perth§In Perth is het zonnig en heet.'],s:'detail',u:'In Sydney, take your umbrella: there will be rain all day.'},
    {v:'Kijk op de kaart. Hoe warm wordt het op de warmste plek?',o:['31 graden','28 graden§28° is Brisbane. Perth wordt nog warmer.','24 graden§24° is Melbourne.'],s:'beeld',u:'Perth will be the hottest place. Op de kaart: Perth 31°.'},
    {v:'Wat gebeurt er morgenmiddag in Brisbane?',o:['Er komt onweer.','Het gaat sneeuwen.§Over sneeuw zegt de weerpresentator niets.','Het wordt koud.§Brisbane will be hot: het wordt juist warm.'],s:'detail',u:'Watch out for storms in the afternoon.'}]},
  {titel:'Sportdag',beeld:'🏃',situatie:'Lily vraagt de trainer hoe haar sportdag eruitziet. Kijk ook naar het schema.',wie:{Coach:'gbM2',Lily:'gbV'},
-  scene:{plek:'🏅',personen:{Coach:'🧑‍🏫',Lily:'👧'},info:[{kop:'SPORTS DAY · GROUP A',regels:['9:30 football','10:30 swimming','11:30 running']},{kop:'SPORTS DAY · GROUP B',regels:['9:30 running','10:30 football','11:30 swimming']}]},
+  scene:{plek:'🏅',personen:{Coach:'👨‍🏫',Lily:'👧'},info:[{kop:'SPORTS DAY · GROUP A',regels:['9:30 football','10:30 swimming','11:30 running']},{kop:'SPORTS DAY · GROUP B',regels:['9:30 running','10:30 football','11:30 swimming']}]},
   tekst:"Coach: Lily, you're in group B, right?\nLily: Yes. So I start with football?\nCoach: No, look again. Group B starts with running. Football is after that.\nLily: Oh! And swimming is last. Good, I need to find my swimsuit.",
   vragen:[{v:'Kijk op het schema. Waar begint Lily mee?',o:['hardlopen','voetbal§Dat dacht Lily eerst, maar groep B begint met hardlopen. Met voetbal begint groep A.','zwemmen§Zwemmen is voor groep B het laatst.'],s:'beeld',u:'Group B starts with running.'},
    {v:'Hoe laat zwemt Lily?',o:['om 11:30','om 10:30§Om 10:30 zwemt groep A. Groep B voetbalt dan.','om 9:30§Om 9:30 loopt groep B hard.'],s:'beeld',u:'Groep B: 11:30 swimming. Lily zegt ook: swimming is last.'}]}
@@ -6602,7 +6602,7 @@ const KIJKTOETSEN = [
    {v:'Kijk naar het bord en luister. Hoe laat kan Sophie deze week zwemmen?',o:['vanaf 14:00','vanaf 8:00§Op het bord staat 8:00, maar deze week is het zwembad \'s ochtends dicht.','vanaf 7:00§Om 7:00 begint het ontbijt.'],s:'beeld',u:'The pool is closed in the morning. It opens at two in the afternoon. Het bord klopt deze week dus niet.'},
    {v:'Hoe voelt Sophie zich?',o:['teleurgesteld','opgelucht§Oh no! laat zien dat ze het jammer vindt.','boos op de receptioniste§Ze zegt alleen dat ze graag wilde zwemmen. Ze is niet boos.'],s:'bedoeling',u:'Oh no! I wanted to swim: ze vindt het jammer.'}]},
  {titel:'Een smoothie maken',beeld:'🎥',situatie:'Je kijkt naar een kookfilmpje. Kijk ook naar het lijstje met ingrediënten.',wie:{Chef:'usV'},
-  scene:{plek:'🍓',personen:{Chef:'🧑‍🍳'},info:[{kop:'YOU NEED',regels:['1 banana','100 g strawberries','200 ml milk','1 spoon of honey','ice']}]},
+  scene:{plek:'🍓',personen:{Chef:'👨‍🍳'},info:[{kop:'YOU NEED',regels:['1 banana','100 g strawberries','200 ml milk','1 spoon of honey','ice']}]},
   tekst:"Chef: Hi guys, welcome back to my kitchen! Today: a super quick smoothie. First, cut the banana into pieces. Then put the strawberries in the blender. Wait, before you add the milk, add the honey. That's my secret.\nChef: Now the milk, and blend for thirty seconds. Ice? Only if it's a hot day!",
   vragen:[{v:'Wat doe je vlak voordat de melk erin gaat?',o:['honing toevoegen','de banaan snijden§Dat is de eerste stap.','ijs toevoegen§IJs is alleen voor een warme dag, en het komt niet vóór de melk.'],s:'detail',u:'Before you add the milk, add the honey.'},
    {v:'Kijk naar het lijstje. Welk ingrediënt is niet altijd nodig?',o:['ijs','honing§Honing is juist het geheim van de kok.','aardbeien§De aardbeien gaan na de banaan in de blender.'],s:'beeld',u:'Ice? Only if it\'s a hot day!'},
@@ -6613,7 +6613,7 @@ const KIJKTOETSEN = [
   vragen:[{v:'Waarom belt Jack?',o:['Hij heeft misschien Biscuit gevonden.','Hij is zijn eigen hond kwijt.§De hond is van Mrs Patel, niet van Jack.','Hij wil een hond kopen.§Over kopen gaat het niet.'],s:'hoofd',u:'I\'m calling about your dog… Have you seen him? I think so.'},
    {v:'Kijk naar de poster. Waarom is de hond in Jacks tuin niet Biscuit?',o:['Hij heeft zwarte oren en Biscuit witte.','Hij is te groot.§De hond is klein, net als Biscuit.','Hij is niet bruin.§Hij is wel bruin: a small brown dog.'],s:'beeld',u:'Op de poster: white ears. Jack zegt: they\'re black.'}]},
  {titel:'Rondleiding in het museum',beeld:'🏛️',situatie:'Een gids vertelt hoe de rondleiding gaat. Kijk ook naar de plattegrond.',wie:{Guide:'gbV2'},
-  scene:{plek:'🏛️',personen:{Guide:'🧑‍🦰'},info:[{kop:'MUSEUM MAP',regels:['Floor 0 · shop · café','Floor 1 · dinosaurs','Floor 2 · space','Floor 3 · Egypt (closed today)']}]},
+  scene:{plek:'🏛️',personen:{Guide:'👩‍🦰'},info:[{kop:'MUSEUM MAP',regels:['Floor 0 · shop · café','Floor 1 · dinosaurs','Floor 2 · space','Floor 3 · Egypt (closed today)']}]},
   tekst:"Guide: Good morning, everyone! Our tour starts right here with the dinosaurs. After that, we'll take the stairs to the space room. I'm sorry, but the Egyptian mummies are closed today. At the end of the tour you have twenty minutes for the shop or the café.",
   vragen:[{v:'Kijk op de plattegrond. Op welke verdieping begint de rondleiding?',o:['op verdieping 1','op verdieping 0§Op 0 zijn de winkel en het café. Daar eindigt de rondleiding.','op verdieping 2§Daar is de ruimtezaal, het tweede deel.'],s:'beeld',u:'De rondleiding begint bij de dinosaurs. Op de plattegrond: floor 1.'},
    {v:'Wat kun je vandaag niet zien?',o:['de mummies','de dinosaurussen§Daar begint de rondleiding juist.','de ruimtezaal§Daar gaan ze na de dinosaurussen naartoe.'],s:'detail',u:'The Egyptian mummies are closed today.'}]}
@@ -6627,18 +6627,18 @@ const KIJKTOETSEN = [
    {v:'Look at the advert and listen. Which information in the advert is not complete?',o:['the working days','the minimum age§Over de leeftijd zegt de manager niets nieuws.','the experience you need§Over ervaring zegt de manager niets nieuws.'],s:'beeld',u:'The ad says Saturdays, but we actually need someone on Sundays as well.'},
    {v:'What time will Tom start on Sundays?',o:['at 12:00','at 9:00§9:00 staat in de vacature, voor de zaterdag.','at 11:00§Tot elf uur heeft Tom voetbaltraining.'],s:'getal',u:'You can start at twelve on Sundays.'}]},
  {titel:'Teenagers and sleep',beeld:'📺',situatie:'Je kijkt naar een nieuwsitem met een grafiek.',wie:{Presenter:'gbM',Researcher:'usV'},
-  scene:{plek:'📺',personen:{Presenter:'🧑‍💼',Researcher:'👩‍🔬'},info:[{kop:'SLEEP ON SCHOOL NIGHTS (AGE 13–16)',regels:['2016 · 8.1 hours','2020 · 7.6 hours','2024 · 7.2 hours','Advice: 8–10 hours']}]},
+  scene:{plek:'📺',personen:{Presenter:'👨‍💼',Researcher:'👩‍🔬'},info:[{kop:'SLEEP ON SCHOOL NIGHTS (AGE 13–16)',regels:['2016 · 8.1 hours','2020 · 7.6 hours','2024 · 7.2 hours','Advice: 8–10 hours']}]},
   tekst:"Presenter: New figures show that teenagers are sleeping less and less. Dr Lane, what's going on?\nResearcher: Phones are a big part of it. Many teens take their phone to bed and keep chatting. But it's not only phones. Homework and early school times play a role too.\nPresenter: What can parents do?\nResearcher: Keep phones out of the bedroom. It's simple, and it really works.",
   vragen:[{v:'Look at the chart. How much less did teenagers sleep in 2024 than in 2016?',o:['almost one hour','about two hours§Van 8,1 naar 7,2 uur is 0,9 uur: bijna één uur.','about half an hour§Dat is ongeveer het verschil tussen 2020 en 2024 (0,4 uur).'],s:'beeld',u:'8.1 − 7.2 = 0.9 hours: almost one hour.'},
    {v:'According to Dr Lane, what causes the problem?',o:['phones, homework and early school times','only phones§It\'s not only phones: volgens Dr Lane spelen ook huiswerk en vroege schooltijden mee.','parents who go to bed late§Ouders worden alleen genoemd bij de oplossing.'],s:'detail',u:'Phones are a big part of it… But it\'s not only phones. Homework and early school times play a role too.'},
    {v:'What does Dr Lane advise parents to do?',o:['Keep phones out of the bedroom.','Ask the school to start later.§Dr Lane noemt vroege schooltijden als oorzaak, niet als advies aan ouders.','Help their children with homework.§Huiswerk is een oorzaak, geen advies.'],s:'detail',u:'Keep phones out of the bedroom.'}]},
  {titel:'A travel vlog',beeld:'🏰',situatie:'Een Australische vlogger is in Edinburgh. Kijk ook naar het reisplan in beeld.',wie:{Vlogger:'auM'},
-  scene:{plek:'🏰',personen:{Vlogger:'🧑‍🎤'},info:[{kop:'MY 3 DAYS IN EDINBURGH',regels:['Day 1 · castle · Royal Mile','Day 2 · hike up Arthur\'s Seat','Day 3 · museum · ghost tour']}]},
+  scene:{plek:'🏰',personen:{Vlogger:'👩‍🎤'},info:[{kop:'MY 3 DAYS IN EDINBURGH',regels:['Day 1 · castle · Royal Mile','Day 2 · hike up Arthur\'s Seat','Day 3 · museum · ghost tour']}]},
   tekst:"Vlogger: G'day from Edinburgh! So, this was the plan for my three days. Day one went perfectly: the castle was amazing. But on day two it rained so hard that I couldn't do the hike. So I swapped: I went to the museum instead, and I did the hike on day three.\nVlogger: Honestly, the view from the top was worth the wait.",
   vragen:[{v:'Look at the plan and listen. What did the vlogger do on day two?',o:['visit the museum','go on the hike§Door de regen kon de vlogger op dag 2 niet wandelen.','visit the castle§Het kasteel was op dag 1.'],s:'beeld',u:'On day two it rained… I went to the museum instead. Het plan in beeld klopt dus niet meer.'},
    {v:'How does the vlogger feel about the hike in the end?',o:['It was worth waiting for.','It was spoiled by the rain.§De wandeling was uiteindelijk op dag 3, en het uitzicht was de moeite waard.','It was too difficult.§Over moeilijkheid wordt niets gezegd.'],s:'bedoeling',u:'Honestly, the view from the top was worth the wait.'}]},
  {titel:'School council election',beeld:'🗳️',situatie:'Twee kandidaten voor de leerlingenraad krijgen één vraag. Kijk ook naar de verkiezingsposter.',wie:{Host:'gbV',Amira:'inV',Josh:'gbM2'},
-  scene:{plek:'🗳️',personen:{Host:'🧑‍🏫',Amira:'👧',Josh:'👦'},info:[{kop:'VOTE AMIRA',regels:['longer lunch break','water fountains']},{kop:'VOTE JOSH',regels:['phone-free Fridays','more clubs']}]},
+  scene:{plek:'🗳️',personen:{Host:'👩‍🏫',Amira:'👧',Josh:'👦'},info:[{kop:'VOTE AMIRA',regels:['longer lunch break','water fountains']},{kop:'VOTE JOSH',regels:['phone-free Fridays','more clubs']}]},
   tekst:"Host: Amira, Josh, one sentence each: why should students vote for you?\nAmira: Because I'll actually do what I promise. Last year I organised the charity run, and we raised four hundred pounds.\nJosh: Because I've listened to you. Lots of students told me the phone-free Friday idea isn't popular, so I've dropped it. More clubs is still my plan.",
   vragen:[{v:'Look at the posters and listen. Which promise is no longer valid?',o:['phone-free Fridays','more clubs§Josh zegt: More clubs is still my plan.','a longer lunch break§Amira trekt geen enkele belofte in.'],s:'beeld',u:'Josh: the phone-free Friday idea isn\'t popular, so I\'ve dropped it.'},
    {v:'Why does Amira mention the charity run?',o:['to show that she keeps her promises','to ask students for money§Het geld is vorig jaar al opgehaald.','to promise a new run this year§Amira belooft geen nieuwe loop.'],s:'afleiden',u:'I\'ll actually do what I promise. Last year I organised the charity run: zo laat Amira zien dat ze haar beloftes nakomt.'}]}
@@ -6646,19 +6646,19 @@ const KIJKTOETSEN = [
 // ---------- B2: bovenbouw havo en vwo ----------
 {id:'kb2',kijk:true,naam:'Viewing and listening B2',voor:'Bovenbouw havo en vwo',klassen:['klas 4 havo','klas 5 havo','klas 4 vwo','klas 5 vwo','klas 6 vwo'],niv:11,ref:'B2',taal:'en',tempo:1,fragmenten:[
  {titel:'The cycling city',beeld:'🚲',situatie:'Je kijkt naar een stukje uit een documentaire. Kijk ook naar de cijfers in beeld.',wie:{Narrator:'gbV2',Mayor:'gbM'},
-  scene:{plek:'🚲',personen:{Narrator:'🎙️',Mayor:'🧑‍💼'},info:[{kop:'TRIPS TO THE CITY CENTRE',regels:['2019 · car 62% · bike 18% · bus 20%','2025 · car 41% · bike 33% · bus 26%']}]},
+  scene:{plek:'🚲',personen:{Narrator:'🎙️',Mayor:'👩‍💼'},info:[{kop:'TRIPS TO THE CITY CENTRE',regels:['2019 · car 62% · bike 18% · bus 20%','2025 · car 41% · bike 33% · bus 26%']}]},
   tekst:"Narrator: Six years ago, this city closed its main shopping street to cars. Shop owners were furious. They predicted empty streets and lost customers.\nMayor: I understand why they were worried. But in fact, the number of people visiting the centre has gone up. People on bikes stop more often, and they come back more often.\nNarrator: Not everyone is convinced. Older residents say the centre is now harder to reach, especially in winter.",
   vragen:[{v:'Look at the figures. Which form of transport grew the most?',o:['the bike','the bus§De bus groeide van 20 naar 26 procent: 6 procentpunten. De fiets groeide 15 procentpunten.','the car§Het aandeel van de auto daalde juist, van 62 naar 41 procent.'],s:'beeld',u:'Bike: from 18% to 33%, an increase of 15 percentage points.'},
    {v:'What did shop owners expect at first?',o:['They would lose customers.','More people would visit the centre.§Dat is volgens de burgemeester gebeurd, maar de winkeliers verwachtten het omgekeerde.','Cyclists would spend more money.§Dat is het argument van de burgemeester, niet de verwachting van de winkeliers.'],s:'detail',u:'They predicted empty streets and lost customers.'},
    {v:'How does the documentary present the change?',o:['mostly positive, but with criticism included','completely positive§Er komt ook kritiek: older residents say the centre is harder to reach.','mostly negative§De cijfers en de burgemeester zijn juist positief.'],s:'bedoeling',u:'De cijfers en de burgemeester zijn positief, maar de verteller laat ook de kritiek van oudere bewoners horen.'}]},
  {titel:'Why we forget',beeld:'🎤',situatie:'Je kijkt naar een lezing. Kijk ook naar de dia.',wie:{Speaker:'usV'},
-  scene:{plek:'🎤',personen:{Speaker:'🧑‍🏫'},info:[{kop:'THE FORGETTING CURVE',regels:['After 1 day without review: about 30% remembered','Review after 1 day, 1 week and 1 month','Result: up to 80% remembered']}]},
+  scene:{plek:'🎤',personen:{Speaker:'👨‍🏫'},info:[{kop:'THE FORGETTING CURVE',regels:['After 1 day without review: about 30% remembered','Review after 1 day, 1 week and 1 month','Result: up to 80% remembered']}]},
   tekst:"Speaker: Look at this slide. Without any review, we lose most of what we learn within a day. Most students respond by rereading their notes the night before a test. That feels productive, but it's one of the least effective strategies.\nSpeaker: What works is testing yourself, and spacing it out: after a day, after a week, after a month. It feels harder. That difficulty is exactly the point.",
   vragen:[{v:'According to the slide, how much do we remember after one day without review?',o:['about thirty per cent','about eighty per cent§Tachtig procent onthoud je juist mét herhalen.','almost nothing§Op de dia staat ongeveer 30 procent, niet bijna niets.'],s:'beeld',u:'After 1 day without review: about 30% remembered.'},
    {v:'What does the speaker say about rereading notes?',o:['It feels useful but does not work well.','It is the best strategy.§De spreker noemt het one of the least effective strategies.','It works if you do it every day.§Dat zegt de spreker niet. Jezelf overhoren werkt beter.'],s:'bedoeling',u:'That feels productive, but it\'s one of the least effective strategies.'},
    {v:'What does "That difficulty is exactly the point" mean?',o:['The effort helps you remember.','Learning should never feel difficult.§De spreker zegt juist dat de moeite helpt.','The method is too hard for most students.§De spreker raadt de methode juist aan.'],s:'afleiden',u:'Het voelt moeilijker, en juist die moeite zorgt ervoor dat je het onthoudt.'}]},
  {titel:'Headphones review',beeld:'🎧',situatie:'Je kijkt naar een productreview. Kijk ook naar de specificaties in beeld.',wie:{Reviewer:'inM'},
-  scene:{plek:'🎧',personen:{Reviewer:'🧑‍💻'},info:[{kop:'SOUNDMAX X2 · SPECS',regels:['Battery: up to 40 hours','Noise cancelling: yes','Weight: 250 g']}]},
+  scene:{plek:'🎧',personen:{Reviewer:'👨‍💻'},info:[{kop:'SOUNDMAX X2 · SPECS',regels:['Battery: up to 40 hours','Noise cancelling: yes','Weight: 250 g']}]},
   tekst:"Reviewer: The box says forty hours of battery life. In my test, with noise cancelling on, I got just under thirty. That's still good, but it's not what they promise.\nReviewer: The sound is excellent, really clear. My main complaint is comfort: after two hours my ears started to hurt. So, great for the bus, less great for a long flight.",
   vragen:[{v:'Look at the specs and listen. What did the reviewer find out about the battery?',o:['It lasted less long than the box says.','It lasted longer than forty hours.§De reviewer haalde net geen dertig uur.','It lasted exactly as long as promised.§Op de doos staat veertig uur, maar de test gaf net geen dertig.'],s:'beeld',u:'The box says forty hours… I got just under thirty.'},
    {v:'What is the reviewer\'s main criticism?',o:['They become uncomfortable after a while.','The sound is not clear.§Het geluid is juist excellent, really clear.','They are too heavy for the bus.§Voor de bus vindt de reviewer ze juist prima.'],s:'detail',u:'My main complaint is comfort: after two hours my ears started to hurt.'},
@@ -8923,7 +8923,7 @@ SPREEKKAARTEN.push(
  vragen:["Please introduce your topic and explain why it matters.","What are the main arguments for and against?","What is your conclusion, and why?","A classmate says homework teaches discipline. How would you respond?"],tijd:60,
  punten:['Ik had een duidelijke opbouw (introduction, arguments, conclusion)','Ik noemde argumenten voor én tegen','Ik gebruikte signaalwoorden (however, moreover, therefore)','Ik reageerde inhoudelijk op de vervolgvraag'],
  model:["My topic is whether homework should be banned. It matters because students spend many hours a week on it, and some feel it takes over their free time.","Supporters of homework say it helps you practise and remember what you learnt. However, critics argue that too much homework causes stress and leaves less time for sport and sleep.","My conclusion is that homework should not be banned, but limited. Short, useful tasks help you learn, whereas long assignments every night mainly cause stress.","That's a fair point. Homework can teach discipline. However, you can also learn discipline through sport or a part-time job, so it shouldn't be the only reason to give homework."]},
-{id:'s-interview11',niv:11,ref:'B2',titel:'Sollicitatiegesprek',beeld:'🧑‍💼',deel:'Gesprek zoals in het schoolexamen havo',opdracht:'Je solliciteert naar een zomerbaan bij een internationaal vakantiepark. Beantwoord de vragen uitgebreid en professioneel.',
+{id:'s-interview11',niv:11,ref:'B2',titel:'Sollicitatiegesprek',beeld:'👩‍💼',deel:'Gesprek zoals in het schoolexamen havo',opdracht:'Je solliciteert naar een zomerbaan bij een internationaal vakantiepark. Beantwoord de vragen uitgebreid en professioneel.',
  vragen:["Could you tell me a little about yourself?","Why do you want to work for us?","Tell me about a time you worked in a team.","What would you do if a guest complained to you?"],tijd:60,
  punten:['Ik antwoordde uitgebreid en beleefd','Ik gaf een concreet voorbeeld','Ik gebruikte formele taal (I would, I believe)','Ik liet zien wat ik kan'],
  model:["I'm seventeen and I'm in my final year of secondary school. I'm interested in tourism, and I speak Dutch, English and some German.","I'd like to work for you because I enjoy working with people from different countries, and I think it would be good experience for my future studies.","Last year I organised a charity event at school with four classmates. We divided the tasks, and in the end we raised more money than we had expected.","First I would listen carefully and apologise. Then I would try to solve the problem, or ask my manager if I couldn't solve it myself."]},
@@ -9050,7 +9050,7 @@ SCHRIJFOPDRACHTEN.push(
  woorden:[140,190],zinnen:['… is a novel about …','What I liked most was …','The characters are …','My only criticism is that …','Although …, …','I would recommend it to anyone who …'],
  check:['Ik verklapte het einde niet','Ik gaf een mening met argumenten','Ik noemde ook een minpunt','Ik gebruikte variatie in woorden (gripping, convincing, predictable)'],
  model:"The Silent Valley is a novel about Jonah, a sixteen-year-old who moves to a remote farm after his father loses his job. At first he hates everything about his new life, until he discovers that the valley hides a secret that the villagers refuse to talk about.\nWhat I liked most was the way the writer slowly builds up the tension. Every chapter ends with a small mystery, so I found it almost impossible to stop reading. The characters are also convincing: Jonah is moody and sometimes unfair, which makes him feel like a real teenager.\nMy only criticism is that the middle part is a little slow. Although the descriptions of the landscape are beautiful, there are perhaps too many of them.\nOverall, I would recommend this book to anyone who enjoys mysteries with realistic characters."},
-{id:'w-sollicitatie11',niv:11,ref:'B2',titel:'Sollicitatiebrief',beeld:'🧑‍💼',soort:'Formele brief (cover letter)',formeel:true,situatie:'Een internationaal zomerkamp in Engeland zoekt jonge begeleiders (17+) voor kinderen van 8 tot 12 jaar.',
+{id:'w-sollicitatie11',niv:11,ref:'B2',titel:'Sollicitatiebrief',beeld:'👨‍💼',soort:'Formele brief (cover letter)',formeel:true,situatie:'Een internationaal zomerkamp in Engeland zoekt jonge begeleiders (17+) voor kinderen van 8 tot 12 jaar.',
  opdracht:'Schrijf een sollicitatiebrief. Leg uit waarom je de baan wilt, welke ervaring en eigenschappen je hebt, en wat je kunt bijdragen aan het kamp. Vraag om een gesprek.',
  punten:[['Waarom je de baan wilt','apply|application|interested|would like|eager'],['Ervaring','experience|have worked|volunteer|coached|helped'],['Eigenschappen','patient|reliable|creative|responsible|enthusiastic|organised'],['Vragen om een gesprek','interview|discuss|meet|hear from you']],
  woorden:[140,190],zinnen:['Dear Ms …,','I am writing to apply for the position of …','I have experience in …','I would describe myself as …','I believe I could contribute …','I would welcome the opportunity to …','Yours sincerely,'],
