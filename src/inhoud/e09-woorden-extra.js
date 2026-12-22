@@ -4,27 +4,27 @@
 
 // ---------- Niveau 3 (groep 5) ----------
 woordenEN(3,'maanden','De maanden van het jaar',[
-  'January|januari|My birthday is in ~.|❄️','February|februari|~ is a short month.|🗓️','March|maart|Spring starts in ~.|🌷','April|april|It often rains in ~.|🌧️',
+  'January|januari|My birthday is in ~.|❄️','February|februari|~ is a short month.|⛸️','March|maart|Spring starts in ~.|🌷','April|april|It often rains in ~.|🌧️',
   'May|mei|In ~ the trees are green.|🌳','June|juni|In ~ the days are long.|☀️','July|juli|We go on holiday in ~.|🏖️','August|augustus|It is hot in ~.|🍦',
-  'September|september|School starts again in ~.|🎒','October|oktober|In ~ the leaves fall.|🍂','November|november|~ is cold and dark.|🌧️','December|december|Christmas is in ~.|🎄']);
+  'September|september|School starts again in ~.|🎒','October|oktober|In ~ the leaves fall.|🍂','November|november|~ is cold and dark.|🌫️','December|december|Christmas is in ~.|🎄']);
 woordenEN(3,'lichaam','Mijn hoofd en lijf',[
-  'head|hoofd|Put your hat on your ~.|🙂','eye|oog|I have blue ~s.|👁️','ear|oor|I can hear with my ~s.|👂','nose|neus|My ~ is cold.|👃',
+  'head|hoofd|Put your hat on your ~.|🗣️','eye|oog|I have blue ~s.|👁️','ear|oor|I can hear with my ~s.|👂','nose|neus|My ~ is cold.|👃',
   'mouth|mond|Open your ~, please.|👄','hair|haar|She has long ~.|💇','hand|hand|Raise your ~.|✋','foot|voet|My ~ hurts.|🦶',
   'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.']);
 woordenEN(3,'speelgoed','Speelgoed en buiten spelen',[
-  'toy|speelgoed|This is my favourite ~.|🧸','doll|pop|My ~ has a red dress.|🪆','kite|vlieger|Let\'s fly a ~!|🪁','swing|schommel|I love the ~ in the park.|🌳',
+  'roller skates|rolschaatsen|I go to the park on my ~.|🛼','doll|pop|My ~ has a red dress.|🪆','kite|vlieger|Let\'s fly a ~!|🪁','swing|schommel|I love the ~ in the park.',
   'slide|glijbaan|Go down the ~!|🛝','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',
   'skipping rope|springtouw|Can you jump with a ~?|🪢','marbles|knikkers|We play ~ in the playground.|🔵','sandpit|zandbak|The little children play in the ~.|🏖️','playground|schoolplein, speelplaats|We play tag in the ~.|🏫']);
 
 // ---------- Niveau 4 (groep 6) ----------
 woordenEN(4,'getallen','Getallen tot honderd',[
-  'eleven|elf (11)|My brother is ~ years old.|1️⃣1️⃣','twelve|twaalf (12)|There are ~ months in a year.|🗓️','thirteen|dertien (13)|I am ~ today!|🎂','fifteen|vijftien (15)|The bus comes in ~ minutes.|⏱️',
-  'twenty|twintig (20)|There are ~ children in my class.|👧','thirty|dertig (30)|My dad is ~.|🧔','forty|veertig (40)|This book has ~ pages.|📖','fifty|vijftig (50)|My grandma is ~ years old.|👵',
-  'hundred|honderd (100)|A ~ people came to the party.|💯','first|eerste|I was ~ in the race!|🥇','second|tweede|She came ~.|🥈','third|derde|My room is on the ~ floor.|🥉']);
+  'eleven|elf (11)|My brother is ~ years old.','twelve|twaalf (12)|There are ~ months in a year.','thirteen|dertien (13)|I am ~ today!','fifteen|vijftien (15)|The bus comes in ~ minutes.',
+  'twenty|twintig (20)|There are ~ children in my class.','thirty|dertig (30)|My dad is ~.','forty|veertig (40)|This book has ~ pages.','fifty|vijftig (50)|My grandma is ~ years old.',
+  'hundred|honderd (100)|A ~ people came to the party.','first|eerste|I was ~ in the race!','second|tweede|She came ~.','third|derde|My room is on the ~ floor.']);
 woordenEN(4,'vervoer','Vervoer',[
   'train|trein|We go to London by ~.|🚆','plane|vliegtuig|The ~ is in the sky.|✈️','boat|boot|We sail on a ~.|⛵','taxi|taxi|Let\'s take a ~ to the hotel.|🚕',
   'underground|metro (in Londen)|In London we take the ~.|🚇','helicopter|helikopter|A ~ can fly very low.|🚁','motorbike|motor (motorfiets)|My uncle rides a ~.|🏍️','lorry|vrachtwagen|A big ~ is on the road.|🚚',
-  'ferry|veerboot|We take the ~ to England.|⛴️','tram|tram|The ~ stops in front of the station.|🚊','scooter|scooter, step|I go to school on my ~.|🛴','driver|chauffeur, bestuurder|The bus ~ says hello.|🚌']);
+  'ferry|veerboot|We take the ~ to England.|⛴️','tram|tram|The ~ stops in front of the station.|🚊','scooter|scooter, step|I go to school on my ~.|🛴','driver|chauffeur, bestuurder|The bus ~ says hello.']);
 woordenEN(4,'dierentuin','In de dierentuin',[
   'lion|leeuw|The ~ is the king of the animals.|🦁','tiger|tijger|A ~ has orange and black stripes.|🐯','elephant|olifant|An ~ has big ears.|🐘','monkey|aap|The ~ is eating a banana.|🐒',
   'giraffe|giraf|A ~ has a very long neck.|🦒','bear|beer|The brown ~ is sleeping.|🐻','snake|slang|A ~ has no legs.|🐍','zebra|zebra|A ~ is black and white.|🦓',

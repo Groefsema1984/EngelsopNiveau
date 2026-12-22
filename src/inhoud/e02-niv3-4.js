@@ -3,7 +3,7 @@
 
 // ---------- Niveau 3: woordenschat ----------
 woordenEN(3,'huis','In huis',[
-  'house|huis|I live in a big ~.|🏠','kitchen|keuken|Mum is cooking in the ~.|🍳','bedroom|slaapkamer|My ~ is upstairs.|🛏️','bathroom|badkamer|Wash your hands in the ~.|🛁',
+  'house|huis|I live in a big ~.|🏠','kitchen|keuken|Mum is cooking in the ~.|🍳','bedroom|slaapkamer|My ~ is upstairs.|🛌','bathroom|badkamer|Wash your hands in the ~.|🛁',
   'garden|tuin|We play in the ~.|🌳','door|deur|Close the ~, please.|🚪','window|raam|Open the ~.|🪟','bed|bed|Go to ~!|🛏️',
   'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|🪜',
   'toilet|wc|Where is the ~, please?|🚽',
@@ -61,7 +61,7 @@ luisterEN(3,'verhaal','Korte gesprekjes',[
   {titel:'Mijn huis',soort:'vertelling',tekst:'I live in a small house. Downstairs there is a kitchen and a living room. Upstairs there are two bedrooms and a bathroom. My favourite place is the garden. We have a big tree.',
    vragen:['Hoeveel slaapkamers zijn er?|2|1|3|4','Wat is het lievelingsplekje van de verteller?|de tuin|de keuken|de slaapkamer|de badkamer','Wat staat er in de tuin?|een grote boom|een zwembad|een schommel|een schuur']},
   {titel:'Op het strand',soort:'gesprekje',tekst:'Mum: It is hot today! Let\'s go to the beach. Lucy: Yes! Can I take my ball? Mum: Of course. And take your hat. Lucy: Can we have an ice cream at the beach? Mum: Yes, if you are good!',
-   vragen:['Hoe is het weer?|☀️ warm|🌧️ het regent|❄️ koud|🌬️ veel wind','Wat moet Lucy van mama meenemen?|🧢 haar hoed|🧥 haar jas|🧣 haar sjaal|🥾 haar laarzen','Wat wil Lucy op het strand?|🍦 een ijsje|🍕 een pizza|🍫 een reep chocola|🥤 een glas cola']}]);
+   vragen:['Hoe is het weer?|☀️ warm|🌧️ het regent|❄️ koud|🌬️ veel wind','Wat moet Lucy van mama meenemen?|👒 haar hoed|🧥 haar jas|🧣 haar sjaal|🥾 haar laarzen','Wat wil Lucy op het strand?|🍦 een ijsje|🍕 een pizza|🍫 een reep chocola|🥤 een glas cola']}]);
 
 // ---------- Niveau 3: lezen ----------
 TEKSTE(3,{titel:'Words',tekst:[],vragen:[
@@ -219,7 +219,7 @@ woordenEN(4,'stad','In de stad',[
   'left|links|Turn ~ at the shop.|⬅️','right|rechts|Turn ~ at the bridge.|➡️','money|geld|I have no ~.|💷','cheap|goedkoop|This T-shirt is ~.|🏷️']);
 woordenEN(4,'beroepen','Beroepen',[
   'doctor|dokter|The ~ helps sick people.|🧑‍⚕️','farmer|boer|The ~ has cows.|🧑‍🌾','police officer|politieagent|The ~ stops the car.|👮','cook|kok|The ~ makes soup.|🧑‍🍳',
-  'nurse|verpleegkundige|The ~ works in a hospital.|🧑‍⚕️','firefighter|brandweerman of brandweervrouw|The ~ puts out the fire.|🧑‍🚒','pilot|piloot|The ~ flies the plane.|🧑‍✈️','shop assistant|verkoper|The ~ helps me find shoes.|🛍️',
+  'nurse|verpleegkundige|The ~ works in a hospital.|💉','firefighter|brandweerman of brandweervrouw|The ~ puts out the fire.|🧑‍🚒','pilot|piloot|The ~ flies the plane.|🧑‍✈️','shop assistant|verkoper|The ~ helps me find shoes.|🛍️',
   'builder|bouwvakker|The ~ builds a house.|👷','vet|dierenarts|My dog goes to the ~.|🐕',
   'teacher|juf of meester|The ~ helps the children.|🧑‍🏫',
   'dentist|tandarts|The ~ looks at my teeth.|🦷',
@@ -239,7 +239,7 @@ luisterZinnen(4,'opdrachten','De weg vragen en wijzen',[
   'Turn right at the bridge.|➡️ bij de brug rechtsaf|⬅️ bij de brug linksaf|➡️ bij de winkel rechtsaf|⬆️ over de brug rechtdoor',
   'The library is next to the station.|?Waar is de bibliotheek?|📚 naast het station|📚 tegenover het station|📚 achter het station|📚 in het station',
   'The bus stop is in front of the school.|?Waar is de bushalte?|🚏 voor de school|🚏 achter de school|🚏 naast de school|🚏 in de school',
-  'Cross the street at the traffic lights.|🚦 oversteken bij het stoplicht|🚦 wachten bij het stoplicht|🚶 langs de straat lopen|🚏 bij de bushalte wachten',
+  'Cross the street at the traffic lights.|?Wat moet je doen?|🚦 oversteken bij het stoplicht|🚦 wachten bij het stoplicht|🚶 langs de straat lopen|🚏 bij de bushalte wachten',
   'It is the second street on the left.|?Welke straat moet je nemen?|de tweede straat links|de eerste straat links|de tweede straat rechts|de laatste straat links',
   'Turn left at the traffic lights.|⬅️ bij het stoplicht linksaf|➡️ bij het stoplicht rechtsaf|⬆️ rechtdoor bij het stoplicht|⬅️ bij de school linksaf',
   'The park is behind the church.|?Waar is het park?|🌳 achter de kerk|🌳 voor de kerk|🌳 naast de kerk|🌳 tegenover de kerk',

@@ -66,7 +66,7 @@
       const zin=`Attention, please. The train to ${c} will leave from platform ${sp} at ${t.en}.`;
       if(i%2){ const opties=[`half ${NUM[h]}`,`half ${NUM[h+1]}`,`kwart over ${NUM[h]}`,`kwart voor ${NUM[h]}`,`kwart over ${NUM[h+1]}`].filter(x=>x!==t.nl);
         const fout=(s===0?[`half ${NUM[h]}`]:[]).concat(r.shuffle(opties.filter(x=>x!==`half ${NUM[h]}`))).slice(0,3);
-        return regel(zin,`Hoe laat vertrekt de trein naar ${c}?`,t.nl,fout.map(x=>[x,x===`half ${NUM[h]}`&&s===0?`Let op: [[half past ${NUM_EN[h]}]] is een half uur ná ${NUM[h]} uur. In het Nederlands is dat half ${NUM[h+1]}.`:`Je hoorde [[${t.en}]]: dat is ${t.nl}, niet ${x}.`])) }
+        return regel(zin,`Hoe laat vertrekt de trein naar ${c==="London"?"Londen":c}?`,t.nl,fout.map(x=>[x,x===`half ${NUM[h]}`&&s===0?`Let op: [[half past ${NUM_EN[h]}]] is een half uur ná ${NUM[h]} uur. In het Nederlands is dat half ${NUM[h+1]}.`:`Je hoorde [[${t.en}]]: dat is ${t.nl}, niet ${x}.`])) }
       return regel(zin,`Van welk spoor vertrekt de trein?`,`spoor ${sp}`,[[`spoor ${h}`,`${NUM[h]} hoort bij de tijd ([[${t.en}]]), niet bij het spoor.`]].concat(ander(r,[1,2,3,4,5,6,7,8,9],[sp,h],2).map(x=>[`spoor ${x}`,`Je hoorde [[platform ${sp}]], niet ${x}.`]))) }),{id:"K6.bericht"});
     const plek=[["cinema","naar de bioscoop"],["beach","naar het strand"],["zoo","naar de dierentuin"],["park","naar het park"],["swimming pool","naar het zwembad"],["museum","naar het museum"]];
     const reden=[["I have a football match","heeft een voetbalwedstrijd"],["I have a piano lesson","heeft pianoles"],["I'm going to a birthday party","gaat naar een verjaardagsfeest"],["I have a swimming lesson","heeft zwemles"],["I have a dance class","heeft dansles"],["I have to visit my grandma","gaat naar oma"]];
@@ -82,7 +82,7 @@
       if(i%2) return regel(zin,`Wanneer wil ${n} nu afspreken?`,`op ${d2[1]}`,[[`op ${d1[1]}`,`Op [[${d1[0]}]] kan ${n} juist niet: [[I can't meet you on ${d1[0]}]].`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet. ${n} vraagt: [[Can we meet on ${d2[0]} instead?]]`])));
       return regel(zin,`Waarom kan ${n} niet op ${d1[1]}?`,rd[1](n),ander(r,reden,[rd],3).map(x=>[x[1](n),`Dat hoorde je niet. ${n} zegt: [[because ${rd[0]}]].`])) }),{id:"K7.bericht"});
     const ding=[["jacket","de jas"],["backpack","de rugzak"],["skateboard","het skateboard"],["lamp","de lamp"],["watch","het horloge"],["game","het spel"]];
-    const reactie=[["Great, I'll take it!","De klant koopt het."],["Hmm, that's still too expensive for me.","De klant vindt het nog te duur."],["Do you have it in blue?","De klant vraagt naar een andere kleur."],["I'll come back tomorrow.","De klant komt morgen terug."]];
+    const reactie=[["Great, I'll take it!","De klant koopt het."],["Hmm, I need to think about it.","De klant wil er nog over nadenken."],["Do you have it in blue?","De klant vraagt naar een andere kleur."],["I'll come back tomorrow.","De klant komt morgen terug."]];
     luisterZinnen(7,"verhaal","Kort gesprek: in de winkel",maak(26,(r,i)=>{ const d=r.pick(ding), p1=r.pick([20,25,30,40,50,60]), korting=r.pick([5,10,15].filter(x=>p1!==2*x)), p2=p1-korting, re=r.pick(reactie);
       const zin=`Customer: Excuse me, how much is this ${d[0]}? Assistant: It was ${p1} pounds, but today it's only ${p2}. Customer: ${re[0]}`;
       if(i%2){ const extra=[p2+5,p2-5,p1+5].find(x=>x>0&&x!==p1&&x!==korting);
@@ -97,7 +97,7 @@
       if(v===1) return regel(zin,"Hoeveel boeken mag je tegelijk lenen?",`${n} boeken`,[[`${w} boeken`,`${w} is het aantal weken dat je een boek mag houden.`],[`${n+5} boeken`,`Je hoorde [[${n} books at a time]].`],[`${p} boeken`,`${p} is het bedrag in pence per dag te laat.`]]);
       return regel(zin,"Wat betaal je per dag als je een boek te laat terugbrengt?",`${p} pence`,[[`${n} pence`,`${n} is het aantal boeken dat je mag lenen.`],[`${w} pence`,`${w} is het aantal weken.`],[`${p*2} pence`,`Je hoorde [[${p} pence a day]].`]]) }),{id:"K8.bericht"});
     const tijden=[["half past four","half vijf","half vier"],["half past six","half zeven","half zes"],["quarter past five","kwart over vijf","kwart voor vijf"],["quarter to seven","kwart voor zeven","kwart over zeven"],["seven o'clock","zeven uur","half zeven"],["half past three","half vier","half drie"]];
-    const mee=[["your water bottle","je drinkfles"],["your shin pads","je scheenbeschermers"],["your rain jacket","je regenjas"],["a towel","een handdoek"],["your own ball","je eigen bal"]];
+    const mee=[["your water bottle","een drinkfles"],["your shin pads","scheenbeschermers"],["your rain jacket","een regenjas"],["a towel","een handdoek"],["your own ball","een eigen bal"]];
     luisterZinnen(8,"verhaal","Kort gesprek: de trainer belt",maak(28,(r,i)=>{ const [d1,d2]=r.shuffle(DAG.slice(0,5)).slice(0,2), t=r.pick(tijden), m=r.pick(mee), n=r.pick(NAAM);
       const zin=`Coach: Hi ${n}. From now on, training is on ${d1[0]}, not on ${d2[0]} any more. ${n}: OK. What time? Coach: At ${t[0]}. And don't forget ${m[0]}.`;
       const v=i%3;
@@ -108,7 +108,9 @@
   // ---------- niveau 9 ----------
   { const act=[["sports day","de sportdag"],["school trip","het schoolreisje"],["school concert","het schoolconcert"],["talent show","de talentenshow"],["parents' evening","de ouderavond"]];
     const reden=[["the weather forecast is bad","er slecht weer wordt verwacht"],["the hall is being painted","de aula wordt geverfd"],["the bus company is on strike","het busbedrijf staakt"],["several teachers are ill","een aantal leraren ziek is"],["the heating in the gym is broken","de verwarming in de gymzaal kapot is"]];
-    luisterZinnen(9,"informatie","Kort bericht: omroep op school",maak(28,(r,i)=>{ const a=r.pick(act), [d1,d2]=r.shuffle(DAG.slice(0,5)).slice(0,2), rd=r.pick(reden);
+    // keuring 22-12: alleen redenen die bij de activiteit passen (geen schoolreisje verplaatst om de verwarming in de gymzaal)
+    const pastBij={"sports day":[0,4,3],"school trip":[0,2,3],"school concert":[1,3],"talent show":[1,3],"parents' evening":[1,3]};
+    luisterZinnen(9,"informatie","Kort bericht: omroep op school",maak(28,(r,i)=>{ const a=r.pick(act), [d1,d2]=r.shuffle(DAG.slice(0,5)).slice(0,2), rd=reden[r.pick(pastBij[a[0]])];
       const zin=`Attention, students. The ${a[0]}, which was planned for ${d1[0]}, has been moved to ${d2[0]} because ${rd[0]}. More information will follow by email.`;
       if(i%2) return regel(zin,`Wanneer is ${a[1]} nu?`,`op ${d2[1]}`,[[`op ${d1[1]}`,`[[which was planned for ${d1[0]}]]: daar stond het eerst gepland.`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet. Je hoorde [[has been moved to ${d2[0]}]].`])));
       return regel(zin,`Waarom is ${a[1]} verplaatst?`,`omdat ${rd[1]}`,ander(r,reden,[rd],3).map(x=>[`omdat ${x[1]}`,`Die reden hoorde je niet. Je hoorde [[because ${rd[0]}]].`])) }),{id:"K9.bericht"});
@@ -119,10 +121,10 @@
       return regel(zin,`Waarom wil ${b} niet ${p1[1]}?`,`omdat ${p1[3]}`,ander(r,plan,[p1],3).map(x=>[`omdat ${x[3]}`,`Die reden hoorde je niet. ${b} zegt: [[${p1[2]}]].`])) }),{id:"K9.gesprek"});
   }
   // ---------- niveau 10 ----------
-  { const stad=["Dublin","Madrid","Rome","Oslo","Vienna","Lisbon"];
-    luisterZinnen(10,"informatie","Kort bericht: omroep op het vliegveld",maak(28,(r,i)=>{ const c=r.pick(stad), [g1,g2]=r.shuffle([4,7,9,12,15,18,21,24]).slice(0,2), m=r.pick([20,30,40,45]), nr=r.pick([215,308,452,617,734]);
+  { const stad=[["Dublin","Dublin"],["Madrid","Madrid"],["Rome","Rome"],["Oslo","Oslo"],["Vienna","Wenen"],["Lisbon","Lissabon"]];
+    luisterZinnen(10,"informatie","Kort bericht: omroep op het vliegveld",maak(28,(r,i)=>{ const [c,cNL]=r.pick(stad), [g1,g2]=r.shuffle([4,7,9,12,15,18,21,24]).slice(0,2), m=r.pick([20,30,40,45]), nr=r.pick([215,308,452,617,734]);
       const zin=`Passengers on flight ${nr} to ${c}, please note: your gate has changed from gate ${g1} to gate ${g2}. Boarding will now start ${m} minutes later than planned.`;
-      if(i%2) return regel(zin,`Naar welke gate moeten de reizigers naar ${c}?`,`gate ${g2}`,[[`gate ${g1}`,`[[from gate ${g1}]]: dat was de oude gate.`],[`gate ${m}`,`${m} is het aantal minuten vertraging.`],[`gate ${nr}`,`${nr} is het nummer van de vlucht.`]]);
+      if(i%2) return regel(zin,`Naar welke gate moeten de reizigers naar ${cNL}?`,`gate ${g2}`,[[`gate ${g1}`,`[[from gate ${g1}]]: dat was de oude gate.`],[`gate ${m}`,`${m} is het aantal minuten vertraging.`],[`gate ${nr}`,`${nr} is het nummer van de vlucht.`]]);
       const ander2=[10,15,20,30,40,45,50].filter(x=>x!==m&&x!==g1&&x!==g2);
       return regel(zin,"Hoeveel later begint het instappen?",`${m} minuten`,[[`${g2} minuten`,`${g2} is de nieuwe gate.`],[`${g1} minuten`,`${g1} is de oude gate.`],[`${r.pick(ander2)} minuten`,`Je hoorde [[${m} minutes later than planned]].`]]) }),{id:"K10.bericht"});
     luisterZinnen(10,"verhaal","Kort gesprek: een kamer boeken",maak(36,(r,i)=>{ const [d1,d2]=r.shuffle(DAG).slice(0,2), p=r.pick([75,85,90,110,120]), ontbijt=r.f()<0.5, ho=r.pick(["Park Hotel","Sea View Hotel","Station Hotel"]);
@@ -141,7 +143,7 @@
       if(v===1) return regel(zin,`Wat betaalt een student op dinsdag in ${mu[1]}?`,`${h} pond`,[[`${p} pond`,"Op een doordeweekse dag betalen studenten de halve prijs: [[half price]]."],["niets",`Gratis is alleen voor kinderen onder de ${leeftijd}.`],[`${p+h} pond`,`Je hoorde [[${p} pounds]] en [[half price]]: dat is ${h} pond.`]]);
       return regel(zin,`Wat betaalt een kind van ${leeftijd-1} in ${mu[1]}?`,"niets",[[`${p} pond`,`[[Children under ${leeftijd} go free]]: een kind van ${leeftijd-1} betaalt niets.`],[`${h} pond`,"De halve prijs is voor studenten."],[`${p*2} pond`,"Dat bedrag hoorde je niet."]]) }),{id:"K11.bericht"});
     const mening=[
-      ["homework should be banned","huiswerk verboden moet worden","a month without homework, my marks went down","een maand zonder huiswerk, waarin de cijfers zakten","a little homework helps you remember things","een beetje huiswerk helpt om dingen te onthouden"],
+      ["homework should be banned","huiswerk verboden moet worden","a month without homework and lower marks","een maand zonder huiswerk, waarin de cijfers zakten","a little homework helps you remember things","een beetje huiswerk helpt om dingen te onthouden"],
       ["phones should be allowed in class","telefoons in de les mogen","I noticed how often I checked my phone","merken hoe vaak er op de telefoon gekeken werd","phones distract too much","telefoons te veel afleiden"],
       ["school should start later","school later moet beginnen","we tried it for a week","een proefweek waarin school later begon","it doesn't really matter when school starts","het niet zoveel uitmaakt hoe laat school begint"],
       ["online friends aren't real friends","vrienden online geen echte vrienden zijn","an online friend helped me through a difficult time","hulp van een online vriend in een moeilijke tijd","online friends can be real friends too","online vrienden ook echte vrienden kunnen zijn"],
@@ -165,7 +167,8 @@
       ["pupils who eat breakfast","concentrate better in class","relied on what the pupils remembered about their breakfast","het alleen uitging van wat leerlingen zich herinnerden","ontbijten"]];
     luisterZinnen(12,"informatie","Kort bericht: nieuws over een onderzoek",maak(28,(r,i)=>{ const s=r.pick(studie), pct=r.pick([58,62,64,71,73]), n=r.pick([300,450,800,1200]);
       const zin=`According to a new study of ${n} ${s[0]}, ${pct} percent ${s[1]}. However, the researchers point out that the study ${s[2]}, so the results should be treated with caution.`;
-      if(i%2) return regel(zin,`Waarom moet je voorzichtig zijn met het onderzoek over ${s[4]}?`,`omdat ${s[3]}`,ander(r,studie,[s],3).map(x=>[`omdat ${x[3]}`,`Dat zeggen de onderzoekers niet. Je hoorde [[the study ${s[2]}]].`]));
+      const zelfrap=[studie[1],studie[6]];   // keuring 22-12: allebei zelfrapportage, nooit elkaars foute keuze
+      if(i%2) return regel(zin,`Waarom moet je voorzichtig zijn met het onderzoek over ${s[4]}?`,`omdat ${s[3]}`,ander(r,studie.filter(x=>!(zelfrap.includes(x)&&zelfrap.includes(s)&&x!==s)),[s],3).map(x=>[`omdat ${x[3]}`,`Dat zeggen de onderzoekers niet. Je hoorde [[the study ${s[2]}]].`]));
       return regel(zin,`Welk percentage noemt het bericht over ${s[4]}?`,`${pct} procent`,[[`${pct+10} procent`,`Je hoorde [[${pct} percent]], niet ${pct+10}.`],[`${100-pct} procent`,`Je hoorde [[${pct} percent]], niet ${100-pct}.`],[`${pct-20} procent`,`Je hoorde [[${pct} percent]].`]]) }),{id:"K12.bericht"});
     const debat=[
       ["Surely everyone should learn to code","iedereen zou moeten leren programmeren","coding teaches you to think logically","je van programmeren logisch leert denken","not everyone needs it for their future job","niet iedereen het nodig heeft voor later","programmeren saai is voor de meeste leerlingen","computers het programmeren straks zelf doen"],

@@ -45,7 +45,11 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     // herkeuring 17-12: de tip over twee getallen of dagen alleen als je echt getallen of dagen hoort
     // herkeuring ronde 3: pas vanaf twee getallen of dagen ('one' telt niet mee: a one-way ticket, the blue one)
     const getal=(String(it.dictee||'').match(/\d+|\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi)||[]).length>=2;
-    const tips=TIP[ld.dom].filter(x=>getal||!/getallen of dagen/.test(x));
+    // keuring 22-12: en alleen als het antwoord zelf om een getal, tijd of dag gaat
+    const antwGetal=/\d|\b(twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|twintig|dertig|veertig|vijftig|maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i.test(String(it.antw||''));
+    // keuring 22-12: de tip over but, because en not alleen als die woorden er ook in zitten
+    const signaal=/\b(but|because|not|however)\b|n't\b/i.test(String(it.dictee||''));
+    const tips=TIP[ld.dom].filter(x=>((getal&&antwGetal)||!/getallen of dagen/.test(x))&&(ld.dom!=='K'||signaal||!/because/.test(x)));
     const t=tips[Math.floor(it.seed/3)%tips.length];
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
     return it };

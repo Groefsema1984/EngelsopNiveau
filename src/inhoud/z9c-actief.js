@@ -3,6 +3,12 @@
 //    het woord dat op de open plek hoort. Meerkeuze blijft als tweede vorm (toetsen, dyslexiemodus).
 // getallen als woord: ook goed als cijfer
 const GETAL_GAT_EN=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const RANG_EN={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10,eleventh:11,twelfth:12,thirteenth:13,fourteenth:14,fifteenth:15,sixteenth:16,seventeenth:17,eighteenth:18,nineteenth:19,twentieth:20,thirtieth:30};
+const rangEN=w=>{ const n=RANG_EN[w]; if(!n) return []; const s=n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th'; return [n+s,String(n)] };
+// Britse spelling -> Amerikaanse spelling (centre -> center, favour -> favor, cancelled -> canceled, recognises -> recognizes)
+const amEN=w=>{ const u=w.replace(/^(.*[vlnbmi])our(s|ed|ing|ite|ites|able)?$/,(m,a,b)=>w==='flour'?m:a+'or'+(b||'')).replace(/(cent|met|lit|theat|fib|lus)re(s?)$/,'$1er$2')
+    .replace(/(cance|trave|labe|mode|fue|signa|tota|quarre)ll(ed|ing|er|ers)$/,'$1l$2').replace(/(recogn|real|organ|apolog|critic|emphas|summar|memor|priorit|minim|maxim|special|standard|civil|modern|categor|sympath|util|visual|final|global|author)is(e|es|ed|ing|ation)$/,'$1iz$2')
+    .replace(/(anal|paral)ys(e|es|ed|ing)$/,'$1yz$2').replace(/(catal|dial|monol)ogue$/,'$1og'); return u!==w?[u]:[] };
 const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100,thousand:1000};
 // 2) Citeren en kort antwoord (L9-L12, leerdoel L{n}.citeren): zoals op het centraal examen. Citeer de eerste twee woorden
 //    van de zin die het antwoord geeft, of typ een kort antwoord (getal, jaartal, naam).
@@ -15,7 +21,8 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
   // ---------- 1) gatendictee ----------
   const STOP=('about above after again also always another anyone anything around because been before being below between both bring came come could does doing done down during each else even ever every from gets getting give goes going gone have having here hers herself himself into itself just know made make many might more most much must myself need never next only other ours over really said same says should since some something such sure take than that their them then there these they thing think this those though through told took very want wants were what when where whether which while will with would your yours yourself yeah okay sorry thanks thank please hello well right still back last first lots quite');
   const stop=new Set(STOP.split(' '));
-  const zinnenVan=t=>String(t).replace(/\b[A-Z][a-zA-Z]*( [A-Z][a-zA-Z]*)?:\s/g,'|').split(/\||(?<=[.!?])\s+/).map(z=>z.trim()).filter(Boolean);
+  // keuring 22-12: ook sprekers van twee woorden ('Shop assistant:') en regie ('Voice (reading the note):') zijn geen gesproken tekst
+  const zinnenVan=t=>String(t).replace(/\b[A-Z][a-zA-Z]*( [A-Z][a-zA-Z]*)?:\s/g,'|').replace(/(?:^|(?<=\||[.!?]\s))\s*[A-Z][a-z]+(?: [a-z]+)?(?: \([^)]*\))?:\s/g,'|').split(/\||(?<=[.!?])\s+/).map(z=>z.trim()).filter(Boolean);
   for(let n=5;n<=12;n++){
     const bron=new Set();
     LDS.filter(l=>l.dom==='K'&&l.niv===n&&l.pool).forEach(l=>l.pool.forEach(p=>{ if(p.f&&p.f.tekst) zinnenVan(p.f.tekst).forEach(z=>bron.add(z)); else if(p.zin) bron.add(p.zin.trim()) }));
@@ -30,12 +37,16 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
       uitleg:'Luister naar de hele zin, ook als je het woord al denkt te weten. Let op klanken die samensmelten ([[going to]] klinkt als [[gonna]]). Schrijf het woord zoals je het hoort. Controleer daarna de spelling: past het in de zin?',
       // checkronde 17-12: eerst foute keuzes die erop lijken (zelfde beginletter, zelfde uitgang -ed/-ing/-s), dan pas de rest
       gen:r=>{ const it=r.pick(items); const w=it.w.toLowerCase(), lijk=x=>{ x=x.toLowerCase(); return (x[0]===w[0]?2:0)+(x.slice(-2)===w.slice(-2)?2:0)+(x.slice(-1)===w.slice(-1)?1:0) };
-        const f=r.shuffle(woorden.filter(x=>x!==it.w&&Math.abs(x.length-it.w.length)<=3&&!new RegExp('\\b'+x+'\\b','i').test(it.zin))).sort((a,b)=>lijk(b)-lijk(a)).slice(0,3); return {zin:it.zin,w:it.w,f} },
+        // keuring 22-12: na 'an' alleen foute keuzes met een klinkerklank, na 'a' alleen met een medeklinker ('After an ___': niet alleen hour)
+        const lw=(it.zin.match(new RegExp('\\b(a|an)\\s+'+it.w+'\\b','i'))||[])[1], klinker=x=>/^(?:[aeiou]|hour|honest|honou?r)/i.test(x)&&!/^(?:uni|use|eu|one)/i.test(x);
+        const past=x=>!lw||(lw.toLowerCase()==='an')===klinker(x);
+        const f=r.shuffle(woorden.filter(x=>x!==it.w&&past(x)&&Math.abs(x.length-it.w.length)<=3&&!new RegExp('\\b'+x+'\\b','i').test(it.zin))).sort((a,b)=>lijk(b)-lijk(a)).slice(0,3); return {zin:it.zin,w:it.w,f} },
       dictee:v=>v.zin,
       vraag:v=>`🎧 Luister naar de zin. Welk woord hoort op de open plek?<br>${gat(v)}`,
       opties:v=>[[E(esc(v.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren'])),
       // 'fifteen' of '15' is allebei goed gehoord
-      antw:v=>v.w, alt:v=>{ const g=GETAL_GAT_EN.indexOf(v.w.toLowerCase()); return g>0?[String(g)]:(GETAL_TIENTAL_EN[v.w.toLowerCase()]?[String(GETAL_TIENTAL_EN[v.w.toLowerCase()])]:[]) },
+      // keuring 22-12: ook rangtelwoorden als cijfer ('14th') en de Amerikaanse spelling (center, favor, canceled) zijn goed gehoord
+      antw:v=>v.w, alt:v=>{ const w=v.w.toLowerCase(), g=GETAL_GAT_EN.indexOf(w); return (g>0?[String(g)]:(GETAL_TIENTAL_EN[w]?[String(GETAL_TIENTAL_EN[w])]:[])).concat(rangEN(w),amEN(w)) },
       fouten:v=>v.f.map(x=>[x,`Luister nog een keer: op de open plek hoor je het woord ${E(esc(v.w))}.`,'luisteren']),
       goedUitleg:v=>`Je hoorde: ${E(esc(v.zin))}`, gatPool:items});
   }
