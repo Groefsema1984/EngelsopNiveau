@@ -19,7 +19,7 @@ const SCHRIJF_VALKUILEN=[
   [/\bmore\s+(better|worse|bigger|smaller|easier|nicer|older|younger|faster)\b/i, 'Dubbele vergelijking: zeg <b>better</b> of <b>bigger</b>, zonder more.'],
   [/\bpeoples\b/i, '<b>People</b> is al meervoud: one person, two people.'],
   [/\b(did|didn't|did not)\s+\w+ed\b/i, 'Na <b>did</b> en <b>didn\'t</b> komt de basisvorm: I didn\'t play (niet: didn\'t played).'],
-  [/(?<!\b(?:does|did|can|could|will|would|should|must|may|might|doesn't|didn't|to|let|make|help|and|or)\s)\b(he|she|it)\s+(have|do|go|like|want|live|play|need|know|think|love|hate|work)\b/i, 'Bij he, she en it komt er in de tegenwoordige tijd een <b>-s</b> achter het werkwoord: she likes, he has, it goes.'],
+  [/(?:^|[^A-Za-z'\s]\s*|(?:^|[^A-Za-z'])(?!(?:does|did|can|could|will|would|should|must|may|might|doesn't|didn't|to|let|make|help|and|or)\s)[A-Za-z']+\s+)(he|she|it)\s+(have|do|go|like|want|live|play|need|know|think|love|hate|work)\b/i, 'Bij he, she en it komt er in de tegenwoordige tijd een <b>-s</b> achter het werkwoord: she likes, he has, it goes.'],
   [/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english|dutch)\b/, 'Dagen, maanden en talen krijgen in het Engels een <b>hoofdletter</b>: Monday, July, English, Dutch.'],
   [/\b(you|we|they)\s+was\b/i, 'Bij <b>you, we en they</b> gebruik je <b>were</b>: they were, we were.'],
   [/\bI\s+were\b/, 'Bij I gebruik je <b>was</b>: I was (behalve in if I were you).'],
@@ -28,7 +28,7 @@ const SCHRIJF_VALKUILEN=[
   [/\b\w+n't\b|\b(I'm|I've|I'll|I'd|you're|we're|they're|it's|that's|there's|let's)\b/i, 'In een formele tekst schrijf je woorden voluit: <b>do not, I am, it is</b> in plaats van don\'t, I\'m, it\'s.', true],
 ];
 function schrijfWoorden(t){ return String(t||'').split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length }
-function schrijfZinnen(t){ return String(t||'').replace(/\b(e\.g|i\.e|a\.m|p\.m|etc|Mr|Mrs|Ms|Dr|St|no)\./gi,'$1·').split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean) }
+function schrijfZinnen(t){ return String(t||'').replace(/\b(e\.g|i\.e|a\.m|p\.m|etc|Mr|Mrs|Ms|Dr|St|no)\./gi,'$1·').replace(/([.!?])\s+/g,'$1\u0001').split(/\u0001|\n+/).map(x=>x.trim()).filter(Boolean) }
 // automatisch nakijken: geeft {woorden, punten:[{t,ok}], fouten:[{uitleg, voorbeeld}]}
 function schrijfNakijken(o,tekst){
   const n=schrijfWoorden(tekst), punten=o.punten.map(([t,r])=>({t,ok:new RegExp(r,'i').test(tekst)})), fouten=[];

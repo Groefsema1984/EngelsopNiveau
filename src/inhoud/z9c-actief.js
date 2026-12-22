@@ -22,7 +22,7 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
   const STOP=('about above after again also always another anyone anything around because been before being below between both bring came come could does doing done down during each else even ever every from gets getting give goes going gone have having here hers herself himself into itself just know made make many might more most much must myself need never next only other ours over really said same says should since some something such sure take than that their them then there these they thing think this those though through told took very want wants were what when where whether which while will with would your yours yourself yeah okay sorry thanks thank please hello well right still back last first lots quite');
   const stop=new Set(STOP.split(' '));
   // keuring 22-12: ook sprekers van twee woorden ('Shop assistant:') en regie ('Voice (reading the note):') zijn geen gesproken tekst
-  const zinnenVan=t=>String(t).replace(/\b[A-Z][a-zA-Z]*( [A-Z][a-zA-Z]*)?:\s/g,'|').replace(/(?:^|(?<=\||[.!?]\s))\s*[A-Z][a-z]+(?: [a-z]+)?(?: \([^)]*\))?:\s/g,'|').split(/\||(?<=[.!?])\s+/).map(z=>z.trim()).filter(Boolean);
+  const zinnenVan=t=>String(t).replace(/\b[A-Z][a-zA-Z]*( [A-Z][a-zA-Z]*)?:\s/g,'|').replace(/(^|\||[.!?]\s)\s*[A-Z][a-z]+(?: [a-z]+)?(?: \([^)]*\))?:\s/g,'$1|').replace(/([.!?])\s+/g,'$1|').split('|').map(z=>z.trim()).filter(Boolean);
   for(let n=5;n<=12;n++){
     const bron=new Set();
     LDS.filter(l=>l.dom==='K'&&l.niv===n&&l.pool).forEach(l=>l.pool.forEach(p=>{ if(p.f&&p.f.tekst) zinnenVan(p.f.tekst).forEach(z=>bron.add(z)); else if(p.zin) bron.add(p.zin.trim()) }));
@@ -171,12 +171,12 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
     const pool=[];
     for(const [titel,vragen] of Object.entries(CITEER[n])){
       const t=TEKSTEN_EN.find(x=>x.niv===n&&x.titel===titel); if(!t) continue;
-      const zinnen=t.tekst.flatMap(a=>kaal(a).split(/(?<=[.!?…])\s+(?=["“]?[A-Z])/)).filter(z=>z.split(' ').length>=3);
+      const zinnen=t.tekst.flatMap(a=>kaal(a).replace(/([.!?…])\s+(?=["“]?[A-Z])/g,'$1\u0001').split('\u0001')).filter(z=>z.split(' ').length>=3);
       vragen.forEach(q=>{ const [soort,vraag,goed,uitleg,fout]=q;
         // afleiders uit ANDERE alinea's dan die in de vraag: dan is er zeker maar één goed antwoord
         const an=+((vraag.match(/alinea (\d+)/)||[])[1]||0);
-        const andere=t.tekst.filter((a,i)=>i+1!==an).flatMap(a=>kaal(a).split(/(?<=[.!?…])\s+(?=["“]?[A-Z])/)).filter(z=>z.split(' ').length>=3).map(eersteTwee).filter(x=>/^[A-Za-z]+[,:;]? [A-Za-z]/.test(x));
-        const zelfde=an?kaal(t.tekst[an-1]||'').split(/(?<=[.!?…])\s+(?=["“]?[A-Z])/).filter(z=>z.split(' ').length>=3).map(eersteTwee).filter(x=>/^[A-Za-z]+[,:;]? [A-Za-z]/.test(x)):[];
+        const andere=t.tekst.filter((a,i)=>i+1!==an).flatMap(a=>kaal(a).replace(/([.!?…])\s+(?=["“]?[A-Z])/g,'$1\u0001').split('\u0001')).filter(z=>z.split(' ').length>=3).map(eersteTwee).filter(x=>/^[A-Za-z]+[,:;]? [A-Za-z]/.test(x));
+        const zelfde=an?kaal(t.tekst[an-1]||'').replace(/([.!?…])\s+(?=["“]?[A-Z])/g,'$1\u0001').split('\u0001').filter(z=>z.split(' ').length>=3).map(eersteTwee).filter(x=>/^[A-Za-z]+[,:;]? [A-Za-z]/.test(x)):[];
         const isGoed=x=>goed.some(g=>zonderLeestekens(g).toLowerCase()===zonderLeestekens(x).toLowerCase());
         let f=soort==='citeer'?[...new Set(andere)].filter(x=>!isGoed(x)):fout;
         if(soort==='citeer'&&f.length<3) f=f.concat([...new Set(zelfde)].filter(x=>!isGoed(x)&&!f.includes(x)));

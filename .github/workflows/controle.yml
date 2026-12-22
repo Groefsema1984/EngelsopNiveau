@@ -35,6 +35,8 @@ jobs:
         run: node tools/kerndoelen.js
       - name: Verbodencheck (nooit hangen)
         run: node tools/verbodencheck.js
+      - name: Oude iPads (geen regex-lookbehind, Safari onder 16.4)
+        run: node tools/oudesafaritest.js
       - name: Leesnorm per zin (groep 3-8)
         run: node tools/leesnorm.js
       - name: Verklappers bij meerkeuze
