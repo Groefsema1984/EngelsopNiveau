@@ -241,7 +241,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '167f91e4d5';
+const BOUW = '57b5cb7427';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -9596,7 +9596,7 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
     "@Neither Tom ___ his sister wanted to go to the party.|nor|or§Bij neither hoort nor.|and§Neither ... nor = geen van beiden.",
     "@I fell asleep ___ the middle of the film.|in|at§De vaste combinatie is in the middle of.|on§On the middle bestaat niet in deze betekenis.",
     "@Take an umbrella ___ case it rains.|in|for§De vaste combinatie is in case (voor het geval dat).|on§On case bestaat niet.",
-    "@___ feeling tired, she finished the race.|Despite|Although§Na although komt een hele zin met onderwerp en werkwoord. Hier staat feeling: despite.|However§However staat niet voor een -ing-vorm aan het begin van zo'n zin.",
+    "@___ the noise outside, the baby slept well.|Despite|Although§Na although komt een hele zin met onderwerp en werkwoord. Hier staat alleen the noise: despite.|However§However kan niet voor een zelfstandig naamwoord als the noise staan.",
     "@This is the house ___ my grandfather was born.|where|which§Met which heb je ook in nodig (in which). Eén woord voor een plaats: where.|who§Who gebruik je voor personen.",
     "@I'd rather stay at home ___ go out tonight.|than|then§Then = dan (daarna). Bij een vergelijking: than.|to§Na would rather ... komt than.",
     "@He asked me ___ I had ever been to Scotland.|if|that§Bij een ja-neevraag in de indirecte rede gebruik je if of whether.|what§What past niet: het is een ja-neevraag.",
@@ -9618,7 +9618,7 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
   const KWT=[
     [kwt("I last saw Anna three years ago.","HAVEN'T","I ___ three years."),"haven't seen Anna for",["have not seen Anna for"],"haven't seen Anna since§Since hoort bij een beginpunt. Bij een tijdsduur (three years): for.","didn't see Anna for§Het gaat tot nu toe: present perfect, haven't seen."],
     [kwt("It isn't necessary for you to come.","HAVE","You ___ come."),"don't have to",["do not have to"],"mustn't have to§Mustn't en have to samen kan niet.","haven't to§In het Engels zeg je don't have to."],
-    [kwt("They will build a new school next year.","BE","A new school ___ next year."),"will be built",[],"will be build§Na be komt het voltooid deelwoord: built.","is being built§Next year gaat over de toekomst: will be built."],
+    [kwt("They will build a new school next year.","BE","A new school ___ next year."),"will be built",["is going to be built"],"will be build§Na be komt het voltooid deelwoord: built.","will built§Na will komt be + voltooid deelwoord: will be built."],
     [kwt("I'm sorry that I didn't study harder.","WISH","I ___ harder."),"wish I had studied",["wish I'd studied"],"wish I studied§Spijt over het verleden: wish + past perfect (had studied).","wish I would study§Wish + would gaat over iets wat je anders wilt zien, niet over spijt achteraf."],
     [kwt("'I'll call you tomorrow,' Tom said to me.","WOULD","Tom told me that he ___ the next day."),"would call me",[],"will call me§In de indirecte rede wordt will: would.","would called me§Na would komt het hele werkwoord: call."],
     [kwt("Perhaps she missed the train.","MIGHT","She ___ the train."),"might have missed",[],"might missed§Na might komt have + voltooid deelwoord.","might has missed§Na might komt altijd have, nooit has."],
@@ -9663,7 +9663,7 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
   // ---------- Multiple matching: wie zegt het? ----------
   const SETS=[
     {t:"Four teenagers talk about their weekend jobs. <b>Amira:</b> I work at a riding school. The pay is low, but I can ride the horses for free. <b>Ben:</b> I deliver newspapers at six in the morning. It's quiet, and I'm home before anyone else is awake. <b>Chloe:</b> I help at my uncle's restaurant. It's hard work, but I'm learning to cook. <b>Daniel:</b> I tutor younger children in maths. I'm saving for a laptop.",
-     v:[["Who gets something extra apart from money?","Amira","Chloe§Chloe leert koken, maar zegt niets over iets gratis krijgen.","Ben§Ben noemt alleen dat het rustig is."],
+     v:[["Who can use something for free at work?","Amira","Chloe§Chloe leert koken, maar zegt niets over iets gratis gebruiken.","Ben§Ben noemt alleen dat het rustig is."],
         ["Who starts work very early?","Ben","Daniel§Daniel noemt geen tijd.","Amira§Amira zegt niets over de tijd."],
         ["Who is learning a new skill?","Chloe","Daniel§Daniel geeft les; hij leert zelf geen nieuwe vaardigheid.","Amira§Amira rijdt al paard en noemt niets nieuws."],
         ["Who is saving for something?","Daniel","Amira§Amira zegt dat het loon laag is, niet waarvoor ze spaart.","Ben§Ben zegt niets over sparen."]]},
