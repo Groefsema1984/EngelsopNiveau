@@ -45,8 +45,12 @@ De motor is dezelfde als die van Rekenen en Taal op Niveau; hier staat wat speci
 ## Grammatica en schrijven
 - Grammatica wordt in context aangeboden (in een zin of kort bericht), met een vaste denkstap per onderwerp in de **regelkaart**
   (bijvoorbeeld: signaalwoord → tijd → vorm).
-- Schrijven wordt (nog) niet met AI beoordeeld. De app oefent deelvaardigheden die wel na te kijken zijn: berichten ordenen, verbindingswoorden,
-  formeel tegenover informeel, de fout in een tekst vinden en herschrijven. Dat vervangt geen echte schrijfopdrachten met feedback.
+- Schrijven oefent de leerling op twee manieren. Er zijn deelvaardigheden die de app zelf nakijkt: berichten ordenen, verbindingswoorden,
+  formeel tegenover informeel, de fout in een tekst vinden en herschrijven. Daarnaast zijn er echte schrijfopdrachten (een bericht, mail,
+  verhaal of betoog per niveau). Daar kijkt de app alleen na wat zeker kan: het aantal woorden, of de inhoudspunten erin lijken te staan,
+  en bekende fouten van Nederlanders, steeds met uitleg. Daarna vergelijkt de leerling de eigen tekst met een modeltekst en vinkt een
+  checklist af. Er komt geen AI aan te pas, en de tekst blijft op het apparaat: hij gaat nooit naar de server.
+- Een cijfer voor een schrijftekst geeft de app niet. Beoordeling met feedback blijft een taak voor de docent.
 
 ## Algemene leerprincipes (zoals in Rekenen en Taal op Niveau)
 Ophaaloefening (retrieval practice), gespreide herhaling, uitgewerkte voorbeelden met afnemende ondersteuning (fading), interleaving van
@@ -61,5 +65,10 @@ verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoed
 - Welke leerdoelen bij welke kerndoelen, ERK-niveaus en eindtermen horen, staat in DEKKING.md (gemaakt met `node tools/dekking.js`).
 
 ## Gegevens
-Zoals in Rekenen en Taal op Niveau: alleen naam, groep/klas en oefengegevens, opgeslagen in een eigen Google Sheet. Gesproken antwoorden
-worden niet door de app opgeslagen; zie hierboven voor de spraakdienst van de browser.
+Engels op Niveau is anoniem door ontwerp, net als de andere vakken van Op Niveau. Er zijn geen cookies en er is geen tracking door derden.
+- Thuis blijft alles op het apparaat. Een naam die het kind in de app kiest, gaat nooit naar de server.
+- Op school staat op de server van een leerling alleen een nummer in de klas, met de oefengegevens (getallen). Namen koppelt de school
+  zelf, op papier of in een eigen lijst; die komen niet bij Op Niveau.
+- Schrijfteksten en gesproken antwoorden worden niet door de app opgeslagen. Zie hierboven voor de spraakdienst van de browser: daarom
+  staat de microfoon op school uit tot de school hem aanzet.
+Het volledige privacybeleid staat op [op-niveau.nl/privacy](https://op-niveau.nl/privacy.html).

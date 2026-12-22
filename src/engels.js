@@ -83,7 +83,9 @@ nakijk=function(){
   const beste=Math.max(...(Q.zegAlts||[Q.zegTekst]).map(a=>Math.max(...doelen.map(d=>zegScore(a,d)))));
   const goed=beste>=ZEG_GRENS-1e-9;
   if(goed){ S.zegGoed=(S.zegGoed||0)+1 }
-  return {goed,gegeven:Q.zegTekst,juist:z.doel,fb:goed?'':`Ik hoorde "${esc(Q.zegTekst)}". Het moest zijn: <b lang="en">${esc(z.doel)}</b>. Luister nog een keer en let op elk woord.`,mis:goed?'':'uitspraak'};
+  // privacy 22-12: de herkende tekst gaat nooit naar de server (een kind kan ook iets anders zeggen). Alleen het doel als het goed was, anders bijna of fout.
+  const gegeven=goed?z.doel:(beste>=ZEG_GRENS*0.6?'bijna':'fout');
+  return {goed,gegeven,juist:z.doel,fb:goed?'':`Ik hoorde "${esc(Q.zegTekst)}". Het moest zijn: <b lang="en">${esc(z.doel)}</b>. Luister nog een keer en let op elk woord.`,mis:goed?'':'uitspraak'};
 };
 
 // ----- ERK-meter: per vaardigheid het geschatte ERK-niveau en het doel van de eigen leerweg -----

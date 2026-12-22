@@ -82,6 +82,7 @@ jobs:
           node tools/aantalkiezentest.js 8765
           node tools/itemtest.js
           node tools/steuntest.js
+          node tools/spreekprivacytest.js
           node tools/filmtest.js
           node tools/installtest.js
           node tools/xsstest.js

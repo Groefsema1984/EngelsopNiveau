@@ -55,19 +55,6 @@ Klik op **Docent** en log in met uw e-mailadres: u krijgt een code per e-mail, e
 schrijven, Spreken), de hardnekkigste fouten, denkfouten per categorie (bijv. "-s vergeten bij he/she/it", "valse vriend",
 "letterlijk vertaald"), signalen, de analyse van de vragen, opdrachten voor de klas en de terugblik van vandaag met **Op het bord**.
 
-## Oude schoolserver (niet meer nodig)
-Scholen lopen via het platform van Op Niveau (zie hierboven). De stappen hieronder horen bij de oude opzet met een eigen Google Sheet
-en Apps Script en zijn alleen nog ter informatie.
-1. Maak een nieuwe Google Sheet "Engels op Niveau – resultaten". Kies Extensies › Apps Script.
-2. Plak de inhoud van `server/Code.gs` in het script en sla op.
-3. Projectinstellingen › Scripteigenschappen: voeg `DOCENT_CODE` toe met een eigen code en `MASTER_CODE` met de master-ontwikkelaarscode
-   (dezelfde als in de andere apps). Voeg ook `INSCHRIJFCODE` toe (één of meer codes, met komma ertussen); zonder code kan niemand zelf een account maken.
-4. Kies de functie `setup` en klik op Uitvoeren (geef toestemming). De tabbladen worden aangemaakt.
-5. Implementeren › Nieuwe implementatie › Web-app: uitvoeren als **jijzelf**, toegang **iedereen**. Kopieer de URL.
-6. Bouw de app met die URL: `ENDPOINT=<de URL> python3 src/build.py` en zet `index.html` en het nieuwe `app.*.js` op GitHub.
-
-Na een wijziging in Code.gs: Implementeren › Implementaties beheren › bewerken › Nieuwe versie (de URL blijft hetzelfde).
-
 ## Master-ontwikkelaarsinlog (alleen voor de maker)
 Eén persoonlijke code opent alle apps. Typ hem in het veld **Docentcode** (zonder server: **Ontwikkelaarscode**). De app zet de
 ontwikkelaarsmodus aan (alle niveaus open, elk vraagtype bekijken) en opent, als de server de code kent, ook het docentendashboard.
