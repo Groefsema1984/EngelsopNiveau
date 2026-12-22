@@ -250,6 +250,7 @@ MORFOLOGIK_RULE_NL_NL | Westbay | Westbay Leisure Centre
 MORFOLOGIK_RULE_NL_NL | Wonderlab | Een gezin met een kind van 9 wil naar Wonderlab. Wat moeten ze doen?
 MORFOLOGIK_RULE_NL_NL | Wonderlab | een kaartje kopen voor Wonderlab
 MORFOLOGIK_RULE_NL_NL | Zeigarnik | Wat viel Zeigarnik op in het café?
+MORFOLOGIK_RULE_NL_NL | Zeker-fout | Zeker-fout nog één keer
 MORFOLOGIK_RULE_NL_NL | af-schrijf-controleer | Kijk-zeg-dek af-schrijf-controleer. Laat lastige woorden in een eigen woordenlijstje verzamelen en wekelijks herhalen in de flits.
 MORFOLOGIK_RULE_NL_NL | au-klank | Het is house. De au-klank schrijf je hier als ou, en er komt een e achter.
 MORFOLOGIK_RULE_NL_NL | au-klank | Het is house. De au-klank schrijf je hier als ou. Er komt een e achter.
