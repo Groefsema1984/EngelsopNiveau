@@ -2,16 +2,12 @@
 
 Loop deze lijst één keer door op een **echte iPad** (liefst de oudste die op school gebruikt wordt) en met een tweede apparaat (telefoon of laptop) als "tweede leerling" of docent. Reken op ongeveer een uur. Noteer bij elk punt dat niet klopt wat je zag, met een schermafbeelding. Stuur die door, dan los ik het op.
 
-Tip: gebruik testnamen die met **Test** beginnen (bijvoorbeeld *Test Anna*), dan zijn ze na afloop makkelijk terug te vinden en te verwijderen in de Sheet.
+Tip: de server kent alleen nummers. Gebruik een aparte testklas, dan kun je die na afloop in één keer verwijderen.
 
-## 0. Server klaarzetten (10 min, op de laptop)
-Engels op Niveau krijgt een **eigen** server (zie HANDLEIDING-DOCENT.md, "De server installeren"). Nog te doen:
-- [ ] Sheet *Engels op Niveau – resultaten* met Apps Script gemaakt; `MASTER_CODE` en `INSCHRIJFCODE` ingesteld.
-- [ ] Projectinstellingen › Scripteigenschappen › `DOCENT_CODE` ingesteld (eigen code voor collega's).
-- [ ] GitHub › Settings › Pages staat aan (branch *main*, map */ (root)*); custom domain `engelsopniveau.nl`, HTTPS aan; de app opent op https://engelsopniveau.nl/ en https://engels-op-niveau.nl/ stuurt door.
-- [ ] Functie **setup** uitgevoerd (maakt ook het verborgen tabblad *Wachtrij*).
-- [ ] Functie **belastingTest** uitgevoerd. Het uitvoeringslog noemt de tijd per opslag en hoeveel leerlingen tegelijk kunnen. Noteer: ____ ms, ____ leerlingen.
-- [ ] Functie **ruimTestOp** uitgevoerd; de testleerling *Belasting Test* is weg uit Leerlingen.
+## 0. Klaarzetten (5 min)
+Scholen lopen via het platform van Op Niveau. Er is geen eigen server of Sheet meer.
+- [ ] Een testklas met inlogkaartjes is aangemaakt in het schoolbeheer van op-niveau.nl.
+- [ ] De app opent op https://engelsopniveau.nl/ en https://engels-op-niveau.nl/ stuurt door.
 
 ## 1. Installeren en starten (iPad)
 - [ ] Open de app in Safari, kies Delen › **Zet op beginscherm**. Open de app vanaf het beginscherm.
@@ -19,10 +15,10 @@ Engels op Niveau krijgt een **eigen** server (zie HANDLEIDING-DOCENT.md, "De ser
 - [ ] Draai de iPad: liggend en staand ziet alles er goed uit.
 
 ## 2. Nieuwe leerling en instaptoets
-- [ ] Account maken met naam + groep/klas. Leerling-ID en herstelcode verschijnen. **Schrijf ze op.**
+- [ ] Inloggen met een inlogkaartje van de testklas. Thuis: koppelen met de code van de ouder.
 - [ ] Instaptoets van 20 vragen: maak een paar bewust fout. Het niveau dat eruit komt, voelt logisch. Op niveau 1–2 staat er geen Engels in beeld.
 - [ ] Na de instaptoets: rechtsboven staat binnen een minuut **✓ Opgeslagen**.
-- [ ] In de Sheet: de leerling staat in *Leerlingen*, de instaptoets in *Toetsen*.
+- [ ] In het docentenscherm: de leerling staat in de klas (alleen nummer), met de uitslag van de instaptoets.
 
 ## 3. Oefenen
 - [ ] Slim oefenen, 10 opgaven. Doe er een paar fout: de hint verschijnt, daarna de uitwerking.
@@ -62,9 +58,8 @@ Engels op Niveau krijgt een **eigen** server (zie HANDLEIDING-DOCENT.md, "De ser
 - [ ] In het docentenscherm staan alle accounts.
 
 ## 8. Opruimen
-- [ ] Verwijder de testleerlingen in de Sheet: rijen in *Leerlingen*, *Data*, *Voortgang*, *Foutenlog* en *Toetsen* met een naam of ID van de test.
+- [ ] Verwijder de testklas in het schoolbeheer.
 
 ## Wat ik terug wil horen
 1. Welke punten niet klopten (met schermafbeelding).
-2. De getallen uit de belastingtest.
-3. Welke iPad en iPadOS-versie je gebruikte.
+2. Welke iPad en iPadOS-versie je gebruikte.

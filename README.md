@@ -27,7 +27,7 @@ De ERK-eindniveaus per leerweg en vaardigheid staan in `src/core.js` (`ERK_DOEL`
 - **App:** `index.html` met de app-code in `app.<bouwcode>.js`, allebei gebouwd uit `src/` met `python3 src/build.py` (commit ze samen).
 - **Vragenbank:** `src/inhoud/` (`b1-engels.js` = vraagfabrieken voor Engels, `e01`–`e07` = inhoud per niveau, `e08` = extra vraagvormen (fout aantikken, zin bouwen), 329 leerdoelen, 49 Engelse teksten).
 - **Op school:** `src/school.js` (inloggen met inlogcode, leerkracht met e-mail en code, via de functie `school` op het platform van Op Niveau). Staat uit tot de lancering (`SCHOOL_AAN`).
-- **Oude schoolserver:** `server/Code.gs` (Google Apps Script + Sheet; niet in gebruik, scholen lopen via het platform).
+- **Oude schoolserver:** `server/Code.gs` staat hier alleen nog voor de tests en wordt niet gebruikt. Scholen lopen via het platform, en daar staat van een leerling alleen een nummer.
 - **Controle van alle opgaven:** `node tools/controleer.js` (300 varianten per leerdoel en vorm).
 - **Dekking kerndoelen, ERK en eindtermen:** `node tools/dekking.js` maakt [DEKKING.md](DEKKING.md).
 - **Tests:** `node tools/servertest.js`, `node tools/beveiligingstest.js`; met `python3 -m http.server 8765` ook `apptest.js`,
