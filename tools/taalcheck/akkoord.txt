@@ -79,6 +79,7 @@ DAT | Dat | Dat is a glass of milk. Je hoorde a cup of hot chocolate.
 DAT | Dat | Dat is a glass of milk. Je hoorde a glass of orange juice.
 DAT | Dat | Dat is a glass of water. Je hoorde a cup of hot chocolate.
 DAT | Dat | Dat is a glass of water. Je hoorde a glass of orange juice.
+DESPITE_OF | despite of | Kies uit: despite of · in spite · in spite of
 DE_THE | de | Het is de wet, geen advies: must (of have to).
 DE_THE | de | Ontkennen in de present simple: I / you / we / they don't + werkwoord, he / she / it doesn't + werkwoord. Na doesn't komt het werkwoord zonder -s: She doesn't l
 DE_WKW3EP | de past | Ago gebruik je met de past simple.
@@ -135,6 +136,7 @@ HAAS_ALTIJD | haas is | Een haas is in het Engels a hare.
 HAVE_PART_AGREEMENT | broke | He has broke his arm.
 HAVE_PART_AGREEMENT | flew | He has never flew in a plane.
 HAVE_PART_AGREEMENT | knew | Had I knew about the problem, I would have helped.
+HAVE_PART_AGREEMENT | see | Kies uit: have never see · have never seen · never saw
 HAVE_PART_AGREEMENT | went | She has went home.
 HAVE_PART_AGREEMENT | wrote | She has wrote three books.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
@@ -177,6 +179,8 @@ LETS_LET | Let's | Brilliant idea. Let's all work through the ___.
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je uitleg in het Nederlands, met de regel en een voorbeeld erbij. Daarna komt meteen een vergelijkbare opgave.
 MD_BASEFORM | built | The new school will built next year.
+MD_BASEFORM | has | Kies uit: might has missed · might have missed · might missed
+MD_BASEFORM | missed | Kies uit: might has missed · might have missed · might missed
 MD_BASEFORM | stopped | 3If the work would stopped at six, we could have slept.
 MD_BASEFORM | swims | She can swims very well.
 MD_BASEFORM | swims | can = kan / kunnen, can't (cannot) = kan niet. Na can komt het hele werkwoord, zonder to en zonder -s: She can swim (niet: can swims, can to swim).
@@ -253,6 +257,8 @@ MORFOLOGIK_RULE_NL_NL | cates | Kies uit: cat · cates · cats
 MORFOLOGIK_RULE_NL_NL | childes | Kies uit: childes · children · childs
 MORFOLOGIK_RULE_NL_NL | childs | Kies uit: childes · children · childs
 MORFOLOGIK_RULE_NL_NL | citeervraag | Op het examen moet je soms zelf iets opschrijven. Bij een citeervraag zoek je de zin die het antwoord geeft en schrijf je de eerste twee woorden over, precies z
+MORFOLOGIK_RULE_NL_NL | cloze | Bij een open cloze vul je in elk gat precies één woord in. Meestal is het een klein woord: een voorzetsel (for, of, in), een hulpwerkwoord (had, do), een lidwoo
+MORFOLOGIK_RULE_NL_NL | cloze | Open cloze: één woord per gat
 MORFOLOGIK_RULE_NL_NL | color | In deze app leer je Brits-Engels, maar Amerikaans-Engels is ook goed. Sommige woorden verschillen: flat / apartment, biscuit / cookie, holiday / vacation, footb
 MORFOLOGIK_RULE_NL_NL | deelwoordzin | Inversie in een voorwaardelijke zin: Had I known… (= If I had known). Na Little of Under no circumstances vooraan: inversie met een hulpwerkwoord. Be used to + 
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
@@ -394,6 +400,7 @@ NON_STANDARD_WORD | s…d | Journalists s…d the minister's claims.
 NON_STANDARD_WORD | s…s | The report s…s the main risks.
 NOOR_NOR | Nor | Nor shall Death brag thou wander'st in his shade,
 NOOR_NOR | nor | Begint een zin met een ontkennend of beperkend woord (Hardly, Not only, Never), dan volgt inversie: Hardly + had + we + arrived. Vergelijkende constructie: The 
+NOOR_NOR | nor | Bij een open cloze vul je in elk gat precies één woord in. Meestal is het een klein woord: een voorzetsel (for, of, in), een hulpwerkwoord (had, do), een lidwoo
 NOOR_NOR | nor | Deze zin is goed. Tip voor de foute zin: Bij neither … nor met enkelvoudige delen: was.
 NOOR_NOR | nor | Lees als een eindredacteur: let op congruentie bij lastige onderwerpen (the number of… is, data are/is, neither… nor), inversie, register en verwijswoorden.
 NOT_SURE_IT_WORKS | sure I | 1Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that c
@@ -408,6 +415,7 @@ OM | om | Rooms zijn hier kamers om te slapen. Daarom staat erachter: find a pla
 OM | om | twee dingen naast elkaar zetten om overeenkomsten of verschillen te laten zien
 ON_IN_THE_AFTERNOON | on the afternoon | Let me see. The morning flight is full, but there are seats on the afternoon flight.
 ON_IN_THE_AFTERNOON | on the afternoon | The morning flight is full, but there are seats on the afternoon flight.
+OUR_OUT | out | We ran out ___ milk, so I went to the shop.
 PASSWORD | password | password is een ander woord. app = app.
 PASSWORD | password | password is een ander woord. opladen = charge.
 PASSWORD | password | password is een ander woord. plaatsen (online) = post.
@@ -497,6 +505,7 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps, then, the most radical thin
 SPACE_BETWEEN_NUMBER_AND_WORD | 7Thomas | 7Thomas folded the letter and put it back in his pocket. It no longer seemed necessary. He wiped his shoes carefully on the mat, as his mother had always told h
 STAM_ZONDER_IK | Ben | Ben en Tom zijn twee personen: their.
 STAM_ZONDER_IK | Ben | Ben looked ___ and shouted his name. 💡 Tip: Hoor je twee getallen of dagen? Kijk welke bij de vraag hoort.
+STAM_ZONDER_IK | Key word | Key word transformation: zelfde betekenis, ander woord
 STAM_ZONDER_IK | Na help | Na help (werkwoord) gebruik je me.
 STAM_ZONDER_IK | als chop | Welk woord betekent ongeveer hetzelfde als chop?
 STAM_ZONDER_IK | als delete | Typ een woord dat ongeveer hetzelfde betekent als delete.
