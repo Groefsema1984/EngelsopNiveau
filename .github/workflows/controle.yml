@@ -65,6 +65,8 @@ jobs:
           sleep 1
           node tools/voorleestest.js http://127.0.0.1:8765/index.html 6
           kill %1
+      - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
+        run: node tools/slimdagtest.js
       - name: App in de browser
         run: |
           npm install --no-save playwright@1.49.1
