@@ -79,6 +79,7 @@ DAT | Dat | Dat is a glass of milk. Je hoorde a cup of hot chocolate.
 DAT | Dat | Dat is a glass of milk. Je hoorde a glass of orange juice.
 DAT | Dat | Dat is a glass of water. Je hoorde a cup of hot chocolate.
 DAT | Dat | Dat is a glass of water. Je hoorde a glass of orange juice.
+DESPITE_OF | despite of | Kies uit: despite of · in spite · in spite of
 DE_THE | de | Het is de wet, geen advies: must (of have to).
 DE_THE | de | Ontkennen in de present simple: I / you / we / they don't + werkwoord, he / she / it doesn't + werkwoord. Na doesn't komt het werkwoord zonder -s: She doesn't l
 DE_WKW3EP | de past | Ago gebruik je met de past simple.
@@ -125,6 +126,7 @@ EN_A_VS_AN | an | a, an en the. a voor een medeklinkerklank (a dog), an voor een
 EN_COMPOUNDS_WELL_INFORMED | well informed | While it is true that some sixteen-year-olds are not very interested in politics, this does not mean they are incapable of making a responsible choice. After al
 EN_COMPOUNDS_WELL_ORGANISED | well organised | For the past two years I have coached a hockey team of nine-year-olds every Saturday. This has taught me to be patient and well organised, and to keep a group o
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+EN_WORD_COHERENCY | naive | 4It would be naive, however, to present Pontevedra as a model that can simply be copied. The city is compact, which means that almost everything is within walki
 ER | er | Bij he, she en it komt er in de tegenwoordige tijd een -s achter het werkwoord: she likes, he has, it goes.
 ER | er | Waarom staat er You don't have to be fast?
 FILE_EXTENSIONS_CASE | pdf | Printen of als pdf bewaren
@@ -134,6 +136,7 @@ HAAS_ALTIJD | haas is | Een haas is in het Engels a hare.
 HAVE_PART_AGREEMENT | broke | He has broke his arm.
 HAVE_PART_AGREEMENT | flew | He has never flew in a plane.
 HAVE_PART_AGREEMENT | knew | Had I knew about the problem, I would have helped.
+HAVE_PART_AGREEMENT | see | Kies uit: have never see · have never seen · never saw
 HAVE_PART_AGREEMENT | went | She has went home.
 HAVE_PART_AGREEMENT | wrote | She has wrote three books.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
@@ -176,6 +179,8 @@ LETS_LET | Let's | Brilliant idea. Let's all work through the ___.
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je uitleg in het Nederlands, met de regel en een voorbeeld erbij. Daarna komt meteen een vergelijkbare opgave.
 MD_BASEFORM | built | The new school will built next year.
+MD_BASEFORM | has | Kies uit: might has missed · might have missed · might missed
+MD_BASEFORM | missed | Kies uit: might has missed · might have missed · might missed
 MD_BASEFORM | stopped | 3If the work would stopped at six, we could have slept.
 MD_BASEFORM | swims | She can swims very well.
 MD_BASEFORM | swims | can = kan / kunnen, can't (cannot) = kan niet. Na can komt het hele werkwoord, zonder to en zonder -s: She can swim (niet: can swims, can to swim).
@@ -185,6 +190,7 @@ MORFOLOGIK_RULE_EN_GB | Okafor | 1When the town council announced that the libra
 MORFOLOGIK_RULE_EN_GB | Okafor | 9A door opened. A woman with a clipboard looked from one to the other. "Mr Okafor?" The young man stood up, folded his paper and put it in his pocket. At the do
 MORFOLOGIK_RULE_EN_GB | Okafor | The waiting room smelled of new carpet and old coffee. Priya had arrived forty minutes early, which had seemed sensible at home and now seemed ridiculous. She h
 MORFOLOGIK_RULE_EN_GB | Okafor | When the town council announced that the library in Millbrook would close in June, most people shook their heads and accepted it. Fourteen-year-old Grace Okafor
+MORFOLOGIK_RULE_EN_GB | Pediatrics | Every school morning, millions of teenagers drag themselves out of bed while it is still dark. Their parents call them lazy. Their teachers complain that the fi
 MORFOLOGIK_RULE_EN_GB | Przewalski | 2Today, most serious zoos describe their role very differently. They claim to be centres of conservation, education and research. Some species, such as the Arab
 MORFOLOGIK_RULE_EN_GB | Przewalski | For most of their history, zoos existed for one reason: to entertain. Wealthy collectors kept exotic animals to impress their guests, and later, city zoos allow
 MORFOLOGIK_RULE_EN_GB | Seaview | 1Are you 16 or older? Do you like working with people? Seaview Holiday Park in Cornwall is looking for friendly summer staff from 1 July to 31 August.
@@ -217,6 +223,7 @@ MORFOLOGIK_RULE_NL_NL | Contact© | Engels op NiveauEén adaptieve leerlijn Enge
 MORFOLOGIK_RULE_NL_NL | Coulor | Coulor is in geen enkel land goed gespeld.
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | 3 Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
+MORFOLOGIK_RULE_NL_NL | Downcycling | Downcycling gaat over de kwaliteit van het nieuwe product.
 MORFOLOGIK_RULE_NL_NL | Examentaal | Examentaal 3 van de 3 goed
 MORFOLOGIK_RULE_NL_NL | Examentaal | Examentaal · 3 van 3
 MORFOLOGIK_RULE_NL_NL | Examentaal | Examentaal: wat doet de schrijver?
@@ -250,10 +257,13 @@ MORFOLOGIK_RULE_NL_NL | cates | Kies uit: cat · cates · cats
 MORFOLOGIK_RULE_NL_NL | childes | Kies uit: childes · children · childs
 MORFOLOGIK_RULE_NL_NL | childs | Kies uit: childes · children · childs
 MORFOLOGIK_RULE_NL_NL | citeervraag | Op het examen moet je soms zelf iets opschrijven. Bij een citeervraag zoek je de zin die het antwoord geeft en schrijf je de eerste twee woorden over, precies z
+MORFOLOGIK_RULE_NL_NL | cloze | Bij een open cloze vul je in elk gat precies één woord in. Meestal is het een klein woord: een voorzetsel (for, of, in), een hulpwerkwoord (had, do), een lidwoo
+MORFOLOGIK_RULE_NL_NL | cloze | Open cloze: één woord per gat
 MORFOLOGIK_RULE_NL_NL | color | In deze app leer je Brits-Engels, maar Amerikaans-Engels is ook goed. Sommige woorden verschillen: flat / apartment, biscuit / cookie, holiday / vacation, footb
 MORFOLOGIK_RULE_NL_NL | deelwoordzin | Inversie in een voorwaardelijke zin: Had I known… (= If I had known). Na Little of Under no circumstances vooraan: inversie met een hulpwerkwoord. Be used to + 
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
 MORFOLOGIK_RULE_NL_NL | downcycling | Alinea 4 noemt een probleem: downcycling.
+MORFOLOGIK_RULE_NL_NL | downcycling | Waarom gebruiken sommige experts het woord downcycling? 💡 Tip: Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Twaalf niveaus, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo (ERK pre-A1 tot C1). In groep 3 en 4 luistert en spreekt uw kind alleen. In gro
 MORFOLOGIK_RULE_NL_NL | examentaal | Sterk: je kent de examentaal.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
@@ -390,6 +400,7 @@ NON_STANDARD_WORD | s…d | Journalists s…d the minister's claims.
 NON_STANDARD_WORD | s…s | The report s…s the main risks.
 NOOR_NOR | Nor | Nor shall Death brag thou wander'st in his shade,
 NOOR_NOR | nor | Begint een zin met een ontkennend of beperkend woord (Hardly, Not only, Never), dan volgt inversie: Hardly + had + we + arrived. Vergelijkende constructie: The 
+NOOR_NOR | nor | Bij een open cloze vul je in elk gat precies één woord in. Meestal is het een klein woord: een voorzetsel (for, of, in), een hulpwerkwoord (had, do), een lidwoo
 NOOR_NOR | nor | Deze zin is goed. Tip voor de foute zin: Bij neither … nor met enkelvoudige delen: was.
 NOOR_NOR | nor | Lees als een eindredacteur: let op congruentie bij lastige onderwerpen (the number of… is, data are/is, neither… nor), inversie, register en verwijswoorden.
 NOT_SURE_IT_WORKS | sure I | 1Last September, on my sixteenth birthday, I did something my friends still talk about. I put my smartphone in a drawer and replaced it with an old phone that c
@@ -404,6 +415,7 @@ OM | om | Rooms zijn hier kamers om te slapen. Daarom staat erachter: find a pla
 OM | om | twee dingen naast elkaar zetten om overeenkomsten of verschillen te laten zien
 ON_IN_THE_AFTERNOON | on the afternoon | Let me see. The morning flight is full, but there are seats on the afternoon flight.
 ON_IN_THE_AFTERNOON | on the afternoon | The morning flight is full, but there are seats on the afternoon flight.
+OUR_OUT | out | We ran out ___ milk, so I went to the shop.
 PASSWORD | password | password is een ander woord. app = app.
 PASSWORD | password | password is een ander woord. opladen = charge.
 PASSWORD | password | password is een ander woord. plaatsen (online) = post.
@@ -437,6 +449,7 @@ SINGULAR_AGREEMENT_SENT_START | are | My cat are black.
 SOCIAL_MEDIA_DINGES | Social media are | Iemand zegt: Social media are dangerous. Je bent het er deels mee eens, maar je wilt zeggen dat ze helpen contact te houden met vrienden.
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Across | 2Across the room sat another candidate, a young man in a suit that was slightly too big for him. He was mouthing something to himself, and every few seconds he 
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Critics | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
+SPACE_BETWEEN_NUMBER_AND_WORD | 2Foxes | 2Foxes probably started moving into towns when cities grew and new suburbs with large gardens were built. These gardens offered everything a fox needs: places t
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Lucas | 2Lucas turned the key over in his hand. Ready for what? He searched every door and cupboard in the house, but the key did not fit anywhere.
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Pupils | 2Pupils can choose between football, dance, climbing, table tennis and yoga. They will stay with the same sport for six weeks, and then choose again. Sign-up fo
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Scientists | 2Scientists expect this trend to continue. One large study from 2016 predicted that by 2050 about half of the world's population could be short-sighted. In some
@@ -448,11 +461,13 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 2This | 2This phenomenon, now widely known as ov
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Critics | 3Critics are not convinced. They point out that only a small proportion of the animals in zoos belong to endangered species, and that very few of them will ever
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Critics | 3Critics argue that such taxes hit poorer families hardest and treat adults like children. Supporters reply that the tax hardly raised prices at all, precisely 
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Critics | 3Critics have called for an independent inquiry.
+SPACE_BETWEEN_NUMBER_AND_WORD | 3Defenders | 3Defenders of this model point out that it has made technology accessible to billions of people who could never afford to pay for it. Without advertising, they 
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Lessons | 3Lessons will finish at 12.30 on Wednesdays, and the sports afternoon will run from 13.30 to 15.30. Please note that climbing takes place at the climbing centre
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Linguists | 3Linguists, unsurprisingly, see it differently. Each language, they argue, is a unique archive. It may contain knowledge about local plants and animals that is 
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Opponents | 3Opponents raise practical concerns. Some claim that "universal museums" allow millions of visitors from around the world to see objects from many cultures side
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Ross | 3Ross describes the wild island beautifully, and Kit is a character you instantly care about. My only criticism is the ending, which feels rushed after such a s
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Supporters | 3Supporters argue that such animals could do more than attract visitors. Large plant-eaters once kept the Arctic grasslands open by trampling snow and knocking 
+SPACE_BETWEEN_NUMBER_AND_WORD | 3Supporters | 3Supporters point to research that links heavy smartphone use among young teenagers to poor sleep, less physical activity and a higher risk of anxiety. They als
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Supporters | 3Supporters put forward several arguments. The first is a matter of principle: decisions taken today, about climate change, education or housing, will affect yo
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Supporters | 3Supporters say the lessons are an investment in the future. Someone who can cook is more likely to eat a healthy diet, and is also likely to spend less money o
 SPACE_BETWEEN_NUMBER_AND_WORD | 3Teachers | 3Teachers could also explain how to plan.
@@ -463,16 +478,20 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This is a waste of money and resources.
 SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This matters because taste has always developed through friction: the song you hated at first and grew to love, the album a friend insisted you hear. By removi
 SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This raises a question the treaty's authors did not foresee. If no one may own the Moon, may anyone own what is taken from it? In 2015 the United States passed
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics are unconvinced by the comparison. Unlike fish, they point out, lunar resources do not replenish themselves, and the most valuable sites, such as crate
+SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics, however, argue that most users have no idea how much they are giving away. Privacy statements are often so long and complicated that almost nobody rea
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics, however, see a dangerous distraction. Every year, species that could still be saved disappear because their habitats are destroyed. The money spent on
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Experts | 4Experts say the four-day week is not a magic solution. "It can work," says researcher Emily Morton, "but only if schools think carefully about what students do
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Opponents | 4Opponents are not persuaded. Sixteen-year-olds, they argue, are not mature enough to make serious political decisions and may be easily influenced by parents, 
+SPACE_BETWEEN_NUMBER_AND_WORD | 4Others | 4Others are more cautious. Some researchers point out that most studies show a connection, not a cause: anxious teenagers may simply use their phones more, rath
 SPACE_BETWEEN_NUMBER_AND_WORD | 4This | 4This does not mean that all boredom is useful. Long periods of boredom, for example in a job without any challenge, are linked to stress and unhappiness. The p
 SPACE_BETWEEN_NUMBER_AND_WORD | 4This | 4This explains why they are still performed worldwide.
 SPACE_BETWEEN_NUMBER_AND_WORD | 4This | 4This would make a big difference.
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Yours | 4Yours faithfully, Dr Helen Marsh, Professor of Media Studies
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Attempts | 5Attempts to agree on common rules have produced mixed results. The Artemis Accords, a set of principles drawn up by the United States in 2020, have been signed
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Experts | 5Experts say the best way to live with foxes is simple: close your bins properly and do not feed them. Then they will remain what they are, wild animals that ju
+SPACE_BETWEEN_NUMBER_AND_WORD | 5Experts | 5Experts say the best way to live with foxes is to keep a little distance. Feeding them may seem kind, but it makes them lose their fear of people, and a fox th
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Perhaps | 5Perhaps the question is not whether zoos should exist, but what kind of zoos we want. Some have already made difficult choices: they no longer keep species tha
+SPACE_BETWEEN_NUMBER_AND_WORD | 5Perhaps | 5Perhaps the solution lies not in abolishing free apps, but in making the deal more transparent. Users should be told, in plain language, what data is collected
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Questions | 5Questions? Reply to this message or ask Jamie at the reception.
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Sceptics | 5Sceptics are not yet convinced. The companies in the trial chose to take part, they argue, so they were probably the kind of organisations where a shorter week
 SPACE_BETWEEN_NUMBER_AND_WORD | 5Students | 5Students themselves are often enthusiastic. Many say that cooking is one of the few lessons in which they make something real that they can take home. "My litt
@@ -486,6 +505,7 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 6Perhaps | 6Perhaps, then, the most radical thin
 SPACE_BETWEEN_NUMBER_AND_WORD | 7Thomas | 7Thomas folded the letter and put it back in his pocket. It no longer seemed necessary. He wiped his shoes carefully on the mat, as his mother had always told h
 STAM_ZONDER_IK | Ben | Ben en Tom zijn twee personen: their.
 STAM_ZONDER_IK | Ben | Ben looked ___ and shouted his name. 💡 Tip: Hoor je twee getallen of dagen? Kijk welke bij de vraag hoort.
+STAM_ZONDER_IK | Key word | Key word transformation: zelfde betekenis, ander woord
 STAM_ZONDER_IK | Na help | Na help (werkwoord) gebruik je me.
 STAM_ZONDER_IK | als chop | Welk woord betekent ongeveer hetzelfde als chop?
 STAM_ZONDER_IK | als delete | Typ een woord dat ongeveer hetzelfde betekent als delete.
@@ -515,6 +535,7 @@ THE_SENT_END | an. | Kies a of an.
 THE_SENT_END | the. | a, an en the. a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
 USE_TO_VERB | use to | I use to play the piano when I was young.
 USE_TO_VERB | use to | We use to live in a flat, but now we have a house.
+VLAKBIJ | vlakbij | Het station ligt vlakbij, maar daar staat niets over hulp van het personeel.
 WEEKDAGEN_MAANDEN | April | Wat betekent April?
 WEEKDAGEN_MAANDEN | December | Opening hours: daily 10.00 – 18.00 (closed 24–26 December). Entry is free, but some special exhibitions cost £12.
 WEEKDAGEN_MAANDEN | Donderdag | Je hoorde: Thursday the third of three. Dat betekent: Donderdag de derde van drie.

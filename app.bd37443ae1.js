@@ -239,9 +239,9 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 // Leerlijn: blauwdruk Engels op Niveau (2-12-2026), gebaseerd op de conceptkerndoelen MVT (SLO, nov 2025) en de
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
-const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
+const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e2593656e3';
+const BOUW = 'bd37443ae1';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -398,7 +398,7 @@ function bewaar(sync=true){
   if(sync) planSync();
 }
 
-// ---------- samenvoegen (zelfde regels als server/Code.gs) ----------
+// ---------- samenvoegen (zelfde regels als de server) ----------
 const MAX_VELDEN = new Set(['tijd','aantal','goed','max']);
 function merge(a,b,pad=''){
   if(a===undefined||a===null) return b; if(b===undefined||b===null) return a;
@@ -417,7 +417,7 @@ function merge(a,b,pad=''){
 }
 function mergeStaat(p,q){ const [o,n]=(p.upd||0)<=(q.upd||0)?[p,q]:[q,p]; const m=merge(o,n); m.upd=Math.max(o.upd||0,n.upd||0); return m }
 
-// ---------- events (fouten, toetsen) voor de Sheet ----------
+// ---------- events (fouten, toetsen) voor de server (zonder naam) ----------
 function outbox(){ try{ return JSON.parse(localStorage.getItem(OUTBOX)||'[]') }catch(e){ return [] } }
 function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-800))) }catch(e){} }
 function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
@@ -425,7 +425,7 @@ function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.t
 // ---------- server ----------
 const serverModus = ()=>!!DATA_ENDPOINT_URL||!!(S&&S.srv);   // S.srv: thuis met ouderaccount (gezin.js)
 let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
-// De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
+// De app vraagt om deze versie van de server. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
 // welke server: docentacties altijd naar de eigen server, leerlingacties naar die van het ouderaccount als dat gekoppeld is
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
@@ -437,7 +437,7 @@ async function api(actie,data,url,opnieuw){
   let r; try{ r=await fetch(sch?schoolUrl():url||serverUrl(data),{method:'POST',headers:kop,body:JSON.stringify(body)}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
-  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
+  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Probeer het later opnieuw: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
   if(sch&&r.status===401&&!opnieuw&&await docentVernieuwToken()) return api(actie,data,url,true);
   if(sch&&r.status===401){ docentUitloggen(); throw new Error('Log opnieuw in.') }
   serverVersie=j.sv||1; if(!j.ok){ const f=new Error(j.fout||'Serverfout'); f.status=r.status; throw f }
@@ -7090,7 +7090,7 @@ TEKSTE(11,{titel:'Why lies travel faster than the truth',examen:true,bron:'Eigen
 TEKSTE(11,{titel:'The cashless society',examen:true,bron:'Eigen tekst.',tekst:[
  'When did you last pay for something with coins? For many young people in Western Europe, the answer is: they cannot remember. Contactless cards, phones and smartwatches have made paying so easy that cash seems almost old-fashioned. In some countries, such as Sweden, only a small minority of payments in shops are still made with notes and coins.',
  'For businesses, this development has clear advantages. Digital payments are fast, and shops no longer need to count money at the end of the day or take large amounts of cash to the bank. The risk of robbery is lower too. Governments also have reasons to welcome it: digital payments leave a trail, which makes it harder to avoid paying tax.',
- 'Yet the disappearance of cash also has a darker side. Not everyone finds digital payment easy. Older people, people with certain disabilities and people without a bank account can suddenly find themselves excluded from ordinary daily life when a café or a bus no longer accepts cash. For them, a cashless society is not a convenience but an obstacle.',
+ 'Yet the disappearance of cash also has a darker side. Not everyone finds digital payment easy. Older people, those with certain disabilities and people without a bank account can suddenly find themselves excluded from ordinary daily life when a café or a bus no longer accepts cash. For them, a cashless society is not a convenience but an obstacle.',
  'There is also the question of what happens when the system fails. A power cut, a cyberattack or a technical error at a bank can make it impossible to pay for anything at all. This is why some countries, including Sweden, have started to rethink their approach. Authorities there now advise citizens to keep some cash at home in case of an emergency.',
  'Privacy is a further concern. Every digital payment can be recorded, and those records say a great deal about a person: where they go, what they buy and when. Cash, by contrast, is anonymous. Some critics argue that the freedom to pay without being watched is worth protecting, even if most people rarely use it.',
  'None of this means that we should go back to paying for everything in coins. But it does suggest that the choice between cash and cards should remain a choice. A society that leaves some of its members behind for the sake of convenience may find that the price is higher than it seemed.'],vragen:[
@@ -9575,6 +9575,239 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
  ["fictie","Wat zegt het label op de sleutel?","De sleutel is voor Lucas, voor als hij er klaar voor is.","De sleutel hoort bij de zolder.§Het label noemt geen plek.","De sleutel moet weggegooid worden.§Het label zegt: For Lucas.","De sleutel is van de moeder van Lucas.§Het label zegt: For Lucas."],
  ["fictie","Wat laat [[Lucas swallowed hard and smiled]] zien?","Hij is ontroerd en blij tegelijk.","Hij heeft iets doorgeslikt.§Het gaat om zijn gevoel: hij is ontroerd.","Hij is boos op oma.§Hij glimlacht: hij is niet boos.","Hij is bang voor de schuur.§Hij lacht, en hij heeft gevonden wat hij altijd wilde."]]});
 
+// ===== Cambridge-taaktypen (grote ronde 22-12, Top 5 Engels stap 5) =====
+// Vier taaktypen uit het onderdeel Reading and Use of English van Cambridge B2 First, volgens de officiële beschrijving
+// (cambridgeenglish.org, exam format, en de B2 First teaching tips):
+//  - Open cloze (deel 2): één woord per gat, vooral grammatica en vaste combinaties. Een samentrekking (didn't) telt als twee woorden.
+//  - Key word transformation (deel 4): maak de tweede zin af met 2 tot 5 woorden, inclusief het gegeven woord. Dat woord verander je niet.
+//  - Gapped text (deel 6): kies de zin die in het gat past. Op het examen: 6 gaten en 7 zinnen, waarvan één over.
+//  - Multiple matching (deel 7): bij welke tekst of persoon hoort de bewering?
+// In de app oefen je één gat of één bewering per keer. Dit is oefenen in de vorm van het examen; het is geen officieel
+// Cambridge-materiaal en het levert geen certificaat of uitslag op. "Cambridge" staat hier alleen om het taaktype te beschrijven.
+(function(){
+  const NOOT=' Dit taaktype komt voor in Cambridge B2 First (Reading and Use of English). Hier oefen je één opgave per keer. Het is geen officieel examenmateriaal en je krijgt er geen certificaat mee.';
+
+  // ---------- Open cloze: één woord per gat ----------
+  const cloze=PGO({id:'G10.opencloze',niv:10,dom:'G',sub:'zinsbouw',naam:'Open cloze: één woord per gat',opdracht:'Welk woord past in het gat? Er past maar één woord.',
+    uitleg:'Bij een open cloze vul je in elk gat precies één woord in. Meestal is het een klein woord: een voorzetsel (for, of, in), een hulpwerkwoord (had, do), een lidwoord (the) of een verbindingswoord (nor, than, despite). Lees de hele zin, en kijk wat ervoor en erna staat. Een samentrekking zoals didn\'t telt als twee woorden, dus die past niet.'+NOOT},[
+    "@I've been waiting for you ___ over an hour!|for|since§Since gebruik je met een beginpunt (since three o'clock). Bij een tijdsduur: for.|during§During staat voor een gebeurtenis (during the film), niet voor een tijdsduur.",
+    "@She isn't used ___ getting up so early.|to|for§De vaste combinatie is be used to + -ing.|with§Be used to = gewend zijn aan. With past hier niet.",
+    "@It was ___ a beautiful day that we went to the beach.|such|so§So staat voor een bijvoeglijk naamwoord zonder a: so beautiful. Met a beautiful day: such.|very§Very past niet in de combinatie ... that (zo ... dat).",
+    "@Neither Tom ___ his sister wanted to go to the party.|nor|or§Bij neither hoort nor.|and§Neither ... nor = geen van beiden.",
+    "@I fell asleep ___ the middle of the film.|in|at§De vaste combinatie is in the middle of.|on§On the middle bestaat niet in deze betekenis.",
+    "@Take an umbrella ___ case it rains.|in|for§De vaste combinatie is in case (voor het geval dat).|on§On case bestaat niet.",
+    "@___ the noise outside, the baby slept well.|Despite|Although§Na although komt een hele zin met onderwerp en werkwoord. Hier staat alleen the noise: despite.|However§However kan niet voor een zelfstandig naamwoord als the noise staan.",
+    "@This is the house ___ my grandfather was born.|where|which§Met which heb je ook in nodig (in which). Eén woord voor een plaats: where.|who§Who gebruik je voor personen.",
+    "@I'd rather stay at home ___ go out tonight.|than|then§Then = dan (daarna). Bij een vergelijking: than.|to§Na would rather ... komt than.",
+    "@He asked me ___ I had ever been to Scotland.|if|that§Bij een ja-neevraag in de indirecte rede gebruik je if of whether.|what§What past niet: het is een ja-neevraag.",
+    "@We ran out ___ milk, so I went to the shop.|of|from§De vaste combinatie is run out of (niets meer over hebben).|off§Off past niet in run out of.",
+    "@The more you practise, ___ better you get.|the|more§Het patroon is the more ..., the better ...|so§Bij dit patroon staat er twee keer the.",
+    "@She has lived in London ___ 2015.|since|for§For gebruik je met een tijdsduur (for ten years). Bij een beginpunt (2015): since.|from§From ... to gebruik je bij een begin en een eind.",
+    "@Hardly ___ we sat down when the phone rang.|had|did§Na hardly aan het begin komt inversie met de past perfect: had we sat down.|have§Het gaat over het verleden: had.",
+    "@'I don't like coffee.' 'Neither ___ I.'|do|am§Bij like (een gewoon werkwoord) gebruik je do.|so§So do I betekent 'ik wel'. Bij een ontkenning: neither do I.",
+    "@I'll always support you, ___ matter what happens.|no|not§De vaste combinatie is no matter what (wat er ook gebeurt).|any§Any matter bestaat niet in deze betekenis.",
+    "@He apologised ___ being late.|for|of§De vaste combinatie is apologise for (sorry zeggen voor iets).|to§Apologise to gebruik je voor de persoon: apologise to your teacher.",
+    "@It took me two weeks to get ___ my cold.|over|off§Get over = herstellen van. Get off = uitstappen.|out§Get out of = ergens uit komen."
+  ]);
+  const CLOZE_ALT={"@He asked me ___ I had ever been to Scotland.":['whether']};
+  cloze.alt=v=>CLOZE_ALT[v.vraag]||[];
+
+  // ---------- Key word transformation: 2 tot 5 woorden, met het gegeven woord ----------
+  const KWT_UITLEG='Je krijgt een zin, een woord in hoofdletters en een tweede zin met een gat. Maak de tweede zin af, zodat hij hetzelfde betekent als de eerste. Gebruik 2 tot 5 woorden, inclusief het gegeven woord, en verander dat woord niet. Een samentrekking zoals haven\'t telt als twee woorden.';
+  const kwt=(a,woord,b)=>`@${a} <b lang="en">${woord}</b> → ${b}`;
+  const KWT=[
+    [kwt("I last saw Anna three years ago.","HAVEN'T","I ___ three years."),"haven't seen Anna for",["have not seen Anna for"],"haven't seen Anna since§Since hoort bij een beginpunt. Bij een tijdsduur (three years): for.","didn't see Anna for§Het gaat tot nu toe: present perfect, haven't seen."],
+    [kwt("It isn't necessary for you to come.","HAVE","You ___ come."),"don't have to",["do not have to"],"mustn't have to§Mustn't en have to samen kan niet.","haven't to§In het Engels zeg je don't have to."],
+    [kwt("They will build a new school next year.","BE","A new school ___ next year."),"will be built",["is going to be built"],"will be build§Na be komt het voltooid deelwoord: built.","will built§Na will komt be + voltooid deelwoord: will be built."],
+    [kwt("I'm sorry that I didn't study harder.","WISH","I ___ harder."),"wish I had studied",["wish I'd studied"],"wish I studied§Spijt over het verleden: wish + past perfect (had studied).","wish I would study§Wish + would gaat over iets wat je anders wilt zien, niet over spijt achteraf."],
+    [kwt("'I'll call you tomorrow,' Tom said to me.","WOULD","Tom told me that he ___ the next day."),"would call me",[],"will call me§In de indirecte rede wordt will: would.","would called me§Na would komt het hele werkwoord: call."],
+    [kwt("Perhaps she missed the train.","MIGHT","She ___ the train."),"might have missed",[],"might missed§Na might komt have + voltooid deelwoord.","might has missed§Na might komt altijd have, nooit has."],
+    [kwt("Although it was raining, we went for a walk.","SPITE","We went for a walk ___ the rain."),"in spite of",[],"despite of§Despite gebruik je zonder of. Met spite: in spite of.","in spite§In spite heeft of nodig."],
+    [kwt("I didn't go to the party because I was ill.","IF","I would have gone to the party ___ ill."),"if I hadn't been",["if I had not been"],"if I wasn't§Het gaat over het verleden: third conditional met had (not) been.","if I haven't been§In de third conditional staat de past perfect: hadn't been."],
+    [kwt("He started playing the piano five years ago.","BEEN","He ___ the piano for five years."),"has been playing",[],"is playing§Bij for five years tot nu toe: present perfect continuous.","has been play§Na been komt de -ing-vorm."],
+    [kwt("This is the best film I have ever seen.","NEVER","I ___ a better film."),"have never seen",[],"never saw§Ervaring tot nu toe: present perfect, have never seen.","have never see§Na have komt het voltooid deelwoord: seen."],
+    [kwt("Nobody in the class is taller than Mark.","TALLEST","Mark is ___ the class."),"the tallest in",["the tallest person in","the tallest pupil in","the tallest student in","the tallest boy in"],"the tallest of§Bij een groep of plaats (the class) gebruik je in.","tallest in§Bij een overtreffende trap hoort the."],
+    [kwt("Can you lend me your bike?","BORROW","Can I ___ bike?"),"borrow your",[],"borrow me your§Bij borrow is er geen me: je leent iets van iemand.","lend your§Gebruik het gegeven woord borrow en verander het niet."],
+    [kwt("It was such a hot day that we stayed inside.","SO","The day was ___ we stayed inside."),"so hot that",[],"such hot that§Such staat voor a + zelfstandig naamwoord. Voor alleen hot: so.","so hot as§Het patroon is so ... that."],
+    [kwt("My brother is too young to drive.","OLD","My brother is not ___ to drive."),"old enough",[],"enough old§Enough staat na het bijvoeglijk naamwoord: old enough.","too old§Too old betekent te oud. Dat is niet dezelfde betekenis."],
+    [kwt("The last time I went swimming was in July.","BEEN","I ___ since July."),"haven't been swimming",["have not been swimming"],"didn't go swimming§Met since en tot nu toe: present perfect.","haven't been swim§Na been komt hier de -ing-vorm: swimming."],
+    [kwt("Someone made us wait for an hour.","WERE","We ___ wait for an hour."),"were made to",[],"were made§In de lijdende vorm komt to na made: were made to wait.","were make to§Na were komt het voltooid deelwoord: made."]
+  ];
+  const kw=PGO({id:'G11.transformatie',niv:11,dom:'G',sub:'zinsbouw',naam:'Key word transformation: zelfde betekenis, ander woord',opdracht:'Maak de tweede zin af met 2 tot 5 woorden. Gebruik het woord in hoofdletters.',
+    uitleg:KWT_UITLEG+NOOT},KWT.map(x=>[x[0],x[1]].concat(x.slice(3)).join('|')));
+  const KWT_ALT={}; KWT.forEach(x=>{ KWT_ALT[x[0]]=x[2] });
+  kw.alt=v=>KWT_ALT[v.vraag]||[];
+
+  // ---------- Gapped text: welke zin past in het gat? ----------
+  const gat=(voor,na)=>`@<i lang="en">${voor} ___ ${na}</i> Which sentence fits the gap?`;
+  PG({id:'L10.gatentekst',niv:10,dom:'L',sub:'verbanden',naam:'Gapped text: welke zin past in het gat?',opdracht:'Welke zin past in het gat?',
+    uitleg:'Bij een gapped text is er een zin uit de tekst gehaald. Kijk naar de zin vóór en na het gat. Verwijswoorden (this, they, it, such), signaalwoorden (however, as a result, for example) en herhaalde woorden laten zien welke zin past. Op het examen zijn er zes gaten en zeven zinnen: één zin blijft over.'+NOOT},[
+    gat("Many teenagers say they cannot study without music.","However, research suggests that songs with lyrics make it harder to remember what you read.")+"|They believe it helps them to concentrate.|As a result, they never listen to music while studying.§As a result past niet: de vorige zin zegt juist dat ze wel muziek luisteren.|This is why schools have banned music.§Over scholen gaat het niet; however daarna verwijst naar wat de tieners geloven.",
+    gat("The village used to have three shops.","Now the nearest supermarket is twelve kilometres away.")+"|One by one, they all closed down.|They were all opened last year by the same family.§Dan zou er nog een winkel zijn. De zin erna zegt dat de dichtstbijzijnde ver weg is.|Two of them sold bread.§Dat verklaart niet waarom de supermarkt nu zo ver weg is.",
+    gat("Our school started a vegetable garden in March.","By June, the pupils were cooking soup with their own carrots and beans.")+"|At first, nothing seemed to grow.|Soon the garden was closed again.§Dan konden de leerlingen in juni niet koken met hun eigen groente.|The pupils did not like vegetables.§Dat sluit niet aan bij de zin erna over koken met eigen groente.",
+    gat("Electric scooters are popular in many cities.","For example, some riders leave them in the middle of the pavement.")+"|But they also cause problems.|They are cheap and fast.§For example erna geeft een voorbeeld van een probleem, niet van een voordeel.|Most cities have banned them.§Dat zou niet passen bij 'are popular in many cities'.",
+    gat("Some people think that video games make children lazy.","Players have to plan, solve problems and work together with others.")+"|Others argue that games can train useful skills.|Children should play outside more often after school.§De zin erna noemt vaardigheden die je leert; dat sluit aan bij een tegengeluid.|Video games are very expensive.§Over geld gaat de zin erna niet.",
+    gat("Bees are vital for our food supply.","Without them, there would be far fewer fruits and vegetables in the shops.")+"|They pollinate about a third of the crops we eat.|Some people are afraid of being stung when they eat outside.§Them verwijst naar de bijen als bestuivers; de angst voor steken legt dat niet uit.|Honey is sold in most supermarkets.§De zin erna gaat over fruit en groente, niet over honing.",
+    gat("Last summer I worked in a café for the first time.","By the end of the summer, I could carry four plates at once.")+"|At the beginning, I kept dropping things.|I did not really want to work there at all that summer.§Dat sluit niet aan bij de vooruitgang in de zin erna.|The café was closed in August.§Dan kon ik aan het eind van de zomer daar niet werken.",
+    gat("Learning a language takes time.","Even ten minutes a day can make a real difference.")+"|The key is to practise a little every day.|Most people give up after a week.§Even ten minutes erna gaat over wat helpt; deze zin geeft geen advies.|Some languages have very difficult grammar.§Dat sluit niet aan bij de tien minuten per dag.",
+    gat("The first mobile phones were very large.","Today, a phone fits easily in your pocket.")+"|Some of them weighed almost a kilogram.|They were also very cheap, so most families bought one.§De zin erna gaat over grootte, niet over prijs.|Everybody had one in 1985.§Dat klopt niet en sluit niet aan bij de grootte.",
+    gat("Our neighbours keep chickens in their garden.","In return, they give us fresh eggs every week.")+"|When they go on holiday, we feed the chickens for them.|The chickens make a lot of noise early in the morning, even at weekends.§In return verwijst naar iets wat wij voor de buren doen.|Chickens need a lot of space.§In return past niet na een feit over kippen.",
+    gat("Volunteering can be good for your health.","These people also say they feel less stressed.")+"|Studies show that volunteers often sleep better.|Many charities need more volunteers.§These people verwijst naar mensen over wie al iets gezegd is; also wijst op een eerder voordeel.|You do not get paid for volunteering.§Dat sluit niet aan bij 'also say they feel less stressed'.",
+    gat("The museum was almost empty when we arrived.","An hour later, it was so busy that we could hardly see the paintings.")+"|But that soon changed.|We decided to go home.§Dan waren we een uur later niet meer in het museum.|It is open every day.§Dat legt de verandering van leeg naar druk niet uit.",
+    gat("Plastic bottles take hundreds of years to break down.","That is why more and more people carry a reusable bottle.")+"|Meanwhile, they pollute the oceans.|They are also very light, which makes them easy to carry around.§That is why verwijst naar een nadeel; licht zijn is een voordeel.|Water in bottles is expensive.§De zin ervoor en erna gaan over afval, niet over prijs.",
+    gat("My grandmother did not learn to swim until she was sixty.","Now she swims twenty lengths every morning.")+"|She was afraid of water for most of her life.|She swam in competitions as a child.§Dat past niet bij 'did not learn to swim until she was sixty'.|The pool closed when she was sixty.§Dan kon ze daar nu niet elke ochtend zwemmen.",
+    gat("Many people check their phones as soon as they wake up.","Instead, they suggest reading, stretching or simply having breakfast first.")+"|Experts say this is not a healthy habit.|Phones have become much cheaper and faster over the last ten years.§Instead en they suggest verwijzen naar experts met een advies.|Some people have two phones.§Dat sluit niet aan bij het advies in de zin erna.",
+    gat("Our class wanted to raise money for a local shelter.","In the end, we sold more than two hundred cakes.")+"|So we decided to organise a bake sale.|The shelter already had enough money from the town council that year.§Dan was er geen reden om geld in te zamelen.|Nobody in our class can bake.§Dat sluit niet aan bij 'sold more than two hundred cakes'."
+  ]);
+
+  // ---------- Multiple matching: wie zegt het? ----------
+  const SETS=[
+    {t:"Four teenagers talk about their weekend jobs. <b>Amira:</b> I work at a riding school. The pay is low, but I can ride the horses for free. <b>Ben:</b> I deliver newspapers at six in the morning. It's quiet, and I'm home before anyone else is awake. <b>Chloe:</b> I help at my uncle's restaurant. It's hard work, but I'm learning to cook. <b>Daniel:</b> I tutor younger children in maths. I'm saving for a laptop.",
+     v:[["Who can use something for free at work?","Amira","Chloe§Chloe leert koken, maar zegt niets over iets gratis gebruiken.","Ben§Ben noemt alleen dat het rustig is."],
+        ["Who starts work very early?","Ben","Daniel§Daniel noemt geen tijd.","Amira§Amira zegt niets over de tijd."],
+        ["Who is learning a new skill?","Chloe","Daniel§Daniel geeft les; hij leert zelf geen nieuwe vaardigheid.","Amira§Amira rijdt al paard en noemt niets nieuws."],
+        ["Who is saving for something?","Daniel","Amira§Amira zegt dat het loon laag is, niet waarvoor ze spaart.","Ben§Ben zegt niets over sparen."]]},
+    {t:"Four people describe a city trip. <b>Eva:</b> Rome was beautiful, but far too crowded in August. <b>Finn:</b> In Lisbon I walked everywhere, although the hills were tiring. <b>Grace:</b> Edinburgh was cheaper than I expected, so I stayed two extra nights. <b>Hugo:</b> I loved Berlin's museums, but it rained every single day.",
+     v:[["Who changed their plans during the trip?","Grace","Finn§Finn zegt niets over zijn plannen veranderen.","Eva§Eva noemt alleen de drukte."],
+        ["Who complains about the weather?","Hugo","Eva§Eva klaagt over de drukte, niet over het weer.","Finn§Finn noemt de heuvels, niet het weer."],
+        ["Who mentions a problem with the number of tourists?","Eva","Hugo§Hugo noemt regen, niet drukte.","Grace§Grace was blij met de prijs."],
+        ["Who found getting around physically hard?","Finn","Grace§Grace zegt niets over lopen.","Hugo§Hugo noemt musea en regen."]]},
+    {t:"Four students talk about how they revise. <b>Isla:</b> I make flashcards and test myself on the bus. <b>Jack:</b> I study with a friend, because explaining things out loud helps me. <b>Kaya:</b> I need complete silence, so I go to the library. <b>Leo:</b> I used to read my notes again and again, but now I do old exam papers instead.",
+     v:[["Who has changed their way of revising?","Leo","Isla§Isla noemt geen verandering.","Kaya§Kaya zegt wat ze nodig heeft, niet dat het anders is dan vroeger."],
+        ["Who revises while travelling?","Isla","Kaya§Kaya gaat naar de bibliotheek.","Jack§Jack noemt niet waar hij leert."],
+        ["Who learns best by talking?","Jack","Leo§Leo maakt oude examens.","Isla§Isla overhoort zichzelf, maar noemt niet hardop uitleggen."],
+        ["Who cannot work with noise around them?","Kaya","Jack§Jack werkt juist samen en praat hardop.","Leo§Leo zegt niets over geluid."]]},
+    {t:"Four readers review the same novel. <b>Maya:</b> The story was gripping, but the ending felt rushed. <b>Noah:</b> I didn't like the main character at first, but by the end I understood her. <b>Olivia:</b> It's far too long; I nearly gave up halfway. <b>Pablo:</b> The descriptions of the island made me want to travel there.",
+     v:[["Who changed their opinion of a character?","Noah","Maya§Maya gaat over het verhaal en het einde.","Olivia§Olivia gaat over de lengte."],
+        ["Who was disappointed by how the book finishes?","Maya","Olivia§Olivia klaagt over de lengte, niet over het einde.","Noah§Noah begreep het hoofdpersonage aan het eind juist beter."],
+        ["Who almost stopped reading?","Olivia","Pablo§Pablo was juist enthousiast.","Maya§Maya vond het verhaal spannend."],
+        ["Who was inspired by the setting?","Pablo","Noah§Noah gaat over het hoofdpersonage.","Maya§Maya noemt de plek niet."]]}
+  ];
+  const mm=[]; SETS.forEach(s=>s.v.forEach(q=>{ mm.push(`@<span lang="en">${s.t}</span> <b lang="en">${q[0]}</b>|`+q.slice(1).join('|')) }));
+  PG({id:'L11.matching',niv:11,dom:'L',sub:'letterlijk',naam:'Multiple matching: wie zegt wat?',opdracht:'Wie zegt dit? Zoek het stukje in de tekst.',
+    uitleg:'Bij multiple matching lees je een paar korte teksten of meningen. Bij elke bewering zoek je wie het zegt. Lees eerst de bewering en zoek dan gericht (scannen). Let op: vaak staat er in een andere tekst een woord dat erop lijkt, maar het betekent iets anders.'+NOOT},mm);
+})();
+
+// ===== Grote ronde 22-12, Top 5 stap 4: meer leesteksten voor niveau 9-12 (centraal examen leesvaardigheid) =====
+// Twee eigen teksten per niveau, met vragen naar de leesprocessen van het CE: wat staat er, tussen de regels,
+// hoofdgedachte, verbanden en functie van een alinea, bedoeling en toon van de schrijver.
+// Dit bestand staat bewust na de andere tekstbestanden (de tekst-id's van bestaande teksten blijven gelijk)
+// en vóór z9-slot.js, dat de leesleerdoelen maakt.
+
+// ---------- niveau 9 (A2/B1) ----------
+TEKSTE(9,{titel:'Our school repair café',bron:'Eigen tekst (schoolkrant).',tekst:[
+ 'Last month a broken toaster changed something at Greenfield School. Our science teacher, Mr Patel, brought it to class and asked: "Should I throw this away?" Most of us said yes. Then he opened it with a screwdriver, found a loose wire and fixed it in five minutes.',
+ 'That was the start of our repair café. Every Thursday after school, students and parents bring things that are broken: bikes, lamps, headphones, even a sewing machine. A group of volunteers tries to repair them. You do not pay anything, but you must stay and help with the repair. That way you learn how to do it yourself next time.',
+ 'Not everything can be saved. Some phones are glued together, so you cannot open them without breaking them. "That is really frustrating," says Amira (15), one of the volunteers. "Companies should make things that are easier to repair."',
+ 'So far the café has fixed 46 objects. Mr Patel is proud, but he says the numbers are not the most important thing. "Students now ask: can I fix it? before they ask: can I buy a new one?"'],
+ vragen:[
+  ['letterlijk','Wat was er mis met de broodrooster van meneer Patel?','Er zat een draadje los.','Het verwarmingselement was kapot.§Meneer Patel vond a loose wire: een los draadje.','Hij was helemaal vastgelijmd.§Vastgelijmd zijn sommige telefoons, niet de broodrooster.','De stekker was afgebroken.§Over de stekker staat niets in de tekst.'],
+  ['letterlijk','Wat moet je doen als je iets laat maken in het repair café?','blijven en helpen bij het repareren','een klein bedrag betalen§You do not pay anything: je betaalt niets.','het kapotte ding een week achterlaten§Je moet juist blijven: you must stay and help.','eerst zelf een cursus volgen§Je leert het juist door mee te helpen.'],
+  ['afleiden','Waarom vindt Amira het frustrerend dat sommige telefoons zijn vastgelijmd?','Ze kunnen ze dan niet openen om ze te repareren.','Ze heeft zelf een kapotte telefoon thuis.§Dat staat er niet. Ze vindt het lastig omdat je zo\'n telefoon niet kunt openen.','Lijm is slecht voor het milieu.§Over het milieu zegt Amira niets.','Ze moet dan extra lang op school blijven.§Het gaat om repareren, niet om tijd.'],
+  ['hoofdzaak','Wat vindt meneer Patel het belangrijkste resultaat van het repair café?','Leerlingen denken nu eerst aan repareren in plaats van nieuw kopen.','Het café heeft al 46 dingen gerepareerd.§Hij zegt juist: the numbers are not the most important thing.','Ouders komen vaker naar school.§Dat noemt hij niet als belangrijkste resultaat.','Leerlingen halen hogere cijfers voor science.§Over cijfers staat niets in de tekst.'],
+  ['verbanden','Alinea 3 begint met [[Not everything can be saved]]. Wat doet deze zin?','Hij geeft een beperking aan na het succes in alinea 2.','Hij geeft een voorbeeld van een geslaagde reparatie.§Er volgt juist iets wat niet lukt.','Hij vat de hele tekst samen.§Meneer Patel vat het aan het eind samen.','Hij geeft de oorzaak van het kapotte broodrooster.§Die oorzaak staat in alinea 1.'],
+  ['kritisch','Wat is het doel van deze tekst?','vertellen over het repair café van de school','lezers overhalen een nieuwe broodrooster te kopen§De tekst gaat juist over repareren in plaats van kopen.','uitleggen hoe je zelf een telefoon opent§Dat lukt bij sommige telefoons juist niet.','klagen over de lessen van meneer Patel§De schrijver is positief over meneer Patel.']]});
+
+TEKSTE(9,{titel:'Volunteers wanted: Paws & Whiskers Animal Shelter',bron:'Eigen tekst (advertentie).',tekst:[
+ 'Do you love animals? Are you 14 or older? Paws & Whiskers is looking for young volunteers to help us on Saturday mornings.',
+ 'What will you do? You will walk our dogs, clean the cat rooms and give the animals fresh water and food. Experienced volunteers can also help with our "reading to dogs" project: shy dogs get used to people when someone sits next to them and reads aloud.',
+ 'What do we ask? You can come at least twice a month, from 9.00 to 12.00. Volunteers under 16 need a signed form from a parent or carer. You do not need any experience: on your first morning one of our staff will show you everything.',
+ 'What do you get? A free Paws & Whiskers T-shirt, a certificate after three months, and lots of happy tails! Please note: for safety reasons, volunteers are not allowed to take animals home.',
+ 'Interested? Fill in the form on our website or come to our open morning on Saturday 6 March.'],
+ vragen:[
+  ['letterlijk','Wat heb je nodig als je 15 jaar bent en vrijwilliger wilt worden?','een formulier dat je ouder of verzorger heeft getekend','een diploma voor het verzorgen van dieren§You do not need any experience.','een eigen hond of kat§Daar vraagt de advertentie niet om.','een T-shirt van het asiel§Dat T-shirt krijg je juist van hen.'],
+  ['letterlijk','Hoe vaak moet je minstens komen?','twee keer per maand','elke zaterdag§Elke zaterdag mag, maar het minimum is at least twice a month.','één keer per week, drie uur lang§Het minimum is twee keer per maand.','drie maanden lang§Na drie maanden krijg je een certificaat; dat is geen minimum.'],
+  ['afleiden','Waarom laten vrijwilligers voorlezen aan honden?','Zo wennen verlegen honden aan mensen.','Zo leren de honden nieuwe woorden.§Het gaat niet om leren, maar om wennen: get used to people.','Zo oefenen de vrijwilligers hun Engels.§Dat doel noemt de advertentie niet.','Zo vallen de honden sneller in slaap.§Dat staat er niet.'],
+  ['letterlijk','Wat mag een vrijwilliger NIET?','een dier mee naar huis nemen','de kattenkamers schoonmaken§Dat hoort juist bij het werk.','zonder ervaring beginnen§Ervaring is niet nodig.','naar de open ochtend komen§Daar word je juist voor uitgenodigd.'],
+  ['kritisch','Voor wie is deze tekst vooral geschreven?','jongeren die graag met dieren werken','mensen die een huisdier willen adopteren§Adopteren wordt niet genoemd; dieren mee naar huis nemen mag niet.','dierenartsen die werk zoeken§Ervaring is niet nodig, en het gaat om vrijwilligers.','ouders die hun hond kwijt zijn§Daar gaat de advertentie niet over.']]});
+
+// ---------- niveau 10 (B1/B2, havo) ----------
+TEKSTE(10,{titel:'Let teenagers sleep',bron:'Eigen tekst (opiniestuk), naar het advies van de American Academy of Pediatrics (2014).',tekst:[
+ 'Every school morning, millions of teenagers drag themselves out of bed while it is still dark. Their parents call them lazy. Their teachers complain that the first lesson is a waste of time. But what if the problem is not the students, but the clock?',
+ 'During puberty, the body starts producing the sleep hormone melatonin later in the evening. As a result, most teenagers simply cannot fall asleep before eleven o\'clock, however hard they try. If they then have to get up at half past six, they lose hours of sleep every night, and those hours add up over a week.',
+ 'This is why the American Academy of Pediatrics advised in 2014 that secondary schools should not start before 8.30 a.m. Schools that have moved their start time report that students are less often late, more alert in class and, in some cases, in a better mood.',
+ 'Of course, a later start is not free. Buses have to be rescheduled, sports practice moves to the evening and parents who start work early may have to find new arrangements. These are real problems, but they are problems of organisation. Tired teenagers are a problem of health.',
+ 'We would never ask adults to do their most important work in the middle of their night. It is time we stopped asking it of our children.'],
+ vragen:[
+  ['hoofdzaak','Wat is het standpunt van de schrijver?','Middelbare scholen zouden later moeten beginnen.','Tieners zijn lui en moeten eerder naar bed.§Dat is wat ouders zeggen; de schrijver zegt dat het probleem the clock is.','Het eerste lesuur moet worden afgeschaft.§Leraren klagen over het eerste uur, maar de schrijver wil een latere start.','Ouders moeten eerder beginnen met werken.§Dat is juist een nadeel dat de schrijver noemt.'],
+  ['letterlijk','Waarom kunnen veel tieners niet vroeg in slaap vallen?','Hun lichaam maakt melatonine later op de avond aan.','Ze kijken \'s avonds te lang naar een scherm.§Schermen worden in de tekst niet genoemd.','Ze moeten \'s avonds nog sporten.§Sporten in de avond is een gevolg van een latere start, geen oorzaak.','Hun school begint pas om half negen.§Dat is het advies, niet de oorzaak.'],
+  ['verbanden','Wat is de functie van alinea 4?','De schrijver noemt tegenargumenten en weerlegt ze daarna.','De schrijver geeft nog een voordeel van later beginnen.§Alinea 4 noemt juist nadelen: a later start is not free.','De schrijver trekt de eindconclusie.§De conclusie staat in alinea 5.','De schrijver legt uit hoe melatonine werkt.§Dat staat in alinea 2.'],
+  ['afleiden','Wat bedoelt de schrijver met [[problems of organisation]] tegenover [[a problem of health]]?','Regelproblemen zijn op te lossen; gezondheid is belangrijker.','Scholen kunnen beter organiseren dan ouders.§De schrijver vergelijkt geen scholen met ouders.','Gezondheidsproblemen zijn makkelijk te regelen.§Het is andersom: organisatie is te regelen, gezondheid weegt zwaarder.','Bussen zijn slecht voor de gezondheid.§Bussen zijn een voorbeeld van een regelprobleem.'],
+  ['kritisch','Welk middel gebruikt de schrijver in de laatste alinea om de lezer te overtuigen?','een vergelijking met volwassenen','een cijfer uit onderzoek§Er staan geen cijfers in alinea 5.','een persoonlijk verhaal over de eigen kinderen§De schrijver vertelt niet over eigen kinderen.','een uitspraak van een arts§Er wordt in alinea 5 niemand geciteerd.'],
+  ['verbanden','EN: Paragraph 3 starts with [[This is why]]. What does it connect?','@the advice of 2014 and the facts about teenage sleep','@the complaints of teachers and the opinion of parents§This is why verwijst naar alinea 2, over slaap.','@the cost of buses and the start of school§Bussen komen pas in alinea 4.','@the open question in paragraph 1 and its answer§Die vraag wordt in alinea 2 beantwoord, niet met This is why.']]});
+
+TEKSTE(10,{titel:'Second-hand is the new first choice',bron:'Eigen tekst.',tekst:[
+ 'Ten years ago, wearing second-hand clothes was something many teenagers kept secret. Today it is something they show off. On apps and in vintage shops, young people hunt for jackets, jeans and trainers that someone else has worn before.',
+ 'Part of the reason is money: a good second-hand coat can cost a quarter of the price of a new one. But for many buyers, the environment matters just as much. Producing new clothes takes a lot of water and energy, and huge amounts of clothing end up in landfill every year. Buying second-hand keeps a garment in use for longer.',
+ 'There is also a social side. "When I wear something vintage, nobody else has the same outfit," says 17-year-old Noor. "It feels more like me." For her, shopping second-hand is less about saving the planet than about expressing who she is.',
+ 'Not everyone is convinced the trend is as green as it looks. Some critics point out that people who sell their old clothes online often use the money to buy even more new clothes. In that case, the total amount of clothing in the world does not go down at all.',
+ 'The real question, then, is not whether you buy new or second-hand, but how much you buy in the first place.'],
+ vragen:[
+  ['letterlijk','Welke twee redenen noemt alinea 2 om tweedehands te kopen?','het is goedkoper en beter voor het milieu','het is goedkoper en de kwaliteit is beter§Kwaliteit wordt niet genoemd; het milieu wel.','het is beter voor het milieu en je valt op§Opvallen staat in alinea 3, niet in alinea 2.','de kleding is uniek en makkelijk te vinden§Uniek zijn hoort bij alinea 3.'],
+  ['afleiden','Wat zegt Noor eigenlijk over haar reden om tweedehands te kopen?','Ze wil laten zien wie ze is.','Ze wil vooral geld besparen.§Ze noemt geen geld; het gaat om expressing who she is.','Ze wil vooral het milieu redden.§Het is less about saving the planet.','Ze vindt nieuwe kleding van slechte kwaliteit.§Over kwaliteit zegt ze niets.'],
+  ['verbanden','Wat is de functie van alinea 4?','Er wordt een kanttekening geplaatst bij de trend.','Er wordt een nieuw voordeel van de trend genoemd.§Not everyone is convinced: het is juist kritiek.','Er wordt een voorbeeld van Noor uitgewerkt.§Noor komt in alinea 3 voor.','De tekst wordt samengevat.§De samenvatting komt in alinea 5.'],
+  ['afleiden','Waarom is de trend volgens critici misschien niet zo groen?','Verkopers kopen van het geld vaak weer nieuwe kleding.','Tweedehands kleding moet vaker gewassen worden.§Wassen wordt niet genoemd.','Tweedehands winkels gebruiken veel energie.§Dat staat niet in de tekst.','Er wordt minder nieuwe kleding gemaakt.§Dan zou het juist wel groen zijn.'],
+  ['hoofdzaak','Welke zin geeft de conclusie van de tekst het best weer?','Hoeveel je koopt, is belangrijker dan of het nieuw of tweedehands is.','Tweedehands kopen is altijd beter dan nieuw kopen.§Dat zegt de schrijver niet: the real question is how much you buy.','Jongeren moeten stoppen met kleding verkopen via apps.§Dat advies geeft de schrijver niet.','Tweedehands kleding is alleen een mode die snel voorbij is.§De schrijver noemt het geen voorbijgaande mode.'],
+  ['kritisch','Hoe kun je de houding van de schrijver het best omschrijven?','positief, maar met een kritische kanttekening','helemaal negatief over tweedehands kopen§De schrijver ziet ook voordelen, zoals geld en milieu.','onverschillig: het onderwerp interesseert de schrijver niet§De schrijver eindigt juist met een duidelijke vraag.','spottend over jongeren die tweedehands kopen§Er staat geen spot in de tekst.']]});
+
+// ---------- niveau 11 (B2) ----------
+TEKSTE(11,{titel:'The dance of the honeybee',bron:'Eigen tekst, naar het werk van Karl von Frisch (Nobelprijs 1973).',tekst:[
+ 'When a honeybee finds a field full of flowers, she does something remarkable. She flies back to the hive and, on the vertical surface of the honeycomb, performs a small dance. To the human eye it looks like a nervous little walk. To the other bees, it is a precise set of directions.',
+ 'The meaning of this "waggle dance" was worked out by the Austrian scientist Karl von Frisch, who received a Nobel Prize for his research in 1973. The bee runs in a straight line while shaking her body, then circles back and repeats the movement. The angle of the straight run, compared with the vertical, tells the others the direction of the food relative to the sun. The length of the waggle indicates the distance.',
+ 'What makes this so striking is that it is a form of symbolic communication. The dancing bee is not pointing at the food; she is describing a place that none of the watching bees can see. For a long time, scientists believed that only humans could do this.',
+ 'Not all researchers were immediately convinced. Some argued that the bees were simply following the smell of the flowers on the dancer\'s body. Later experiments, in which scientists used small robotic bees to perform the dance, showed that the movement itself carries the information.',
+ 'Perhaps the most important lesson of the waggle dance has little to do with bees. It reminds us how easily we underestimate other animals when their intelligence does not look like our own.'],
+ vragen:[
+  ['letterlijk','Wat geeft de lengte van het kwispelen aan?','hoe ver het voedsel weg is','in welke richting het voedsel ligt§De richting volgt uit de hoek van de rechte loop.','hoeveel bloemen er zijn§Het aantal bloemen wordt niet doorgegeven.','hoe laat het is§De zon wordt gebruikt voor de richting, niet voor de tijd.'],
+  ['afleiden','Waarom noemt de schrijver de bijendans [[symbolic communication]]?','De bij beschrijft een plek die de andere bijen niet kunnen zien.','De bij wijst met haar lijf naar het voedsel.§The dancing bee is not pointing at the food.','De bij gebruikt geur om de weg te wijzen.§Dat was juist een idee dat later is weerlegd.','De bij danst alleen als de zon schijnt.§Dat staat er niet.'],
+  ['verbanden','Wat is de functie van alinea 4?','Er wordt een tegenwerping besproken en weerlegd.','Er wordt uitgelegd hoe de dans precies gaat.§Dat staat in alinea 2.','De les van de tekst.§De les staat in alinea 5.','Er wordt beschreven wie Karl von Frisch was.§Von Frisch komt in alinea 2 voor.'],
+  ['letterlijk','Wat lieten de proeven met robotbijen zien?','dat de beweging zelf de informatie bevat','dat bijen vooral de geur van bloemen volgen§Dat was het idee van de twijfelaars, en het klopte niet.','dat robotbijen sneller dansen dan echte bijen§Snelheid wordt niet vergeleken.','dat bijen alleen op elkaar letten als ze honger hebben§Dat staat niet in de tekst.'],
+  ['hoofdzaak','Welke les trekt de schrijver aan het eind?','We onderschatten dieren als hun intelligentie anders is dan de onze.','Bijen zijn slimmer dan mensen.§Dat zegt de schrijver niet; het gaat om onderschatten.','Robots kunnen dieren goed nadoen.§Robotbijen zijn een middel in het onderzoek, niet de les.','Wetenschappers moeten meer met bijen werken.§Dat advies staat er niet.'],
+  ['kritisch','EN: Which word best describes the writer\'s attitude towards the bees?','@admiring','@sceptical§De schrijver noemt de dans juist remarkable en striking.','@amused§Er staat geen grap of spot in de tekst.','@worried§De schrijver maakt zich geen zorgen over de bijen.']]});
+
+TEKSTE(11,{titel:'Why we should keep the library open',bron:'Eigen tekst (ingezonden brief).',tekst:[
+ 'Dear Editor, I was disappointed to read that the council plans to close our town library to save money. The argument seems to be that "everything is online now" and that nobody needs a building full of books any more. As someone who uses the library every week, I would like to explain why I disagree.',
+ 'First, the library is not only about books. It is one of the few places in town where you can sit for hours without being expected to buy anything. Students do their homework there because they have no quiet place at home. Older people come to read the newspaper and, just as importantly, to talk to someone.',
+ 'Second, "everything is online" is only true if you have a good computer, a fast connection and the skills to find what you need. Many people in our town have none of these. At the library they can use a computer for free and ask the staff for help with a job application or a form from the government.',
+ 'I understand that the council has to make difficult choices. But closing the library would save a relatively small amount of money while removing something that cannot easily be rebuilt. Once a library is gone, it rarely comes back.',
+ 'I would urge the council to look at other options, such as shorter opening hours or sharing the building with other services, before taking a decision it may later regret.'],
+ vragen:[
+  ['hoofdzaak','Wat wil de schrijver van deze brief bereiken?','dat de gemeente de bibliotheek niet sluit','dat de bibliotheek meer boeken koopt§Over meer boeken gaat de brief niet.','dat alle informatie online komt§De schrijver bestrijdt juist het idee dat alles online is.','dat de krant meer over de bibliotheek schrijft§De brief is gericht aan de gemeente, via de krant.'],
+  ['verbanden','Hoe is de brief opgebouwd?','aanleiding, argumenten, weerlegging, oproep','probleem, oorzaken, gevolgen, oplossing§Er worden geen oorzaken van het probleem besproken.','verhaal, mening, voorbeeld, samenvatting§De brief begint niet met een verhaal.','stelling, voordelen, nadelen, eigen keuze§De schrijver weegt geen voor- en nadelen af; de schrijver kiest meteen een kant.'],
+  ['afleiden','Waarom noemt de schrijver ouderen die komen om met iemand te praten?','om te laten zien dat de bibliotheek ook een sociale functie heeft','om te laten zien dat ouderen geen computer hebben§Computers komen in alinea 3, bij een ander argument.','om te klagen dat het te druk is in de bibliotheek§De schrijver klaagt niet over drukte.','om aan te tonen dat ouderen vooral kranten lezen§Het gaat juist om just as importantly, to talk to someone.'],
+  ['letterlijk','Waarbij kunnen mensen volgens de brief hulp krijgen van het personeel?','bij een sollicitatie of een formulier van de overheid','bij hun huiswerk voor school§Leerlingen maken er huiswerk, maar hulp van het personeel noemt de brief bij sollicitaties en formulieren.','bij het kopen van een goede computer§Computers kun je er gratis gebruiken, niet kopen.','bij het schrijven van een brief aan de krant§Dat staat er niet.'],
+  ['kritisch','Welke toon past het best bij deze brief?','beleefd maar vastberaden','woedend en beledigend§De schrijver blijft beleefd: I understand that the council has to make difficult choices.','onzeker en twijfelend§De schrijver is duidelijk over het eigen standpunt.','grappig en luchtig§Er staan geen grappen in de brief.'],
+  ['afleiden','Wat bedoelt de schrijver met [[Once a library is gone, it rarely comes back]]?','Sluiten is bijna niet terug te draaien.','Bibliotheken komen vaak op een andere plek terug.§Rarely betekent zelden, dus juist niet vaak.','De boeken worden na sluiting weggegooid.§Dat staat er niet.','Een nieuwe bibliotheek bouwen is goedkoop.§De schrijver zegt het omgekeerde: cannot easily be rebuilt.']]});
+
+// ---------- niveau 12 (C1, vwo) ----------
+TEKSTE(12,{titel:'Who decides what a word means?',bron:'Eigen tekst (essay), met feiten over Johnsons woordenboek (1755) en de Oxford English Dictionary (1928).',tekst:[
+ 'Every few months a newspaper reports, with a mixture of amusement and alarm, that a dictionary has "accepted" a new word. The coverage tends to assume that dictionaries are a kind of court: that a word is not really a word until the judges have approved it. It is an appealing idea, and almost entirely mistaken.',
+ 'When Samuel Johnson published his Dictionary of the English Language in 1755, he did hope to "fix" the language and protect it from decay. By the time he finished, he had largely abandoned the ambition. Trying to stop a language from changing, he admitted in his preface, was like trying to lash the wind. The great Oxford English Dictionary, completed in 1928 after some seventy years of work, went further: its editors set out to record how words had actually been used, supported by quotations, rather than how they ought to be used.',
+ 'Modern lexicographers are, in this sense, closer to naturalists than to legislators. They watch, they collect evidence, and they describe. A word enters the dictionary because enough people have used it, in enough places, for long enough; the dictionary follows the speakers, not the other way round.',
+ 'This does not mean that anything goes. Readers still need to know which uses are informal, which are regional and which will strike an examiner as careless. Good dictionaries say so. But the authority they offer is the authority of a reliable map, not of a law.',
+ 'The real decision about what a word means is made, millions of times a day, by the people who use it. That may be less reassuring than the image of a wise committee. It is also a great deal more democratic.'],
+ vragen:[
+  ['hoofdzaak','Welke opvatting bestrijdt de schrijver?','dat een woordenboek bepaalt of een woord echt een woord is','dat de taal voortdurend verandert§Dat vindt de schrijver juist ook.','dat woordenboeken onbetrouwbaar zijn§De schrijver noemt ze juist a reliable map.','dat kranten te weinig over taal schrijven§Daar gaat het essay niet over.'],
+  ['letterlijk','Wat hoopte Johnson aanvankelijk met zijn woordenboek te bereiken?','de taal vastleggen en beschermen tegen verval','vastleggen hoe woorden echt gebruikt werden§Dat deed later vooral de Oxford English Dictionary.','zo veel mogelijk nieuwe woorden opnemen§Dat was niet zijn doel.','de taal democratischer maken§Dat woord gebruikt de schrijver pas aan het eind, over de sprekers.'],
+  ['afleiden','Wat bedoelt de schrijver met de vergelijking [[closer to naturalists than to legislators]]?','Woordenboekmakers beschrijven taalgebruik in plaats van regels te maken.','Woordenboekmakers schrijven veel over de natuur.§Het is een vergelijking: ze observeren zoals een natuuronderzoeker.','Woordenboekmakers werken nauw samen met de overheid.§Legislators zijn juist wat ze níét zijn.','Woordenboekmakers vinden natuurlijke taal mooier dan wetstaal.§Het gaat om hun manier van werken, niet om smaak.'],
+  ['verbanden','Wat is de functie van alinea 4 ten opzichte van alinea 3?','een nuancering: beschrijven betekent niet dat alles goed is','een tegenvoorbeeld dat alinea 3 weerlegt§Alinea 4 weerlegt niets, maar voorkomt een misverstand: This does not mean that anything goes.','een nieuw historisch voorbeeld§De historische voorbeelden staan in alinea 2.','de conclusie van het hele essay§De conclusie staat in alinea 5.'],
+  ['kritisch','Waarom noemt de schrijver het beeld van [[a wise committee]] in de laatste alinea?','om een geruststellend beeld te tonen dat de schrijver afwijst','om voor te stellen een commissie op te richten§De schrijver wil juist geen commissie die beslist.','om de makers van de Oxford English Dictionary te prijzen§Die worden in alinea 2 genoemd, niet als commissie die beslist.','om te laten zien dat taal ondemocratisch is§De conclusie is juist: more democratic.'],
+  ['verbanden','EN: In paragraph 4, what does [[the authority of a reliable map, not of a law]] contrast?','@guiding users with information versus forcing rules on them','@old dictionaries versus modern ones§Het contrast gaat over soorten gezag, niet over oud en nieuw.','@written language versus spoken language§Dat onderscheid wordt hier niet gemaakt.','@British English versus American English§Daar gaat de alinea niet over.']]});
+
+TEKSTE(12,{titel:'The quiet pleasure of rereading',bron:'Eigen tekst (column).',tekst:[
+ 'There is a particular kind of guilt that afflicts keen readers. It arrives when we reach for a novel we have already read, while a pile of unread books looks on in silent reproach. Surely, the voice says, life is too short to read the same story twice.',
+ 'I have come to believe that the voice is wrong. When we read a book for the first time, much of our attention goes to finding out what happens. We hurry through descriptions, skim conversations, and turn the pages to discover who did it or whether the lovers will meet. Only on a second reading, freed from suspense, can we notice how the effect was achieved: the small detail in chapter two that prepares the ending, the way a character\'s speech changes as she grows older.',
+ 'Rereading also tells us something about ourselves. The novel stays the same; we do not. A book that seemed exciting at fifteen may feel shallow at thirty, while one we found dull at school may suddenly speak to us after a loss or a move abroad. In this sense, an old favourite works like a mirror that shows us how far we have travelled.',
+ 'None of this is an argument against new books. Curiosity is one of the great engines of reading, and a reader who never tries anything unfamiliar risks living in a very small room. But the obsession with how many titles we have "finished" this year turns reading into a race, and races are rarely where pleasure is found.',
+ 'So the next time the voice of guilt speaks up, I suggest a reply. I am not reading the same book twice. I am reading it for the first time as the person I have become.'],
+ vragen:[
+  ['hoofdzaak','Wat is het standpunt van de schrijver?','Een boek opnieuw lezen is waardevol.','Je moet zo veel mogelijk nieuwe boeken lezen.§Dat noemt de schrijver juist een race.','Je moet nooit een boek twee keer lezen.§Dat is wat the voice zegt; de schrijver vindt het wrong.','Klassieke romans zijn beter dan nieuwe boeken.§Klassiek of nieuw is niet het punt.'],
+  ['letterlijk','Wat valt je volgens de schrijver pas bij een tweede keer lezen op?','hoe de schrijver het effect heeft bereikt','wie de dader is in het verhaal§Dat wil je juist bij de eerste keer weten.','hoeveel bladzijden het boek heeft§Dat noemt de schrijver niet.','welke boeken je nog niet gelezen hebt§Die stapel staat in alinea 1, als schuldgevoel.'],
+  ['afleiden','Waarom vergelijkt de schrijver een oud lievelingsboek met een spiegel?','Je ziet aan je nieuwe reactie hoe je zelf veranderd bent.','Je herkent jezelf in de hoofdpersoon.§Het gaat niet om de hoofdpersoon, maar om hoe jij verandert.','Het boek ziet er na jaren nog hetzelfde uit.§Het boek blijft gelijk, maar dat is niet waarom het een spiegel is.','Je moet het boek van achter naar voren lezen.§De vergelijking gaat niet over de leesrichting.'],
+  ['verbanden','Wat is de functie van alinea 4?','Een mogelijk misverstand voorkomen: nieuwe boeken blijven belangrijk.','Een nieuw argument geven voor herlezen.§Alinea 4 begint met None of this is an argument against new books.','Een persoonlijke herinnering vertellen.§Er staat geen herinnering van de schrijver in alinea 4.','De conclusie van de column geven.§De conclusie volgt in alinea 5.'],
+  ['afleiden','Wat bedoelt de schrijver met [[a reader who never tries anything unfamiliar risks living in a very small room]]?','Wie nooit iets nieuws leest, houdt een beperkte blik.','Wie veel leest, heeft een groot huis nodig.§Het is beeldspraak, niet over een echt huis.','Wie herleest, zit te veel binnen.§Het gaat niet over binnen zitten.','Wie nieuwe boeken leest, heeft minder ruimte voor oude.§Ruimte is hier geen boekenkastruimte.'],
+  ['kritisch','EN: How would you describe the tone of the final paragraph?','@light-hearted and confident','@angry and accusing§De schrijver geeft een vriendelijk antwoord aan de stem.','@sad and nostalgic§Het slot is juist opgewekt.','@uncertain and hesitant§De schrijver stelt een duidelijk antwoord voor.']]});
+
 // ===== Meer vraagvormen (standaardroutine Op Niveau, 3-12-2026) =====
 // Onderzoek naar toetsend leren: gemengde vormen werken het best, en wat een kind later zelf moet schrijven
 // (grammaticavormen, meervoud, vaste combinaties) oefent het ook door het zelf te typen.
@@ -11052,7 +11285,7 @@ function zetRustig(aan){ S.rustig=aan; bewaar(false); hulpstandToepassen(); meld
 // ===== Thuis met ouderaccount (ouderabonnement) =====
 // De ouder maakt op op-niveau.nl (account) een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
 // of opent de link …/?koppel=ABCD-EFGH. Daarna slaat de app de voortgang op in de ouderomgeving (Supabase, EU) in plaats
-// van in de Google Sheet. Het kind heeft geen e-mailadres of wachtwoord nodig.
+// van op de schoolserver. Het kind heeft geen e-mailadres of wachtwoord nodig.
 // GEZIN.url = de ouderomgeving (Supabase-project Op Niveau, EU). Leeg maken = in de app niets meer van te zien.
 const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'https://pgdnappzbdlukhtjpkhk.supabase.co', portaal:'https://op-niveau.nl/account.html' };
 const GEZIN_APP = 'engels';   // product in het ouderplatform (Supabase)
@@ -12239,14 +12472,14 @@ async function stemRoos(t){
 async function docStem(aan){
   if(DOC.data&&DOC.data.lokaal){ melding('Dit werkt alleen met de server.'); return }
   try{ DOC.stem=await api('steminstelling',Object.assign({docentcode:DOC.code},aan===undefined?{}:{aan})); if(aan!==undefined){ STEM.uit=!aan } go('docentStem') }
-  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Dit onderdeel staat nog niet op de server. Mail info@op-niveau.nl.':esc(e.message)) }
 }
 SCHERMEN.docentStem=function(){
   const s=DOC.stem||{}; const pct=s.max?Math.round(100*s.gebruikt/s.max):0;
   return `<div class="wrap smal"><div class="top"><h1>Voorleesstem</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button></div><div class="kaart">
    <p style="margin-top:0">Status: <b>${!s.ingesteld?'nog niet ingesteld':s.aan?'aan (stem van ElevenLabs)':'uit (stem van het apparaat)'}</b></p>
    ${s.ingesteld?`<p>Verbruik deze maand: <b>${s.gebruikt} van ${s.max}</b> tekens (${pct}%).</p>${balk(pct,'var(--knop)')}<p class="zacht klein">Is het maximum bereikt, dan leest de app voor met de stem van het apparaat. Een zin die al eens is voorgelezen, kost op hetzelfde apparaat geen tekens meer.</p>`:
-   `<p class="zacht">Vul in Apps Script bij Projectinstellingen › Scripteigenschappen <b>ELEVENLABS_KEY</b> en <b>ELEVENLABS_VOICE</b> in en implementeer opnieuw.</p>`}
+   `<p class="zacht">De voorleesstem van de server is nog niet ingesteld. Tot die tijd leest de app voor met de opgenomen stem.</p>`}
    ${s.fout?`<p class="zacht klein">Laatste melding van ElevenLabs: ${esc(s.fout)}</p>`:''}
    <div class="voet" style="justify-content:flex-start">${s.ingesteld?(s.aan?`<button class="knop zacht" onclick="docStem(false)">Stem uitzetten</button>`:`<button class="knop" onclick="docStem(true)">Stem aanzetten</button>`):''}<button class="knop zacht" onclick="docStem()">Vernieuwen</button></div></div></div>`;
 };
@@ -12302,7 +12535,7 @@ function docentLokaal(){
 }
 async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent') }catch(e){ melding(esc(e.message)) } }
 
-const KOLOM=DOMEINEN.map(d=>d.naam+' %');   // zelfde kolommen als de server (Code.gs, KOP.Leerlingen)
+const KOLOM=DOMEINEN.map(d=>d.naam+' %');   // zelfde kolommen als de server
 SCHERMEN.docent=function(){
   if(!DOC.data) return SCHERMEN.docentLogin();
   const d=DOC.data; const ll=d.leerlingen.filter(l=>!DOC.klas||l.Klas===DOC.klas).sort((a,b)=>String(a.Klas).localeCompare(String(b.Klas))||String(a.Naam).localeCompare(String(b.Naam)));
@@ -12312,7 +12545,7 @@ SCHERMEN.docent=function(){
   return `<div class="wrap"><div class="top"><h1>Docentendashboard${d.school?' · '+esc(d.school.naam):''}</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button>${DOC.token?'':'<button class="knop zacht klein" onclick="docStem()">Voorleesstem</button>'}<button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${DOC.token?'<button class="knop zacht klein" onclick="docentUitloggen()">Uitloggen</button>':''}${d.lokaal||DOC.token?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
-   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label><label style="margin-left:16px" title="Bij spreekopdrachten gaat de audio naar de spraakherkenning van de browser (in Chrome: Google). Zonder microfoon krijgen leerlingen dezelfde opgaven als meerkeuze."><input type="checkbox" ${inst.microfoon?'checked':''} onchange="klasMic('${esc(DOC.klas)}',this.checked)"> Spreken met de microfoon</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
+   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label><label style="margin-left:16px" title="Bij spreekopdrachten gaat de audio naar de spraakherkenning van de browser: Apple op iPad en iPhone, Google in Chrome, Microsoft in Edge. Zonder microfoon krijgen leerlingen dezelfde opgaven met keuzes, en daarna oefenen ze hardop."><input type="checkbox" ${inst.microfoon?'checked':''} onchange="klasMic('${esc(DOC.klas)}',this.checked)"> Spreken met de microfoon</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
    ${serverMeldingHtml()}
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
@@ -12400,8 +12633,8 @@ function analyseCsv(){ download('itemanalyse-'+vandaag()+'.csv',['leerdoel;nivea
 // ---------- automatische kwaliteitscontrole per opgavesjabloon (leerdoel + vraagvorm) ----------
 const VORMNAAM={open:'Zelf schrijven',mc:'Meerkeuze',sab:'Saboteur',tik:'Woorden aantikken',volgorde:'Volgorde',koppel:'Koppel',v3:'Drie antwoorden',faded1:'Voorbeeld (fase 1)',faded2:'Invuloefening (fase 2)'};
 function sjabloonHtml(){
-  if(DOC.data&&DOC.data.lokaal) return '<div class="kaart"><p class="zacht">De automatische kwaliteitscontrole werkt met de gegevens van alle leerlingen in de Sheet. In de lokale test is die niet beschikbaar.</p></div>';
-  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Staat de nieuwste Code.gs in Apps Script (Implementeren › Nieuwe versie)?</p></div>';
+  if(DOC.data&&DOC.data.lokaal) return '<div class="kaart"><p class="zacht">De automatische kwaliteitscontrole werkt met de (anonieme) gegevens van alle leerlingen op de server. In de lokale test is die niet beschikbaar.</p></div>';
+  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Probeer het later opnieuw, of mail info@op-niveau.nl.</p></div>';
   const rang={Verdacht:0,Geblokkeerd:1,'Werkt goed':3,Actief:2,'Te weinig gegevens':4};
   const l=DOC.sj.filter(x=>x.Sjabloon).sort((a,b)=>(rang[a.Status]??4)-(rang[b.Status]??4)||(b.Pogingen||0)-(a.Pogingen||0));
   const tel=st=>l.filter(x=>x.Status===st).length;
@@ -12411,7 +12644,7 @@ function sjabloonHtml(){
    <p class="zacht">Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of <b>sterke leerlingen</b> hem vaker goed hebben dan zwakke (discriminatie). Vanaf ${DOC.sjMin} pogingen krijgt een sjabloon dat slecht lijkt te werken de status <b>verdacht</b>. Hij wordt dan nog wel aangeboden: bekijk hem zelf (of laat een vakgenoot kijken) en kies <b>Blokkeer</b> als hij echt niet deugt. Automatisch blokkeren staat uit, omdat de aantallen in een pilot klein zijn. Sjablonen die goed onderscheiden krijgen vaker een beurt. Met <b>Herstel</b> zet je een sjabloon terug.</p>
    <div class="hteller" style="max-width:520px"><div><b>${tel('Verdacht')}</b><small>verdacht</small></div><div><b>${tel('Geblokkeerd')}</b><small>geblokkeerd</small></div><div><b>${tel('Werkt goed')}</b><small>werkt goed</small></div><div><b>${tel('Te weinig gegevens')}</b><small>te weinig gegevens</small></div></div>
    ${l.length?`<div class="kaart tabelwrap"><table><thead><tr><th>Leerdoel</th><th>Vorm</th><th>Pogingen</th><th>% goed</th><th>Discr.</th><th>Afgehaakt</th><th>Tijd</th><th>Status</th><th></th></tr></thead><tbody>${l.map(x=>{ const ld=LD[x.Leerdoel]; const n=+x.Pogingen||0, sk=+x.Overgeslagen||0;
-     return `<tr><td>${esc(ld?ld.naam:x.Leerdoel)}<br><small class="zacht">Niveau ${ld?ld.niv:x.Niveau} · ${esc(x.Leerdoel)}</small></td><td>${esc(VORMNAAM[x.Vorm]||x.Vorm)}</td><td>${n}</td><td>${n?Math.round(100*(+x.Goed||0)/n)+'%':'–'}</td><td>${x.Discriminatie===''||x.Discriminatie==null?'–':nl(+x.Discriminatie,2)}</td><td>${n+sk?Math.round(100*sk/(n+sk))+'%':'–'}</td><td>${x['Gem. tijd (s)']?x['Gem. tijd (s)']+' s':'–'}</td><td><span class="chip ${chip[x.Status]||'zacht'}">${esc(x.Status||'')}</span>${x.Reden?`<br><small class="zacht">${esc(x.Reden)}</small>`:''}</td><td>${knop(x)}</td></tr>` }).join('')}</tbody></table></div>`:'<div class="kaart"><p class="zacht">Nog geen gegevens. Na elke gemaakte opgave komt er een regel bij in het tabblad Sjablonen van de Sheet.</p></div>'}`;
+     return `<tr><td>${esc(ld?ld.naam:x.Leerdoel)}<br><small class="zacht">Niveau ${ld?ld.niv:x.Niveau} · ${esc(x.Leerdoel)}</small></td><td>${esc(VORMNAAM[x.Vorm]||x.Vorm)}</td><td>${n}</td><td>${n?Math.round(100*(+x.Goed||0)/n)+'%':'–'}</td><td>${x.Discriminatie===''||x.Discriminatie==null?'–':nl(+x.Discriminatie,2)}</td><td>${n+sk?Math.round(100*sk/(n+sk))+'%':'–'}</td><td>${x['Gem. tijd (s)']?x['Gem. tijd (s)']+' s':'–'}</td><td><span class="chip ${chip[x.Status]||'zacht'}">${esc(x.Status||'')}</span>${x.Reden?`<br><small class="zacht">${esc(x.Reden)}</small>`:''}</td><td>${knop(x)}</td></tr>` }).join('')}</tbody></table></div>`:'<div class="kaart"><p class="zacht">Nog geen gegevens. Na elke gemaakte opgave telt de server die mee in de kwaliteitscontrole.</p></div>'}`;
 }
 async function zetSjabloon(sj,status){
   try{ await api('sjabloonstatus',{docentcode:DOC.code,sj,status}); const j=await api('itemanalyse',{docentcode:DOC.code}); DOC.sj=j.sjablonen||[]; SJ.t=0; melding(status==='vrijgegeven'?'Sjabloon hersteld: hij wordt weer aangeboden.':status==='geblokkeerd'?'Sjabloon geblokkeerd.':'Sjabloon staat weer op automatisch.'); go('docentAnalyse') }catch(e){ melding(esc(e.message)) }
@@ -12420,7 +12653,7 @@ async function zetSjabloon(sj,status){
 // Instructiegroepjes: leerlingen met dezelfde denkfout samen, plus per leerling de eigen denkfouten.
 function instructieGroepjesHtml(d){
   const m=(d.topmisc||[]).filter(t=>t.wie&&t.wie.length);
-  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra Code.gs is bijgewerkt (nieuwe versie implementeren).</p>':'';
+  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra de server is bijgewerkt.</p>':'';
   const groepen=m.filter(t=>t.wie.length>=2).slice(0,6);
   const perLl={}; m.forEach(t=>t.wie.forEach(w=>{ (perLl[w.id]=perLl[w.id]||{naam:w.naam,mis:[]}).mis.push({naam:t.naam,keer:w.keer}) }));
   const ll=Object.values(perLl).sort((a,b)=>String(a.naam).localeCompare(String(b.naam)));
@@ -12432,7 +12665,7 @@ function instructieGroepjesHtml(d){
 // ---------- terugblik van vandaag: de drie meest gemaakte denkfouten, met een uitlegopgave voor op het bord ----------
 function serverMeldingHtml(){
   if(!serverModus()||!serverVersie||serverVersie>=SERVER_MIN) return '';
-  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Plak de nieuwe <code>server/Code.gs</code> in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarna bij Projectinstellingen › Scripteigenschappen je docentcode als <code>DOCENT_CODE</code>, dan blijft die bij volgende updates staan. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
+  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Sommige onderdelen werken daardoor nog niet. Mail info@op-niveau.nl, dan zetten wij de server bij. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
 }
 function terugblikHtml(d){
   if(!d.topmiscVandaag) return '';   // oude server
@@ -13897,7 +14130,7 @@ SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<
 // ----- docent: rapportage -----
 async function docEffect(){
   if(DOC.data&&DOC.data.lokaal){ melding('De rapportage werkt alleen met de server.'); return }
-  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Dit onderdeel staat nog niet op de server. Mail info@op-niveau.nl.':esc(e.message)) }
 }
 const METING_WEINIG = 15;   // onder zoveel leerlingen met beide metingen: voorzichtig met de groeimaat
 SCHERMEN.docentEffect=function(){
@@ -13972,7 +14205,7 @@ if(DEV){
 }
 
 // Engels op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
-// Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
+// Contact: het bericht gaat naar de eigen server (actie 'contact'). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
 const CONTACT_APP = 'engels';
@@ -14373,10 +14606,11 @@ function vpNaad() {
 // ===== Engels op Niveau: spreken met de microfoon (vorm 'zeg') en de ERK-meter per vaardigheid =====
 // Spreken: de leerling hoort een Engelse zin of woord, drukt op de microfoon en zegt het na (of geeft antwoord).
 // De spraakherkenning van de browser (Chrome, Edge, Safari) zet het gesprokene om in tekst; de app vergelijkt die tekst
-// met wat er gezegd moest worden. Let op privacy: in Chrome gaat de audio naar de spraakdienst van Google.
+// met wat er gezegd moest worden. Let op privacy: de audio gaat naar de spraakdienst van de browsermaker
+// (Apple in Safari op iPad en iPhone, Google in Chrome en op Android, Microsoft in Edge).
 // Daarom (besluit 2-12-2026): thuis staat de microfoon aan, op school staat hij uit tot de school hem aanzet
 // (klasinstelling 'microfoon' in het docentendashboard). De leerling kan hem zelf altijd uitzetten.
-// Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze (wat betekent het / wat zeg je terug).
+// Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze, met daarna een kaartje "Zeg het hardop" (zie onder).
 const Spraak = (typeof window!=='undefined')&&(window.SpeechRecognition||window.webkitSpeechRecognition)||null;
 const spraakKan = () => !!Spraak;
 function micToegestaan(){
@@ -14387,7 +14621,7 @@ function micToegestaan(){
   return false;                                                      // schoolaccount zonder instelling: uit
 }
 const micAan = () => spraakKan()&&micToegestaan();
-function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven als meerkeuze.'); if(scherm==='account') go('account') }
+function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven met keuzes, en daarna oefen je hardop.'); if(scherm==='account') go('account') }
 
 // woorden vergelijken: hoeveel woorden van de doelzin zitten (in volgorde) in wat de herkenning hoorde?
 const ENGELS_GETAL={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','20':'twenty'};
@@ -14455,8 +14689,49 @@ nakijk=function(){
   const beste=Math.max(...(Q.zegAlts||[Q.zegTekst]).map(a=>Math.max(...doelen.map(d=>zegScore(a,d)))));
   const goed=beste>=ZEG_GRENS-1e-9;
   if(goed){ S.zegGoed=(S.zegGoed||0)+1 }
-  return {goed,gegeven:Q.zegTekst,juist:z.doel,fb:goed?'':`Ik hoorde "${esc(Q.zegTekst)}". Het moest zijn: <b lang="en">${esc(z.doel)}</b>. Luister nog een keer en let op elk woord.`,mis:goed?'':'uitspraak'};
+  // privacy 22-12: de herkende tekst gaat nooit naar de server (een kind kan ook iets anders zeggen). Alleen het doel als het goed was, anders bijna of fout.
+  const gegeven=goed?z.doel:(beste>=ZEG_GRENS*0.6?'bijna':'fout');
+  return {goed,gegeven,juist:z.doel,fb:goed?'':`Ik hoorde "${esc(Q.zegTekst)}". Het moest zijn: <b lang="en">${esc(z.doel)}</b>. Luister nog een keer en let op elk woord.`,mis:goed?'':'uitspraak'};
 };
+
+// ----- Hardop spreken zonder microfoon (grote ronde 22-12, Top 5 stap 3) -----
+// Staat de microfoon uit (op school standaard), dan krijgt de leerling een spreekopdracht als meerkeuze. Na het antwoord
+// volgt nu een kaartje "Zeg het hardop": luister naar het voorbeeld, zeg het na en vink een korte checklist af.
+// Er wordt niets opgenomen en niets nagekeken; het telt niet mee voor het niveau. We bewaren alleen een teller (getal).
+const HARDOP_LIJST=['Ik zei alle woorden.','Ik sprak rustig en duidelijk.','Het klonk zoals het voorbeeld.'];
+function hardopKan(it){
+  if(!it||!LD[it.ld]||!LD[it.ld].zeg||it.vorm==='zeg') return false;
+  if(['toets','instap','spiegel'].includes(it.bron)) return false;
+  if(typeof micAan==='function'&&micAan()) return false;
+  // 1 op de 3 spreekbare opgaven (alle leerdoelen met zeg() zitten in domein M): vaak genoeg om te oefenen, niet na elke vraag
+  return (it.seed||0)%3===0;
+}
+function hardopHtml(it){
+  let z; try{ z=LD[it.ld].zeg(it.v) }catch(e){ return '' }
+  if(!z||!z.doel) return '';
+  Q.hardop=z;
+  return `<div class="kaart hardop"><p class="eyebrow">🗣️ Zeg het hardop</p><p>Zeg dit hardop in het Engels: <b lang="en">${esc(z.doel)}</b></p>
+    <button type="button" class="knop zacht" onclick="hardopVoorbeeld()">🔊 Luister naar het voorbeeld</button>
+    <fieldset class="hardopset"><legend class="klein">Zeg het nog een keer. Wat lukte er?</legend>
+    ${HARDOP_LIJST.map(t=>`<label class="hardopvink"><input type="checkbox"> ${t}</label>`).join('')}</fieldset>
+    <button type="button" class="knop zacht klein" onclick="hardopKlaar(this)">Klaar</button>
+    <p class="klein hardopmelding" role="status" aria-live="polite"></p></div>`;
+}
+function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.horen||Q.hardop.doel) }catch(e){} }
+function hardopKlaar(knop){
+  const k=knop&&knop.closest('.hardop'); if(!k) return;
+  const melding=k.querySelector('.hardopmelding');
+  const vinken=k.querySelectorAll('.hardopvink input:checked').length;
+  if(!vinken){ if(melding) melding.textContent='Zeg het eerst hardop en vink aan wat lukte.'; return }
+  try{ S.hardop=(S.hardop||0)+1; bewaar(false) }catch(e){}
+  k.querySelectorAll('input,button').forEach(x=>{ x.disabled=true });
+  if(melding){ melding.textContent='Goed bezig! Hardop oefenen maakt je spreken sterker.'; melding.tabIndex=-1; melding.focus() }
+}
+(function(){
+  const _fbHardop=toonFeedback;
+  toonFeedback=function(it,res){ _fbHardop(it,res);
+    try{ if(hardopKan(it)){ const h=hardopHtml(it); const fb=document.getElementById('qfb'); if(h&&fb) fb.insertAdjacentHTML('beforeend',h) } }catch(e){} };
+})();
 
 // ----- ERK-meter: per vaardigheid het geschatte ERK-niveau en het doel van de eigen leerweg -----
 const ERK_VOLGORDE = ['pre-A1','A1−','A1','A1+','A2−','A2','A2+','B1','B1+','B2','B2+','C1'];
@@ -14512,6 +14787,31 @@ function engelsDossierX(s){
 // opnvak.js (gedeeld met de andere vakken) blijft ongewijzigd: Engels voegt x toe aan het vak-object dat sync2 meestuurt
 setTimeout(()=>{ try{ if(typeof opnDossierVak!=='function'||opnDossierVak._engels) return; const oud=opnDossierVak;
   opnDossierVak=function(){ const v=oud(); if(v){ const x=engelsDossierX(); if(x) v.x=x } return v }; opnDossierVak._engels=true }catch(e){} },0);
+
+// ---------- Opschonen: herkende spraak van vóór 22-12 ----------
+// Vóór 22-12 kwam bij een 'zeg'-opgave de herkende tekst in de foutenbank en in de outbox.
+// Die tekst gaat nooit meer mee. Foutenbank: een 'zeg'-fout die niet het doel, 'bijna' of 'fout' is, wordt 'fout' (elke keer bij laden).
+// Eén keer (vlag SPRAAK_SCHOON) ook breder: fout-events en fouten bij leerdoelen met spreken, want spiegel- en
+// toetsevents noemen de vraagvorm niet. Een getypt fout antwoord bij zo'n leerdoel wordt dan ook 'fout'.
+const SPRAAK_SCHOON='engniveau-spraakschoon-1';
+function spraakOpschonenEN(){
+  if(!S) return;
+  const vast=(g,j)=>g===j||g==='bijna'||g==='fout';
+  let breed=false; try{ breed=!localStorage.getItem(SPRAAK_SCHOON) }catch(e){}
+  const spreekLd=k=>!!(LD[k]&&LD[k].zeg);
+  let anders=false;
+  Object.values(S.fb||{}).forEach(f=>{ if(f&&(f.vorm==='zeg'||(breed&&spreekLd(f.ld)))&&!vast(f.gegeven,f.juist)){ f.gegeven='fout'; f.u=Date.now(); anders=true } });
+  if(breed){
+    try{
+      const l=outbox(); let ob=false;
+      l.forEach(e=>{ if(e&&e.t==='fout'&&spreekLd(e.leerdoel)&&!vast(e.gegeven,e.juist)){ e.gegeven='fout'; ob=true } });
+      if(ob) zetOutbox(l);
+      localStorage.setItem(SPRAAK_SCHOON,'1');
+    }catch(e){}
+  }
+  if(anders&&typeof bewaar==='function') bewaar();
+}
+(function(){ const oud=laad; laad=function(){ const r=oud.apply(this,arguments); try{ spraakOpschonenEN() }catch(e){} return r } })();
 
 // ===== Terugknop van de browser en de telefoon =====
 // Elk scherm krijgt een eigen plek in de geschiedenis van de browser. Zo werkt de gewone terugknop (laptop, telefoon,
