@@ -651,10 +651,7 @@ body.filmopen{overflow:hidden}
 /* keuring 22-12: kleurvlakken die op oude iPads wel werken (🩷/🩶 zijn te nieuw); wit met een rand */
 .kv{display:inline-block;width:1em;height:1em;border-radius:50%;vertical-align:-.12em}
 .kv-roze{background:#f4a6c8}.kv-grijs{background:#9aa0a6}.kv-wit{background:#fff;box-shadow:inset 0 0 0 2px #777}.kv-goud{background:radial-gradient(circle at 35% 35%,#fff3b0,#d4a017 55%,#8a6508)}
-<<<<<<< HEAD
+.hardop{margin-top:.8rem}.hardopset{border:0;padding:0;margin:.5rem 0}.hardopset legend{padding:0;margin-bottom:.2rem}.hardopvink{display:block;margin:.35rem 0}.hardopvink input{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.4em}
 
 /* Kleine tekst minstens 4,5:1 contrast (WCAG 1.4.3, adviesrapport 22-12) */
 .vpslimey{color:#A8520F}
-=======
-.hardop{margin-top:.8rem}.hardopset{border:0;padding:0;margin:.5rem 0}.hardopset legend{padding:0;margin-bottom:.2rem}.hardopvink{display:block;margin:.35rem 0}.hardopvink input{width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.4em}
->>>>>>> origin/claude/project-thread-a78i1y
