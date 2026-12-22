@@ -11,6 +11,11 @@ const spraakKan = () => !!Spraak;
 function micToegestaan(){
   if(typeof S==='undefined'||!S) return false;
   if(S.micUit) return false;                                         // leerling of ouder zette hem uit
+  return micMag();
+}
+// mag de microfoon aan volgens school of ouder (los van de eigen uitknop van het kind)?
+function micMag(){
+  if(typeof S==='undefined'||!S) return false;
   if(S.klasinst&&S.klasinst.microfoon!==undefined) return !!S.klasinst.microfoon;   // de school beslist
   if(S.demo||DEV) return true;                                       // demo en testmodus: aan
   // thuis (besluit Sander 22-12, thread 19): standaard uit; aan alleen als de ouder het in het portaal aanzet
@@ -19,6 +24,14 @@ function micToegestaan(){
   return false;                                                      // zonder ouderaccount of schoolaccount zonder instelling: uit
 }
 const micAan = () => spraakKan()&&micToegestaan();
+// Accountscherm: het kind kan spreken met de microfoon zelf uit- en weer aanzetten (alleen als school of ouder het toestaat).
+function micKaartHtml(){
+  if(!S||!spraakKan()) return '';
+  if(!micMag()) return `<div class="kaart micKaart"><p style="margin:0"><b>Spreken met de microfoon</b> staat uit.</p><p class="klein zacht" style="margin-bottom:0">${S.school||S.klasinst?'Je docent kan het voor de klas aanzetten.':'Vraag je ouder om hardop spreken aan te zetten.'} Je oefent nu hardop met een kaartje.</p></div>`;
+  return `<div class="kaart micKaart"><label class="steunvink"><input type="checkbox" id="micVink" ${S.micUit?'':'checked'} onchange="zetMic(this.checked)"> <b>Spreken met de microfoon</b></label><p class="klein zacht" style="margin-bottom:0">Zet je dit uit, dan krijg je dezelfde opgaven met keuzes, en daarna oefen je hardop.</p></div>`;
+}
+(function(){ if(typeof SCHERMEN==='undefined'||typeof SCHERMEN.account!=='function') return; const oud=SCHERMEN.account;
+  SCHERMEN.account=function(){ const h=oud.apply(this,arguments); try{ return String(h).replace('<h1>Account</h1>','<h1>Account</h1>'+micKaartHtml()) }catch(e){ return h } } })();
 // steun.spreken uit het ouderportaal (thread 13): de ouder zet hardop spreken per kind aan of uit. Ontbreekt het veld, dan blijft het uit.
 function spreekVanServer(st){ if(!S||!st||typeof st!=='object') return; const nu=st.spreken===true; if(S.spreekOuder===nu) return; S.spreekOuder=nu; try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){} }
 (function(){ if(typeof steunVanServer!=='function') return; const oud=steunVanServer; steunVanServer=function(st){ const r=oud.apply(this,arguments); try{ spreekVanServer(st) }catch(e){} return r } })();
