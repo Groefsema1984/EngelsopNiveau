@@ -2398,6 +2398,30 @@
    ],
    "ref": ""
   },
+  "G10.opencloze": {
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
+  },
+  "G11.transformatie": {
+   "kd": [
+    "EN-VO-35D"
+   ],
+   "ref": ""
+  },
+  "L10.gatentekst": {
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
+  },
+  "L11.matching": {
+   "kd": [
+    "EN-VO-35B"
+   ],
+   "ref": ""
+  },
   "L3.woordlezen": {
    "kd": [
     "EN-PO-33A"
