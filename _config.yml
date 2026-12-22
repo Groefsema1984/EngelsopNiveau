@@ -1,4 +1,11 @@
-# GitHub Pages: documentatie (.md) niet online zetten. Alleen de app en de site zelf.
+# GitHub Pages: alleen de app en de site zelf online. Geen documentatie (.md), broncode (src/), testscripts (tools/)
+# of de oude schoolserver (server/).
 exclude:
   - "*.md"
   - "**/*.md"
+  - src/
+  - tools/
+  - server/
+  - node_modules/
+  - taalcheck.json
+  - taalcheck-rapport.txt

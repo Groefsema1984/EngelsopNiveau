@@ -1,7 +1,7 @@
 // ===== Thuis met ouderaccount (ouderabonnement) =====
 // De ouder maakt op op-niveau.nl (account) een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
 // of opent de link …/?koppel=ABCD-EFGH. Daarna slaat de app de voortgang op in de ouderomgeving (Supabase, EU) in plaats
-// van in de Google Sheet. Het kind heeft geen e-mailadres of wachtwoord nodig.
+// van op de schoolserver. Het kind heeft geen e-mailadres of wachtwoord nodig.
 // GEZIN.url = de ouderomgeving (Supabase-project Op Niveau, EU). Leeg maken = in de app niets meer van te zien.
 const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'https://pgdnappzbdlukhtjpkhk.supabase.co', portaal:'https://op-niveau.nl/account.html' };
 const GEZIN_APP = 'engels';   // product in het ouderplatform (Supabase)

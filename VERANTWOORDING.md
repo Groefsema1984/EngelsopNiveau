@@ -30,7 +30,8 @@ De motor is dezelfde als die van Rekenen en Taal op Niveau; hier staat wat speci
 ## Spreken met de microfoon
 - Spreken wordt geoefend met **nazeggen** (uitspraak) en **reageren** in een situatie. De browser zet het gesproken antwoord om in tekst;
   de app vergelijkt die met de goede antwoorden (met ruimte voor kleine verschillen). De app slaat geen geluid op en stuurt het niet naar
-  de eigen server. Let op: in Chrome en Edge loopt de spraakherkenning zelf via de spraakdienst van de browsermaker (Google of Microsoft).
+  de eigen server. Let op: de spraakherkenning zelf loopt via de spraakdienst van de browsermaker: Google in Chrome en op Android, Apple in Safari op
+  iPad en iPhone, Microsoft in Edge.
   Dat is een reden waarom de microfoon op school pas aangaat als de school dat kiest; neem het op in de privacyafspraken met de school.
 - Spraakherkenning werkt niet in elke browser en is minder betrouwbaar bij kinderstemmen. Daarom kan de leerling altijd ook kiezen of typen,
   en telt een spreekopgave niet zwaarder dan een gewone. Op school staat de microfoon standaard uit tot de docent hem per klas aanzet.
@@ -45,8 +46,12 @@ De motor is dezelfde als die van Rekenen en Taal op Niveau; hier staat wat speci
 ## Grammatica en schrijven
 - Grammatica wordt in context aangeboden (in een zin of kort bericht), met een vaste denkstap per onderwerp in de **regelkaart**
   (bijvoorbeeld: signaalwoord → tijd → vorm).
-- Schrijven wordt (nog) niet met AI beoordeeld. De app oefent deelvaardigheden die wel na te kijken zijn: berichten ordenen, verbindingswoorden,
-  formeel tegenover informeel, de fout in een tekst vinden en herschrijven. Dat vervangt geen echte schrijfopdrachten met feedback.
+- Schrijven oefent de leerling op twee manieren. Er zijn deelvaardigheden die de app zelf nakijkt: berichten ordenen, verbindingswoorden,
+  formeel tegenover informeel, de fout in een tekst vinden en herschrijven. Daarnaast zijn er echte schrijfopdrachten (een bericht, mail,
+  verhaal of betoog per niveau). Daar kijkt de app alleen na wat zeker kan: het aantal woorden, of de inhoudspunten erin lijken te staan,
+  en bekende fouten van Nederlanders, steeds met uitleg. Daarna vergelijkt de leerling de eigen tekst met een modeltekst en vinkt een
+  checklist af. Er komt geen AI aan te pas, en de tekst blijft op het apparaat: hij gaat nooit naar de server.
+- Een cijfer voor een schrijftekst geeft de app niet. Beoordeling met feedback blijft een taak voor de docent.
 
 ## Algemene leerprincipes (zoals in Rekenen en Taal op Niveau)
 Ophaaloefening (retrieval practice), gespreide herhaling, uitgewerkte voorbeelden met afnemende ondersteuning (fading), interleaving van
@@ -61,5 +66,17 @@ verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoed
 - Welke leerdoelen bij welke kerndoelen, ERK-niveaus en eindtermen horen, staat in DEKKING.md (gemaakt met `node tools/dekking.js`).
 
 ## Gegevens
-Zoals in Rekenen en Taal op Niveau: alleen naam, groep/klas en oefengegevens, opgeslagen in een eigen Google Sheet. Gesproken antwoorden
-worden niet door de app opgeslagen; zie hierboven voor de spraakdienst van de browser.
+Engels op Niveau is anoniem door ontwerp, net als de andere vakken van Op Niveau. Er zijn geen tracking- of advertentiecookies.
+Alleen als een ouder een koppellink opent op een iPad of iPhone, bewaart de app de koppelcode 7 dagen in een cookie, zodat de
+koppeling ook lukt in de app op het beginscherm.
+- Thuis zonder ouderaccount blijft alles op het apparaat. Met een ouderaccount gaat de voortgang (scores en foute antwoorden, zonder naam) naar de
+  ouderomgeving van Op Niveau (Supabase, in de EU). Een naam die het kind in de app kiest, gaat nooit naar de server.
+- Op school staat op de server van een leerling alleen een nummer in de klas, met de oefengegevens (scores en foute antwoorden). Namen koppelt de school
+  zelf, op papier of in een eigen lijst; die komen niet bij Op Niveau.
+- Schrijfteksten en antwoorden in het leesdossier blijven alleen op het apparaat en gaan nooit naar de server. Wat een leerling
+  hardop zegt, slaat de app niet op. Bij spreken bewaart de app alleen of het goed,
+  bijna goed of fout was. Zie hierboven voor de spraakdienst van de browser: daarom staat de microfoon op school uit tot de school
+  hem aanzet.
+- De app laat sommige foto's zien van Unsplash (images.unsplash.com). Die dienst ziet dan het IP-adres van het apparaat, maar geen
+  gegevens van het kind.
+Het volledige privacybeleid staat op [op-niveau.nl/privacy](https://op-niveau.nl/privacy.html).

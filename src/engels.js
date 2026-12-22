@@ -1,10 +1,11 @@
 // ===== Engels op Niveau: spreken met de microfoon (vorm 'zeg') en de ERK-meter per vaardigheid =====
 // Spreken: de leerling hoort een Engelse zin of woord, drukt op de microfoon en zegt het na (of geeft antwoord).
 // De spraakherkenning van de browser (Chrome, Edge, Safari) zet het gesprokene om in tekst; de app vergelijkt die tekst
-// met wat er gezegd moest worden. Let op privacy: in Chrome gaat de audio naar de spraakdienst van Google.
+// met wat er gezegd moest worden. Let op privacy: de audio gaat naar de spraakdienst van de browsermaker
+// (Apple in Safari op iPad en iPhone, Google in Chrome en op Android, Microsoft in Edge).
 // Daarom (besluit 2-12-2026): thuis staat de microfoon aan, op school staat hij uit tot de school hem aanzet
 // (klasinstelling 'microfoon' in het docentendashboard). De leerling kan hem zelf altijd uitzetten.
-// Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze (wat betekent het / wat zeg je terug).
+// Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze, met daarna een kaartje "Zeg het hardop" (zie onder).
 const Spraak = (typeof window!=='undefined')&&(window.SpeechRecognition||window.webkitSpeechRecognition)||null;
 const spraakKan = () => !!Spraak;
 function micToegestaan(){
@@ -15,7 +16,7 @@ function micToegestaan(){
   return false;                                                      // schoolaccount zonder instelling: uit
 }
 const micAan = () => spraakKan()&&micToegestaan();
-function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven als meerkeuze.'); if(scherm==='account') go('account') }
+function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven met keuzes, en daarna oefen je hardop.'); if(scherm==='account') go('account') }
 
 // woorden vergelijken: hoeveel woorden van de doelzin zitten (in volgorde) in wat de herkenning hoorde?
 const ENGELS_GETAL={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','20':'twenty'};
@@ -83,8 +84,49 @@ nakijk=function(){
   const beste=Math.max(...(Q.zegAlts||[Q.zegTekst]).map(a=>Math.max(...doelen.map(d=>zegScore(a,d)))));
   const goed=beste>=ZEG_GRENS-1e-9;
   if(goed){ S.zegGoed=(S.zegGoed||0)+1 }
-  return {goed,gegeven:Q.zegTekst,juist:z.doel,fb:goed?'':`Ik hoorde "${esc(Q.zegTekst)}". Het moest zijn: <b lang="en">${esc(z.doel)}</b>. Luister nog een keer en let op elk woord.`,mis:goed?'':'uitspraak'};
+  // privacy 22-12: de herkende tekst gaat nooit naar de server (een kind kan ook iets anders zeggen). Alleen het doel als het goed was, anders bijna of fout.
+  const gegeven=goed?z.doel:(beste>=ZEG_GRENS*0.6?'bijna':'fout');
+  return {goed,gegeven,juist:z.doel,fb:goed?'':`Ik hoorde "${esc(Q.zegTekst)}". Het moest zijn: <b lang="en">${esc(z.doel)}</b>. Luister nog een keer en let op elk woord.`,mis:goed?'':'uitspraak'};
 };
+
+// ----- Hardop spreken zonder microfoon (grote ronde 22-12, Top 5 stap 3) -----
+// Staat de microfoon uit (op school standaard), dan krijgt de leerling een spreekopdracht als meerkeuze. Na het antwoord
+// volgt nu een kaartje "Zeg het hardop": luister naar het voorbeeld, zeg het na en vink een korte checklist af.
+// Er wordt niets opgenomen en niets nagekeken; het telt niet mee voor het niveau. We bewaren alleen een teller (getal).
+const HARDOP_LIJST=['Ik zei alle woorden.','Ik sprak rustig en duidelijk.','Het klonk zoals het voorbeeld.'];
+function hardopKan(it){
+  if(!it||!LD[it.ld]||!LD[it.ld].zeg||it.vorm==='zeg') return false;
+  if(['toets','instap','spiegel'].includes(it.bron)) return false;
+  if(typeof micAan==='function'&&micAan()) return false;
+  // 1 op de 3 spreekbare opgaven (alle leerdoelen met zeg() zitten in domein M): vaak genoeg om te oefenen, niet na elke vraag
+  return (it.seed||0)%3===0;
+}
+function hardopHtml(it){
+  let z; try{ z=LD[it.ld].zeg(it.v) }catch(e){ return '' }
+  if(!z||!z.doel) return '';
+  Q.hardop=z;
+  return `<div class="kaart hardop"><p class="eyebrow">🗣️ Zeg het hardop</p><p>Zeg dit hardop in het Engels: <b lang="en">${esc(z.doel)}</b></p>
+    <button type="button" class="knop zacht" onclick="hardopVoorbeeld()">🔊 Luister naar het voorbeeld</button>
+    <fieldset class="hardopset"><legend class="klein">Zeg het nog een keer. Wat lukte er?</legend>
+    ${HARDOP_LIJST.map(t=>`<label class="hardopvink"><input type="checkbox"> ${t}</label>`).join('')}</fieldset>
+    <button type="button" class="knop zacht klein" onclick="hardopKlaar(this)">Klaar</button>
+    <p class="klein hardopmelding" role="status" aria-live="polite"></p></div>`;
+}
+function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.horen||Q.hardop.doel) }catch(e){} }
+function hardopKlaar(knop){
+  const k=knop&&knop.closest('.hardop'); if(!k) return;
+  const melding=k.querySelector('.hardopmelding');
+  const vinken=k.querySelectorAll('.hardopvink input:checked').length;
+  if(!vinken){ if(melding) melding.textContent='Zeg het eerst hardop en vink aan wat lukte.'; return }
+  try{ S.hardop=(S.hardop||0)+1; bewaar(false) }catch(e){}
+  k.querySelectorAll('input,button').forEach(x=>{ x.disabled=true });
+  if(melding){ melding.textContent='Goed bezig! Hardop oefenen maakt je spreken sterker.'; melding.tabIndex=-1; melding.focus() }
+}
+(function(){
+  const _fbHardop=toonFeedback;
+  toonFeedback=function(it,res){ _fbHardop(it,res);
+    try{ if(hardopKan(it)){ const h=hardopHtml(it); const fb=document.getElementById('qfb'); if(h&&fb) fb.insertAdjacentHTML('beforeend',h) } }catch(e){} };
+})();
 
 // ----- ERK-meter: per vaardigheid het geschatte ERK-niveau en het doel van de eigen leerweg -----
 const ERK_VOLGORDE = ['pre-A1','A1−','A1','A1+','A2−','A2','A2+','B1','B1+','B2','B2+','C1'];
@@ -140,3 +182,28 @@ function engelsDossierX(s){
 // opnvak.js (gedeeld met de andere vakken) blijft ongewijzigd: Engels voegt x toe aan het vak-object dat sync2 meestuurt
 setTimeout(()=>{ try{ if(typeof opnDossierVak!=='function'||opnDossierVak._engels) return; const oud=opnDossierVak;
   opnDossierVak=function(){ const v=oud(); if(v){ const x=engelsDossierX(); if(x) v.x=x } return v }; opnDossierVak._engels=true }catch(e){} },0);
+
+// ---------- Opschonen: herkende spraak van vóór 22-12 ----------
+// Vóór 22-12 kwam bij een 'zeg'-opgave de herkende tekst in de foutenbank en in de outbox.
+// Die tekst gaat nooit meer mee. Foutenbank: een 'zeg'-fout die niet het doel, 'bijna' of 'fout' is, wordt 'fout' (elke keer bij laden).
+// Eén keer (vlag SPRAAK_SCHOON) ook breder: fout-events en fouten bij leerdoelen met spreken, want spiegel- en
+// toetsevents noemen de vraagvorm niet. Een getypt fout antwoord bij zo'n leerdoel wordt dan ook 'fout'.
+const SPRAAK_SCHOON='engniveau-spraakschoon-1';
+function spraakOpschonenEN(){
+  if(!S) return;
+  const vast=(g,j)=>g===j||g==='bijna'||g==='fout';
+  let breed=false; try{ breed=!localStorage.getItem(SPRAAK_SCHOON) }catch(e){}
+  const spreekLd=k=>!!(LD[k]&&LD[k].zeg);
+  let anders=false;
+  Object.values(S.fb||{}).forEach(f=>{ if(f&&(f.vorm==='zeg'||(breed&&spreekLd(f.ld)))&&!vast(f.gegeven,f.juist)){ f.gegeven='fout'; f.u=Date.now(); anders=true } });
+  if(breed){
+    try{
+      const l=outbox(); let ob=false;
+      l.forEach(e=>{ if(e&&e.t==='fout'&&spreekLd(e.leerdoel)&&!vast(e.gegeven,e.juist)){ e.gegeven='fout'; ob=true } });
+      if(ob) zetOutbox(l);
+      localStorage.setItem(SPRAAK_SCHOON,'1');
+    }catch(e){}
+  }
+  if(anders&&typeof bewaar==='function') bewaar();
+}
+(function(){ const oud=laad; laad=function(){ const r=oud.apply(this,arguments); try{ spraakOpschonenEN() }catch(e){} return r } })();
