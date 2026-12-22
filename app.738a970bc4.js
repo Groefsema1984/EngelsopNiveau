@@ -232,7 +232,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ee3b60a9d3';
+const BOUW = '738a970bc4';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -590,6 +590,16 @@ function winkelKnoppen() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vul); else vul();
 })();
 
+// Oude Safari (iPad/iPhone onder iOS 16.4) kent geen lookbehind in regexen: de hele app start dan niet.
+// knipNa(s,voor,sep): knip s bij sep (met vlag g), alleen waar de tekst ervóór op voor eindigt (zoals split met lookbehind).
+// vervangBij(s,re,voor,wel,door): vervang re (met vlag y) alleen waar voor wel (true) of niet (false) past op de tekst ervóór; door is een functie (m, groepen..., plek, s).
+function knipNa(s,voor,sep){ s=String(s); const uit=[]; let laatst=0, m; sep.lastIndex=0;
+  while((m=sep.exec(s))){ if(!m[0]){ sep.lastIndex++; continue } if(voor.test(s.slice(Math.max(0,m.index-40),m.index))){ uit.push(s.slice(laatst,m.index)); laatst=m.index+m[0].length } }
+  uit.push(s.slice(laatst)); return uit }
+function vervangBij(s,re,voor,wel,door){ s=String(s); let uit='', laatst=0, i=0;
+  while(i<=s.length){ let m=null; if(voor.test(s.slice(Math.max(0,i-40),i))===wel){ re.lastIndex=i; m=re.exec(s) }
+    if(m){ uit+=s.slice(laatst,i)+door(...m,i,s); laatst=i+m[0].length; i=m[0].length?laatst:i+1 } else i++ }
+  return uit+s.slice(laatst) }
 // ===== Leerdoelen, opgaven maken, tonen en nakijken (taal) =====
 // Een leerdoel heeft een generator gen(r) die met een seed een opgave kiest uit een vragenbank (woordenlijst,
 // zinnen, teksten) of hem opbouwt met een regel (werkwoordspelling). Elke opgave, spiegelvraag en toetsvraag
@@ -9762,7 +9772,7 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
   const STOP=('about above after again also always another anyone anything around because been before being below between both bring came come could does doing done down during each else even ever every from gets getting give goes going gone have having here hers herself himself into itself just know made make many might more most much must myself need never next only other ours over really said same says should since some something such sure take than that their them then there these they thing think this those though through told took very want wants were what when where whether which while will with would your yours yourself yeah okay sorry thanks thank please hello well right still back last first lots quite');
   const stop=new Set(STOP.split(' '));
   // keuring 22-12: ook sprekers van twee woorden ('Shop assistant:') en regie ('Voice (reading the note):') zijn geen gesproken tekst
-  const zinnenVan=t=>String(t).replace(/\b[A-Z][a-zA-Z]*( [A-Z][a-zA-Z]*)?:\s/g,'|').replace(/(?:^|(?<=\||[.!?]\s))\s*[A-Z][a-z]+(?: [a-z]+)?(?: \([^)]*\))?:\s/g,'|').split(/\||(?<=[.!?])\s+/).map(z=>z.trim()).filter(Boolean);
+  const zinnenVan=t=>String(t).replace(/\b[A-Z][a-zA-Z]*( [A-Z][a-zA-Z]*)?:\s/g,'|').replace(/(^|\||[.!?]\s)\s*[A-Z][a-z]+(?: [a-z]+)?(?: \([^)]*\))?:\s/g,'$1|').split('|').flatMap(x=>knipNa(x,/[.!?]$/,/\s+/g)).map(z=>z.trim()).filter(Boolean);
   for(let n=5;n<=12;n++){
     const bron=new Set();
     LDS.filter(l=>l.dom==='K'&&l.niv===n&&l.pool).forEach(l=>l.pool.forEach(p=>{ if(p.f&&p.f.tekst) zinnenVan(p.f.tekst).forEach(z=>bron.add(z)); else if(p.zin) bron.add(p.zin.trim()) }));
@@ -9911,12 +9921,12 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
     const pool=[];
     for(const [titel,vragen] of Object.entries(CITEER[n])){
       const t=TEKSTEN_EN.find(x=>x.niv===n&&x.titel===titel); if(!t) continue;
-      const zinnen=t.tekst.flatMap(a=>kaal(a).split(/(?<=[.!?…])\s+(?=["“]?[A-Z])/)).filter(z=>z.split(' ').length>=3);
+      const zinnen=t.tekst.flatMap(a=>knipNa(kaal(a),/[.!?…]$/,/\s+(?=["“]?[A-Z])/g)).filter(z=>z.split(' ').length>=3);
       vragen.forEach(q=>{ const [soort,vraag,goed,uitleg,fout]=q;
         // afleiders uit ANDERE alinea's dan die in de vraag: dan is er zeker maar één goed antwoord
         const an=+((vraag.match(/alinea (\d+)/)||[])[1]||0);
-        const andere=t.tekst.filter((a,i)=>i+1!==an).flatMap(a=>kaal(a).split(/(?<=[.!?…])\s+(?=["“]?[A-Z])/)).filter(z=>z.split(' ').length>=3).map(eersteTwee).filter(x=>/^[A-Za-z]+[,:;]? [A-Za-z]/.test(x));
-        const zelfde=an?kaal(t.tekst[an-1]||'').split(/(?<=[.!?…])\s+(?=["“]?[A-Z])/).filter(z=>z.split(' ').length>=3).map(eersteTwee).filter(x=>/^[A-Za-z]+[,:;]? [A-Za-z]/.test(x)):[];
+        const andere=t.tekst.filter((a,i)=>i+1!==an).flatMap(a=>knipNa(kaal(a),/[.!?…]$/,/\s+(?=["“]?[A-Z])/g)).filter(z=>z.split(' ').length>=3).map(eersteTwee).filter(x=>/^[A-Za-z]+[,:;]? [A-Za-z]/.test(x));
+        const zelfde=an?knipNa(kaal(t.tekst[an-1]||''),/[.!?…]$/,/\s+(?=["“]?[A-Z])/g).filter(z=>z.split(' ').length>=3).map(eersteTwee).filter(x=>/^[A-Za-z]+[,:;]? [A-Za-z]/.test(x)):[];
         const isGoed=x=>goed.some(g=>zonderLeestekens(g).toLowerCase()===zonderLeestekens(x).toLowerCase());
         let f=soort==='citeer'?[...new Set(andere)].filter(x=>!isGoed(x)):fout;
         if(soort==='citeer'&&f.length<3) f=f.concat([...new Set(zelfde)].filter(x=>!isGoed(x)&&!f.includes(x)));
@@ -9960,7 +9970,7 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
     const uit=[]; let i=0; for(let d=0;d<k;d++){ const rest=n-i, over=k-d; const len=Math.round(rest/over); uit.push(w.slice(i,i+len).join(' ')); i+=len } return uit.filter(Boolean) };
   const woorden=z=>z.split(/\s+/).filter(Boolean);
   const volgVan=(vraag,goed)=>{
-    const S=kaal(goed).split(/(?<=[.!?])\s+/).filter(Boolean);
+    const S=knipNa(kaal(goed),/[.!?]$/,/\s+/g).filter(Boolean);
     // meer zinnen: de eerste zin(nen) staan er al, je ordent alleen de laatste zin. Zo is er maar één goede volgorde.
     let voor=[], rest=S;
     if(S.length>1&&woorden(S[S.length-1]).length>=3){ voor=S.slice(0,-1); rest=S.slice(-1) }
@@ -10064,7 +10074,7 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
       ld.jongTik=true; n++; continue }
     // grammatica met een open plek: zet de woorden van de goede zin in volgorde
     if(ld.dom==='G'&&pool.every(q=>/___/.test(q.vraag))){
-      ld.volg=v=>{ if(!v||!/___/.test(String(v.vraag))) return null; const deel=kaal(v.vraag).split(/(?<=[.?!]) /).find(z=>z.includes('___'))||''; const zin=deel.replace('___',kaal(v.goed));
+      ld.volg=v=>{ if(!v||!/___/.test(String(v.vraag))) return null; const deel=knipNa(kaal(v.vraag),/[.?!]$/,/ /g).find(z=>z.includes('___'))||''; const zin=deel.replace('___',kaal(v.goed));
         if(!eenZin(zin)) return null;
         return woorden(zin,'Zet de woorden in de goede volgorde. Dan maak je een goede Engelse zin.') };
       ld.jongVolg=true; n++; continue }
@@ -10185,7 +10195,7 @@ const BEWIJS_EN={
   'e7.10':{0:2,1:3}, 'e7.11':{0:6,1:7}, 'e7.12':{0:6,1:4,2:7}, 'e8.9':{0:8,1:2,2:4}, 'e8.10':{2:14},
   'e8.11':{0:2,2:5}, 'e8.12':{0:7,1:2,2:8}
 };
-const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|[.!?:]\s+)\d+\.\s+(?=[A-Z])/g,'$1').split(/(?<=[.!?]["”]?)\s+(?=[A-Z"“])/).map(x=>x.trim()).filter(Boolean);
+const leesZinnenEN=s=>knipNa(String(s).replace(/<[^>]+>/g,'').replace(/(^|[.!?:]\s+)\d+\.\s+(?=[A-Z])/g,'$1'),/[.!?]["”]?$/,/\s+(?=[A-Z"“])/g).map(x=>x.trim()).filter(Boolean);
 (function(){
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const opzoek={};   // tid|vraag → zinnummer
@@ -11959,11 +11969,11 @@ function voorleesStukken(el,dom){
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
   const stukken=[]; const w=document.createTreeWalker(kloon,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode; const lg=n.parentElement&&n.parentElement.closest('[lang]'); const taal=(lg&&lg.getAttribute('lang')==='en')||(!lg&&lijktEngels(n.nodeValue))?'en':'nl';
-    let t0=n.nodeValue; if(taal==='nl') t0=t0.replace(/(?<!\p{L})(\p{L}*(?:nul|één|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|tig|honderd|duizend))\s*\(\d+\)/giu,'$1').replace(/£\s?(\d+(?:[.,]\d+)?)/g,'$1 pond');   // 'nul (0)' niet dubbel, '£10' als '10 pond'
+    let t0=n.nodeValue; if(taal==='nl') t0=t0.replace(/(\p{L}*(?:nul|één|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|tig|honderd|duizend))\s*\(\d+\)/giu,(m,w,i,s)=>/\p{L}$/u.test(s.slice(Math.max(0,i-1),i))?m:w).replace(/£\s?(\d+(?:[.,]\d+)?)/g,'$1 pond');   // 'nul (0)' niet dubbel, '£10' als '10 pond'
     // voorleestest (15-12): pijl als pauze, '(€)' na het woord niet dubbel, uitslag '4–0' als 'vier nul', telefoonnummer cijfer voor cijfer
     t0=t0.replace(taal==='nl'?/(\b(?:met|speelde)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g:/(\b(?:was|won|lost|the)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g,'$1$2 $3');
     // herkeuring 17-12: woordpatroon 'w____' (beginletter als hint) niet als losse letter voorlezen, alleen als open plek
-    t0=t0.replace(/(?<![A-Za-z])[A-Za-z]?_{2,}[_ ]*/g,'____ ');
+    t0=vervangBij(t0,/[A-Za-z]?_{2,}[_ ]*/y,/[A-Za-z]$/,false,()=>'____ ');
     // herkeuring ronde 3: een open plek aan het eind van een Engelse zin ('two ____') krijgt een punt, anders loopt hij door in de eerste keuze
     // (alleen in een gewoon tekststuk dat met de open plek eindigt, niet in een .gat-plek midden in de zin: 'The … puts out the fire')
     // ook in het Nederlands ('Om twelve o'clock is het …'), en ook als er een los blok volgt (Tip, uitleg)
@@ -13418,7 +13428,7 @@ const SCHRIJF_VALKUILEN=[
   [/\bmore\s+(better|worse|bigger|smaller|easier|nicer|older|younger|faster)\b/i, 'Dubbele vergelijking: zeg <b>better</b> of <b>bigger</b>, zonder more.'],
   [/\bpeoples\b/i, '<b>People</b> is al meervoud: one person, two people.'],
   [/\b(did|didn't|did not)\s+\w+ed\b/i, 'Na <b>did</b> en <b>didn\'t</b> komt de basisvorm: I didn\'t play (niet: didn\'t played).'],
-  [/(?<!\b(?:does|did|can|could|will|would|should|must|may|might|doesn't|didn't|to|let|make|help|and|or)\s)\b(he|she|it)\s+(have|do|go|like|want|live|play|need|know|think|love|hate|work)\b/i, 'Bij he, she en it komt er in de tegenwoordige tijd een <b>-s</b> achter het werkwoord: she likes, he has, it goes.'],
+  [t=>{ const re=/\b(he|she|it)\s+(have|do|go|like|want|live|play|need|know|think|love|hate|work)\b/gi; let m; while((m=re.exec(t))) if(!/\b(?:does|did|can|could|will|would|should|must|may|might|doesn't|didn't|to|let|make|help|and|or)\s$/i.test(t.slice(Math.max(0,m.index-40),m.index))) return m; return null }, 'Bij he, she en it komt er in de tegenwoordige tijd een <b>-s</b> achter het werkwoord: she likes, he has, it goes.'],
   [/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english|dutch)\b/, 'Dagen, maanden en talen krijgen in het Engels een <b>hoofdletter</b>: Monday, July, English, Dutch.'],
   [/\b(you|we|they)\s+was\b/i, 'Bij <b>you, we en they</b> gebruik je <b>were</b>: they were, we were.'],
   [/\bI\s+were\b/, 'Bij I gebruik je <b>was</b>: I was (behalve in if I were you).'],
@@ -13427,11 +13437,11 @@ const SCHRIJF_VALKUILEN=[
   [/\b\w+n't\b|\b(I'm|I've|I'll|I'd|you're|we're|they're|it's|that's|there's|let's)\b/i, 'In een formele tekst schrijf je woorden voluit: <b>do not, I am, it is</b> in plaats van don\'t, I\'m, it\'s.', true],
 ];
 function schrijfWoorden(t){ return String(t||'').split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)).length }
-function schrijfZinnen(t){ return String(t||'').replace(/\b(e\.g|i\.e|a\.m|p\.m|etc|Mr|Mrs|Ms|Dr|St|no)\./gi,'$1·').split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean) }
+function schrijfZinnen(t){ return String(t||'').replace(/\b(e\.g|i\.e|a\.m|p\.m|etc|Mr|Mrs|Ms|Dr|St|no)\./gi,'$1·').replace(/([.!?])\s+/g,'$1\n').split(/\n+/).map(x=>x.trim()).filter(Boolean) }
 // automatisch nakijken: geeft {woorden, punten:[{t,ok}], fouten:[{uitleg, voorbeeld}]}
 function schrijfNakijken(o,tekst){
   const n=schrijfWoorden(tekst), punten=o.punten.map(([t,r])=>({t,ok:new RegExp(r,'i').test(tekst)})), fouten=[];
-  SCHRIJF_VALKUILEN.forEach(([re,uitleg,formeel])=>{ if(formeel&&!o.formeel) return; const m=tekst.match(re); if(m) fouten.push({uitleg,voorbeeld:m[0].trim()}) });
+  SCHRIJF_VALKUILEN.forEach(([re,uitleg,formeel])=>{ if(formeel&&!o.formeel) return; const m=typeof re==='function'?re(tekst):tekst.match(re); if(m) fouten.push({uitleg,voorbeeld:m[0].trim()}) });
   const kleineStart=schrijfZinnen(tekst).filter(z=>/^[a-z]/.test(z)&&!/^(e\.g|i\.e)/.test(z));
   if(kleineStart.length) fouten.push({uitleg:'Begin elke zin met een <b>hoofdletter</b>.',voorbeeld:kleineStart[0].slice(0,30)});
   return {n,punten,fouten};

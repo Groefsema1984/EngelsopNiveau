@@ -72,11 +72,11 @@ function voorleesStukken(el,dom){
   kloon.querySelectorAll('p,div,h2,h3,h4').forEach(e=>e.append(' '));
   const stukken=[]; const w=document.createTreeWalker(kloon,NodeFilter.SHOW_TEXT);
   while(w.nextNode()){ const n=w.currentNode; const lg=n.parentElement&&n.parentElement.closest('[lang]'); const taal=(lg&&lg.getAttribute('lang')==='en')||(!lg&&lijktEngels(n.nodeValue))?'en':'nl';
-    let t0=n.nodeValue; if(taal==='nl') t0=t0.replace(/(?<!\p{L})(\p{L}*(?:nul|één|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|tig|honderd|duizend))\s*\(\d+\)/giu,'$1').replace(/£\s?(\d+(?:[.,]\d+)?)/g,'$1 pond');   // 'nul (0)' niet dubbel, '£10' als '10 pond'
+    let t0=n.nodeValue; if(taal==='nl') t0=t0.replace(/(\p{L}*(?:nul|één|een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|tig|honderd|duizend))\s*\(\d+\)/giu,(m,w,i,s)=>/\p{L}$/u.test(s.slice(Math.max(0,i-1),i))?m:w).replace(/£\s?(\d+(?:[.,]\d+)?)/g,'$1 pond');   // 'nul (0)' niet dubbel, '£10' als '10 pond'
     // voorleestest (15-12): pijl als pauze, '(€)' na het woord niet dubbel, uitslag '4–0' als 'vier nul', telefoonnummer cijfer voor cijfer
     t0=t0.replace(taal==='nl'?/(\b(?:met|speelde)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g:/(\b(?:was|won|lost|the)\s)(\d{1,2})\s?–\s?(\d{1,2})(?![\d:]|[.,]\d)/g,'$1$2 $3');
     // herkeuring 17-12: woordpatroon 'w____' (beginletter als hint) niet als losse letter voorlezen, alleen als open plek
-    t0=t0.replace(/(?<![A-Za-z])[A-Za-z]?_{2,}[_ ]*/g,'____ ');
+    t0=vervangBij(t0,/[A-Za-z]?_{2,}[_ ]*/y,/[A-Za-z]$/,false,()=>'____ ');
     // herkeuring ronde 3: een open plek aan het eind van een Engelse zin ('two ____') krijgt een punt, anders loopt hij door in de eerste keuze
     // (alleen in een gewoon tekststuk dat met de open plek eindigt, niet in een .gat-plek midden in de zin: 'The … puts out the fire')
     // ook in het Nederlands ('Om twelve o'clock is het …'), en ook als er een los blok volgt (Tip, uitleg)

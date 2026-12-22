@@ -9,7 +9,7 @@
     const uit=[]; let i=0; for(let d=0;d<k;d++){ const rest=n-i, over=k-d; const len=Math.round(rest/over); uit.push(w.slice(i,i+len).join(' ')); i+=len } return uit.filter(Boolean) };
   const woorden=z=>z.split(/\s+/).filter(Boolean);
   const volgVan=(vraag,goed)=>{
-    const S=kaal(goed).split(/(?<=[.!?])\s+/).filter(Boolean);
+    const S=knipNa(kaal(goed),/[.!?]$/,/\s+/g).filter(Boolean);
     // meer zinnen: de eerste zin(nen) staan er al, je ordent alleen de laatste zin. Zo is er maar één goede volgorde.
     let voor=[], rest=S;
     if(S.length>1&&woorden(S[S.length-1]).length>=3){ voor=S.slice(0,-1); rest=S.slice(-1) }

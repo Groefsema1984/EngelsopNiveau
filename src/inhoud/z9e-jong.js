@@ -71,7 +71,7 @@
       ld.jongTik=true; n++; continue }
     // grammatica met een open plek: zet de woorden van de goede zin in volgorde
     if(ld.dom==='G'&&pool.every(q=>/___/.test(q.vraag))){
-      ld.volg=v=>{ if(!v||!/___/.test(String(v.vraag))) return null; const deel=kaal(v.vraag).split(/(?<=[.?!]) /).find(z=>z.includes('___'))||''; const zin=deel.replace('___',kaal(v.goed));
+      ld.volg=v=>{ if(!v||!/___/.test(String(v.vraag))) return null; const deel=knipNa(kaal(v.vraag),/[.?!]$/,/ /g).find(z=>z.includes('___'))||''; const zin=deel.replace('___',kaal(v.goed));
         if(!eenZin(zin)) return null;
         return woorden(zin,'Zet de woorden in de goede volgorde. Dan maak je een goede Engelse zin.') };
       ld.jongVolg=true; n++; continue }
