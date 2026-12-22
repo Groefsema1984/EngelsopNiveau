@@ -163,12 +163,19 @@ const LUISTERUITLEG_EN={
   midden:'Lees eerst de vraag. Luister dan gericht naar dat stukje. Let op woorden als but, because en so: die vertellen hoe het verhaal loopt.',
   hoog:'Lees eerst de vragen. Luister naar de opbouw: wat is de hoofdzaak, welke argumenten hoor je, en wat is de toon (serieus, grappig, kritisch)? Bij twijfel: luister nog een keer naar het begin en het eind.'
 };
+const LABEL_EN=/(^|[.!?…"'”’]\s+|\n)([A-Z][A-Za-z]*(?: [A-Z][A-Za-z]*)?(?: \([^)]*\))?): /g;
+function sprekerlabelsEN(t){
+  t=String(t||''); const namen=new Set(); let m; LABEL_EN.lastIndex=0;
+  while((m=LABEL_EN.exec(t))) namen.add(m[2]);
+  return t.replace(LABEL_EN,(x,voor,naam)=>(naam==='Narrator'||namen.size===1)?voor:x);
+}
 function luisterEN(niv,sub,naam,fragmenten,extra={}){
   const pool=[]; fragmenten.forEach(f=>f.vragen.forEach(q=>pool.push({f,q:parseMC(q)})));
   return EN(L(Object.assign({id:`K${niv}.${sub}`,niv,dom:'K',sub,naam,ctx:niv>=7,
     uitleg:niv<=4?LUISTERUITLEG_EN.laag:niv<=8?LUISTERUITLEG_EN.midden:LUISTERUITLEG_EN.hoog,
     gen:r=>{ const p=r.pick(pool); return {fi:fragmenten.indexOf(p.f),q:p.q} },
-    dictee:v=>fragmenten[v.fi].tekst,
+    // herkeuring 22-12: de stem zegt geen "Narrator:" en geen label als er maar één spreker is (namen bij een gesprek blijven: één stem, dan hoor je wie praat)
+    dictee:v=>sprekerlabelsEN(fragmenten[v.fi].tekst),
     vraag:v=>`🎧 <b>${esc(fragmenten[v.fi].titel)}</b> <span class="zacht klein">(${esc(fragmenten[v.fi].soort)})</span><br>${v.q.vraag}`,
     opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||'Luister nog een keer naar dat stukje.',f[2]||'luisteren'])),
     goedUitleg:v=>(v.q.uitleg?enM(v.q.uitleg)+' ':'')+(niv>=3?`<details><summary>Lees wat je hoorde</summary><p lang="en">${esc(fragmenten[v.fi].tekst)}</p></details>`:''),
