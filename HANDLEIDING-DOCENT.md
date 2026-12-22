@@ -20,7 +20,7 @@ niveau 11 (B2) en vwo naar niveau 12 (C1). De niveaus zijn nog niet statistisch 
 - Welke leerdoelen er per niveau zijn en hoe ze aansluiten bij de kerndoelen, het ERK en de eindtermen, staat in [DEKKING.md](DEKKING.md).
 
 ## Microfoon op school
-Thuis staat de microfoon uit; binnenkort kan de ouder hem aanzetten op op-niveau.nl. Een leerling kan hem in Account altijd zelf uitzetten. Op school staat hij **uit** tot u hem per klas aanzet: Docent › klas › **Spreken met de microfoon**.
+Thuis staat de microfoon uit tot de ouder hem aanzet in het portaal op op-niveau.nl. Een leerling kan hem in Account altijd zelf uitzetten. Op school staat hij **uit** tot u hem per klas aanzet: Docent › klas › **Spreken met de microfoon**.
 Zet hem pas aan als de leerlingen koptelefoons met microfoon hebben of in een rustige ruimte werken. Zonder microfoon kiezen
 leerlingen bij spreekopgaven het goede antwoord en oefenen ze daarna hardop met een kaartje. De app slaat geen geluid op en bewaart alleen of het
 antwoord goed, bijna goed of fout was. De browser zet het gesproken antwoord om in tekst via de spraakdienst van de browsermaker: Apple op iPad
