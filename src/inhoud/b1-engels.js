@@ -76,13 +76,19 @@ function woordenEN(niv,thema,naam,regels){
   // betekenisdelen ('wedstrijd, competitie' -> ['wedstrijd','competitie']): woorden die een betekenis delen zijn geen foute keuze
   const delen=e=>e.bet.split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
   const deeltBet=(a,b)=>{ const p=delen(a); return delen(b).some(x=>p.includes(x)) };
-  const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&x[veld]&&x[veld]!==e[veld]&&x.w!==e.w&&!deeltBet(x,e)&&x.w!==e.syn&&x.syn!==e.w&&!synVan(e.w).has(x.w))).slice(0,n).map(x=>x[veld]);
+  const anderen=(r,e,veld,n=3)=>r.shuffle(lijst.filter(x=>x!==e&&!overlapW(x,e)&&x[veld]&&x[veld]!==e[veld]&&x.w!==e.w&&!deeltBet(x,e)&&x.w!==e.syn&&x.syn!==e.w&&!synVan(e.w).has(x.w))).slice(0,n).map(x=>x[veld]);
   // ook goed bij zelf typen: het synoniem en woorden uit de lijst met dezelfde betekenis
   const ookGoed=e=>[...new Set([e.syn].concat(lijst.filter(x=>x!==e&&x.w!==e.w&&deeltBet(x,e)).map(x=>x.w)).filter(x=>x&&x!==e.w))];
   const plaatje=e=>`<span class="plaatje" aria-hidden="true">${e.pic||''}</span> ${esc(e.bet)}`;
   // checkronde 17-12: geen foute keuze die het goede antwoord ook is (een kip is ook een vogel)
-  const OVERLAP={bird:['chicken','duck','owl','parrot','penguin'],fish:['shark','goldfish'],grandparents:['grandma','grandpa']};
-  const overlap=(a,b)=>(OVERLAP[a.w]||[]).includes(b.w)||(OVERLAP[b.w]||[]).includes(a.w);
+  // keuring 22-12: ook geen twee keuzes die op elkaar lijken (moeder en tante, boek en schrift) of hetzelfde plaatje hebben
+  const OVERLAP={bird:['chicken','duck','owl','parrot','penguin'],fish:['shark','goldfish'],grandparents:['grandma','grandpa'],
+    mother:['aunt'],father:['uncle'],sister:['twins','aunt'],brother:['twins','uncle'],book:['notebook'],pen:['crayon'],shoes:['boots'],
+    yellow:['gold','orange'],gold:['orange','brown'],head:['face'],'teddy bear':['toy'],bed:['bedroom'],ball:['football'],doctor:['nurse'],ferry:['boat'],
+    'orange juice':['juice','apple juice'],driver:['taxi','lorry'],soup:['tea']};
+  const overlapW=(a,b)=>(OVERLAP[a.w]||[]).includes(b.w)||(OVERLAP[b.w]||[]).includes(a.w);
+  // bij plaatjesvragen telt ook hetzelfde plaatje als overlap (in woordvragen niet: maandag en dinsdag mogen daar samen)
+  const overlap=(a,b)=>overlapW(a,b)||!!(a.pic&&a.pic===b.pic);
   if(niv<=2){
     L({id:id+'.horen',niv,dom:'W',sub:'betekenis',naam:`${naam}: luister en kies`,
       uitleg:'Luister goed naar het Engelse woord. Niet zeker? Druk dan nog een keer op de luisterknop 🔊. Kies dan het plaatje dat erbij hoort.',
@@ -120,7 +126,8 @@ function woordenEN(niv,thema,naam,regels){
     gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'w')} },
     vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
-    antw:v=>v.e.w, alt:v=>ookGoed(v.e),
+    // keuring 22-12: Amerikaanse spelling (color, favorite) is ook goed (amEN staat in z9c-actief.js)
+    antw:v=>v.e.w, alt:v=>ookGoed(v.e).concat(amEN(String(v.e.w).toLowerCase())),
     fouten:v=>v.f.map(x=>[x,`${x} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord']),
     goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   const metZin=lijst.filter(x=>x.zin&&x.zin.includes('~'));

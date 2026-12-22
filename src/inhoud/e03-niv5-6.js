@@ -64,7 +64,7 @@ luisterZinnen(5,'opdrachten','Een recept volgen',[
 // ---------- Niveau 5: lezen ----------
 TEKSTE(5,{titel:'A new penfriend',tekst:['Hi Daan,','My name is Olivia and I am eleven years old. I live in Bristol, a city in the west of England. I have one brother, Harry. He is fourteen and he is always playing computer games!','At school my favourite subject is science, because we do lots of experiments. I don\'t like maths very much. In my free time I go horse riding. My horse is called Pepper.','What about you? Do you have any pets? Please write back soon!','Olivia'],vragen:[
   ['letterlijk','Waar woont Olivia?','in Bristol','in Londen','in Bath','in Schotland'],
-  ['letterlijk','Wat is Olivia\'s lievelingsvak?','natuurkunde (science)','rekenen (maths)','geschiedenis (history)','Engels (English)'],
+  ['letterlijk','Wat is Olivia\'s lievelingsvak?','natuurwetenschappen','rekenen','geschiedenis','Engels'],
   ['letterlijk','Wat doet Olivia in haar vrije tijd?','paardrijden','gamen','zwemmen','voetballen'],
   ['afleiden','Wat vindt Olivia waarschijnlijk van haar broer?','Hij zit wel erg veel te gamen.','Hij is erg sportief.','Hij helpt haar altijd met rekenen.','Hij is te jong om te gamen.'],
   ['verbanden','[[My favourite subject is science, because we do lots of experiments.]] Wat staat er na [[because]]?','de reden waarom ze science leuk vindt','een tegenstelling met het begin van de zin§Een tegenstelling herken je aan but of however, niet aan because.','een voorbeeld van een proef in de klas§De proeven zijn juist de reden, maar het gaat om wat because laat zien: waarom.','wat er daarna in de les gebeurt§Because geeft geen volgorde aan, maar een reden.'],
@@ -153,14 +153,14 @@ PG({id:'G5.thereis',niv:5,dom:'G',sub:'zinsbouw',naam:'there is, there are, some
   '@___ twenty pupils in my class.|There are|There is§Twintig leerlingen = meer dan één. Dus: there are.|They are§Er zijn = there are.',
   '@We need ___ eggs for the cake.|some|any§In een gewone zin gebruik je some.|a§Eggs is meervoud.']);
 spellingEN(5,'lastig','Lastige woorden',"Veel Engelse woorden hebben letters die je niet hoort ([[knee, write, listen]]). Soms schrijf je een klank op een andere manier ([[because, beautiful, people]]). Leer het woordbeeld: kijk, zeg, dek af, schrijf, controleer.",[
-  'because|I stay home ~ I am ill.|becouse,becaus,beacause|be-cause: de au schrijf je als au.',
+  'because|I stay home ~ I am ill.|becouse,becaus,beacause|be-cause: de o-klank schrijf je hier als au: b-e-c-a-u-s-e.',
   'beautiful|What a ~ day!|beatiful,beautifull,butiful|beau-ti-ful: met eau en één l.',
   'people|There are many ~ in the street.|peaple,pepole,peeple|p-e-o-p-l-e.',
   'listen|~ to the teacher.|lisen,lissen,listn|Je hoort de t niet, maar hij staat er wel: lis-ten.',
   'write|~ your name here.|rite,wright,writ|Je hoort de w niet: w-r-i-t-e.',
   'knee|I hurt my ~.|nee,kne,knie|Je hoort de k niet: k-n-e-e.',
   'Wednesday|We have art on ~.|Wensday,Wednesdag,Wedensday|Je hoort de eerste d niet: Wed-nes-day, met een hoofdletter.',
-  'favourite|Blue is my ~ colour.|favorite,favourit,faveourite|Brits-Engels: favourite, met ou. (Amerikaans: favorite.)',
+  'favourite|Blue is my ~ colour.|favourit,faveourite,favorit|Brits-Engels: favourite, met ou. (Amerikaans: favorite.)',
   'friend|My best ~ is called Sam.|freind,frend,friendd|i voor e: f-r-i-e-n-d.',
   'school|We go to ~ by bike.|scool,shool,skool|Je hoort de h niet: s-c-h-o-o-l.',
   'answer|Do you know the ~?|anser,answere,ansewer|Je hoort de w niet: an-swer.',
@@ -182,7 +182,7 @@ V3E({id:'G5.schrijven',niv:5,dom:'G',sub:'schrijven',naam:'Een kort berichtje sc
 
 // ---------- Niveau 5: spreken ----------
 nazeggen(5,'uitspraak','Lastige woorden uitspreken',[
-  'I think it is Thursday.|Ik denk dat het donderdag is.|i think it\'s thursday','I would like a glass of water.|Ik wil graag een glas water.|i\'d like a glass of water','Excuse me, where is the bathroom?|Pardon, waar is de wc?',
+  'I think it is Thursday.|Ik denk dat het donderdag is.|i think it\'s thursday','I would like a glass of water.|Ik wil graag een glas water.|i\'d like a glass of water','Excuse me, where is the toilet?|Pardon, waar is de wc?',
   'My favourite subject is history.|Mijn lievelingsvak is geschiedenis.|my favorite subject is history','I usually walk to school.|Ik loop meestal naar school.','What do you think?|Wat vind jij?',
   'The weather is lovely today.|Het weer is heerlijk vandaag.','Could you help me, please?|Zou je me kunnen helpen?',
   'The theatre is near the church.|Het theater is vlak bij de kerk.|the theater is near the church',
@@ -423,7 +423,7 @@ spellingEN(6,'werkwoorden','Werkwoordsvormen schrijven','Let op de spelling als 
   'dancing|We are ~ at the party.|danceing,dansing,danccing|De e valt weg: dancing.',
   'cried|The baby ~ all night.|cryed,cride,cryd|Medeklinker + y wordt -ied.',
   'shopping|My mum likes ~.|shoping,shopeing,shoppping|Korte klinker + medeklinker: verdubbel de p.',
-  'hoped|I ~ you would come.|hopped,hopeed,hopet|Hope eindigt al op e: je zet er alleen -d achter (hoped). De verleden tijd eindigt nooit op -t of -eed. Hopped is een ander woord (hop = springen).']);
+  'hoped|I ~ you would come.|hopped,hopeed,hopet|Hope eindigt al op e: je zet er alleen -d achter (hoped). Hopped is een ander woord (hop = springen).']);
 V3E({id:'G6.schrijven',niv:6,dom:'G',sub:'schrijven',naam:'Een e-mail of verslagje schrijven',
   uitleg:'Beantwoord wat er gevraagd wordt en schrijf in hele zinnen. Gebruik signaalwoorden ([[and, but, because, then]]). Kies de goede tijd: over vroeger de past simple ([[went, saw, played]]).'},[
   'Je schrijft je Engelse penvriend wat je afgelopen weekend hebt gedaan.|Hi Sam! Last weekend I went to the beach with my family. The weather was sunny, so we swam in the sea. In the evening we ate fish and chips. What did you do?|Hi Sam! Last weekend I go to the beach with my family. The weather is sunny, so we swim in the sea. In the evening we eat fish and chips. What did you do?§Het ging over vorig weekend: gebruik de verleden tijd (went, was, swam, ate).|beach sea fish chips weekend good§Dit zijn losse woorden, geen zinnen.|Gebruik de verleden tijd voor vorig weekend.;Vertel wat, waar en met wie.;Gebruik signaalwoorden zoals and, so, then.',

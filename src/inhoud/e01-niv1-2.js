@@ -5,10 +5,9 @@
 // ---------- Niveau 1: woordenschat ----------
 woordenEN(1,'kleuren','Kleuren',[
   'red|rood|My ball is ~.|🔴','blue|blauw|The sky is ~.|🔵','green|groen|The grass is ~.|🟢','yellow|geel|The sun is ~.|🟡',
-  'orange|oranje|I like ~.|🟠','purple|paars|My bag is ~.|🟣','black|zwart|The cat is ~.|⚫','white|wit|The snow is ~.|⚪',
-  'brown|bruin|The dog is ~.|🟤','pink|roze|The pig is ~.|🩷',
-  'grey|grijs|The mouse is ~.|🩶',
-  'gold|goud|The crown is ~.|👑']);
+  'orange|oranje|My T-shirt is ~.|🟠','purple|paars|My bag is ~.|🟣','black|zwart|The cat is ~.|⚫','white|wit|The snow is ~.|<i class="kv kv-wit"></i>',
+  'brown|bruin|The dog is ~.|🟤','pink|roze|The pig is ~.|<i class="kv kv-roze"></i>',
+  'grey|grijs|The mouse is ~.|<i class="kv kv-grijs"></i>','gold|goud|The medal is ~.|<i class="kv kv-goud"></i>']);
 woordenEN(1,'dieren','Dieren',[
   'cat|kat|Look, a ~!|🐱','dog|hond|I have a ~.|🐶','bird|vogel|The ~ can fly.|🐦','fish|vis|The ~ can swim.|🐟',
   'horse|paard|I can ride a ~.|🐴','cow|koe|The ~ says moo.|🐮','pig|varken|The ~ is pink.|🐷','rabbit|konijn|My ~ can jump.|🐰',
@@ -17,12 +16,12 @@ woordenEN(1,'dieren','Dieren',[
   'frog|kikker|The ~ is green.|🐸',
   'chicken|kip|The ~ has an egg.|🐔']);
 woordenEN(1,'getallen','Getallen tot twaalf',[
-  'one|een (1)|I have ~ nose.|1️⃣','two|twee (2)|I have ~ eyes.|2️⃣','three|drie (3)|~ little cats.|3️⃣','four|vier (4)|A dog has ~ legs.|4️⃣',
+  'one|één (1)|I have ~ nose.|1️⃣','two|twee (2)|I have ~ eyes.|2️⃣','three|drie (3)|~ little cats.|3️⃣','four|vier (4)|A dog has ~ legs.|4️⃣',
   'five|vijf (5)|I have ~ fingers.|5️⃣','six|zes (6)|I am ~.|6️⃣','seven|zeven (7)|I am ~ years old.|7️⃣','eight|acht (8)|~ birds in a tree.|8️⃣',
   'nine|negen (9)|~ red apples.|9️⃣','ten|tien (10)|Count to ~!|🔟',
-  'zero|nul (0)|I have ~ sweets left.|0️⃣',
-  'eleven|elf (11)|~ players in a team.|1️⃣1️⃣',
-  'twelve|twaalf (12)|~ eggs in a box.|1️⃣2️⃣']);
+  'zero|nul (0)|The score is two-~.|0️⃣',
+  'eleven|elf (11)|~ players in a team.|⚽',
+  'twelve|twaalf (12)|~ eggs in a box.|🥚']);
 
 // ---------- Niveau 1: luisteren ----------
 luisterZinnen(1,'opdrachten','Opdrachten in de klas',[
@@ -68,7 +67,7 @@ nazeggen(1,'groeten','Groeten en bedanken',[
   'Hello!|Hallo!|hi','Good morning!|Goedemorgen!','Goodbye!|Dag! Tot ziens!|bye;bye bye','Thank you!|Dank je wel!|thanks',
   'Please.|Alsjeblieft.','My name is Sam.|Ik heet Sam.','How are you?|Hoe gaat het met je?','I am fine.|Het gaat goed met me.|I\'m fine',
   'Good night!|Welterusten!',
-  'See you later!|Tot straks!|see you',
+  'See you tomorrow!|Tot morgen!|see you',
   'Nice to meet you.|Leuk je te ontmoeten.',
   'Excuse me.|Pardon.',
   'Good afternoon!|Goedemiddag!']);
@@ -98,7 +97,7 @@ luisterZinnen(1,'reageren','Wat vraagt de juf?',[
 
 // ---------- Niveau 2: woordenschat ----------
 woordenEN(2,'school','In de klas',[
-  'pen|pen|I write with a ~.|🖊️','pencil|potlood|Can I have a ~?|✏️','book|boek|Open your ~.|📕','bag|tas|My ~ is heavy.|🎒',
+  'pen|pen|I write with a ~.|🖊️','pencil|potlood|Can I have a ~?|✏️','book|boek|Open your ~.|📖','bag|tas|My ~ is heavy.|🎒',
   'chair|stoel|Sit on your ~.|🪑','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
   'teacher|juf of meester|Listen to the ~.|🧑‍🏫','computer|computer|Play a game on the ~.|💻',
   'crayon|waskrijtje|Draw with a ~.|🖍️','notebook|schrift|Write in your ~.|📓',
@@ -108,19 +107,19 @@ woordenEN(2,'familie','Mijn familie',[
   'baby|baby|The ~ is sleeping.|👶','grandma|oma|I visit my ~.|👵','grandpa|opa|My ~ has a dog.|👴','family|gezin, familie|This is my ~.|👨‍👩‍👧‍👦',
   'aunt|tante|My ~ lives in London.|👩‍🦰',
   'uncle|oom|My ~ has a boat.|🧔',
-  'twins|tweeling|The ~ look the same.|👯','grandparents|opa en oma|My ~ live near the sea.|👵👴']);
+  'twins|tweeling|The ~ look the same.|👧👧','grandparents|opa en oma|My ~ live near the sea.|👵👴']);
 woordenEN(2,'eten','Eten en drinken',[
   'apple|appel|I eat an ~.|🍎','banana|banaan|The monkey likes a ~.|🍌','bread|brood|I have ~ with cheese.|🍞','milk|melk|A glass of ~, please.|🥛',
   'cheese|kaas|I like ~.|🧀','egg|ei|An ~ for breakfast.|🥚','water|water|I drink ~.|💧','cake|taart|Happy birthday! Have some ~.|🎂',
   'pizza|pizza|We eat ~ on Friday.|🍕','orange juice|sinaasappelsap|A glass of ~.|🧃',
-  'soup|soep|Hot ~ for lunch.|🍲',
+  'soup|soep|Hot ~ for lunch.|🥣',
   'sandwich|boterham|I have a ~ for lunch.|🥪',
   'tea|thee|A cup of ~.|🍵']);
 woordenEN(2,'kleding','Kleren',[
   'shirt|shirt, bloes|My ~ is white.|👕','trousers|lange broek|My ~ are blue.|👖','dress|jurk|A pink ~.|👗','shoes|schoenen|Put on your ~.|👟',
-  'hat|hoed|I wear a ~ on my head.|🎩','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
+  'hat|hoed, muts|I wear a ~ on my head.|👒','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
   'shorts|korte broek|I wear ~ in summer.|🩳',
-  'boots|laarzen|It is wet. Put on your ~.|🥾',
+  'boots|laarzen|It is wet. Put on your ~.|👢',
   'gloves|handschoenen|Cold hands? Put on your ~.|🧤',
   'swimsuit|badpak|I take my ~ to the pool.|🩱',
   'cap|pet|A blue ~ on my head.|🧢']);
@@ -161,7 +160,7 @@ luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
   {titel:'De familie van Lisa',soort:'verhaaltje',tekst:'Hi, I am Lisa. I have a sister and a brother. My sister is a baby. My brother is ten. My grandma lives with us.',
    vragen:['Hoeveel broers heeft Lisa?|1 broer|2 broers|3 broers|geen broers','Wie is nog een baby?|👶 de zus van Lisa|👦 de broer van Lisa|👵 oma|👧 Lisa zelf','Wie woont er ook bij Lisa thuis?|👵 oma|👴 opa|🐶 een hond|👩 een tante']},
   {titel:'Het is koud',soort:'verhaaltje',tekst:'Brrr, it is cold today! Put on your coat. Put on your hat and your scarf. My scarf is red.',
-   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een dikke jas|🎩 een warme muts|🧣 een lange sjaal']},
+   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een jas|👒 een muts|🧣 een sjaal']},
   {titel:'Naar school',soort:'verhaaltje',tekst:'Good morning! It is Monday. I put on my coat and my shoes. I take my bag. In my bag is a book and a pencil. My mum takes me to school. My teacher is Mr Green.',
    vragen:['Welke dag is het?|maandag|zaterdag|zondag|vrijdag','Wat zit er in de tas?|📕✏️ een boek en een potlood|🍎🥛 een appel en melk|✂️📏 een schaar en een liniaal|🧸🎈 een beer en een ballon','Wie brengt het kind naar school?|👩 mama|👨 papa|👵 oma|🧑‍🏫 de meester']}]);
 

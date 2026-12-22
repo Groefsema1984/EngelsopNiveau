@@ -19,6 +19,7 @@ AFKO_PUNT | Mr | Informeel: Hi …, Love / Best wishes. Formeel: Dear Sir or Mad
 AFKO_PUNT | Mr | Mr Brooks is kritisch, maar niet streng. De tekst gaat over vrije plaatsen.
 AFKO_PUNT | Mr | Mr Hughes is al hoofd gym.
 AFKO_PUNT | Mr | Ruby is een leerling van 11 jaar, Mr Evans is de leraar.
+AFKO_PUNT | Mr | There's no maths first lesson, because Mr Lee is ill.
 AFKO_PUNT | Mr | Waarom noemt de school de naam van Mr Hughes?
 AFKO_PUNT | Mr | Welk nadeel noemt Mr Brooks?
 AFKO_PUNT | Mrs | Dear Mrs Clarke,
@@ -277,6 +278,7 @@ MORFOLOGIK_RULE_NL_NL | meerkeuze | Spreken met de microfoon staat uit. Je krijg
 MORFOLOGIK_RULE_NL_NL | mices | Kies uit: mice · mices · mouses
 MORFOLOGIK_RULE_NL_NL | nee-vraag | Een ja/nee-vraag begin je met een hulpwerkwoord: Is she…? Are you…? Can he…? Heeft de zin geen hulpwerkwoord? Dan begin je met Do (of Does bij he/she/it): Do yo
 MORFOLOGIK_RULE_NL_NL | nee-vraag | Het is geen ja/nee-vraag.
+MORFOLOGIK_RULE_NL_NL | o-klank | Het is because. be-cause: de o-klank schrijf je hier als au: b-e-c-a-u-s-e.
 MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | op-niveau | Inloggen op op-niveau.nlAanmelden
