@@ -1,5 +1,5 @@
 // Engels op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
-// Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
+// Contact: het bericht gaat naar de eigen server (actie 'contact'). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
 const CONTACT_APP = 'engels';

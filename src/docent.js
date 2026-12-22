@@ -49,7 +49,7 @@ function docentLokaal(){
 }
 async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent') }catch(e){ melding(esc(e.message)) } }
 
-const KOLOM=DOMEINEN.map(d=>d.naam+' %');   // zelfde kolommen als de server (Code.gs, KOP.Leerlingen)
+const KOLOM=DOMEINEN.map(d=>d.naam+' %');   // zelfde kolommen als de server
 SCHERMEN.docent=function(){
   if(!DOC.data) return SCHERMEN.docentLogin();
   const d=DOC.data; const ll=d.leerlingen.filter(l=>!DOC.klas||l.Klas===DOC.klas).sort((a,b)=>String(a.Klas).localeCompare(String(b.Klas))||String(a.Naam).localeCompare(String(b.Naam)));
@@ -59,7 +59,7 @@ SCHERMEN.docent=function(){
   return `<div class="wrap"><div class="top"><h1>Docentendashboard${d.school?' · '+esc(d.school.naam):''}</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button>${DOC.token?'':'<button class="knop zacht klein" onclick="docStem()">Voorleesstem</button>'}<button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${DOC.token?'<button class="knop zacht klein" onclick="docentUitloggen()">Uitloggen</button>':''}${d.lokaal||DOC.token?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
-   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label><label style="margin-left:16px" title="Bij spreekopdrachten gaat de audio naar de spraakherkenning van de browser (in Chrome: Google). Zonder microfoon krijgen leerlingen dezelfde opgaven als meerkeuze."><input type="checkbox" ${inst.microfoon?'checked':''} onchange="klasMic('${esc(DOC.klas)}',this.checked)"> Spreken met de microfoon</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
+   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label><label style="margin-left:16px" title="Bij spreekopdrachten gaat de audio naar de spraakherkenning van de browser: Apple op iPad en iPhone, Google in Chrome, Microsoft in Edge. Zonder microfoon krijgen leerlingen dezelfde opgaven met keuzes, en daarna oefenen ze hardop."><input type="checkbox" ${inst.microfoon?'checked':''} onchange="klasMic('${esc(DOC.klas)}',this.checked)"> Spreken met de microfoon</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
    ${serverMeldingHtml()}
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
@@ -148,7 +148,7 @@ function analyseCsv(){ download('itemanalyse-'+vandaag()+'.csv',['leerdoel;nivea
 const VORMNAAM={open:'Zelf schrijven',mc:'Meerkeuze',sab:'Saboteur',tik:'Woorden aantikken',volgorde:'Volgorde',koppel:'Koppel',v3:'Drie antwoorden',faded1:'Voorbeeld (fase 1)',faded2:'Invuloefening (fase 2)'};
 function sjabloonHtml(){
   if(DOC.data&&DOC.data.lokaal) return '<div class="kaart"><p class="zacht">De automatische kwaliteitscontrole werkt met de (anonieme) gegevens van alle leerlingen op de server. In de lokale test is die niet beschikbaar.</p></div>';
-  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Staat de nieuwste Code.gs in Apps Script (Implementeren › Nieuwe versie)?</p></div>';
+  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Probeer het later opnieuw, of mail info@op-niveau.nl.</p></div>';
   const rang={Verdacht:0,Geblokkeerd:1,'Werkt goed':3,Actief:2,'Te weinig gegevens':4};
   const l=DOC.sj.filter(x=>x.Sjabloon).sort((a,b)=>(rang[a.Status]??4)-(rang[b.Status]??4)||(b.Pogingen||0)-(a.Pogingen||0));
   const tel=st=>l.filter(x=>x.Status===st).length;
@@ -167,7 +167,7 @@ async function zetSjabloon(sj,status){
 // Instructiegroepjes: leerlingen met dezelfde denkfout samen, plus per leerling de eigen denkfouten.
 function instructieGroepjesHtml(d){
   const m=(d.topmisc||[]).filter(t=>t.wie&&t.wie.length);
-  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra Code.gs is bijgewerkt (nieuwe versie implementeren).</p>':'';
+  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra de server is bijgewerkt.</p>':'';
   const groepen=m.filter(t=>t.wie.length>=2).slice(0,6);
   const perLl={}; m.forEach(t=>t.wie.forEach(w=>{ (perLl[w.id]=perLl[w.id]||{naam:w.naam,mis:[]}).mis.push({naam:t.naam,keer:w.keer}) }));
   const ll=Object.values(perLl).sort((a,b)=>String(a.naam).localeCompare(String(b.naam)));
@@ -179,7 +179,7 @@ function instructieGroepjesHtml(d){
 // ---------- terugblik van vandaag: de drie meest gemaakte denkfouten, met een uitlegopgave voor op het bord ----------
 function serverMeldingHtml(){
   if(!serverModus()||!serverVersie||serverVersie>=SERVER_MIN) return '';
-  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Plak de nieuwe <code>server/Code.gs</code> in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarna bij Projectinstellingen › Scripteigenschappen je docentcode als <code>DOCENT_CODE</code>, dan blijft die bij volgende updates staan. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
+  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Sommige onderdelen werken daardoor nog niet. Mail info@op-niveau.nl, dan zetten wij de server bij. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
 }
 function terugblikHtml(d){
   if(!d.topmiscVandaag) return '';   // oude server

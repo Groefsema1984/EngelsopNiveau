@@ -4,7 +4,7 @@
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 // Leerlijn: blauwdruk Engels op Niveau (2-12-2026), gebaseerd op de conceptkerndoelen MVT (SLO, nov 2025) en de
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
-const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
+const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
 const BOUW = '/*BOUW*/';
 const APP_NAAM = 'Engels op Niveau';
@@ -163,7 +163,7 @@ function bewaar(sync=true){
   if(sync) planSync();
 }
 
-// ---------- samenvoegen (zelfde regels als server/Code.gs) ----------
+// ---------- samenvoegen (zelfde regels als de server) ----------
 const MAX_VELDEN = new Set(['tijd','aantal','goed','max']);
 function merge(a,b,pad=''){
   if(a===undefined||a===null) return b; if(b===undefined||b===null) return a;
@@ -182,7 +182,7 @@ function merge(a,b,pad=''){
 }
 function mergeStaat(p,q){ const [o,n]=(p.upd||0)<=(q.upd||0)?[p,q]:[q,p]; const m=merge(o,n); m.upd=Math.max(o.upd||0,n.upd||0); return m }
 
-// ---------- events (fouten, toetsen) voor de Sheet ----------
+// ---------- events (fouten, toetsen) voor de server (zonder naam) ----------
 function outbox(){ try{ return JSON.parse(localStorage.getItem(OUTBOX)||'[]') }catch(e){ return [] } }
 function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-800))) }catch(e){} }
 function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
@@ -190,7 +190,7 @@ function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.t
 // ---------- server ----------
 const serverModus = ()=>!!DATA_ENDPOINT_URL||!!(S&&S.srv);   // S.srv: thuis met ouderaccount (gezin.js)
 let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
-// De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
+// De app vraagt om deze versie van de server. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
 // welke server: docentacties altijd naar de eigen server, leerlingacties naar die van het ouderaccount als dat gekoppeld is
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
@@ -202,7 +202,7 @@ async function api(actie,data,url,opnieuw){
   let r; try{ r=await fetch(sch?schoolUrl():url||serverUrl(data),{method:'POST',headers:kop,body:JSON.stringify(body)}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
-  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
+  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Probeer het later opnieuw: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
   if(sch&&r.status===401&&!opnieuw&&await docentVernieuwToken()) return api(actie,data,url,true);
   if(sch&&r.status===401){ docentUitloggen(); throw new Error('Log opnieuw in.') }
   serverVersie=j.sv||1; if(!j.ok){ const f=new Error(j.fout||'Serverfout'); f.status=r.status; throw f }

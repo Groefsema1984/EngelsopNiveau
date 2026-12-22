@@ -239,9 +239,9 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 // Leerlijn: blauwdruk Engels op Niveau (2-12-2026), gebaseerd op de conceptkerndoelen MVT (SLO, nov 2025) en de
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
-const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
+const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '097d401073';
+const BOUW = 'f0f00643dd';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -398,7 +398,7 @@ function bewaar(sync=true){
   if(sync) planSync();
 }
 
-// ---------- samenvoegen (zelfde regels als server/Code.gs) ----------
+// ---------- samenvoegen (zelfde regels als de server) ----------
 const MAX_VELDEN = new Set(['tijd','aantal','goed','max']);
 function merge(a,b,pad=''){
   if(a===undefined||a===null) return b; if(b===undefined||b===null) return a;
@@ -417,7 +417,7 @@ function merge(a,b,pad=''){
 }
 function mergeStaat(p,q){ const [o,n]=(p.upd||0)<=(q.upd||0)?[p,q]:[q,p]; const m=merge(o,n); m.upd=Math.max(o.upd||0,n.upd||0); return m }
 
-// ---------- events (fouten, toetsen) voor de Sheet ----------
+// ---------- events (fouten, toetsen) voor de server (zonder naam) ----------
 function outbox(){ try{ return JSON.parse(localStorage.getItem(OUTBOX)||'[]') }catch(e){ return [] } }
 function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-800))) }catch(e){} }
 function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
@@ -425,7 +425,7 @@ function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.t
 // ---------- server ----------
 const serverModus = ()=>!!DATA_ENDPOINT_URL||!!(S&&S.srv);   // S.srv: thuis met ouderaccount (gezin.js)
 let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
-// De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
+// De app vraagt om deze versie van de server. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
 const SERVER_MIN = 3;
 // welke server: docentacties altijd naar de eigen server, leerlingacties naar die van het ouderaccount als dat gekoppeld is
 function serverUrl(data){ if(data&&data.docentcode!==undefined) return DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
@@ -437,7 +437,7 @@ async function api(actie,data,url,opnieuw){
   let r; try{ r=await fetch(sch?schoolUrl():url||serverUrl(data),{method:'POST',headers:kop,body:JSON.stringify(body)}) }
   catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
   const t=await r.text(); let j;
-  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
+  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Probeer het later opnieuw: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
   if(sch&&r.status===401&&!opnieuw&&await docentVernieuwToken()) return api(actie,data,url,true);
   if(sch&&r.status===401){ docentUitloggen(); throw new Error('Log opnieuw in.') }
   serverVersie=j.sv||1; if(!j.ok){ const f=new Error(j.fout||'Serverfout'); f.status=r.status; throw f }
@@ -11164,7 +11164,7 @@ function zetRustig(aan){ S.rustig=aan; bewaar(false); hulpstandToepassen(); meld
 // ===== Thuis met ouderaccount (ouderabonnement) =====
 // De ouder maakt op op-niveau.nl (account) een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
 // of opent de link …/?koppel=ABCD-EFGH. Daarna slaat de app de voortgang op in de ouderomgeving (Supabase, EU) in plaats
-// van in de Google Sheet. Het kind heeft geen e-mailadres of wachtwoord nodig.
+// van op de schoolserver. Het kind heeft geen e-mailadres of wachtwoord nodig.
 // GEZIN.url = de ouderomgeving (Supabase-project Op Niveau, EU). Leeg maken = in de app niets meer van te zien.
 const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'https://pgdnappzbdlukhtjpkhk.supabase.co', portaal:'https://op-niveau.nl/account.html' };
 const GEZIN_APP = 'engels';   // product in het ouderplatform (Supabase)
@@ -12313,14 +12313,14 @@ async function stemRoos(t){
 async function docStem(aan){
   if(DOC.data&&DOC.data.lokaal){ melding('Dit werkt alleen met de server.'); return }
   try{ DOC.stem=await api('steminstelling',Object.assign({docentcode:DOC.code},aan===undefined?{}:{aan})); if(aan!==undefined){ STEM.uit=!aan } go('docentStem') }
-  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Dit onderdeel staat nog niet op de server. Mail info@op-niveau.nl.':esc(e.message)) }
 }
 SCHERMEN.docentStem=function(){
   const s=DOC.stem||{}; const pct=s.max?Math.round(100*s.gebruikt/s.max):0;
   return `<div class="wrap smal"><div class="top"><h1>Voorleesstem</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button></div><div class="kaart">
    <p style="margin-top:0">Status: <b>${!s.ingesteld?'nog niet ingesteld':s.aan?'aan (stem van ElevenLabs)':'uit (stem van het apparaat)'}</b></p>
    ${s.ingesteld?`<p>Verbruik deze maand: <b>${s.gebruikt} van ${s.max}</b> tekens (${pct}%).</p>${balk(pct,'var(--knop)')}<p class="zacht klein">Is het maximum bereikt, dan leest de app voor met de stem van het apparaat. Een zin die al eens is voorgelezen, kost op hetzelfde apparaat geen tekens meer.</p>`:
-   `<p class="zacht">Vul in Apps Script bij Projectinstellingen › Scripteigenschappen <b>ELEVENLABS_KEY</b> en <b>ELEVENLABS_VOICE</b> in en implementeer opnieuw.</p>`}
+   `<p class="zacht">De voorleesstem van de server is nog niet ingesteld. Tot die tijd leest de app voor met de opgenomen stem.</p>`}
    ${s.fout?`<p class="zacht klein">Laatste melding van ElevenLabs: ${esc(s.fout)}</p>`:''}
    <div class="voet" style="justify-content:flex-start">${s.ingesteld?(s.aan?`<button class="knop zacht" onclick="docStem(false)">Stem uitzetten</button>`:`<button class="knop" onclick="docStem(true)">Stem aanzetten</button>`):''}<button class="knop zacht" onclick="docStem()">Vernieuwen</button></div></div></div>`;
 };
@@ -12376,7 +12376,7 @@ function docentLokaal(){
 }
 async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent') }catch(e){ melding(esc(e.message)) } }
 
-const KOLOM=DOMEINEN.map(d=>d.naam+' %');   // zelfde kolommen als de server (Code.gs, KOP.Leerlingen)
+const KOLOM=DOMEINEN.map(d=>d.naam+' %');   // zelfde kolommen als de server
 SCHERMEN.docent=function(){
   if(!DOC.data) return SCHERMEN.docentLogin();
   const d=DOC.data; const ll=d.leerlingen.filter(l=>!DOC.klas||l.Klas===DOC.klas).sort((a,b)=>String(a.Klas).localeCompare(String(b.Klas))||String(a.Naam).localeCompare(String(b.Naam)));
@@ -12386,7 +12386,7 @@ SCHERMEN.docent=function(){
   return `<div class="wrap"><div class="top"><h1>Docentendashboard${d.school?' · '+esc(d.school.naam):''}</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Groei meten</button>${DOC.token?'':'<button class="knop zacht klein" onclick="docStem()">Voorleesstem</button>'}<button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${DOC.token?'<button class="knop zacht klein" onclick="docentUitloggen()">Uitloggen</button>':''}${d.lokaal||DOC.token?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
-   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label><label style="margin-left:16px" title="Bij spreekopdrachten gaat de audio naar de spraakherkenning van de browser (in Chrome: Google). Zonder microfoon krijgen leerlingen dezelfde opgaven als meerkeuze."><input type="checkbox" ${inst.microfoon?'checked':''} onchange="klasMic('${esc(DOC.klas)}',this.checked)"> Spreken met de microfoon</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
+   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label><label style="margin-left:16px" title="Bij spreekopdrachten gaat de audio naar de spraakherkenning van de browser: Apple op iPad en iPhone, Google in Chrome, Microsoft in Edge. Zonder microfoon krijgen leerlingen dezelfde opgaven met keuzes, en daarna oefenen ze hardop."><input type="checkbox" ${inst.microfoon?'checked':''} onchange="klasMic('${esc(DOC.klas)}',this.checked)"> Spreken met de microfoon</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
    ${serverMeldingHtml()}
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
@@ -12475,7 +12475,7 @@ function analyseCsv(){ download('itemanalyse-'+vandaag()+'.csv',['leerdoel;nivea
 const VORMNAAM={open:'Zelf schrijven',mc:'Meerkeuze',sab:'Saboteur',tik:'Woorden aantikken',volgorde:'Volgorde',koppel:'Koppel',v3:'Drie antwoorden',faded1:'Voorbeeld (fase 1)',faded2:'Invuloefening (fase 2)'};
 function sjabloonHtml(){
   if(DOC.data&&DOC.data.lokaal) return '<div class="kaart"><p class="zacht">De automatische kwaliteitscontrole werkt met de (anonieme) gegevens van alle leerlingen op de server. In de lokale test is die niet beschikbaar.</p></div>';
-  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Staat de nieuwste Code.gs in Apps Script (Implementeren › Nieuwe versie)?</p></div>';
+  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Probeer het later opnieuw, of mail info@op-niveau.nl.</p></div>';
   const rang={Verdacht:0,Geblokkeerd:1,'Werkt goed':3,Actief:2,'Te weinig gegevens':4};
   const l=DOC.sj.filter(x=>x.Sjabloon).sort((a,b)=>(rang[a.Status]??4)-(rang[b.Status]??4)||(b.Pogingen||0)-(a.Pogingen||0));
   const tel=st=>l.filter(x=>x.Status===st).length;
@@ -12494,7 +12494,7 @@ async function zetSjabloon(sj,status){
 // Instructiegroepjes: leerlingen met dezelfde denkfout samen, plus per leerling de eigen denkfouten.
 function instructieGroepjesHtml(d){
   const m=(d.topmisc||[]).filter(t=>t.wie&&t.wie.length);
-  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra Code.gs is bijgewerkt (nieuwe versie implementeren).</p>':'';
+  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra de server is bijgewerkt.</p>':'';
   const groepen=m.filter(t=>t.wie.length>=2).slice(0,6);
   const perLl={}; m.forEach(t=>t.wie.forEach(w=>{ (perLl[w.id]=perLl[w.id]||{naam:w.naam,mis:[]}).mis.push({naam:t.naam,keer:w.keer}) }));
   const ll=Object.values(perLl).sort((a,b)=>String(a.naam).localeCompare(String(b.naam)));
@@ -12506,7 +12506,7 @@ function instructieGroepjesHtml(d){
 // ---------- terugblik van vandaag: de drie meest gemaakte denkfouten, met een uitlegopgave voor op het bord ----------
 function serverMeldingHtml(){
   if(!serverModus()||!serverVersie||serverVersie>=SERVER_MIN) return '';
-  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Plak de nieuwe <code>server/Code.gs</code> in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarna bij Projectinstellingen › Scripteigenschappen je docentcode als <code>DOCENT_CODE</code>, dan blijft die bij volgende updates staan. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
+  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Sommige onderdelen werken daardoor nog niet. Mail info@op-niveau.nl, dan zetten wij de server bij. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
 }
 function terugblikHtml(d){
   if(!d.topmiscVandaag) return '';   // oude server
@@ -13971,7 +13971,7 @@ SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<
 // ----- docent: rapportage -----
 async function docEffect(){
   if(DOC.data&&DOC.data.lokaal){ melding('De rapportage werkt alleen met de server.'); return }
-  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Dit onderdeel staat nog niet op de server. Mail info@op-niveau.nl.':esc(e.message)) }
 }
 const METING_WEINIG = 15;   // onder zoveel leerlingen met beide metingen: voorzichtig met de groeimaat
 SCHERMEN.docentEffect=function(){
@@ -14046,7 +14046,7 @@ if(DEV){
 }
 
 // Engels op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
-// Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
+// Contact: het bericht gaat naar de eigen server (actie 'contact'). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
 const CONTACT_APP = 'engels';
@@ -14447,7 +14447,8 @@ function vpNaad() {
 // ===== Engels op Niveau: spreken met de microfoon (vorm 'zeg') en de ERK-meter per vaardigheid =====
 // Spreken: de leerling hoort een Engelse zin of woord, drukt op de microfoon en zegt het na (of geeft antwoord).
 // De spraakherkenning van de browser (Chrome, Edge, Safari) zet het gesprokene om in tekst; de app vergelijkt die tekst
-// met wat er gezegd moest worden. Let op privacy: in Chrome gaat de audio naar de spraakdienst van Google.
+// met wat er gezegd moest worden. Let op privacy: de audio gaat naar de spraakdienst van de browsermaker
+// (Apple in Safari op iPad en iPhone, Google in Chrome en op Android, Microsoft in Edge).
 // Daarom (besluit 2-12-2026): thuis staat de microfoon aan, op school staat hij uit tot de school hem aanzet
 // (klasinstelling 'microfoon' in het docentendashboard). De leerling kan hem zelf altijd uitzetten.
 // Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze, met daarna een kaartje "Zeg het hardop" (zie onder).
@@ -14543,8 +14544,8 @@ function hardopKan(it){
   if(!it||!LD[it.ld]||!LD[it.ld].zeg||it.vorm==='zeg') return false;
   if(['toets','instap','spiegel'].includes(it.bron)) return false;
   if(typeof micAan==='function'&&micAan()) return false;
-  const dom=LD[it.ld].dom;
-  return dom==='M'||((it.seed||0)%3===0);
+  // 1 op de 3 spreekbare opgaven (alle leerdoelen met zeg() zitten in domein M): vaak genoeg om te oefenen, niet na elke vraag
+  return (it.seed||0)%3===0;
 }
 function hardopHtml(it){
   let z; try{ z=LD[it.ld].zeg(it.v) }catch(e){ return '' }
@@ -14552,14 +14553,20 @@ function hardopHtml(it){
   Q.hardop=z;
   return `<div class="kaart hardop"><p class="eyebrow">🗣️ Zeg het hardop</p><p>Zeg dit hardop in het Engels: <b lang="en">${esc(z.doel)}</b></p>
     <button type="button" class="knop zacht" onclick="hardopVoorbeeld()">🔊 Luister naar het voorbeeld</button>
-    <p class="klein">Zeg het nog een keer. Wat lukte er?</p>
-    ${HARDOP_LIJST.map(t=>`<label class="hardopvink"><input type="checkbox"> ${t}</label>`).join('')}
-    <button type="button" class="knop zacht klein" onclick="hardopKlaar(this)">Klaar</button></div>`;
+    <fieldset class="hardopset"><legend class="klein">Zeg het nog een keer. Wat lukte er?</legend>
+    ${HARDOP_LIJST.map(t=>`<label class="hardopvink"><input type="checkbox"> ${t}</label>`).join('')}</fieldset>
+    <button type="button" class="knop zacht klein" onclick="hardopKlaar(this)">Klaar</button>
+    <p class="klein hardopmelding" role="status" aria-live="polite"></p></div>`;
 }
 function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.horen||Q.hardop.doel) }catch(e){} }
 function hardopKlaar(knop){
+  const k=knop&&knop.closest('.hardop'); if(!k) return;
+  const melding=k.querySelector('.hardopmelding');
+  const vinken=k.querySelectorAll('.hardopvink input:checked').length;
+  if(!vinken){ if(melding) melding.textContent='Zeg het eerst hardop en vink aan wat lukte.'; return }
   try{ S.hardop=(S.hardop||0)+1; bewaar(false) }catch(e){}
-  const k=knop&&knop.closest('.hardop'); if(k) k.innerHTML='<p class="eyebrow">🗣️ Zeg het hardop</p><p>Goed bezig! Hardop oefenen helpt je het beste.</p>';
+  k.querySelectorAll('input,button').forEach(x=>{ x.disabled=true });
+  if(melding){ melding.textContent='Goed bezig! Hardop oefenen maakt je spreken sterker.'; melding.tabIndex=-1; melding.focus() }
 }
 (function(){
   const _fbHardop=toonFeedback;
@@ -14621,6 +14628,31 @@ function engelsDossierX(s){
 // opnvak.js (gedeeld met de andere vakken) blijft ongewijzigd: Engels voegt x toe aan het vak-object dat sync2 meestuurt
 setTimeout(()=>{ try{ if(typeof opnDossierVak!=='function'||opnDossierVak._engels) return; const oud=opnDossierVak;
   opnDossierVak=function(){ const v=oud(); if(v){ const x=engelsDossierX(); if(x) v.x=x } return v }; opnDossierVak._engels=true }catch(e){} },0);
+
+// ---------- Opschonen: herkende spraak van vóór 22-12 ----------
+// Vóór 22-12 kwam bij een 'zeg'-opgave de herkende tekst in de foutenbank en in de outbox.
+// Die tekst gaat nooit meer mee. Foutenbank: een 'zeg'-fout die niet het doel, 'bijna' of 'fout' is, wordt 'fout' (elke keer bij laden).
+// Eén keer (vlag SPRAAK_SCHOON) ook breder: fout-events en fouten bij leerdoelen met spreken, want spiegel- en
+// toetsevents noemen de vraagvorm niet. Een getypt fout antwoord bij zo'n leerdoel wordt dan ook 'fout'.
+const SPRAAK_SCHOON='engniveau-spraakschoon-1';
+function spraakOpschonenEN(){
+  if(!S) return;
+  const vast=(g,j)=>g===j||g==='bijna'||g==='fout';
+  let breed=false; try{ breed=!localStorage.getItem(SPRAAK_SCHOON) }catch(e){}
+  const spreekLd=k=>!!(LD[k]&&LD[k].zeg);
+  let anders=false;
+  Object.values(S.fb||{}).forEach(f=>{ if(f&&(f.vorm==='zeg'||(breed&&spreekLd(f.ld)))&&!vast(f.gegeven,f.juist)){ f.gegeven='fout'; anders=true } });
+  if(breed){
+    try{
+      const l=outbox(); let ob=false;
+      l.forEach(e=>{ if(e&&e.t==='fout'&&spreekLd(e.leerdoel)&&!vast(e.gegeven,e.juist)){ e.gegeven='fout'; ob=true } });
+      if(ob) zetOutbox(l);
+      localStorage.setItem(SPRAAK_SCHOON,'1');
+    }catch(e){}
+  }
+  if(anders&&typeof bewaar==='function') bewaar();
+}
+(function(){ const oud=laad; laad=function(){ const r=oud.apply(this,arguments); try{ spraakOpschonenEN() }catch(e){} return r } })();
 
 // ===== Terugknop van de browser en de telefoon =====
 // Elk scherm krijgt een eigen plek in de geschiedenis van de browser. Zo werkt de gewone terugknop (laptop, telefoon,

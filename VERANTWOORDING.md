@@ -30,7 +30,8 @@ De motor is dezelfde als die van Rekenen en Taal op Niveau; hier staat wat speci
 ## Spreken met de microfoon
 - Spreken wordt geoefend met **nazeggen** (uitspraak) en **reageren** in een situatie. De browser zet het gesproken antwoord om in tekst;
   de app vergelijkt die met de goede antwoorden (met ruimte voor kleine verschillen). De app slaat geen geluid op en stuurt het niet naar
-  de eigen server. Let op: in Chrome en Edge loopt de spraakherkenning zelf via de spraakdienst van de browsermaker (Google of Microsoft).
+  de eigen server. Let op: de spraakherkenning zelf loopt via de spraakdienst van de browsermaker: Google in Chrome en op Android, Apple in Safari op
+  iPad en iPhone, Microsoft in Edge.
   Dat is een reden waarom de microfoon op school pas aangaat als de school dat kiest; neem het op in de privacyafspraken met de school.
 - Spraakherkenning werkt niet in elke browser en is minder betrouwbaar bij kinderstemmen. Daarom kan de leerling altijd ook kiezen of typen,
   en telt een spreekopgave niet zwaarder dan een gewone. Op school staat de microfoon standaard uit tot de docent hem per klas aanzet.
@@ -65,10 +66,16 @@ verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoed
 - Welke leerdoelen bij welke kerndoelen, ERK-niveaus en eindtermen horen, staat in DEKKING.md (gemaakt met `node tools/dekking.js`).
 
 ## Gegevens
-Engels op Niveau is anoniem door ontwerp, net als de andere vakken van Op Niveau. Er zijn geen cookies en er is geen tracking door derden.
-- Thuis blijft alles op het apparaat. Een naam die het kind in de app kiest, gaat nooit naar de server.
+Engels op Niveau is anoniem door ontwerp, net als de andere vakken van Op Niveau. Er zijn geen tracking- of advertentiecookies.
+Alleen als een ouder een koppellink opent op een iPad of iPhone, bewaart de app de koppelcode 7 dagen in een cookie, zodat de
+koppeling ook lukt in de app op het beginscherm.
+- Thuis zonder ouderaccount blijft alles op het apparaat. Met een ouderaccount gaat de voortgang (getallen, zonder naam) naar de
+  ouderomgeving van Op Niveau (Supabase, in de EU). Een naam die het kind in de app kiest, gaat nooit naar de server.
 - Op school staat op de server van een leerling alleen een nummer in de klas, met de oefengegevens (getallen). Namen koppelt de school
   zelf, op papier of in een eigen lijst; die komen niet bij Op Niveau.
-- Schrijfteksten en gesproken antwoorden worden niet door de app opgeslagen. Zie hierboven voor de spraakdienst van de browser: daarom
-  staat de microfoon op school uit tot de school hem aanzet.
+- Schrijfteksten en wat een leerling hardop zegt, worden niet door de app opgeslagen. Bij spreken bewaart de app alleen of het goed,
+  bijna goed of fout was. Zie hierboven voor de spraakdienst van de browser: daarom staat de microfoon op school uit tot de school
+  hem aanzet.
+- De app laat sommige foto's zien van Unsplash (images.unsplash.com). Die dienst ziet dan het IP-adres van het apparaat, maar geen
+  gegevens van het kind.
 Het volledige privacybeleid staat op [op-niveau.nl/privacy](https://op-niveau.nl/privacy.html).
