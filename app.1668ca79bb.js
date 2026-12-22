@@ -241,7 +241,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // de Google Apps Script web-app van Engels op Niveau (eigen Sheet); leeg = testmodus (alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5eb10b1f4d';
+const BOUW = '1668ca79bb';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -14330,7 +14330,7 @@ function vpNaad() {
 // met wat er gezegd moest worden. Let op privacy: in Chrome gaat de audio naar de spraakdienst van Google.
 // Daarom (besluit 2-12-2026): thuis staat de microfoon aan, op school staat hij uit tot de school hem aanzet
 // (klasinstelling 'microfoon' in het docentendashboard). De leerling kan hem zelf altijd uitzetten.
-// Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze (wat betekent het / wat zeg je terug).
+// Zonder microfoon krijgt de leerling hetzelfde leerdoel als meerkeuze, met daarna een kaartje "Zeg het hardop" (zie onder).
 const Spraak = (typeof window!=='undefined')&&(window.SpeechRecognition||window.webkitSpeechRecognition)||null;
 const spraakKan = () => !!Spraak;
 function micToegestaan(){
@@ -14341,7 +14341,7 @@ function micToegestaan(){
   return false;                                                      // schoolaccount zonder instelling: uit
 }
 const micAan = () => spraakKan()&&micToegestaan();
-function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven als meerkeuze.'); if(scherm==='account') go('account') }
+function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven met keuzes, en daarna oefen je hardop.'); if(scherm==='account') go('account') }
 
 // woorden vergelijken: hoeveel woorden van de doelzin zitten (in volgorde) in wat de herkenning hoorde?
 const ENGELS_GETAL={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','20':'twenty'};
@@ -14413,6 +14413,39 @@ nakijk=function(){
   const gegeven=goed?z.doel:(beste>=ZEG_GRENS*0.6?'bijna':'fout');
   return {goed,gegeven,juist:z.doel,fb:goed?'':`Ik hoorde "${esc(Q.zegTekst)}". Het moest zijn: <b lang="en">${esc(z.doel)}</b>. Luister nog een keer en let op elk woord.`,mis:goed?'':'uitspraak'};
 };
+
+// ----- Hardop spreken zonder microfoon (grote ronde 22-12, Top 5 stap 3) -----
+// Staat de microfoon uit (op school standaard), dan krijgt de leerling een spreekopdracht als meerkeuze. Na het antwoord
+// volgt nu een kaartje "Zeg het hardop": luister naar het voorbeeld, zeg het na en vink een korte checklist af.
+// Er wordt niets opgenomen en niets nagekeken; het telt niet mee voor het niveau. We bewaren alleen een teller (getal).
+const HARDOP_LIJST=['Ik zei alle woorden.','Ik sprak rustig en duidelijk.','Het klonk zoals het voorbeeld.'];
+function hardopKan(it){
+  if(!it||!LD[it.ld]||!LD[it.ld].zeg||it.vorm==='zeg') return false;
+  if(['toets','instap','spiegel'].includes(it.bron)) return false;
+  if(typeof micAan==='function'&&micAan()) return false;
+  const dom=LD[it.ld].dom;
+  return dom==='M'||((it.seed||0)%3===0);
+}
+function hardopHtml(it){
+  let z; try{ z=LD[it.ld].zeg(it.v) }catch(e){ return '' }
+  if(!z||!z.doel) return '';
+  Q.hardop=z;
+  return `<div class="kaart hardop"><p class="eyebrow">🗣️ Zeg het hardop</p><p>Zeg dit hardop in het Engels: <b lang="en">${esc(z.doel)}</b></p>
+    <button type="button" class="knop zacht" onclick="hardopVoorbeeld()">🔊 Luister naar het voorbeeld</button>
+    <p class="klein">Zeg het nog een keer. Wat lukte er?</p>
+    ${HARDOP_LIJST.map(t=>`<label class="hardopvink"><input type="checkbox"> ${t}</label>`).join('')}
+    <button type="button" class="knop zacht klein" onclick="hardopKlaar(this)">Klaar</button></div>`;
+}
+function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.horen||Q.hardop.doel) }catch(e){} }
+function hardopKlaar(knop){
+  try{ S.hardop=(S.hardop||0)+1; bewaar(false) }catch(e){}
+  const k=knop&&knop.closest('.hardop'); if(k) k.innerHTML='<p class="eyebrow">🗣️ Zeg het hardop</p><p>Goed bezig! Hardop oefenen helpt je het beste.</p>';
+}
+(function(){
+  const _fbHardop=toonFeedback;
+  toonFeedback=function(it,res){ _fbHardop(it,res);
+    try{ if(hardopKan(it)){ const h=hardopHtml(it); const fb=document.getElementById('qfb'); if(h&&fb) fb.insertAdjacentHTML('beforeend',h) } }catch(e){} };
+})();
 
 // ----- ERK-meter: per vaardigheid het geschatte ERK-niveau en het doel van de eigen leerweg -----
 const ERK_VOLGORDE = ['pre-A1','A1−','A1','A1+','A2−','A2','A2+','B1','B1+','B2','B2+','C1'];

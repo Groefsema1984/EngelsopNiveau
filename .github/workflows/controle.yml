@@ -83,6 +83,7 @@ jobs:
           node tools/itemtest.js
           node tools/steuntest.js
           node tools/spreekprivacytest.js
+          node tools/hardoptest.js
           node tools/filmtest.js
           node tools/installtest.js
           node tools/xsstest.js
