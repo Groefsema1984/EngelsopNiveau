@@ -39,6 +39,8 @@ jobs:
         run: node tools/verbodencheck.js
       - name: Oude iPads (geen regex-lookbehind, Safari onder 16.4)
         run: node tools/oudesafaritest.js
+      - name: Emojicheck (oude iPads en Windows 10)
+        run: node tools/emojicheck.js --max 0
       - name: Leesnorm per zin (groep 3-8)
         run: node tools/leesnorm.js
       - name: Verklappers bij meerkeuze
