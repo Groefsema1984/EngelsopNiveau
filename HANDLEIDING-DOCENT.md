@@ -56,6 +56,14 @@ Klik op **Docent** en log in met uw e-mailadres: u krijgt een code per e-mail, e
 schrijven, Spreken), de hardnekkigste fouten, denkfouten per categorie (bijv. "-s vergeten bij he/she/it", "valse vriend",
 "letterlijk vertaald"), signalen, de analyse van de vragen, opdrachten voor de klas en de terugblik van vandaag met **Op het bord**.
 
+## Klassikaal oefenen op het digibord (groep 3 tot en met 6)
+Open **engelsopniveau.nl/#klassikaal**, of kies op het docentscherm **Open klassikaal oefenen**. Inloggen is niet nodig en er
+wordt niets bewaard. Kies een thema en dan een van deze twee vormen:
+- **Woorden leren**: u ziet een plaatje met het Engelse woord. Met **Laat horen** spreekt de app het woord uit met een Britse stem,
+  met **Langzaam** wat trager. De klas zegt het in koor na. U hoeft het woord dus niet zelf voor te zeggen.
+- **Wat hoor je?**: de app zegt een woord en de klas wijst een van de vier plaatjes aan. U tikt het plaatje aan dat de klas kiest.
+  Daarna ziet iedereen het goede antwoord. Aan het eind staat hoeveel woorden de klas goed had.
+
 ## Master-ontwikkelaarsinlog (alleen voor de maker)
 Eén persoonlijke code opent alle apps. Typ hem in het veld **Docentcode** (zonder server: **Ontwikkelaarscode**). De app zet de
 ontwikkelaarsmodus aan (alle niveaus open, elk vraagtype bekijken) en opent, als de server de code kent, ook het docentendashboard.

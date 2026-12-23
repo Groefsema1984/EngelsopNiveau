@@ -90,6 +90,27 @@ function ouderTekst(o){
   const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null; if(niet) r.push('Doe liever niet: '+niet);
   return r.join('\n');
 }
+// Ouderkaart "Engels thuis" (grote ronde 22-12, "Wat kan erbij" punt 7): wat je thuis kunt doen, ook als je zelf weinig Engels spreekt.
+// Achtergrond: buitenschools Engels (series, games, muziek) gaat samen met een grotere woordenschat (Peters 2018; De Wilde, Brysbaert & Eyckmans 2020);
+// kijken met Engelse ondertiteling helpt woorden leren meer dan zonder ondertiteling (Montero Perez e.a. 2014).
+function engelsThuisKaart(){
+  const jong=(S&&S.niv||1)<=6;
+  const tips=jong?[
+    ['📺','Zet een tekenfilm of serie die uw kind al kent eens in het Engels.','Wat uw kind al kent, is in het Engels makkelijker te volgen. Nederlandse ondertiteling mag.'],
+    ['🎵','Luister samen Engelse liedjes en zing mee.','Zoek de songtekst erbij en kijk samen wat een paar woorden betekenen.'],
+    ['🔊','Laat uw kind u iets leren uit de app.','Gebruik de luisterknop: dan hoort u allebei hoe een woord klinkt. U hoeft het zelf niet te weten.'],
+    ['🎲','Speel een spelletje in het Engels.','Bijvoorbeeld "Simon says", "I spy with my little eye" of tellen tot tien bij verstoppertje.'],
+  ]:[
+    ['📺','Kijk series en films in het Engels, met Engelse ondertiteling.','Met Engelse ondertiteling hoort en leest uw kind de woorden tegelijk. Dat helpt bij nieuwe woorden. Begin met iets wat uw kind leuk vindt.'],
+    ['🎮','Games, YouTube en muziek in het Engels tellen ook.','Vraag eens welke Engelse woorden uw kind daar leert. Zo merkt uw kind dat het Engels echt gebruikt.'],
+    ['🔊','Laat uw kind u iets uitleggen uit de app.','Wie iets uitlegt, onthoudt het beter. Met de luisterknop hoort u hoe het klinkt.'],
+    ['📖','Lees of luister iets kleins in het Engels.','Een kort nieuwsbericht, een luisterboek of een strip. Makkelijk en veel werkt beter dan moeilijk en weinig.'],
+  ];
+  return `<div class="kaart engthuis" style="margin-top:14px"><h3 class="kaartkop">Engels thuis</h3>
+   <p>U hoeft zelf geen Engels te spreken om te helpen. Het gaat erom dat uw kind vaak Engels hoort en ziet.</p>
+   <ul class="engthuislijst">${tips.map(([e,t,u])=>`<li><span aria-hidden="true">${e}</span><div><b>${esc(t)}</b><br><span class="klein">${esc(u)}</span></div></li>`).join('')}</ul>
+   <p class="zacht klein">Tien minuten per dag is genoeg. Het moet vooral leuk blijven.</p></div>`;
+}
 SCHERMEN.ouders=function(){
   const o=ouderData(), naam=esc(S.naam.split(' ')[0]);
   const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null;
@@ -103,6 +124,7 @@ SCHERMEN.ouders=function(){
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
     <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
    ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc((tip[S.niv<=6?0:1]||tip[0]))}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen lezen en erover praten helpt het meest. Vraag vooral: "Hoe weet je dat?" Leert uw kind een regel anders dan u gewend bent? Laat het uitleggen; de school gebruikt vaste stappen.</p></div>`:''}
+   ${engelsThuisKaart()}
    <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
 };

@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '048cb65b1a';
+const BOUW = '23d4831815';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2100,7 +2100,8 @@ woordenEN(3,'weer','Dagen en weer',[
   'cloud|wolk|A big grey ~.|☁️','weather|weer|What is the ~ like?|🌦️',
   'Tuesday|dinsdag|On ~ I have swimming.|📅',
   'Friday|vrijdag|On ~ we eat pizza.|📅',
-  'cold|koud|It is ~ in winter.|🥶']);
+  'cold|koud|It is ~ in winter.|🥶',
+  'rainbow|regenboog|After the rain, I can see a ~.|🌈']);
 woordenEN(3,'sport','Sport en spel',[
   'football|voetbal|I play ~ on Saturday.|⚽','swimming|zwemmen|~ is fun in summer.|🏊','ball|bal|Kick the ~!|⚽','bike|fiets|I go to school by ~.|🚲',
   'game|spel, spelletje|Let\'s play a ~.|🎲','team|team, ploeg|We are a good ~.|👥','dance|dansen|I like to ~.|💃','run|rennen|I can ~ fast.|🏃',
@@ -8462,6 +8463,16 @@ WT_THEMAS.push(
  "pet|huisdier|Do you have a ~?","temple|tempel|We visited an old ~ in Thailand.","mate|maat, vriend|He went to the pub with his ~s."]}
 );
 
+// ===== Frequentiebanden voor de woordenschatmeter (grote ronde 22-12, "Wat kan erbij" punt 6) =====
+// Per woord uit de woordtrainer: hoort het bij de 1000, 2000 of 3000 meest gebruikte woordfamilies van het Engels?
+// Gemaakt met tools/freqbanden.py: woordvormen uit wordfreq (Speer, CC BY-SA 4.0) teruggebracht tot hun stam (lemminflect),
+// geteld als woordfamilie in volgorde van gebruik. Woorden die niet in de eerste 3000 vallen, staan hier niet in.
+const WT_FREQ_BANDEN={
+  1:'ability able above absolutely access account active actually add addition after again aged ago agree ahead allow allowed almost alone already also although always amazing american and announce annual another answer anything approach april area around article ask attack attention august author available baby back bad ball bear beat beautiful because bed before begin behind believe between big bill bite black blood blue board book both boy break bring british broken brother brown build building but buy call campaign capital car card career cause century certain certainly chance change character charge check child children china chinese choice claim clean clear close coach cold collection come common community company completely computer condition consider construction contact content continue contract cost council country course court cover create cross culture cup current cut dance dark data date december decide decision deep definitely degree degrees describe despite develop difference different difficult direction district do dog door double down drop during each early earth easy eat effect eight either election energy enjoy enough entire episode especially europe european even event everyone everything evidence example except expect experience experienced extra eye face fact fair fall family fan far fast father feature february feel feeling female field final finally financial find finish first fit five floor focus follow foot football foreign forget four france free french friday full funny future game generally german get girl give global go goal gold good government green growth guess hair half hand happen happy hard hate head hear heart heavy help here history hit hold hope hospital hot house how however huge hurt husband ice idea if image immediately important in include included income increase independent individual information inside instead interested interesting international into involve island issue january job join judge july june just justice keep key kind know knowledge late later law learn leave left legal less like likely limit link listen live local long look lose lost love low lower main majority make man manager march mark market marry match material may maybe mean meet message mind miss modern moment money more most mother move movement national natural nature near nearly need never new news nice nobody none normal notes nothing november now october offer office often old on once one online only open opinion opportunity or order other outside own paid pain parents park part particular particularly party pass past pay peace people perfect perhaps person personal physical piece place plan play player policy political poor popular population positive possible post potential power practice present pressure pretty previous price private probably problem process product production professional project provide public put quality question quick quite race range rather reach read ready real really reason receive recent recently record red region regular release remember report require research respect response rest result return review right rights risk river round rule run safe safety sale save say scene science sea search second secretary section see seem sell send sense september series serious seriously seven several share short show significant similar simple simply single sister situation six size sleep small so society someone something sometimes soon sound source space speak special specific spend staff stage stand standard statement station stay still straight street strong subject success successful summer sun support sure take talk tax team technology tell ten term test text thank there thing think third three through throughout today together tomorrow track train trained training treatment true trust truth try two under understand unit unless until up use usually various version very view visit voice vote wait walk wall want watch water way website weight welcome what when where whether which while white who whole whose why wide wife willing win wish within woman work worth write wrong yet young',
+  2:'academic accident accurate achieve activity actor admit adult advance advanced advantage advice affect afford afraid agency agent agreement aid airport alternative analysis ancient angry anyway anywhere apart app apparently appeal appealing appear apple application apply appreciate appropriate approve approximately argument arm arrest arrive artist asset assistance assume attempt attitude audience authority avoid award aware background bag balance band basic basis beach beauty benefit besides bird birth birthday blame blow boat border boss bowl branch bridge bright britain budget busy button camp candidate capable capacity captain careful carry cash cat catch category chair challenge champion channel cheap cheese chemical chicken choose christmas circumstance citizen clearly click climate coast collect combination combine comfortable command commit communication compare competition competitive complex concept concern confidence confirm conflict connect connection constitution consumer contain conversation cook copy corner correct creation creative crime criminal crisis critical crowd crowded cry cultural customer cute cycle cycling damage danger dangerous debate debt decade define definition deliver delivery demand demanding depend depression deserve desire destroy detail determine device diet digital directly discover discuss discussion disease display distance doctor document domestic doubt download draw dream dress drink driver dry duty easily economy edge editor effective effort electric element emergency emotional employee employment empty enemy engine engineer ensure enter entertainment entry environment environmental equal equipment era escape essential establish estimate eventually everywhere excellent exchange excited exciting excuse exercise exist expensive expert explain express extend extreme fail failure false familiar famous fantastic fashion fault feed festival file fill firm fish fix flag flat flight flow fly forest foundation fox frame freedom frequently fresh friendly fuel fully function fund gain garden generation germany giant glad grade grant guest guide guilty hall handle healthy highly hill holiday honest honestly horse hundred identify ill illegal imagine impact impossible improve incredible indeed independence influence initial injury inspire instance institution intend internal interview introduce investigation ireland italian italy item japan japanese joke journal journey jump kick kitchen lack lake largely laugh lawyer leadership leg length library lie literature load loan location luck lucky magazine mainly maintain manage map massive maximum mayor measure medicine memory mention mess method milk minor mistake mix monday mostly mountain mouth multiple museum nation native necessary negative neither net nine notice novel nuclear obvious occur ocean operate operation opposite opposition option orange organization originally otherwise overall owner pack paint parliament partner path patient payment perfectly perform permanent personally phase plane planet platform pleasure plenty plot possibility possibly powerful prefer prepare presence prevent previously primary prison produce profit programme progress promise proof proper properly propose protect protected protection proud prove pull purchase pure purpose push quarter quiet rain raise random rare reaction reality recommend recovery reduce reference regard register relatively relevant religion religious remain remove rent replace represent representative request requirement reserve resident resource responsibility responsible reveal revenue rich ride ring rise route rural sad salt saturday scale scared schedule scheme scientific score scotland scottish screen seat secret secure seek select sentence separate serve shape shift shirt shoes shop signal sing sit skill skills skin sky slightly slow slowly smart smile snow soft software soldier solid solution somewhere spain spanish species speech spirit spot spread spring square stadium statistic status storage storm strange strategy strength stress stressed structure struggle suddenly sugar suggest suit sunday supply suppose surface surgery surprise surprised sweet switch talent target taste tea teach teacher technical temperature terrible territory theme therefore threat throw thus ticket tight tiny tip tired tool tooth totally touch traditional traffic transfer treat trial trip trouble truly tuesday twenty twice typical typically ultimately unable unfortunately unique universe unlike update upset urban useful user usual valley variety vehicle victory village violence vision volume wales warn waste wave weak weapon wear weather wednesday weekly whenever wild wind window wing winner winter wonder wonderful worried worry yellow yesterday youth zero',
+  3:'abandon abroad absence absolute accuse achievement acid acquire adopt adventure advertise afterwards aggressive agriculture aim alert alongside alright angel anger anniversary annoy annoyed anxiety appointment approval architecture argue arrival asleep aspect assessment assign assist athlete atmosphere attach attend attractive automatically avenue awareness awful badly ban barely bath bathroom battery bedroom behalf behaviour belief belt bike blind bone bonus boots bored boring bother brave bread breath brief brilliant broad broadcast burn bury cake calm campus cap capture carbon carefully castle celebrate ceremony charity chart chase chest childhood circle circuit client clock closely cloud coal coat column comedy comfort comforting comic commitment commonly comparison compensation compete complicated component composition comprehensive concert conclusion concrete confident confuse consent consequence conservation consistent constant constantly consumption contemporary contest contrast contribute contribution convince convinced cousin crash critic criticism curious currency custom decent declare decline deeply defeat defence defend delay delicious democracy density deny depth desert designer desk destruction diamond difficulty dirty disappointed disaster discount divide dozen dramatic duke dutch ear earn ease economics effectively efficiency efficient egg electrical electricity electronic elsewhere emotion employ encourage enforcement engage entitled entrance equally equivalent error essentially establishment everyday evolution exact exception exhibition existence expand expansion expectation expense experiment explanation expose exposure expression extension extensive extent extraordinary factory fairly fame fantasy farmer fee fiction findings finger flash flood formal format formation formula founder fraud frequency fundamental funeral gap gate gene generate genius genuine ghost glasses grab graduate grateful grey grounds guarantee guidance gym happiness hardly harm hat healthcare heavily height helpful hence heritage hidden hide highway hire historic honey hopefully horrible horror household hungry hunt ideal ignore illness immigrant importance impression impressive improvement inch incident increasingly incredibly indicate infection inform infrastructure initially initiative injured inner innocent inspiration install instruction intense intention interior introduction invite irish journalist joy junior jury knee knife knock label landscape lately latter layer legend legislation lesson lifetime lift liquid lock logic loose loud luxury lyrics maintenance manner manufacture mate meal meanwhile medal membership merely minority mirror monitor monster mood moral motor muscle mystery naked narrow naturally nearby necessarily nervous noise nose nurse object obtain occasion occasionally officially oppose ordinary organic origin outcome output outstanding pace package palace participant participate partnership passenger passion pattern peak pen penalty percentage permission personality perspective pet philosophy photograph photography pilot pink pitch pizza plain plastic plate pleased pocket politician portion poverty practical precious pretend pride primarily principle print priority privacy procedure producer prominent promote promotion proposal protein protest province publication punishment qualify quit quote radical railway rank rapid rapidly rarely raw rear recall recognition reduction reflect reform refuse regardless regret regularly reject relative relief remind remote removal repair repeat replacement reply reputation rescue residence resistance resort respond retire revolution reward ridiculous romantic roof rough roughly routine rush salary sample sand satellite savings scary scientist secondary sensitive sequence settle settlement severe shadow shake shame sharp shock shore shortly shoulder shower sight silence silent silly singer smell smooth soil solar solve somehow somewhat stable steal stretch strongly subsequent substantial successfully sudden suffer suitable summary superior supporter surely surround survival survive suspect swim swimming swing symptom tail tall tape technique temple temporary tennis theatre therapy thick thin thirty thread threaten tie tone topic tournament tower tradition trail transition translation trend trick turkey twelve twins uncle uniform universal unknown unusual upcoming valuable vast victim violent visible visitor visual vital voter wage wash wealth welfare wet wheel whereas whilst whoever widely wildlife wire wise witness wolf wooden worldwide'
+};
+
 // ===== Woordfamilies (verbeterronde 4, akkoord Sander 11-12-2026) =====
 // Op het examen kom je vaak een afgeleide vorm tegen: decide, decision, decisive. Per familie de vormen met woordsoort en betekenis,
 // en twee eigen zinnen waarin precies één vorm past (het antwoord staat tussen { }).
@@ -8771,6 +8782,21 @@ WF(12,'prosper|ww|bloeien, welvarend zijn; prosperity|zn|welvaart; prosperous|bn
 WF(12,'reluctant|bn|onwillig; reluctance|zn|tegenzin; reluctantly|bw|met tegenzin','He {reluctantly} agreed to help.','She was {reluctant} to talk about her past.');
 WF(12,'sustain|ww|in stand houden; sustainable|bn|duurzaam; sustainability|zn|duurzaamheid','We need more {sustainable} sources of energy.','The company has made {sustainability} its main goal.');
 WF(12,'vulnerable|bn|kwetsbaar; vulnerability|zn|kwetsbaarheid','Old people are more {vulnerable} to the flu.','Showing {vulnerability} is not a weakness.');
+
+// ===== Leesboekjes: korte verhalen per ERK-band, om veel en makkelijk te lezen (grote ronde 22-12, "Wat kan erbij" punt 4) =====
+// Extensive reading: veel tekst lezen die je bijna helemaal begrijpt, levert woorden op die oefenen alleen niet geeft
+// (Nation & Waring 2020, Teaching Extensive Reading in Another Language). Geen vragen of cijfer: lezen, luisteren en verder.
+// Eigen verhalen, geschreven voor Op Niveau. Sluit aan op kerndoel EN-VO-34A (rijk aanbod fictie en non-fictie).
+const LEESBOEKJES=[
+  {"id": "lb-a1-hoed", "erk": "A1", "niv": 3, "titel": "The hat", "nl": "De hoed", "beeld": "🎩", "alineas": ["It is a windy day. Max has a new red hat. He loves his hat.", "Max walks to the park with his dog, Bob. The wind is very strong.", "Oh no! The wind takes the hat. The hat flies up into the sky.", "Max runs. Bob runs too. The hat flies over a tree. It flies over a pond.", "Then the hat stops. It is on the head of a big brown horse!", "Max laughs. \"That is my hat!\" he says. The horse looks at Max. It does not move.", "A girl comes to the fence. \"Hello,\" she says. \"Is this your hat?\"", "\"Yes, it is,\" says Max. The girl takes the hat and gives it to Max.", "\"Thank you!\" says Max. Now he holds his hat with his hand."], "woordjes": [["windy", "met veel wind"], ["strong", "sterk"], ["pond", "vijver"], ["fence", "hek"], ["laughs", "lacht"]]},
+  {"id": "lb-a1-pip", "erk": "A1", "niv": 4, "titel": "Pip the cat", "nl": "Pip de kat", "beeld": "🐈", "alineas": ["Pip is a small black cat. She lives in a house with Emma and her mum.", "Every morning, Pip sleeps on Emma's bed. At eight o'clock, Emma goes to school. Pip is alone.", "What does Pip do all day? Nobody knows.", "One day, Emma is ill. She stays at home. She sits by the window and watches Pip.", "At ten o'clock, Pip goes into the garden. She jumps onto the wall. Then she jumps into the garden next door.", "An old man sits there. He has a cup of tea and a plate of fish. \"Hello, Pip!\" he says. Pip sits on his lap. The old man gives her a little fish.", "Emma laughs. Now she knows Pip's secret. Pip has two homes!", "The next day, Emma and her mum visit the old man. His name is Mr Green. They drink tea together. Pip is very happy."], "woordjes": [["alone", "alleen"], ["ill", "ziek"], ["lap", "schoot"], ["secret", "geheim"], ["next door", "hiernaast"]]},
+  {"id": "lb-a2-bus", "erk": "A2", "niv": 7, "titel": "The wrong bus", "nl": "De verkeerde bus", "beeld": "🚌", "alineas": ["Sara was thirteen, and it was her first day at a new school in a new town. Her dad wrote the bus number on a piece of paper: 42. \"Get off at the stop after the big supermarket,\" he said.", "At the bus stop, Sara was nervous. A bus came, and she got on quickly. She found a seat at the back and put on her headphones.", "After ten minutes, she looked out of the window. There was no supermarket. There were fields, cows and a small farm. Sara looked at the screen at the front of the bus. It said 24, not 42!", "She felt hot and her hands started to shake. She walked to the driver. \"Excuse me,\" she said quietly. \"I think I'm on the wrong bus. I need to go to Hillside School.\"", "The driver smiled. \"Don't worry. Lots of people mix up the numbers. Get off at the next stop and wait on the other side of the road. The 42 comes every fifteen minutes.\"", "Sara did what he said. She arrived at school twenty minutes late. Her teacher was kind. \"Getting lost on your first day is a good story,\" he said. \"Now you have something to tell the class.\"", "That afternoon, Sara checked the number on the bus three times before she got on."], "woordjes": [["nervous", "zenuwachtig"], ["shake", "trillen"], ["mix up", "door elkaar halen"], ["arrived", "kwam aan"], ["checked", "controleerde"]]},
+  {"id": "lb-a2-muur", "erk": "A2", "niv": 8, "titel": "A letter in the wall", "nl": "Een brief in de muur", "beeld": "✉️", "alineas": ["When the Jansen family bought their old house, they knew it needed a lot of work. In the summer holiday, Tom and his father started on the kitchen.", "They were taking down an old cupboard when Tom saw something behind it. Between two bricks, there was a small brown envelope. It was very old and a little wet.", "\"Dad, look!\" Tom said. They opened it carefully at the kitchen table. Inside there was a letter and a black and white photo of a boy with a bike.", "The letter was written in 1958. \"To whoever finds this,\" it began. \"My name is Peter. I am twelve years old and I live in this house. Today my dad is building a new kitchen. I want to tell the future about my life.\"", "Peter wrote about his school, his best friend and his dog, Lucky. At the end he wrote: \"I hope the person who finds this is happy in my house.\"", "Tom wanted to find Peter. His mother helped him look online, and after a week they found him. Peter was now eighty and lived in a town nearby.", "The next Sunday, Peter came to visit. He stood in the kitchen for a long time without speaking. Then he smiled. \"The wall is still here,\" he said, \"and so is the boy.\""], "woordjes": [["cupboard", "kast"], ["bricks", "bakstenen"], ["envelope", "envelop"], ["carefully", "voorzichtig"], ["nearby", "in de buurt"]]},
+  {"id": "lb-b1-trein", "erk": "B1", "niv": 10, "titel": "The night train", "nl": "De nachttrein", "beeld": "🚆", "alineas": ["Lena had always wanted to travel by night train, so when she finished her exams, she booked a ticket from Amsterdam to Vienna. She imagined falling asleep in the Netherlands and waking up in another country.", "The reality was a little different. Her compartment was tiny, with six narrow beds, and she was sharing it with five strangers. There was an elderly couple from Germany, a businessman who spent the whole evening on his laptop, and two students from Spain who could not stop laughing.", "At first, Lena felt uncomfortable. She was not used to sleeping so close to people she did not know. She put in her earplugs and tried to read, but the train kept shaking and the light above her bed did not work.", "Around midnight, the train stopped in the middle of nowhere. A voice announced that there was a problem with the line and that they would be delayed for at least two hours. The businessman sighed loudly. The elderly woman, however, opened her bag and took out a box of homemade biscuits.", "\"Since we are going nowhere,\" she said in careful English, \"we might as well have a party.\"", "For the next two hours, the six of them talked. The students taught everyone a Spanish card game, the businessman closed his laptop and told stories about his travels, and the old couple explained how they had met on a train fifty years earlier.", "When Lena finally arrived in Vienna, four hours late and very tired, she realised she did not mind at all. The views from the window had been lovely, but the people had been the best part of the journey."], "woordjes": [["compartment", "coupé"], ["narrow", "smal"], ["strangers", "vreemden"], ["delayed", "vertraagd"], ["sighed", "zuchtte"], ["realised", "besefte"]]},
+  {"id": "lb-b1-recept", "erk": "B1", "niv": 10, "titel": "Grandma's recipe", "nl": "Het recept van oma", "beeld": "🍲", "alineas": ["Every year on her birthday, Noor's grandmother made the same soup. It was thick and orange, full of lentils and spices, and it smelled of cinnamon and something Noor could never quite identify. Nobody else in the family knew how to make it.", "When her grandmother moved into a care home, Noor realised that the recipe might be lost forever. She decided to ask her grandmother to teach her.", "It turned out to be harder than she expected. Her grandmother had never written the recipe down. \"A handful of this, a little of that,\" she said, waving her hands. When Noor asked how long the soup needed to cook, her grandmother laughed. \"Until it is ready, of course.\"", "So Noor started to experiment. Every Sunday she cooked a pot of soup and took it to the care home. Her grandmother tasted it slowly and gave her opinion. \"Too much salt.\" \"Not enough lemon.\" \"Better, but you are still missing something.\"", "After six weeks, Noor was beginning to lose hope. Then, one Sunday, her grandmother tasted the soup and closed her eyes. For a moment she said nothing. Then she whispered, \"Dried mint. You forgot the dried mint.\"", "The next week, Noor added a spoonful of dried mint. When her grandmother tasted it, she smiled the way she always used to smile on her birthday.", "That evening, Noor finally wrote the recipe down, with exact amounts and cooking times. At the top of the page she wrote: \"Until it is ready, of course.\""], "woordjes": [["lentils", "linzen"], ["spices", "specerijen"], ["identify", "herkennen"], ["care home", "verzorgingshuis"], ["whispered", "fluisterde"], ["amounts", "hoeveelheden"]]},
+  {"id": "lb-b2-signaal", "erk": "B2", "niv": 11, "titel": "No signal", "nl": "Geen bereik", "beeld": "⛰️", "alineas": ["The plan had seemed perfectly reasonable on paper. Jonas and his older sister, Mila, would hike the eighteen-kilometre trail across the hills, catch the last bus from the village on the other side, and be home in time for dinner. They had water, sandwiches and, most importantly, a map on Jonas's phone.", "By early afternoon, the weather had changed dramatically. Low clouds rolled in from the west, and within minutes the path ahead had disappeared into a thick grey mist. That was when Jonas noticed that his phone had no signal. The map, which depended on a connection, refused to load.", "\"We should go back,\" Mila said, but neither of them was sure which way back was. Every direction looked exactly the same.", "For a while, they argued. Jonas wanted to keep walking downhill, reasoning that villages are usually in valleys. Mila insisted that they should stay where they were until the mist lifted. Eventually, they agreed on a compromise: they would follow the stream they could hear nearby, because water always flows towards lower ground.", "It was slow, cold and frustrating. Twice they had to climb over fallen trees, and Mila slipped on a wet rock and twisted her ankle. Yet after an hour and a half, the mist began to thin, and they saw the roofs of a farm below them.", "The farmer, who had clearly seen lost hikers before, made them hot chocolate and drove them to the village. They had missed the last bus by forty minutes.", "On the way home, in the back of their mother's car, Jonas downloaded an offline map of the area. Mila, meanwhile, bought a paper one at the petrol station. Neither of them said a word about it, but both of them knew exactly why."], "woordjes": [["reasonable", "redelijk"], ["dramatically", "plotseling en heel sterk"], ["mist", "mist, nevel"], ["compromise", "compromis"], ["stream", "beek"], ["twisted her ankle", "verzwikte haar enkel"]]},
+  {"id": "lb-b2-vuurtoren", "erk": "B2", "niv": 12, "titel": "The last keeper", "nl": "De laatste vuurtorenwachter", "beeld": "<i class=\"ik ik-vuurtoren\"></i>", "alineas": ["For forty-one years, Arthur Penrose climbed the hundred and twelve steps of the lighthouse on Gull Rock twice a day. He polished the great lens, checked the lamp and wrote down the weather in a leather notebook. When the lighthouse was finally automated, he was the last keeper to leave the island.", "Most people assumed he would be relieved. The work was lonely and the winters were brutal. Yet in the months after he moved into a small flat on the mainland, Arthur found it almost impossible to sleep. He had spent so long listening to the sea that the silence of the town kept him awake.", "His granddaughter, Beth, who was studying engineering, suggested a solution that he initially dismissed as ridiculous. She recorded several hours of waves crashing against the rocks and loaded them onto a small speaker by his bed. To his considerable surprise, Arthur slept through the night for the first time in months.", "Encouraged, Beth went further. She persuaded him to share his notebooks with the local museum. Historians were astonished: four decades of detailed weather observations, written by the same person in the same place, turned out to be a valuable record of how the local climate had changed. Storms had become more frequent, and the sea had crept steadily closer to the foot of the lighthouse.", "Arthur, who had never considered his notes to be anything more than a habit, was invited to give a talk at the museum. He was nervous, but when he started to describe the night a storm smashed three windows of the lamp room, the audience fell completely silent.", "Afterwards, a young boy asked him whether he missed the lighthouse. Arthur thought about the question for a long time. \"I miss the light,\" he said at last. \"But it turns out that what I wrote down in the dark was worth something too.\""], "woordjes": [["polished", "poetste"], ["automated", "geautomatiseerd"], ["relieved", "opgelucht"], ["dismissed", "wuifde weg"], ["astonished", "stomverbaasd"], ["crept", "kroop"]]}
+];
 
 // Extra leesteksten havo/vwo (ronde 5): meer verschillende vragen voor L9.hoofdzaak, L9.verbanden, L9.kritisch en L10.fictie.
 // Eigen teksten. Laadt na alle andere tekstbestanden, zodat de nummers van bestaande teksten gelijk blijven.
@@ -9673,22 +9699,24 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
   ]);
   const CLOZE_ALT={"@He asked me ___ I had ever been to Scotland.":['whether']};
   cloze.alt=v=>CLOZE_ALT[v.vraag]||[];
+  // keuring 16 (E02): bij typen staan er geen keuzes bij, zoals op het examen. Alle andere woorden die passen, staan in CLOZE_ALT.
+  cloze.openZonderKeus=true;
 
   // ---------- Key word transformation: 2 tot 5 woorden, met het gegeven woord ----------
   const KWT_UITLEG='Je krijgt een zin, een woord in hoofdletters en een tweede zin met een gat. Maak de tweede zin af, zodat hij hetzelfde betekent als de eerste. Gebruik 2 tot 5 woorden, inclusief het gegeven woord, en verander dat woord niet. Een samentrekking zoals haven\'t telt als twee woorden.';
   const kwt=(a,woord,b)=>`@${a} <b lang="en">${woord}</b> → ${b}`;
   const KWT=[
-    [kwt("I last saw Anna three years ago.","HAVEN'T","I ___ three years."),"haven't seen Anna for",["have not seen Anna for"],"haven't seen Anna since§Since hoort bij een beginpunt. Bij een tijdsduur (three years): for.","didn't see Anna for§Het gaat tot nu toe: present perfect, haven't seen."],
+    [kwt("I last saw Anna three years ago.","HAVEN'T","I ___ three years."),"haven't seen Anna for",["have not seen Anna for","haven't seen her for","have not seen her for","haven't seen Anna in","haven't seen her in"],"haven't seen Anna since§Since hoort bij een beginpunt. Bij een tijdsduur (three years): for.","didn't see Anna for§Het gaat tot nu toe: present perfect, haven't seen."],
     [kwt("It isn't necessary for you to come.","HAVE","You ___ come."),"don't have to",["do not have to"],"mustn't have to§Mustn't en have to samen kan niet.","haven't to§In het Engels zeg je don't have to."],
-    [kwt("They will build a new school next year.","BE","A new school ___ next year."),"will be built",["is going to be built"],"will be build§Na be komt het voltooid deelwoord: built.","will built§Na will komt be + voltooid deelwoord: will be built."],
-    [kwt("I'm sorry that I didn't study harder.","WISH","I ___ harder."),"wish I had studied",["wish I'd studied"],"wish I studied§Spijt over het verleden: wish + past perfect (had studied).","wish I would study§Wish + would gaat over iets wat je anders wilt zien, niet over spijt achteraf."],
-    [kwt("'I'll call you tomorrow,' Tom said to me.","WOULD","Tom told me that he ___ the next day."),"would call me",[],"will call me§In de indirecte rede wordt will: would.","would called me§Na would komt het hele werkwoord: call."],
-    [kwt("Perhaps she missed the train.","MIGHT","She ___ the train."),"might have missed",[],"might missed§Na might komt have + voltooid deelwoord.","might has missed§Na might komt altijd have, nooit has."],
+    [kwt("They will build a new school next year.","BE","A new school ___ next year."),"will be built",["is going to be built","'s going to be built"],"will be build§Na be komt het voltooid deelwoord: built.","will built§Na will komt be + voltooid deelwoord: will be built."],
+    [kwt("I'm sorry that I didn't study harder.","WISH","I ___ harder."),"wish I had studied",["wish I'd studied","wish that I had studied","wish that I'd studied"],"wish I studied§Spijt over het verleden: wish + past perfect (had studied).","wish I would study§Wish + would gaat over iets wat je anders wilt zien, niet over spijt achteraf."],
+    [kwt("'I'll call you tomorrow,' Tom said to me.","WOULD","Tom told me that he ___ the next day."),"would call me",["would phone me","would ring me","would give me a call","would give me a ring","would phone me up"],"will call me§In de indirecte rede wordt will: would.","would called me§Na would komt het hele werkwoord: call.","'d call me§'d is een samentrekking van would. Het woord in hoofdletters (WOULD) gebruik je voluit en verander je niet."],
+    [kwt("Perhaps she missed the train.","MIGHT","She ___ the train."),"might have missed",["might've missed"],"might missed§Na might komt have + voltooid deelwoord.","might has missed§Na might komt altijd have, nooit has."],
     [kwt("Although it was raining, we went for a walk.","SPITE","We went for a walk ___ the rain."),"in spite of",[],"despite of§Despite gebruik je zonder of. Met spite: in spite of.","in spite§In spite heeft of nodig."],
     [kwt("I didn't go to the party because I was ill.","IF","I would have gone to the party ___ ill."),"if I hadn't been",["if I had not been"],"if I wasn't§Het gaat over het verleden: third conditional met had (not) been.","if I haven't been§In de third conditional staat de past perfect: hadn't been."],
-    [kwt("He started playing the piano five years ago.","BEEN","He ___ the piano for five years."),"has been playing",[],"is playing§Bij for five years tot nu toe: present perfect continuous.","has been play§Na been komt de -ing-vorm."],
-    [kwt("This is the best film I have ever seen.","NEVER","I ___ a better film."),"have never seen",[],"never saw§Ervaring tot nu toe: present perfect, have never seen.","have never see§Na have komt het voltooid deelwoord: seen."],
-    [kwt("Nobody in the class is taller than Mark.","TALLEST","Mark is ___ the class."),"the tallest in",["the tallest person in","the tallest pupil in","the tallest student in","the tallest boy in"],"the tallest of§Bij een groep of plaats (the class) gebruik je in.","tallest in§Bij een overtreffende trap hoort the."],
+    [kwt("He started playing the piano five years ago.","BEEN","He ___ the piano for five years."),"has been playing",["'s been playing"],"is playing§Bij for five years tot nu toe: present perfect continuous.","has been play§Na been komt de -ing-vorm."],
+    [kwt("This is the best film I have ever seen.","NEVER","I ___ a better film."),"have never seen",["'ve never seen","have never ever seen"],"never saw§Ervaring tot nu toe: present perfect, have never seen.","have never see§Na have komt het voltooid deelwoord: seen."],
+    [kwt("Nobody in the class is taller than Mark.","TALLEST","Mark is ___ the class."),"the tallest in",["the tallest one in","the tallest child in","the tallest person in","the tallest pupil in","the tallest student in","the tallest boy in"],"the tallest of§Bij een groep of plaats (the class) gebruik je in.","tallest in§Bij een overtreffende trap hoort the."],
     [kwt("Can you lend me your bike?","BORROW","Can I ___ bike?"),"borrow your",[],"borrow me your§Bij borrow is er geen me: je leent iets van iemand.","lend your§Gebruik het gegeven woord borrow en verander het niet."],
     [kwt("It was such a hot day that we stayed inside.","SO","The day was ___ we stayed inside."),"so hot that",[],"such hot that§Such staat voor a + zelfstandig naamwoord. Voor alleen hot: so.","so hot as§Het patroon is so ... that."],
     [kwt("My brother is too young to drive.","OLD","My brother is not ___ to drive."),"old enough",[],"enough old§Enough staat na het bijvoeglijk naamwoord: old enough.","too old§Too old betekent te oud. Dat is niet dezelfde betekenis."],
@@ -9698,52 +9726,55 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
   const kw=PGO({id:'G11.transformatie',niv:11,dom:'G',sub:'zinsbouw',naam:'Key word transformation: zelfde betekenis, ander woord',opdracht:'Maak de tweede zin af met 2 tot 5 woorden. Gebruik het woord in hoofdletters.',
     uitleg:KWT_UITLEG+NOOT},KWT.map(x=>[x[0],x[1]].concat(x.slice(3)).join('|')));
   const KWT_ALT={}; KWT.forEach(x=>{ KWT_ALT[x[0]]=x[2] });
-  kw.alt=v=>KWT_ALT[v.vraag]||[];
+  // keuring 16: samentrekking voluit (haven't = have not, I'd = I had, might've = might have) telt ook als goed
+  const voluit=x=>x.replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/\bI'd\b/g,'I had').replace(/'s been\b/g,' has been');
+  kw.alt=v=>{ const l=(KWT_ALT[v.vraag]||[]).concat([v.goed]); return [...new Set(l.concat(l.map(voluit)).map(x=>x.trim()))].filter(x=>x!==v.goed) };
+  kw.openZonderKeus=true;
 
   // ---------- Gapped text: welke zin past in het gat? ----------
   const gat=(voor,na)=>`@<i lang="en">${voor} ___ ${na}</i> Which sentence fits the gap?`;
   PG({id:'L10.gatentekst',niv:10,dom:'L',sub:'verbanden',naam:'Gapped text: welke zin past in het gat?',opdracht:'Welke zin past in het gat?',
     uitleg:'Bij een gapped text is er een zin uit de tekst gehaald. Kijk naar de zin vóór en na het gat. Verwijswoorden (this, they, it, such), signaalwoorden (however, as a result, for example) en herhaalde woorden laten zien welke zin past. Op het examen zijn er zes gaten en zeven zinnen: één zin blijft over.'+NOOT},[
-    gat("Many teenagers say they cannot study without music.","However, research suggests that songs with lyrics make it harder to remember what you read.")+"|They believe it helps them to concentrate.|As a result, they never listen to music while studying.§As a result past niet: de vorige zin zegt juist dat ze wel muziek luisteren.|This is why schools have banned music.§Over scholen gaat het niet; however daarna verwijst naar wat de tieners geloven.",
-    gat("The village used to have three shops.","Now the nearest supermarket is twelve kilometres away.")+"|One by one, they all closed down.|They were all opened last year by the same family.§Dan zou er nog een winkel zijn. De zin erna zegt dat de dichtstbijzijnde ver weg is.|Two of them sold bread.§Dat verklaart niet waarom de supermarkt nu zo ver weg is.",
-    gat("Our school started a vegetable garden in March.","By June, the pupils were cooking soup with their own carrots and beans.")+"|At first, nothing seemed to grow.|Soon the garden was closed again.§Dan konden de leerlingen in juni niet koken met hun eigen groente.|The pupils did not like vegetables.§Dat sluit niet aan bij de zin erna over koken met eigen groente.",
-    gat("Electric scooters are popular in many cities.","For example, some riders leave them in the middle of the pavement.")+"|But they also cause problems.|They are cheap and fast.§For example erna geeft een voorbeeld van een probleem, niet van een voordeel.|Most cities have banned them.§Dat zou niet passen bij 'are popular in many cities'.",
-    gat("Some people think that video games make children lazy.","Players have to plan, solve problems and work together with others.")+"|Others argue that games can train useful skills.|Children should play outside more often after school.§De zin erna noemt vaardigheden die je leert; dat sluit aan bij een tegengeluid.|Video games are very expensive.§Over geld gaat de zin erna niet.",
-    gat("Bees are vital for our food supply.","Without them, there would be far fewer fruits and vegetables in the shops.")+"|They pollinate about a third of the crops we eat.|Some people are afraid of being stung when they eat outside.§Them verwijst naar de bijen als bestuivers; de angst voor steken legt dat niet uit.|Honey is sold in most supermarkets.§De zin erna gaat over fruit en groente, niet over honing.",
-    gat("Last summer I worked in a café for the first time.","By the end of the summer, I could carry four plates at once.")+"|At the beginning, I kept dropping things.|I did not really want to work there at all that summer.§Dat sluit niet aan bij de vooruitgang in de zin erna.|The café was closed in August.§Dan kon ik aan het eind van de zomer daar niet werken.",
-    gat("Learning a language takes time.","Even ten minutes a day can make a real difference.")+"|The key is to practise a little every day.|Most people give up after a week.§Even ten minutes erna gaat over wat helpt; deze zin geeft geen advies.|Some languages have very difficult grammar.§Dat sluit niet aan bij de tien minuten per dag.",
-    gat("The first mobile phones were very large.","Today, a phone fits easily in your pocket.")+"|Some of them weighed almost a kilogram.|They were also very cheap, so most families bought one.§De zin erna gaat over grootte, niet over prijs.|Everybody had one in 1985.§Dat klopt niet en sluit niet aan bij de grootte.",
-    gat("Our neighbours keep chickens in their garden.","In return, they give us fresh eggs every week.")+"|When they go on holiday, we feed the chickens for them.|The chickens make a lot of noise early in the morning, even at weekends.§In return verwijst naar iets wat wij voor de buren doen.|Chickens need a lot of space.§In return past niet na een feit over kippen.",
-    gat("Volunteering can be good for your health.","These people also say they feel less stressed.")+"|Studies show that volunteers often sleep better.|Many charities need more volunteers.§These people verwijst naar mensen over wie al iets gezegd is; also wijst op een eerder voordeel.|You do not get paid for volunteering.§Dat sluit niet aan bij 'also say they feel less stressed'.",
-    gat("The museum was almost empty when we arrived.","An hour later, it was so busy that we could hardly see the paintings.")+"|But that soon changed.|We decided to go home.§Dan waren we een uur later niet meer in het museum.|It is open every day.§Dat legt de verandering van leeg naar druk niet uit.",
-    gat("Plastic bottles take hundreds of years to break down.","That is why more and more people carry a reusable bottle.")+"|Meanwhile, they pollute the oceans.|They are also very light, which makes them easy to carry around.§That is why verwijst naar een nadeel; licht zijn is een voordeel.|Water in bottles is expensive.§De zin ervoor en erna gaan over afval, niet over prijs.",
-    gat("My grandmother did not learn to swim until she was sixty.","Now she swims twenty lengths every morning.")+"|She was afraid of water for most of her life.|She swam in competitions as a child.§Dat past niet bij 'did not learn to swim until she was sixty'.|The pool closed when she was sixty.§Dan kon ze daar nu niet elke ochtend zwemmen.",
-    gat("Many people check their phones as soon as they wake up.","Instead, they suggest reading, stretching or simply having breakfast first.")+"|Experts say this is not a healthy habit.|Phones have become much cheaper and faster over the last ten years.§Instead en they suggest verwijzen naar experts met een advies.|Some people have two phones.§Dat sluit niet aan bij het advies in de zin erna.",
-    gat("Our class wanted to raise money for a local shelter.","In the end, we sold more than two hundred cakes.")+"|So we decided to organise a bake sale.|The shelter already had enough money from the town council that year.§Dan was er geen reden om geld in te zamelen.|Nobody in our class can bake.§Dat sluit niet aan bij 'sold more than two hundred cakes'."
+    gat("For decades, nutritionists insisted that breakfast was the most important meal of the day.","More recent studies, however, have found little evidence that skipping breakfast leads to weight gain.")+"|This advice was repeated so often that few people thought to question it.|Consequently, cereal sales have fallen sharply in recent years.§Consequently zegt dat iets het gevolg is van de zin ervoor. Daar staat geen oorzaak voor minder verkoop. However erna zet de studies tegenover het advies.|Lunch, by contrast, is often eaten in a hurry.§De tekst gaat over het ontbijt. However erna zet nieuw onderzoek tegenover het oude advies, niet tegenover de lunch.",
+    gat("When the town council proposed closing the local library, residents were furious.","Within a month, it had collected more than four thousand signatures.")+"|A petition was launched almost immediately.|The library had been built in the 1960s and badly needed repairs to its roof.§It erna verzamelt handtekeningen. Een bibliotheek doet dat niet, een petitie wel.|The council eventually decided to open a second library on the other side of town.§Dan was er geen reden om handtekeningen te verzamelen. Eventually (uiteindelijk) past ook niet vóór within a month.",
+    gat("Remote working was once seen as a privilege for a lucky few.","As a result, many companies have reduced the size of their offices.")+"|Since 2020, however, it has become normal for millions of employees.|Some workers still prefer the social contact of a busy office.§As a result erna noemt een gevolg: kleinere kantoren. Dat volgt niet uit mensen die liever op kantoor werken.|It is often claimed that people who work from home are less productive than their colleagues.§Dat thuiswerkers minder doen, is geen reden voor kleinere kantoren. De zin erna gaat over een gevolg van veel thuiswerken.",
+    gat("The octopus is a remarkably intelligent animal.","Others have been observed using coconut shells as portable shelters.")+"|Some have learned to unscrew jar lids to reach the food inside.|Octopuses have three hearts and blue blood.§Others erna noemt een tweede groep octopussen met slim gedrag. Drie harten zegt niets over slim gedrag en geldt voor alle octopussen.|Many divers find them frightening at first, but they are rarely dangerous to humans.§Others have been observed using … sluit aan bij voorbeelden van slim gedrag. Over duikers gaat de zin erna niet.",
+    gat("Fast fashion allows people to buy trendy clothes at very low prices.","Critics point out that the true cost is paid by garment workers and the environment.")+"|Yet these bargains come at a price.|Most of these clothes are sold online rather than in traditional shops on the high street.§The true cost erna sluit aan bij een zin over een prijs die je niet ziet. Waar de kleren verkocht worden, legt dat niet uit.|As a result, shoppers have become more careful about what they buy.§Goedkope kleding zorgt niet voor voorzichtige kopers. De critics erna geven kritiek op de echte kosten.",
+    gat("Learning to play a musical instrument as an adult is not easy.","Nevertheless, those who persevere often describe it as one of the most rewarding things they have ever done.")+"|Adults tend to have less free time than children, and they are often more afraid of making mistakes.|With a good teacher, it can be done in just a few weeks.§Dat spreekt 'not easy' in de zin ervoor tegen. Nevertheless erna verwacht juist een moeilijkheid.|It is a hobby that costs very little.§Nevertheless (toch) verwacht ervoor een nadeel. Een goedkope hobby is een voordeel.",
+    gat("In 2019, a small Dutch bakery stopped using plastic bags.","Within a year, the idea had spread to every shop in the street.")+"|Customers were asked to bring their own bags, and most did so without complaining.|Its owner, who had run the shop for thirty years, said that bread simply tastes better when it is baked early in the morning.§The idea erna verwijst naar het idee zonder plastic tassen. Vroeg bakken is een ander idee, en dat verspreidde zich niet.|Plastic bags were banned by law in that year.§Dan was het geen idee dat zich vanzelf verspreidde: alle winkels moesten meteen meedoen.",
+    gat("Many people assume that introverts dislike other people.","They simply need some time alone after a busy day with others.")+"|This is a misunderstanding.|Introverts make up about a third of the population, according to some psychologists.§They simply … erna corrigeert een misverstand. Hoeveel introverte mensen er zijn, is geen misverstand.|For this reason, they usually avoid parties and large groups.§Deze zin bevestigt de aanname juist. Simply erna spreekt die aanname tegen.",
+    gat("The first email was sent in 1971 by an engineer called Ray Tomlinson.","That is why every email address still has an @ in it today.")+"|He chose the @ sign to separate the user's name from the name of the computer.|Today, more than three hundred billion emails are sent every day.§That is why erna verwijst naar een reden voor het @-teken. Hoeveel e-mails er zijn, verklaart dat niet.|Tomlinson later said he could not remember what the message said.§That is why erna verwijst naar een reden voor het @-teken. Wat er in het bericht stond, verklaart dat niet.",
+    gat("Our grandparents rarely threw anything away.","Today, the same items are often replaced the moment they break.")+"|Socks were darned, shoes were repaired and broken radios were taken apart and fixed.|They bought most of their food at the local market.§The same items erna verwijst naar spullen die kapot kunnen gaan. Eten gaat niet kapot.|As a result, their houses were full of rubbish.§Niets weggooien betekende repareren, niet afval bewaren. The same items erna verwijst naar spullen die gerepareerd werden.",
+    gat("Sleep scientists recommend that teenagers get between eight and ten hours a night.","This is partly because their body clock shifts during puberty, making it hard to fall asleep early.")+"|In reality, few manage more than seven.|Getting enough sleep helps you remember what you learned during the day.§This is partly because erna legt uit waarom tieners te weinig slapen. Deze zin noemt geen probleem.|Most adults need slightly less sleep than that.§Their body clock … puberty erna gaat over tieners, niet over volwassenen.",
+    gat("When the new motorway opened, journeys between the two cities became much faster.","Within five years, traffic jams were just as bad as before.")+"|However, the extra road also encouraged more people to drive.|The old road through the villages became much quieter, which pleased the people who lived there.§De zin erna zegt dat de files terugkwamen. Een rustigere oude weg legt dat niet uit.|Trains were cheaper.§Goedkopere treinen verklaren niet waarom het weer net zo druk werd op de weg.",
+    gat("Some zoos now refuse to keep elephants.","In the wild, by contrast, a herd may walk many kilometres in a single day.")+"|They argue that even the largest enclosure is far too small for such animals.|Visitors, especially young children, love watching them bathe, spray water and play together in the pool.§Dat is geen reden om geen olifanten te houden. By contrast erna zet het wild tegenover een te klein verblijf.|Elephants are the largest land animals on Earth.§By contrast erna zet het leven in het wild tegenover iets in de dierentuin. Deze zin zegt niets over de dierentuin.",
+    gat("In 1928, Alexander Fleming came back from holiday to find his laboratory in a mess.","Around the mould, however, the bacteria had disappeared.")+"|On one dish, a mould had started to grow.|He had been away for about a month, visiting his family in Suffolk.§Around the mould erna noemt de schimmel alsof je die al kent. Deze zin noemt geen schimmel.|He quickly cleaned everything and started a completely new set of experiments that same week.§Dan was er geen schimmel meer om naar te kijken.",
+    gat("Most people believe that they are better than average drivers.","This tendency to overestimate our own abilities is known as illusory superiority.")+"|Obviously, this cannot be true for everyone.|Driving lessons in the Netherlands are among the most expensive in Europe.§This tendency erna verwijst naar jezelf overschatten. Over de prijs van rijles gaat het niet.|In fact, studies show that experienced drivers cause fewer accidents than beginners do.§Dat gaat over ervaring, niet over jezelf beter vinden dan anderen.",
+    gat("For years, the river through our town was too polluted for fish.","Today, salmon can be seen swimming upstream every autumn.")+"|A clean-up project that started in 2005 slowly changed this.|Fishing has always been a popular hobby in the region.§Today erna laat een verandering zien. Deze zin legt die verandering niet uit.|Factories along the river were allowed to dump even more waste after 2005, which made the water darker.§Dan zou de rivier nog vuiler zijn en konden er geen zalmen zwemmen."
   ]);
 
   // ---------- Multiple matching: wie zegt het? ----------
   const SETS=[
-    {t:"Four teenagers talk about their weekend jobs. <b>Amira:</b> I work at a riding school. The pay is low, but I can ride the horses for free. <b>Ben:</b> I deliver newspapers at six in the morning. It's quiet, and I'm home before anyone else is awake. <b>Chloe:</b> I help at my uncle's restaurant. It's hard work, but I'm learning to cook. <b>Daniel:</b> I tutor younger children in maths. I'm saving for a laptop.",
-     v:[["Who can use something for free at work?","Amira","Chloe§Chloe leert koken, maar zegt niets over iets gratis gebruiken.","Ben§Ben noemt alleen dat het rustig is."],
-        ["Who starts work very early?","Ben","Daniel§Daniel noemt geen tijd.","Amira§Amira zegt niets over de tijd."],
-        ["Who is learning a new skill?","Chloe","Daniel§Daniel geeft les; hij leert zelf geen nieuwe vaardigheid.","Amira§Amira rijdt al paard en noemt niets nieuws."],
-        ["Who is saving for something?","Daniel","Amira§Amira zegt dat het loon laag is, niet waarvoor ze spaart.","Ben§Ben zegt niets over sparen."]]},
-    {t:"Four people describe a city trip. <b>Eva:</b> Rome was beautiful, but far too crowded in August. <b>Finn:</b> In Lisbon I walked everywhere, although the hills were tiring. <b>Grace:</b> Edinburgh was cheaper than I expected, so I stayed two extra nights. <b>Hugo:</b> I loved Berlin's museums, but it rained every single day.",
-     v:[["Who changed their plans during the trip?","Grace","Finn§Finn zegt niets over zijn plannen veranderen.","Eva§Eva noemt alleen de drukte."],
-        ["Who complains about the weather?","Hugo","Eva§Eva klaagt over de drukte, niet over het weer.","Finn§Finn noemt de heuvels, niet het weer."],
-        ["Who mentions a problem with the number of tourists?","Eva","Hugo§Hugo noemt regen, niet drukte.","Grace§Grace was blij met de prijs."],
-        ["Who found getting around physically hard?","Finn","Grace§Grace zegt niets over lopen.","Hugo§Hugo noemt musea en regen."]]},
-    {t:"Four students talk about how they revise. <b>Isla:</b> I make flashcards and test myself on the bus. <b>Jack:</b> I study with a friend, because explaining things out loud helps me. <b>Kaya:</b> I need complete silence, so I go to the library. <b>Leo:</b> I used to read my notes again and again, but now I do old exam papers instead.",
-     v:[["Who has changed their way of revising?","Leo","Isla§Isla noemt geen verandering.","Kaya§Kaya zegt wat ze nodig heeft, niet dat het anders is dan vroeger."],
-        ["Who revises while travelling?","Isla","Kaya§Kaya gaat naar de bibliotheek.","Jack§Jack noemt niet waar hij leert."],
-        ["Who learns best by talking?","Jack","Leo§Leo maakt oude examens.","Isla§Isla overhoort zichzelf, maar noemt niet hardop uitleggen."],
-        ["Who cannot work with noise around them?","Kaya","Jack§Jack werkt juist samen en praat hardop.","Leo§Leo zegt niets over geluid."]]},
-    {t:"Four readers review the same novel. <b>Maya:</b> The story was gripping, but the ending felt rushed. <b>Noah:</b> I didn't like the main character at first, but by the end I understood her. <b>Olivia:</b> It's far too long; I nearly gave up halfway. <b>Pablo:</b> The descriptions of the island made me want to travel there.",
-     v:[["Who changed their opinion of a character?","Noah","Maya§Maya gaat over het verhaal en het einde.","Olivia§Olivia gaat over de lengte."],
-        ["Who was disappointed by how the book finishes?","Maya","Olivia§Olivia klaagt over de lengte, niet over het einde.","Noah§Noah begreep het hoofdpersonage aan het eind juist beter."],
-        ["Who almost stopped reading?","Olivia","Pablo§Pablo was juist enthousiast.","Maya§Maya vond het verhaal spannend."],
-        ["Who was inspired by the setting?","Pablo","Noah§Noah gaat over het hoofdpersonage.","Maya§Maya noemt de plek niet."]]}
+    {t:"Four adults talk about learning a new skill. <b>Amira:</b> I took up rock climbing at forty. What surprised me most wasn't the physical effort but how much it depends on reading the wall and planning several moves ahead. I still get nervous before a difficult route, but I've stopped seeing that as a reason to stay on the ground. <b>Ben:</b> My daughter persuaded me to learn the guitar with her. Practising together was fun at first, but she made progress so quickly that I started to feel embarrassed. These days I practise when nobody else is at home. <b>Chloe:</b> I signed up for an evening class in Italian because I'd always regretted giving up languages at school. The teacher insists that we only speak Italian in class, which felt impossible at first. Now I find myself thinking in Italian on the way home. <b>Daniel:</b> I'd assumed baking bread would be simple: flour, water, yeast. It took me eleven attempts to make a loaf that was actually edible. My family were very patient, although they did start buying bread again for a while.",
+     v:[["Who found that planning and thinking mattered more than expected?", "Amira", "Chloe§Chloe denkt nu in het Italiaans, maar ze zegt niet dat denken belangrijker was dan ze verwachtte.", "Ben§Ben vertelt over samen oefenen, niet over plannen of nadenken."],
+        ["Who now prefers to practise without an audience?", "Ben", "Daniel§Daniels familie at mee, maar hij zegt niet dat hij liever alleen oefent.", "Amira§Amira is soms zenuwachtig, maar ze zegt niets over oefenen zonder anderen erbij."],
+        ["Who is making up for an earlier decision?", "Chloe", "Ben§Ben begon omdat zijn dochter het vroeg, niet om iets van vroeger goed te maken.", "Daniel§Daniel dacht dat het makkelijk was. Een eerdere keuze noemt hij niet."],
+        ["Who underestimated how difficult something would be?", "Daniel", "Chloe§Chloe vond alleen Italiaans spreken eerst onmogelijk, maar ze zegt niet dat ze het makkelijk had verwacht.", "Amira§Amira was verrast door het plannen, niet doordat het zwaarder was dan gedacht."]]},
+    {t:"Four students describe a school exchange in Spain. <b>Eva:</b> The host family were lovely, but the food was a challenge. Dinner was served at nine in the evening, and by then I was usually starving. I ended up keeping a secret supply of biscuits in my suitcase. <b>Finn:</b> I'd been told the school day would be shorter than at home, so I was shocked when lessons went on until five. Still, the teachers were relaxed and nobody seemed to mind if you asked questions in broken Spanish. <b>Grace:</b> My exchange partner and I didn't get on at first. She was very quiet and I talk a lot. By the last week, though, we were staying up late telling each other secrets, and we still message every day. <b>Hugo:</b> What I'll remember is the trip to the mountains. We hiked for six hours, and I was convinced I wouldn't make it, but the view from the top was worth every step.",
+     v:[["Who found a solution to a practical problem?", "Eva", "Finn§Finn was verbaasd over de lange schooldag, maar hij loste niets op.", "Hugo§Hugo dacht dat hij het niet zou halen, maar hij noemt geen oplossing."],
+        ["Who was given information that turned out to be wrong?", "Finn", "Eva§Eva noemt een laat avondeten, maar niemand had haar iets anders verteld.", "Hugo§Hugo had zelf een verkeerde verwachting. Niemand had hem iets verteld."],
+        ["Who describes a relationship that improved over time?", "Grace", "Eva§Eva vond haar gastgezin meteen aardig.", "Finn§Finn noemt ontspannen leraren, maar geen band die beter werd."],
+        ["Who doubted their own ability?", "Hugo", "Finn§Finn sprak gebrekkig Spaans, maar hij zegt niet dat hij aan zichzelf twijfelde.", "Grace§Grace praat veel. Twijfel aan zichzelf noemt ze niet."]]},
+    {t:"Four people talk about their phones. <b>Isla:</b> I deleted social media from my phone last year. I expected to feel left out, but honestly I hardly miss it. I check it on my laptop once a week, and that's enough. <b>Jack:</b> I use my phone for work all day, so in the evenings I put it in a drawer. My partner thought it was a strange habit until she tried it herself. <b>Kaya:</b> I'd love to use my phone less, but every club and class I'm in organises everything through group chats. If I switched it off, I'd simply miss things. <b>Leo:</b> People complain that phones make us antisocial, but I've made some of my closest friends through an online chess app. We've even met up in real life twice.",
+     v:[["Who feels they have no real choice about using their phone?", "Kaya", "Jack§Jack gebruikt zijn telefoon voor werk, maar 's avonds kiest hij er zelf voor om hem weg te leggen.", "Isla§Isla koos er zelf voor om sociale media te verwijderen."],
+        ["Whose habit was later copied by someone close to them?", "Jack", "Leo§Leo maakte vrienden, maar niemand nam een gewoonte van hem over.", "Isla§Isla vertelt alleen over haar eigen gewoonte."],
+        ["Who was wrong about how they would feel?", "Isla", "Kaya§Kaya zegt wat ze zou willen, niet hoe ze dacht dat ze zich zou voelen.", "Leo§Leo spreekt de mening van anderen tegen, niet een verwachting van zichzelf."],
+        ["Who disagrees with a common opinion?", "Leo", "Jack§Jacks partner vond zijn gewoonte vreemd, maar Jack spreekt geen algemene mening tegen.", "Kaya§Kaya zou haar telefoon juist minder willen gebruiken."]]},
+    {t:"Four customers review the same restaurant. <b>Maya:</b> The menu is short, which I see as a good sign: everything we ordered was clearly cooked fresh. My only complaint is the noise; we had to raise our voices to hear each other. <b>Noah:</b> I went expecting to be disappointed, as the reviews online were mixed. In fact, the lamb was the best I've had in years, and the staff couldn't have been more helpful. <b>Olivia:</b> We waited forty minutes for our starters, and nobody apologised. The food itself was fine, but I won't be going back in a hurry. <b>Pablo:</b> It's not cheap, but the portions are generous and the desserts alone are worth the price. I'd recommend booking, as it was full by seven.",
+     v:[["Who was pleasantly surprised?", "Noah", "Pablo§Pablo raadt het restaurant aan, maar hij zegt niet dat hij iets anders verwachtte.", "Maya§Maya was tevreden, maar ze zegt niet dat ze iets anders verwachtte."],
+        ["Who thinks the restaurant offers good value?", "Pablo", "Maya§Maya prijst het verse eten, maar zegt niets over de prijs.", "Noah§Noah prijst het lamsvlees en het personeel, niet de prijs."],
+        ["Who criticises the service?", "Olivia", "Maya§Maya klaagt over het lawaai, niet over de bediening.", "Noah§Noah vond het personeel juist heel behulpzaam."],
+        ["Who sees a limited choice as positive?", "Maya", "Pablo§Pablo noemt grote porties, niet een korte kaart.", "Olivia§Olivia zegt niets over de kaart."]]}
   ];
   const mm=[]; SETS.forEach(s=>s.v.forEach(q=>{ mm.push(`@<span lang="en">${s.t}</span> <b lang="en">${q[0]}</b>|`+q.slice(1).join('|')) }));
   PG({id:'L11.matching',niv:11,dom:'L',sub:'letterlijk',naam:'Multiple matching: wie zegt wat?',opdracht:'Wie zegt dit? Zoek het stukje in de tekst.',
@@ -9937,7 +9968,7 @@ TEKSTE(12,{titel:'The quiet pleasure of rereading',bron:'Eigen tekst (column).',
       it.vraag=`Typ het goede antwoord.<br>${String(it.vraag).replace(/^Kies [^<]*<br>/,'')}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
     // ook bij andere typvragen met een open plek zonder hint tussen haakjes (bv. 'I promise I ___ tell anyone.'):
     // zonder keuzes passen er vaak meer woorden (won't, will, can't…). De keuzes staan erbij, typen blijft de oefening.
-    else if(ld&&!ld.dictee&&it.vorm==='open'&&it.v&&it.v.goed!=null&&Array.isArray(it.v.fout)&&it.v.fout.length&&/___/.test(String(it.vraag))&&!/___\s*\(/.test(String(it.vraag))&&!/Kies uit:/.test(String(it.vraag))){
+    else if(ld&&!ld.dictee&&!ld.openZonderKeus&&it.vorm==='open'&&it.v&&it.v.goed!=null&&Array.isArray(it.v.fout)&&it.v.fout.length&&/___/.test(String(it.vraag))&&!/___\s*\(/.test(String(it.vraag))&&!/Kies uit:/.test(String(it.vraag))){
       const keus=[...new Set([kaal(it.v.goed)].concat(it.v.fout.map(f=>kaal(f[0]))))].sort((a,b)=>a.localeCompare(b,'en'));
       it.vraag=`${String(it.vraag)}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
     if(ld&&ld.verbeter&&it.vorm==='open') it.vraag=`Deze zin bevat een fout. Typ de zin goed over.<span class="breedvak"></span><br><i>${E(esc(bijnaZin(it.v)))}</i>`;
@@ -12991,6 +13022,27 @@ function ouderTekst(o){
   const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null; if(niet) r.push('Doe liever niet: '+niet);
   return r.join('\n');
 }
+// Ouderkaart "Engels thuis" (grote ronde 22-12, "Wat kan erbij" punt 7): wat je thuis kunt doen, ook als je zelf weinig Engels spreekt.
+// Achtergrond: buitenschools Engels (series, games, muziek) gaat samen met een grotere woordenschat (Peters 2018; De Wilde, Brysbaert & Eyckmans 2020);
+// kijken met Engelse ondertiteling helpt woorden leren meer dan zonder ondertiteling (Montero Perez e.a. 2014).
+function engelsThuisKaart(){
+  const jong=(S&&S.niv||1)<=6;
+  const tips=jong?[
+    ['📺','Zet een tekenfilm of serie die uw kind al kent eens in het Engels.','Wat uw kind al kent, is in het Engels makkelijker te volgen. Nederlandse ondertiteling mag.'],
+    ['🎵','Luister samen Engelse liedjes en zing mee.','Zoek de songtekst erbij en kijk samen wat een paar woorden betekenen.'],
+    ['🔊','Laat uw kind u iets leren uit de app.','Gebruik de luisterknop: dan hoort u allebei hoe een woord klinkt. U hoeft het zelf niet te weten.'],
+    ['🎲','Speel een spelletje in het Engels.','Bijvoorbeeld "Simon says", "I spy with my little eye" of tellen tot tien bij verstoppertje.'],
+  ]:[
+    ['📺','Kijk series en films in het Engels, met Engelse ondertiteling.','Met Engelse ondertiteling hoort en leest uw kind de woorden tegelijk. Dat helpt bij nieuwe woorden. Begin met iets wat uw kind leuk vindt.'],
+    ['🎮','Games, YouTube en muziek in het Engels tellen ook.','Vraag eens welke Engelse woorden uw kind daar leert. Zo merkt uw kind dat het Engels echt gebruikt.'],
+    ['🔊','Laat uw kind u iets uitleggen uit de app.','Wie iets uitlegt, onthoudt het beter. Met de luisterknop hoort u hoe het klinkt.'],
+    ['📖','Lees of luister iets kleins in het Engels.','Een kort nieuwsbericht, een luisterboek of een strip. Makkelijk en veel werkt beter dan moeilijk en weinig.'],
+  ];
+  return `<div class="kaart engthuis" style="margin-top:14px"><h3 class="kaartkop">Engels thuis</h3>
+   <p>U hoeft zelf geen Engels te spreken om te helpen. Het gaat erom dat uw kind vaak Engels hoort en ziet.</p>
+   <ul class="engthuislijst">${tips.map(([e,t,u])=>`<li><span aria-hidden="true">${e}</span><div><b>${esc(t)}</b><br><span class="klein">${esc(u)}</span></div></li>`).join('')}</ul>
+   <p class="zacht klein">Tien minuten per dag is genoeg. Het moet vooral leuk blijven.</p></div>`;
+}
 SCHERMEN.ouders=function(){
   const o=ouderData(), naam=esc(S.naam.split(' ')[0]);
   const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null;
@@ -13004,6 +13056,7 @@ SCHERMEN.ouders=function(){
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
     <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
    ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc((tip[S.niv<=6?0:1]||tip[0]))}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen lezen en erover praten helpt het meest. Vraag vooral: "Hoe weet je dat?" Leert uw kind een regel anders dan u gewend bent? Laat het uitleggen; de school gebruikt vaste stappen.</p></div>`:''}
+   ${engelsThuisKaart()}
    <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
 };
@@ -13448,18 +13501,18 @@ function wtTelling(){
   return banden;
 }
 SCHERMEN.woorden=function(){
-  if(!S||!S.niv||S.niv<3) return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div><div class="kaart"><p>De woordtrainer begint vanaf groep 5. In groep 3 en 4 leer je woorden door te luisteren en na te zeggen, bij Woordenschat op je dashboard.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
+  if(!S||!S.niv||S.niv<3) return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div><div class="kaart"><p>De woordtrainer begint vanaf groep 5. In groep 3 en 4 leer je anders. Je luistert naar woorden en zegt ze na. Dat doe je bij Woordenschat op je dashboard.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
   const her=wtTeHerhalen().length, nieuw=wtNieuweWoorden().length, banden=wtTelling(), doel=wtBand(S.niv);
   const rij=b=>{ const x=banden[b]; if(!x) return ''; const p=Math.round(100*x.gekend/x.n); return `<div class="minirij"><span>${b}${b===doel?' · jouw doel':''}</span>${balk(p,'#c8651a')}<b>${x.gekend} / ${x.n}</b></div>` };
   return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div>
-   <p>Leer de Engelse woorden die je nodig hebt, met slim herhalen: een woord dat je goed weet, komt pas na een paar dagen terug. Een woord dat je fout had, komt vandaag nog een keer.</p>
+   <p>Leer de Engelse woorden die je nodig hebt. Ken je een woord goed? Dan komt het pas na een paar dagen terug. Een woord dat je fout had, komt vandaag nog een keer.</p>
    ${wtTellerKaart()}
    <div class="kaart wtstart" style="margin-top:14px"><div class="cijfers"><div><span class="getal">${her}</span><small>te herhalen</small></div><div><span class="getal">${Math.min(nieuw,WT_NIEUW)}</span><small>nieuwe woorden</small></div><div><span class="getal">${Object.values(banden).reduce((n,b)=>n+b.gekend,0)}</span><small>woorden gekend</small></div></div>
     <div class="voet" style="justify-content:flex-start">${her||nieuw?`<button class="knop groot" onclick="wtStart()">Start een ronde</button>`:`<p class="zacht">Alles gedaan voor vandaag. Morgen komen er weer woorden terug.</p>`}</div></div>
    <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Hoeveel woorden ken je?</h3>${['A1','A2','B1','B2','C1'].map(rij).join('')}
-    <p class="zacht klein">Een woord telt als gekend als je het drie keer na elkaar goed had, met dagen ertussen. A1 is het niveau van het eind van de basisschool, A2 van Cambridge A2 Key en het eind van de onderbouw, B1 van het examen vmbo-gt, B2 van havo en C1 van vwo.</p></div>
+    <p class="zacht klein">Een woord telt als gekend na drie keer goed op rij. Daar zitten dagen tussen. A1 is het eind van de basisschool. A2 is het eind van de onderbouw (Cambridge A2 Key). B1 is het examen vmbo-gt. B2 is havo en C1 is vwo.</p></div>
    ${wfKaart()}
-   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Zo leer je woorden het best</h3><ul class="klein"><li>Zeg het woord hardop na. Dan onthoud je het beter.</li><li>Bedenk bij elk woord een eigen zinnetje.</li><li>Elke dag een korte ronde werkt beter dan één keer per week heel lang.</li><li>Lijkt het op een Nederlands woord? Kijk goed: soms betekent het iets anders (een valse vriend).</li></ul></div></div>`;
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Zo leer je woorden het best</h3><ul class="klein"><li>Zeg het woord hardop na. Dan onthoud je het beter.</li><li>Bedenk bij elk woord een eigen zinnetje.</li><li>Elke dag kort werkt beter dan één keer per week lang.</li><li>Lijkt het op een Nederlands woord? Kijk goed: soms betekent het iets anders (een valse vriend).</li></ul></div></div>`;
 };
 let WT=null;
 function wtStart(){
@@ -13557,6 +13610,31 @@ const WT_BAND_NIV={A1:6,A2:9,B1:10,B2:11,C1:12};
 const wtDoel=niv=>niv<=6?600:niv<=9?1500:niv===10?2000:niv===11?3000:3500;
 const wtDoelNaam=niv=>niv<=6?'eind groep 8':niv<=9?'eind onderbouw':niv===10?'examen vmbo-gt':niv===11?'examen havo':'examen vwo';
 
+// ---------- frequentiebanden: hoeveel van de 1000, 2000 en 3000 meest gebruikte woorden ken je? ----------
+// Schatting: het deel van de trainerwoorden in die band dat je kent, keer 1000. Na de woordenschatmeter tellen woorden uit
+// een lagere ERK-band dan je meterband ook als gekend. De eerste 1000 woordfamilies dekken ongeveer 75-80% van de woorden
+// in geschreven tekst (Nation 2006, How large a vocabulary is needed for reading and listening?). Alleen een schatting; het eerlijke groeidoel is de band afmaken.
+let _wtFreq=null;
+function wtFreqBand(w){
+  if(!_wtFreq){ _wtFreq={}; if(typeof WT_FREQ_BANDEN!=='undefined') Object.keys(WT_FREQ_BANDEN).forEach(n=>WT_FREQ_BANDEN[n].split(' ').forEach(x=>{ if(x) _wtFreq[x]=+n })) }
+  return _wtFreq[String(w||'').toLowerCase()]||0;
+}
+function wtFreqTelling(){
+  const st=S&&S.wt||{}, mb=typeof wtMeterBand==='function'?wtMeterBand():-1, t={1:{n:0,k:0},2:{n:0,k:0},3:{n:0,k:0}};
+  wtAlle().forEach(e=>{ const b=wtFreqBand(e.w); if(!b) return; t[b].n++; const x=st[e.w.toLowerCase()];
+    if((x&&x[0]>=3)||(mb>0&&WT_BANDEN.indexOf(e.band)<mb)) t[b].k++ });
+  return [1,2,3].map(b=>({b,n:t[b].n,k:t[b].k,schat:t[b].n?Math.round(1000*t[b].k/t[b].n/10)*10:0}));
+}
+function wtFreqHtml(){
+  const r=wtFreqTelling().filter(x=>x.b<3||(S&&S.niv||1)>6); if(!r.some(x=>x.n)) return '';
+  // keuring 16: in het basisonderwijs (niveau 1-6) alleen de eerste 2000; de band 2000-3000 zou daar altijd ± 0 tonen
+  const naam=['','woord 1-1000','1000-2000','2000-3000'];
+  return `<div class="wtfreq" style="margin-top:10px"><span class="eyebrow">Hoeveel ken je van de meest gebruikte woorden? (per 1000)</span>
+   ${r.map(x=>`<div class="minirij"><span>${naam[x.b]}</span>${balk(Math.round(x.schat/10),'#2f7d6d')}<b>± ${x.schat}</b></div>`).join('')}
+   <p class="zacht klein">De eerste 1000 woorden zijn samen al driekwart van een gewone tekst. Elke band erbij helpt je verder. Het is een schatting. Die komt uit de woorden die je in de trainer oefent.</p>
+   <p class="zacht klein">Bron van de woordlijst: wordfreq van Robyn Speer (CC BY-SA 4.0).</p></div>`;
+}
+
 // ---------- teller ----------
 function wtWoordenschat(){
   const banden=wtTelling(), m=S&&S.wtMeter&&S.wtMeter.b||null;
@@ -13568,8 +13646,9 @@ function wtTellerKaart(){
   return `<div class="kaart wtteller"><h3 class="kaartkop">Jouw woordenschat</h3>
    <p class="wtgetal"><b>± ${n.toLocaleString('nl-NL')}</b> woorden</p>${balk(p,'#c8651a')}
    <p class="klein">Doel ${wtDoelNaam(S.niv)}: <b>${doel.toLocaleString('nl-NL')}</b> woorden${n>=doel?'. Gehaald, knap!':` (nog ${(doel-n).toLocaleString('nl-NL')} te gaan).`}</p>
-   ${S.niv>=10?`<p class="zacht klein">Dit doel is de basis: met deze woorden ken je de meeste woorden in een examentekst. Wie bijna elk woord wil kennen, heeft er nog duizenden meer nodig. Die leer je het snelst door veel Engels te lezen en te kijken, ook buiten school.</p>`:''}
-   <p class="zacht klein">${m?`Gemeten met de woordenschatmeter, plus de woorden die je daarna in de trainer leerde.`:`Nu tellen alleen de woorden die je in de trainer leerde. Doe de woordenschatmeter, dan tellen ook de woorden die je al kende.`}</p>
+   ${S.niv>=10?`<p class="zacht klein">Dit doel is de basis. Dan ken je de meeste woorden in een examentekst. Wie bijna elk woord wil kennen, heeft er nog duizenden meer nodig. Die leer je het snelst door veel Engels te lezen en kijken.</p>`:''}
+   ${wtFreqHtml()}
+   <p class="zacht klein">${m?`Gemeten met de woordenschatmeter. De woorden uit de trainer tellen ook mee.`:`Nu tellen alleen de woorden die je in de trainer leerde. Doe de woordenschatmeter, dan tellen ook de woorden die je al kende.`}</p>
    <div class="voet" style="justify-content:flex-start">${S.niv>=5?`<button class="knop ${m?'zacht':''}" onclick="wmStart()">${m?'Meter opnieuw doen':'Doe de woordenschatmeter (± 5 minuten)'}</button>`:''}</div></div>`;
 }
 // laagste band waar je nog woorden mist volgens de meter (index in WT_BANDEN); -1 = geen meting
@@ -13800,7 +13879,7 @@ function gspZeg(){
     if(st) st.textContent=`Ik hoorde: "${alts[0]||''}". Dat herkende ik niet goed. Probeer het nog een keer, of kies hieronder.`;
   };
   r.onerror=e=>{ if(st) st.textContent=e.error==='no-speech'?'Ik hoorde niets. Probeer het nog een keer, iets harder.':'Dat lukte niet. Kies je antwoord hieronder.';
-    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; bewaar(false) } };
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; S.micUitT=Date.now(); bewaar(false) } };
   r.onend=()=>{ const kn2=$('#gspZegKnop'); if(kn2){ kn2.disabled=false; kn2.textContent='🎤 Zeg het' } };
   try{ r.start() }catch(e){ if(st) st.textContent='Dat lukte niet. Kies je antwoord hieronder.' }
 }
@@ -13939,6 +14018,34 @@ function schrijfNakijken(o,tekst){
   if(kleineStart.length) fouten.push({uitleg:'Begin elke zin met een <b>hoofdletter</b>.',voorbeeld:kleineStart[0].slice(0,30)});
   return {n,punten,fouten};
 }
+// ----- vier beoordelingscriteria, zoals de schrijfschaal van de Cambridge-examens (Content, Communicative Achievement, Organisation, Language) -----
+// Dit is een zelfbeoordeling met een tip van de app, geen officieel cijfer. De leerling kiest per criterium: nog niet (0), deels (1) of goed (2).
+const SCHRIJF_VERBINDERS=/\b(and|but|because|so|then|after that|first|finally|also|however|although|while|when|if|or|for example|in addition|on the other hand|therefore|moreover|as a result|in my opinion|to sum up)\b/gi;
+const SCHRIJF_CRITERIA=[
+  {k:'inhoud',naam:'Inhoud',en:'Content',vraag:'Staan alle punten uit de opdracht erin? Weet de lezer alles wat nodig is?'},
+  {k:'toon',naam:'Toon en doel',en:'Communicative Achievement',vraag:'Past je tekst bij de lezer en bij het soort tekst? Aan een vriend schrijf je anders dan aan een school of krant.'},
+  {k:'opbouw',naam:'Opbouw',en:'Organisation',vraag:'Staat alles in een logische volgorde? Gebruik je alinea\'s en verbindingswoorden?'},
+  {k:'taal',naam:'Taal',en:'Language',vraag:'Gebruik je verschillende woorden en zinnen? Zijn er weinig fouten die het lezen lastig maken?'},
+];
+function schrijfCriteriumTip(k,o,tekst,na){
+  // keuring 16: elke tip zegt wat je kunt doen, niet alleen een telling
+  const t=String(tekst||'').trim();
+  if(k==='inhoud'){ const mis=na.punten.filter(p=>!p.ok); return mis.length?`Kijk of dit erin staat: ${mis[0].t.replace(/\.$/,'')}. Zo niet, schrijf er een zin over.`:'Alle punten lijken erin te staan. Leg bij elk punt ook iets uit.' }
+  if(k==='toon'){ const f=na.fouten.filter(x=>/formele tekst/.test(x.uitleg)).length; return o.formeel?(f?'Vervang spreektaal en afkortingen: Dear in plaats van Hi, do not in plaats van don\'t.':'Je toon is netjes. Kijk of je begin en slot ook formeel zijn.'):'Schrijf vriendelijk, alsof je het tegen de lezer zegt. Een vraag aan de lezer maakt het levendig.' }
+  if(k==='opbouw'){ const al=(/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split(/\n/)).filter(x=>x.trim()).length, vb=new Set((t.match(SCHRIJF_VERBINDERS)||[]).map(x=>x.toLowerCase())).size;
+    return al<2&&schrijfWoorden(t)>60?'Verdeel je tekst in alinea\'s: een begin, een midden en een slot.':vb<3?'Gebruik meer verbindingswoorden, zoals because, so of however.':'Kijk of elke alinea over één ding gaat.' }
+  if(k==='taal'){ const f=na.fouten.length, w=(t.toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size;
+    return f?'Verbeter eerst de fouten die hierboven bij Let op staan.':w.length>30&&v/w.length<.5?'Je gebruikt vaak dezelfde woorden. Zoek voor een paar woorden een ander woord.':'Maak één zin langer met because, when of although.' }
+  return '';
+}
+function schrijfCrit(k,w){ if(!SCHR) return; if(!SCHR.crit) SCHR.crit={}; SCHR.crit[k]=w }
+function schrijfCriteriaHtml(o,tekst,na){
+  const c=SCHR&&SCHR.crit||{}, lab=['nog niet','deels','goed'];
+  return `<div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Beoordeel je tekst op vier punten</h3>
+   <p class="klein">Examinatoren van de Cambridge-examens Engels kijken naar deze vier punten. Kies bij elk punt wat bij jouw tekst past. Dit is oefenen, geen officieel cijfer.</p>
+   ${SCHRIJF_CRITERIA.map(cr=>`<fieldset class="schrcrit"><legend><b>${cr.naam}</b> <small lang="en">(${cr.en})</small></legend><p class="klein">${esc(cr.vraag)}</p><p class="zacht klein">Tip van de app: ${esc(schrijfCriteriumTip(cr.k,o,tekst,na))}</p>
+    <div class="schrcritknoppen">${lab.map((l,w)=>`<label><input type="radio" name="crit-${cr.k}" value="${w}" onchange="schrijfCrit('${cr.k}',${w})" ${c[cr.k]===w?'checked':''}> ${l}</label>`).join('')}</div></fieldset>`).join('')}</div>`;
+}
 function schrijfVoorNiveau(niv){ return SCHRIJFOPDRACHTEN.filter(o=>o.niv<=niv+1) }
 
 // ----- overzicht -----
@@ -13979,8 +14086,10 @@ function schrijfVink(j){ if(SCHR) SCHR.vink[j]=!SCHR.vink[j] }
 function schrijfOpslaan(){
   if(!SCHR) return; const o=SCHR.o, na=SCHR.na, [a,b]=o.woorden;
   const delen=[na.punten.filter(p=>p.ok).length/na.punten.length, Object.values(SCHR.vink).filter(Boolean).length/o.check.length, na.n>=a&&na.n<=b?1:.5];
+  const cw=SCHRIJF_CRITERIA.map(cr=>SCHR.crit&&SCHR.crit[cr.k]).filter(w=>w===0||w===1||w===2);
+  if(cw.length===SCHRIJF_CRITERIA.length) delen.push(cw.reduce((x,y)=>x+y,0)/(2*cw.length));
   const score=Math.round(100*delen.reduce((x,y)=>x+y,0)/delen.length), st=schrijfStaat(), oud=st[o.id];
-  st[o.id]={u:Date.now(),b:Math.max(score,oud&&oud.b||0)}; bewaar();
+  st[o.id]={u:Date.now(),b:Math.max(score,oud&&oud.b||0)}; if(cw.length===SCHRIJF_CRITERIA.length) st[o.id].c=cw; bewaar();
   melding(`Opgeslagen: ${score}%. Je tekst blijft op dit apparaat staan.`); SCHR=null; go('schrijven');
 }
 function schrijfWis(){ if(!SCHR) return; try{ localStorage.removeItem(SCHRIJF_CONCEPT+SCHR.o.id) }catch(e){} SCHR.tekst=''; SCHR.fase='schrijf'; go('schrijfOpdracht') }
@@ -14013,9 +14122,146 @@ SCHERMEN.schrijfOpdracht=function(){
    <div class="schrnaast">
     <div class="kaart"><span class="eyebrow">Jouw tekst</span><div class="schrlees" lang="en">${esc(SCHR.tekst).replace(/\n/g,'<br>')}</div></div>
     <div class="kaart"><span class="eyebrow">Voorbeeldtekst</span><div class="schrlees" lang="en">${esc(o.model).replace(/\n/g,'<br>')}</div><p class="zacht klein">Een voorbeeld van een goede tekst. Jouw tekst mag anders zijn.</p></div></div>
+   ${schrijfCriteriaHtml(o,SCHR.tekst,na)}
    <div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Checklist: wat lukte?</h3>${o.check.map((c,j)=>`<label class="skvink"><input type="checkbox" onchange="schrijfVink(${j})" ${SCHR.vink[j]?'checked':''}> ${esc(c)}</label>`).join('')}
     <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="schrijfOpslaan()">Klaar</button><button class="knop zacht" onclick="schrijfVerder()">Tekst verbeteren</button><button class="knop zacht klein" onclick="schrijfKopieer()">Kopieer voor je docent</button></div></div></div>`;
 };
+
+// ===== Leesboekjes: veel en makkelijk lezen, met voorlezen en een woordenteller (grote ronde 22-12, "Wat kan erbij" punt 4) =====
+// Inhoud: src/inhoud/h5-leesboekjes.js (LEESBOEKJES). Per ERK-band korte verhalen. Je kiest zelf een boekje dat makkelijk voelt;
+// na het lezen zeg je hoe het ging (makkelijk, goed te doen, te moeilijk). Geen vragen en geen cijfer: het gaat om veel lezen.
+// Opslag alleen getallen: S.lb = {id:[keer gelezen, laatste oordeel 0-2]}, S.lbW = totaal aantal gelezen Engelse woorden,
+// S.lbBand = de band die openstaat (na een oordeel van de leerling).
+const LB_BANDEN=['A1','A2','B1','B2'];
+const lbBandVoor=niv=>niv<=6?'A1':niv<=9?'A2':niv===10?'B1':'B2';
+// de band die nu openstaat. S.lbNiv = het niveau toen de band werd gekozen. Is het niveau daarna gestegen, dan telt het niveau weer.
+const lbBandNu=()=>{ const niv=S&&S.niv||5; return LB_BANDEN.includes(S&&S.lbBand)&&(+S.lbNiv||0)>=niv?S.lbBand:lbBandVoor(niv) };
+const lbZetBand=i=>{ S.lbBand=LB_BANDEN[i]; S.lbNiv=S.niv||5 };
+const lbStaat=()=>{ if(!S.lb||typeof S.lb!=='object') S.lb={}; return S.lb };
+const lbWoorden=b=>b.alineas.join(' ').split(/\s+/).filter(w=>/[A-Za-z]/.test(w)).length;
+const lbOordeel=['makkelijk','goed te doen','te moeilijk'];
+let LB=null;
+
+SCHERMEN.leesboekjes=function(){
+  const st=lbStaat(), mijn=lbBandNu(), w=+S.lbW||0;
+  const kaart=b=>{ const r=st[b.id]; return `<button class="verder" onclick="lbOpen('${b.id}')"><b><span aria-hidden="true">${b.beeld}</span> <span lang="en">${esc(b.titel)}</span></b><small>${esc(b.nl)} · ${lbWoorden(b)} woorden${r?` · ${r[0]===1?'1 keer':r[0]+' keer'} gelezen`:''}</small><span>›</span></button>` };
+  const band=x=>{ const lijst=LEESBOEKJES.filter(b=>b.erk===x); if(!lijst.length) return '';
+    const open=x===mijn; return `<details class="ltdetails lbband"${open?' open':''}><summary><b>${x}</b>${open?' · hier begin je':''}</summary>${lijst.map(kaart).join('')}</details>` };
+  return `<div class="wrap smal"><div class="top"><h1>Leesboekjes</h1></div>
+   <p>Korte Engelse verhalen om lekker veel te lezen. Kies een boekje dat makkelijk voelt. Je mag het laten voorlezen terwijl je meeleest.</p>
+   <div class="kaart lbteller"><span class="eyebrow">Jouw woordenteller</span><p class="wtgetal"><b>${w.toLocaleString('nl-NL')}</b> Engelse woorden gelezen</p>
+    <p class="zacht klein">Wie veel makkelijke tekst leest, leert vanzelf nieuwe woorden. Ken je in een stukje meer dan een paar woorden niet? Kies dan een makkelijker boekje.</p></div>
+   <div class="kaart" style="margin-top:14px">${LB_BANDEN.map(band).join('')}</div></div>`;
+};
+function lbOpen(id){ const b=LEESBOEKJES.find(x=>x.id===id); if(!b) return; LB={b,klaar:false}; go('leesboekje') }
+function lbLees(){
+  const el=document.getElementById('lbTekst'); if(!el) return;
+  if(typeof bezigMetVoorlezen==='function'&&bezigMetVoorlezen()){ stopVoorlezen(); return }
+  stopVoorlezen(); try{ ontgrendelAudio() }catch(e){}
+  speelStukken(LB.b.alineas.map(t=>({taal:'en',t})),undefined,true);
+}
+function lbKlaar(o){
+  if(!LB) return; const st=lbStaat(), b=LB.b, r=st[b.id]||[0,1];
+  st[b.id]=[r[0]+1,o]; S.lbW=(+S.lbW||0)+lbWoorden(b);
+  // keuring 16: het oordeel bepaalt welke band de volgende keer openstaat (S.lbBand). Makkelijk is goed; pas als alle
+  // boekjes in de band gelezen zijn, staat de band erboven open. Te moeilijk: de band eronder, als die er is.
+  const i=LB_BANDEN.indexOf(b.erk), alles=LEESBOEKJES.filter(x=>x.erk===b.erk).every(x=>st[x.id]);
+  let tip='';
+  // makkelijk: nooit omlaag. te moeilijk: nooit omhoog.
+  const nu=LB_BANDEN.indexOf(lbBandNu());
+  if(o===0){ const doel=alles&&i<LB_BANDEN.length-1?i+1:i, nieuw=Math.max(nu,doel); lbZetBand(nieuw);
+    if(nieuw>nu&&alles&&nieuw===i+1) tip=`Je hebt alle boekjes van ${b.erk} gelezen. Probeer nu ${LB_BANDEN[nieuw]}.`;
+    else if(nieuw>nu) tip=`Dit boekje ging goed. Lees nu meer boekjes van ${LB_BANDEN[nieuw]}.`;
+    else tip='Fijn, zo hoort het. Lees veel boekjes zoals dit.' }
+  else if(o===1) tip='Precies goed. Zo leer je de meeste woorden.';
+  else { const nieuw=Math.min(nu,Math.max(0,i-1)); lbZetBand(nieuw);
+    tip=i>0?`Kies de volgende keer een boekje van ${LB_BANDEN[nieuw]}. Makkelijk lezen werkt het best.`:'Laat het boekje voorlezen en lees mee. Dat helpt.' }
+  bewaar(); try{ stopVoorlezen() }catch(e){}
+  melding(`${lbWoorden(b)} woorden erbij. ${tip}`); LB=null; go('leesboekjes');
+}
+SCHERMEN.leesboekje=function(){
+  if(!LB) return SCHERMEN.leesboekjes();
+  const b=LB.b;
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="LB=null;stopVoorlezen();go('leesboekjes')">← Leesboekjes</button><h1><span aria-hidden="true">${b.beeld}</span> <span lang="en">${esc(b.titel)}</span></h1></div>
+   <div class="kaart"><span class="eyebrow" style="color:var(--knop)">${esc(b.erk)} · ${lbWoorden(b)} woorden</span>
+    <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="lbLees()">🔊 Lees voor</button></div>
+    <div class="lbtekst" id="lbTekst" lang="en">${b.alineas.map(a=>`<p>${esc(a)}</p>`).join('')}</div>
+    <details class="ltdetails"><summary>Moeilijke woorden</summary><ul class="klein lbwoordjes">${b.woordjes.map(([w,nl])=>`<li><b lang="en">${esc(w)}</b> = ${esc(nl)}</li>`).join('')}</ul></details></div>
+   <div class="kaart" style="margin-top:12px"><fieldset class="schrcrit"><legend><b>Uit! Hoe was het?</b></legend>
+    <div class="voet" style="justify-content:flex-start;flex-wrap:wrap">${lbOordeel.map((t,i)=>`<button class="knop ${i===1?'':'zacht'}" onclick="lbKlaar(${i})">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></fieldset></div></div>`;
+};
+// knop op het dashboard, na Schrijven (vanaf groep 7, zelfde grens als Schrijven)
+(function(){
+  const _home=SCHERMEN.home;
+  SCHERMEN.home=function(...a){ const h=_home.apply(this,a); if(!S||!S.niv||S.niv<5||typeof LEESBOEKJES==='undefined') return h;
+    const knop=`<button class="verder" onclick="go('leesboekjes')"><b>Leesboekjes</b><small>Korte Engelse verhalen om veel te lezen, met voorlezen${S.lbW?` · ${(+S.lbW).toLocaleString('nl-NL')} woorden gelezen`:''}</small><span>›</span></button>`;
+    const i=h.indexOf(`<button class="verder" onclick="go('schrijven')">`); return i<0?h:h.slice(0,i)+knop+h.slice(i) };
+})();
+
+// ===== Klassikaal oefenen op het digibord, voor groep 3 t/m 6 (grote ronde 22-12, "Wat kan erbij" punt 5) =====
+// De klas luistert en antwoordt samen; de leerkracht bedient het bord. Veel leerkrachten in de onderbouw zijn onzeker over hun
+// eigen uitspraak: daarom spreekt de app elk woord uit met de Britse stem (Aoede), zo vaak als nodig en ook langzaam.
+// Twee vormen: "Woorden leren" (plaatje, woord, horen en in koor nazeggen) en "Wat hoor je?" (de app zegt een woord, de klas
+// wijst het plaatje aan). Er wordt niets bewaard en er is geen inlog nodig: engelsopniveau.nl/#klassikaal of via Docent.
+const KL_NIV_MAX=4;
+let KL=null;
+// Wat hoor je? werkt alleen als het plaatje het woord echt laat zien. Niet bij woorden met een plaatje dat ook bij een ander
+// woord in het thema hoort (alle dagen 📅), bij plaatjes die alleen iets oproepen (eleven ⚽, twelve 🥚) en bij de maanden.
+const KL_RAAD_NIET=['weather','eleven','twelve','cheap','team','game','park','win','nurse','vet','shop assistant','go shopping','money','marbles','playground','cold'];
+const KL_RAAD_THEMA_NIET=['De maanden van het jaar'];
+// keuring 16: woorden waarvan de plaatjes op het bord op elkaar lijken. Die komen nooit samen in één ronde van Wat hoor je?
+const KL_SAMEN=[['mother','aunt'],['father','uncle'],['grandma','grandparents'],['grandpa','grandparents'],['sister','twins'],['family','grandparents','twins'],
+  ['bed','bedroom'],['hand','finger'],['foot','leg'],['eye','face','head','mouth','nose','hair'],['rain','cloud','wind'],['bird','chicken','duck'],['bread','sandwich'],['train','tram','underground','station'],['boat','ferry'],['car','taxi'],['bike','motorbike','scooter'],
+  ['baker','cook'],['cold','snow'],['sun','cold'],['yellow','gold','orange'],['shoes','boots'],['hat','cap'],['pen','pencil','crayon'],['book','notebook'],['draw','paint'],['doll','teddy bear'],['street','bus stop']];
+const klSamen=(a,b)=>KL_SAMEN.some(g=>g.includes(a)&&g.includes(b));
+// bij Woorden leren geen plaatje als het plaatje alleen iets oproept en het woord niet laat zien (eleven ⚽, twelve 🥚, jump 🦘)
+const KL_GEEN_PLAATJE=['eleven','twelve','jump','marbles','cheap','vet','nurse','win','team','playground','shop assistant'];
+function klRaadPool(t){ if(KL_RAAD_THEMA_NIET.includes(t.naam)) return []; const tel={}; t.lijst.forEach(e=>{ tel[e.pic]=(tel[e.pic]||0)+1 });
+  return t.lijst.filter(e=>tel[e.pic]===1&&!KL_RAAD_NIET.includes(e.w)&&!KL_GEEN_PLAATJE.includes(e.w)) }
+function klThemas(){ return (typeof WT_BESTAAND!=='undefined'?WT_BESTAAND:[]).filter(t=>t.niv<=KL_NIV_MAX).map(t=>({naam:t.naam,niv:t.niv,lijst:t.lijst.filter(e=>e&&e.w&&e.pic)})).filter(t=>t.lijst.length>=6).sort((a,b)=>a.niv-b.niv) }
+const klGroep=niv=>niv<=2?'groep 3-4':'groep 5-6';
+function klSpreek(w,langzaam){ try{ stopVoorlezen(); ontgrendelAudio() }catch(e){} speelStukken([{taal:'en',t:w}],langzaam?.7:.9,false) }
+function klMeng(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]] } return b }
+
+SCHERMEN.klassikaal=function(){
+  const th=klThemas(), groep=g=>th.filter(t=>klGroep(t.niv)===g);
+  const knop=t=>{ const i=th.indexOf(t); return `<div class="klthema"><b>${esc(t.naam)}</b><span class="zacht klein">${t.lijst.length} woorden</span>
+    <div class="voet" style="justify-content:flex-start;margin-top:6px"><button class="knop klein" onclick="klStart(${i},'leer')">Woorden leren</button>${klRaadPool(t).length>=6?`<button class="knop zacht klein" onclick="klStart(${i},'raad')">Wat hoor je?</button>`:''}</div></div>` };
+  return `<div class="wrap"><div class="top"><h1>Klassikaal oefenen</h1></div>
+   <div class="kaart"><p>Voor het digibord in groep 3 tot en met 6. De klas luistert en antwoordt samen. U hoeft de woorden niet zelf voor te zeggen: de app spreekt ze uit met een Britse stem, zo vaak als u wilt.</p>
+    <ul class="klein"><li><b>Woorden leren</b>: laat het woord horen en zeg het in koor na.</li><li><b>Wat hoor je?</b>: de app zegt een woord. De klas wijst het goede plaatje aan, en u tikt het aan.</li></ul>
+    <p class="zacht klein">Er wordt niets bewaard en er zijn geen namen nodig.</p></div>
+   ${['groep 3-4','groep 5-6'].map(g=>`<div class="kaart" style="margin-top:14px"><h3 class="kaartkop">${g}</h3><div class="klthemas">${groep(g).map(knop).join('')}</div></div>`).join('')}
+   <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="KL=null;go(S&&S.naam?'home':'welkom')">← Terug</button></div></div>`;
+};
+function klStart(i,vorm){ const t=klThemas()[i]; if(!t) return; if(vorm==='raad'&&klRaadPool(t).length<6) vorm='leer'; KL={t,vorm,rij:klMeng(vorm==='raad'?klRaadPool(t):t.lijst),pos:0,goed:0,keus:null,opties:null}; klZet(); go('klassikaalBord'); if(vorm==='raad') klSpreek(KL.rij[0].w) }
+function klZet(){ if(!KL) return; KL.keus=null;
+  if(KL.vorm==='raad'){ const e=KL.rij[KL.pos], gebruikt=new Set([e.pic]), ander=[];
+    klMeng(klRaadPool(KL.t)).forEach(x=>{ if(ander.length<3&&x.w!==e.w&&!gebruikt.has(x.pic)&&!klSamen(x.w,e.w)&&!ander.some(y=>klSamen(x.w,y.w))){ gebruikt.add(x.pic); ander.push(x) } }); KL.opties=klMeng([e].concat(ander)) } }
+function klVolgende(){ if(!KL) return; KL.pos++; if(KL.pos>=KL.rij.length){ KL.klaar=true } else klZet(); go('klassikaalBord');
+  if(!KL.klaar&&KL.vorm==='raad') setTimeout(()=>klSpreek(KL.rij[KL.pos].w),400) }
+function klKies(j){ if(!KL||KL.keus!=null) return; KL.keus=j; if(KL.opties[j].w===KL.rij[KL.pos].w) KL.goed++; go('klassikaalBord') }
+SCHERMEN.klassikaalBord=function(){
+  if(!KL) return SCHERMEN.klassikaal();
+  const kop=`<div class="top"><button class="terug" onclick="KL=null;go('klassikaal')">← Thema's</button><h1>${esc(KL.t.naam)}</h1><span class="chip">${Math.min(KL.pos+1,KL.rij.length)} / ${KL.rij.length}</span></div>`;
+  if(KL.klaar) return `<div class="wrap">${kop}<div class="kaart klbord"><p class="klgroot">Klaar!</p>${KL.vorm==='raad'?`<p>De klas had er <b>${KL.goed}</b> van de ${KL.rij.length} goed.</p>`:'<p>Alle woorden geweest.</p>'}
+    <div class="voet" style="justify-content:center"><button class="knop" onclick="klStart(klThemas().findIndex(t=>t.naam===KL.t.naam),KL.vorm)">Nog een keer</button><button class="knop zacht" onclick="KL=null;go('klassikaal')">Ander thema</button></div></div></div>`;
+  const e=KL.rij[KL.pos], hoor=`<button class="knop" onclick="klSpreek(${esc(JSON.stringify(e.w))})">🔊 Laat horen</button><button class="knop zacht" onclick="klSpreek(${esc(JSON.stringify(e.w))},true)">🐢 Langzaam</button>`;
+  if(KL.vorm==='leer') return `<div class="wrap">${kop}<div class="kaart klbord">${KL_GEEN_PLAATJE.includes(e.w)?'':`<div class="klplaatje" aria-hidden="true">${e.pic}</div>`}<p class="klgroot" lang="en">${esc(e.w)}</p><p class="zacht">${esc(e.bet)}</p>
+    <div class="voet" style="justify-content:center;flex-wrap:wrap">${hoor}<button class="knop zacht" onclick="klVolgende()">Volgende ›</button></div>
+    <p class="zacht klein">Laat het woord horen. Zeg het daarna samen na, twee keer.</p></div></div>`;
+  const na=KL.keus!=null, goedJ=KL.opties.findIndex(x=>x.w===e.w);
+  return `<div class="wrap">${kop}<div class="kaart klbord"><p class="klvraag">Welk woord hoor je? Wijs het plaatje aan.</p><div class="voet" style="justify-content:center;flex-wrap:wrap">${hoor}</div>
+    <div class="klopties">${KL.opties.map((o,j)=>`<button type="button" class="klop${na?(j===goedJ?' goed':j===KL.keus?' fout':''):''}" onclick="klKies(${j})" aria-label="Plaatje ${j+1}${na?': '+esc(o.w):''}"><span aria-hidden="true">${o.pic}</span>${na?`<small lang="en">${esc(o.w)}</small>`:''}</button>`).join('')}</div>
+    ${na?`<p class="klgroot" lang="en">${esc(e.w)}</p><div class="voet" style="justify-content:center"><button class="knop" onclick="klVolgende()">Volgende ›</button></div>`:'<p class="zacht klein">Laat de klas wijzen of het nummer roepen. Tik dan het plaatje aan dat de klas kiest.</p>'}</div></div>`;
+};
+// toegang: engelsopniveau.nl/#klassikaal (zonder inlog) en een knop op het docentscherm
+(function(){
+  if(typeof start==='function'){ const _start=start; start=function(){ if(location.hash==='#klassikaal'){ laad(); try{ hulpstandToepassen() }catch(e){} return go('klassikaal') } return _start() } }
+  const _dl=SCHERMEN.docentLogin;
+  if(_dl) SCHERMEN.docentLogin=function(...a){ const h=_dl.apply(this,a); const k=`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Groep 3 tot en met 6</span><h3 style="margin:6px 0">Klassikaal oefenen op het digibord</h3><p class="klein">Woorden horen en samen nazeggen, zonder inloggen. De app spreekt alles uit.</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="go('klassikaal')">Open klassikaal oefenen</button></div></div>`;
+    const i=h.lastIndexOf('</div>'); return i<0?h+k:h.slice(0,i)+k+h.slice(i) };
+})();
 
 // ===== Examentraining leesvaardigheid, literatuur en leesdossier (stap 5 van "Engels volledig") =====
 // Examentraining: lange teksten met examen:true (src/inhoud/f7-examenteksten.js). Twee manieren:
@@ -14874,7 +15120,12 @@ function micKaartHtml(){
 // steun.spreken uit het ouderportaal (thread 13): de ouder zet hardop spreken per kind aan of uit. Ontbreekt het veld, dan blijft het uit.
 function spreekVanServer(st){ if(!S||!st||typeof st!=='object') return; const nu=st.spreken===true; if(S.spreekOuder===nu) return; S.spreekOuder=nu; try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){} }
 (function(){ if(typeof steunVanServer!=='function') return; const oud=steunVanServer; steunVanServer=function(st){ const r=oud.apply(this,arguments); try{ spreekVanServer(st) }catch(e){} return r } })();
-function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven met keuzes, en daarna oefen je hardop.'); if(scherm==='account') go('account') }
+// keuring 16 (laag punt): bij samenvoegen met de staat van een ander apparaat telt de nieuwste keuze voor spreken aan/uit,
+// ook als de rest van die staat nieuwer is (micUitT = moment van de laatste keuze). mergeStaat zelf (core.js) blijft gelijk.
+if(typeof mergeStaat==='function'){ const _mergeStaatMic=mergeStaat;
+  mergeStaat=function(p,q){ const m=_mergeStaatMic(p,q); const a=p&&p.micUitT||0, b=q&&q.micUitT||0;
+    if(a||b){ const w=a>=b?p:q; m.micUit=!!w.micUit; m.micUitT=Math.max(a,b) } return m } }
+function zetMic(aan){ S.micUit=!aan; S.micUitT=Date.now(); bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven met keuzes, en daarna oefen je hardop.'); if(scherm==='account') go('account') }
 
 // woorden vergelijken: hoeveel woorden van de doelzin zitten (in volgorde) in wat de herkenning hoorde?
 const ENGELS_GETAL={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','20':'twenty'};
@@ -14927,7 +15178,7 @@ function zegStart(){
   r.onresult=e=>{ const alts=[...e.results[0]].map(x=>x.transcript); Q.zegAlts=alts; Q.zegTekst=alts[0]||'';
     const g=$('#zegGehoord'); if(g) g.textContent='Ik hoorde: "'+Q.zegTekst+'"'; if(st) st.textContent='Klopt dit? Kies Zeker of Gok. Of druk nog een keer op de microfoon.' };
   r.onerror=e=>{ if(st) st.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'De microfoon mag niet gebruikt worden. Kies "Ik kan nu niet praten".':e.error==='no-speech'?'Ik hoorde niets. Probeer het nog een keer, iets harder.':'Dat lukte niet. Probeer het nog een keer.';
-    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; bewaar(false) } };
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; S.micUitT=Date.now(); bewaar(false) } };
   r.onend=()=>{ if(knop){ knop.disabled=false; knop.textContent=Q&&Q.zegTekst?'🎤 Nog een keer':'🎤 Druk en spreek' } };
   try{ r.start() }catch(e){ if(st) st.textContent='Dat lukte niet. Probeer het nog een keer.' }
 }

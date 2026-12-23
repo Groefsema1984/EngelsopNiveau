@@ -35,7 +35,12 @@ function micKaartHtml(){
 // steun.spreken uit het ouderportaal (thread 13): de ouder zet hardop spreken per kind aan of uit. Ontbreekt het veld, dan blijft het uit.
 function spreekVanServer(st){ if(!S||!st||typeof st!=='object') return; const nu=st.spreken===true; if(S.spreekOuder===nu) return; S.spreekOuder=nu; try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){} }
 (function(){ if(typeof steunVanServer!=='function') return; const oud=steunVanServer; steunVanServer=function(st){ const r=oud.apply(this,arguments); try{ spreekVanServer(st) }catch(e){} return r } })();
-function zetMic(aan){ S.micUit=!aan; bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven met keuzes, en daarna oefen je hardop.'); if(scherm==='account') go('account') }
+// keuring 16 (laag punt): bij samenvoegen met de staat van een ander apparaat telt de nieuwste keuze voor spreken aan/uit,
+// ook als de rest van die staat nieuwer is (micUitT = moment van de laatste keuze). mergeStaat zelf (core.js) blijft gelijk.
+if(typeof mergeStaat==='function'){ const _mergeStaatMic=mergeStaat;
+  mergeStaat=function(p,q){ const m=_mergeStaatMic(p,q); const a=p&&p.micUitT||0, b=q&&q.micUitT||0;
+    if(a||b){ const w=a>=b?p:q; m.micUit=!!w.micUit; m.micUitT=Math.max(a,b) } return m } }
+function zetMic(aan){ S.micUit=!aan; S.micUitT=Date.now(); bewaar(false); melding(aan?'Spreken met de microfoon staat aan.':'Spreken met de microfoon staat uit. Je krijgt dezelfde opgaven met keuzes, en daarna oefen je hardop.'); if(scherm==='account') go('account') }
 
 // woorden vergelijken: hoeveel woorden van de doelzin zitten (in volgorde) in wat de herkenning hoorde?
 const ENGELS_GETAL={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','20':'twenty'};
@@ -88,7 +93,7 @@ function zegStart(){
   r.onresult=e=>{ const alts=[...e.results[0]].map(x=>x.transcript); Q.zegAlts=alts; Q.zegTekst=alts[0]||'';
     const g=$('#zegGehoord'); if(g) g.textContent='Ik hoorde: "'+Q.zegTekst+'"'; if(st) st.textContent='Klopt dit? Kies Zeker of Gok. Of druk nog een keer op de microfoon.' };
   r.onerror=e=>{ if(st) st.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'De microfoon mag niet gebruikt worden. Kies "Ik kan nu niet praten".':e.error==='no-speech'?'Ik hoorde niets. Probeer het nog een keer, iets harder.':'Dat lukte niet. Probeer het nog een keer.';
-    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; bewaar(false) } };
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; S.micUitT=Date.now(); bewaar(false) } };
   r.onend=()=>{ if(knop){ knop.disabled=false; knop.textContent=Q&&Q.zegTekst?'🎤 Nog een keer':'🎤 Druk en spreek' } };
   try{ r.start() }catch(e){ if(st) st.textContent='Dat lukte niet. Probeer het nog een keer.' }
 }

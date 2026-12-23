@@ -15,7 +15,8 @@ woordenEN(3,'weer','Dagen en weer',[
   'cloud|wolk|A big grey ~.|☁️','weather|weer|What is the ~ like?|🌦️',
   'Tuesday|dinsdag|On ~ I have swimming.|📅',
   'Friday|vrijdag|On ~ we eat pizza.|📅',
-  'cold|koud|It is ~ in winter.|🥶']);
+  'cold|koud|It is ~ in winter.|🥶',
+  'rainbow|regenboog|After the rain, I can see a ~.|🌈']);
 woordenEN(3,'sport','Sport en spel',[
   'football|voetbal|I play ~ on Saturday.|⚽','swimming|zwemmen|~ is fun in summer.|🏊','ball|bal|Kick the ~!|⚽','bike|fiets|I go to school by ~.|🚲',
   'game|spel, spelletje|Let\'s play a ~.|🎲','team|team, ploeg|We are a good ~.|👥','dance|dansen|I like to ~.|💃','run|rennen|I can ~ fast.|🏃',
