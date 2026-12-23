@@ -341,6 +341,7 @@ NL_SIMPLE_REPLACE_CHILL_OUT | chill out | tired betekent: moe. chill out past da
 NL_SIMPLE_REPLACE_HAT | hat | Dat is your hat. Je hoorde your swimsuit.
 NL_SIMPLE_REPLACE_HAT | hat | Een hoed is in het Engels a hat.
 NL_SIMPLE_REPLACE_HAT | hat | Een muts is in het Engels a woolly hat.
+NL_SIMPLE_REPLACE_HAVE_FUN | Have fun | That's great! Have fun!
 NL_SIMPLE_REPLACE_IN_THE_END | In the end | In the end, eleven companies sponsored us.
 NL_SIMPLE_REPLACE_IS_WE | is we | Jij en je zus: dat is we, dus our.
 NL_SIMPLE_REPLACE_IS_ZON | is zon | Wat is zon in het Engels? ☀️

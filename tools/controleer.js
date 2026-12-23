@@ -20,7 +20,18 @@ const VARIANT_MIN=15, VARIANT_MIN_58=12;
 const LANG_GRENS=0.4, LANG_UIT=ld=>false;
 // keuring 16 (23-12): ook "net het langst" meten (uniek langst en meer dan 1,1 x de langste foute keuze), grens 40% per leerdoel.
 // Uitgezonderd: keuzes die uit namen, losse woorden of de eerste woorden van een zin bestaan. Die kun je niet natuurlijk langer maken.
-const LANG2_UIT=new Set(['W4.vrijetijd.vertalen','W4.vrijetijd.context','M3.cultuur','M8.cultuur','M9.cultuur','K8.gatdictee','L11.citeren']); let totMc=0, totLang=0, maxLang=0;   // lengte-cue totaal (kwaliteitsnorm 6)
+const LANG2_UIT=new Set(['W4.vrijetijd.vertalen','W4.vrijetijd.context','M3.cultuur','K8.gatdictee','L11.citeren']);
+// rang = 1 + aantal keuzes dat strikt langer is dan het goede antwoord. Geen enkele rang mag vaker dan 40% voorkomen,
+// anders leert een kind "kies de langste" of "kies de op één na langste" (keuring 16, PR 103).
+// leerdoelen die al boven de grens zaten toen de meting erbij kwam (23-12-2026): mogen niet slechter worden, en gaan in rondes omlaag.
+const RANG_BEKEND=JSON.parse(fs.readFileSync(path.join(__dirname,'lengterang-bekend.json'),'utf8')); let rangBekend=0; const rangOpgelost=[];
+const lengteRang=(L,g)=>1+L.filter((y,j)=>j!==g&&y>L[g]).length;
+const rangTeVaak=(rang,n)=>{ if(n<6) return null; let b=null; rang.forEach((k,i)=>{ if(i&&k/n>LANG_GRENS&&(!b||k>b.k)) b={rang:i,k,pct:Math.round(100*k/n)} }); return b };
+// zelftest van de meting
+{ const t=(c,v)=>{ if(!c) throw new Error('zelftest lengterang: '+v) };
+  t(lengteRang([30,10,20,25],0)===1,'langst = 1'); t(lengteRang([25,10,30,20],0)===2,'op één na = 2'); t(lengteRang([10,10,30,20],0)===3,'gelijk telt niet als langer');
+  t(rangTeVaak([0,5,5,0,0,0],10).pct===50,'50% is te vaak');
+  t(rangTeVaak([0,3,3,2,2,0],10)===null,'gespreid is goed'); t(rangTeVaak([0,2,5,2,1,0],10).rang===2,'rang 2 te vaak'); t(rangTeVaak([0,9,0,0,0,0],5)===null,'te weinig vragen'); } let totMc=0, totLang=0, maxLang=0;   // lengte-cue totaal (kwaliteitsnorm 6)
 const UITLEG_PER_KEUZE=ld=>/^L\d+\.(hoofdzaak|verbanden|kritisch|fictie)$|^G\d+\.foutwoord$|^M\d+\.cultuur$/.test(ld.id);
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
@@ -29,7 +40,7 @@ for(const ld of LDS){
   if(typeof ld.uitleg!=='string'||!ld.uitleg) meld(ld,'geen uitleg (tekst)');
   (ld.verwar||[]).forEach(id=>{ if(!LD[id]) meld(ld,'verwar naar onbekend leerdoel '+id) });
   const vs=[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
-  let gezien=new Set(), verschil=new Set(), lmc=0, llang=0, llang2=0;
+  let gezien=new Set(), verschil=new Set(), lmc=0, llang=0, llang2=0, rang=[0,0,0,0,0,0];
   for(let s=1;s<=N;s++){
     for(const gevraagd of vs){
       let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:gevraagd,trede:gevraagd==='faded1'?1:gevraagd==='faded2'?2:3}) }catch(e){ meld(ld,gevraagd+' seed '+s+': '+e.message); break }
@@ -48,7 +59,8 @@ for(const ld of LDS){
         if(UITLEG_PER_KEUZE(ld)&&it.opties.some(o=>!o.goed&&!String(o.fb||'').trim())){ meld(ld,'foute keuze zonder uitleg: '+tekst(it.vraag).slice(0,100)+' → '+it.opties.filter(o=>!o.goed&&!o.fb).map(o=>tekst(o.t)).join(' | ')); break }
         { const L=it.opties.map(o=>tekst(o.t).trim().length), g=it.opties.findIndex(o=>o.goed), m=Math.max(...L);
           if(m>=12){ lmc++; if(L[g]===m&&L.filter(y=>y===m).length===1&&m>=1.25*Math.max(...L.filter((y,j)=>j!==g))) llang++;
-            if(L[g]===m&&L.filter(y=>y===m).length===1&&m>1.1*Math.max(...L.filter((y,j)=>j!==g))) llang2++ } }
+            if(L[g]===m&&L.filter(y=>y===m).length===1&&m>1.1*Math.max(...L.filter((y,j)=>j!==g))) llang2++;
+            rang[Math.min(5,lengteRang(L,g))]++ } }
         gezien.add(tekst(it.vraag)+'|'+t.sort().join('|'));
         verschil.add([tekst(it.vraag),tekst(it.tekst||''),tekst((it.opties.find(o=>o.goed)||{}).t||'')].join('|')) }
       if(vorm==='faded1'||vorm==='faded2'){ if(it.stappen.some(x=>/undefined|NaN/.test(tekst(x[0])))){ meld(ld,'staptekst'); break }
@@ -66,6 +78,9 @@ for(const ld of LDS){
     }
   }
   totMc+=lmc; totLang+=llang; if(lmc>=6) maxLang=Math.max(maxLang,llang/lmc);
+  { const r=rangTeVaak(rang,lmc), b=RANG_BEKEND[ld.id];
+    if(r&&!LANG2_UIT.has(ld.id)){ if(b!==undefined&&r.pct<=b){ rangBekend++ } else meld(ld,'goede antwoord te vaak op lengterang '+r.rang+' (1 = langst): '+r.pct+'% (grens '+100*LANG_GRENS+'%'+(b!==undefined?', bekend '+b+'%':'')+')') }
+    else if(b!==undefined) rangOpgelost.push(ld.id) }
   if(lmc>=6&&llang2/lmc>LANG_GRENS&&!LANG2_UIT.has(ld.id)) meld(ld,'goede antwoord te vaak net het langst (meer dan 1,1 x): '+Math.round(100*llang2/lmc)+'% (grens '+100*LANG_GRENS+'%)');
   if(lmc>=6&&llang/lmc>LANG_GRENS){ if(LANG_UIT(ld)){ console.log('⚠',ld.id,'goede antwoord vaak het langst ('+Math.round(100*llang/lmc)+'%, woordenlijst)'); waarsch++ } else meld(ld,'goede antwoord te vaak duidelijk het langst: '+Math.round(100*llang/lmc)+'% (grens '+100*LANG_GRENS+'%)') }
   // afspraak verbeterronde 5 (11-12): op havo/vwo (niveau 9-12) heeft elk leerdoel minstens 15 verschillende vragen,
@@ -81,6 +96,7 @@ for(const ld of LDS){
 const tel={}; LDS.forEach(l=>{ const k=l.niv+'.'+l.dom; tel[k]=(tel[k]||0)+1 });
 for(let n=1;n<=NIVEAUS.length;n++) for(const d of DOMEINEN.filter(x=>n>=(x.vanaf||1)).map(x=>x.id)){ const k=tel[n+'.'+d]||0; if(k<1){ console.log('✗ Niveau '+n+' '+d+': geen leerdoelen'); fouten++ } else if(k<3){ console.log('⚠ Niveau '+n+' '+d+': '+k+' leerdoelen'); waarsch++ } }
 const perNiv=NIVEAUS.map(x=>LDS.filter(l=>l.niv===x.n).length).join(' · ');
+console.log('lengterang: '+rangBekend+' bekende leerdoelen nog boven 40% per rang (tools/lengterang-bekend.json)'+(rangOpgelost.length?'; nu opgelost, haal uit de lijst: '+rangOpgelost.join(', '):''));
 console.log('lengte-cue (norm 6): goede antwoord duidelijk het langst in '+(totMc?Math.round(100*totLang/totMc):0)+'% van '+totMc+' meerkeuzevragen; hoogste per leerdoel '+Math.round(100*maxLang)+'% (grens '+100*LANG_GRENS+'%)');
 console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten gecontroleerd: '+fouten+' fouten, '+waarsch+' waarschuwingen');
 process.exit(fouten?1:0);
