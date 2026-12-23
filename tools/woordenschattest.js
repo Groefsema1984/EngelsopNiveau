@@ -85,6 +85,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // niveau 7: geen families
   r=await p.evaluate(()=>{ const o=S.niv; S.niv=7; go('woorden'); const f=!!document.querySelector('button[onclick="wfStart()"]'); S.niv=o; return f });
   ok(!r,'woordfamilies pas vanaf niveau 9');
+  r=await p.evaluate(()=>{ S.niv=9; S.wt={}; S.wtMeter=null; const leeg=wtFreqTelling(); wtAlle().filter(e=>wtFreqBand(e.w)===1).slice(0,100).forEach(e=>S.wt[e.w.toLowerCase()]=[3,9e9]); const na=wtFreqTelling(); go('woorden'); return {n:leeg.map(x=>x.n),leeg:leeg.map(x=>x.schat),na:na[0].schat,rij:document.querySelectorAll('.wtfreq .minirij').length} });
+  ok(r.n.every(n=>n>=400)&&r.leeg.every(x=>x===0)&&r.na>0&&r.rij===3,`frequentiebanden 1000/2000/3000: ${r.n.join('/')} trainerwoorden, schatting groeit (0 → ${r.na}), drie rijen op het scherm`);
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout`:'\nWoordenschat: alles goed'); process.exit(fouten?1:0);

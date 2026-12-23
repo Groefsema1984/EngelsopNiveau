@@ -37,6 +37,30 @@ function schrijfNakijken(o,tekst){
   if(kleineStart.length) fouten.push({uitleg:'Begin elke zin met een <b>hoofdletter</b>.',voorbeeld:kleineStart[0].slice(0,30)});
   return {n,punten,fouten};
 }
+// ----- vier beoordelingscriteria, zoals de schrijfschaal van de Cambridge-examens (Content, Communicative Achievement, Organisation, Language) -----
+// Dit is een zelfbeoordeling met een tip van de app, geen officieel cijfer. De leerling kiest per criterium: nog niet (0), deels (1) of goed (2).
+const SCHRIJF_VERBINDERS=/\b(and|but|because|so|then|after that|first|finally|also|however|although|while|when|if|or|for example|in addition|on the other hand|therefore|moreover|as a result|in my opinion|to sum up)\b/gi;
+const SCHRIJF_CRITERIA=[
+  {k:'inhoud',naam:'Inhoud',en:'Content',vraag:'Staan alle punten uit de opdracht erin? Weet de lezer alles wat nodig is?'},
+  {k:'toon',naam:'Toon en doel',en:'Communicative Achievement',vraag:'Past je tekst bij de lezer en bij het soort tekst? Aan een vriend schrijf je anders dan aan een school of krant.'},
+  {k:'opbouw',naam:'Opbouw',en:'Organisation',vraag:'Staat alles in een logische volgorde? Gebruik je alinea\'s en verbindingswoorden?'},
+  {k:'taal',naam:'Taal',en:'Language',vraag:'Gebruik je verschillende woorden en zinnen? Zijn er weinig fouten die het lezen lastig maken?'},
+];
+function schrijfCriteriumTip(k,o,tekst,na){
+  if(k==='inhoud'){ const g=na.punten.filter(p=>p.ok).length; return `De app vond ${g} van de ${na.punten.length} punten.` }
+  if(k==='toon'){ const f=na.fouten.filter(x=>/formele tekst/.test(x.uitleg)).length; return o.formeel?(f?'Dit is een formele tekst. De app zag nog spreektaal of afkortingen.':'Dit is een formele tekst. De app zag geen spreektaal.'):'Dit is een tekst voor iemand die je kent. Vriendelijk en gewoon schrijven mag.' }
+  if(k==='opbouw'){ const t=String(tekst).trim(), al=(/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split(/\n/)).filter(x=>x.trim()).length, vb=new Set((String(tekst).match(SCHRIJF_VERBINDERS)||[]).map(x=>x.toLowerCase())).size; return `${al===1?'1 alinea':al+' alinea\'s'}, ${vb===1?'1 soort verbindingswoord':vb+' soorten verbindingswoorden'}.` }
+  if(k==='taal'){ const f=na.fouten.length, w=(String(tekst).toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size; return `${f===0?'Geen bekende fouten gevonden':f===1?'1 bekende fout gevonden':f+' bekende fouten gevonden'}, ${v} verschillende woorden.` }
+  return '';
+}
+function schrijfCrit(k,w){ if(!SCHR) return; if(!SCHR.crit) SCHR.crit={}; SCHR.crit[k]=w }
+function schrijfCriteriaHtml(o,tekst,na){
+  const c=SCHR&&SCHR.crit||{}, lab=['nog niet','deels','goed'];
+  return `<div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Beoordeel je tekst op vier punten</h3>
+   <p class="klein">Examinatoren van de Cambridge-examens Engels kijken naar deze vier punten. Kies bij elk punt wat bij jouw tekst past. Dit is oefenen, geen officieel cijfer.</p>
+   ${SCHRIJF_CRITERIA.map(cr=>`<fieldset class="schrcrit"><legend><b>${cr.naam}</b> <small lang="en">(${cr.en})</small></legend><p class="klein">${esc(cr.vraag)}</p><p class="zacht klein">Tip van de app: ${esc(schrijfCriteriumTip(cr.k,o,tekst,na))}</p>
+    <div class="schrcritknoppen">${lab.map((l,w)=>`<label><input type="radio" name="crit-${cr.k}" value="${w}" onchange="schrijfCrit('${cr.k}',${w})" ${c[cr.k]===w?'checked':''}> ${l}</label>`).join('')}</div></fieldset>`).join('')}</div>`;
+}
 function schrijfVoorNiveau(niv){ return SCHRIJFOPDRACHTEN.filter(o=>o.niv<=niv+1) }
 
 // ----- overzicht -----
@@ -77,8 +101,10 @@ function schrijfVink(j){ if(SCHR) SCHR.vink[j]=!SCHR.vink[j] }
 function schrijfOpslaan(){
   if(!SCHR) return; const o=SCHR.o, na=SCHR.na, [a,b]=o.woorden;
   const delen=[na.punten.filter(p=>p.ok).length/na.punten.length, Object.values(SCHR.vink).filter(Boolean).length/o.check.length, na.n>=a&&na.n<=b?1:.5];
+  const cw=SCHRIJF_CRITERIA.map(cr=>SCHR.crit&&SCHR.crit[cr.k]).filter(w=>w===0||w===1||w===2);
+  if(cw.length===SCHRIJF_CRITERIA.length) delen.push(cw.reduce((x,y)=>x+y,0)/(2*cw.length));
   const score=Math.round(100*delen.reduce((x,y)=>x+y,0)/delen.length), st=schrijfStaat(), oud=st[o.id];
-  st[o.id]={u:Date.now(),b:Math.max(score,oud&&oud.b||0)}; bewaar();
+  st[o.id]={u:Date.now(),b:Math.max(score,oud&&oud.b||0)}; if(cw.length===SCHRIJF_CRITERIA.length) st[o.id].c=cw; bewaar();
   melding(`Opgeslagen: ${score}%. Je tekst blijft op dit apparaat staan.`); SCHR=null; go('schrijven');
 }
 function schrijfWis(){ if(!SCHR) return; try{ localStorage.removeItem(SCHRIJF_CONCEPT+SCHR.o.id) }catch(e){} SCHR.tekst=''; SCHR.fase='schrijf'; go('schrijfOpdracht') }
@@ -111,6 +137,7 @@ SCHERMEN.schrijfOpdracht=function(){
    <div class="schrnaast">
     <div class="kaart"><span class="eyebrow">Jouw tekst</span><div class="schrlees" lang="en">${esc(SCHR.tekst).replace(/\n/g,'<br>')}</div></div>
     <div class="kaart"><span class="eyebrow">Voorbeeldtekst</span><div class="schrlees" lang="en">${esc(o.model).replace(/\n/g,'<br>')}</div><p class="zacht klein">Een voorbeeld van een goede tekst. Jouw tekst mag anders zijn.</p></div></div>
+   ${schrijfCriteriaHtml(o,SCHR.tekst,na)}
    <div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Checklist: wat lukte?</h3>${o.check.map((c,j)=>`<label class="skvink"><input type="checkbox" onchange="schrijfVink(${j})" ${SCHR.vink[j]?'checked':''}> ${esc(c)}</label>`).join('')}
     <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="schrijfOpslaan()">Klaar</button><button class="knop zacht" onclick="schrijfVerder()">Tekst verbeteren</button><button class="knop zacht klein" onclick="schrijfKopieer()">Kopieer voor je docent</button></div></div></div>`;
 };

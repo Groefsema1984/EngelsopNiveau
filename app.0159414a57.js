@@ -241,7 +241,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '05f80375fd';
+const BOUW = '0159414a57';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -8400,6 +8400,16 @@ WT_THEMAS.push(
  "pet|huisdier|Do you have a ~?","temple|tempel|We visited an old ~ in Thailand.","mate|maat, vriend|He went to the pub with his ~s."]}
 );
 
+// ===== Frequentiebanden voor de woordenschatmeter (grote ronde 22-12, "Wat kan erbij" punt 6) =====
+// Per woord uit de woordtrainer: hoort het bij de 1000, 2000 of 3000 meest gebruikte woordfamilies van het Engels?
+// Gemaakt met tools/freqbanden.py: woordvormen uit wordfreq (Speer, CC BY-SA 4.0) teruggebracht tot hun stam (lemminflect),
+// geteld als woordfamilie in volgorde van gebruik. Woorden die niet in de eerste 3000 vallen, staan hier niet in.
+const WT_FREQ_BANDEN={
+  1:'ability able above absolutely access account active actually add addition after again aged ago agree ahead allow allowed almost alone already also although always amazing american and announce annual another answer anything approach april area around article ask attack attention august author available baby back bad ball bear beat beautiful because bed before begin behind believe between big bill bite black blood blue board book both boy break bring british broken brother brown build building but buy call campaign capital car card career cause century certain certainly chance change character charge check child children china chinese choice claim clean clear close coach cold collection come common community company completely computer condition consider construction contact content continue contract cost council country course court cover create cross culture cup current cut dance dark data date december decide decision deep definitely degree degrees describe despite develop difference different difficult direction district do dog door double down drop during each early earth easy eat effect eight either election energy enjoy enough entire episode especially europe european even event everyone everything evidence example except expect experience experienced extra eye face fact fair fall family fan far fast father feature february feel feeling female field final finally financial find finish first fit five floor focus follow foot football foreign forget four france free french friday full funny future game generally german get girl give global go goal gold good government green growth guess hair half hand happen happy hard hate head hear heart heavy help here history hit hold hope hospital hot house how however huge hurt husband ice idea if image immediately important in include included income increase independent individual information inside instead interested interesting international into involve island issue january job join judge july june just justice keep key kind know knowledge late later law learn leave left legal less like likely limit link listen live local long look lose lost love low lower main majority make man manager march mark market marry match material may maybe mean meet message mind miss modern moment money more most mother move movement national natural nature near nearly need never new news nice nobody none normal notes nothing november now october offer office often old on once one online only open opinion opportunity or order other outside own paid pain parents park part particular particularly party pass past pay peace people perfect perhaps person personal physical piece place plan play player pleased policy political poor popular population positive possible post potential power practice present pressure pretty previous price private probably problem process product production professional project provide public put quality question quick quite race range rather reach read ready real really reason receive recent recently record red region regular release remember report require research respect response rest result return review right rights risk river round rule run safe safety sale save say scene science sea search second secretary section see seem sell send sense september series serious seriously seven several share short shorts show significant similar simple simply single sister situation six size sleep small so society someone something sometimes soon sound source space speak special specific spend staff stage stand standard statement station stay still straight street strong subject success successful summer sun support sure take talk tax team technology tell ten term test text thank there thing think third three through throughout today together tomorrow track train trained training treatment true trust truth try two under understand unit unless until up use usually various version very view visit voice vote wait walk wall want watch water way website weight welcome what when where whether which while white who whole whose why wide wife willing win wish within woman work worth write wrong yet young',
+  2:'academic accident accurate achieve activity actor admit adult advance advanced advantage advice affect afford afraid agency agent agreement aid airport alternative analysis ancient angry anyway anywhere apart app apparently appeal appealing appear apple application apply appreciate appropriate approve approximately argument arm arrest arrive artist asset assistance assume attempt attitude audience authority avoid award aware background bag balance band basic basis beach beauty benefit besides bird birth birthday blame blow boat border boss bowl branch bridge bright britain budget busy button camp candidate capable capacity captain careful carry cash cat catch category chair challenge champion channel cheap cheese chemical chicken choose christmas circumstance citizen clearly click climate coast collect combination combine comfortable command commit communication compare competition competitive complex concept concern confidence confirm conflict connect connection constitution consumer contain conversation cook copy corner correct creation creative crime criminal crisis critical crowd crowded cry cultural customer cute cycle cycling damage danger dangerous debate debt decade define definition deliver delivery demand demanding depend depression deserve desire destroy detail determine device diet digital directly discover discuss discussion disease display distance doctor document domestic doubt download draw dream dress drink driver dry duty easily economy edge editor effective effort electric element emergency emotional employee employment empty enemy engine engineer ensure enter entertainment entry environment environmental equal equipment era escape essential establish estimate eventually everywhere excellent exchange excited exciting excuse exercise exist expensive expert explain express extend extreme fail failure false familiar famous fantastic fashion fault feed festival file fill firm fish fix flag flat flight flow fly forest foundation fox frame framed freedom frequently fresh friendly fuel fully function fund gain garden generation germany giant glad glasses grade grant guest guide guilty hall handle healthy highly hill holiday honest honestly hopefully horse hundred identify ill illegal imagine impact impossible improve incredible indeed independence influence initial injury inspire instance institution intend internal interview introduce investigation ireland italian italy item japan japanese joke journal journaling journey jump kick kitchen lack lake largely laugh lawyer leadership leg length library lie literature load loan location luck lucky magazine mainly maintain manage map massive maximum mayor measure medicine memory mention mess method milk minor mistake mix monday mostly mountain mouth multiple museum nation native necessary negative neither net nine notice novel nuclear obvious occur ocean operate operation opposite opposition option orange organization originally otherwise overall owner pack paint parliament partner path patient payment perfectly perform permanent personally phase plane planet platform pleasure plenty plot possibility possibly powerful prefer prepare presence prevent previously primary prison produce profit programme progress promise proof proper properly propose protect protected protection proud prove pull purchase pure purpose push quarter quiet rain raise random rare reaction reality recommend recovery reduce reference regard register relatively relevant religion religious remain remove rent replace represent representative request requirement reserve resident resource responsibility responsible reveal revenue rich ride ring rise route rural sad salt saturday scale scared schedule scheme scientific score scotland scottish screen seat secret secure seek select sentence separate serve shape shift shirt shoes shop signal sing sit skill skills skin sky slightly slow slowly smart smile snow soft software soldier solid solution somewhere spain spanish species speech spirit spot spread spring square stadium statistic status storage storm strange strategy strength stress stressed striking structure struggle suddenly sugar suggest suit sunday supply suppose surface surgery surprise surprised sweet switch talent target taste tea teach teacher technical temperature terrible territory theme therefore threat throw thus ticket tight tiny tip tired tool tooth totally touch traditional traffic transfer treat trial trip trouble truly tuesday twenty twice typical typically ultimately unable unfortunately unique universe unlike update upset urban useful user usual valley variety vehicle victory village violence vision volume wales warn waste wave weak weapon wear weather wednesday weekly whenever wild wind window wing winner winter wonder wonderful worried worry wound yellow yesterday youth zero',
+  3:'abandon abroad absence absolute accuse achievement acid acquire adopt adventure advertise afterwards aggressive agriculture aim alert alongside alright angel anger anniversary annoy annoyed anxiety apparent appointment approval architecture argue arrival asleep aspect assessment assign assist athlete atmosphere attach attend attractive automatically avenue awareness awful badly ban barely bath bathroom battery bedroom behalf behaviour belief belt bike blind bone bonus boots bored boring bother brave bread breath brief brilliant broad broadcast burn bury cake calm campus cap capture carbon carefully castle celebrate ceremony charity chart chase chest childhood circle circuit client clock closely cloud coal coat column comedy comfort comforting comic commitment commonly comparison compensation compete complaint complicated component composition comprehensive concert conclusion concrete confident confuse consent consequence conservation consistent constant constantly consumption contemporary contest contrast contribute contribution convince convinced cousin crash critic criticism curious currency custom decent declare decline deeply defeat defence defend delay delicious democracy density deny depth desert designer desk destruction diamond difficulty dirty disappointed disaster discount divide dozen dramatic duke dutch ear earn ease economics effectively efficiency efficient egg electrical electricity electronic elsewhere emotion employ encourage enforcement engage entitled entrance equally equivalent error essentially establishment everyday evolution exact exception exhibition existence expand expansion expectation expense experiment explanation expose exposure expression extension extensive extent extraordinary factory fairly fame fantasy farmer fee fiction findings finger flash flood formal format formation formula founder fraud frequency fundamental funeral gap gate gene generate genius genuine ghost grab graduate grateful grey grounds guarantee guidance gym happiness hardly harm hat healthcare heavily height helpful hence heritage hidden hide highway hire historic honey horrible horror household hungry hunt ideal ignore illness immigrant importance impression impressive improvement inch incident increasingly incredibly indicate infection inform infrastructure initially initiative injured inner innocent inspiration install instruction intense intention interior introduction invite irish journalist joy junior jury knee knife knock label landscape lately latter layer legend legislation lesson lifetime lift liquid lock logic loose loud luxury lyrics maintenance manner manufacture mate maths meal meanwhile medal membership merely minority mirror monitor monster mood moral motor muscle mystery naked narrow naturally nearby necessarily nervous noise nose nurse object obtain occasion occasionally officially oppose ordinary organic origin outcome output outstanding pace package palace participant participate partnership passenger passion pattern peak pen penalty percentage permission personality perspective pet philosophy photograph photography pilot pink pitch pizza plain plastic plate pocket politician portion poverty practical precious pretend pride primarily principle print priority privacy procedure producer prominent promote promotion proposal protein protest province publication punishment qualify quit quote radical railway rank rapid rapidly rarely raw rear recall recognition reduction reflect reform refuse regardless regret regularly reject relative relief remind remote removal repair repeat replacement reply reputation rescue residence resistance resort respond retire revolution reward ridiculous romantic roof rough roughly routine rush salary sample sand satellite savings scary scientist secondary sensitive sequence settle settlement severe shadow shake shame sharp shock shore shortly shoulder shower sight silence silent silly singer smell smooth soil solar solve somehow somewhat stable steal stretch strongly subsequent substantial successfully sudden suffer suitable summary superior supporter surely surround survival survive suspect swim swimming swing symptom tail tall tape technique temple temporary tennis theatre therapy thick thin thirty thread threaten tie tone topic tournament tower tradition trail transition translation trend trick turkey twelve twins uncle uniform universal unknown unusual upcoming valuable vast victim violent visible visitor visual vital voter wage wash wealth welfare wet wheel whereas whilst whoever widely wildlife wire wise witness wolf wooden worldwide'
+};
+
 // ===== Woordfamilies (verbeterronde 4, akkoord Sander 11-12-2026) =====
 // Op het examen kom je vaak een afgeleide vorm tegen: decide, decision, decisive. Per familie de vormen met woordsoort en betekenis,
 // en twee eigen zinnen waarin precies één vorm past (het antwoord staat tussen { }).
@@ -12738,6 +12748,27 @@ function ouderTekst(o){
   const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null; if(niet) r.push('Doe liever niet: '+niet);
   return r.join('\n');
 }
+// Ouderkaart "Engels thuis" (grote ronde 22-12, "Wat kan erbij" punt 7): wat je thuis kunt doen, ook als je zelf weinig Engels spreekt.
+// Achtergrond: buitenschools Engels (series, games, muziek) gaat samen met een grotere woordenschat (Peters 2018; De Wilde, Brysbaert & Eyckmans 2020);
+// kijken met Engelse ondertiteling helpt woorden leren meer dan zonder ondertiteling (Montero Perez e.a. 2014).
+function engelsThuisKaart(){
+  const jong=(S&&S.niv||1)<=6;
+  const tips=jong?[
+    ['📺','Zet een tekenfilm of serie die uw kind al kent eens in het Engels.','Wat uw kind al kent, is in het Engels makkelijker te volgen. Nederlandse ondertiteling mag.'],
+    ['🎵','Luister samen Engelse liedjes en zing mee.','Zoek de songtekst erbij en kijk samen wat een paar woorden betekenen.'],
+    ['🔊','Laat uw kind u iets leren uit de app.','Gebruik de luisterknop: dan hoort u allebei hoe een woord klinkt. U hoeft het zelf niet te weten.'],
+    ['🎲','Speel een spelletje in het Engels.','Bijvoorbeeld "Simon says", "I spy with my little eye" of tellen tot tien bij verstoppertje.'],
+  ]:[
+    ['📺','Kijk series en films in het Engels, met Engelse ondertiteling.','Met Engelse ondertiteling hoort en leest uw kind de woorden tegelijk. Dat helpt bij nieuwe woorden. Begin met iets wat uw kind leuk vindt.'],
+    ['🎮','Games, YouTube en muziek in het Engels tellen ook.','Vraag eens welke Engelse woorden uw kind daar leert. Zo merkt uw kind dat het Engels echt gebruikt.'],
+    ['🔊','Laat uw kind u iets uitleggen uit de app.','Wie iets uitlegt, onthoudt het beter. Met de luisterknop hoort u hoe het klinkt.'],
+    ['📖','Lees of luister iets kleins in het Engels.','Een kort nieuwsbericht, een luisterboek of een strip. Makkelijk en veel werkt beter dan moeilijk en weinig.'],
+  ];
+  return `<div class="kaart engthuis" style="margin-top:14px"><h3 class="kaartkop">Engels thuis</h3>
+   <p>U hoeft zelf geen Engels te spreken om te helpen. Het gaat erom dat uw kind vaak Engels hoort en ziet.</p>
+   <ul class="engthuislijst">${tips.map(([e,t,u])=>`<li><span aria-hidden="true">${e}</span><div><b>${esc(t)}</b><br><span class="klein">${esc(u)}</span></div></li>`).join('')}</ul>
+   <p class="zacht klein">Een paar keer per week tien minuten is genoeg. Het moet leuk blijven.</p></div>`;
+}
 SCHERMEN.ouders=function(){
   const o=ouderData(), naam=esc(S.naam.split(' ')[0]);
   const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null;
@@ -12751,6 +12782,7 @@ SCHERMEN.ouders=function(){
    <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
     <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
    ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc((tip[S.niv<=6?0:1]||tip[0]))}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen lezen en erover praten helpt het meest. Vraag vooral: "Hoe weet je dat?" Leert uw kind een regel anders dan u gewend bent? Laat het uitleggen; de school gebruikt vaste stappen.</p></div>`:''}
+   ${engelsThuisKaart()}
    <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
 };
@@ -13296,6 +13328,29 @@ const WT_BAND_NIV={A1:6,A2:9,B1:10,B2:11,C1:12};
 const wtDoel=niv=>niv<=6?600:niv<=9?1500:niv===10?2000:niv===11?3000:3500;
 const wtDoelNaam=niv=>niv<=6?'eind groep 8':niv<=9?'eind onderbouw':niv===10?'examen vmbo-gt':niv===11?'examen havo':'examen vwo';
 
+// ---------- frequentiebanden: hoeveel van de 1000, 2000 en 3000 meest gebruikte woorden ken je? ----------
+// Schatting: het deel van de trainerwoorden in die band dat je kent, keer 1000. Na de woordenschatmeter tellen woorden uit
+// een lagere ERK-band dan je meterband ook als gekend. De eerste 1000 woordfamilies dekken ongeveer 75-80% van de woorden
+// in geschreven tekst (Nation 2006, How large a vocabulary is needed for reading and listening?). Alleen een schatting; het eerlijke groeidoel is de band afmaken.
+let _wtFreq=null;
+function wtFreqBand(w){
+  if(!_wtFreq){ _wtFreq={}; if(typeof WT_FREQ_BANDEN!=='undefined') Object.keys(WT_FREQ_BANDEN).forEach(n=>WT_FREQ_BANDEN[n].split(' ').forEach(x=>{ if(x) _wtFreq[x]=+n })) }
+  return _wtFreq[String(w||'').toLowerCase()]||0;
+}
+function wtFreqTelling(){
+  const st=S&&S.wt||{}, mb=typeof wtMeterBand==='function'?wtMeterBand():-1, t={1:{n:0,k:0},2:{n:0,k:0},3:{n:0,k:0}};
+  wtAlle().forEach(e=>{ const b=wtFreqBand(e.w); if(!b) return; t[b].n++; const x=st[e.w.toLowerCase()];
+    if((x&&x[0]>=3)||(mb>0&&WT_BANDEN.indexOf(e.band)<mb)) t[b].k++ });
+  return [1,2,3].map(b=>({b,n:t[b].n,k:t[b].k,schat:t[b].n?Math.round(1000*t[b].k/t[b].n/10)*10:0}));
+}
+function wtFreqHtml(){
+  const r=wtFreqTelling(); if(!r.some(x=>x.n)) return '';
+  const naam=['','woord 1-1000','1000-2000','2000-3000'];
+  return `<div class="wtfreq" style="margin-top:10px"><span class="eyebrow">Hoeveel ken je van de meest gebruikte woorden? (per 1000)</span>
+   ${r.map(x=>`<div class="minirij"><span>${naam[x.b]}</span>${balk(Math.round(x.schat/10),'#2f7d6d')}<b>± ${x.schat}</b></div>`).join('')}
+   <p class="zacht klein">De 1000 meest gebruikte woorden zijn samen ongeveer drie van de vier woorden in een gewone tekst. Elke band erbij helpt je verder. Dit is een schatting op basis van de woorden die je in de trainer oefent.</p></div>`;
+}
+
 // ---------- teller ----------
 function wtWoordenschat(){
   const banden=wtTelling(), m=S&&S.wtMeter&&S.wtMeter.b||null;
@@ -13308,6 +13363,7 @@ function wtTellerKaart(){
    <p class="wtgetal"><b>± ${n.toLocaleString('nl-NL')}</b> woorden</p>${balk(p,'#c8651a')}
    <p class="klein">Doel ${wtDoelNaam(S.niv)}: <b>${doel.toLocaleString('nl-NL')}</b> woorden${n>=doel?'. Gehaald, knap!':` (nog ${(doel-n).toLocaleString('nl-NL')} te gaan).`}</p>
    ${S.niv>=10?`<p class="zacht klein">Dit doel is de basis: met deze woorden ken je de meeste woorden in een examentekst. Wie bijna elk woord wil kennen, heeft er nog duizenden meer nodig. Die leer je het snelst door veel Engels te lezen en te kijken, ook buiten school.</p>`:''}
+   ${wtFreqHtml()}
    <p class="zacht klein">${m?`Gemeten met de woordenschatmeter, plus de woorden die je daarna in de trainer leerde.`:`Nu tellen alleen de woorden die je in de trainer leerde. Doe de woordenschatmeter, dan tellen ook de woorden die je al kende.`}</p>
    <div class="voet" style="justify-content:flex-start">${S.niv>=5?`<button class="knop ${m?'zacht':''}" onclick="wmStart()">${m?'Meter opnieuw doen':'Doe de woordenschatmeter (± 5 minuten)'}</button>`:''}</div></div>`;
 }
@@ -13678,6 +13734,30 @@ function schrijfNakijken(o,tekst){
   if(kleineStart.length) fouten.push({uitleg:'Begin elke zin met een <b>hoofdletter</b>.',voorbeeld:kleineStart[0].slice(0,30)});
   return {n,punten,fouten};
 }
+// ----- vier beoordelingscriteria, zoals de schrijfschaal van de Cambridge-examens (Content, Communicative Achievement, Organisation, Language) -----
+// Dit is een zelfbeoordeling met een tip van de app, geen officieel cijfer. De leerling kiest per criterium: nog niet (0), deels (1) of goed (2).
+const SCHRIJF_VERBINDERS=/\b(and|but|because|so|then|after that|first|finally|also|however|although|while|when|if|or|for example|in addition|on the other hand|therefore|moreover|as a result|in my opinion|to sum up)\b/gi;
+const SCHRIJF_CRITERIA=[
+  {k:'inhoud',naam:'Inhoud',en:'Content',vraag:'Staan alle punten uit de opdracht erin? Weet de lezer alles wat nodig is?'},
+  {k:'toon',naam:'Toon en doel',en:'Communicative Achievement',vraag:'Past je tekst bij de lezer en bij het soort tekst? Aan een vriend schrijf je anders dan aan een school of krant.'},
+  {k:'opbouw',naam:'Opbouw',en:'Organisation',vraag:'Staat alles in een logische volgorde? Gebruik je alinea\'s en verbindingswoorden?'},
+  {k:'taal',naam:'Taal',en:'Language',vraag:'Gebruik je verschillende woorden en zinnen? Zijn er weinig fouten die het lezen lastig maken?'},
+];
+function schrijfCriteriumTip(k,o,tekst,na){
+  if(k==='inhoud'){ const g=na.punten.filter(p=>p.ok).length; return `De app vond ${g} van de ${na.punten.length} punten.` }
+  if(k==='toon'){ const f=na.fouten.filter(x=>/formele tekst/.test(x.uitleg)).length; return o.formeel?(f?'Dit is een formele tekst. De app zag nog spreektaal of afkortingen.':'Dit is een formele tekst. De app zag geen spreektaal.'):'Dit is een tekst voor iemand die je kent. Vriendelijk en gewoon schrijven mag.' }
+  if(k==='opbouw'){ const t=String(tekst).trim(), al=(/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split(/\n/)).filter(x=>x.trim()).length, vb=new Set((String(tekst).match(SCHRIJF_VERBINDERS)||[]).map(x=>x.toLowerCase())).size; return `${al===1?'1 alinea':al+' alinea\'s'}, ${vb===1?'1 soort verbindingswoord':vb+' soorten verbindingswoorden'}.` }
+  if(k==='taal'){ const f=na.fouten.length, w=(String(tekst).toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size; return `${f===0?'Geen bekende fouten gevonden':f===1?'1 bekende fout gevonden':f+' bekende fouten gevonden'}, ${v} verschillende woorden.` }
+  return '';
+}
+function schrijfCrit(k,w){ if(!SCHR) return; if(!SCHR.crit) SCHR.crit={}; SCHR.crit[k]=w }
+function schrijfCriteriaHtml(o,tekst,na){
+  const c=SCHR&&SCHR.crit||{}, lab=['nog niet','deels','goed'];
+  return `<div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Beoordeel je tekst op vier punten</h3>
+   <p class="klein">Examinatoren van de Cambridge-examens Engels kijken naar deze vier punten. Kies bij elk punt wat bij jouw tekst past. Dit is oefenen, geen officieel cijfer.</p>
+   ${SCHRIJF_CRITERIA.map(cr=>`<fieldset class="schrcrit"><legend><b>${cr.naam}</b> <small lang="en">(${cr.en})</small></legend><p class="klein">${esc(cr.vraag)}</p><p class="zacht klein">Tip van de app: ${esc(schrijfCriteriumTip(cr.k,o,tekst,na))}</p>
+    <div class="schrcritknoppen">${lab.map((l,w)=>`<label><input type="radio" name="crit-${cr.k}" value="${w}" onchange="schrijfCrit('${cr.k}',${w})" ${c[cr.k]===w?'checked':''}> ${l}</label>`).join('')}</div></fieldset>`).join('')}</div>`;
+}
 function schrijfVoorNiveau(niv){ return SCHRIJFOPDRACHTEN.filter(o=>o.niv<=niv+1) }
 
 // ----- overzicht -----
@@ -13718,8 +13798,10 @@ function schrijfVink(j){ if(SCHR) SCHR.vink[j]=!SCHR.vink[j] }
 function schrijfOpslaan(){
   if(!SCHR) return; const o=SCHR.o, na=SCHR.na, [a,b]=o.woorden;
   const delen=[na.punten.filter(p=>p.ok).length/na.punten.length, Object.values(SCHR.vink).filter(Boolean).length/o.check.length, na.n>=a&&na.n<=b?1:.5];
+  const cw=SCHRIJF_CRITERIA.map(cr=>SCHR.crit&&SCHR.crit[cr.k]).filter(w=>w===0||w===1||w===2);
+  if(cw.length===SCHRIJF_CRITERIA.length) delen.push(cw.reduce((x,y)=>x+y,0)/(2*cw.length));
   const score=Math.round(100*delen.reduce((x,y)=>x+y,0)/delen.length), st=schrijfStaat(), oud=st[o.id];
-  st[o.id]={u:Date.now(),b:Math.max(score,oud&&oud.b||0)}; bewaar();
+  st[o.id]={u:Date.now(),b:Math.max(score,oud&&oud.b||0)}; if(cw.length===SCHRIJF_CRITERIA.length) st[o.id].c=cw; bewaar();
   melding(`Opgeslagen: ${score}%. Je tekst blijft op dit apparaat staan.`); SCHR=null; go('schrijven');
 }
 function schrijfWis(){ if(!SCHR) return; try{ localStorage.removeItem(SCHRIJF_CONCEPT+SCHR.o.id) }catch(e){} SCHR.tekst=''; SCHR.fase='schrijf'; go('schrijfOpdracht') }
@@ -13752,6 +13834,7 @@ SCHERMEN.schrijfOpdracht=function(){
    <div class="schrnaast">
     <div class="kaart"><span class="eyebrow">Jouw tekst</span><div class="schrlees" lang="en">${esc(SCHR.tekst).replace(/\n/g,'<br>')}</div></div>
     <div class="kaart"><span class="eyebrow">Voorbeeldtekst</span><div class="schrlees" lang="en">${esc(o.model).replace(/\n/g,'<br>')}</div><p class="zacht klein">Een voorbeeld van een goede tekst. Jouw tekst mag anders zijn.</p></div></div>
+   ${schrijfCriteriaHtml(o,SCHR.tekst,na)}
    <div class="kaart" style="margin-top:12px"><h3 class="kaartkop">Checklist: wat lukte?</h3>${o.check.map((c,j)=>`<label class="skvink"><input type="checkbox" onchange="schrijfVink(${j})" ${SCHR.vink[j]?'checked':''}> ${esc(c)}</label>`).join('')}
     <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="schrijfOpslaan()">Klaar</button><button class="knop zacht" onclick="schrijfVerder()">Tekst verbeteren</button><button class="knop zacht klein" onclick="schrijfKopieer()">Kopieer voor je docent</button></div></div></div>`;
 };
