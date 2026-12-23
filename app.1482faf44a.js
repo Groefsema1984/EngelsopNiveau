@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '23d4831815';
+const BOUW = '1482faf44a';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -14134,8 +14134,11 @@ SCHERMEN.schrijfOpdracht=function(){
 // S.lbBand = de band die openstaat (na een oordeel van de leerling).
 const LB_BANDEN=['A1','A2','B1','B2'];
 const lbBandVoor=niv=>niv<=6?'A1':niv<=9?'A2':niv===10?'B1':'B2';
-// de band die nu openstaat. S.lbNiv = het niveau toen de band werd gekozen. Is het niveau daarna gestegen, dan telt het niveau weer.
-const lbBandNu=()=>{ const niv=S&&S.niv||5; return LB_BANDEN.includes(S&&S.lbBand)&&(+S.lbNiv||0)>=niv?S.lbBand:lbBandVoor(niv) };
+// de band die nu openstaat. S.lbNiv = het niveau toen de band werd gekozen.
+// Is het niveau daarna gestegen, dan de hoogste van die band en de band van het niveau.
+const lbBandNu=()=>{ const niv=S&&S.niv||5, v=lbBandVoor(niv); if(!LB_BANDEN.includes(S&&S.lbBand)) return v;
+  if((+S.lbNiv||0)>=niv) return S.lbBand;
+  return LB_BANDEN[Math.max(LB_BANDEN.indexOf(v),LB_BANDEN.indexOf(S.lbBand))] };
 const lbZetBand=i=>{ S.lbBand=LB_BANDEN[i]; S.lbNiv=S.niv||5 };
 const lbStaat=()=>{ if(!S.lb||typeof S.lb!=='object') S.lb={}; return S.lb };
 const lbWoorden=b=>b.alineas.join(' ').split(/\s+/).filter(w=>/[A-Za-z]/.test(w)).length;
@@ -14171,6 +14174,7 @@ function lbKlaar(o){
   const nu=LB_BANDEN.indexOf(lbBandNu());
   if(o===0){ const doel=alles&&i<LB_BANDEN.length-1?i+1:i, nieuw=Math.max(nu,doel); lbZetBand(nieuw);
     if(nieuw>nu&&alles&&nieuw===i+1) tip=`Je hebt alle boekjes van ${b.erk} gelezen. Probeer nu ${LB_BANDEN[nieuw]}.`;
+    else if(alles&&i===LB_BANDEN.length-1) tip=`Je hebt alle boekjes van ${b.erk} gelezen. Lees ze nog eens, of kies een ander boekje.`;
     else if(nieuw>nu) tip=`Dit boekje ging goed. Lees nu meer boekjes van ${LB_BANDEN[nieuw]}.`;
     else tip='Fijn, zo hoort het. Lees veel boekjes zoals dit.' }
   else if(o===1) tip='Precies goed. Zo leer je de meeste woorden.';

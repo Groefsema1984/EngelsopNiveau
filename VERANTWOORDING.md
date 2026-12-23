@@ -72,6 +72,10 @@ verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoed
 - Echte gesprekken, presentaties en schrijfopdrachten blijven een taak voor de les.
 - Welke leerdoelen bij welke kerndoelen, ERK-niveaus en eindtermen horen, staat in DEKKING.md (gemaakt met `node tools/dekking.js`).
 
+## Bewuste keuze: de app wordt niet opgesplitst
+
+We hebben gemeten welk deel van de app los kan laden. Dat is ongeveer 260 kB van 2,45 MB (11%): luistertoetsen, gesprekken, schrijven, woordfamilies en leesboekjes. De rest zijn leerdoelen die de app bij de start nodig heeft. Een tweede laadpad geeft risico's bij offline gebruik en in de cache, en die wegen niet op tegen 11%. Samen met Platform besloten we (23-12-2026) de app daarom niet op te splitsen. We kijken opnieuw als de bundel groter wordt dan ongeveer 4 MB of als de app op oude iPads traag start.
+
 ## Gegevens
 Engels op Niveau is anoniem door ontwerp, net als de andere vakken van Op Niveau. Er zijn geen tracking- of advertentiecookies.
 Alleen als een ouder een koppellink opent op een iPad of iPhone, bewaart de app de koppelcode 7 dagen in een cookie, zodat de
