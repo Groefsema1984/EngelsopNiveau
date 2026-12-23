@@ -56,7 +56,7 @@ luisterEN(1,'verhaal','Korte verhaaltjes',[
   {titel:'Tom en zijn huisdier',soort:'verhaaltje',tekst:'Hello! I am Tom. I have a dog. My dog is brown. His name is Max. Max can jump!',
    vragen:['Welk dier heeft Tom?|🐶 een hond|🐱 een kat|🐟 een vis|🐰 een konijn','Welke kleur heeft het dier?|🟤 bruin|⚫ zwart|⚪ wit|🔴 rood','Wat kan Max?|🦘 springen|🐟 zwemmen|🐦 vliegen|🎤 zingen']},
   {titel:'Op de boerderij',soort:'verhaaltje',tekst:'Look! A farm. I see a cow. I see a pig. The pig is pink. And I see three ducks.',
-   vragen:['Hoeveel eenden zie je?|3️⃣ drie|1️⃣ één|5️⃣ vijf|🔟 tien','Welke kleur heeft het varken?|💗 roze|🟤 bruin|⚫ zwart|🟢 groen','Waar zijn de dieren?|🚜 op de boerderij|🏫 op school|🏖️ op het strand|🏠 in de keuken']},
+   vragen:['Hoeveel eenden zie je?|3️⃣ drie|1️⃣ één|5️⃣ vijf|🔟 tien','Welke kleur heeft het varken?|<i class="kv kv-roze"></i> roze|🟤 bruin|⚫ zwart|🟢 groen','Waar zijn de dieren?|🚜 op de boerderij|🏫 op school|🏖️ op het strand|🏠 in de keuken']},
   {titel:'Mia is jarig',soort:'verhaaltje',tekst:'Hi, I am Mia. Today I am seven! I have a cake. The cake is yellow. Happy birthday, Mia!',
    vragen:['Hoe oud is Mia vandaag?|7️⃣ zeven|6️⃣ zes|8️⃣ acht|🔟 tien','Welke kleur heeft de taart?|🟡 geel|🔵 blauw|🟢 groen|🟣 paars','Wat is er vandaag?|🎂 Mia is jarig|🏫 Mia gaat naar school|🐶 Mia krijgt een hond|🌧️ Het regent']},
   {titel:'In het park',soort:'verhaaltje',tekst:'Look! I am in the park. I see a big tree. I see a bird in the tree. The bird is blue. I have a ball. My ball is red. I play with my dog.',
@@ -129,8 +129,8 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Open your book.|📖 je boek openen|📕 je boek dichtdoen|✏️ je potlood pakken|🎒 je tas inpakken',
   'Close your book.|📕 je boek dichtdoen|📖 je boek openen|🖊️ schrijven|✂️ knippen',
   'Take out your pencil.|✏️ je potlood pakken|📏 je liniaal pakken|✂️ je schaar pakken|🎒 je tas pakken',
-  'Close the door, please.|🚪 de deur dichtdoen|🌬️ het raam opendoen|💡 het licht aandoen|🪑 gaan zitten',
-  'Open the window, please.|🌬️ het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
+  'Close the door, please.|🚪 de deur dichtdoen|<i class="ik ik-raam"></i> het raam opendoen|💡 het licht aandoen|🪑 gaan zitten',
+  'Open the window, please.|<i class="ik ik-raam"></i> het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
   'Put your hand up.|✋ je vinger opsteken|👏 in je handen klappen|👋 naar iemand zwaaien|🦶 met je voeten stampen',
   'Draw a cat.|🐱 een kat tekenen|🐶 een hond tekenen|🐱 een kat kleuren|✂️ een kat knippen',
   'Colour the apple red.|🍎 de appel rood kleuren|🍏 de appel groen kleuren|🍎 een appel tekenen|🍌 de banaan geel kleuren',
@@ -138,7 +138,7 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Cut out the circle.|✂️ het rondje uitknippen|✏️ een rondje tekenen|🖍️ het rondje kleuren|📏 een lijn trekken',
   'Write your name.|✍️ je naam schrijven|🗣️ je naam zeggen|✏️ een tekening maken|📖 je naam lezen',
   'Pack your bag.|🎒 je tas inpakken|📚 je boeken uit je tas halen|📖 je boek openen|🪑 gaan zitten',
-  'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|🌬️ het raam opendoen',
+  'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|<i class="ik ik-raam"></i> het raam opendoen',
   'Line up at the door.|🚶 in de rij gaan staan bij de deur|🚪 de deur opendoen|🪑 bij de deur gaan zitten|👉🚪 naar de deur wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(2,'informatie','Hoeveel en welke?',[
   'I have twelve pencils.|?Hoeveel potloden heeft de spreker?|12 potloden|2 potloden|20 potloden|11 potloden',

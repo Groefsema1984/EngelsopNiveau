@@ -4,8 +4,8 @@
 // ---------- Niveau 3: woordenschat ----------
 woordenEN(3,'huis','In huis',[
   'house|huis|I live in a big ~.|🏠','kitchen|keuken|Mum is cooking in the ~.|🍳','bedroom|slaapkamer|My ~ is upstairs.|🛌','bathroom|badkamer|Wash your hands in the ~.|🛁',
-  'garden|tuin|We play in the ~.|🌳','door|deur|Close the ~, please.|🚪','window|raam|Open the ~.|','bed|bed|Go to ~!|🛏️',
-  'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|',
+  'garden|tuin|We play in the ~.|🌳','door|deur|Close the ~, please.|🚪','window|raam|Open the ~.|<i class="ik ik-raam"></i>','bed|bed|Go to ~!|🛏️',
+  'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|<i class="ik ik-trap"></i>',
   'toilet|wc|Where is the ~, please?|🚽',
   'lamp|lamp|Turn on the ~.|💡',
   'floor|vloer|My toys are on the ~.|🟫']);
