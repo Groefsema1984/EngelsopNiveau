@@ -4,9 +4,9 @@
 
 // ---------- Niveau 1: woordenschat ----------
 woordenEN(1,'kleuren','Kleuren',[
-  'red|rood|My ball is ~.|🔴','blue|blauw|The sky is ~.|🔵','green|groen|The grass is ~.|🟢','yellow|geel|The sun is ~.|🟡',
-  'orange|oranje|My T-shirt is ~.|🟠','purple|paars|My bag is ~.|🟣','black|zwart|The cat is ~.|⚫','white|wit|The snow is ~.|<i class="kv kv-wit"></i>',
-  'brown|bruin|The dog is ~.|🟤','pink|roze|The pig is ~.|<i class="kv kv-roze"></i>',
+  'red|rood|My ball is ~.|🔴','blue|blauw|The sky is ~.|🔵','green|groen|The grass is ~.|<i class="kv kv-groen"></i>','yellow|geel|The sun is ~.|<i class="kv kv-geel"></i>',
+  'orange|oranje|My T-shirt is ~.|<i class="kv kv-oranje"></i>','purple|paars|My bag is ~.|<i class="kv kv-paars"></i>','black|zwart|The cat is ~.|⚫','white|wit|The snow is ~.|<i class="kv kv-wit"></i>',
+  'brown|bruin|The dog is ~.|<i class="kv kv-bruin"></i>','pink|roze|The pig is ~.|<i class="kv kv-roze"></i>',
   'grey|grijs|The mouse is ~.|<i class="kv kv-grijs"></i>','gold|goud|The medal is ~.|<i class="kv kv-goud"></i>']);
 woordenEN(1,'dieren','Dieren',[
   'cat|kat|Look, a ~!|🐱','dog|hond|I have a ~.|🐶','bird|vogel|The ~ can fly.|🐦','fish|vis|The ~ can swim.|🐟',
@@ -25,18 +25,18 @@ woordenEN(1,'getallen','Getallen tot twaalf',[
 
 // ---------- Niveau 1: luisteren ----------
 luisterZinnen(1,'opdrachten','Opdrachten in de klas',[
-  'Stand up, please.|🧍 opstaan|🪑 gaan zitten|👏 in je handen klappen|🤫 stil zijn',
-  'Sit down, please.|🪑 gaan zitten|🧍 gaan staan|🦘 omhoog springen|👋 naar iemand zwaaien',
-  'Clap your hands.|👏 in je handen klappen|👋 naar iemand zwaaien|🦘 hoog springen|🧍 gaan staan',
-  'Wave goodbye.|👋 zwaaien|👏 in je handen klappen|🪑 gaan zitten|🤫 stil zijn',
-  'Jump!|🦘 springen|🪑 gaan zitten|👋 zwaaien|👂 luisteren',
-  'Be quiet, please.|🤫 stil zijn|🦘 springen|👏 in je handen klappen|🧍 opstaan',
+  'Stand up, please.|<i class="ik ik-staan"></i> opstaan|<i class="ik ik-stoel"></i> gaan zitten|👏 in je handen klappen|🤫 stil zijn',
+  'Sit down, please.|<i class="ik ik-stoel"></i> gaan zitten|<i class="ik ik-staan"></i> gaan staan|🦘 omhoog springen|👋 naar iemand zwaaien',
+  'Clap your hands.|👏 in je handen klappen|👋 naar iemand zwaaien|🦘 hoog springen|<i class="ik ik-staan"></i> gaan staan',
+  'Wave goodbye.|👋 zwaaien|👏 in je handen klappen|<i class="ik ik-stoel"></i> gaan zitten|🤫 stil zijn',
+  'Jump!|🦘 springen|<i class="ik ik-stoel"></i> gaan zitten|👋 zwaaien|👂 luisteren',
+  'Be quiet, please.|🤫 stil zijn|🦘 springen|👏 in je handen klappen|<i class="ik ik-staan"></i> opstaan',
   'Listen!|👂 luisteren|👀 kijken|🦘 springen|👋 zwaaien',
-  'Look at me.|👀 naar de juf of meester kijken|👂 goed luisteren naar een liedje|🪑 op je stoel gaan zitten|👏 in je handen klappen',
-  'Turn around.|🔄 omdraaien|🦘 springen|🧍 opstaan|🤫 stil zijn',
+  'Look at me.|👀 naar de juf of meester kijken|👂 goed luisteren naar een liedje|<i class="ik ik-stoel"></i> op je stoel gaan zitten|👏 in je handen klappen',
+  'Turn around.|🔄 omdraaien|🦘 springen|<i class="ik ik-staan"></i> opstaan|🤫 stil zijn',
   'Close your eyes.|😌 je ogen dichtdoen|👀 goed kijken|👂 goed luisteren|🦘 springen',
   'Stamp your feet.|🦶 met je voeten stampen|👏 in je handen klappen|🦘 springen|👋 zwaaien',
-  'Sit on the floor.|⬇️ op de grond gaan zitten|🪑 op je stoel gaan zitten|🧍 opstaan|🔄 omdraaien',
+  'Sit on the floor.|⬇️ op de grond gaan zitten|<i class="ik ik-stoel"></i> op je stoel gaan zitten|<i class="ik ik-staan"></i> opstaan|🔄 omdraaien',
   'Put your arms up.|🙌 je armen omhoog doen|👏 in je handen klappen|👋 zwaaien|🤫 stil zijn'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(1,'woorden','Mijn lichaam',[
   'This is my nose.|👃 neus|👂 oor|👁️ oog|👄 mond',
@@ -54,13 +54,13 @@ luisterZinnen(1,'woorden','Mijn lichaam',[
   'Show me your nose.|👃 neus|👂 oren|👀 ogen|🦵 benen'],{opdracht:'🎧 Luister. Over welk deel van je lichaam gaat het?'});
 luisterEN(1,'verhaal','Korte verhaaltjes',[
   {titel:'Tom en zijn huisdier',soort:'verhaaltje',tekst:'Hello! I am Tom. I have a dog. My dog is brown. His name is Max. Max can jump!',
-   vragen:['Welk dier heeft Tom?|🐶 een hond|🐱 een kat|🐟 een vis|🐰 een konijn','Welke kleur heeft het dier?|🟤 bruin|⚫ zwart|⚪ wit|🔴 rood','Wat kan Max?|🦘 springen|🐟 zwemmen|🐦 vliegen|🎤 zingen']},
+   vragen:['Welk dier heeft Tom?|🐶 een hond|🐱 een kat|🐟 een vis|🐰 een konijn','Welke kleur heeft het dier?|<i class="kv kv-bruin"></i> bruin|⚫ zwart|⚪ wit|🔴 rood','Wat kan Max?|🦘 springen|🐟 zwemmen|🐦 vliegen|🎤 zingen']},
   {titel:'Op de boerderij',soort:'verhaaltje',tekst:'Look! A farm. I see a cow. I see a pig. The pig is pink. And I see three ducks.',
-   vragen:['Hoeveel eenden zie je?|3️⃣ drie|1️⃣ één|5️⃣ vijf|🔟 tien','Welke kleur heeft het varken?|🩷 roze|🟤 bruin|⚫ zwart|🟢 groen','Waar zijn de dieren?|🚜 op de boerderij|🏫 op school|🏖️ op het strand|🏠 in de keuken']},
+   vragen:['Hoeveel eenden zie je?|3️⃣ drie|1️⃣ één|5️⃣ vijf|🔟 tien','Welke kleur heeft het varken?|<i class="kv kv-roze"></i> roze|<i class="kv kv-bruin"></i> bruin|⚫ zwart|<i class="kv kv-groen"></i> groen','Waar zijn de dieren?|🚜 op de boerderij|🏫 op school|🏖️ op het strand|🏠 in de keuken']},
   {titel:'Mia is jarig',soort:'verhaaltje',tekst:'Hi, I am Mia. Today I am seven! I have a cake. The cake is yellow. Happy birthday, Mia!',
-   vragen:['Hoe oud is Mia vandaag?|7️⃣ zeven|6️⃣ zes|8️⃣ acht|🔟 tien','Welke kleur heeft de taart?|🟡 geel|🔵 blauw|🟢 groen|🟣 paars','Wat is er vandaag?|🎂 Mia is jarig|🏫 Mia gaat naar school|🐶 Mia krijgt een hond|🌧️ Het regent']},
+   vragen:['Hoe oud is Mia vandaag?|7️⃣ zeven|6️⃣ zes|8️⃣ acht|🔟 tien','Welke kleur heeft de taart?|<i class="kv kv-geel"></i> geel|🔵 blauw|<i class="kv kv-groen"></i> groen|<i class="kv kv-paars"></i> paars','Wat is er vandaag?|🎂 Mia is jarig|🏫 Mia gaat naar school|🐶 Mia krijgt een hond|🌧️ Het regent']},
   {titel:'In het park',soort:'verhaaltje',tekst:'Look! I am in the park. I see a big tree. I see a bird in the tree. The bird is blue. I have a ball. My ball is red. I play with my dog.',
-   vragen:['Welke kleur heeft de vogel?|🔵 blauw|🔴 rood|🟡 geel|🟢 groen','Waar zit de vogel?|🌳 in de boom|🏠 op het dak|💧 in het water|🪑 op een stoel','Met wie speelt het kind?|🐶 met de hond|🐱 met de kat|👧 met een zus|🐰 met een konijn']}]);
+   vragen:['Welke kleur heeft de vogel?|🔵 blauw|🔴 rood|<i class="kv kv-geel"></i> geel|<i class="kv kv-groen"></i> groen','Waar zit de vogel?|🌳 in de boom|🏠 op het dak|💧 in het water|<i class="ik ik-stoel"></i> op een stoel','Met wie speelt het kind?|🐶 met de hond|🐱 met de kat|👧 met een zus|🐰 met een konijn']}]);
 
 // ---------- Niveau 1: spreken ----------
 nazeggen(1,'groeten','Groeten en bedanken',[
@@ -98,8 +98,8 @@ luisterZinnen(1,'reageren','Wat vraagt de juf?',[
 // ---------- Niveau 2: woordenschat ----------
 woordenEN(2,'school','In de klas',[
   'pen|pen|I write with a ~.|🖊️','pencil|potlood|Can I have a ~?|✏️','book|boek|Open your ~.|📖','bag|tas|My ~ is heavy.|🎒',
-  'chair|stoel|Sit on your ~.|🪑','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
-  'teacher|juf of meester|Listen to the ~.|🧑‍🏫','computer|computer|Play a game on the ~.|💻',
+  'chair|stoel|Sit on your ~.|<i class="ik ik-stoel"></i>','scissors|schaar|Cut with the ~.|✂️','ruler|liniaal|Draw a line with your ~.|📏',
+  'teacher|juf of meester|Listen to the ~.|👩‍🏫','computer|computer|Play a game on the ~.|💻',
   'crayon|waskrijtje|Draw with a ~.|🖍️','notebook|schrift|Write in your ~.|📓',
   'clock|klok|Look at the ~.|🕒']);
 woordenEN(2,'familie','Mijn familie',[
@@ -111,17 +111,17 @@ woordenEN(2,'familie','Mijn familie',[
 woordenEN(2,'eten','Eten en drinken',[
   'apple|appel|I eat an ~.|🍎','banana|banaan|The monkey likes a ~.|🍌','bread|brood|I have ~ with cheese.|🍞','milk|melk|A glass of ~, please.|🥛',
   'cheese|kaas|I like ~.|🧀','egg|ei|An ~ for breakfast.|🥚','water|water|I drink ~.|💧','cake|taart|Happy birthday! Have some ~.|🎂',
-  'pizza|pizza|We eat ~ on Friday.|🍕','orange juice|sinaasappelsap|A glass of ~.|🧃',
+  'pizza|pizza|We eat ~ on Friday.|🍕','orange juice|sinaasappelsap|A glass of ~.|🥤',
   'soup|soep|Hot ~ for lunch.|🥣',
   'sandwich|boterham|I have a ~ for lunch.|🥪',
   'tea|thee|A cup of ~.|🍵']);
 woordenEN(2,'kleding','Kleren',[
   'shirt|shirt, bloes|My ~ is white.|👕','trousers|lange broek|My ~ are blue.|👖','dress|jurk|A pink ~.|👗','shoes|schoenen|Put on your ~.|👟',
   'hat|hoed, muts|I wear a ~ on my head.|👒','socks|sokken|Red ~.|🧦','coat|jas|It is cold. Put on your ~.|🧥','scarf|sjaal|A long ~.|🧣',
-  'shorts|korte broek|I wear ~ in summer.|🩳',
+  'shorts|korte broek|I wear ~ in summer.|<i class="ik ik-kortebroek"></i>',
   'boots|laarzen|It is wet. Put on your ~.|👢',
   'gloves|handschoenen|Cold hands? Put on your ~.|🧤',
-  'swimsuit|badpak|I take my ~ to the pool.|🩱',
+  'swimsuit|badpak|I take my ~ to the pool.|<i class="ik ik-badpak"></i>',
   'cap|pet|A blue ~ on my head.|🧢']);
 
 // ---------- Niveau 2: luisteren ----------
@@ -129,40 +129,40 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Open your book.|📖 je boek openen|📕 je boek dichtdoen|✏️ je potlood pakken|🎒 je tas inpakken',
   'Close your book.|📕 je boek dichtdoen|📖 je boek openen|🖊️ schrijven|✂️ knippen',
   'Take out your pencil.|✏️ je potlood pakken|📏 je liniaal pakken|✂️ je schaar pakken|🎒 je tas pakken',
-  'Close the door, please.|🚪 de deur dichtdoen|🪟 het raam opendoen|💡 het licht aandoen|🪑 gaan zitten',
-  'Open the window, please.|🪟 het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
+  'Close the door, please.|🚪 de deur dichtdoen|<i class="ik ik-raam"></i> het raam opendoen|💡 het licht aandoen|<i class="ik ik-stoel"></i> gaan zitten',
+  'Open the window, please.|<i class="ik ik-raam"></i> het raam opendoen|🚪 de deur dichtdoen|💡 het licht uitdoen|📖 je boek openen',
   'Put your hand up.|✋ je vinger opsteken|👏 in je handen klappen|👋 naar iemand zwaaien|🦶 met je voeten stampen',
   'Draw a cat.|🐱 een kat tekenen|🐶 een hond tekenen|🐱 een kat kleuren|✂️ een kat knippen',
   'Colour the apple red.|🍎 de appel rood kleuren|🍏 de appel groen kleuren|🍎 een appel tekenen|🍌 de banaan geel kleuren',
-  'Point to the door.|👉🚪 naar de deur wijzen|👉🪟 naar het raam wijzen|🚪 de deur openen|👉🪑 naar de stoel wijzen',
+  'Point to the door.|👉🚪 naar de deur wijzen|👉📖 naar het boek wijzen|🚪 de deur openen|👉<i class="ik ik-stoel"></i> naar de stoel wijzen',
   'Cut out the circle.|✂️ het rondje uitknippen|✏️ een rondje tekenen|🖍️ het rondje kleuren|📏 een lijn trekken',
   'Write your name.|✍️ je naam schrijven|🗣️ je naam zeggen|✏️ een tekening maken|📖 je naam lezen',
-  'Pack your bag.|🎒 je tas inpakken|📚 je boeken uit je tas halen|📖 je boek openen|🪑 gaan zitten',
-  'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|🪟 het raam opendoen',
-  'Line up at the door.|🚶 in de rij gaan staan bij de deur|🚪 de deur opendoen|🪑 bij de deur gaan zitten|👉🚪 naar de deur wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
+  'Pack your bag.|🎒 je tas inpakken|📚 je boeken uit je tas halen|📖 je boek openen|<i class="ik ik-stoel"></i> gaan zitten',
+  'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|<i class="ik ik-raam"></i> het raam opendoen',
+  'Line up at the door.|🚶 in de rij gaan staan bij de deur|🚪 de deur opendoen|<i class="ik ik-stoel"></i> bij de deur gaan zitten|👉🚪 naar de deur wijzen'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(2,'informatie','Hoeveel en welke?',[
   'I have twelve pencils.|?Hoeveel potloden heeft de spreker?|12 potloden|2 potloden|20 potloden|11 potloden',
   'There are eleven children.|?Hoeveel kinderen zijn er?|11 kinderen|7 kinderen|12 kinderen|1 kind',
   'Sam is eight years old.|?Hoe oud is Sam?|8 jaar|6 jaar|18 jaar|9 jaar',
-  'My bag is blue.|?Welke kleur heeft de tas?|🔵 blauw|🔴 rood|🟢 groen|⚫ zwart',
+  'My bag is blue.|?Welke kleur heeft de tas?|🔵 blauw|🔴 rood|<i class="kv kv-groen"></i> groen|⚫ zwart',
   'I have two brothers.|?Hoeveel broers of zussen heeft de spreker?|2 broers|2 zussen|3 broers|1 broer',
-  'My shoes are black.|?Welke kleur hebben de schoenen?|⚫ zwart|🟤 bruin|⚪ wit|🔵 blauw',
+  'My shoes are black.|?Welke kleur hebben de schoenen?|⚫ zwart|<i class="kv kv-bruin"></i> bruin|⚪ wit|🔵 blauw',
   'I like bananas.|?Wat vindt de spreker lekker?|🍌 bananen|🍎 appels|🍞 brood|🧀 kaas',
   'Twenty sweets for the class!|?Hoeveel snoepjes zijn er voor de klas?|20 snoepjes|12 snoepjes|2 snoepjes|10 snoepjes',
   'My cat is three years old.|?Hoe oud is de kat?|3 jaar|13 jaar|30 jaar|8 jaar',
   'I have fourteen crayons.|?Hoeveel waskrijtjes heeft de spreker?|14|40|4|15',
-  'My coat is green.|?Welke kleur heeft de jas?|🟢 groen|🟡 geel|🔵 blauw|⚪ wit',
+  'My coat is green.|?Welke kleur heeft de jas?|<i class="kv kv-groen"></i> groen|<i class="kv kv-geel"></i> geel|🔵 blauw|⚪ wit',
   'There are nineteen chairs.|?Hoeveel stoelen zijn er?|19|9|90|17',
-  'I drink orange juice.|?Wat drinkt het kind?|🧃 sinaasappelsap|🥛 een glas melk|💧 een glas water|🍵 een kopje thee'],{opdracht:'🎧 Luister goed. Wat hoor je?'});
+  'I drink orange juice.|?Wat drinkt het kind?|🥤 sinaasappelsap|🥛 een glas melk|💧 een glas water|🍵 een kopje thee'],{opdracht:'🎧 Luister goed. Wat hoor je?'});
 luisterEN(2,'verhaal','Verhaaltjes over thuis en school',[
   {titel:'Lunch met Ben',soort:'verhaaltje',tekst:'This is Ben. Ben is hungry. He has bread with cheese and an apple. He drinks milk. Yummy!',
-   vragen:['Wat heeft Ben op zijn brood?|🧀 kaas|🥚 een ei|🍫 chocola|🍓 jam','Wat drinkt Ben?|🥛 melk|💧 water|🧃 sap|🍵 thee','Hoe voelt Ben zich eerst?|🍽️ hij heeft honger|😴 hij is moe|😢 hij is verdrietig|🥶 hij heeft het koud']},
+   vragen:['Wat heeft Ben op zijn brood?|🧀 kaas|🥚 een ei|🍫 chocola|🍓 jam','Wat drinkt Ben?|🥛 melk|💧 water|🥤 sap|🍵 thee','Hoe voelt Ben zich eerst?|🍽️ hij heeft honger|😴 hij is moe|😢 hij is verdrietig|🥶 hij heeft het koud']},
   {titel:'De familie van Lisa',soort:'verhaaltje',tekst:'Hi, I am Lisa. I have a sister and a brother. My sister is a baby. My brother is ten. My grandma lives with us.',
    vragen:['Hoeveel broers heeft Lisa?|1 broer|2 broers|3 broers|geen broers','Wie is nog een baby?|👶 de zus van Lisa|👦 de broer van Lisa|👵 oma|👧 Lisa zelf','Wie woont er ook bij Lisa thuis?|👵 oma|👴 opa|🐶 een hond|👩 een tante']},
   {titel:'Het is koud',soort:'verhaaltje',tekst:'Brrr, it is cold today! Put on your coat. Put on your hat and your scarf. My scarf is red.',
-   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|🟡 geel|🟢 groen','Welke kleding hoor je NIET?|🩳 een korte broek|🧥 een jas|👒 een muts|🧣 een sjaal']},
+   vragen:['Hoe is het weer?|🥶 koud|☀️ warm|🌧️ het regent|🌬️ het waait hard','Welke kleur heeft de sjaal?|🔴 rood|🔵 blauw|<i class="kv kv-geel"></i> geel|<i class="kv kv-groen"></i> groen','Welke kleding hoor je NIET?|<i class="ik ik-kortebroek"></i> een korte broek|🧥 een jas|👒 een muts|🧣 een sjaal']},
   {titel:'Naar school',soort:'verhaaltje',tekst:'Good morning! It is Monday. I put on my coat and my shoes. I take my bag. In my bag is a book and a pencil. My mum takes me to school. My teacher is Mr Green.',
-   vragen:['Welke dag is het?|maandag|zaterdag|zondag|vrijdag','Wat zit er in de tas?|📕✏️ een boek en een potlood|🍎🥛 een appel en melk|✂️📏 een schaar en een liniaal|🧸🎈 een beer en een ballon','Wie brengt het kind naar school?|👩 mama|👨 papa|👵 oma|🧑‍🏫 de meester']}]);
+   vragen:['Welke dag is het?|maandag|zaterdag|zondag|vrijdag','Wat zit er in de tas?|📕✏️ een boek en een potlood|🍎🥛 een appel en melk|✂️📏 een schaar en een liniaal|🧸🎈 een beer en een ballon','Wie brengt het kind naar school?|👩 mama|👨 papa|👵 oma|👨‍🏫 de meester']}]);
 
 // ---------- Niveau 2: spreken ----------
 nazeggen(2,'eten','Iets vragen en zeggen wat je lekker vindt',[
