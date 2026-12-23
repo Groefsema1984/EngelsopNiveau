@@ -9,6 +9,13 @@ let KL=null;
 // woord in het thema hoort (alle dagen 📅), bij plaatjes die alleen iets oproepen (eleven ⚽, twelve 🥚) en bij de maanden.
 const KL_RAAD_NIET=['weather','eleven','twelve','cheap','team','game','park','win','nurse','vet','shop assistant','go shopping','money','marbles','playground'];
 const KL_RAAD_THEMA_NIET=['De maanden van het jaar'];
+// keuring 16: woorden waarvan de plaatjes op het bord op elkaar lijken. Die komen nooit samen in één ronde van Wat hoor je?
+const KL_SAMEN=[['mother','aunt'],['father','uncle'],['grandma','grandparents'],['grandpa','grandparents'],['sister','twins'],['family','grandparents','twins'],
+  ['bed','bedroom'],['hand','finger'],['foot','leg'],['eye','face','head','mouth','nose'],['train','tram','underground','station'],['boat','ferry'],['car','taxi'],['bike','motorbike','scooter'],
+  ['baker','cook'],['cold','snow'],['sun','cold'],['yellow','gold','orange'],['shoes','boots'],['hat','cap'],['pen','pencil','crayon'],['book','notebook'],['draw','paint'],['doll','teddy bear'],['street','bus stop']];
+const klSamen=(a,b)=>KL_SAMEN.some(g=>g.includes(a)&&g.includes(b));
+// bij Woorden leren geen plaatje als het plaatje alleen iets oproept en het woord niet laat zien (eleven ⚽, twelve 🥚, jump 🦘)
+const KL_GEEN_PLAATJE=['eleven','twelve','jump','marbles','cheap','vet','nurse','win','team'];
 function klRaadPool(t){ if(KL_RAAD_THEMA_NIET.includes(t.naam)) return []; const tel={}; t.lijst.forEach(e=>{ tel[e.pic]=(tel[e.pic]||0)+1 });
   return t.lijst.filter(e=>tel[e.pic]===1&&!KL_RAAD_NIET.includes(e.w)) }
 function klThemas(){ return (typeof WT_BESTAAND!=='undefined'?WT_BESTAAND:[]).filter(t=>t.niv<=KL_NIV_MAX).map(t=>({naam:t.naam,niv:t.niv,lijst:t.lijst.filter(e=>e&&e.w&&e.pic)})).filter(t=>t.lijst.length>=6).sort((a,b)=>a.niv-b.niv) }
@@ -30,7 +37,7 @@ SCHERMEN.klassikaal=function(){
 function klStart(i,vorm){ const t=klThemas()[i]; if(!t) return; if(vorm==='raad'&&klRaadPool(t).length<6) vorm='leer'; KL={t,vorm,rij:klMeng(vorm==='raad'?klRaadPool(t):t.lijst),pos:0,goed:0,keus:null,opties:null}; klZet(); go('klassikaalBord'); if(vorm==='raad') klSpreek(KL.rij[0].w) }
 function klZet(){ if(!KL) return; KL.keus=null;
   if(KL.vorm==='raad'){ const e=KL.rij[KL.pos], gebruikt=new Set([e.pic]), ander=[];
-    klMeng(klRaadPool(KL.t)).forEach(x=>{ if(ander.length<3&&x.w!==e.w&&!gebruikt.has(x.pic)){ gebruikt.add(x.pic); ander.push(x) } }); KL.opties=klMeng([e].concat(ander)) } }
+    klMeng(klRaadPool(KL.t)).forEach(x=>{ if(ander.length<3&&x.w!==e.w&&!gebruikt.has(x.pic)&&!klSamen(x.w,e.w)&&!ander.some(y=>klSamen(x.w,y.w))){ gebruikt.add(x.pic); ander.push(x) } }); KL.opties=klMeng([e].concat(ander)) } }
 function klVolgende(){ if(!KL) return; KL.pos++; if(KL.pos>=KL.rij.length){ KL.klaar=true } else klZet(); go('klassikaalBord');
   if(!KL.klaar&&KL.vorm==='raad') setTimeout(()=>klSpreek(KL.rij[KL.pos].w),400) }
 function klKies(j){ if(!KL||KL.keus!=null) return; KL.keus=j; if(KL.opties[j].w===KL.rij[KL.pos].w) KL.goed++; go('klassikaalBord') }
@@ -40,7 +47,7 @@ SCHERMEN.klassikaalBord=function(){
   if(KL.klaar) return `<div class="wrap">${kop}<div class="kaart klbord"><p class="klgroot">Klaar!</p>${KL.vorm==='raad'?`<p>De klas had er <b>${KL.goed}</b> van de ${KL.rij.length} goed.</p>`:'<p>Alle woorden geweest.</p>'}
     <div class="voet" style="justify-content:center"><button class="knop" onclick="klStart(klThemas().findIndex(t=>t.naam===KL.t.naam),KL.vorm)">Nog een keer</button><button class="knop zacht" onclick="KL=null;go('klassikaal')">Ander thema</button></div></div></div>`;
   const e=KL.rij[KL.pos], hoor=`<button class="knop" onclick="klSpreek(${esc(JSON.stringify(e.w))})">🔊 Laat horen</button><button class="knop zacht" onclick="klSpreek(${esc(JSON.stringify(e.w))},true)">🐢 Langzaam</button>`;
-  if(KL.vorm==='leer') return `<div class="wrap">${kop}<div class="kaart klbord"><div class="klplaatje" aria-hidden="true">${e.pic}</div><p class="klgroot" lang="en">${esc(e.w)}</p><p class="zacht">${esc(e.bet)}</p>
+  if(KL.vorm==='leer') return `<div class="wrap">${kop}<div class="kaart klbord">${KL_GEEN_PLAATJE.includes(e.w)?'':`<div class="klplaatje" aria-hidden="true">${e.pic}</div>`}<p class="klgroot" lang="en">${esc(e.w)}</p><p class="zacht">${esc(e.bet)}</p>
     <div class="voet" style="justify-content:center;flex-wrap:wrap">${hoor}<button class="knop zacht" onclick="klVolgende()">Volgende ›</button></div>
     <p class="zacht klein">Laat het woord horen. Zeg het daarna samen na, twee keer.</p></div></div>`;
   const na=KL.keus!=null, goedJ=KL.opties.findIndex(x=>x.w===e.w);

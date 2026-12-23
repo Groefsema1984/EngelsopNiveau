@@ -1,7 +1,8 @@
 // ===== Leesboekjes: veel en makkelijk lezen, met voorlezen en een woordenteller (grote ronde 22-12, "Wat kan erbij" punt 4) =====
 // Inhoud: src/inhoud/h5-leesboekjes.js (LEESBOEKJES). Per ERK-band korte verhalen. Je kiest zelf een boekje dat makkelijk voelt;
 // na het lezen zeg je hoe het ging (makkelijk, goed te doen, te moeilijk). Geen vragen en geen cijfer: het gaat om veel lezen.
-// Opslag alleen getallen: S.lb = {id:[keer gelezen, laatste oordeel 0-2]}, S.lbW = totaal aantal gelezen Engelse woorden.
+// Opslag alleen getallen: S.lb = {id:[keer gelezen, laatste oordeel 0-2]}, S.lbW = totaal aantal gelezen Engelse woorden,
+// S.lbBand = de band die openstaat (na een oordeel van de leerling).
 const LB_BANDEN=['A1','A2','B1','B2'];
 const lbBandVoor=niv=>niv<=6?'A1':niv<=9?'A2':niv===10?'B1':'B2';
 const lbStaat=()=>{ if(!S.lb||typeof S.lb!=='object') S.lb={}; return S.lb };
@@ -10,10 +11,10 @@ const lbOordeel=['makkelijk','goed te doen','te moeilijk'];
 let LB=null;
 
 SCHERMEN.leesboekjes=function(){
-  const st=lbStaat(), mijn=lbBandVoor(S&&S.niv||5), w=+S.lbW||0;
+  const st=lbStaat(), mijn=LB_BANDEN.includes(S.lbBand)?S.lbBand:lbBandVoor(S&&S.niv||5), w=+S.lbW||0;
   const kaart=b=>{ const r=st[b.id]; return `<button class="verder" onclick="lbOpen('${b.id}')"><b><span aria-hidden="true">${b.beeld}</span> <span lang="en">${esc(b.titel)}</span></b><small>${esc(b.nl)} · ${lbWoorden(b)} woorden${r?` · ${r[0]===1?'1 keer':r[0]+' keer'} gelezen`:''}</small><span>›</span></button>` };
   const band=x=>{ const lijst=LEESBOEKJES.filter(b=>b.erk===x); if(!lijst.length) return '';
-    const open=x===mijn; return `<details class="ltdetails lbband"${open?' open':''}><summary><b>${x}</b>${open?' · past bij jouw niveau':''}</summary>${lijst.map(kaart).join('')}</details>` };
+    const open=x===mijn; return `<details class="ltdetails lbband"${open?' open':''}><summary><b>${x}</b>${open?' · hier begin je':''}</summary>${lijst.map(kaart).join('')}</details>` };
   return `<div class="wrap smal"><div class="top"><h1>Leesboekjes</h1></div>
    <p>Korte Engelse verhalen om lekker veel te lezen. Kies een boekje dat makkelijk voelt. Je mag het laten voorlezen terwijl je meeleest.</p>
    <div class="kaart lbteller"><span class="eyebrow">Jouw woordenteller</span><p class="wtgetal"><b>${w.toLocaleString('nl-NL')}</b> Engelse woorden gelezen</p>
@@ -29,9 +30,16 @@ function lbLees(){
 }
 function lbKlaar(o){
   if(!LB) return; const st=lbStaat(), b=LB.b, r=st[b.id]||[0,1];
-  st[b.id]=[r[0]+1,o]; S.lbW=(+S.lbW||0)+lbWoorden(b); bewaar();
-  try{ stopVoorlezen() }catch(e){}
-  const tip=o===0?'Mooi! Probeer de volgende keer ook eens een boekje uit een hogere band.':o===2?'Goed dat je het zegt. Kies de volgende keer een boekje uit een lagere band: makkelijk lezen werkt het best.':'Precies goed. Zo leer je de meeste woorden.';
+  st[b.id]=[r[0]+1,o]; S.lbW=(+S.lbW||0)+lbWoorden(b);
+  // keuring 16: het oordeel bepaalt welke band de volgende keer openstaat (S.lbBand). Makkelijk is goed; pas als alle
+  // boekjes in de band gelezen zijn, staat de band erboven open. Te moeilijk: de band eronder, als die er is.
+  const i=LB_BANDEN.indexOf(b.erk), alles=LEESBOEKJES.filter(x=>x.erk===b.erk).every(x=>st[x.id]);
+  let tip='';
+  if(o===0){ if(alles&&i<LB_BANDEN.length-1){ S.lbBand=LB_BANDEN[i+1]; tip=`Je hebt alle boekjes van ${b.erk} gelezen. Probeer nu ${LB_BANDEN[i+1]}.` } else tip='Fijn, zo hoort het. Lees veel boekjes zoals dit.' }
+  else if(o===1) tip='Precies goed. Zo leer je de meeste woorden.';
+  else if(i>0){ S.lbBand=LB_BANDEN[i-1]; tip=`Kies de volgende keer een boekje van ${LB_BANDEN[i-1]}. Makkelijk lezen werkt het best.` }
+  else tip='Laat het boekje voorlezen en lees mee. Dat helpt.';
+  bewaar(); try{ stopVoorlezen() }catch(e){}
   melding(`${lbWoorden(b)} woorden erbij. ${tip}`); LB=null; go('leesboekjes');
 }
 SCHERMEN.leesboekje=function(){
