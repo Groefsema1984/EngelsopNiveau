@@ -74,7 +74,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(/Docentendashboard/.test(await p3.locator('#app').innerText()),'master: docentendashboard via de server geopend');
   const p4=await c3.newPage(); await p4.goto(URL); await p4.waitForTimeout(500);
   ok(await p4.evaluate(()=>DEV&&S.max===NIVEAUS.length),'master: nieuw tabblad (andere app op hetzelfde adres) meteen open');
-  await p4.evaluate(()=>{ window.confirm=()=>true; devUit() }); await p4.waitForTimeout(500);
+  // devUit herlaadt de pagina: wacht op het nieuwe laden (op een trage CI-runner was 500 ms soms te kort)
+  await Promise.all([p4.waitForNavigation({waitUntil:'load'}),p4.evaluate(()=>{ window.confirm=()=>true; devUit() })]); await p4.waitForFunction(()=>typeof DEV!=='undefined');
   ok(await p4.evaluate(()=>!DEV&&gsMaster()),'master: ontwikkelaarsmodus verlaten blijft uit, master blijft bewaard');
   await c3.close(); delete props.MASTER_CODE;
   // Engels: luisteren (voorgelezen, tekst niet in beeld), lezen (Engelse tekst met lang="en") en spreken (zegScore)
