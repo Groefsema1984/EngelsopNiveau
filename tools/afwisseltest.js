@@ -30,7 +30,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // instaptoets en niveautoets: nooit drie meerkeuzevragen achter elkaar, nooit twee keer dezelfde vraag
   const reeks=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={};
     for(const klas of ['groep 5','groep 7','groep 8','klas 1 vwo']) for(let ronde=0;ronde<5;ronde++){ if(!(klas in STARTNIVEAU_KLAS)) continue; S.klas=klas; S.ld={}; startInstap(); const v=[]; let n=0;
-      while(n<INSTAP_N){ if(!(itemHtml(Q.it)||'').length) return 'lege vraag '+Q.it.ld; v.push(Q.it.niv<=2?'luister':Q.it.vorm); instapAntwoord({goed:n%2===0,zeker:true}); n++ }
+      const N=SES.n||INSTAP_N; while(n<N){ if(!(itemHtml(Q.it)||'').length) return 'lege vraag '+Q.it.ld; v.push(Q.it.niv<=2?'luister':Q.it.vorm); instapAntwoord({goed:n%2===0,zeker:true}); n++ }
       if(new Set(SES.vragen).size!==SES.vragen.length) return klas+': dubbele vraag: '+SES.vragen.filter((x,i,a)=>a.indexOf(x)!==i).join(' # ');
       const s=v.join(','); if(/mc,mc,mc/.test(s)) return klas+': '+s; uit[klas]=s }
     for(const n of [...new Set(LDS.map(l=>l.niv))].filter(n=>n>2)){ startToets(n); const s=SES.items.map(x=>x.vorm).join(','); if(/mc,mc,mc/.test(s)) return 'toets '+n+': '+s }
