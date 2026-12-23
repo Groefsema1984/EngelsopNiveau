@@ -1,3 +1,11 @@
+// Woordjestijd telt mee in de totale tijd, de week, de dag en de tijd per apparaat (23-12-2026; daarvoor alleen in S.tijd,
+// waardoor "deze week" en de oefendagen te laag waren bij kinderen die woordjes oefenen).
+function woordTijd(sec){
+  if(!S||!(sec>0)) return;
+  S.tijd=(S.tijd||0)+sec; const w=weekId(), d=vandaag();
+  S.week=S.week||{}; S.week[w]=(S.week[w]||0)+sec; S.dag=S.dag||{}; S.dag[d]=(S.dag[d]||0)+sec;
+  if(typeof tijdPerApparaat==='function') tijdPerApparaat(d,sec);
+}
 // ===== Woordtrainer: Engelse woorden leren met slim herhalen per woord (stap 2 van "Engels volledig", 10-12-2026) =====
 // Alle woorden uit de leerdoelen (WT_BESTAAND) plus de extra A1- en A2-woorden (WT_THEMAS, src/inhoud/f2 en f3).
 // Elk woord zit in een vakje (0-6). Goed = een vakje verder en later pas terug (1, 3, 7, 14, 30, 60 dagen); fout = terug naar vakje 1
@@ -132,7 +140,7 @@ function wtVolgende(){ if(!WT) return; if(WT.i<WT.rij.length-1){ WT.i++; go('wtK
 function wtStoppen(){ WT=null; try{ bewaar() }catch(e){} go('woorden') }
 function wtKlaar(){
   const g=WT.goed, f=WT.fout, nieuw=WT.rij.filter(x=>x.nieuw).length, min=Math.max(1,Math.round((Date.now()-WT.start)/60000));
-  try{ S.tijd=(S.tijd||0)+min*60; bewaar(); event({t:'woorden',goed:g,fout:f,nieuw,min}) }catch(e){}
+  try{ woordTijd(min*60); bewaar(); event({t:'woorden',goed:g,fout:f,nieuw,min}) }catch(e){}
   WT=null;
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:#c8651a">Woorden leren</span><div class="cijfer vold">${g}</div><h2>${f?`${g} keer goed, ${f} keer nog niet.`:'Alles goed. Top!'}</h2>
    <p class="zacht">${nieuw?`${nieuw} nieuwe woorden geleerd. `:''}De woorden komen terug op het moment dat je ze bijna zou vergeten.</p>
