@@ -27,6 +27,8 @@ jobs:
           node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm, één goed antwoord) en lengte-cue (goede antwoord per leerdoel hoogstens 40% het langst)
         run: node tools/controleer.js
+      - name: Lijst bekende lengterang-leerdoelen mag alleen dalen
+        run: node tools/lengterang-daalt.js
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
