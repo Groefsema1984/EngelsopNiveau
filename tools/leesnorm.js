@@ -19,6 +19,17 @@ for(const ld of ctx.LDS){ const N=NORM(ld.niv); if(N===Infinity) continue; const
     if(ld.goedUitleg) try{ add('uitleg na goed',ld.goedUitleg(it.v)) }catch(e){}
     if(it.tik) add('tik-uitleg',it.tik.uitleg); if(it.vvraag) add('vraag',it.vvraag); if(it.kvraag) add('vraag',it.kvraag) }
   for(const [z,w] of te){ fout++; uit.push(`✗ ${ld.id} (${w}): ${z}`) } }
+// vaste schermteksten die een kind in groep 5-8 ziet (keuring 16, 23-12): de tekst tussen de tags in deze functies.
+// ${...} telt als één woord. Norm: het laagste niveau waarop het scherm te zien is.
+const fs=require('fs'), pad=require('path');
+const VAST=[['woordfamilies.js','wtTellerKaart',3],['woordfamilies.js','wtFreqHtml',3],['woordtrainer.js','SCHERMEN.woorden',3],['schrijven.js','schrijfCriteriaHtml',5],['schrijven.js','schrijfCriteriumTip',5],['leesboekjes.js','SCHERMEN.leesboekjes',5],['leesboekjes.js','SCHERMEN.leesboekje',5],['leesboekjes.js','lbKlaar',5]];
+for(const [bestand,fn,niv] of VAST){
+  const src=fs.readFileSync(pad.join(__dirname,'..','src',bestand),'utf8'), i=src.search(new RegExp('(function '+fn.replace('.','\\.')+'\\(|'+fn.replace('.','\\.')+'=function)'));
+  if(i<0){ fout++; uit.push(`✗ ${bestand}: functie ${fn} niet gevonden`); continue }
+  const j=src.indexOf('\n}',i), body=src.slice(i,j<0?undefined:j), N=NORM(niv);
+  const teksten=[]; body.replace(/>([^<>`]{12,})</g,(m,t)=>teksten.push(t)); body.replace(/'([^'\n]{25,})'/g,(m,t)=>{ if(/ /.test(t)&&!/[<>=(){}]/.test(t)) teksten.push(t) }); body.replace(/`([^`<>]{25,})`/g,(m,t)=>teksten.push(t));
+  for(const t of teksten){ const k=t.replace(/\$\{[^}]*\}/g,' X ').replace(/\\'/g,"'"); for(const z of zinnen(k)){ const n=tel(z); if(n>N){ fout++; uit.push(`✗ scherm ${fn} (${bestand}, ${n} woorden, max ${N}): ${z}`) } } }
+}
 if(fout) console.log(uit.slice(0,process.argv.includes('-v')?1e9:40).join('\n'));
 console.log(fout?`leesnorm: ${fout} te lange zinnen`:'✓ leesnorm groep 3-8: elke zin binnen de norm (8 / 12 / 15 woorden)');
 process.exit(fout?1:0);

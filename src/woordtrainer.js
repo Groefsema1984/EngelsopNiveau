@@ -44,18 +44,18 @@ function wtTelling(){
   return banden;
 }
 SCHERMEN.woorden=function(){
-  if(!S||!S.niv||S.niv<3) return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div><div class="kaart"><p>De woordtrainer begint vanaf groep 5. In groep 3 en 4 leer je woorden door te luisteren en na te zeggen, bij Woordenschat op je dashboard.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
+  if(!S||!S.niv||S.niv<3) return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div><div class="kaart"><p>De woordtrainer begint vanaf groep 5. In groep 3 en 4 leer je anders. Je luistert naar woorden en zegt ze na. Dat doe je bij Woordenschat op je dashboard.</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('home')">Naar het dashboard</button></div></div></div>`;
   const her=wtTeHerhalen().length, nieuw=wtNieuweWoorden().length, banden=wtTelling(), doel=wtBand(S.niv);
   const rij=b=>{ const x=banden[b]; if(!x) return ''; const p=Math.round(100*x.gekend/x.n); return `<div class="minirij"><span>${b}${b===doel?' · jouw doel':''}</span>${balk(p,'#c8651a')}<b>${x.gekend} / ${x.n}</b></div>` };
   return `<div class="wrap smal"><div class="top"><h1>Woorden leren</h1></div>
-   <p>Leer de Engelse woorden die je nodig hebt, met slim herhalen: een woord dat je goed weet, komt pas na een paar dagen terug. Een woord dat je fout had, komt vandaag nog een keer.</p>
+   <p>Leer de Engelse woorden die je nodig hebt. Ken je een woord goed? Dan komt het pas na een paar dagen terug. Een woord dat je fout had, komt vandaag nog een keer.</p>
    ${wtTellerKaart()}
    <div class="kaart wtstart" style="margin-top:14px"><div class="cijfers"><div><span class="getal">${her}</span><small>te herhalen</small></div><div><span class="getal">${Math.min(nieuw,WT_NIEUW)}</span><small>nieuwe woorden</small></div><div><span class="getal">${Object.values(banden).reduce((n,b)=>n+b.gekend,0)}</span><small>woorden gekend</small></div></div>
     <div class="voet" style="justify-content:flex-start">${her||nieuw?`<button class="knop groot" onclick="wtStart()">Start een ronde</button>`:`<p class="zacht">Alles gedaan voor vandaag. Morgen komen er weer woorden terug.</p>`}</div></div>
    <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Hoeveel woorden ken je?</h3>${['A1','A2','B1','B2','C1'].map(rij).join('')}
-    <p class="zacht klein">Een woord telt als gekend als je het drie keer na elkaar goed had, met dagen ertussen. A1 is het niveau van het eind van de basisschool, A2 van Cambridge A2 Key en het eind van de onderbouw, B1 van het examen vmbo-gt, B2 van havo en C1 van vwo.</p></div>
+    <p class="zacht klein">Een woord telt als gekend na drie keer goed op rij. Daar zitten dagen tussen. A1 is het eind van de basisschool. A2 is het eind van de onderbouw (Cambridge A2 Key). B1 is het examen vmbo-gt. B2 is havo en C1 is vwo.</p></div>
    ${wfKaart()}
-   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Zo leer je woorden het best</h3><ul class="klein"><li>Zeg het woord hardop na. Dan onthoud je het beter.</li><li>Bedenk bij elk woord een eigen zinnetje.</li><li>Elke dag een korte ronde werkt beter dan één keer per week heel lang.</li><li>Lijkt het op een Nederlands woord? Kijk goed: soms betekent het iets anders (een valse vriend).</li></ul></div></div>`;
+   <div class="kaart" style="margin-top:14px"><h3 class="kaartkop">Zo leer je woorden het best</h3><ul class="klein"><li>Zeg het woord hardop na. Dan onthoud je het beter.</li><li>Bedenk bij elk woord een eigen zinnetje.</li><li>Elke dag kort werkt beter dan één keer per week lang.</li><li>Lijkt het op een Nederlands woord? Kijk goed: soms betekent het iets anders (een valse vriend).</li></ul></div></div>`;
 };
 let WT=null;
 function wtStart(){

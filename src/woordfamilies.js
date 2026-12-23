@@ -28,11 +28,13 @@ function wtFreqTelling(){
   return [1,2,3].map(b=>({b,n:t[b].n,k:t[b].k,schat:t[b].n?Math.round(1000*t[b].k/t[b].n/10)*10:0}));
 }
 function wtFreqHtml(){
-  const r=wtFreqTelling(); if(!r.some(x=>x.n)) return '';
+  const r=wtFreqTelling().filter(x=>x.b<3||(S&&S.niv||1)>6); if(!r.some(x=>x.n)) return '';
+  // keuring 16: in het basisonderwijs (niveau 1-6) alleen de eerste 2000; de band 2000-3000 zou daar altijd ± 0 tonen
   const naam=['','woord 1-1000','1000-2000','2000-3000'];
   return `<div class="wtfreq" style="margin-top:10px"><span class="eyebrow">Hoeveel ken je van de meest gebruikte woorden? (per 1000)</span>
    ${r.map(x=>`<div class="minirij"><span>${naam[x.b]}</span>${balk(Math.round(x.schat/10),'#2f7d6d')}<b>± ${x.schat}</b></div>`).join('')}
-   <p class="zacht klein">De 1000 meest gebruikte woorden zijn samen ongeveer drie van de vier woorden in een gewone tekst. Elke band erbij helpt je verder. Dit is een schatting op basis van de woorden die je in de trainer oefent.</p></div>`;
+   <p class="zacht klein">De eerste 1000 woorden zijn samen al driekwart van een gewone tekst. Elke band erbij helpt je verder. Het is een schatting. Die komt uit de woorden die je in de trainer oefent.</p>
+   <p class="zacht klein">Bron van de woordlijst: wordfreq van Robyn Speer (CC BY-SA 4.0).</p></div>`;
 }
 
 // ---------- teller ----------
@@ -46,9 +48,9 @@ function wtTellerKaart(){
   return `<div class="kaart wtteller"><h3 class="kaartkop">Jouw woordenschat</h3>
    <p class="wtgetal"><b>± ${n.toLocaleString('nl-NL')}</b> woorden</p>${balk(p,'#c8651a')}
    <p class="klein">Doel ${wtDoelNaam(S.niv)}: <b>${doel.toLocaleString('nl-NL')}</b> woorden${n>=doel?'. Gehaald, knap!':` (nog ${(doel-n).toLocaleString('nl-NL')} te gaan).`}</p>
-   ${S.niv>=10?`<p class="zacht klein">Dit doel is de basis: met deze woorden ken je de meeste woorden in een examentekst. Wie bijna elk woord wil kennen, heeft er nog duizenden meer nodig. Die leer je het snelst door veel Engels te lezen en te kijken, ook buiten school.</p>`:''}
+   ${S.niv>=10?`<p class="zacht klein">Dit doel is de basis. Dan ken je de meeste woorden in een examentekst. Wie bijna elk woord wil kennen, heeft er nog duizenden meer nodig. Die leer je het snelst door veel Engels te lezen en kijken.</p>`:''}
    ${wtFreqHtml()}
-   <p class="zacht klein">${m?`Gemeten met de woordenschatmeter, plus de woorden die je daarna in de trainer leerde.`:`Nu tellen alleen de woorden die je in de trainer leerde. Doe de woordenschatmeter, dan tellen ook de woorden die je al kende.`}</p>
+   <p class="zacht klein">${m?`Gemeten met de woordenschatmeter. De woorden uit de trainer tellen ook mee.`:`Nu tellen alleen de woorden die je in de trainer leerde. Doe de woordenschatmeter, dan tellen ook de woorden die je al kende.`}</p>
    <div class="voet" style="justify-content:flex-start">${S.niv>=5?`<button class="knop ${m?'zacht':''}" onclick="wmStart()">${m?'Meter opnieuw doen':'Doe de woordenschatmeter (± 5 minuten)'}</button>`:''}</div></div>`;
 }
 // laagste band waar je nog woorden mist volgens de meter (index in WT_BANDEN); -1 = geen meting

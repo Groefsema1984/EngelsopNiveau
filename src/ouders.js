@@ -109,7 +109,7 @@ function engelsThuisKaart(){
   return `<div class="kaart engthuis" style="margin-top:14px"><h3 class="kaartkop">Engels thuis</h3>
    <p>U hoeft zelf geen Engels te spreken om te helpen. Het gaat erom dat uw kind vaak Engels hoort en ziet.</p>
    <ul class="engthuislijst">${tips.map(([e,t,u])=>`<li><span aria-hidden="true">${e}</span><div><b>${esc(t)}</b><br><span class="klein">${esc(u)}</span></div></li>`).join('')}</ul>
-   <p class="zacht klein">Een paar keer per week tien minuten is genoeg. Het moet leuk blijven.</p></div>`;
+   <p class="zacht klein">Tien minuten per dag is genoeg. Het moet vooral leuk blijven.</p></div>`;
 }
 SCHERMEN.ouders=function(){
   const o=ouderData(), naam=esc(S.naam.split(' ')[0]);

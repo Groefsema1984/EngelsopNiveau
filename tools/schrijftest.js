@@ -56,7 +56,7 @@ const URL='http://127.0.0.1:8765/index.html';
   r=await p.evaluate(()=>{ schrijfKlaar(); document.querySelectorAll('.skvink input')[0].click(); schrijfOpslaan(); return {scherm,s:S.schrijf['w-weekend'],geenTekst:!JSON.stringify(S).includes('zoo')} });
   ok(r.scherm==='schrijven'&&r.s&&r.s.b>0&&r.geenTekst,'opslaan: score in de voortgang, de tekst zelf niet ('+(r.s&&r.s.b)+'%)');
   await p.evaluate(()=>schrijfStart('w-weekend'));
-  r=await p.evaluate(()=>{ schrijfKlaar(); const fs=[...document.querySelectorAll('fieldset.schrcrit')]; return {n:fs.length,leg:fs.every(f=>f.querySelector('legend')&&f.querySelectorAll('input[type=radio]').length===3),tip:/De app vond \d+ van de \d+ punten/.test(document.querySelector('#app').textContent),geenCijfer:/geen officieel cijfer/.test(document.querySelector('#app').textContent)} });
+  r=await p.evaluate(()=>{ schrijfKlaar(); const fs=[...document.querySelectorAll('fieldset.schrcrit')]; return {n:fs.length,leg:fs.every(f=>f.querySelector('legend')&&f.querySelectorAll('input[type=radio]').length===3),tip:[...document.querySelectorAll('fieldset.schrcrit')].every(f=>/Tip van de app: \S.{15,}/.test(f.textContent)&&!/De app vond/.test(f.textContent)),geenCijfer:/geen officieel cijfer/.test(document.querySelector('#app').textContent)} });
   ok(r.n===4&&r.leg&&r.tip&&r.geenCijfer,'vier criteria (inhoud, toon, opbouw, taal) met legend, drie keuzes, tip van de app en geen officieel cijfer');
   r=await p.evaluate(()=>{ document.querySelectorAll('fieldset.schrcrit').forEach(f=>f.querySelectorAll('input')[2].click()); schrijfOpslaan(); return S.schrijf['w-weekend'] });
   ok(r&&Array.isArray(r.c)&&r.c.join()==='2,2,2,2','criteria tellen mee en worden als getallen bewaard');

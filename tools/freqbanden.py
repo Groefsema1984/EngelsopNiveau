@@ -5,8 +5,11 @@
 import json, re, sys
 from wordfreq import top_n_list
 from lemminflect import getAllLemmas
+# keuring 16: woorden die lemminflect naar een andere stam brengt (wound is hier een wond, shorts een korte broek)
+ZELF={'wound','shorts','glasses','pleased','striking','framed','journaling','maths','clothes','trousers','jeans','scissors','news','stairs','left','leaves'}
 def stam(w):
     w=w.lower()
+    if w in ZELF: return w
     for pos in ('VERB','NOUN','ADJ','ADV'):
         l=getAllLemmas(w,upos=pos)
         if l: return list(l.values())[0][0]

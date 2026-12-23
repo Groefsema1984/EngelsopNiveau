@@ -47,10 +47,14 @@ const SCHRIJF_CRITERIA=[
   {k:'taal',naam:'Taal',en:'Language',vraag:'Gebruik je verschillende woorden en zinnen? Zijn er weinig fouten die het lezen lastig maken?'},
 ];
 function schrijfCriteriumTip(k,o,tekst,na){
-  if(k==='inhoud'){ const g=na.punten.filter(p=>p.ok).length; return `De app vond ${g} van de ${na.punten.length} punten.` }
-  if(k==='toon'){ const f=na.fouten.filter(x=>/formele tekst/.test(x.uitleg)).length; return o.formeel?(f?'Dit is een formele tekst. De app zag nog spreektaal of afkortingen.':'Dit is een formele tekst. De app zag geen spreektaal.'):'Dit is een tekst voor iemand die je kent. Vriendelijk en gewoon schrijven mag.' }
-  if(k==='opbouw'){ const t=String(tekst).trim(), al=(/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split(/\n/)).filter(x=>x.trim()).length, vb=new Set((String(tekst).match(SCHRIJF_VERBINDERS)||[]).map(x=>x.toLowerCase())).size; return `${al===1?'1 alinea':al+' alinea\'s'}, ${vb===1?'1 soort verbindingswoord':vb+' soorten verbindingswoorden'}.` }
-  if(k==='taal'){ const f=na.fouten.length, w=(String(tekst).toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size; return `${f===0?'Geen bekende fouten gevonden':f===1?'1 bekende fout gevonden':f+' bekende fouten gevonden'}, ${v} verschillende woorden.` }
+  // keuring 16: elke tip zegt wat je kunt doen, niet alleen een telling
+  const t=String(tekst||'').trim();
+  if(k==='inhoud'){ const mis=na.punten.filter(p=>!p.ok); return mis.length?`Kijk of dit erin staat: ${mis[0].t.replace(/\.$/,'')}. Zo niet, schrijf er een zin over.`:'Alle punten lijken erin te staan. Leg bij elk punt ook iets uit.' }
+  if(k==='toon'){ const f=na.fouten.filter(x=>/formele tekst/.test(x.uitleg)).length; return o.formeel?(f?'Vervang spreektaal en afkortingen: Dear in plaats van Hi, do not in plaats van don\'t.':'Je toon is netjes. Kijk of je begin en slot ook formeel zijn.'):'Schrijf vriendelijk, alsof je het tegen de lezer zegt. Een vraag aan de lezer maakt het levendig.' }
+  if(k==='opbouw'){ const al=(/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split(/\n/)).filter(x=>x.trim()).length, vb=new Set((t.match(SCHRIJF_VERBINDERS)||[]).map(x=>x.toLowerCase())).size;
+    return al<2&&schrijfWoorden(t)>60?'Verdeel je tekst in alinea\'s: een begin, een midden en een slot.':vb<3?'Gebruik meer verbindingswoorden, zoals because, so of however.':'Kijk of elke alinea over één ding gaat.' }
+  if(k==='taal'){ const f=na.fouten.length, w=(t.toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size;
+    return f?'Verbeter eerst de fouten die hierboven bij Let op staan.':w.length>30&&v/w.length<.5?'Je gebruikt vaak dezelfde woorden. Zoek voor een paar woorden een ander woord.':'Maak één zin langer met because, when of although.' }
   return '';
 }
 function schrijfCrit(k,w){ if(!SCHR) return; if(!SCHR.crit) SCHR.crit={}; SCHR.crit[k]=w }
