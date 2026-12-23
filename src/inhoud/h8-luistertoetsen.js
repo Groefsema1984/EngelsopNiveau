@@ -41,7 +41,7 @@ LUISTERTOETSEN.push(
  {titel:'Wat doe je in de vakantie?',beeld:'🏕️',situatie:'Twee kinderen praten over de zomervakantie.',wie:{Amy:'gbV',Tom:'gbM2'},tekst:"Amy: Are you going away this summer, Tom?\nTom: Yes, we're going camping in France for two weeks. What about you?\nAmy: We're staying at home, but my cousins from Australia are coming to visit.",
   vragen:[{v:'Hoe lang gaat Tom kamperen?',o:['twee weken','één week','drie weken'],s:'getal',u:'For two weeks: twee weken.'},
    {v:'Wat gebeurt er bij Amy in de vakantie?',o:['Haar neven en nichten komen logeren.','Ze gaat naar Australië.','Ze gaat ook kamperen.'],s:'detail',u:'We\'re staying at home, but my cousins from Australia are coming to visit.'}]},
- {titel:'Bij de dokter',beeld:'🏥',situatie:'Max is bij de dokter.',wie:{Doctor:'inM',Max:'gbM2'},tekst:"Doctor: What's the matter, Max?\nMax: My throat hurts and I feel very tired.\nDoctor: You've got a cold. Drink lots of water and stay in bed for two days.",
+ {titel:'Bij de dokter',beeld:'<i class="ik ik-stetoscoop"></i>',situatie:'Max is bij de dokter.',wie:{Doctor:'inM',Max:'gbM2'},tekst:"Doctor: What's the matter, Max?\nMax: My throat hurts and I feel very tired.\nDoctor: You've got a cold. Drink lots of water and stay in bed for two days.",
   vragen:[{v:'Wat heeft Max?',o:['keelpijn en hij is moe','buikpijn en hoofdpijn','een gebroken arm'],s:'detail',u:'My throat hurts and I feel very tired.'},
    {v:'Wat moet Max doen?',o:['veel water drinken en in bed blijven','pillen nemen en naar school gaan','een week thuisblijven'],s:'detail',u:'Drink lots of water and stay in bed for two days.'}]}]},
 {id:'g8c',naam:'Luistertoets groep 8 (3)',voor:'Groep 8 · eind basisschool',klassen:[],niv:6,ref:'A1',taal:'nl',tempo:.92,fragmenten:[

@@ -241,7 +241,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '6018a7a51d';
+const BOUW = '05f80375fd';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1946,7 +1946,7 @@ woordenEN(2,'kleding','Kleren',[
   'shorts|korte broek|I wear ~ in summer.|<i class="ik ik-kortebroek"></i>',
   'boots|laarzen|It is wet. Put on your ~.|👢',
   'gloves|handschoenen|Cold hands? Put on your ~.|🧤',
-  'swimsuit|badpak|I take my ~ to the pool.|',
+  'swimsuit|badpak|I take my ~ to the pool.|<i class="ik ik-badpak"></i>',
   'cap|pet|A blue ~ on my head.|🧢']);
 
 // ---------- Niveau 2: luisteren ----------
@@ -5411,7 +5411,7 @@ const LUISTERTOETSEN = [
  {titel:'Vast in een game',beeld:'🎮',situatie:'Finn en Tyler praten over een game.',wie:{Finn:'gbM2',Tyler:'usM'},tekst:"Finn: Have you finished the new level yet?\nTyler: No way. I've tried it like twenty times.\nFinn: You need to find the key first. It's behind the waterfall.\nTyler: Behind the waterfall? Seriously? I never looked there!\nFinn: Everyone misses it. Don't worry.",
   vragen:[{v:'Wat is het probleem van Tyler?',o:['hij komt niet verder in een level','zijn spel is kapot','hij heeft geen tijd om te gamen'],s:'hoofd',u:'Tyler heeft het level al twintig keer geprobeerd en is het nog niet uitgespeeld.'},
    {v:'Waar ligt de sleutel?',o:['achter de waterval','onder de brug','in een grot'],s:'detail',u:'It\'s behind the waterfall.'}]},
- {titel:'Bij de dokter',beeld:'🏥',situatie:'Emma is bij de dokter.',wie:{Doctor:'gbV2',Emma:'gbV'},tekst:"Doctor: So, what's the problem?\nEmma: I've got a sore throat and a headache. And I feel really tired.\nDoctor: How long have you had it?\nEmma: Since Sunday. So, three days.\nDoctor: Let me have a look. It's not serious, it's just a cold. Drink lots of water and stay at home for a day or two.",
+ {titel:'Bij de dokter',beeld:'<i class="ik ik-stetoscoop"></i>',situatie:'Emma is bij de dokter.',wie:{Doctor:'gbV2',Emma:'gbV'},tekst:"Doctor: So, what's the problem?\nEmma: I've got a sore throat and a headache. And I feel really tired.\nDoctor: How long have you had it?\nEmma: Since Sunday. So, three days.\nDoctor: Let me have a look. It's not serious, it's just a cold. Drink lots of water and stay at home for a day or two.",
   vragen:[{v:'Hoeveel dagen is Emma al ziek? Typ het getal.',a:['3','drie','three'],s:'getal',u:'Since Sunday. So, three days: drie dagen.'},
    {v:'Wat zegt de dokter?',o:['het is gewoon een verkoudheid','ze moet medicijnen halen','ze moet naar het ziekenhuis'],s:'hoofd',u:'It\'s not serious, it\'s just a cold: een verkoudheid.'},
    {v:'Wat moet Emma doen?',o:['veel water drinken en een dag of twee thuisblijven','morgen weer naar school gaan','een week in bed blijven'],s:'detail',u:'Drink lots of water and stay at home for a day or two.'}]},
@@ -5914,7 +5914,7 @@ const GESPREKKEN = [
  {p:"That's twenty-four pounds fifty, please.",n:'Vraag of je met de kaart kunt betalen.',k:["Can I pay by card?","Can I pay with money?§Geld is wel heel algemeen. Je wilt weten of het met de kaart kan: Can I pay by card?","Twenty-four pounds fifty.§Je herhaalt de prijs. Vraag of je met de kaart kunt betalen."]},
  {p:"Of course. Here's your ticket.",n:'Vraag van welk perron de trein vertrekt.',k:["Which platform does the train leave from?","Which platform leaves the train?§De woordvolgorde is Nederlands. Engels: Which platform does the train leave from?","When is the train?§Je wilt weten welk perron, niet hoe laat."]}],
  slot:"Platform two. The next train leaves in ten minutes."},
-{id:'g-dokter',niv:8,ref:'A2−',titel:'Bij de dokter',beeld:'🏥',situatie:'Je bent op vakantie in Schotland en voelt je niet goed. Je bent bij de huisarts.',doel:'Vertel wat je klachten zijn, hoe lang al, en vraag wat je moet doen.',partner:{naam:'Doctor',stem:'gbV2'},jij:'gbM2',beurten:[
+{id:'g-dokter',niv:8,ref:'A2−',titel:'Bij de dokter',beeld:'<i class="ik ik-stetoscoop"></i>',situatie:'Je bent op vakantie in Schotland en voelt je niet goed. Je bent bij de huisarts.',doel:'Vertel wat je klachten zijn, hoe lang al, en vraag wat je moet doen.',partner:{naam:'Doctor',stem:'gbV2'},jij:'gbM2',beurten:[
  {p:"Hello. What seems to be the problem?",n:'Zeg dat je keelpijn en koorts hebt.',k:["I've got a sore throat and a temperature.","I'm fine, thank you.§Dan zou je niet bij de dokter zitten. Vertel je klachten.","My throat is sore and temperature.§De zin is niet af. Beter: I've got a sore throat and a temperature."]},
  {p:"I see. How long have you felt like this?",n:'Zeg dat het sinds gisteren is.',k:["Since yesterday.","For yesterday.§For gebruik je bij een periode (for two days). Bij een beginpunt: since yesterday.","Very bad.§De dokter vraagt hoe lang al, niet hoe erg."]},
  {p:"Let me have a look. Open your mouth, please... It's a throat infection. Are you allergic to anything?",n:'Zeg dat je nergens allergisch voor bent.',k:["No, I'm not allergic to anything.","Yes, I am.§Dan moet je zeggen waarvoor. Ben je nergens allergisch voor: No, I'm not allergic to anything.","I have no allergic.§Allergic is een bijvoeglijk naamwoord: I'm not allergic to anything."]},
@@ -9124,7 +9124,7 @@ LUISTERTOETSEN.push(
  {titel:'Wat doe je in de vakantie?',beeld:'🏕️',situatie:'Twee kinderen praten over de zomervakantie.',wie:{Amy:'gbV',Tom:'gbM2'},tekst:"Amy: Are you going away this summer, Tom?\nTom: Yes, we're going camping in France for two weeks. What about you?\nAmy: We're staying at home, but my cousins from Australia are coming to visit.",
   vragen:[{v:'Hoe lang gaat Tom kamperen?',o:['twee weken','één week','drie weken'],s:'getal',u:'For two weeks: twee weken.'},
    {v:'Wat gebeurt er bij Amy in de vakantie?',o:['Haar neven en nichten komen logeren.','Ze gaat naar Australië.','Ze gaat ook kamperen.'],s:'detail',u:'We\'re staying at home, but my cousins from Australia are coming to visit.'}]},
- {titel:'Bij de dokter',beeld:'🏥',situatie:'Max is bij de dokter.',wie:{Doctor:'inM',Max:'gbM2'},tekst:"Doctor: What's the matter, Max?\nMax: My throat hurts and I feel very tired.\nDoctor: You've got a cold. Drink lots of water and stay in bed for two days.",
+ {titel:'Bij de dokter',beeld:'<i class="ik ik-stetoscoop"></i>',situatie:'Max is bij de dokter.',wie:{Doctor:'inM',Max:'gbM2'},tekst:"Doctor: What's the matter, Max?\nMax: My throat hurts and I feel very tired.\nDoctor: You've got a cold. Drink lots of water and stay in bed for two days.",
   vragen:[{v:'Wat heeft Max?',o:['keelpijn en hij is moe','buikpijn en hoofdpijn','een gebroken arm'],s:'detail',u:'My throat hurts and I feel very tired.'},
    {v:'Wat moet Max doen?',o:['veel water drinken en in bed blijven','pillen nemen en naar school gaan','een week thuisblijven'],s:'detail',u:'Drink lots of water and stay in bed for two days.'}]}]},
 {id:'g8c',naam:'Luistertoets groep 8 (3)',voor:'Groep 8 · eind basisschool',klassen:[],niv:6,ref:'A1',taal:'nl',tempo:.92,fragmenten:[

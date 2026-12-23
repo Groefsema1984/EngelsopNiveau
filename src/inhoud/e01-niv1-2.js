@@ -121,7 +121,7 @@ woordenEN(2,'kleding','Kleren',[
   'shorts|korte broek|I wear ~ in summer.|<i class="ik ik-kortebroek"></i>',
   'boots|laarzen|It is wet. Put on your ~.|👢',
   'gloves|handschoenen|Cold hands? Put on your ~.|🧤',
-  'swimsuit|badpak|I take my ~ to the pool.|',
+  'swimsuit|badpak|I take my ~ to the pool.|<i class="ik ik-badpak"></i>',
   'cap|pet|A blue ~ on my head.|🧢']);
 
 // ---------- Niveau 2: luisteren ----------
