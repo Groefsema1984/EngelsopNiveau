@@ -9,7 +9,7 @@ woordenEN(5,'school','Schoolvakken en schooldag',[
   'test|toets|I have a spelling ~ tomorrow.|📝','headteacher|directeur (van een school)|The ~ talks to the parents.|👩‍💼','easy|makkelijk|This exercise is ~.|🙂||difficult','difficult|moeilijk|Maths is ~ for me.|😓|hard|easy']);
 woordenEN(5,'gevoel','Hoe voel je je?',[
   'happy|blij|I am ~ because it is my birthday.|😀|glad|sad','sad|verdrietig|She is ~ because her cat is ill.|😢|unhappy|happy','angry|boos|Dad is ~ because I broke the window.|😠|cross|calm','tired|moe|I am ~ after the long walk.|😴|sleepy|awake',
-  'scared|bang|I am ~ of spiders.|😨|afraid|brave','bored|verveeld|There is nothing to do. I am ~.|🥱||excited','excited|opgewonden, heel blij|We go to Disneyland tomorrow. I am so ~!|🤩|thrilled|bored','proud|trots|My mum is ~ of me.|🏅||ashamed',
+  'scared|bang|I am ~ of spiders.|😨|afraid|brave','bored|verveeld|There is nothing to do. I am ~.|😑||excited','excited|opgewonden, heel blij|We go to Disneyland tomorrow. I am so ~!|🤩|thrilled|bored','proud|trots|My mum is ~ of me.|🏅||ashamed',
   'nervous|zenuwachtig|I am ~ before a test.|😬|worried|relaxed','surprised|verrast, verbaasd|I was ~ when I saw the present.|😮|amazed|',
   'worried|bezorgd, ongerust|Mum is ~ because I am late.|😟|anxious|',
   'calm|kalm, rustig|Stay ~ and listen to the teacher.|😌|relaxed|',
@@ -20,7 +20,7 @@ woordenEN(5,'gezondheid','Gezondheid en lichaam',[
   'knee|knie|I hurt my ~ playing football.|🦵','tooth|tand|I lost a ~ today!|🦷',
   'fever|koorts|He is ill and he has a ~.|🌡️||',
   'sneeze|niezen|Flowers make me ~.|🤧||',
-  'plaster|pleister|Put a ~ on your finger.|🩹||']);
+  'plaster|pleister|Put a ~ on your finger.|<i class="ik ik-pleister"></i>||']);
 
 // ---------- Niveau 5: luisteren ----------
 luisterEN(5,'verhaal','Gesprekken over vrije tijd en school',[
@@ -252,7 +252,7 @@ woordenEN(6,'reizen','Op reis',[
 woordenEN(6,'natuur','Natuur en milieu',[
   'environment|milieu|We must protect the ~.|🌱','rubbish|afval|Put your ~ in the bin.|🗑️|litter|','recycle|recyclen|We ~ paper and glass.|♻️','pollution|vervuiling|Cars cause air ~.|🏭',
   'forest|bos|Many animals live in the ~.|🌲|woods|','plastic|plastic|There is too much ~ in the sea.|🧴','save|redden, besparen|Turn off the light to ~ energy.|💡|protect|waste','waste|verspillen|Don\'t ~ water!|🚰||save',
-  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|🛟||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
+  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|✅||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
 woordenEN(6,'media','Telefoon, internet en media',[
   'screen|scherm|Don\'t look at a ~ before bed.|📱','download|downloaden|You can ~ the app for free.|⬇️','password|wachtwoord|Never share your ~.|🔑','message|bericht|I sent you a ~.|💬',
   'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|I ~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
