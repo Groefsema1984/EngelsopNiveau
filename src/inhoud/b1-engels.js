@@ -304,6 +304,18 @@ function leesLeerdoelenEN(){
 // Wat tussen [[ ]] staat, hoort de leerling ook (Britse stem). Met de microfoon zegt de leerling het antwoord zelf;
 // tot en met niveau 4 staat het goede antwoord als steun in beeld (dan is het hardop lezen en nazeggen).
 const hoorDeel = s => (String(s).match(/\[\[([^\]]+)\]\]/g)||[]).map(x=>x.slice(2,-2)).join(' ');
+// lengte-cue (keuring 16): het goede antwoord mag niet steeds even lang zijn ten opzichte van de foute keuzes.
+// Elke vraag krijgt een vaste 'doelrang' (1 = langst) uit een hash van de vraag; we kiezen het goede alternatief
+// waarvan de lengterang daar het dichtst bij ligt. Groep 3 en 4 (niveau 1-4) krijgen altijd het eerste, voorbeeldige antwoord.
+function zegMcGoed(v,niv){
+  const alle=[v.goed].concat(v.ook||[]), fl=v.fout.map(f=>String(f[0]).length);
+  if(alle.length<2||!fl.length||niv<=4) return v.goed;
+  let h=0; for(const c of String(v.vraag)) h=(h*31+c.charCodeAt(0))>>>0;
+  const doel=1+h%(fl.length+1), rang=x=>1+fl.filter(y=>y>x.length).length;
+  // alleen bij doelrang 1 mag het goede antwoord meer dan 1,1 x zo lang zijn als de langste foute keuze
+  const mf=Math.max(...fl), ok=alle.filter(x=>x.length<=1.1*mf), keus=ok.length&&doel>1?ok:alle;
+  return keus.reduce((best,x)=>Math.abs(rang(x)-doel)<Math.abs(rang(best)-doel)?x:best,keus.includes(v.goed)?v.goed:keus[0]);
+}
 function zegEN(def,regels){
   const alg=regels.filter(x=>/^uitleg:/.test(x)).map(x=>x.slice(7).trim()).join(' ');
   const pool=regels.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const q=parseMC(x); const [g,...ook]=q.goed.split(' / ').map(y=>y.trim()); q.goed=g; q.ook=ook; if(!q.uitleg) q.uitleg=alg; return q });
@@ -312,7 +324,7 @@ function zegEN(def,regels){
     gen:r=>Object.assign({},r.pick(pool)),
     dictee:v=>hoorDeel(v.vraag),
     vraag:v=>`${opdr}<br>${enM(v.vraag)}`,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1]||'Dit past niet bij de situatie of de vraag.',f[2]||def.tag||'reageren'])),
+    opties:v=>[[zegMcGoed(v,def.niv),true]].concat(v.fout.map(f=>[f[0],false,f[1]||'Dit past niet bij de situatie of de vraag.',f[2]||def.tag||'reageren'])),
     goedUitleg:v=>enM(v.uitleg||''),
     zeg:v=>({opdracht:'🗣️ '+opdr+' Zeg het hardop in het Engels.',toon:def.niv<=4?v.goed:'',nl:enM(v.vraag),horen:hoorDeel(v.vraag),doel:v.goed,ook:v.ook}),
     pool},def));
