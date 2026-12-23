@@ -186,6 +186,8 @@ function aoedeServer(z,taal){
 }
 // alles achter elkaar: zinnen met opname via de opname, de rest via de server (Aoede), als laatste redmiddel de stem van het apparaat
 function speelStukken(stukken,tempo,balk){
+  // Nederlandse stukken gaan langs aoedeUitspraak (uitspraak.js, gelijk in alle vakken): eenheden voluit, CO₂, Willem V.
+  if(typeof aoedeUitspraak==='function') stukken=stukken.map(x=>x&&x.taal==='nl'?Object.assign({},x,{t:aoedeUitspraak(x.t)}):x);
   const beurt=++OPNAME.beurt; STEM.bezig=true;
   opnamesLaden().then(async()=>{
     if(beurt!==OPNAME.beurt) return;
