@@ -39,6 +39,8 @@ jobs:
         run: node tools/verbodencheck.js
       - name: Oude iPads (geen regex-lookbehind, Safari onder 16.4)
         run: node tools/oudesafaritest.js
+      - name: Emojicheck (oude iPads en Windows 10)
+        run: node tools/emojicheck.js --max 0
       - name: Leesnorm per zin (groep 3-8)
         run: node tools/leesnorm.js
       - name: Verklappers bij meerkeuze
@@ -79,6 +81,8 @@ jobs:
           node tools/afwisseltest.js
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765
+          node tools/eeninstaptest.js
+          node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/itemtest.js
           node tools/steuntest.js
@@ -118,8 +122,6 @@ jobs:
         run: node tools/foutuitlegmeting.js --min-keuze 97.5 --max-kaal 0 --max-weinig 6 --max-algemeen 0
       - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
-      - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
-        run: node tools/emojicheck.js --max 110
       - name: Naar de inhoud-link (toegankelijkheid)
         run: node tools/naarinhoudtest.js
       - name: Houdbaarheidsdatum per vraag (regels en actualiteit)
