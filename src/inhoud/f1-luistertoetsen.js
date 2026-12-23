@@ -25,7 +25,7 @@ const LUISTERTOETSEN = [
 // ---------- groep 3 en 4 (pre-A1): kort, plaatjes kiezen ----------
 {id:'g34',naam:'Luisterspel groep 3 en 4',voor:'Groep 3 en 4',klassen:['groep 3','groep 4'],niv:2,ref:'pre-A1',taal:'nl',tempo:.8,fragmenten:[
  {titel:'Mijn lievelingskleur',beeld:'🎨',situatie:'Tom vertelt over kleuren.',wie:{Tom:'gbM2'},tekst:"Tom: Hello! I'm Tom. I like red and blue. But my favourite colour is green.",
-  vragen:[{v:'Wat is de lievelingskleur van Tom?',o:['🟩 groen','🟥 rood','🟦 blauw'],s:'detail',u:'Tom zegt: my favourite colour is green. Rood en blauw vindt hij ook leuk, maar groen is zijn lievelingskleur.'}]},
+  vragen:[{v:'Wat is de lievelingskleur van Tom?',o:['<i class="kv kv-groen"></i> groen','🔴 rood','🔵 blauw'],s:'detail',u:'Tom zegt: my favourite colour is green. Rood en blauw vindt hij ook leuk, maar groen is zijn lievelingskleur.'}]},
  {titel:'Mijn huisdier',beeld:'🐾',situatie:'Lily vertelt over haar huisdier.',wie:{Lily:'gbV'},tekst:"Lily: I have a pet. It is small and white. It is not a cat. It is a rabbit!",
   vragen:[{v:'Welk huisdier heeft Lily?',o:['🐰 een konijn','🐱 een kat','🐶 een hond'],s:'detail',u:'It is not a cat. It is a rabbit: het is geen kat, het is een konijn.'}]},
  {titel:'Tellen',beeld:'🍎',situatie:'De juf telt appels.',wie:{Teacher:'gbV2'},tekst:"Teacher: How many apples? One, two, three, four, five. Five apples!",
@@ -126,7 +126,7 @@ const LUISTERTOETSEN = [
  {titel:'Vast in een game',beeld:'🎮',situatie:'Finn en Tyler praten over een game.',wie:{Finn:'gbM2',Tyler:'usM'},tekst:"Finn: Have you finished the new level yet?\nTyler: No way. I've tried it like twenty times.\nFinn: You need to find the key first. It's behind the waterfall.\nTyler: Behind the waterfall? Seriously? I never looked there!\nFinn: Everyone misses it. Don't worry.",
   vragen:[{v:'Wat is het probleem van Tyler?',o:['hij komt niet verder in een level','zijn spel is kapot','hij heeft geen tijd om te gamen'],s:'hoofd',u:'Tyler heeft het level al twintig keer geprobeerd en is het nog niet uitgespeeld.'},
    {v:'Waar ligt de sleutel?',o:['achter de waterval','onder de brug','in een grot'],s:'detail',u:'It\'s behind the waterfall.'}]},
- {titel:'Bij de dokter',beeld:'🩺',situatie:'Emma is bij de dokter.',wie:{Doctor:'gbV2',Emma:'gbV'},tekst:"Doctor: So, what's the problem?\nEmma: I've got a sore throat and a headache. And I feel really tired.\nDoctor: How long have you had it?\nEmma: Since Sunday. So, three days.\nDoctor: Let me have a look. It's not serious, it's just a cold. Drink lots of water and stay at home for a day or two.",
+ {titel:'Bij de dokter',beeld:'<i class="ik ik-stetoscoop"></i>',situatie:'Emma is bij de dokter.',wie:{Doctor:'gbV2',Emma:'gbV'},tekst:"Doctor: So, what's the problem?\nEmma: I've got a sore throat and a headache. And I feel really tired.\nDoctor: How long have you had it?\nEmma: Since Sunday. So, three days.\nDoctor: Let me have a look. It's not serious, it's just a cold. Drink lots of water and stay at home for a day or two.",
   vragen:[{v:'Hoeveel dagen is Emma al ziek? Typ het getal.',a:['3','drie','three'],s:'getal',u:'Since Sunday. So, three days: drie dagen.'},
    {v:'Wat zegt de dokter?',o:['het is gewoon een verkoudheid','ze moet medicijnen halen','ze moet naar het ziekenhuis'],s:'hoofd',u:'It\'s not serious, it\'s just a cold: een verkoudheid.'},
    {v:'Wat moet Emma doen?',o:['veel water drinken en een dag of twee thuisblijven','morgen weer naar school gaan','een week in bed blijven'],s:'detail',u:'Drink lots of water and stay at home for a day or two.'}]},

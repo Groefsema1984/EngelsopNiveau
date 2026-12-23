@@ -5,7 +5,7 @@
 // ---------- Niveau 7: woordenschat ----------
 woordenEN(7,'school','De middelbare school',[
   'subject|vak|My favourite ~ is biology.|📚','uniform|schooluniform|In Britain most pupils wear a school ~.|👔','lesson|les|The first ~ starts at 8.30.|🕣','canteen|kantine|We have lunch in the ~.|🍽️',
-  'detention|nablijven (straf)|He got a ~ for being late.|⏰','mark|cijfer|I got a good ~ for my test.|💯|grade|','exam|examen|She is studying for her final ~s.|📝|test|','pupil|leerling|There are 900 ~s at my school.|🧑‍🎓|student|teacher',
+  'detention|nablijven (straf)|He got a ~ for being late.|⏰','mark|cijfer|I got a good ~ for my test.|💯|grade|','exam|examen|She is studying for her final ~s.|📝|test|','pupil|leerling|There are 900 ~s at my school.|👩‍🎓|student|teacher',
   'strict|streng|Our maths teacher is very ~.|😠||easy-going','fail|zakken, niet halen|Did you ~ the test?|❌||pass','pass|halen (een toets)|I hope I ~ my exam.|✅|succeed|fail','borrow|lenen (van iemand)|Can I ~ your ruler?|🤲||lend',
   'absent|afwezig|Tom is ~ today because he is ill.|🚫|away|present',
   'correct|goed, juist|Your answer is ~.|✅|right|wrong']);
@@ -19,9 +19,9 @@ woordenEN(7,'koken','Eten en koken',[
   'starving|uitgehongerd|I haven\'t eaten all day. I\'m ~!|🍽️|very hungry|full',
   'thick|dik (soep, saus)|This soup is too ~. Add some water.|🥣||thin']);
 woordenEN(7,'sport','Sport en wedstrijden',[
-  'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|🧑‍⚖️','coach|trainer (van een sportteam)|Our ~ is very strict.|📣',
+  'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|👨‍⚖️','coach|trainer (van een sportteam)|Our ~ is very strict.|📣',
   'win|winnen|I hope we ~ today.|🏆|beat|lose','lose|verliezen|Nobody likes to ~.|😞||win','fit|fit, in vorm|Swimming keeps you ~.|💪|healthy|unfit','champion|kampioen|She is the national ~.|🥇|winner|',
-  'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🩹','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|',
+  'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🤕','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|',
   'opponent|tegenstander|Our ~ was very strong.|🤼|rival|teammate']);
 PG({id:'W7.valkuilen',optEN:false,niv:7,dom:'W',sub:'valkuilen',naam:'Valse vrienden: lijkt Nederlands, betekent iets anders',opdracht:'Wat betekent het vetgedrukte woord?',
   uitleg:'Sommige Engelse woorden lijken op Nederlandse woorden, maar betekenen iets anders. Dat zijn <b>valse vrienden</b>. Bekende: [[brave]] = dapper (niet braaf), [[also]] = ook (niet alsof), [[become]] = worden (niet bekomen), [[map]] = landkaart (niet: een map voor papieren), [[kind]] = aardig.'},[
@@ -244,7 +244,7 @@ PE({id:'M7.presenteren',niv:7,dom:'M',sub:'presenteren',naam:'Over jezelf vertel
 // ---------- Niveau 8: woordenschat ----------
 woordenEN(8,'film','Film, series en muziek',[
   'actor|acteur|My favourite ~ is in this film.|🎭','series|serie|I\'m watching a new ~ on Netflix.|📺','episode|aflevering|The last ~ was amazing.|🎬','scary|eng|I don\'t like ~ films.|👻|frightening|',
-  'funny|grappig|It\'s a very ~ comedy.|😂|hilarious|serious','boring|saai|The film was so ~ that I fell asleep.|🥱|dull|exciting','exciting|spannend|The ending was really ~.|🤩|thrilling|boring','review|recensie|I read a ~ of the film online.|⭐',
+  'funny|grappig|It\'s a very ~ comedy.|😂|hilarious|serious','boring|saai|The film was so ~ that I fell asleep.|😒|dull|exciting','exciting|spannend|The ending was really ~.|🤩|thrilling|boring','review|recensie|I read a ~ of the film online.|⭐',
   'audience|publiek|The ~ clapped for ten minutes.|👏','lyrics|songtekst|I know all the ~ of this song.|🎤','famous|beroemd|She is a ~ singer.|🌟|well-known|unknown','release|uitbrengen|The band will ~ a new album next week.|💿',
   'live|live (optreden)|We watched a ~ concert on TV.|🎤||recorded',
   'awful|vreselijk|The film was ~. I left after half an hour.|👎|terrible|brilliant']);
