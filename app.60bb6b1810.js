@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '27c9d1f1d6';
+const BOUW = '60bb6b1810';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -439,7 +439,7 @@ function merge(a,b,pad=''){
     if('u' in a||'u' in b) return (a.u||0)>(b.u||0)?a:b;
     const o={}; for(const k of Object.keys(a).concat(Object.keys(b))) if(!(k in o)) o[k]=merge(a[k],b[k],pad+'.'+k); return o;
   }
-  if(typeof a==='number'&&typeof b==='number'){ const v=pad.split('.').pop(); if(MAX_VELDEN.has(v)||pad.startsWith('.week.')||pad.startsWith('.dag.')) return Math.max(a,b) }
+  if(typeof a==='number'&&typeof b==='number'){ const v=pad.split('.').pop(); if(MAX_VELDEN.has(v)||pad.startsWith('.week.')||pad.startsWith('.dag.')||pad.startsWith('.tpa.')) return Math.max(a,b) }
   return b;
 }
 function mergeStaat(p,q){ const [o,n]=(p.upd||0)<=(q.upd||0)?[p,q]:[q,p]; const m=merge(o,n); m.upd=Math.max(o.upd||0,n.upd||0); return m }
@@ -477,6 +477,7 @@ async function api(actie,data,url,opnieuw){
 const SYNC_MIN_MS = 45000;
 const SYNC_KEY = KEY+'-sync';
 let syncGepland=0, syncNietVoor=0;
+let syncNaSamen=false;
 function planSync(ms=4000,dringend=false){
   if(!serverModus()||!S||!S.id||demoModus||S.demo) return;
   const nu=Date.now(); let wacht=ms; if(!dringend) wacht=Math.max(ms,SYNC_MIN_MS-(nu-syncPoging));
@@ -503,6 +504,8 @@ async function sync(){
     if(j.steun&&S&&S.gezin&&typeof steunVanServer==='function') steunVanServer(j.steun);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
     if(j.klasinst) S.klasinst=j.klasinst;
+    // na samenvoegen met de server: meteen nog één keer sturen, zodat de klassamenvatting de samengevoegde stand heeft
+    if(j.staat&&S.pilot&&!syncNaSamen){ syncNaSamen=true; setTimeout(()=>planSync(1000,true),0) } else if(!j.staat) syncNaSamen=false;
     const klaar=new Set(j.verwerkt||[]); zetOutbox(outbox().filter(e=>!klaar.has(e.eid)));
     // onthouden welke versie van de staat de server heeft; dan hoeft die de volgende keer niet opnieuw mee
     try{ localStorage.setItem(KEY,JSON.stringify(S)); if(!j.staat&&!nietBewaard&&S.upd===upd) localStorage.setItem(SYNC_KEY,String(upd)) }catch(e){}
@@ -535,11 +538,30 @@ window.addEventListener('online',()=>{ syncStatus='lokaal'; syncNietVoor=0; toon
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&S&&S.id){ bewaar(false); clearTimeout(syncTimer); sync() } });
 
 // ---------- oefentijd ----------
+// Oefentijd per apparaat per dag (23-12-2026). S.dag neemt bij samenvoegen het hoogste getal van twee apparaten; hier
+// telt elk apparaat zijn eigen seconden, zodat school + thuis op dezelfde dag samen optellen (server en ouderportaal).
+// Het apparaatnummer is willekeurig en blijft op dit apparaat; het zegt niets over wie er oefent.
+function apparaatNr(){ try{ let a=localStorage.getItem('opn-apparaat'); if(!a){ a=Math.random().toString(36).slice(2,10); localStorage.setItem('opn-apparaat',a) } return a }catch(e){ return 'x' } }
+function tijdPerApparaat(d,sec){
+  S.tpa=S.tpa||{}; const a=apparaatNr(), t=S.tpa[a]=S.tpa[a]||{}; t[d]=(t[d]||0)+sec;
+  // niet langer bewaren dan 62 dagen (afspraak privacy 23-12-2026): oudere datums en lege apparaten gaan eruit
+  const g=new Date(); g.setDate(g.getDate()-62); const grens=g.getFullYear()+'-'+String(g.getMonth()+1).padStart(2,'0')+'-'+String(g.getDate()).padStart(2,'0');
+  for(const [x,m] of Object.entries(S.tpa)){ for(const k of Object.keys(m||{})) if(k<grens) delete m[k]; if(!m||!Object.keys(m).length) delete S.tpa[x] }
+  if(!S.tpa[a]) S.tpa[a]=t;
+  const as=Object.keys(S.tpa); if(as.length>8) as.sort((x,y)=>Math.max(0,...Object.keys(S.tpa[x]).map(Date.parse))-Math.max(0,...Object.keys(S.tpa[y]).map(Date.parse))).slice(0,as.length-8).forEach(k=>delete S.tpa[k]);
+}
+// Oefenseconden op één dag ('JJJJ-MM-DD'): de som over de apparaten, of S.dag als dat meer is (staat van vóór 23-12-2026).
+function tijdOpDag(d){ let som=0; for(const t of Object.values((S&&S.tpa)||{})) som+=(t&&t[d])||0; return Math.max(som,((S&&S.dag)||{})[d]||0) }
+// Oefenseconden van dag van t/m dag tot (beide 'JJJJ-MM-DD', tot telt mee). Voor het docentdashboard en het ouderdeel.
+function secTussen(van,tot){
+  const dagen=new Set(Object.keys((S&&S.dag)||{})); for(const t of Object.values((S&&S.tpa)||{})) Object.keys(t||{}).forEach(d=>dagen.add(d));
+  let s=0; for(const d of dagen) if(d>=van&&d<=tot) s+=tijdOpDag(d); return s;
+}
 let laatsteTik=Date.now(), oefenActief=false;
 ['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{laatsteTik=Date.now()},{passive:true}));
 setInterval(()=>{
   if(!S||!S.id||!oefenActief||document.visibilityState!=='visible'||Date.now()-laatsteTik>IDLE_MS) return;
-  S.tijd=(S.tijd||0)+15; const w=weekId(); S.week[w]=(S.week[w]||0)+15; const d=vandaag(); S.dag[d]=(S.dag[d]||0)+15;
+  S.tijd=(S.tijd||0)+15; const w=weekId(); S.week[w]=(S.week[w]||0)+15; const d=vandaag(); S.dag[d]=(S.dag[d]||0)+15; tijdPerApparaat(d,15);
   // groeilijn voor 'Voor ouders': eens per minuut het niveau met de beheersing erbij, per week
   if(S.niv&&S.tijd%60===0&&typeof ogGroeiNu==='function'){ S.gr=S.gr||{}; S.gr[w]={y:ogGroeiNu(),u:Date.now()} }
   if(S.tijd%120===0) bewaar(); else { try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
@@ -11204,7 +11226,7 @@ function indienen(zeker){
   if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
   if(it.vorm==='sab'&&res.goed) S.sabGoed=(S.sabGoed||0)+1;
-  if(!Q.hint) try{ itemEvent(it,res) }catch(e){}
+  try{ if(!Q.hint) itemEvent(it,res) }catch(e){}   // na een hint geen tweede event: de eerste poging ging al als item mee (toonHint)
   if(SES.soort==='instap') return instapAntwoord(res);
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
   // oefenen: verwerken + feedback
@@ -11666,8 +11688,9 @@ async function haalSjablonen(){
 // is de leerling sterk op dit onderdeel? (voor de discriminatie: maken sterke leerlingen hem vaker goed?)
 const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPEL);
 function itemEvent(it,res,skip=false){
-  if(!it||!S||['spiegel','herhaal','succes'].includes(it.bron)) return;   // gekozen op zwakte of sterkte: geen eerlijke meting
+  if(!it||!S) return;
   const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
+  if(['spiegel','herhaal','succes'].includes(it.bron)){ if(!skip) oefenTel(res); return }   // gekozen op zwakte of sterkte: geen eerlijke meting, wel meetellen voor de ouder
   event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it),bron:it.bron||'',...herhaalVelden(it),...itemExtra(it,res,skip)});
 }
 // Onthouden meten (rapport 22-12 §5.1): bij een herhalingsmoment ook de stap in het schema (h, 0-4) en het aantal dagen
@@ -11676,6 +11699,14 @@ function itemEvent(it,res,skip=false){
 function herhaalVelden(it){
   const x=it.bron==='onderhoud'&&S.ld&&S.ld[it.ld]; if(!x||!x.hd) return {};
   const h=x.h||0, vorige=x.hd-HERHAAL_DAGEN[h]*DAG; return {h,dg:Math.max(0,Math.round((Date.now()-vorige)/DAG))};
+}
+// Telsignaal voor het weekoverzicht van de ouder (23-12-2026): een beantwoorde vraag die NIET als t:'item' meegaat
+// (herhaling, spiegel, succes) telt zo toch mee. Een tweede poging na een hint stuurt niets: de eerste ging al als item. Precies één van de twee per vraag, dus nooit dubbel.
+// Los van de kwaliteitsmeting: zonder leerdoel, sjabloon of vraagcode.
+function oefenTel(res){
+  if(!S||!res) return;
+  const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
+  event({t:'oefen',goed:!!res.goed,sec:Math.max(0,Math.min(sec,1800))});
 }
 // Per losse vraag (sinds 11-12-2026): vraagcode, korte vraagtekst en bij een fout meerkeuze-antwoord de gekozen keuze.
 // Zo ziet de maandcontrole welke losse vraag of afleider niet werkt. Alleen tekst uit de app zelf: wat een kind intypt gaat nooit mee.
@@ -13344,6 +13375,14 @@ function ltLuisterTerug(fi){ if(!LT) return; stopVoorlezen(); try{ ontgrendelAud
 const _ltGo=go;
 go=function(naam,p){ _ltGo(naam,p); if(naam==='ltFragment') ltFragmentGeladen() };
 
+// Woordjestijd telt mee in de totale tijd, de week, de dag en de tijd per apparaat (23-12-2026; daarvoor alleen in S.tijd,
+// waardoor "deze week" en de oefendagen te laag waren bij kinderen die woordjes oefenen).
+function woordTijd(sec){
+  if(!S||!(sec>0)) return;
+  S.tijd=(S.tijd||0)+sec; const w=weekId(), d=vandaag();
+  S.week=S.week||{}; S.week[w]=(S.week[w]||0)+sec; S.dag=S.dag||{}; S.dag[d]=(S.dag[d]||0)+sec;
+  if(typeof tijdPerApparaat==='function') tijdPerApparaat(d,sec);
+}
 // ===== Woordtrainer: Engelse woorden leren met slim herhalen per woord (stap 2 van "Engels volledig", 10-12-2026) =====
 // Alle woorden uit de leerdoelen (WT_BESTAAND) plus de extra A1- en A2-woorden (WT_THEMAS, src/inhoud/f2 en f3).
 // Elk woord zit in een vakje (0-6). Goed = een vakje verder en later pas terug (1, 3, 7, 14, 30, 60 dagen); fout = terug naar vakje 1
@@ -13478,7 +13517,7 @@ function wtVolgende(){ if(!WT) return; if(WT.i<WT.rij.length-1){ WT.i++; go('wtK
 function wtStoppen(){ WT=null; try{ bewaar() }catch(e){} go('woorden') }
 function wtKlaar(){
   const g=WT.goed, f=WT.fout, nieuw=WT.rij.filter(x=>x.nieuw).length, min=Math.max(1,Math.round((Date.now()-WT.start)/60000));
-  try{ S.tijd=(S.tijd||0)+min*60; bewaar(); event({t:'woorden',goed:g,fout:f,nieuw,min}) }catch(e){}
+  try{ woordTijd(min*60); bewaar(); event({t:'woorden',goed:g,fout:f,nieuw,min}) }catch(e){}
   WT=null;
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:#c8651a">Woorden leren</span><div class="cijfer vold">${g}</div><h2>${f?`${g} keer goed, ${f} keer nog niet.`:'Alles goed. Top!'}</h2>
    <p class="zacht">${nieuw?`${nieuw} nieuwe woorden geleerd. `:''}De woorden komen terug op het moment dat je ze bijna zou vergeten.</p>
@@ -13568,7 +13607,7 @@ function wmKlaar(){
   for(const x of WT_BANDEN){ if(!uit[x]||wmScore(uit[x])<.8){ band=x; break } }
   const min=Math.max(1,Math.round((Date.now()-WM.start)/60000));
   S.wtMeter={n,band,d:wtDag(),b}; WM=null;
-  try{ S.tijd=(S.tijd||0)+min*60; bewaar() }catch(e){}
+  try{ woordTijd(min*60); bewaar() }catch(e){}
   const tot=wtWoordenschat(), doel=wtDoel(S.niv);
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:#c8651a">Woordenschatmeter</span>
    <h2>Je kent ± ${tot.toLocaleString('nl-NL')} Engelse woorden</h2>${balk(Math.round(100*tot/doel),'#c8651a')}
@@ -13637,7 +13676,7 @@ function wfVolgende(){ if(!WFR) return; if(WFR.i<WFR.rij.length-1){ WFR.i++; go(
 function wfStoppen(){ WFR=null; try{ bewaar() }catch(e){} go('woorden') }
 function wfKlaar(){
   const g=WFR.goed, n=WFR.rij.length, min=Math.max(1,Math.round((Date.now()-WFR.start)/60000)); WFR=null;
-  try{ S.tijd=(S.tijd||0)+min*60; bewaar() }catch(e){}
+  try{ woordTijd(min*60); bewaar() }catch(e){}
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:#c8651a">Woordfamilies</span><div class="cijfer vold">${g}</div><h2>${g} van de ${n} goed</h2>
    <p class="zacht">Tip: kijk naar het woord vóór het gat. Na <i>a</i>, <i>the</i> of <i>my</i> komt vaak een zelfstandig naamwoord, na <i>is</i> of <i>very</i> vaak een bijvoeglijk naamwoord en na een werkwoord vaak een bijwoord op <i>-ly</i>.</p>
    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('woorden')">Naar de woordtrainer</button><button class="knop" onclick="wfStart()">Nog een ronde</button></div></div></div>`});
