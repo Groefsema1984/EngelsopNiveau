@@ -92,6 +92,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
       uit.push([n,doms.size,S.plaatsing.niv,STARTNIVEAU_KLAS['groep 7']]) }
     S=kopie; bewaar(false); go('home'); return uit });
   ok(Array.isArray(instap)&&instap[0][0]===20&&instap[0][1]===5&&instap[0][2]>instap[0][3]&&instap[1][2]===1,'instaptoets Engels: '+JSON.stringify(instap)+' alles goed '+(instap[0]&&instap[0][2])+' (start '+(instap[0]&&instap[0][3])+'), alles fout '+(instap[1]&&instap[1][2]));
+  ok(await p.evaluate(()=>{ for(const id of ['G10.opencloze','G11.transformatie']) for(let z=1;z<25;z++){ const it=maakItem(id,{seed:z,vorm:'open'}); if(it.vorm==='open'&&/Kies uit/.test(it.vraag)) return false } return true }),'open cloze en key word transformation: typen zonder keuzes erbij, zoals op het examen');
   const thuis=await p.evaluate(()=>{ const n=S.niv, uit=[]; for(const v of [3,9]){ S.niv=v; go('ouders'); const k=document.querySelector('.engthuis'); uit.push(k?k.querySelectorAll('li').length:0, k?/ondertiteling/.test(k.textContent):false, k?!/\bje kind\b/.test(k.textContent):false) } S.niv=n; go('home'); return uit });
   ok(thuis.join()==='4,true,true,4,true,true','ouderkaart Engels thuis: 4 tips voor basisschool en voortgezet, met u-vorm');
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' / '):''));

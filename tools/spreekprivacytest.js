@@ -72,6 +72,7 @@ const VRIJ='my name is Anna Jansen';
   await p.locator('#micVink').click(); await p.waitForTimeout(300);
   ok(await p.evaluate(()=>S.micUit===false&&micToegestaan()===true),'nog een keer indrukken: spreken staat weer aan');
   await p.evaluate(()=>{ S.klasinst={microfoon:false}; go('account') }); await p.waitForTimeout(300);
+  ok(await p.evaluate(()=>{ const oud={upd:5,micUit:true,micUitT:2000,niv:3}, nieuw={upd:9,micUit:false,niv:4}; const m=mergeStaat(oud,nieuw); const m2=mergeStaat({upd:5,micUit:false,micUitT:3000},{upd:9,micUit:true,micUitT:1000}); return m.micUit===true&&m.niv===4&&m2.micUit===false }),'samenvoegen: de nieuwste keuze voor spreken telt, ook als de andere staat nieuwer is');
   ok(await p.locator('#micVink').count()===0&&/docent/.test(await p.locator('.micKaart').innerText()),'staat de school het niet toe, dan geen knop maar uitleg');
   await b.close();
   if(fouten){ console.log('✗ spreekprivacytest: '+fouten+' fouten'); process.exit(1) }

@@ -65,7 +65,7 @@
       it.vraag=`Typ het goede antwoord.<br>${String(it.vraag).replace(/^Kies [^<]*<br>/,'')}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
     // ook bij andere typvragen met een open plek zonder hint tussen haakjes (bv. 'I promise I ___ tell anyone.'):
     // zonder keuzes passen er vaak meer woorden (won't, will, can't…). De keuzes staan erbij, typen blijft de oefening.
-    else if(ld&&!ld.dictee&&it.vorm==='open'&&it.v&&it.v.goed!=null&&Array.isArray(it.v.fout)&&it.v.fout.length&&/___/.test(String(it.vraag))&&!/___\s*\(/.test(String(it.vraag))&&!/Kies uit:/.test(String(it.vraag))){
+    else if(ld&&!ld.dictee&&!ld.openZonderKeus&&it.vorm==='open'&&it.v&&it.v.goed!=null&&Array.isArray(it.v.fout)&&it.v.fout.length&&/___/.test(String(it.vraag))&&!/___\s*\(/.test(String(it.vraag))&&!/Kies uit:/.test(String(it.vraag))){
       const keus=[...new Set([kaal(it.v.goed)].concat(it.v.fout.map(f=>kaal(f[0]))))].sort((a,b)=>a.localeCompare(b,'en'));
       it.vraag=`${String(it.vraag)}<br><i>Kies uit: ${keus.map(k=>E(esc(k))).join(' · ')}</i>` }
     if(ld&&ld.verbeter&&it.vorm==='open') it.vraag=`Deze zin bevat een fout. Typ de zin goed over.<span class="breedvak"></span><br><i>${E(esc(bijnaZin(it.v)))}</i>`;

@@ -89,7 +89,7 @@ function gspZeg(){
     if(st) st.textContent=`Ik hoorde: "${alts[0]||''}". Dat herkende ik niet goed. Probeer het nog een keer, of kies hieronder.`;
   };
   r.onerror=e=>{ if(st) st.textContent=e.error==='no-speech'?'Ik hoorde niets. Probeer het nog een keer, iets harder.':'Dat lukte niet. Kies je antwoord hieronder.';
-    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; bewaar(false) } };
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; S.micUitT=Date.now(); bewaar(false) } };
   r.onend=()=>{ const kn2=$('#gspZegKnop'); if(kn2){ kn2.disabled=false; kn2.textContent='🎤 Zeg het' } };
   try{ r.start() }catch(e){ if(st) st.textContent='Dat lukte niet. Kies je antwoord hieronder.' }
 }

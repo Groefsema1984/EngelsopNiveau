@@ -70,6 +70,7 @@ COMMA_COMPOUND_SENTENCE_2 |  and | Great news that you're coming in May! The bes
 COMMA_COMPOUND_SENTENCE_2 |  and | I like it because it's exciting and the characters are funny.
 COMMA_COMPOUND_SENTENCE_2 |  and | I watched "The Lost City" last weekend. In my opinion, it is one of the best adventure films of the year. The story is exciting and the actors are really funny.
 COMMA_COMPOUND_SENTENCE_2 |  and | Please start your presentation. What is your hobby and how did you start?
+COMMA_COMPOUND_SENTENCE_2 |  and | Socks were darned, shoes were repaired and broken radios were taken apart and fixed.
 COMMA_COMPOUND_SENTENCE_2 |  and | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 CONDITIONAL_CLAUSE | will rain | If it will rain, we will stay at home.
 CONDITIONAL_CLAUSE | would have | If I would have more time, I would learn Spanish.
