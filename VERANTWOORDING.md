@@ -42,6 +42,12 @@ De motor is dezelfde als die van Rekenen en Taal op Niveau; hier staat wat speci
   het centraal examen (functie van een alinea, toon, bedoeling van de schrijver).
 - Bij literatuur op vwo-niveau zijn alleen teksten in het publieke domein gebruikt (zoals Shakespeare, *Sonnet 18*).
 - Luisterfragmenten worden voorgelezen met een Britse stem; de tekst staat niet in beeld en is na het antwoord te openen.
+- **Leesboekjes** (vanaf groep 7): korte, eigen verhalen per ERK-band (A1 tot B2) om veel en makkelijk te lezen, met voorlezen en
+  een woordenteller. Er zijn geen vragen en er is geen cijfer. Achtergrond: extensive reading (Nation & Waring 2020). De leerling zegt na
+  het lezen of het makkelijk, goed te doen of te moeilijk was, en krijgt dan een tip voor het volgende boekje.
+- De **woordenschatmeter** toont ook een schatting per frequentieband: hoeveel van de 1000, 2000 en 3000 meest gebruikte woordfamilies de
+  leerling kent. De banden zijn gemaakt met de frequentielijst van wordfreq (Robyn Speer, CC BY-SA 4.0), teruggebracht tot de stam van
+  het woord. Het is een schatting op basis van de woorden die de leerling in de trainer oefent.
 
 ## Grammatica en schrijven
 - Grammatica wordt in context aangeboden (in een zin of kort bericht), met een vaste denkstap per onderwerp in de **regelkaart**
@@ -50,7 +56,8 @@ De motor is dezelfde als die van Rekenen en Taal op Niveau; hier staat wat speci
   formeel tegenover informeel, de fout in een tekst vinden en herschrijven. Daarnaast zijn er echte schrijfopdrachten (een bericht, mail,
   verhaal of betoog per niveau). Daar kijkt de app alleen na wat zeker kan: het aantal woorden, of de inhoudspunten erin lijken te staan,
   en bekende fouten van Nederlanders, steeds met uitleg. Daarna vergelijkt de leerling de eigen tekst met een modeltekst en vinkt een
-  checklist af. Er komt geen AI aan te pas, en de tekst blijft op het apparaat: hij gaat nooit naar de server.
+  checklist af. Ook beoordeelt de leerling de tekst zelf op de vier punten van de schrijfschaal van de Cambridge-examens: inhoud,
+  toon en doel, opbouw en taal. De app geeft daarbij een tip, maar geen officieel cijfer. Er komt geen AI aan te pas, en de tekst blijft op het apparaat: hij gaat nooit naar de server.
 - Een cijfer voor een schrijftekst geeft de app niet. Beoordeling met feedback blijft een taak voor de docent.
 
 ## Algemene leerprincipes (zoals in Rekenen en Taal op Niveau)

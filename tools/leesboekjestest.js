@@ -1,0 +1,39 @@
+// Engels op Niveau © 2026 Op Niveau. Test de leesboekjes (src/inhoud/h5-leesboekjes.js en src/leesboekjes.js).
+// Deel 1 controleert de inhoud (zonder browser), deel 2 leest in de browser een boekje.
+// Start eerst een webserver in de map van de repo: python3 -m http.server 8765. Draai dan: node tools/leesboekjestest.js [poort]
+const fs=require('fs'), path=require('path'), vm=require('vm');
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+const ctx={}; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'..','src','inhoud','h5-leesboekjes.js'),'utf8')+';this.L=LEESBOEKJES;',ctx);
+const L=ctx.L, prob=[], ids=new Set();
+// woorden per band: kort voor A1, langer voor B2 (richtlijn graded readers, ingekort tot één leesmoment)
+const GRENS={A1:[80,200],A2:[150,300],B1:[200,400],B2:[250,500]};
+L.forEach(b=>{
+  if(ids.has(b.id)) prob.push(b.id+': dubbele id'); ids.add(b.id);
+  ['titel','nl','beeld','erk'].forEach(k=>{ if(!b[k]) prob.push(b.id+': '+k+' ontbreekt') });
+  const n=b.alineas.join(' ').split(/\s+/).filter(w=>/[A-Za-z]/.test(w)).length, g=GRENS[b.erk];
+  if(!g) prob.push(b.id+': onbekende band '+b.erk); else if(n<g[0]||n>g[1]) prob.push(b.id+': '+n+' woorden, buiten '+g.join('-'));
+  if(b.woordjes.length<4) prob.push(b.id+': minstens 4 moeilijke woorden');
+  const tekst=b.alineas.join(' ').toLowerCase();
+  b.woordjes.forEach(([w,nl])=>{ if(!nl) prob.push(b.id+': '+w+' zonder vertaling'); if(!tekst.includes(w.toLowerCase().split(' ')[0].slice(0,5))) prob.push(b.id+': '+w+' staat niet in de tekst') });
+});
+ok(!prob.length,`inhoud: ${L.length} leesboekjes, lengte past bij de band, moeilijke woorden staan in de tekst`+(prob.length?'\n   '+prob.join('\n   '):''));
+ok(['A1','A2','B1','B2'].every(x=>L.filter(b=>b.erk===x).length>=2),'minstens 2 boekjes per band (A1, A2, B1, B2)');
+const {chromium}=require('playwright');
+const URL=`http://127.0.0.1:${process.argv[2]||8765}/index.html`;
+(async()=>{
+  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:900,height:1000}});
+  await c.addInitScript(()=>{ window.EON_ENDPOINT=''; localStorage.setItem('engniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',niv:7,max:7,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{}})) });
+  await c.route(/unsplash|supabase|script\.google/,r=>r.abort());
+  const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(URL); await p.waitForTimeout(700);
+  let r=await p.evaluate(()=>{ go('home'); const k=!!document.querySelector(`button.verder[onclick="go('leesboekjes')"]`); S.niv=3; go('home'); const jong=!!document.querySelector(`button.verder[onclick="go('leesboekjes')"]`); S.niv=7; return {k,jong} });
+  ok(r.k&&!r.jong,'dashboard: knop Leesboekjes vanaf groep 7, niet daarvoor');
+  r=await p.evaluate(()=>{ go('leesboekjes'); const open=[...document.querySelectorAll('details.lbband[open] summary')].map(x=>x.textContent); lbOpen('lb-a2-bus'); return {open,lang:document.querySelector('#lbTekst').getAttribute('lang'),knoppen:document.querySelectorAll('fieldset.schrcrit button').length} });
+  ok(r.open.length===1&&/^A2/.test(r.open[0])&&r.lang==='en'&&r.knoppen===3,'groep 9 krijgt band A2 open, tekst met lang="en", drie knoppen na het lezen');
+  r=await p.evaluate(()=>{ lbKlaar(2); lbOpen('lb-a2-bus'); lbKlaar(1); return {lb:S.lb['lb-a2-bus'],w:S.lbW,scherm,geenTekst:!JSON.stringify(S).includes('Hillside')} });
+  ok(r.lb&&r.lb.join()==='2,1'&&r.w===434&&r.scherm==='leesboekjes'&&r.geenTekst,'woordenteller telt op, alleen getallen bewaard ('+r.w+' woorden)');
+  ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
+  await b.close();
+  console.log(fouten?`\n${fouten} fout`:'\nLeesboekjes: alles goed'); process.exit(fouten?1:0);
+})();
