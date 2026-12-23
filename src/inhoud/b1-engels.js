@@ -304,6 +304,14 @@ function leesLeerdoelenEN(){
 // Wat tussen [[ ]] staat, hoort de leerling ook (Britse stem). Met de microfoon zegt de leerling het antwoord zelf;
 // tot en met niveau 4 staat het goede antwoord als steun in beeld (dan is het hardop lezen en nazeggen).
 const hoorDeel = s => (String(s).match(/\[\[([^\]]+)\]\]/g)||[]).map(x=>x.slice(2,-2)).join(' ');
+// lengte-cue (keuring 16): kies bij meerkeuze het goede alternatief waarvan de lengte het dichtst bij de foute keuzes ligt.
+// Zo is het goede antwoord niet steeds het langste. Bij spreken tellen alle alternatieven gewoon mee.
+function zegMcGoed(v){
+  const alle=[v.goed].concat(v.ook||[]), fl=v.fout.map(f=>String(f[0]).length);
+  if(alle.length<2||!fl.length) return v.goed;
+  const gem=fl.reduce((a,b)=>a+b,0)/fl.length;
+  return alle.reduce((best,x)=>Math.abs(x.length-gem)<Math.abs(best.length-gem)?x:best,v.goed);
+}
 function zegEN(def,regels){
   const alg=regels.filter(x=>/^uitleg:/.test(x)).map(x=>x.slice(7).trim()).join(' ');
   const pool=regels.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const q=parseMC(x); const [g,...ook]=q.goed.split(' / ').map(y=>y.trim()); q.goed=g; q.ook=ook; if(!q.uitleg) q.uitleg=alg; return q });
@@ -312,7 +320,7 @@ function zegEN(def,regels){
     gen:r=>Object.assign({},r.pick(pool)),
     dictee:v=>hoorDeel(v.vraag),
     vraag:v=>`${opdr}<br>${enM(v.vraag)}`,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f[0],false,f[1]||'Dit past niet bij de situatie of de vraag.',f[2]||def.tag||'reageren'])),
+    opties:v=>[[zegMcGoed(v),true]].concat(v.fout.map(f=>[f[0],false,f[1]||'Dit past niet bij de situatie of de vraag.',f[2]||def.tag||'reageren'])),
     goedUitleg:v=>enM(v.uitleg||''),
     zeg:v=>({opdracht:'🗣️ '+opdr+' Zeg het hardop in het Engels.',toon:def.niv<=4?v.goed:'',nl:enM(v.vraag),horen:hoorDeel(v.vraag),doel:v.goed,ook:v.ook}),
     pool},def));

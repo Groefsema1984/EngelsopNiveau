@@ -538,6 +538,7 @@ THERE_S_MANY | There is three books | There is three books on the table.
 THE_FALL_SEASON | the summer season | 1Sunny Bay Holiday Park is looking for friendly and energetic staff for the summer season (June – September).
 THE_SENT_END | an. | Kies a of an.
 THE_SENT_END | the. | a, an en the. a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
+TO_TOO | , to | entirely convinced, to
 USE_TO_VERB | use to | I use to play the piano when I was young.
 USE_TO_VERB | use to | We use to live in a flat, but now we have a house.
 VLAKBIJ | vlakbij | Het station ligt vlakbij, maar daar staat niets over hulp van het personeel.
@@ -546,6 +547,7 @@ WEEKDAGEN_MAANDEN | December | Opening hours: daily 10.00 – 18.00 (closed 24�
 WEEKDAGEN_MAANDEN | Donderdag | Je hoorde: Thursday the third of three. Dat betekent: Donderdag de derde van drie.
 WHETHER | the question of whether | Few issues divide parents, teachers and students as much as the question of whether smartphones belong in the classroom. Having experienced both, I would argue 
 WHOLE_LOT | whole bunch | Spreektaal (a whole bunch).
+WIFI | wifi | Do you have wifi here?
 WIFI | wifi | Is there wifi in the hotel?
 WIJ_LOOP | We is | We is in the garden.
 WIJ_LOOP | We is | We is meer dan één persoon: are.
