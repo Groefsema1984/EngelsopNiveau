@@ -99,6 +99,7 @@ jobs:
           node tools/gesprektest.js
           node tools/schrijftest.js
           node tools/leesboekjestest.js
+          node tools/klassikaaltest.js
           node tools/examentest.js
           node tools/typentest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
