@@ -81,7 +81,7 @@ function wmKlaar(){
   for(const x of WT_BANDEN){ if(!uit[x]||wmScore(uit[x])<.8){ band=x; break } }
   const min=Math.max(1,Math.round((Date.now()-WM.start)/60000));
   S.wtMeter={n,band,d:wtDag(),b}; WM=null;
-  try{ S.tijd=(S.tijd||0)+min*60; bewaar() }catch(e){}
+  try{ woordTijd(min*60); bewaar() }catch(e){}
   const tot=wtWoordenschat(), doel=wtDoel(S.niv);
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:#c8651a">Woordenschatmeter</span>
    <h2>Je kent ± ${tot.toLocaleString('nl-NL')} Engelse woorden</h2>${balk(Math.round(100*tot/doel),'#c8651a')}
@@ -150,7 +150,7 @@ function wfVolgende(){ if(!WFR) return; if(WFR.i<WFR.rij.length-1){ WFR.i++; go(
 function wfStoppen(){ WFR=null; try{ bewaar() }catch(e){} go('woorden') }
 function wfKlaar(){
   const g=WFR.goed, n=WFR.rij.length, min=Math.max(1,Math.round((Date.now()-WFR.start)/60000)); WFR=null;
-  try{ S.tijd=(S.tijd||0)+min*60; bewaar() }catch(e){}
+  try{ woordTijd(min*60); bewaar() }catch(e){}
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:#c8651a">Woordfamilies</span><div class="cijfer vold">${g}</div><h2>${g} van de ${n} goed</h2>
    <p class="zacht">Tip: kijk naar het woord vóór het gat. Na <i>a</i>, <i>the</i> of <i>my</i> komt vaak een zelfstandig naamwoord, na <i>is</i> of <i>very</i> vaak een bijvoeglijk naamwoord en na een werkwoord vaak een bijwoord op <i>-ly</i>.</p>
    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('woorden')">Naar de woordtrainer</button><button class="knop" onclick="wfStart()">Nog een ronde</button></div></div></div>`});
