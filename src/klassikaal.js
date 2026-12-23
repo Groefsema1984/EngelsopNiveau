@@ -7,11 +7,11 @@ const KL_NIV_MAX=4;
 let KL=null;
 // Wat hoor je? werkt alleen als het plaatje het woord echt laat zien. Niet bij woorden met een plaatje dat ook bij een ander
 // woord in het thema hoort (alle dagen 📅), bij plaatjes die alleen iets oproepen (eleven ⚽, twelve 🥚) en bij de maanden.
-const KL_RAAD_NIET=['weather','eleven','twelve','cheap','team','game','park','win','nurse','vet','shop assistant','go shopping','money','marbles','playground'];
+const KL_RAAD_NIET=['weather','eleven','twelve','cheap','team','game','park','win','nurse','vet','shop assistant','go shopping','money','marbles','playground','cold'];
 const KL_RAAD_THEMA_NIET=['De maanden van het jaar'];
 // keuring 16: woorden waarvan de plaatjes op het bord op elkaar lijken. Die komen nooit samen in één ronde van Wat hoor je?
 const KL_SAMEN=[['mother','aunt'],['father','uncle'],['grandma','grandparents'],['grandpa','grandparents'],['sister','twins'],['family','grandparents','twins'],
-  ['bed','bedroom'],['hand','finger'],['foot','leg'],['eye','face','head','mouth','nose','hair'],['rain','cloud'],['bird','chicken','duck'],['bread','sandwich'],['train','tram','underground','station'],['boat','ferry'],['car','taxi'],['bike','motorbike','scooter'],
+  ['bed','bedroom'],['hand','finger'],['foot','leg'],['eye','face','head','mouth','nose','hair'],['rain','cloud','wind'],['bird','chicken','duck'],['bread','sandwich'],['train','tram','underground','station'],['boat','ferry'],['car','taxi'],['bike','motorbike','scooter'],
   ['baker','cook'],['cold','snow'],['sun','cold'],['yellow','gold','orange'],['shoes','boots'],['hat','cap'],['pen','pencil','crayon'],['book','notebook'],['draw','paint'],['doll','teddy bear'],['street','bus stop']];
 const klSamen=(a,b)=>KL_SAMEN.some(g=>g.includes(a)&&g.includes(b));
 // bij Woorden leren geen plaatje als het plaatje alleen iets oproept en het woord niet laat zien (eleven ⚽, twelve 🥚, jump 🦘)
