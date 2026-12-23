@@ -11,13 +11,13 @@ const KL_RAAD_NIET=['weather','eleven','twelve','cheap','team','game','park','wi
 const KL_RAAD_THEMA_NIET=['De maanden van het jaar'];
 // keuring 16: woorden waarvan de plaatjes op het bord op elkaar lijken. Die komen nooit samen in één ronde van Wat hoor je?
 const KL_SAMEN=[['mother','aunt'],['father','uncle'],['grandma','grandparents'],['grandpa','grandparents'],['sister','twins'],['family','grandparents','twins'],
-  ['bed','bedroom'],['hand','finger'],['foot','leg'],['eye','face','head','mouth','nose'],['train','tram','underground','station'],['boat','ferry'],['car','taxi'],['bike','motorbike','scooter'],
+  ['bed','bedroom'],['hand','finger'],['foot','leg'],['eye','face','head','mouth','nose','hair'],['rain','cloud'],['bird','chicken','duck'],['bread','sandwich'],['train','tram','underground','station'],['boat','ferry'],['car','taxi'],['bike','motorbike','scooter'],
   ['baker','cook'],['cold','snow'],['sun','cold'],['yellow','gold','orange'],['shoes','boots'],['hat','cap'],['pen','pencil','crayon'],['book','notebook'],['draw','paint'],['doll','teddy bear'],['street','bus stop']];
 const klSamen=(a,b)=>KL_SAMEN.some(g=>g.includes(a)&&g.includes(b));
 // bij Woorden leren geen plaatje als het plaatje alleen iets oproept en het woord niet laat zien (eleven ⚽, twelve 🥚, jump 🦘)
-const KL_GEEN_PLAATJE=['eleven','twelve','jump','marbles','cheap','vet','nurse','win','team'];
+const KL_GEEN_PLAATJE=['eleven','twelve','jump','marbles','cheap','vet','nurse','win','team','playground','shop assistant'];
 function klRaadPool(t){ if(KL_RAAD_THEMA_NIET.includes(t.naam)) return []; const tel={}; t.lijst.forEach(e=>{ tel[e.pic]=(tel[e.pic]||0)+1 });
-  return t.lijst.filter(e=>tel[e.pic]===1&&!KL_RAAD_NIET.includes(e.w)) }
+  return t.lijst.filter(e=>tel[e.pic]===1&&!KL_RAAD_NIET.includes(e.w)&&!KL_GEEN_PLAATJE.includes(e.w)) }
 function klThemas(){ return (typeof WT_BESTAAND!=='undefined'?WT_BESTAAND:[]).filter(t=>t.niv<=KL_NIV_MAX).map(t=>({naam:t.naam,niv:t.niv,lijst:t.lijst.filter(e=>e&&e.w&&e.pic)})).filter(t=>t.lijst.length>=6).sort((a,b)=>a.niv-b.niv) }
 const klGroep=niv=>niv<=2?'groep 3-4':'groep 5-6';
 function klSpreek(w,langzaam){ try{ stopVoorlezen(); ontgrendelAudio() }catch(e){} speelStukken([{taal:'en',t:w}],langzaam?.7:.9,false) }

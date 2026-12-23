@@ -35,9 +35,12 @@ function lbKlaar(o){
   // boekjes in de band gelezen zijn, staat de band erboven open. Te moeilijk: de band eronder, als die er is.
   const i=LB_BANDEN.indexOf(b.erk), alles=LEESBOEKJES.filter(x=>x.erk===b.erk).every(x=>st[x.id]);
   let tip='';
-  if(o===0){ if(alles&&i<LB_BANDEN.length-1){ S.lbBand=LB_BANDEN[i+1]; tip=`Je hebt alle boekjes van ${b.erk} gelezen. Probeer nu ${LB_BANDEN[i+1]}.` } else tip='Fijn, zo hoort het. Lees veel boekjes zoals dit.' }
+  // makkelijk: nooit omlaag. te moeilijk: nooit omhoog.
+  const nu=LB_BANDEN.indexOf(LB_BANDEN.includes(S.lbBand)?S.lbBand:lbBandVoor(S.niv||5));
+  if(o===0){ const doel=alles&&i<LB_BANDEN.length-1?i+1:i, nieuw=Math.max(nu,doel); S.lbBand=LB_BANDEN[nieuw];
+    tip=nieuw>nu?`Je hebt alle boekjes van ${b.erk} gelezen. Probeer nu ${LB_BANDEN[nieuw]}.`:'Fijn, zo hoort het. Lees veel boekjes zoals dit.' }
   else if(o===1) tip='Precies goed. Zo leer je de meeste woorden.';
-  else if(i>0){ S.lbBand=LB_BANDEN[i-1]; tip=`Kies de volgende keer een boekje van ${LB_BANDEN[i-1]}. Makkelijk lezen werkt het best.` }
+  else if(i>0){ const nieuw=Math.min(nu,i-1); S.lbBand=LB_BANDEN[nieuw]; tip=`Kies de volgende keer een boekje van ${LB_BANDEN[nieuw]}. Makkelijk lezen werkt het best.` }
   else tip='Laat het boekje voorlezen en lees mee. Dat helpt.';
   bewaar(); try{ stopVoorlezen() }catch(e){}
   melding(`${lbWoorden(b)} woorden erbij. ${tip}`); LB=null; go('leesboekjes');

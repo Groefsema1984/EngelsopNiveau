@@ -36,6 +36,8 @@ const URL=`http://127.0.0.1:${process.argv[2]||8765}/index.html`;
   r=await p.evaluate(()=>{ S.lb={}; S.lbBand=null; lbOpen('lb-a2-bus'); lbKlaar(2); const na2=S.lbBand; go('leesboekjes'); const open=document.querySelector('details.lbband[open] summary').textContent;
     lbOpen('lb-a1-hoed'); lbKlaar(2); const a1=S.lbBand; lbOpen('lb-a1-hoed'); lbKlaar(0); const een=S.lbBand; lbOpen('lb-a1-pip'); lbKlaar(0); return {na2,open,a1,een,alles:S.lbBand} });
   ok(r.na2==='A1'&&/^A1/.test(r.open)&&r.a1==='A1'&&r.een==='A1'&&r.alles==='A2','oordeel telt: te moeilijk = band lager (niet onder A1), makkelijk = band hoger pas als alle boekjes van de band gelezen zijn');
+  r=await p.evaluate(()=>{ S.lb={}; S.lbBand='B1'; lbOpen('lb-a1-hoed'); lbKlaar(0); lbOpen('lb-a1-pip'); lbKlaar(0); const b1=S.lbBand; S.lbBand='A1'; lbOpen('lb-b2-signaal'); lbKlaar(2); return {b1,a1:S.lbBand} });
+  ok(r.b1==='B1'&&r.a1==='A1','B1-leerling gaat na makkelijke A1-boekjes niet omlaag; A1-leerling gaat na een te moeilijk B2-boekje niet omhoog');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
   await b.close();
   console.log(fouten?`\n${fouten} fout`:'\nLeesboekjes: alles goed'); process.exit(fouten?1:0);

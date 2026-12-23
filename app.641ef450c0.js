@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '3650b50811';
+const BOUW = '641ef450c0';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2100,7 +2100,8 @@ woordenEN(3,'weer','Dagen en weer',[
   'cloud|wolk|A big grey ~.|☁️','weather|weer|What is the ~ like?|🌦️',
   'Tuesday|dinsdag|On ~ I have swimming.|📅',
   'Friday|vrijdag|On ~ we eat pizza.|📅',
-  'cold|koud|It is ~ in winter.|🥶']);
+  'cold|koud|It is ~ in winter.|🥶',
+  'rainbow|regenboog|After the rain, I can see a ~.|🌈']);
 woordenEN(3,'sport','Sport en spel',[
   'football|voetbal|I play ~ on Saturday.|⚽','swimming|zwemmen|~ is fun in summer.|🏊','ball|bal|Kick the ~!|⚽','bike|fiets|I go to school by ~.|🚲',
   'game|spel, spelletje|Let\'s play a ~.|🎲','team|team, ploeg|We are a good ~.|👥','dance|dansen|I like to ~.|💃','run|rennen|I can ~ fast.|🏃',
@@ -14163,9 +14164,12 @@ function lbKlaar(o){
   // boekjes in de band gelezen zijn, staat de band erboven open. Te moeilijk: de band eronder, als die er is.
   const i=LB_BANDEN.indexOf(b.erk), alles=LEESBOEKJES.filter(x=>x.erk===b.erk).every(x=>st[x.id]);
   let tip='';
-  if(o===0){ if(alles&&i<LB_BANDEN.length-1){ S.lbBand=LB_BANDEN[i+1]; tip=`Je hebt alle boekjes van ${b.erk} gelezen. Probeer nu ${LB_BANDEN[i+1]}.` } else tip='Fijn, zo hoort het. Lees veel boekjes zoals dit.' }
+  // makkelijk: nooit omlaag. te moeilijk: nooit omhoog.
+  const nu=LB_BANDEN.indexOf(LB_BANDEN.includes(S.lbBand)?S.lbBand:lbBandVoor(S.niv||5));
+  if(o===0){ const doel=alles&&i<LB_BANDEN.length-1?i+1:i, nieuw=Math.max(nu,doel); S.lbBand=LB_BANDEN[nieuw];
+    tip=nieuw>nu?`Je hebt alle boekjes van ${b.erk} gelezen. Probeer nu ${LB_BANDEN[nieuw]}.`:'Fijn, zo hoort het. Lees veel boekjes zoals dit.' }
   else if(o===1) tip='Precies goed. Zo leer je de meeste woorden.';
-  else if(i>0){ S.lbBand=LB_BANDEN[i-1]; tip=`Kies de volgende keer een boekje van ${LB_BANDEN[i-1]}. Makkelijk lezen werkt het best.` }
+  else if(i>0){ const nieuw=Math.min(nu,i-1); S.lbBand=LB_BANDEN[nieuw]; tip=`Kies de volgende keer een boekje van ${LB_BANDEN[nieuw]}. Makkelijk lezen werkt het best.` }
   else tip='Laat het boekje voorlezen en lees mee. Dat helpt.';
   bewaar(); try{ stopVoorlezen() }catch(e){}
   melding(`${lbWoorden(b)} woorden erbij. ${tip}`); LB=null; go('leesboekjes');
@@ -14202,13 +14206,13 @@ const KL_RAAD_NIET=['weather','eleven','twelve','cheap','team','game','park','wi
 const KL_RAAD_THEMA_NIET=['De maanden van het jaar'];
 // keuring 16: woorden waarvan de plaatjes op het bord op elkaar lijken. Die komen nooit samen in één ronde van Wat hoor je?
 const KL_SAMEN=[['mother','aunt'],['father','uncle'],['grandma','grandparents'],['grandpa','grandparents'],['sister','twins'],['family','grandparents','twins'],
-  ['bed','bedroom'],['hand','finger'],['foot','leg'],['eye','face','head','mouth','nose'],['train','tram','underground','station'],['boat','ferry'],['car','taxi'],['bike','motorbike','scooter'],
+  ['bed','bedroom'],['hand','finger'],['foot','leg'],['eye','face','head','mouth','nose','hair'],['rain','cloud'],['bird','chicken','duck'],['bread','sandwich'],['train','tram','underground','station'],['boat','ferry'],['car','taxi'],['bike','motorbike','scooter'],
   ['baker','cook'],['cold','snow'],['sun','cold'],['yellow','gold','orange'],['shoes','boots'],['hat','cap'],['pen','pencil','crayon'],['book','notebook'],['draw','paint'],['doll','teddy bear'],['street','bus stop']];
 const klSamen=(a,b)=>KL_SAMEN.some(g=>g.includes(a)&&g.includes(b));
 // bij Woorden leren geen plaatje als het plaatje alleen iets oproept en het woord niet laat zien (eleven ⚽, twelve 🥚, jump 🦘)
-const KL_GEEN_PLAATJE=['eleven','twelve','jump','marbles','cheap','vet','nurse','win','team'];
+const KL_GEEN_PLAATJE=['eleven','twelve','jump','marbles','cheap','vet','nurse','win','team','playground','shop assistant'];
 function klRaadPool(t){ if(KL_RAAD_THEMA_NIET.includes(t.naam)) return []; const tel={}; t.lijst.forEach(e=>{ tel[e.pic]=(tel[e.pic]||0)+1 });
-  return t.lijst.filter(e=>tel[e.pic]===1&&!KL_RAAD_NIET.includes(e.w)) }
+  return t.lijst.filter(e=>tel[e.pic]===1&&!KL_RAAD_NIET.includes(e.w)&&!KL_GEEN_PLAATJE.includes(e.w)) }
 function klThemas(){ return (typeof WT_BESTAAND!=='undefined'?WT_BESTAAND:[]).filter(t=>t.niv<=KL_NIV_MAX).map(t=>({naam:t.naam,niv:t.niv,lijst:t.lijst.filter(e=>e&&e.w&&e.pic)})).filter(t=>t.lijst.length>=6).sort((a,b)=>a.niv-b.niv) }
 const klGroep=niv=>niv<=2?'groep 3-4':'groep 5-6';
 function klSpreek(w,langzaam){ try{ stopVoorlezen(); ontgrendelAudio() }catch(e){} speelStukken([{taal:'en',t:w}],langzaam?.7:.9,false) }
