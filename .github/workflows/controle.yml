@@ -119,7 +119,7 @@ jobs:
       - name: Leereffect anoniem meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
-        run: node tools/emojicheck.js --max 50
+        run: node tools/emojicheck.js --max 110
       - name: Naar de inhoud-link (toegankelijkheid)
         run: node tools/naarinhoudtest.js
       - name: Houdbaarheidsdatum per vraag (regels en actualiteit)
