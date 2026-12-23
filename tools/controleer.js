@@ -27,10 +27,12 @@ const LANG2_UIT=new Set(['W4.vrijetijd.vertalen','W4.vrijetijd.context','M3.cult
 const RANG_BEKEND=JSON.parse(fs.readFileSync(path.join(__dirname,'lengterang-bekend.json'),'utf8')); let rangBekend=0; const rangOpgelost=[], rangNieuw={};
 const lengteRang=(L,g)=>1+L.filter((y,j)=>j!==g&&y>L[g]).length;
 // verdeling in procenten per rang: [rang 1, rang 2, rang 3, rang 4, rang 5+]
-const rangPct=(rang,n)=>rang.slice(1).map(k=>Math.round(100*k/n));
+// exact, zonder afronden: 40,3% valt boven de grens. Opslaan gebeurt naar boven afgerond op 0,1% (rangOpslag).
+const rangPct=(rang,n)=>rang.slice(1).map(k=>100*k/n);
+const rangOpslag=p=>p.map(x=>Math.ceil(10*x-1e-9)/10);
 // oordeel: elke rang mag hoogstens 40% zijn. Een bekend leerdoel mag per rang niet boven zijn opgeslagen waarde komen.
 const rangOordeel=(rang,n,bekend)=>{ if(n<6) return null; const p=rangPct(rang,n);
-  for(let i=0;i<p.length;i++){ if(p[i]>100*LANG_GRENS&&(!bekend||p[i]>(bekend[i]||0))) return {rang:i+1,pct:p[i],bekend:bekend?(bekend[i]||0):null} }
+  for(let i=0;i<p.length;i++){ if(p[i]>100*LANG_GRENS&&(!bekend||p[i]>(bekend[i]||0))) return {rang:i+1,pct:Math.round(10*p[i])/10,bekend:bekend?(bekend[i]||0):null} }
   return null };
 const rangBoven=(rang,n)=>n>=6&&rangPct(rang,n).some(x=>x>100*LANG_GRENS);
 // zelftest van de meting (keuring 16: elke rang, de bekend-lijst, een nieuw leerdoel)
@@ -44,7 +46,9 @@ const rangBoven=(rang,n)=>n>=6&&rangPct(rang,n).some(x=>x>100*LANG_GRENS);
   { const o=rangOordeel([0,7,1,1,1,0],10,[60,20,10,10,0]); t(o&&o.rang===1,'bekend, rang 1 gestegen') }
   { const o=rangOordeel([0,1,5,2,2,0],10,[60,20,10,10,0]); t(o&&o.rang===2,'bekend, rang 2 nu boven 40 en boven bekend') }
   { const o=rangOordeel([0,1,1,2,6,0],10,[60,20,10,10,0]); t(o&&o.rang===4,'bekend, rang 4 nu boven 40') }
-  t(rangOordeel([0,1,4,3,2,0],10,[60,20,10,10,0])===null,'bekend, rang stijgt maar blijft onder 40'); } let totMc=0, totLang=0, maxLang=0;   // lengte-cue totaal (kwaliteitsnorm 6)
+  t(rangOordeel([0,1,4,3,2,0],10,[60,20,10,10,0])===null,'bekend, rang stijgt maar blijft onder 40');
+  { const o=rangOordeel([0,121,60,60,59,0],300,null); t(o&&o.rang===1&&o.pct===40.3,'40,3% is boven de grens') }
+  t(rangOordeel([0,120,60,60,60,0],300,null)===null,'precies 40% mag'); } let totMc=0, totLang=0, maxLang=0;   // lengte-cue totaal (kwaliteitsnorm 6)
 const UITLEG_PER_KEUZE=ld=>/^L\d+\.(hoofdzaak|verbanden|kritisch|fictie)$|^G\d+\.foutwoord$|^M\d+\.cultuur$/.test(ld.id);
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
@@ -93,7 +97,7 @@ for(const ld of LDS){
   totMc+=lmc; totLang+=llang; if(lmc>=6) maxLang=Math.max(maxLang,llang/lmc);
   { const b=RANG_BEKEND[ld.id], r=LANG2_UIT.has(ld.id)?null:rangOordeel(rang,lmc,b);
     if(r) meld(ld,'goede antwoord te vaak op lengterang '+r.rang+' (1 = langst): '+r.pct+'% (grens '+100*LANG_GRENS+'%'+(r.bekend!==null?', bekend '+r.bekend+'%':'')+')');
-    else if(b&&rangBoven(rang,lmc)){ rangBekend++; const p=rangPct(rang,lmc); if(p.some((x,i)=>x<(b[i]||0))) rangNieuw[ld.id]=p.map((x,i)=>Math.min(x,b[i]||0)) }
+    else if(b&&rangBoven(rang,lmc)){ rangBekend++; const p=rangOpslag(rangPct(rang,lmc)); if(p.some((x,i)=>x<(b[i]||0))) rangNieuw[ld.id]=p.map((x,i)=>Math.min(x,b[i]||0)) }
     else if(b) rangOpgelost.push(ld.id) }
   if(lmc>=6&&llang2/lmc>LANG_GRENS&&!LANG2_UIT.has(ld.id)) meld(ld,'goede antwoord te vaak net het langst (meer dan 1,1 x): '+Math.round(100*llang2/lmc)+'% (grens '+100*LANG_GRENS+'%)');
   if(lmc>=6&&llang/lmc>LANG_GRENS){ if(LANG_UIT(ld)){ console.log('⚠',ld.id,'goede antwoord vaak het langst ('+Math.round(100*llang/lmc)+'%, woordenlijst)'); waarsch++ } else meld(ld,'goede antwoord te vaak duidelijk het langst: '+Math.round(100*llang/lmc)+'% (grens '+100*LANG_GRENS+'%)') }
