@@ -8,7 +8,7 @@ woordenEN(3,'huis','In huis',[
   'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|<i class="ik ik-trap"></i>',
   'toilet|wc|Where is the ~, please?|🚽',
   'lamp|lamp|Turn on the ~.|💡',
-  'floor|vloer|My toys are on the ~.|🟫']);
+  'floor|vloer|My toys are on the ~.|']);
 woordenEN(3,'weer','Dagen en weer',[
   'Monday|maandag|On ~ I go to school.|📅','Wednesday|woensdag|On ~ afternoon I play football.|📅','Saturday|zaterdag|On ~ we go shopping.|📅','Sunday|zondag|On ~ I visit grandma.|📅',
   'sun|zon|The ~ is hot.|☀️','rain|regen|I don\'t like the ~.|🌧️','snow|sneeuw|We play in the ~.|❄️','wind|wind|The ~ is strong today.|🌬️',

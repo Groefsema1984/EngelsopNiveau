@@ -16,7 +16,7 @@ woordenEN(9,'techniek','Technologie',[
 woordenEN(9,'reizen','Reizen en vervoer',[
   'destination|bestemming|Our final ~ is Rome.|📍','departure|vertrek|The ~ is at 7.30.|🛫||arrival','arrival|aankomst|Check the ~ time on the board.|🛬||departure','delay|vertraging|There is a two-hour ~.|⏳',
   'cancel|afzeggen, annuleren|The flight was ~led because of the storm.|❌||book','book|boeken, reserveren|We ~ed a hotel online.|📅|reserve|cancel','accommodation|accommodatie, verblijf|The price includes ~.|🏨','luggage|bagage|You can take one piece of hand ~.|🧳|baggage|',
-  'abroad|in of naar het buitenland|I\'d love to study ~.|🌍||at home','passenger|passagier|All ~s must wear a seat belt.|🧍','sightseeing|bezienswaardigheden bekijken|We spent the day ~.|📸','commute|forenzen, woon-werkverkeer|My ~ takes an hour.|🚆',
+  'abroad|in of naar het buitenland|I\'d love to study ~.|🌍||at home','passenger|passagier|All ~s must wear a seat belt.|💺','sightseeing|bezienswaardigheden bekijken|We spent the day ~.|📸','commute|forenzen, woon-werkverkeer|My ~ takes an hour.|🚆',
   'crowded|druk, vol mensen|The beach was very ~.|👥|packed|empty','domestic|binnenlands|Most ~ flights are short.|🏠||international','punctual|stipt, op tijd|The trains in Japan are very ~.|⏰|on time|late','journey|reis, tocht|The ~ to Scotland took ten hours.|🛤️|trip|','board|instappen|Passengers can now ~ the plane.|🚪|get on|get off','spacious|ruim|Our hotel room was very ~.|🛏️|roomy|cramped']);
 PG({id:'W9.valkuilen',optEN:false,niv:9,dom:'W',sub:'valkuilen',naam:'Valse vrienden in teksten',opdracht:'Wat betekent het vetgedrukte woord hier?',
   uitleg:'Let op valse vrienden in teksten en examens: [[actually]] = eigenlijk, in werkelijkheid (niet actueel); [[eventually]] = uiteindelijk (niet eventueel); [[sympathetic]] = meelevend (niet sympathiek); [[sensible]] = verstandig (niet sensibel); [[cost]] = kosten (niet de kost).'},[
@@ -280,7 +280,7 @@ PE({id:'M9.presenteren',niv:9,dom:'M',sub:'presenteren',naam:'Iets uitleggen of 
 // ---------- Niveau 10: woordenschat ----------
 woordenEN(10,'samenleving','Samenleving en nieuws',[
   'government|regering, overheid|The ~ wants to build more houses.|🏛️','election|verkiezing|Who will win the next ~?|🗳️||','law|wet|There is a new ~ against smoking.|⚖️|rule|','crime|misdaad|~ in the city has fallen.|🚨',
-  'citizen|burger|Every ~ has the right to vote.|🧑‍🤝‍🧑','protest|protesteren, protest|Students ~ed against the plans.|📢|demonstrate|support','poverty|armoede|Millions of children live in ~.|🏚️||wealth','equal|gelijk|Men and women should get ~ pay.|⚖️||unequal',
+  'citizen|burger|Every ~ has the right to vote.|👥','protest|protesteren, protest|Students ~ed against the plans.|📢|demonstrate|support','poverty|armoede|Millions of children live in ~.|🏚️||wealth','equal|gelijk|Men and women should get ~ pay.|⚖️||unequal',
   'decrease|afnemen, verminderen|The number of smokers has ~d.|📉|decline|increase','opinion|mening|In my ~, the law is unfair.|💭|view|','issue|kwestie, probleem|Climate change is an important ~.|❗|problem|','reliable|betrouwbaar|Is this news source ~?|✅|trustworthy|unreliable',
   'accuse|beschuldigen|He was ~d of theft.|👉|blame|defend','legal|legaal, wettelijk|Is it ~ to cycle on the pavement?|✔️|lawful|illegal','victim|slachtoffer|The ~ was taken to hospital.|🤕||offender','rural|landelijk, op het platteland|Many ~ areas have no bus.|🌾||urban']);
 woordenEN(10,'studie','Studie en loopbaan',[

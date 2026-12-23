@@ -12,7 +12,7 @@ woordenEN(3,'lichaam','Mijn hoofd en lijf',[
   'mouth|mond|Open your ~, please.|👄','hair|haar|She has long ~.|💇','hand|hand|Raise your ~.|✋','foot|voet|My ~ hurts.|🦶',
   'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.']);
 woordenEN(3,'speelgoed','Speelgoed en buiten spelen',[
-  'roller skates|rolschaatsen|I go to the park on my ~.|<i class="ik ik-rolschaats"></i>','doll|pop|My ~ has a red dress.|🎎','kite|vlieger|Let\'s fly a ~!|🪁','swing|schommel|I love the ~ in the park.',
+  'roller skates|rolschaatsen|I go to the park on my ~.|<i class="ik ik-rolschaats"></i>','doll|pop|My ~ has a red dress.|🎎','kite|vlieger|Let\'s fly a ~!|<i class="ik ik-vlieger"></i>','swing|schommel|I love the ~ in the park.',
   'slide|glijbaan|Go down the ~!|<i class="ik ik-glijbaan"></i>','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',
   'skipping rope|springtouw|Can you jump with a ~?|<i class="ik ik-springtouw"></i>','marbles|knikkers|We play ~ in the playground.|🔵','sandpit|zandbak|The little children play in the ~.|🏖️','playground|schoolplein, speelplaats|We play tag in the ~.|🏫']);
 
@@ -37,7 +37,7 @@ woordenEN(5,'feest','Feest vieren',[
   'Easter|Pasen|At ~ we look for chocolate eggs.|🐣','decorate|versieren|Let\'s ~ the room with balloons.|🎈','wrap|inpakken|Can you help me ~ this present?|🎁||unwrap','card|kaart(je)|I wrote a birthday ~ for my aunt.|💌']);
 woordenEN(5,'winkel','In de winkel',[
   'supermarket|supermarkt|We buy our food at the ~.|🛒','bakery|bakkerij|I buy bread at the ~.|🥖','price|prijs|What is the ~ of this T-shirt?|🏷️','pay|betalen|Can I ~ by card?|💳',
-  'change|wisselgeld|Here is your ~.|<i class="ik ik-munt"></i>','queue|rij (wachtrij)|There is a long ~ at the till.|🧍','sale|uitverkoop|Everything is cheaper in the ~.|🏷️','size|maat|What ~ are you? Medium?|👕',
+  'change|wisselgeld|Here is your ~.|<i class="ik ik-munt"></i>','queue|rij (wachtrij)|There is a long ~ at the till.|🚶🚶🚶','sale|uitverkoop|Everything is cheaper in the ~.|🏷️','size|maat|What ~ are you? Medium?|👕',
   'try on|passen (kleding)|Can I ~ these jeans?|👖','expensive|duur|This bike is too ~.|💰||cheap','cash|contant geld|Do you want to pay in ~?|💶','basket|mandje|Put the apples in the ~.|🧺']);
 woordenEN(5,'karakter','Hoe is iemand?',[
   'kind|aardig|My neighbour is very ~. She always helps me.|🤗|nice|mean','shy|verlegen|He is ~ and doesn\'t talk much.|🙈||confident','brave|dapper|The ~ girl saved the cat.|🦸||scared','lazy|lui|My brother is ~. He stays in bed all day.|😴||hard-working',
