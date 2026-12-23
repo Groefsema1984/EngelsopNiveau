@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd1af261f58';
+const BOUW = '3650b50811';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -9705,16 +9705,16 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
   const KWT_UITLEG='Je krijgt een zin, een woord in hoofdletters en een tweede zin met een gat. Maak de tweede zin af, zodat hij hetzelfde betekent als de eerste. Gebruik 2 tot 5 woorden, inclusief het gegeven woord, en verander dat woord niet. Een samentrekking zoals haven\'t telt als twee woorden.';
   const kwt=(a,woord,b)=>`@${a} <b lang="en">${woord}</b> → ${b}`;
   const KWT=[
-    [kwt("I last saw Anna three years ago.","HAVEN'T","I ___ three years."),"haven't seen Anna for",["have not seen Anna for","haven't seen her for","have not seen her for"],"haven't seen Anna since§Since hoort bij een beginpunt. Bij een tijdsduur (three years): for.","didn't see Anna for§Het gaat tot nu toe: present perfect, haven't seen."],
+    [kwt("I last saw Anna three years ago.","HAVEN'T","I ___ three years."),"haven't seen Anna for",["have not seen Anna for","haven't seen her for","have not seen her for","haven't seen Anna in","haven't seen her in"],"haven't seen Anna since§Since hoort bij een beginpunt. Bij een tijdsduur (three years): for.","didn't see Anna for§Het gaat tot nu toe: present perfect, haven't seen."],
     [kwt("It isn't necessary for you to come.","HAVE","You ___ come."),"don't have to",["do not have to"],"mustn't have to§Mustn't en have to samen kan niet.","haven't to§In het Engels zeg je don't have to."],
     [kwt("They will build a new school next year.","BE","A new school ___ next year."),"will be built",["is going to be built","'s going to be built"],"will be build§Na be komt het voltooid deelwoord: built.","will built§Na will komt be + voltooid deelwoord: will be built."],
     [kwt("I'm sorry that I didn't study harder.","WISH","I ___ harder."),"wish I had studied",["wish I'd studied","wish that I had studied","wish that I'd studied"],"wish I studied§Spijt over het verleden: wish + past perfect (had studied).","wish I would study§Wish + would gaat over iets wat je anders wilt zien, niet over spijt achteraf."],
-    [kwt("'I'll call you tomorrow,' Tom said to me.","WOULD","Tom told me that he ___ the next day."),"would call me",["would phone me","would ring me","would give me a call","would give me a ring"],"will call me§In de indirecte rede wordt will: would.","would called me§Na would komt het hele werkwoord: call."],
+    [kwt("'I'll call you tomorrow,' Tom said to me.","WOULD","Tom told me that he ___ the next day."),"would call me",["would phone me","would ring me","would give me a call","would give me a ring","would phone me up"],"will call me§In de indirecte rede wordt will: would.","would called me§Na would komt het hele werkwoord: call.","'d call me§'d is een samentrekking van would. Het woord in hoofdletters (WOULD) gebruik je voluit en verander je niet."],
     [kwt("Perhaps she missed the train.","MIGHT","She ___ the train."),"might have missed",["might've missed"],"might missed§Na might komt have + voltooid deelwoord.","might has missed§Na might komt altijd have, nooit has."],
     [kwt("Although it was raining, we went for a walk.","SPITE","We went for a walk ___ the rain."),"in spite of",[],"despite of§Despite gebruik je zonder of. Met spite: in spite of.","in spite§In spite heeft of nodig."],
     [kwt("I didn't go to the party because I was ill.","IF","I would have gone to the party ___ ill."),"if I hadn't been",["if I had not been"],"if I wasn't§Het gaat over het verleden: third conditional met had (not) been.","if I haven't been§In de third conditional staat de past perfect: hadn't been."],
     [kwt("He started playing the piano five years ago.","BEEN","He ___ the piano for five years."),"has been playing",["'s been playing"],"is playing§Bij for five years tot nu toe: present perfect continuous.","has been play§Na been komt de -ing-vorm."],
-    [kwt("This is the best film I have ever seen.","NEVER","I ___ a better film."),"have never seen",["'ve never seen"],"never saw§Ervaring tot nu toe: present perfect, have never seen.","have never see§Na have komt het voltooid deelwoord: seen."],
+    [kwt("This is the best film I have ever seen.","NEVER","I ___ a better film."),"have never seen",["'ve never seen","have never ever seen"],"never saw§Ervaring tot nu toe: present perfect, have never seen.","have never see§Na have komt het voltooid deelwoord: seen."],
     [kwt("Nobody in the class is taller than Mark.","TALLEST","Mark is ___ the class."),"the tallest in",["the tallest one in","the tallest child in","the tallest person in","the tallest pupil in","the tallest student in","the tallest boy in"],"the tallest of§Bij een groep of plaats (the class) gebruik je in.","tallest in§Bij een overtreffende trap hoort the."],
     [kwt("Can you lend me your bike?","BORROW","Can I ___ bike?"),"borrow your",[],"borrow me your§Bij borrow is er geen me: je leent iets van iemand.","lend your§Gebruik het gegeven woord borrow en verander het niet."],
     [kwt("It was such a hot day that we stayed inside.","SO","The day was ___ we stayed inside."),"so hot that",[],"such hot that§Such staat voor a + zelfstandig naamwoord. Voor alleen hot: so.","so hot as§Het patroon is so ... that."],
@@ -9739,7 +9739,7 @@ TEKSTE(8,{titel:"The key",fictie:true,tekst:[
     gat("Remote working was once seen as a privilege for a lucky few.","As a result, many companies have reduced the size of their offices.")+"|Since 2020, however, it has become normal for millions of employees.|Some workers still prefer the social contact of a busy office.§As a result erna noemt een gevolg: kleinere kantoren. Dat volgt niet uit mensen die liever op kantoor werken.|It is often claimed that people who work from home are less productive than their colleagues.§Dat thuiswerkers minder doen, is geen reden voor kleinere kantoren. De zin erna gaat over een gevolg van veel thuiswerken.",
     gat("The octopus is a remarkably intelligent animal.","Others have been observed using coconut shells as portable shelters.")+"|Some have learned to unscrew jar lids to reach the food inside.|Octopuses have three hearts and blue blood.§Others erna noemt een tweede groep octopussen met slim gedrag. Drie harten zegt niets over slim gedrag en geldt voor alle octopussen.|Many divers find them frightening at first, but they are rarely dangerous to humans.§Others have been observed using … sluit aan bij voorbeelden van slim gedrag. Over duikers gaat de zin erna niet.",
     gat("Fast fashion allows people to buy trendy clothes at very low prices.","Critics point out that the true cost is paid by garment workers and the environment.")+"|Yet these bargains come at a price.|Most of these clothes are sold online rather than in traditional shops on the high street.§The true cost erna sluit aan bij een zin over een prijs die je niet ziet. Waar de kleren verkocht worden, legt dat niet uit.|As a result, shoppers have become more careful about what they buy.§Goedkope kleding zorgt niet voor voorzichtige kopers. De critics erna geven kritiek op de echte kosten.",
-    gat("Learning to play a musical instrument as an adult is not easy.","Nevertheless, those who persevere often describe it as one of the most rewarding things they have ever done.")+"|Adults tend to have less free time than children, and they are often more afraid of making mistakes.|Music lessons for adults are often given in the evening.§Nevertheless (toch) verwacht ervoor een moeilijkheid. Les in de avond is geen moeilijkheid.|It is a hobby that costs very little.§Nevertheless (toch) verwacht ervoor een nadeel. Een goedkope hobby is een voordeel.",
+    gat("Learning to play a musical instrument as an adult is not easy.","Nevertheless, those who persevere often describe it as one of the most rewarding things they have ever done.")+"|Adults tend to have less free time than children, and they are often more afraid of making mistakes.|With a good teacher, it can be done in just a few weeks.§Dat spreekt 'not easy' in de zin ervoor tegen. Nevertheless erna verwacht juist een moeilijkheid.|It is a hobby that costs very little.§Nevertheless (toch) verwacht ervoor een nadeel. Een goedkope hobby is een voordeel.",
     gat("In 2019, a small Dutch bakery stopped using plastic bags.","Within a year, the idea had spread to every shop in the street.")+"|Customers were asked to bring their own bags, and most did so without complaining.|Its owner, who had run the shop for thirty years, said that bread simply tastes better when it is baked early in the morning.§The idea erna verwijst naar het idee zonder plastic tassen. Vroeg bakken is een ander idee, en dat verspreidde zich niet.|Plastic bags were banned by law in that year.§Dan was het geen idee dat zich vanzelf verspreidde: alle winkels moesten meteen meedoen.",
     gat("Many people assume that introverts dislike other people.","They simply need some time alone after a busy day with others.")+"|This is a misunderstanding.|Introverts make up about a third of the population, according to some psychologists.§They simply … erna corrigeert een misverstand. Hoeveel introverte mensen er zijn, is geen misverstand.|For this reason, they usually avoid parties and large groups.§Deze zin bevestigt de aanname juist. Simply erna spreekt die aanname tegen.",
     gat("The first email was sent in 1971 by an engineer called Ray Tomlinson.","That is why every email address still has an @ in it today.")+"|He chose the @ sign to separate the user's name from the name of the computer.|Today, more than three hundred billion emails are sent every day.§That is why erna verwijst naar een reden voor het @-teken. Hoeveel e-mails er zijn, verklaart dat niet.|Tomlinson later said he could not remember what the message said.§That is why erna verwijst naar een reden voor het @-teken. Wat er in het bericht stond, verklaart dat niet.",
@@ -12293,6 +12293,102 @@ function misTag(fb,tag){
 }
 const misTip = naam => (MISCONCEPTIES.find(m=>m.naam===naam||ontsmet(m.naam)===naam)||{}).tip||'';
 
+// ===== Uitspraak bij het voorlezen: gelijk in alle vakken van Op Niveau =====
+// Dit bestand is in elk vak hetzelfde (Rekenen, Taal, Engels, Topo, Typen, Verkeer, Geschiedenis, N&T, Burgerschap, Begrijpend Lezen).
+// Het verandert alleen wat de stem hoort, nooit wat er op het scherm staat. Alleen voor Nederlandse tekst.
+// Bron van de regels: luistermoment Sander 22-12 (onderwijskwaliteit/luistermoment/uitslag-sander-22-12.md).
+//  - Romeins cijfer na een vorstennaam, ook vlak voor een punt: "Willem V." -> "Willem de Vijfde."
+//  - cijfers in subscript gewoon uitspreken: CO₂ -> CO2, H₂O -> H2O
+//  - eenheden voluit, ook in breuken: g/cm³ -> gram per kubieke centimeter, 10 N/kg -> 10 newton per kilogram
+//  - m²/cm² = vierkante, m³/cm³ = kubieke
+//  - een afkorting tussen haakjes direct na het voluit geschreven woord niet voorlezen: kilowattuur (kWh) -> kilowattuur
+//  - een eenheid los tussen haakjes: (mm) -> in millimeter (een losse hoofdletter niet: "Verbanden (V)" kan een domeincode zijn)
+//  - dubbele punt met spaties tussen getallen = gedeeld door; × (of x tussen getallen) = keer
+//  - ",0" achter een geheel getal voor een eenheid niet uitspreken: 1,0 g/cm³ -> 1 gram per kubieke centimeter
+//  - luisterronde 2: 1,5 -> anderhalf, andere kommagetallen met "komma" (geld niet), = -> is, H₂O -> H twee O,
+//    maat tussen haakjes met een korte pauze, iets dat tussen haakjes herhaald wordt maar één keer
+// Kloktijden (12:30), schaal (1:100 zonder spaties) en losse letters zoals "groep 8A" blijven ongemoeid.
+const UITSPRAAK_EENHEID = {
+  km: 'kilometer', m: 'meter', dm: 'decimeter', cm: 'centimeter', mm: 'millimeter',
+  'km²': 'vierkante kilometer', 'm²': 'vierkante meter', 'dm²': 'vierkante decimeter', 'cm²': 'vierkante centimeter', 'mm²': 'vierkante millimeter',
+  'km³': 'kubieke kilometer', 'm³': 'kubieke meter', 'dm³': 'kubieke decimeter', 'cm³': 'kubieke centimeter', 'mm³': 'kubieke millimeter',
+  kg: 'kilogram', g: 'gram', mg: 'milligram', l: 'liter', dl: 'deciliter', cl: 'centiliter', ml: 'milliliter',
+  h: 'uur', u: 'uur', min: 'minuut', s: 'seconde',
+  N: 'newton', kN: 'kilonewton', J: 'joule', kJ: 'kilojoule', W: 'watt', kW: 'kilowatt', Wh: 'wattuur', kWh: 'kilowattuur',
+  V: 'volt', Pa: 'pascal', hPa: 'hectopascal', kPa: 'kilopascal', Hz: 'hertz', dB: 'decibel', '°C': 'graden Celsius', 'Ω': 'ohm'
+};
+// eenheden die zonder getal ervoor ook herkenbaar zijn (geen losse letters en geen "Pa": die kunnen ook iets anders zijn)
+const UITSPRAAK_LOS = ['km²', 'm²', 'dm²', 'cm²', 'mm²', 'km³', 'm³', 'dm³', 'cm³', 'mm³', 'kWh', 'km', 'cm', 'mm', 'kg', 'mg', 'ml', 'kW', 'Wh', 'hPa', 'kPa', 'Hz', 'dB', '°C'];
+const UITSPRAAK_TEL = ['Eerste', 'Tweede', 'Derde', 'Vierde', 'Vijfde', 'Zesde', 'Zevende', 'Achtste', 'Negende', 'Tiende', 'Elfde', 'Twaalfde', 'Dertiende', 'Veertiende', 'Vijftiende', 'Zestiende', 'Zeventiende', 'Achttiende', 'Negentiende', 'Twintigste'];
+const UITSPRAAK_VORST = 'Willem|Karel|Filips|Hendrik|Lodewijk|Frederik|Floris|Dirk|Jan|Otto|Eduard|Richard|George|Elizabeth|Elisabeth|Jacobus|Jakob|Leopold|Albert|Boudewijn|Maximiliaan|Ferdinand|Napoleon|Alexander|Nicolaas|Peter|Catharina|Gustaaf|Christiaan|Paulus|Pius|Leo|Gregorius|Innocentius|Bonifatius|Johannes|Benedictus|Constantijn|Rudolf|Maria|Henri|Louis|Charles|Henry';
+const UITSPRAAK_GETAL = ['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf', 'twaalf'];
+function uitspraakGetal(n) { return UITSPRAAK_GETAL[+n] || n; }
+function uitspraakRomeins(r) {
+  const w = { I: 1, V: 5, X: 10 }; let n = 0;
+  for (let i = 0; i < r.length; i++) { const a = w[r[i]], b = w[r[i + 1]] || 0; n += a < b ? -a : a; }
+  return n;
+}
+// tussen haakjes: geen losse kleine letters, want (m), (v) en (o) zijn ook het geslacht van een woord
+const UITSPRAAK_HAAKJES = () => Object.keys(UITSPRAAK_EENHEID).filter(e => !/^[a-z]$/.test(e)).sort((a, b) => b.length - a.length).map(UITSPRAAK_ESC).join('|');
+const UITSPRAAK_MEER = { s: 'seconden', min: 'minuten' };
+const UITSPRAAK_ESC = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// langste eerst, zodat "kWh" niet als "kW" + "h" gelezen wordt
+const UITSPRAAK_ALLE = Object.keys(UITSPRAAK_EENHEID).sort((a, b) => b.length - a.length).map(UITSPRAAK_ESC).join('|');
+// na een eenheid mag geen letter of cijfer komen (dus "m" in "meter" of "min" in "minder" telt niet)
+const UITSPRAAK_NA = '(?![\\p{L}\\p{N}²³-])';
+// 1,5 wordt alleen "anderhalf" vóór een tijd, maat of aantal (anderhalf uur, anderhalve meter) of na "door" (90 gedeeld door anderhalf);
+// in een vraag over kommagetallen ("Is 1,5 groter dan 1,25?") hoort het kind hetzelfde getal als het ziet
+const UITSPRAAK_HALF_HET = ['uur', 'jaar', 'miljoen', 'miljard', 'kilo', 'gram', 'kilogram', 'procent', 'keer'];
+const UITSPRAAK_HALF_DE = ['meter', 'kilometer', 'centimeter', 'millimeter', 'liter', 'deciliter', 'milliliter', 'minuut', 'seconde', 'dag', 'week', 'maand', 'eeuw'];
+function UITSPRAAK_ANDERHALF(woord, ervoor) {
+  const w = String(woord || '').trim().toLowerCase();
+  if (UITSPRAAK_HALF_HET.includes(w)) return 'anderhalf';
+  if (UITSPRAAK_HALF_DE.includes(w)) return 'anderhalve';
+  if (/\bdoor $/.test(ervoor) && w) return 'anderhalf';
+  return '';
+}
+const UITSPRAAK_REGELS = [
+  // cijfers in subscript: CO₂ -> CO2
+  [/(\p{L})([₀-₉]+)(?=\p{L})/gu, (m, l, c) => l + ' ' + uitspraakGetal([...c].map(x => x.charCodeAt(0) - 0x2080).join('')) + ' '],   // H₂O -> H twee O
+  [/[₀-₉]/g, c => String(c.charCodeAt(0) - 0x2080)],   // CO₂ -> CO2 (zo goedgekeurd)
+  // Romeins cijfer na een vorstennaam vlak voor een leesteken: Willem V. -> Willem de Vijfde.
+  [new RegExp('\\b(' + UITSPRAAK_VORST + ') (X{0,2}(?:IX|IV|V?I{0,3}))(?=[.,;:!?)])', 'g'), (m, naam, r) => { const n = r ? uitspraakRomeins(r) : 0; return n >= 1 && n <= 20 ? naam + ' de ' + UITSPRAAK_TEL[n - 1] : m; }],
+  // ",0" achter een geheel getal vlak voor een eenheid: 1,0 g/cm³ -> 1 g/cm³
+  [new RegExp('(\\d),0 ?(?=(?:' + UITSPRAAK_ALLE + ')' + UITSPRAAK_NA + ')', 'gu'), '$1 '],
+  // breuk van eenheden: g/cm³, km/h, N/kg -> gram per kubieke centimeter, kilometer per uur, newton per kilogram
+  [new RegExp('(^|[^\\p{L}])(' + UITSPRAAK_ALLE + ')\\/(' + UITSPRAAK_ALLE + ')' + UITSPRAAK_NA, 'gu'), (m, voor, a, b) => voor + UITSPRAAK_EENHEID[a] + ' per ' + UITSPRAAK_EENHEID[b]],
+  // afkorting tussen haakjes direct na het voluit geschreven woord: kilowattuur (kWh), pascal (Pa) -> weg
+  [new RegExp('(\\p{L}+) \\((' + UITSPRAAK_HAAKJES() + ')\\)', 'gu'), (m, woord, e) => UITSPRAAK_EENHEID[e].toLowerCase().endsWith(woord.toLowerCase()) ? woord : /^[A-Z]$/.test(e) ? m : woord + ', in ' + (UITSPRAAK_MEER[e] || UITSPRAAK_EENHEID[e]) + ','] ,
+  // eenheid na een getal: 50 mm, 10 N, 3 h -> 50 millimeter, 10 newton, 3 uur (een losse kleine letter alleen met een spatie: 1920s of 18s blijft)
+  [new RegExp('(\\d+(?:,\\d+)?)( ?)(' + UITSPRAAK_ALLE + ')' + UITSPRAAK_NA, 'gu'), (m, d, sp, e, op, str) => !sp && /^[a-z]$/.test(e) ? m : e === 'min' && /^ ?\d/.test(str.slice(op + m.length)) ? m : d + ' ' + (d !== '1' && UITSPRAAK_MEER[e] || UITSPRAAK_EENHEID[e])],   // "10 min 7" is min (minus), geen minuten
+  // losse eenheid die geen gewoon woord kan zijn: per cm³, in kWh -> per kubieke centimeter, in kilowattuur
+  [new RegExp('(^|[^\\p{L}])(' + UITSPRAAK_LOS.sort((a, b) => b.length - a.length).map(UITSPRAAK_ESC).join('|') + ')' + UITSPRAAK_NA, 'gu'), (m, voor, e) => voor + UITSPRAAK_EENHEID[e]],
+  // rekentekens tussen getallen
+  // schaal en verhouding: schaal 1 : 100 -> 1 op 100, verhouding 2 : 3 : 5 -> 2 staat tot 3 staat tot 5 (vóór de deelregel)
+  [/\b(schaal\p{L}*|verhouding\p{L}*)([^.?!:]{0,40}?)(\d+(?:[ .]\d{3})*(?: : \d+(?:[ .]\d{3})*)+)/giu, (m, w, tussen, getal) => w + tussen + getal.replace(/ : /g, /^verhouding/i.test(w) ? ' staat tot ' : ' op ')],
+  [/(\d) : (?=\d)/g, '$1 gedeeld door '],
+  [/ = *(?=[.?!]|$)/g, ' is ' + 'puntje '.repeat(3).trim()],   // open plek na het isteken
+  [/ = /g, ' is '],
+  // kommagetallen: 1,5 voor een woord = anderhalf ("anderhalf uur", "door anderhalf is"), in een som blijft het 1 komma 5; andere kommagetallen met het woord komma (de stem liet de komma soms weg). Geld blijft zoals het is.
+  [/(^|[^\d.,€])(€ ?)?(\d+),(\d+)(?!\d|[.,]\d| ?(?:euro|cent))(?=( \p{L}+)?)/gu, (m, voor, eur, a, b, woord, op, str) => eur ? m : voor + (a === '1' && b === '5' && UITSPRAAK_ANDERHALF(woord, str.slice(Math.max(0, op - 12), op + voor.length)) || (a + ' komma ' + (b[0] === '0' ? b.split('').join(' ') : b)))],
+  [/ × /g, ' keer '],
+  [/(\d) ?[×x] ?(?=\d)/g, '$1 keer '],
+  // staat tussen haakjes nog eens hetzelfde als ervoor (kilometer per uur (km/h)), dan één keer
+  [/([^()]{2,60}) \(([^()]{2,60})\)/g, (m, voor, in_) => voor.toLowerCase().endsWith(in_.toLowerCase()) ? voor : m],
+  // een maat tussen haakjes krijgt een korte pauze: (1 gram per kubieke centimeter) -> , 1 gram per kubieke centimeter,
+  [/ \(((?:\d[\d.]*(?: komma \d+)?|anderhalf) [\p{L} ]+)\)/gu, ', $1,'],
+  [/,(\s*,)+/g, ','], [/,\s*([.?!])/g, '$1'], [/,\s*$/, '']
+];
+// gaat de vraag over hoe je een afkorting of eenheid schrijft (Taal), dan blijven de eenheden zoals ze er staan
+const UITSPRAAK_SCHRIJFVRAAG = /afkort|schrijf je|spelling|een punt\b|zonder punt|geen punt/i;
+function aoedeUitspraak(t) {
+  let x = String(t ?? '');
+  const regels = UITSPRAAK_SCHRIJFVRAAG.test(x) ? UITSPRAAK_REGELS.slice(0, 2) : UITSPRAAK_REGELS;   // alleen subscript en Romeinse cijfers
+  for (const [r, v] of regels) x = x.replace(r, v);
+  return x.replace(/[ \t]{2,}/g, ' ');
+}
+if (typeof module !== 'undefined') module.exports = { aoedeUitspraak };
+
 // ===== Taalsteun: voorlezen (Nederlands én Engels), uitspraak en een woordenlijst met grammaticabegrippen =====
 // Voorlezen helpt leerlingen met dyslexie en jonge leerlingen. De app leest Nederlandse tekst met een Nederlandse stem
 // (nl-NL) en Engelse tekst met een Britse stem (en-GB, besluit 2-12-2026). Engelse tekst staat in de app altijd in een
@@ -12481,6 +12577,8 @@ function aoedeServer(z,taal){
 }
 // alles achter elkaar: zinnen met opname via de opname, de rest via de server (Aoede), als laatste redmiddel de stem van het apparaat
 function speelStukken(stukken,tempo,balk){
+  // Nederlandse stukken gaan langs aoedeUitspraak (uitspraak.js, gelijk in alle vakken): eenheden voluit, CO₂, Willem V.
+  if(typeof aoedeUitspraak==='function') stukken=stukken.map(x=>x&&x.taal==='nl'?Object.assign({},x,{t:aoedeUitspraak(x.t)}):x);
   const beurt=++OPNAME.beurt; STEM.bezig=true;
   opnamesLaden().then(async()=>{
     if(beurt!==OPNAME.beurt) return;
@@ -12643,9 +12741,28 @@ function docentDemo(){
   DOC.code='DEMO'; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true}; go('docent');
 }
 // kleine samenvatting van één leerling (klassenoverzicht); de school krijgt die bij elke opslag mee
+// Oefentijd telt alle apparaten op (tijdOpDag/secTussen in core.js); staat van vóór 23-12 valt terug op S.dag en S.tijd.
+function oefenMinuten(){
+  const terug=n=>{ const d=new Date(); d.setDate(d.getDate()-n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') };
+  const nu=Date.now(), vandaagIso=terug(0), dagVanWeek=(new Date().getDay()+6)%7;   // week = maandag t/m vandaag
+  const tot=typeof secTussen==='function'?Math.max(secTussen('0000-01-01',vandaagIso),S.tijd||0):(S.tijd||0);
+  const week=typeof secTussen==='function'?secTussen(terug(dagVanWeek),vandaagIso):((S.week||{})[weekId()]||0);
+  const vier=typeof secTussen==='function'?secTussen(terug(dagVanWeek+21),vandaagIso):[0,1,2,3].reduce((s,i)=>s+((S.week||{})[weekId(new Date(nu-i*7*864e5))]||0),0);
+  return {tot:Math.round(tot/60),week:Math.round(week/60),vier:Math.round(vier/60)};
+}
+// Docentsignalen (zelfde kolomnamen in alle vakken): vastgelopen = noodrem ging af in de laatste 14 dagen (aantal niveaus),
+// herhalen te laat = leerdoelen waarvan het herhaalmoment meer dan 7 dagen voorbij is (foutenbank en gespreide herhaling).
+function docentSignalen(){
+  const nu=Date.now(), week=7*864e5;
+  const vast=Object.values(S.vast||{}).filter(t=>nu-t<14*864e5).length;
+  const laatFb=fbOpen().filter(([k,f])=>f.dueT&&nu-f.dueT>week).length;
+  const laatOnd=typeof onderhoudDue==='function'?onderhoudDue().filter(([k,x])=>nu-x.hd>week).length:0;
+  return {'Vastgelopen':vast,'Herhalen te laat':laatFb+laatOnd};
+}
 function samenvattingRij(){
-  return {'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':Math.round((S.tijd||0)/60),'Oefentijd deze week (min)':Math.round(((S.week||{})[weekId()]||0)/60),'Opgaven gemaakt':S.aantal||0,
-    ...Object.fromEntries(DOMEINEN.map(d=>[d.naam+' %',S.niv>=(d.vanaf||1)?domB(S.niv,d.id):''])),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length};
+  const m=oefenMinuten();
+  return Object.assign({'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':m.tot,'Oefentijd deze week (min)':m.week,'Oefentijd 4 weken (min)':m.vier,'Opgaven gemaakt':S.aantal||0,
+    ...Object.fromEntries(DOMEINEN.map(d=>[d.naam+' %',S.niv>=(d.vanaf||1)?domB(S.niv,d.id):''])),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length},docentSignalen());
 }
 function docentLokaal(){
   if(!S||!S.naam){ melding('Er staat geen leerling op dit apparaat.'); return }

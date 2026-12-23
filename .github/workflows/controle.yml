@@ -19,6 +19,8 @@ jobs:
           key: languagetool-${{ hashFiles('tools/taalcheck/lt-pom.xml') }}
       - name: Documentatie (.md) niet op de site (anoniem door ontwerp)
         run: node tools/mdcheck.js
+      - name: Uitspraak bij voorlezen (gelijk in alle vakken)
+        run: node tools/uitspraaktest.js
       - name: Taalcheck uitvoeren
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
@@ -78,6 +80,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
           node tools/apptest.js
+          node tools/signaaltest.js
           node tools/afwisseltest.js
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765

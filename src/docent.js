@@ -37,9 +37,28 @@ function docentDemo(){
   DOC.code='DEMO'; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true}; go('docent');
 }
 // kleine samenvatting van één leerling (klassenoverzicht); de school krijgt die bij elke opslag mee
+// Oefentijd telt alle apparaten op (tijdOpDag/secTussen in core.js); staat van vóór 23-12 valt terug op S.dag en S.tijd.
+function oefenMinuten(){
+  const terug=n=>{ const d=new Date(); d.setDate(d.getDate()-n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') };
+  const nu=Date.now(), vandaagIso=terug(0), dagVanWeek=(new Date().getDay()+6)%7;   // week = maandag t/m vandaag
+  const tot=typeof secTussen==='function'?Math.max(secTussen('0000-01-01',vandaagIso),S.tijd||0):(S.tijd||0);
+  const week=typeof secTussen==='function'?secTussen(terug(dagVanWeek),vandaagIso):((S.week||{})[weekId()]||0);
+  const vier=typeof secTussen==='function'?secTussen(terug(dagVanWeek+21),vandaagIso):[0,1,2,3].reduce((s,i)=>s+((S.week||{})[weekId(new Date(nu-i*7*864e5))]||0),0);
+  return {tot:Math.round(tot/60),week:Math.round(week/60),vier:Math.round(vier/60)};
+}
+// Docentsignalen (zelfde kolomnamen in alle vakken): vastgelopen = noodrem ging af in de laatste 14 dagen (aantal niveaus),
+// herhalen te laat = leerdoelen waarvan het herhaalmoment meer dan 7 dagen voorbij is (foutenbank en gespreide herhaling).
+function docentSignalen(){
+  const nu=Date.now(), week=7*864e5;
+  const vast=Object.values(S.vast||{}).filter(t=>nu-t<14*864e5).length;
+  const laatFb=fbOpen().filter(([k,f])=>f.dueT&&nu-f.dueT>week).length;
+  const laatOnd=typeof onderhoudDue==='function'?onderhoudDue().filter(([k,x])=>nu-x.hd>week).length:0;
+  return {'Vastgelopen':vast,'Herhalen te laat':laatFb+laatOnd};
+}
 function samenvattingRij(){
-  return {'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':Math.round((S.tijd||0)/60),'Oefentijd deze week (min)':Math.round(((S.week||{})[weekId()]||0)/60),'Opgaven gemaakt':S.aantal||0,
-    ...Object.fromEntries(DOMEINEN.map(d=>[d.naam+' %',S.niv>=(d.vanaf||1)?domB(S.niv,d.id):''])),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length};
+  const m=oefenMinuten();
+  return Object.assign({'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':m.tot,'Oefentijd deze week (min)':m.week,'Oefentijd 4 weken (min)':m.vier,'Opgaven gemaakt':S.aantal||0,
+    ...Object.fromEntries(DOMEINEN.map(d=>[d.naam+' %',S.niv>=(d.vanaf||1)?domB(S.niv,d.id):''])),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas||{}).length},docentSignalen());
 }
 function docentLokaal(){
   if(!S||!S.naam){ melding('Er staat geen leerling op dit apparaat.'); return }
