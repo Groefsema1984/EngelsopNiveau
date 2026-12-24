@@ -221,10 +221,12 @@ MORFOLOGIK_RULE_NL_NL | Amhaars | In Ethiopië is Amhaars de belangrijkste taal 
 MORFOLOGIK_RULE_NL_NL | Artemis-akkoorden | China en Rusland hebben de Artemis-akkoorden ondertekend.
 MORFOLOGIK_RULE_NL_NL | Cambridge-toetsen | De toetsen zijn in de stijl van Cito en Cambridge gemaakt door Op Niveau. Het zijn geen officiële Cito- of Cambridge-toetsen. Wij rekenen met 70% goed als indic
 MORFOLOGIK_RULE_NL_NL | Cambridge-uitslag | Een indicatie: wij rekenen met 70% goed voor het ERK-niveau. Het is geen officiële Cito- of Cambridge-uitslag.
+MORFOLOGIK_RULE_NL_NL | Cheveux | Cheveux is Frans. In het Engels is het hair.
 MORFOLOGIK_RULE_NL_NL | Chien | Chien is Frans. In het Engels is het dog.
 MORFOLOGIK_RULE_NL_NL | Colr | Colr is geen Engels woord.
 MORFOLOGIK_RULE_NL_NL | Contact© | Engels op NiveauEén adaptieve leerlijn Engels zonder klasgrenzen, van groep 3 tot vwo-eindniveau (ERK pre-A1 tot C1).Contact© 2026 Op Niveau · Alle rechten voor
 MORFOLOGIK_RULE_NL_NL | Coulor | Coulor is in geen enkel land goed gespeld.
+MORFOLOGIK_RULE_NL_NL | Cœur | Cœur is Frans. In het Engels is het heart.
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | 3 Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Downcycling | Downcycling gaat over de kwaliteit van het nieuwe product.
@@ -233,6 +235,7 @@ MORFOLOGIK_RULE_NL_NL | Examentaal | Examentaal · 3 van 3
 MORFOLOGIK_RULE_NL_NL | Examentaal | Examentaal: wat doet de schrijver?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Huevo | Huevo is Spaans. In het Engels is het egg.
 MORFOLOGIK_RULE_NL_NL | Kijk-zeg-dek | Kijk-zeg-dek af-schrijf-controleer. Laat lastige woorden in een eigen woordenlijstje verzamelen en wekelijks herhalen in de flits.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
@@ -241,6 +244,7 @@ MORFOLOGIK_RULE_NL_NL | Noche | Noche is Spaans. In het Engels is het night.
 MORFOLOGIK_RULE_NL_NL | Nuit | Nuit is Frans. In het Engels is het night.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
+MORFOLOGIK_RULE_NL_NL | Pelo | Pelo is Spaans. In het Engels is het hair.
 MORFOLOGIK_RULE_NL_NL | Perro | Perro is Spaans. In het Engels is het dog.
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
@@ -284,6 +288,12 @@ MORFOLOGIK_RULE_NL_NL | downcycling | Alinea 4 noemt een probleem: downcycling.
 MORFOLOGIK_RULE_NL_NL | downcycling | Waarom gebruiken sommige experts het woord downcycling? 💡 Tip: Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Twaalf niveaus, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo (ERK pre-A1 tot C1). In groep 3 en 4 luistert en spreekt uw kind alleen. In gro
 MORFOLOGIK_RULE_NL_NL | examentaal | Sterk: je kent de examentaal.
+MORFOLOGIK_RULE_NL_NL | flaver | flaver bestaat niet. Amerikanen laten alleen de u weg: flavor.
+MORFOLOGIK_RULE_NL_NL | flavoor | flavoor bestaat niet. Amerikanen laten de u weg: flavor.
+MORFOLOGIK_RULE_NL_NL | flavor | flaver bestaat niet. Amerikanen laten alleen de u weg: flavor.
+MORFOLOGIK_RULE_NL_NL | flavor | flavoor bestaat niet. Amerikanen laten de u weg: flavor.
+MORFOLOGIK_RULE_NL_NL | flavor | flavur bestaat niet. Amerikanen laten de u weg: flavor.
+MORFOLOGIK_RULE_NL_NL | flavur | flavur bestaat niet. Amerikanen laten de u weg: flavor.
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | gh | Het is eight. e-i-g-h-t: de gh hoor je niet.
 MORFOLOGIK_RULE_NL_NL | gl | Examentraining mavo (gl/tl)
@@ -292,6 +302,13 @@ MORFOLOGIK_RULE_NL_NL | gl | mavo (vmbo gl/tl)
 MORFOLOGIK_RULE_NL_NL | grae | grae bestaat niet. Amerikanen schrijven een a: gray.
 MORFOLOGIK_RULE_NL_NL | grai | grai bestaat niet. Amerikanen schrijven een a: gray.
 MORFOLOGIK_RULE_NL_NL | greigh | greigh bestaat niet. Amerikanen schrijven een a: gray.
+MORFOLOGIK_RULE_NL_NL | harbar | harbar bestaat niet. Amerikanen laten de u weg: harbor.
+MORFOLOGIK_RULE_NL_NL | harber | harber bestaat niet. Amerikanen laten alleen de u weg: harbor.
+MORFOLOGIK_RULE_NL_NL | harbor | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: harbour wordt harbor. -re wordt vaak -er: fibre wordt fiber. En de l wordt minder 
+MORFOLOGIK_RULE_NL_NL | harbor | harbar bestaat niet. Amerikanen laten de u weg: harbor.
+MORFOLOGIK_RULE_NL_NL | harbor | harber bestaat niet. Amerikanen laten alleen de u weg: harbor.
+MORFOLOGIK_RULE_NL_NL | harbor | harbur bestaat niet. Amerikanen laten de u weg: harbor.
+MORFOLOGIK_RULE_NL_NL | harbur | harbur bestaat niet. Amerikanen laten de u weg: harbor.
 MORFOLOGIK_RULE_NL_NL | hoomor | hoomor bestaat niet. Amerikanen laten de u weg: humor.
 MORFOLOGIK_RULE_NL_NL | hummor | hummor bestaat niet. Amerikanen laten de u weg: humor.
 MORFOLOGIK_RULE_NL_NL | humur | humur bestaat niet. Amerikanen laten de u weg: humor.
@@ -334,6 +351,7 @@ MORFOLOGIK_RULE_NL_NL | tiar | tiar bestaat niet. Amerikanen schrijven een i: ti
 MORFOLOGIK_RULE_NL_NL | traveeling | traveeling bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | travelin | travelin bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | traveling | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: colour wordt color. -re wordt vaak -er: centre wordt center. En de l wordt minder 
+MORFOLOGIK_RULE_NL_NL | traveling | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: harbour wordt harbor. -re wordt vaak -er: fibre wordt fiber. En de l wordt minder 
 MORFOLOGIK_RULE_NL_NL | traveling | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: humour wordt humor. -re wordt vaak -er: litre wordt liter. En de l wordt minder va
 MORFOLOGIK_RULE_NL_NL | traveling | traveeling bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | traveling | travelin bestaat niet. Amerikanen schrijven één l: traveling.
@@ -354,6 +372,7 @@ MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Nu tellen alleen de woorden die je i
 MORFOLOGIK_RULE_NL_NL | wordfreq | Bron van de woordlijst: wordfreq van Robyn Speer (CC BY-SA 4.0).
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
+MORFOLOGIK_RULE_NL_NL | Œuf | Œuf is Frans. In het Engels is het egg.
 NL_CHECKCASE_JR | Jr | Martin Luther King Jr.
 NL_MULTITOKEN_SPELLING_TWO | New York | We have bought the tickets. We ___ visit New York in May.
 NL_MULTITOKEN_SPELLING_TWO | any more | Wel: eerst nervous, aan het eind not nervous any more.
@@ -601,6 +620,7 @@ XXXYJE | : -er | Kort woord: -er.
 XXXYJE | GCSEs | In het VK beginnen kinderen met 4 of 5 jaar op de primary school. Met 11 gaan ze naar de secondary school, waar ze vaak een uniform dragen. Op hun 16e doen ze e
 XXXYJE | SATs | SATs zijn toetsen op de Engelse basisschool (en in Amerika een toelatingstoets).
 XXXYJE | vaak -er | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: colour wordt color. -re wordt vaak -er: centre wordt center. En de l wordt minder 
+XXXYJE | vaak -er | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: harbour wordt harbor. -re wordt vaak -er: fibre wordt fiber. En de l wordt minder 
 XXXYJE | vaak -er | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: humour wordt humor. -re wordt vaak -er: litre wordt liter. En de l wordt minder va
 XXX_DING | 1I love | 1I love cooking.
 XXX_DING | 2I am | 2I am in Spain.
