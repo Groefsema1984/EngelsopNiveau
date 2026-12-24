@@ -10,6 +10,19 @@
   // n regels uit een maker; i telt op, r geeft een vast toeval per regel. Dubbele regels tellen niet mee.
   const maak=(n,f)=>{ const uit=[], gezien=new Set(); for(let i=0;uit.length<n&&i<n*40;i++){ const x=f(RNG(i*97+13),i); if(x&&!gezien.has(x)){ gezien.add(x); uit.push(x) } } return uit };
   const ander=(r,lijst,niet,k)=>r.shuffle(lijst.filter(x=>!niet.includes(x))).slice(0,k);
+  // Lengte als verklapper voorkomen: g (goed) en fs (fout) zijn lijsten met varianten van dezelfde betekenis.
+  // Per vraag (t telt op) kiest rangKies de combinatie waarin het goede antwoord om de beurt de langste, de op één
+  // na langste enzovoort is. Zo valt het goede antwoord nooit op door zijn lengte.
+  // volgorde (niet verplicht): de rangen om de beurt, bijvoorbeeld minder vaak rang 1 als andere vragen van
+  // hetzelfde leerdoel het goede antwoord al vaak als langste hebben.
+  const rangKies=(t,g,fs,volgorde)=>{ const lijsten=[g].concat(fs), combis=[[]];
+    lijsten.forEach(l=>{ const n=combis.length; for(let a=0;a<n;a++){ const c=combis.shift(); l.forEach(x=>combis.push(c.concat([x]))) } });
+    const rang=c=>1+c.slice(1).filter(x=>x.length>c[0].length).length;
+    const bereik=[...new Set(combis.map(rang))].sort((a,b)=>a-b), vlg=(volgorde||bereik).filter(x=>bereik.includes(x)), doel=vlg[t%vlg.length];
+    const pas=combis.filter(c=>rang(c)===doel), maat=c=>c[0].length/Math.max(...c.slice(1).map(x=>x.length));
+    pas.sort((a,b)=>Math.abs(maat(a)-1)-Math.abs(maat(b)-1));
+    const k=pas[Math.floor(t/bereik.length)%Math.min(pas.length,3)];
+    return {g:k[0],f:k.slice(1)} };
   const DAG=[["Monday","maandag"],["Tuesday","dinsdag"],["Wednesday","woensdag"],["Thursday","donderdag"],["Friday","vrijdag"],["Saturday","zaterdag"],["Sunday","zondag"]];
   const NAAM=["Tom","Emma","Sam","Lily","Max","Mia","Jack","Zoe"];
 
@@ -69,11 +82,12 @@
         return regel(zin,`Hoe laat vertrekt de trein naar ${c==="London"?"Londen":c}?`,t.nl,fout.map(x=>[x,x===`half ${NUM[h]}`&&s===0?`Let op: [[half past ${NUM_EN[h]}]] is een half uur ná ${NUM[h]} uur. In het Nederlands is dat half ${NUM[h+1]}.`:`Je hoorde [[${t.en}]]: dat is ${t.nl}, niet ${x}.`])) }
       return regel(zin,`Van welk spoor vertrekt de trein?`,`spoor ${sp}`,[[`spoor ${h}`,`${NUM[h]} hoort bij de tijd ([[${t.en}]]), niet bij het spoor.`]].concat(ander(r,[1,2,3,4,5,6,7,8,9],[sp,h],2).map(x=>[`spoor ${x}`,`Je hoorde [[platform ${sp}]], niet ${x}.`]))) }),{id:"K6.bericht"});
     const plek=[["cinema","naar de bioscoop"],["beach","naar het strand"],["zoo","naar de dierentuin"],["park","naar het park"],["swimming pool","naar het zwembad"],["museum","naar het museum"]];
-    const reden=[["I have a football match","heeft een voetbalwedstrijd"],["I have a piano lesson","heeft pianoles"],["I'm going to a birthday party","gaat naar een verjaardagsfeest"],["I have a swimming lesson","heeft zwemles"],["I have a dance class","heeft dansles"],["I have to visit my grandma","gaat naar oma"]];
+    const reden=[["I have a football match",["heeft een wedstrijd","heeft een voetbalwedstrijd"]],["I have a piano lesson",["heeft pianoles","heeft die dag pianoles"]],["I'm going to a birthday party",["gaat naar een feest","gaat naar een verjaardagsfeest"]],["I have a swimming lesson",["heeft zwemles","heeft die dag zwemles"]],["I have a dance class",["heeft dansles","heeft die dag dansles"]],["I have to visit my grandma",["gaat naar oma","gaat bij oma op bezoek"]]];
     luisterZinnen(6,"verhaal","Kort gesprek: een afspraak maken",maak(26,(r,i)=>{ const [a,b]=r.shuffle(NAAM).slice(0,2), p=r.pick(plek), rd=r.pick(reden);
       const zin=`${a}: Shall we go to the ${p[0]} on Saturday? ${b}: Sorry, I can't on Saturday. ${rd[0]}. What about Sunday? ${a}: OK, Sunday is fine!`;
       if(i%2) return regel(zin,`Wanneer gaan ze ${p[1]}?`,"op zondag",[["op zaterdag",`${b} zegt: [[Sorry, I can't on Saturday.]]`],["op vrijdag","[[Friday]] (vrijdag) hoorde je niet. Ze spreken af op [[Sunday]]."],["vandaag","[[Today]] (vandaag) hoorde je niet. Ze spreken af op [[Sunday]]."]]);
-      return regel(zin,`Waarom kan ${b} zaterdag niet?`,`${b} ${rd[1]}`,ander(r,reden,[rd],3).map(x=>[`${b} ${x[1]}`,`Dat hoorde je niet. ${b} zegt: [[${rd[0]}.]]`])) }),{id:"K6.gesprek"});
+      const af=ander(r,reden,[rd],3), k=rangKies(i>>1,rd[1].map(x=>`${b} ${x}`),af.map(x=>x[1].map(y=>`${b} ${y}`)));
+      return regel(zin,`Waarom kan ${b} zaterdag niet?`,k.g,k.f.map(x=>[x,`Dat hoorde je niet. ${b} zegt: [[${rd[0]}.]]`])) }),{id:"K6.gesprek"});
   }
   // ---------- niveau 7 ----------
   { const reden=[["I have to go to the dentist",n=>`${n} moet naar de tandarts`],["I have football practice",n=>`${n} heeft voetbaltraining`],["my bike is broken",n=>`de fiets van ${n} is kapot`],["I have to look after my little brother",n=>`${n} moet op een broertje passen`],["I have a lot of homework",n=>`${n} heeft veel huiswerk`],["I'm ill",n=>`${n} is ziek`]];
@@ -82,12 +96,13 @@
       if(i%2) return regel(zin,`Wanneer wil ${n} nu afspreken?`,`op ${d2[1]}`,[[`op ${d1[1]}`,`Op [[${d1[0]}]] kan ${n} juist niet: [[I can't meet you on ${d1[0]}]].`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet. ${n} vraagt: [[Can we meet on ${d2[0]} instead?]]`])));
       return regel(zin,`Waarom kan ${n} niet op ${d1[1]}?`,rd[1](n),ander(r,reden,[rd],3).map(x=>[x[1](n),`Dat hoorde je niet. ${n} zegt: [[because ${rd[0]}]].`])) }),{id:"K7.bericht"});
     const ding=[["jacket","de jas"],["backpack","de rugzak"],["skateboard","het skateboard"],["lamp","de lamp"],["watch","het horloge"],["game","het spel"]];
-    const reactie=[["Great, I'll take it!","De klant koopt het."],["Hmm, I need to think about it.","De klant wil er nog over nadenken."],["Do you have it in blue?","De klant vraagt naar een andere kleur."],["I'll come back tomorrow.","De klant komt morgen terug."]];
+    const reactie=[["Great, I'll take it!",["De klant koopt het.","De klant besluit het meteen te kopen."]],["Sorry, that's too expensive for me.",["De klant vindt het te duur.","De klant zegt dat het te duur is."]],["Do you have it in blue?",["De klant vraagt naar blauw.","De klant vraagt naar een andere kleur."]],["I'll come back tomorrow.",["De klant komt morgen terug.","De klant komt morgen nog een keer terug."]]];
     luisterZinnen(7,"verhaal","Kort gesprek: in de winkel",maak(26,(r,i)=>{ const d=r.pick(ding), p1=r.pick([20,25,30,40,50,60]), korting=r.pick([5,10,15].filter(x=>p1!==2*x)), p2=p1-korting, re=r.pick(reactie);
       const zin=`Customer: Excuse me, how much is this ${d[0]}? Assistant: It was ${p1} pounds, but today it's only ${p2}. Customer: ${re[0]}`;
       if(i%2){ const extra=[p2+5,p2-5,p1+5].find(x=>x>0&&x!==p1&&x!==korting);
         return regel(zin,`Wat kost ${d[1]} vandaag?`,`${p2} pond`,[[`${p1} pond`,`[[It was ${p1} pounds]]: zoveel kostte het eerst. Vandaag is het [[only ${p2}]].`],[`${korting} pond`,`${korting} pond is de korting, niet de prijs.`],[`${extra} pond`,`Dat bedrag hoorde je niet. Je hoorde [[today it's only ${p2}]].`]]) }
-      return regel(zin,"Wat doet de klant aan het eind?",re[1],ander(r,reactie,[re],3).map(x=>[x[1],`Dat hoorde je niet. De klant zegt: [[${re[0]}]]`])) }),{id:"K7.gesprek"});
+      const k=rangKies(i>>1,re[1],ander(r,reactie,[re],3).map(x=>x[1]));
+      return regel(zin,"Wat doet de klant aan het eind?",k.g,k.f.map(x=>[x,`Dat hoorde je niet. De klant zegt: [[${re[0]}]]`])) }),{id:"K7.gesprek"});
   }
   // ---------- niveau 8 ----------
   { luisterZinnen(8,"informatie","Kort bericht: regels van de bibliotheek",maak(40,(r,i)=>{ const n=r.pick([3,4,5,6,8]), w=r.pick([2,3,4,5,6].filter(x=>x!==n&&x+3!==n)), p=r.pick([10,15,20,25,50]);
@@ -132,7 +147,9 @@
       const v=i%3;
       if(v===0) return regel(zin,`Op welke dag komt de beller naar het ${ho}?`,`op ${d1[1]}`,[[`op ${d2[1]}`,`[[On ${d2[0]} we are fully booked]]: dan is het hotel vol.`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet.`])));
       if(v===1) return regel(zin,`Wat kost een kamer in het ${ho} per nacht?`,`${p} pond`,[[`${p+20} pond`,`Je hoorde [[${p} pounds a night]].`],[`${p-15} pond`,`Je hoorde [[${p} pounds a night]].`],[`${p*2} pond`,`Je hoorde [[${p} pounds a night]]: dat is de prijs voor één nacht.`]]);
-      return regel(zin,`Zit het ontbijt in het ${ho} bij de prijs?`,ontbijt?"ja, het ontbijt is inbegrepen":"nee, dat betaal je apart",[[ontbijt?"nee, dat betaal je apart":"ja, het ontbijt is inbegrepen",ontbijt?"[[included]] betekent: inbegrepen, het zit bij de prijs.":"[[not included]] betekent: niet inbegrepen."],["alleen op zondag","Over zondag hoorde je niets bij het ontbijt."],["alleen voor kinderen","Over kinderen hoorde je niets."]]) }),{id:"K10.gesprek"});
+      const ja=["ja, het zit bij de prijs","ja, het ontbijt is inbegrepen"], nee=["nee, dat betaal je apart","nee, het ontbijt kost extra"];
+      const k=rangKies(Math.floor(i/3),ontbijt?ja:nee,[ontbijt?nee:ja,["alleen op zondag","alleen op zondag en op feestdagen"],["alleen voor kinderen","alleen voor kinderen onder de twaalf"]]);
+      return regel(zin,`Zit het ontbijt in het ${ho} bij de prijs?`,k.g,[[k.f[0],ontbijt?"[[included]] betekent: inbegrepen, het zit bij de prijs.":"[[not included]] betekent: niet inbegrepen."],[k.f[1],"Over zondag hoorde je niets bij het ontbijt."],[k.f[2],"Over kinderen hoorde je niets."]]) }),{id:"K10.gesprek"});
   }
   // ---------- niveau 11 ----------
   { const museum=[["Science Museum","het wetenschapsmuseum"],["Maritime Museum","het scheepvaartmuseum"],["Toy Museum","het speelgoedmuseum"],["Art Gallery","het kunstmuseum"]];
