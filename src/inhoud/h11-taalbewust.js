@@ -44,7 +44,7 @@ PG({id:'W5.taalbewust',optEN:false,niv:5,dom:'W',sub:'valkuilen',naam:'Valse vri
   '@Please close the <b>door</b>.|deur|door (zoals in: door het bos)§Valse vriend! [[door]] betekent deur. Door het bos is [[through the forest]].|raam§Een raam is [[a window]].|doos§Een doos is [[a box]].',
   '@My <b>room</b> is upstairs.|kamer|room (van melk)§Valse vriend! [[room]] betekent kamer. Room van melk is [[cream]].|dak§Een dak is [[a roof]].|keuken§Een keuken is [[a kitchen]].',
   '@I lost my left <b>boot</b> in the mud.|laars|boot§Valse vriend! [[boot]] betekent laars. Een boot is [[a boat]].|sok§Een sok is [[a sock]].|want§Een want is [[a mitten]].',
-  '@Do you have a <b>pet</b> at home?|huisdier|pet (voor op je hoofd)§Valse vriend! [[pet]] betekent huisdier. Een pet is [[a cap]].|fiets§Een fiets is [[a bike]].|tuin§Een tuin is [[a garden]].',
+  '@Do you have a <b>pet</b> at home?|huisdier|pet (voor op je hoofd)§Valse vriend! [[pet]] betekent huisdier. Een pet is [[a cap]].|fietsenstalling§Een fiets is [[a bike]].|achtertuin§Een tuin is [[a garden]].',
   '@My grandpa is <b>bald</b>.|kaal|boos§Boos is [[angry]].|blij§Blij is [[happy]].|bang§Bang is [[scared]].',
   '@The sign says: No <b>smoking</b>.|roken|smoking (net pak)§Valse vriend! [[smoking]] betekent roken. Een smoking is [[a dinner jacket]].|rennen§Rennen is [[running]].|eten§Eten is [[eating]].',
   '@Are you <b>still</b> hungry?|nog steeds|stil§Valse vriend! Hier betekent [[still]] nog steeds. Stil is [[quiet]].|erg§Erg is [[very]].|weer§Weer (opnieuw) is [[again]].',
