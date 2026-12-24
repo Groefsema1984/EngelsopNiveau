@@ -316,15 +316,35 @@ function zegMcGoed(v,niv){
   const mf=Math.max(...fl), ok=alle.filter(x=>x.length<=1.1*mf), keus=ok.length&&doel>1?ok:alle;
   return keus.reduce((best,x)=>Math.abs(rang(x)-doel)<Math.abs(rang(best)-doel)?x:best,keus.includes(v.goed)?v.goed:keus[0]);
 }
+// keuring 23-12 (lengte-cue): een foute keuze mag varianten hebben ("tekst A / tekst B"), net als het goede antwoord.
+// Per vraag wordt de combinatie gekozen waarbij het goede antwoord op een vaste, per vraag wisselende lengterang staat
+// (1 = langst). Zo valt het goede antwoord niet op door zijn lengte. Zonder varianten blijft het zegMcGoed.
+function zegKies(v,niv){
+  const fv=v.fout.map(f=>f.var||[f[0]]);
+  if(!fv.some(x=>x.length>1)) return {g:zegMcGoed(v,niv),f:fv.map(x=>x[0])};
+  const gv=niv<=4?[v.goed]:[v.goed].concat(v.ook||[]);
+  let h=0; for(const c of String(v.vraag)) h=(h*31+c.charCodeAt(0))>>>0;
+  let combos=[[]]; for(const x of fv){ const nw=[]; for(const c of combos) for(const y of x){ if(nw.length<400) nw.push(c.concat([y])) } combos=nw }
+  // alle mogelijke combinaties met hun lengterang (het goede antwoord nooit duidelijk het langst: 1,25 x)
+  const kand=[]; gv.forEach((g,gi)=>combos.forEach((c,ci)=>{ const L=c.map(y=>y.length), mf=Math.max(...L);
+    if(g.length>1.25*mf) return; kand.push({r:1+L.filter(y=>y>g.length).length,g,c,k:(gi*977+ci*131+h)%9973+(gi?0.5:0)}) }));
+  if(!kand.length) return {g:v.goed,f:fv.map(x=>x[0])};
+  // doelrang: om de beurt per vraag in de lijst (v.nr), alleen uit de rangen die bij deze vraag kunnen
+  const kan=[...new Set(kand.map(x=>x.r))].sort();
+  const doel=kan[(v.nr!==undefined?v.nr:h)%kan.length];
+  return kand.filter(x=>x.r===doel).sort((a,b)=>a.k-b.k).map(x=>({g:x.g,f:x.c}))[0];
+}
 function zegEN(def,regels){
   const alg=regels.filter(x=>/^uitleg:/.test(x)).map(x=>x.slice(7).trim()).join(' ');
-  const pool=regels.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const q=parseMC(x); const [g,...ook]=q.goed.split(' / ').map(y=>y.trim()); q.goed=g; q.ook=ook; if(!q.uitleg) q.uitleg=alg; return q });
+  const pool=regels.filter(x=>!/^uitleg:/.test(x)).map(x=>{ const q=parseMC(x); const [g,...ook]=q.goed.split(' / ').map(y=>y.trim()); q.goed=g; q.ook=ook; if(!q.uitleg) q.uitleg=alg;
+    q.fout.forEach(f=>{ const vs=f[0].split(' / ').map(y=>y.trim()).filter(Boolean); if(vs.length>1){ f.var=vs; f[0]=vs[0] } }); return q });
+  pool.forEach((q,i)=>{ if(q.fout.some(f=>f.var)) q.nr=i });
   const opdr=def.opdracht||'Wat zeg je?';
   const ld=L(Object.assign({sub:'reageren',uitleg:'Lees of luister goed: wie praat er, en wat wil die persoon? Kies een antwoord dat past bij de vraag én bij de situatie. Is het vriendelijk en beleefd? Zeg het daarna hardop.',
     gen:r=>Object.assign({},r.pick(pool)),
     dictee:v=>hoorDeel(v.vraag),
     vraag:v=>`${opdr}<br>${enM(v.vraag)}`,
-    opties:v=>[[zegMcGoed(v,def.niv),true]].concat(v.fout.map(f=>[f[0],false,f[1]||'Dit past niet bij de situatie of de vraag.',f[2]||def.tag||'reageren'])),
+    opties:v=>{ const k=zegKies(v,def.niv); return [[k.g,true]].concat(v.fout.map((f,i)=>[k.f[i],false,f[1]||'Dit past niet bij de situatie of de vraag.',f[2]||def.tag||'reageren'])) },
     goedUitleg:v=>enM(v.uitleg||''),
     zeg:v=>({opdracht:'🗣️ '+opdr+' Zeg het hardop in het Engels.',toon:def.niv<=4?v.goed:'',nl:enM(v.vraag),horen:hoorDeel(v.vraag),doel:v.goed,ook:v.ook}),
     pool},def));

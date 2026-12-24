@@ -1,7 +1,17 @@
 // Bewaakt tools/lengterang-bekend.json: de lijst mag alleen kleiner worden en de getallen alleen dalen.
 // Vergelijkt met de live tak (claude/project-thread-a78i1y). Gebruik: node tools/lengterang-daalt.js [oud.json]
 const fs=require('fs'), path=require('path'), {execSync}=require('child_process');
-const nieuw=JSON.parse(fs.readFileSync(path.join(__dirname,'lengterang-bekend.json'),'utf8'));
+const nieuwLijst=JSON.parse(fs.readFileSync(path.join(__dirname,'lengterang-bekend.json'),'utf8'));
+// _meting = versie van de meetmethode (zie RANG_METING in controleer.js); geen leerdoel
+const zonderMeta=o=>Object.fromEntries(Object.entries(o).filter(([k])=>!k.startsWith('_')));
+const meting=o=>o._meting||1;
+const nieuw=zonderMeta(nieuwLijst);
+// een nieuwe meetmethode mag de lijst één keer opnieuw vastleggen: versie precies 1 hoger en gelijk aan controleer.js
+function metingOordeel(oudM,nieuwM,ctrlM){
+  if(nieuwM===oudM) return 'gelijk';
+  if(nieuwM===oudM+1&&nieuwM===ctrlM) return 'herijkt';
+  return 'fout' }
+const CTRL_METING=(()=>{ const m=/const RANG_METING=(\d+);/.exec(fs.readFileSync(path.join(__dirname,'controleer.js'),'utf8')); return m?+m[1]:1 })();
 // geeft {oud} of {geen:true} (bestand bestaat nog niet op de live tak); al het andere is een fout
 function laadOud(){
   let tekst;
@@ -31,10 +41,16 @@ function vergelijk(oud,nieuw){
 { const t=(c,m)=>{ if(!c) throw new Error('zelftest lengterang-daalt: '+m) }, o={A:[50,20,10,10,10]};
   t(vergelijk(o,{A:[50,20,10,10,10]}).length===0,'gelijk mag'); t(vergelijk(o,{}).length===0,'weghalen mag'); t(vergelijk(o,{A:[45,20,10,10,10]}).length===0,'dalen mag');
   for(let i=0;i<5;i++){ const v=o.A.slice(); v[i]+=5; t(vergelijk(o,{A:v}).length===1,'rang '+(i+1)+' stijgt') }
-  t(vergelijk(o,{B:[10,10,10,10,60]}).length===1,'nieuw leerdoel'); t(vergelijk(o,{A:[50,20]}).length===1,'verkeerde vorm'); }
+  t(vergelijk(o,{B:[10,10,10,10,60]}).length===1,'nieuw leerdoel'); t(vergelijk(o,{A:[50,20]}).length===1,'verkeerde vorm');
+  t(metingOordeel(1,1,1)==='gelijk','zelfde meting'); t(metingOordeel(1,2,2)==='herijkt','nieuwe meting, 1 hoger');
+  t(metingOordeel(1,3,3)==='fout','meting 2 hoger mag niet'); t(metingOordeel(1,2,1)==='fout','meting moet gelijk zijn aan controleer.js');
+  t(metingOordeel(2,1,1)==='fout','meting terug mag niet'); }
 let r; try{ r=laadOud() }catch(e){ console.log('✗ lengterang-daalt: '+e.message); process.exit(1) }
 if(r.geen){ console.log('lengterang-daalt: de live tak heeft tools/lengterang-bekend.json nog niet, dus er is niets om mee te vergelijken. Vanaf de eerste merge vergelijkt deze stap per rang.'); process.exit(0) }
-const oud=r.oud;
+const mo=metingOordeel(meting(r.oud),meting(nieuwLijst),CTRL_METING);
+if(mo==='fout'){ console.log('✗ lengterang-daalt: meting '+meting(nieuwLijst)+' past niet bij de live tak (meting '+meting(r.oud)+') en controleer.js (meting '+CTRL_METING+')'); process.exit(1) }
+if(mo==='herijkt'){ console.log('⚠ lengterang-daalt: nieuwe meetmethode ('+meting(r.oud)+' naar '+meting(nieuwLijst)+'). De lijst is opnieuw vastgelegd ('+Object.keys(nieuw).length+' leerdoelen); per rang vergelijken kan pas weer na de merge. De keuring kijkt de nieuwe lijst na.'); process.exit(0) }
+const oud=zonderMeta(r.oud);
 const oudLijst=Object.values(oud).every(Array.isArray);
 const fout=vergelijk(oudLijst?oud:Object.fromEntries(Object.keys(oud).map(k=>[k,null])),nieuw);
 if(fout.length){ fout.forEach(f=>console.log('✗ '+f)); console.log(fout.length+' fout(en) in tools/lengterang-bekend.json'); process.exit(1) }

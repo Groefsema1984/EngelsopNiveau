@@ -36,7 +36,7 @@ luisterZinnen(1,'opdrachten','Opdrachten in de klas',[
   'Turn around.|🔄 omdraaien|🦘 springen|<i class="ik ik-staan"></i> opstaan|🤫 stil zijn',
   'Close your eyes.|😌 je ogen dichtdoen|👀 goed kijken|👂 goed luisteren|🦘 springen',
   'Stamp your feet.|🦶 met je voeten stampen|👏 in je handen klappen|🦘 springen|👋 zwaaien',
-  'Sit on the floor.|⬇️ op de grond gaan zitten|<i class="ik ik-stoel"></i> op je stoel gaan zitten|<i class="ik ik-staan"></i> opstaan|🔄 omdraaien',
+  'Sit on the floor.|⬇️ op de grond gaan zitten|<i class="ik ik-stoel"></i> op je stoel gaan zitten|<i class="ik ik-staan"></i> opstaan|🔄 je helemaal omdraaien',
   'Put your arms up.|🙌 je armen omhoog doen|👏 in je handen klappen|👋 zwaaien|🤫 stil zijn'],{opdracht:'🎧 Luister. Wat moet je doen?'});
 luisterZinnen(1,'woorden','Mijn lichaam',[
   'This is my nose.|👃 neus|👂 oor|👁️ oog|👄 mond',
@@ -135,7 +135,7 @@ luisterZinnen(2,'opdrachten','Wat moet je doen?',[
   'Draw a cat.|🐱 een kat tekenen|🐶 een hond tekenen|🐱 een kat kleuren|✂️ een kat knippen',
   'Colour the apple red.|🍎 de appel rood kleuren|🍏 de appel groen kleuren|🍎 een appel tekenen|🍌 de banaan geel kleuren',
   'Point to the door.|👉🚪 naar de deur wijzen|👉📖 naar het boek wijzen|🚪 de deur openen|👉<i class="ik ik-stoel"></i> naar de stoel wijzen',
-  'Cut out the circle.|✂️ het rondje uitknippen|✏️ een rondje tekenen|🖍️ het rondje kleuren|📏 een lijn trekken',
+  'Cut out the circle.|✂️ het rondje uitknippen|✏️ een groot rondje tekenen|🖍️ het rondje kleuren|📏 een lijn trekken',
   'Write your name.|✍️ je naam schrijven|🗣️ je naam zeggen|✏️ een tekening maken|📖 je naam lezen',
   'Pack your bag.|🎒 je tas inpakken|📚 je boeken uit je tas halen|📖 je boek openen|<i class="ik ik-stoel"></i> gaan zitten',
   'Turn off the light, please.|💡 het licht uitdoen|💡 het licht aandoen|🚪 de deur dichtdoen|<i class="ik ik-raam"></i> het raam opendoen',
@@ -182,11 +182,11 @@ nazeggen(2,'mijzelf','Over mezelf vertellen',[
   'My hair is brown.|Mijn haar is bruin.',
   'I can ride a bike.|Ik kan fietsen.']);
 luisterZinnen(2,'reageren','Wat zeg je terug?',[
-  'Hello! How are you?|Je zegt dat het goed met je gaat.|Je zegt hoe je heet.|Je zegt hoe oud je bent.|Je zegt dat je honger hebt.',
+  'Hello! How are you?|Je zegt dat het goed met je gaat.|Je zegt hoe je heet.|Je zegt hoe oud je bent.|Je zegt dat je heel erge honger hebt.',
   'What is your name?|Je zegt hoe je heet.|Je zegt hoe oud je bent.|Je zegt waar je woont.|Je zegt welke kleur je mooi vindt.',
   'How old are you?|Je zegt hoe oud je bent.|Je zegt hoe je heet.|Je zegt hoeveel broers je hebt.|Je zegt dat het goed met je gaat.',
   'Do you like apples?|Je zegt of je appels lekker vindt.|Je zegt hoeveel appels je hebt.|Je vraagt om een appel.|Je zegt welke kleur een appel heeft.',
-  'Thank you!|Je zegt: graag gedaan.|Je zegt: tot ziens.|Je zegt hoe je heet.|Je zegt: goedemorgen.',
+  'Thank you!|Je zegt: graag gedaan.|Je zegt: tot ziens.|Je zegt je naam en je leeftijd.|Je zegt: goedemorgen, juf.',
   'Goodbye!|Je zegt ook gedag.|Je zegt: goedemorgen.|Je zegt: dank je wel.|Je zegt hoe oud je bent.',
   'Do you have a pet?|Je zegt of je een huisdier hebt.|Je zegt welk dier je mooi vindt.|Je vraagt om een huisdier.|Je zegt hoe oud je bent.',
   'Good morning!|Je zegt ook goedemorgen.|Je zegt: welterusten.|Je zegt: tot ziens.|Je zegt hoe je heet.',
