@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'fe96d01c67';
+const BOUW = 'b717217723';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -418,6 +418,7 @@ function laad(){
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
   if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY+'-reserve') }catch(e){} }
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
+  if(S&&!S.gv){ try{ gegevenOpschonen(S); bewaar(false) }catch(e){} }   // getypte tekst van vóór 24-12 (privacy)
 }
 function bewaar(sync=true){
   if(!S) return; S.upd=Date.now();
@@ -987,22 +988,34 @@ function aandachtspunten(n,d,max=3){
 }
 
 // ---------- verwerken van een antwoord ----------
-// ---------- Getypte tekst naar de server (24-12, privacy) ----------
-// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding en de foutenbank in de staat)
-// gaat daarom alleen: een keuze uit onze eigen lijst, een getal (hooguit 6 cijfers), een bekende denkfout of één woord.
-// Anders alleen hoe lang het antwoord was. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+// ---------- Getypte tekst naar de server (24-12, privacy; keuring 16 GV-01 t/m GV-09) ----------
+// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de staat)
+// gaat daarom alleen: een keuze uit onze eigen lijst, een kaal getal (hooguit 6 cijfers, eventueel met een eenheid uit de lijst
+// van de vraag) of tekst die bijna gelijk is aan het goede antwoord (een spelfout). Bij de saboteur blijft "zin N: " staan en
+// volgt het getypte deel dezelfde regel. Al het andere wordt "[eigen antwoord, N tekens]". Een bekende denkfout (res.mis) geeft
+// geen vrijbrief meer. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+// De server (regels.js, gegevenVeiligServer) en de database (prive.gegeven_veilig) houden dezelfde regel aan.
 const GEGEVEN_MAX = 40;
 function woordAfstand(a,b){ if(Math.abs(a.length-b.length)>3) return 99; let v=Array.from({length:b.length+1},(_,j)=>j);
   for(let i=1;i<=a.length;i++){ let p=v[0]; v[0]=i; for(let j=1;j<=b.length;j++){ const t=v[j]; v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return v[b.length] }
 function gegevenVeilig(it,res){ const g=String(res&&res.gegeven!=null?res.gegeven:'').replace(/\s+/g,' ').trim(); if(!g) return '';
-  if(it&&it.vorm==='v3') return g.split(' · ')[0].slice(0,GEGEVEN_MAX);   // alleen het eigen oordeel (goed, bijna, nog niet), niet de getypte aanpak
+  if(/^\[eigen antwoord(, \d+ tekens)?\]$/.test(g)) return g;   // al eerder schoongemaakt
+  const anders=t=>'[eigen antwoord, '+t.length+' tekens]';
+  if(it&&it.vorm==='v3'){ const o=g.split(' · ')[0]; return /^Eigen aanpak: (goed|bijna|nog niet)$/.test(o)?o:anders(g) }   // alleen het eigen oordeel, niet de getypte aanpak
   const kaalT=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
   if(it&&Array.isArray(it.opties)&&it.opties.some(o=>kaalT(o.t)===kaalT(g))) return g.slice(0,GEGEVEN_MAX);   // een keuze uit onze eigen lijst
-  if(/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(g)&&(g.match(/\d/g)||[]).length<=6) return g.slice(0,GEGEVEN_MAX);   // een getal of som
-  if(res&&res.mis) return g.slice(0,GEGEVEN_MAX);   // een bekende denkfout
-  const juist=String((res&&res.juist!=null&&res.juist!=='')?res.juist:(it&&it.antw!=null&&typeof it.antw!=='object'?it.antw:'')).trim().toLowerCase();
-  if(/^[\p{L}'’-]{1,20}$/u.test(g)&&juist&&woordAfstand(g.toLowerCase(),juist)<=Math.min(3,Math.max(1,Math.floor(juist.length/2)))) return g;   // één woord dat op het goede antwoord lijkt (spelfout), geen los ander woord zoals een naam
-  return '[eigen antwoord, '+g.length+' tekens]' }
+  let pre='', t=g; const zm=/^(zin \d{1,2}: ?)(.*)$/.exec(g); if(zm){ pre=zm[1]; t=zm[2].trim() }   // saboteur: "zin N: " is van ons
+  let eenh=''; if(it&&Array.isArray(it.eenheden)){ const u=it.eenheden.map(String).find(u=>u&&t.endsWith(' '+u)); if(u){ eenh=' '+u; t=t.slice(0,-eenh.length).trim() } }
+  if(t&&/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(t)&&(t.match(/\d/g)||[]).length<=6) return (pre+t+eenh).slice(0,GEGEVEN_MAX);   // een kaal getal of som
+  const juist=kaalT((res&&res.juist!=null&&res.juist!=='')?res.juist:(it&&it.antw!=null&&typeof it.antw!=='object'?it.antw:''));
+  if(t&&t.length<=60&&juist&&woordAfstand(t.toLowerCase(),juist)<=Math.min(3,Math.max(1,Math.floor(juist.length/2)))) return (pre+t).slice(0,GEGEVEN_MAX);   // bijna het goede antwoord: een spelfout
+  return pre+anders(t) }
+// Oude foutenbank en wachtrij op dit apparaat: één keer opnieuw door dezelfde regel (zonder de vraag erbij: alleen getal of spelfout).
+function gegevenOpschonen(st){ if(!st||typeof st!=='object') return st;
+  const schoon=o=>{ if(o&&typeof o==='object'&&o.gegeven!=null&&o.gegeven!=='') o.gegeven=gegevenVeilig({vorm:o.vorm},{gegeven:o.gegeven,juist:o.juist}) };
+  if(st.fb&&typeof st.fb==='object') for(const k of Object.keys(st.fb)) schoon(st.fb[k]);
+  try{ if(typeof outbox==='function'){ const l=outbox(); if(Array.isArray(l)&&l.some(e=>e&&e.gegeven)){ l.forEach(schoon); zetOutbox(l) } } }catch(e){}
+  st.gv=1; return st }
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
@@ -1152,9 +1165,12 @@ function nietMcVormen(ld){ let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
   if(typeof sjabloonFilter==='function'&&vs.length) vs=[...new Set(sjabloonFilter(ld,vs))];
   if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee'].concat(TIKVORMEN).includes(v));
   return vs }
+// tweelingvragen: de hele ronde telt mee, spiegelvragen ook (keuring 16)
+const RONDE_TW = 60;
+function rondeTweeling(x){ if(!x||typeof SES==='undefined'||!SES||!SES.tw) return false; const gehad=[].concat(...SES.tw); return tweelingSleutels(x).some(k=>gehad.includes(k)) }
 function andereVorm(it){
   const ld=LD[it.ld]; if(!ld) return null; const vs=nietMcVormen(ld);
-  const gehad=(typeof SES!=='undefined'&&SES&&SES.tw)?[].concat(...SES.tw.slice(-15)):[];   // geen tweelingvraag van wat net geweest is
+  const gehad=(typeof SES!=='undefined'&&SES&&SES.tw)?[].concat(...SES.tw):[];   // geen tweelingvraag van wat net geweest is
   for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen
     try{ const n=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm}); if(n.vorm!=='mc'&&!tweelingSleutels(n).some(x=>gehad.includes(x))){ if(it.leeropdracht) n.leeropdracht=it.leeropdracht; return it.lang?taalladder(n):n } }catch(e){} }
   return null }
@@ -11273,22 +11289,22 @@ function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
   let it;
   if(SES.soort==='oefen'){ if(SES.noodrem){ const ld=SES.noodrem; SES.noodrem=null; it=succesItem(SES.ctx,ld) }
-    if(!it){ const gehad=[].concat(...(SES.tw||[]).slice(-15)), tw=x=>x&&tweelingSleutels(x).some(k=>gehad.includes(k));   // tweelingvragen: dezelfde vraag niet twee keer in een ronde
+    if(!it){ const gehad=[].concat(...(SES.tw||[])), tw=x=>x&&tweelingSleutels(x).some(k=>gehad.includes(k));   // tweelingvragen: dezelfde vraag niet twee keer in een ronde
       for(let p=0;p<6;p++){ it=geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent})),gehad); if(!tw(it)) break }
       if(tw(it)&&SES.ctx.modus==='ld') it=null }   // één leerdoel en alle vragen al gehad: de ronde is klaar
     // afwisselregel: na twee keer meerkeuze een andere vorm, en kan dit leerdoel alleen meerkeuze, dan een ander leerdoel
     it=afgewisseld(it);
-    if(it&&it.vorm==='mc'&&tweeKeerMc()&&SES.ctx.modus!=='ld'&&SES.ctx.modus!=='denkfout'){ const gehad=[].concat(...(SES.tw||[]).slice(-15));
+    if(it&&it.vorm==='mc'&&tweeKeerMc()&&SES.ctx.modus!=='denkfout'){ const gehad=[].concat(...(SES.tw||[]));
       for(let p=0;p<6;p++){ let x=null; try{ x=afgewisseld(geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent})),gehad)) }catch(e){}
         if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>gehad.includes(k))){ it=x; break } }
       if(it.vorm==='mc'){ const x=nietMcItem(Object.assign({},SES.ctx,{recent:SES.recent}),gehad); if(x) it=x } }
     if(!it) return eindeSessie() }
   else if(SES.soort==='instap') it=SES.blok[SES.bi];
   else it=SES.items[SES.i];
-  if(SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(it)); if(SES.tw.length>20) SES.tw.shift() }   // tweelingvragen: onthoud wat net geweest is
+  if(SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(it)); if(SES.tw.length>RONDE_TW) SES.tw.shift() }   // tweelingvragen: onthoud wat net geweest is
   toonItem(it);
 }
-function toonItem(it){ if(SES&&SES.soort==='oefen'){ it=afgewisseld(it); vormGetoond(it) } Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
+function toonItem(it){ if(SES&&SES.soort==='oefen') vormGetoond(it);   /* wisselen gebeurt in volgendeItem en bij de spiegel; een vraag die hier expliciet komt (dev, na de toets) blijft zoals hij is */ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;
@@ -11404,18 +11420,23 @@ function toonFeedback(it,res){
     fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>${LD[it.ld].foutZoek?'Dit klopt niet: ':'Het goede antwoord is '}<b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?'':'.'}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
-    let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'){ try{ sp=afgewisseld(spiegelVan(it)) }catch(e){} } Q.spiegel=sp;
-    const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !(sp&&sp.vorm==='mc'&&tweeKeerMc());
+    let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
+    const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !!sp && !(sp.vorm==='mc'&&tweeKeerMc());
+    if(!spiegel&&sp&&SES&&SES.soort==='oefen') SES.spiegelLater=it;   // zou het de derde meerkeuzevraag op rij worden: na de volgende vraag met een andere vorm alsnog aanbieden
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel'){   // frustratie-noodrem: niet nog een keer dezelfde stap, eerst weer succes
       const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld;
       fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`) }
   }
+  // uitgestelde spiegelvraag: na een vraag met een andere vorm alsnog aanbieden (keuring 16)
+  if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
+    let sp2=null; for(let p=0;p<5&&!sp2;p++){ let x=null; try{ x=spiegelVan(oud) }catch(e){} if(x&&!rondeTweeling(x)) sp2=x }
+    if(sp2){ Q.spiegel=sp2; Q.spiegelVan=oud; kn.insertAdjacentHTML('afterbegin',`<button class="knop zacht spiegelknop" onclick="naarSpiegel()">Spiegelvraag van daarnet →</button> `) } }
   try{ meldKnop(it,res) }catch(e){}
   try{ woordenMarkeren(fb) }catch(e){}
   fb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function naarSpiegel(){ const vorig=Q.it; const sp=Q.spiegel||afgewisseld(spiegelVan(vorig)); vormGetoond(sp); if(SES&&SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(sp)); if(SES.tw.length>20) SES.tw.shift() } Q={it:sp,keuze:null,klaar:false,vorigeFout:vorig.key}; go('quiz') }
+function naarSpiegel(){ const vorig=Q.spiegelVan||Q.it; const sp=Q.spiegel||afgewisseld(spiegelVan(vorig)); vormGetoond(sp); if(SES&&SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(sp)); if(SES.tw.length>RONDE_TW) SES.tw.shift() } Q={it:sp,keuze:null,klaar:false,vorigeFout:vorig.key}; go('quiz') }
 function naVraag(){
   SES.i=SES.res.length;
   if(checkVastgelopen()) melding('Dit gaat nog lastig. Bij een paar onderdelen krijg je weer eerst een uitgewerkt voorbeeld.',5000);
@@ -14816,7 +14837,7 @@ SCHERMEN.contact = function(){
     <form id="contactForm" onsubmit="contactVerstuur(event)" novalidate>
      <label class="label" for="cRol">Ik ben</label>
      <select id="cRol">${opt('','Kies…')}${opt('ouder','Ouder of verzorger')}${opt('leerkracht','Leerkracht of docent')}${opt('schoolleiding','Schoolleiding of bestuur')}${opt('leerling','Leerling')}${opt('anders','Iets anders')}</select>
-     <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="${S&&S.naam?esc(S.naam):''}">
+     <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="">
      <label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">
      <label class="label" for="cOnderwerp">Onderwerp</label><input type="text" id="cOnderwerp" maxlength="120">
      <label class="label" for="cBericht">Bericht</label><textarea id="cBericht" rows="6" maxlength="3000"></textarea>
