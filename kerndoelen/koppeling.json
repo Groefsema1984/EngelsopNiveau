@@ -2146,6 +2146,58 @@
    ],
    "ref": ""
   },
+  "W2.leenwoorden": {
+   "kd": [
+    "EN-PO-34A"
+   ],
+   "ref": ""
+  },
+  "W4.talen": {
+   "kd": [
+    "EN-PO-34A"
+   ],
+   "ref": ""
+  },
+  "M5.wereld": {
+   "kd": [
+    "EN-PO-34B"
+   ],
+   "ref": ""
+  },
+  "W6.britsamerikaans": {
+   "kd": [
+    "EN-PO-34A"
+   ],
+   "ref": ""
+  },
+  "W7.spelling": {
+   "kd": [
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
+  "M8.wereld": {
+   "kd": [
+    "EN-VO-34A",
+    "EN-VO-36B"
+   ],
+   "ref": ""
+  },
+  "M9.accenten": {
+   "kd": [
+    "EN-VO-35A",
+    "EN-VO-34A",
+    "EN-VO-36B"
+   ],
+   "ref": ""
+  },
+  "M10.lingua": {
+   "kd": [
+    "EN-VO-36C",
+    "EN-VO-34A"
+   ],
+   "ref": ""
+  },
   "K3.bericht": {
    "kd": [
     "EN-PO-33A"
