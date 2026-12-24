@@ -322,17 +322,19 @@ function zegMcGoed(v,niv){
 function zegKies(v,niv){
   const fv=v.fout.map(f=>f.var||[f[0]]);
   if(!fv.some(x=>x.length>1)) return {g:zegMcGoed(v,niv),f:fv.map(x=>x[0])};
-  const gv=niv<=4?[v.goed]:[v.goed].concat(v.ook||[]);
+  const gv=[v.goed].concat(v.ook||[]);
   let h=0; for(const c of String(v.vraag)) h=(h*31+c.charCodeAt(0))>>>0;
   let combos=[[]]; for(const x of fv){ const nw=[]; for(const c of combos) for(const y of x){ if(nw.length<400) nw.push(c.concat([y])) } combos=nw }
   // alle mogelijke combinaties met hun lengterang (het goede antwoord nooit duidelijk het langst: 1,25 x)
   const kand=[]; gv.forEach((g,gi)=>combos.forEach((c,ci)=>{ const L=c.map(y=>y.length), mf=Math.max(...L);
-    if(g.length>1.25*mf) return; kand.push({r:1+L.filter(y=>y>g.length).length,g,c,k:(gi*977+ci*131+h)%9973+(gi?0.5:0)}) }));
+    if(g.length>1.25*mf) return; kand.push({r:1+L.filter(y=>y>g.length).length,t:L.filter(y=>y===g.length).length,g,c,k:(gi*977+ci*131+h)%9973+(gi?0.5:0)}) }));
+  // keuring 16 (PR 104): even lang telt naar rato over de gedeelde rangen; kies daarom liefst een combinatie zonder gelijke lengte
+  const zonder=kand.filter(x=>x.t===0), pool=zonder.length?zonder:kand;
   if(!kand.length) return {g:v.goed,f:fv.map(x=>x[0])};
   // doelrang: om de beurt per vraag in de lijst (v.nr), alleen uit de rangen die bij deze vraag kunnen
-  const kan=[...new Set(kand.map(x=>x.r))].sort();
+  const kan=[...new Set(pool.map(x=>x.r))].sort();
   const doel=kan[(v.nr!==undefined?v.nr:h)%kan.length];
-  return kand.filter(x=>x.r===doel).sort((a,b)=>a.k-b.k).map(x=>({g:x.g,f:x.c}))[0];
+  return pool.filter(x=>x.r===doel).sort((a,b)=>a.k-b.k).map(x=>({g:x.g,f:x.c}))[0];
 }
 function zegEN(def,regels){
   const alg=regels.filter(x=>/^uitleg:/.test(x)).map(x=>x.slice(7).trim()).join(' ');

@@ -38,7 +38,11 @@ const rangDelen=(L,g)=>{ const s=lengteRang(L,g), k=L.filter(y=>y===L[g]).length
 // 8 tekens verschil tussen de langste en de kortste) valt buiten de rangnorm: daar valt lengte niet op.
 // "Duidelijk langst" (1,25 x) blijft wel gelden. Boven 80% van zo'n leerdoel volgt een melding voor de keuring.
 const KORT_UIT=t=>t.every(x=>x.length<=20&&x.split(/\s+/).filter(Boolean).length<=3)&&Math.max(...t.map(x=>x.length))-Math.min(...t.map(x=>x.length))<=8;
-const KORT_MELD=0.8; const kortVeel=[], kortPer=[]; let kortTot=0, rangTot=0;
+// keuring 16 (PR 104 r1): de vrijstelling geldt alleen als de verdeling over ALLE vragen (ook de korte) nergens boven
+// 50% komt en er minstens 6 andere vragen zijn. Anders telt het hele leerdoel mee, ook voor de kortste en de langste.
+const KORT_VLAK=50;
+const rangKeuze=(al,nAl,zonder,nZonder)=>(nAl>=6&&nZonder>=6&&rangPct(al,nAl).every(x=>x<=KORT_VLAK))?{rang:zonder,n:nZonder}:{rang:al,n:nAl};
+const KORT_MELD=0.8; const rangDump={}; const kortVeel=[], kortPer=[]; let kortTot=0, rangTot=0;
 // verdeling in procenten per rang: [rang 1, rang 2, rang 3, rang 4, rang 5+]
 // exact, zonder afronden: 40,3% valt boven de grens. Opslaan gebeurt naar boven afgerond op 0,1% (rangOpslag).
 const rangPct=(rang,n)=>rang.slice(1).map(k=>100*k/n);
@@ -54,6 +58,9 @@ const rangBoven=(rang,n)=>n>=6&&rangPct(rang,n).some(x=>x>100*LANG_GRENS);
   { const d=rangDelen([30,20,20,20],1); t(d.length===3&&d[0][0]===2&&d[2][0]===4&&Math.abs(d[0][1]-1/3)<1e-9,'2 gelijken: een derde over rang 2, 3 en 4') }
   { const d=rangDelen([30,10,20,25],0); t(d.length===1&&d[0][0]===1&&d[0][1]===1,'geen gelijke: hele vraag op rang 1') }
   t(KORT_UIT(['red','blue','green','yellow']),'korte keuzes vallen buiten de norm');
+  { const k=rangKeuze([0,2,3,3,2,0],10,[0,1,4,1,0,0],6); t(k.n===6,'vlak over alles: korte vragen vrijgesteld') }
+  { const k=rangKeuze([0,0,0,10,0,0],10,[0,3,3,0,0,0],6); t(k.n===10,'100% kortste over alles: geen vrijstelling') }
+  { const k=rangKeuze([0,2,3,3,2,0],10,[0,1,1,1,0,0],3); t(k.n===10,'minder dan 6 andere vragen: alles telt') }
   t(!KORT_UIT(['sinaasappelsap','een ei','melk']),'meer dan 8 tekens verschil telt wel mee');
   t(!KORT_UIT(['in the big house','at home','here']),'meer dan 3 woorden telt wel mee');
   t(!KORT_UIT(['een heel lange keuzetekst','kort','iets']),'meer dan 20 tekens telt wel mee');
@@ -77,7 +84,7 @@ for(const ld of LDS){
   if(typeof ld.uitleg!=='string'||!ld.uitleg) meld(ld,'geen uitleg (tekst)');
   (ld.verwar||[]).forEach(id=>{ if(!LD[id]) meld(ld,'verwar naar onbekend leerdoel '+id) });
   const vs=[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
-  let gezien=new Set(), verschil=new Set(), lmc=0, llang=0, llang2=0, rang=[0,0,0,0,0,0], rn=0, rkort=0;
+  let gezien=new Set(), verschil=new Set(), lmc=0, llang=0, llang2=0, rang=[0,0,0,0,0,0], rn=0, rkort=0, rangAl=[0,0,0,0,0,0];
   for(let s=1;s<=N;s++){
     for(const gevraagd of vs){
       let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:gevraagd,trede:gevraagd==='faded1'?1:gevraagd==='faded2'?2:3}) }catch(e){ meld(ld,gevraagd+' seed '+s+': '+e.message); break }
@@ -97,6 +104,7 @@ for(const ld of LDS){
         { const L=it.opties.map(o=>tekst(o.t).trim().length), g=it.opties.findIndex(o=>o.goed), m=Math.max(...L);
           if(m>=12){ lmc++; if(L[g]===m&&L.filter(y=>y===m).length===1&&m>=1.25*Math.max(...L.filter((y,j)=>j!==g))) llang++;
             if(L[g]===m&&L.filter(y=>y===m).length===1&&m>1.1*Math.max(...L.filter((y,j)=>j!==g))) llang2++;
+            rangDelen(L,g).forEach(([r,d])=>{ rangAl[Math.min(5,r)]+=d });
             if(KORT_UIT(t)) rkort++; else { rn++; rangDelen(L,g).forEach(([r,d])=>{ rang[Math.min(5,r)]+=d }) } } }
         gezien.add(tekst(it.vraag)+'|'+t.sort().join('|'));
         verschil.add([tekst(it.vraag),tekst(it.tekst||''),tekst((it.opties.find(o=>o.goed)||{}).t||'')].join('|')) }
@@ -117,8 +125,8 @@ for(const ld of LDS){
   totMc+=lmc; totLang+=llang; if(lmc>=6) maxLang=Math.max(maxLang,llang/lmc);
   kortTot+=rkort; rangTot+=rn; if(rkort) kortPer.push(ld.id+' '+rkort+'/'+lmc);
   if(lmc>=6&&rkort/lmc>KORT_MELD) kortVeel.push(ld.id+' ('+Math.round(100*rkort/lmc)+'%)');
-  // meer dan 80% korte keuzes: de paar overige vragen zeggen te weinig; dit leerdoel gaat naar de keuring (lijst hierboven)
-  if(lmc>=6&&rkort/lmc>KORT_MELD) rang=[0,0,0,0,0,0], rn=0;
+  { const k=rangKeuze(rangAl,lmc,rang,rn); rang=k.rang; rn=k.n }
+  if(rn>=6&&!LANG2_UIT.has(ld.id)) rangDump[ld.id]=rangOpslag(rangPct(rang,rn));
   if(!LANG2_UIT.has(ld.id)&&rangBoven(rang,rn)) rangAlles[ld.id]=rangOpslag(rangPct(rang,rn));
   { const b=RANG_BEKEND[ld.id], r=LANG2_UIT.has(ld.id)?null:rangOordeel(rang,rn,b);
     if(r) meld(ld,'goede antwoord te vaak op lengterang '+r.rang+' (1 = langst): '+r.pct+'% (grens '+100*LANG_GRENS+'%'+(r.bekend!==null?', bekend '+r.bekend+'%':'')+')');
@@ -144,6 +152,8 @@ const rangSchrijf=nw=>fs.writeFileSync(path.join(__dirname,'lengterang-bekend.js
 if((RANG_LIJST._meting||1)!==RANG_METING&&!process.argv.includes('--rang-herijken')){ console.log('✗ lengterang-bekend.json is gemeten met methode '+(RANG_LIJST._meting||1)+', controleer.js meet met methode '+RANG_METING+': draai node tools/controleer.js --rang-herijken'); fouten++ }
 // --rang-herijken: alleen bij een nieuwe meetmethode. Legt elk leerdoel boven 40% opnieuw vast (zonder meldingen).
 if(process.argv.includes('--rang-herijken')){ const nw={}; Object.keys(rangAlles).sort().forEach(k=>nw[k]=rangAlles[k]); rangSchrijf(nw); console.log('lengterang-bekend.json herijkt: '+Object.keys(nw).length+' leerdoelen (meting '+RANG_METING+')') }
+// --rang-dump <bestand>: de verdeling van elk leerdoel (ook onder 40%), voor lengterang-daalt.js bij een nieuwe meting
+{ const i=process.argv.indexOf('--rang-dump'); if(i>0) fs.writeFileSync(process.argv[i+1],JSON.stringify(rangDump)) }
 if(process.argv.includes('--rang-bijwerken')){ const nw={}; for(const id of Object.keys(RANG_BEKEND)) if(!rangOpgelost.includes(id)) nw[id]=rangNieuw[id]||RANG_BEKEND[id];
   rangSchrijf(nw); console.log('lengterang-bekend.json bijgewerkt') }
 console.log('korte keuzes buiten de rangnorm (norm B): '+kortTot+' vragen, '+rangTot+' gemeten; per leerdoel: '+(kortPer.join(', ')||'geen'));

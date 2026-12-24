@@ -37,7 +37,7 @@ luisterZinnen(3,'woorden','Weer en dagen',[
   'We have swimming on Tuesday.|?Op welke dag is er zwemles?|dinsdag|donderdag|woensdag|zaterdag',
   'It is cloudy.|?Wat voor weer is het?|☁️ het is bewolkt|☀️ het is zonnig|❄️ het sneeuwt|🌧️ het regent',
   'Today is Thursday.|?Welke dag is het vandaag?|donderdag|dinsdag|vrijdag|zaterdag',
-  'It is very cold today.|?Wat voor weer is het?|🥶 het is heel koud|🥵 het is heel erg warm|🌬️ het waait heel hard|🌧️ het regent',
+  'It is very cold today.|?Wat voor weer is het?|🥶 het is heel koud|🥵 het is heel warm|🌬️ het waait hard|🌧️ het regent',
   'We go to the zoo on Saturday.|?Op welke dag gaan ze naar de dierentuin?|zaterdag|zondag|vrijdag|woensdag',
   'It is hot and sunny.|?Wat voor weer is het?|☀️ warm en zonnig|☁️ koud en bewolkt|🌧️ nat en koud|❄️ koud met sneeuw'],{opdracht:'🎧 Luister. Wat hoor je?'});
 luisterZinnen(3,'informatie','Getallen en tijd',[
@@ -199,7 +199,7 @@ zegEN({id:'M3.reageren',niv:3,dom:'M',sub:'reageren',naam:'Antwoord geven op een
   'Een kind vraagt: [[What is your favourite animal?]]|My favourite animal is a horse. / I like horses.|My favourite colour is red.§Dat gaat over een kleur, niet over een dier.|I am a horse, and I can run.§Dat betekent: ik ben een paard.|Yes, I like it very much.§De vraag is welk dier je het leukst vindt.',
   'Iemand zegt: [[Good morning!]]|Good morning! / Morning!|Good night!§Dat zeg je als je gaat slapen.|Goodbye!§Dat zeg je als je weggaat.|You\'re welcome!§Dat zeg je als iemand je bedankt.']);
 zegEN({id:'M3.situaties',niv:3,dom:'M',sub:'situaties',naam:'Iets vragen in de klas',opdracht:'Wat zeg je?'},[
-  'Je wilt het potlood van je buurman lenen.|Can I borrow your pencil, please? / Can I have your pencil, please?|Give me your pencil now!§Dat is niet beleefd. Gebruik Can I… please?|Can I borrow your rubber, please, Tom?§Je vraagt om een gum, niet om een potlood.|Where is my pencil, please, Tom? I can\'t find it.§Dat vraag je als je je eigen potlood zoekt.',
+  'Je wilt het potlood van je buurman lenen.|Can I borrow your pencil, please? / Can I have your pencil, please?|Give me your pencil now!§Dat is niet beleefd. Gebruik Can I… please?|Tom, can I borrow your rubber, please?§Je vraagt om een gum, niet om een potlood.|Tom, where is my pencil? I can\'t find it.§Dat vraag je als je je eigen potlood zoekt.',
   'Je begrijpt niet wat de juf zegt.|Can you say that again, please? / Sorry, can you repeat that, please?|I don\'t like that, teacher.§Dat betekent: dat vind ik niet leuk.|Can you help me with my bag, please?§Hier vraag je hulp met je tas. Je vraagt niet om het nog eens te zeggen.|Thank you, teacher, that was nice.§Je bedankt, maar je vraagt niet om het nog eens te zeggen.',
   'Je moet naar de wc.|Can I go to the toilet, please? / May I go to the toilet, please?|Can I go to the kitchen, please?§Je vraagt of je naar de keuken mag.|Where is the classroom, please?§Je vraagt waar het klaslokaal is.|Can I go home now, please?§Je vraagt of je naar huis mag.',
   'Je weet niet hoe je "boek" zegt in het Engels.|How do you say "boek" in English? / What is "boek" in English?|What is your name, please?§Je vraagt hoe iemand heet.|Can I have a book, please?§Je vraagt om een boek.|Do you like reading books in English?§Je vraagt of iemand Engelse boeken leuk vindt.',
@@ -207,11 +207,11 @@ zegEN({id:'M3.situaties',niv:3,dom:'M',sub:'situaties',naam:'Iets vragen in de k
   'Je bent je gum vergeten.|I haven\'t got a rubber. Can I borrow yours, please? / Can I borrow your rubber, please?|Here is my rubber. You can use it if you like.§Dan geef je juist jouw gum weg.|Can I borrow your ruler, please? Mine is broken.§Een ruler is een liniaal, geen gum.|Where is the teacher? I can\'t see her anywhere.§Je vraagt waar de juf is.',
   'Je bent klaar met je werk.|I\'m finished. / I have finished.|I\'m hungry.§Dat betekent: ik heb honger.|I\'m late.§Dat betekent: ik ben te laat.|Good morning.§Dat zeg je als je binnenkomt.',
   'Je wilt dat de juf je helpt.|Can you help me, please? / Could you help me, please?|Can I help you, teacher?§Dan bied jij juist hulp aan.|I can help you, please.§Dan zeg je dat jij kunt helpen.|Can you open the door?§Je vraagt of de juf de deur opendoet.',
-  'Je wilt weten hoe laat het is.|What time is it, please? / What\'s the time, please?|How old are you, please, Tom?§Je vraagt hoe oud iemand is.|Where is the clock, please?§Je vraagt waar de klok is, niet hoe laat het is.|Is it a nice sunny day today?§Je vraagt of het een fijne dag is.',
+  'Je wilt weten hoe laat het is.|What time is it, please? / What\'s the time, please?|How old are you, Tom?§Je vraagt hoe oud iemand is.|Where is the clock, please?§Je vraagt waar de klok is, niet hoe laat het is.|Is it a nice sunny day today?§Je vraagt of het een fijne dag is.',
   'Je botst per ongeluk tegen een klasgenoot aan.|Sorry! / I\'m sorry!|Thank you!§Je bedankt, maar je moet sorry zeggen.|Well done!§Dat zeg je als iemand iets goed doet.|Hello!§Dat zeg je als je iemand begroet.',
   'Je wilt een vraag stellen in de klas.|Can I ask a question, please? / I have a question, please.|Can I go home, please?§Je vraagt of je naar huis mag.|Can you ask me a question?§Dan vraag je de juf om jou iets te vragen.|Where is the question?§Je vraagt waar de vraag is.',
   'Je wilt weten wat een Engels woord betekent.|What does this word mean? / What does it mean?|How do you spell your name?§Je vraagt hoe iemand zijn naam spelt.|Can I have a new word?§Je vraagt om een nieuw woord.|Where is this word?§Je vraagt waar het woord staat.',
-  'Je hebt geen papier meer.|Can I have some paper, please? / Can I have a piece of paper, please?|Can I have some water, please, teacher?§Je vraagt om water, niet om papier.|Here is some paper for you.§Dan geef jij juist papier weg.|I like paper.§Dat betekent: ik vind papier leuk.']);
+  'Je hebt geen papier meer.|Can I have some paper, please? / Can I have a piece of paper, please?|Can I have some water, please, Miss?§Je vraagt om water, niet om papier.|Here is some paper for you.§Dan geef jij juist papier weg.|I like paper.§Dat betekent: ik vind papier leuk.']);
 
 // ---------- Niveau 4: woordenschat ----------
 woordenEN(4,'stad','In de stad',[

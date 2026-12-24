@@ -69,7 +69,8 @@ verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoed
 Een kind dat gokt, kiest vaak het langste antwoord. Daarom meet de automatische controle bij elk leerdoel hoe vaak het goede antwoord het langste, het op één na langste, enzovoort is. Geen van die plaatsen mag vaker dan 40% voorkomen.
 
 - Zijn twee keuzes even lang, dan telt het goede antwoord voor de helft op elk van die plaatsen mee. Bij drie even lange keuzes telt het voor een derde mee. Wie op lengte gokt, kan bij gelijke lengte namelijk niet kiezen.
-- Vragen met alleen heel korte keuzes tellen niet mee: hoogstens 3 woorden en 20 tekens per keuze, en hoogstens 8 tekens verschil tussen de langste en de kortste. Daar valt lengte niet op. Ook bij die vragen mag het goede antwoord nooit duidelijk het langst zijn (1,25 keer de langste foute keuze).
+- Vragen met alleen heel korte keuzes tellen niet mee: hoogstens 3 woorden en 20 tekens per keuze, en hoogstens 8 tekens verschil tussen de langste en de kortste. Dat geldt alleen als het leerdoel over álle vragen samen ook nergens boven 50% komt. Anders tellen ook de korte vragen mee, want dan is het goede antwoord bijvoorbeeld steeds het kortste. Het goede antwoord mag nooit duidelijk het langst zijn (1,25 keer de langste foute keuze).
+- Verandert de meetmethode, dan mag de lijst alleen opnieuw worden vastgelegd met een akkoord van de keuring, en nergens hoger dan dezelfde meting op de inhoud die al live staat.
 - Leerdoelen die nog boven de 40% zitten, staan op een lijst. Ze mogen alleen beter worden, en gaan in rondes omlaag.
 - Bij spreektaken heeft een keuze soms meerdere varianten met precies dezelfde fout. De app kiest per vraag de variant die de lengte goed verdeelt.
 

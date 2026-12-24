@@ -222,7 +222,7 @@ zegEN({id:'M5.situaties',niv:5,dom:'M',sub:'situaties',naam:'In een café of res
   'Je bent allergisch voor noten.|I\'m allergic to nuts. Are there any nuts in this? / Does this have nuts in it? I\'m allergic.|I love nuts! Can I have some more nuts in it, please?§Je zegt dat je ze lekker vindt.|Nuts, please. With chocolate and some cream on top.§Je bestelt juist noten.|I am a nut. Is that a problem for the kitchen?§Dat betekent: ik ben een noot.',
   'De ober vraagt: [[Would you like a dessert?]] Je wilt ijs.|Yes, I\'d like some ice cream, please. / Yes, ice cream, please.|No, thank you. I\'d like some ice cream.§No en I\'d like spreken elkaar tegen.|I like ice.§Ice is ijsblokjes, en je bestelt niets.|Yes, I\'d like the bill.§De rekening is geen toetje.',
   'Je hebt een vork laten vallen.|Excuse me, could I have a new fork, please? / Excuse me, I dropped my fork. Can I have another one?|Excuse me, could I have a new knife, please?§Je liet een vork vallen, geen mes.|My fork is very nice.§Je vraagt niets.|Give me fork.§Dat is kort en onbeleefd.',
-  'De ober vraagt: [[Is that to eat in or take away?]] Je wilt het meenemen.|Take away, please. / To take away, please.|Eat in, please, thank you.§Dan eet je het in het restaurant op.|Yes, please, thank you.§Hij vraagt iets te kiezen. Yes is geen antwoord.|I take the bus home.§Dat beantwoordt de vraag niet.',
+  'De ober vraagt: [[Is that to eat in or take away?]] Je wilt het meenemen.|Take away, please. / To take away, please.|Eat in, thanks.§Dan eet je het in het restaurant op.|Yes, please.§Hij vraagt iets te kiezen. Yes is geen antwoord.|I take the bus home.§Dat beantwoordt de vraag niet.',
   'Je wilt weten wat de soep van de dag is.|What is the soup of the day? / What\'s today\'s soup?|Where is the soup?§Je vraagt waar de soep is.|I don\'t like soup.§Je vraagt niets.|How much is the bill?§Je vraagt naar de rekening.',
   'De ober zet een verkeerd drankje neer. Jij had cola besteld.|Excuse me, I ordered a cola, not an orange juice. / Sorry, this isn\'t my drink. I had a cola.|Thank you, I love orange juice!§Dan zeg je dat het goed is.|Can I have the menu?§Je vraagt niet om de juiste drank.|A cola is very sweet.§Je zegt niet wat er mis is.']);
 PE({id:'M5.cultuur',niv:5,dom:'M',sub:'cultuur',naam:'Feestdagen en gewoontes',opdracht:'Wat weet je over feestdagen in Engelstalige landen?',
@@ -286,8 +286,8 @@ luisterZinnen(6,'bedoeling','Hoe bedoelt iemand het?',[
   'Be careful! The floor is wet.|?Wat doet de spreker?|Hij waarschuwt.|Hij geeft een compliment.|Hij nodigt iemand uit.|Hij bedankt iemand.',
   'I can\'t believe it! We won the cup!|?Hoe voelt de spreker zich?|Ze is dolblij.|Ze is boos.|Ze is moe.|Ze is verdrietig.'],{opdracht:'🎧 Luister. Wat bedoelt de spreker?'});
 luisterZinnen(6,'informatie','Weerbericht en tijden',[
-  'Tomorrow will be cloudy in the morning, with sunshine in the afternoon.|?Wat voor weer wordt het morgen?|\'s ochtends bewolkt, \'s middags zon|de hele dag zon en nergens een wolkje|\'s ochtends zon, \'s middags regen en wind|de hele dag bewolkt en grijs',
-  'Temperatures will drop to minus two tonight.|?Hoe koud wordt het vannacht?|Vannacht wordt het min 2 graden.|Vannacht wordt het 2 graden boven nul.|Vannacht wordt het min 12 graden.|Morgen overdag wordt het 2 graden.',
+  'Tomorrow will be cloudy in the morning, with sunshine in the afternoon.|?Wat voor weer wordt het morgen?|\'s ochtends bewolkt, \'s middags zon|de hele dag zon|\'s ochtends zon, \'s middags regen|de hele dag bewolkt',
+  'Temperatures will drop to minus two tonight.|?Hoe koud wordt het vannacht?|Vannacht wordt het min 2 graden.|Vannacht wordt het 2 graden.|Vannacht wordt het min 12 graden.|Morgen wordt het 2 graden.',
   'Heavy rain is expected in Scotland this weekend.|?Wat voor weer wordt er verwacht, en waar?|Dit weekend veel regen in Schotland.|Dit weekend zon in Schotland.|Vandaag regen in Engeland.|Dit weekend sneeuw in Schotland.',
   'The concert starts at a quarter to eight.|?Hoe laat begint het concert?|kwart voor acht|kwart over acht|half acht|kwart voor zeven',
   'The next bus leaves in twenty minutes.|?Wanneer gaat de volgende bus?|over twintig minuten|over twaalf minuten|over twee minuten|over een uur',
@@ -296,7 +296,7 @@ luisterZinnen(6,'informatie','Weerbericht en tijden',[
   'The film starts at ten past seven.|?Hoe laat begint de film?|tien over zeven|tien voor zeven|half acht|tien over half zeven',
   'There will be snow in the north tomorrow morning.|?Wat voor weer wordt er verwacht, en waar?|morgenochtend sneeuw in het noorden|morgenochtend sneeuw in het zuiden|morgenavond regen in het noorden|vandaag sneeuw in het hele land',
   'The museum opens at ten and closes at four.|?Wanneer is het museum open?|van 10 tot 4|van 10 tot 14|van 4 tot 10|van 12 tot 4',
-  'The train will arrive about fifteen minutes late.|?Wat is er met de trein?|De trein komt ongeveer een kwartier later aan.|De trein komt ongeveer een kwartier eerder aan.|De trein komt ongeveer vijftig minuten later aan.|De trein rijdt vandaag niet.',
+  'The train will arrive about fifteen minutes late.|?Wat is er met de trein?|De trein komt ongeveer een kwartier later aan.|De trein komt een kwartier eerder aan.|De trein komt vijftig minuten later aan.|De trein rijdt vandaag niet.',
   'Tomorrow there will be strong winds along the coast.|?Wat wordt er morgen verwacht?|harde wind langs de kust|harde regen in de bergen|weinig wind langs de kust|zon en warmte langs de kust',
   'Swimming lessons are on Wednesday afternoon at half past three.|?Wanneer is de zwemles?|woensdagmiddag om half 4|woensdagmiddag om half 3|donderdagmiddag om half 4|woensdagochtend om 3 uur'],{opdracht:'🎧 Luister. Wat hoor je?'});
 
@@ -319,7 +319,7 @@ TEKSTE(6,{titel:'Welcome to the Science Museum',tekst:['Opening hours: daily 10.
   ['letterlijk','Wanneer is het museum dicht?','van 24 tot en met 26 december','elke maandag van het jaar','elke dag na 16.00 uur','elke dag in de hele zomervakantie'],
   ['letterlijk','Wat kost een gewone toegang?','niets, het is gratis','£12 voor volwassenen','£10 per persoon','£1 voor kinderen'],
   ['afleiden','Een gezin met een kind van 9 wil naar Wonderlab. Wat moeten ze doen?','een kaartje kopen voor Wonderlab','niets betalen, het is gratis','eerst naar het café','een kluisje huren'],
-  ['kritisch','Waar zou je deze tekst vinden?','op de website of in een folder van het museum','in een dik sprookjesboek voor jonge kinderen§Een sprookjesboek bevat verhalen, geen openingstijden en prijzen.','in een krant bij het sportnieuws van vandaag of gisteren§Sportnieuws gaat over wedstrijden, niet over een museum.','in een kookboek met recepten voor taarten§Een kookboek bevat recepten.'],
+  ['kritisch','Waar zou je deze tekst vinden?','op de website of in een folder van het museum','in een sprookjesboek voor jonge kinderen§Een sprookjesboek bevat verhalen, geen openingstijden en prijzen.','in een krant bij het sportnieuws van vandaag§Sportnieuws gaat over wedstrijden, niet over een museum.','in een kookboek met recepten§Een kookboek bevat recepten.'],
   ['afleiden','Je wilt niet de hele dag met je jas lopen. Wat kun je doen?','voor £1 een kluisje huren','hem in het café over een stoel leggen','niets, jassen mogen niet mee','hem in de Space Zone leggen']]});
 TEKSTE(6,{titel:'A blog: my first week at secondary school',tekst:['Hi everyone! Last week I started at Oakfield Secondary School. I was really nervous on my first day, because I didn\'t know anybody. The building is huge and I got lost three times!','But the teachers were very kind. On Wednesday I joined the drama club and I made two new friends, Priya and Josh. Now I\'m not nervous any more. I\'m actually looking forward to next week!'],vragen:[
   ['letterlijk','Waarom was de schrijver zenuwachtig op de eerste dag?','Hij kende nog niemand.','Hij was te laat.','Hij had zijn huiswerk niet af.','De leraren waren streng.'],
@@ -375,26 +375,26 @@ PGO({id:'G6.vergelijken',niv:6,dom:'G',sub:'vergelijken',naam:'Vergelijken: bigg
   '@A mouse is ___ (small) than a cat.|smaller|smallest§Met than: vergrotende trap.|more small§Kort woord: -er.']);
 PG({id:'G6.vaak',niv:6,dom:'G',sub:'zinsbouw',naam:'always, often, never: waar in de zin?',opdracht:'Welke zin is goed?',
   uitleg:'Woorden als [[always, usually, often, sometimes, never]] staan vóór het gewone werkwoord ([[I always walk]]), maar áchter am/is/are ([[She is always late]]). Anders dan in het Nederlands: niet [[I walk always]].'},[
-  'Welke zin is goed?|@I always walk to school.|@I walk always to school with Tom.§always staat vóór het werkwoord.|@Always I walk to school with Tom.§Normaal staat always vlak voor het werkwoord.',
-  'Welke zin is goed?|@She is never late.|@She never is late.§Bij is staat never erachter.|@Never she is late for school.§Bij is staat never erachter.',
+  'Welke zin is goed?|@I always walk to school.|@I walk always to school.§always staat vóór het werkwoord.|@Always I walk to school.§Normaal staat always vlak voor het werkwoord.',
+  'Welke zin is goed?|@She is never late.|@She never is late.§Bij is staat never erachter.|@Never she is late.§Bij is staat never erachter.',
   'Welke zin is goed?|@We often play tennis.|@We play often tennis.§often staat vóór het werkwoord.|@We play tennis often to.§Dat klopt niet.',
   'Welke zin is goed?|@They are usually at home.|@They usually are at home.§Bij are staat usually erachter.|@Usually they at home.§Er ontbreekt een werkwoord.',
   'Welke zin is goed?|@He sometimes eats fish.|@He eats sometimes fish.§sometimes staat vóór het werkwoord.|@He sometimes eat fish.§Bij he: eats.',
   'Welke zin is goed?|@I never drink coffee.|@I drink never coffee.§never staat vóór het werkwoord.|@I don\'t never drink coffee.§Dubbele ontkenning: never alleen is genoeg.',
-  'Welke zin is goed?|@My dad usually cooks on Sundays.|@My dad cooks usually on Sundays and Mondays.§usually staat vóór het werkwoord.|@Usually cook my dad on Sundays.§Na usually komt eerst wie het doet: my dad usually cooks.',
+  'Welke zin is goed?|@My dad usually cooks on Sundays.|@My dad cooks usually on Sundays.§usually staat vóór het werkwoord.|@Usually cook my dad on Sundays.§Na usually komt eerst wie het doet: my dad usually cooks.',
   'Welke zin is goed?|@I am always hungry after school.|@I always am hungry after school.§Bij am staat always erachter.|@I am hungry always after school.§always staat direct achter am.',
-  'Welke zin is goed?|@We never go to school on Sundays.|@We go never to school on Saturdays or Sundays.§never staat vóór het werkwoord.|@We don\'t never go to school on Sundays.§Dubbele ontkenning: never alleen is genoeg.',
-  'Welke zin is goed?|@She often reads in bed.|@She reads often in bed at night.§often staat vóór het werkwoord.|@She often read in bed at night.§Bij she: reads.',
+  'Welke zin is goed?|@We never go to school on Sundays.|@We go never to school on Sundays.§never staat vóór het werkwoord.|@We don\'t never go to school on Sundays.§Dubbele ontkenning: never alleen is genoeg.',
+  'Welke zin is goed?|@She often reads in bed.|@She reads often in bed.§often staat vóór het werkwoord.|@She often read in bed.§Bij she: reads.',
   'Welke zin is goed?|@The bus is sometimes late.|@The bus sometimes is late.§Bij is staat sometimes erachter.|@The bus is late sometimes always.§Sometimes en always samen kan niet.',
   'Welke zin is goed?|@They always eat breakfast together.|@They eat always breakfast together.§always staat vóór het werkwoord.|@Always they eats breakfast together.§Bij they: eat, zonder -s.',
-  'Welke zin is goed?|@He is usually very tired on Fridays.|@He usually is very tired on Friday evenings.§Bij is staat usually erachter.|@He is very tired usually on Friday evenings.§usually staat direct achter is.',
+  'Welke zin is goed?|@He is usually very tired on Fridays.|@He usually is very tired on Fridays.§Bij is staat usually erachter.|@He is very tired usually on Fridays.§usually staat direct achter is.',
   'Welke zin is goed?|@My sister often helps me with my homework.|@My sister helps often me with my homework.§often staat vóór het werkwoord.|@Often my sister help me with my homework.§Bij my sister: helps.',
   'Welke zin is goed?|@We are never bored at the beach.|@We never are bored at the beach.§Bij are staat never erachter.|@We are bored never at the beach.§never staat direct achter are.',
   'Welke zin is goed?|@I usually get up at seven o\'clock.|@I get usually up at seven o\'clock.§usually staat vóór het werkwoord.|@I get up usually at seven o\'clock.§usually staat vóór get up, niet erachter.',
   'Welke zin is goed?|@Our teacher is always friendly.|@Our teacher always is friendly.§Bij is staat always erachter.|@Always our teacher friendly.§Er ontbreekt een werkwoord.',
   'Welke zin is goed?|@Tom never forgets his lunch.|@Tom forgets never his lunch.§never staat vóór het werkwoord.|@Tom doesn\'t never forget his lunch.§Dubbele ontkenning: never alleen is genoeg.',
   'Welke zin is goed?|@They sometimes visit their grandparents.|@They visit sometimes their grandparents.§sometimes staat vóór het werkwoord.|@They sometimes visits their grandparents.§Bij they: visit, zonder -s.',
-  'Welke zin is goed?|@The shop is usually closed on Mondays.|@The shop usually is closed on Monday mornings.§Bij is staat usually erachter.|@The shop is closed usually on Monday mornings.§usually staat direct achter is.',
+  'Welke zin is goed?|@The shop is usually closed on Mondays.|@The shop usually is closed on Mondays.§Bij is staat usually erachter.|@The shop is closed usually on Mondays.§usually staat direct achter is.',
   'Welke zin is goed?|@I often listen to music in the car.|@I listen often to music in the car.§often staat vóór het werkwoord.|@Often listen I to music in the car.§Na often komt eerst wie het doet: I often listen.']);
 PG({id:'G6.voornaamwoorden',niv:6,dom:'G',sub:'woordsoorten',naam:'me, him, her, us, them',opdracht:'Kies het goede woord.',
   uitleg:'Als onderwerp: [[I, you, he, she, it, we, they]]. Na een werkwoord of voorzetsel: [[me, you, him, her, it, us, them]]: [[Can you help me? I like them. This is for her.]]'},[
