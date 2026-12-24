@@ -143,3 +143,17 @@ PE({id:'M10.lingua',niv:10,dom:'M',sub:'cultuur',naam:'Engels als gemeenschappel
   'Je spreekt af in een groepsapp met leerlingen uit heel Europa. Welke zin is het duidelijkst?|@Let\'s meet at 3 p.m. on Friday.|@Fancy a catch-up Friday-ish?§Dit is spreektaal en vaag: wanneer precies? De duidelijkste zin noemt dag en tijd.|@Let\'s touch base around threeish.§[[touch base]] en [[threeish]] kent niet iedereen. De duidelijkste zin noemt dag en tijd.|@See ya when the cows come home!§Dit is een uitdrukking die betekent: heel lang niet. De duidelijkste zin noemt dag en tijd.',
   'Je gastgezin in Engeland zegt bij het eten: [[Help yourself!]] Wat bedoelen ze?|Pak zelf maar wat je wilt|Help ons met de afwas§[[Help yourself]] betekent: pak zelf maar wat je wilt.|Je moet zelf koken§[[Help yourself]] betekent: pak zelf maar wat je wilt.|Je mag nog niet eten§[[Help yourself]] betekent juist: pak zelf maar wat je wilt.'
 ]);
+// Groep 6 (niveau 4) krijgt naast meerkeuze ook koppelen: elk Engels woord bij het Nederlandse woord.
+(function(){
+  const ld=LD['W4.talen']; if(!ld||!ld.pool) return;
+  const kaal=s=>String(s==null?'':s).replace(/^@/,'').replace(/<[^>]+>/g,'').replace(/\[\[|\]\]/g,'').trim();
+  const paren=ld.pool.map(q=>{ const nl=(String(q.vraag).match(/<b>([^<]+)<\/b>/)||[])[1]; return nl?[E(esc(kaal(q.goed))),esc(nl),kaal(q.vraag)]:null }).filter(Boolean);
+  ld.koppel=(v,r)=>{ const huidig=paren.find(p=>p[2]===kaal(v&&v.vraag)); const rest=r.shuffle(paren.filter(p=>p!==huidig)).slice(0,huidig?3:4);
+    return {vraag:'Koppel elk Engels woord aan het Nederlandse woord.',paren:r.shuffle((huidig?[huidig]:[]).concat(rest)).map(p=>[p[0],p[1]])} };
+})();
+// Groep 4 (niveau 2) koppelt ook: elk woord dat Nederlands én Engels is, bij wat het betekent.
+(function(){
+  const ld=LD['W2.leenwoorden']; if(!ld) return;
+  const paren=[['computer','💻','scherm met toetsen'],['baby','👶','heel klein kind'],['game','🎮','spelletje'],['popcorn','🍿','knabbels in de bioscoop'],['skateboard','🛹','plank met wieltjes']];
+  ld.koppel=(v,r)=>({vraag:'Koppel elk woord aan wat het betekent.',paren:r.shuffle(paren.slice()).slice(0,4).map(p=>[E(esc(p[0])),'<span class="plaatje" aria-hidden="true">'+p[1]+'</span> '+esc(p[2])])});
+})();
