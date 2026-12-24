@@ -268,7 +268,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ac0df27d4d';
+const BOUW = 'b1ae44e147';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -7881,7 +7881,7 @@ PE({id:'M3.cultuur',niv:3,dom:'M',sub:'cultuur',naam:'Landen waar ze Engels spre
       if(i%2) return regel(zin,`Wanneer wil ${n} nu afspreken?`,`op ${d2[1]}`,[[`op ${d1[1]}`,`Op [[${d1[0]}]] kan ${n} juist niet: [[I can't meet you on ${d1[0]}]].`]].concat(ander(r,DAG,[d1,d2],2).map(x=>[`op ${x[1]}`,`[[${x[0]}]] hoorde je niet. ${n} vraagt: [[Can we meet on ${d2[0]} instead?]]`])));
       return regel(zin,`Waarom kan ${n} niet op ${d1[1]}?`,rd[1](n),ander(r,reden,[rd],3).map(x=>[x[1](n),`Dat hoorde je niet. ${n} zegt: [[because ${rd[0]}]].`])) }),{id:"K7.bericht"});
     const ding=[["jacket","de jas"],["backpack","de rugzak"],["skateboard","het skateboard"],["lamp","de lamp"],["watch","het horloge"],["game","het spel"]];
-    const reactie=[["Great, I'll take it!",["De klant koopt het.","De klant besluit het meteen te kopen."]],["Can I pay by card?",["De klant wil pinnen.","De klant vraagt of betalen met de kaart kan."]],["Do you have it in blue?",["De klant vraagt naar blauw.","De klant vraagt naar een andere kleur."]],["I'll come back tomorrow.",["De klant komt morgen terug.","De klant komt morgen nog een keer terug."]]];
+    const reactie=[["Great, I'll take it!",["De klant koopt het.","De klant besluit het meteen te kopen."]],["Sorry, that's too expensive for me.",["De klant vindt het te duur.","De klant zegt dat het te duur is."]],["Do you have it in blue?",["De klant vraagt naar blauw.","De klant vraagt naar een andere kleur."]],["I'll come back tomorrow.",["De klant komt morgen terug.","De klant komt morgen nog een keer terug."]]];
     luisterZinnen(7,"verhaal","Kort gesprek: in de winkel",maak(26,(r,i)=>{ const d=r.pick(ding), p1=r.pick([20,25,30,40,50,60]), korting=r.pick([5,10,15].filter(x=>p1!==2*x)), p2=p1-korting, re=r.pick(reactie);
       const zin=`Customer: Excuse me, how much is this ${d[0]}? Assistant: It was ${p1} pounds, but today it's only ${p2}. Customer: ${re[0]}`;
       if(i%2){ const extra=[p2+5,p2-5,p1+5].find(x=>x>0&&x!==p1&&x!==korting);

@@ -38,10 +38,13 @@ const rangDelen=(L,g)=>{ const s=lengteRang(L,g), k=L.filter(y=>y===L[g]).length
 // 8 tekens verschil tussen de langste en de kortste) valt buiten de rangnorm: daar valt lengte niet op.
 // "Duidelijk langst" (1,25 x) blijft wel gelden. Boven 80% van zo'n leerdoel volgt een melding voor de keuring.
 const KORT_UIT=t=>t.every(x=>x.length<=20&&x.split(/\s+/).filter(Boolean).length<=3)&&Math.max(...t.map(x=>x.length))-Math.min(...t.map(x=>x.length))<=8;
-// keuring 16 (PR 104 r1): de vrijstelling geldt alleen als de verdeling over ALLE vragen (ook de korte) nergens boven
-// 50% komt en er minstens 6 andere vragen zijn. Anders telt het hele leerdoel mee, ook voor de kortste en de langste.
-const KORT_VLAK=50;
-const rangKeuze=(al,nAl,zonder,nZonder)=>(nAl>=6&&nZonder>=6&&rangPct(al,nAl).every(x=>x<=KORT_VLAK))?{rang:zonder,n:nZonder}:{rang:al,n:nAl};
+// keuring 16 (PR 104 r1/r2): de vrijstelling geldt alleen als de verdeling over ALLE vragen (ook de korte) nergens boven
+// 40% komt en er minstens 6 andere vragen zijn. Anders telt het hele leerdoel mee, ook voor de kortste en de langste.
+const KORT_VLAK=40;
+// Met grens 40% verandert de vrijstelling de uitkomst nooit meer van fout naar goed: ze wordt alleen gebruikt als
+// de verdeling zonder korte vragen niet slechter is dan die over alle vragen.
+const rangKeuze=(al,nAl,zonder,nZonder)=>{ const mx=(r,n)=>Math.max(...rangPct(r,n));
+  return (nAl>=6&&nZonder>=6&&mx(al,nAl)<=KORT_VLAK&&mx(zonder,nZonder)<=mx(al,nAl))?{rang:zonder,n:nZonder}:{rang:al,n:nAl} };
 const KORT_MELD=0.8; const rangDump={}; const kortVeel=[], kortPer=[]; let kortTot=0, rangTot=0;
 // verdeling in procenten per rang: [rang 1, rang 2, rang 3, rang 4, rang 5+]
 // exact, zonder afronden: 40,3% valt boven de grens. Opslaan gebeurt naar boven afgerond op 0,1% (rangOpslag).
@@ -58,7 +61,9 @@ const rangBoven=(rang,n)=>n>=6&&rangPct(rang,n).some(x=>x>100*LANG_GRENS);
   { const d=rangDelen([30,20,20,20],1); t(d.length===3&&d[0][0]===2&&d[2][0]===4&&Math.abs(d[0][1]-1/3)<1e-9,'2 gelijken: een derde over rang 2, 3 en 4') }
   { const d=rangDelen([30,10,20,25],0); t(d.length===1&&d[0][0]===1&&d[0][1]===1,'geen gelijke: hele vraag op rang 1') }
   t(KORT_UIT(['red','blue','green','yellow']),'korte keuzes vallen buiten de norm');
-  { const k=rangKeuze([0,2,3,3,2,0],10,[0,1,4,1,0,0],6); t(k.n===6,'vlak over alles: korte vragen vrijgesteld') }
+  { const k=rangKeuze([0,2,3,3,2,0],10,[0,2,2,2,2,0],8); t(k.n===8,'vlak over alles: korte vragen vrijgesteld') }
+  { const k=rangKeuze([0,2,3,3,2,0],10,[0,1,4,1,0,0],6); t(k.n===10,'vrijstelling mag de verdeling niet slechter maken') }
+  { const k=rangKeuze([0,5,2,2,1,0],10,[0,2,2,2,0,0],6); t(k.n===10,'50% over alles: geen vrijstelling') }
   { const k=rangKeuze([0,0,0,10,0,0],10,[0,3,3,0,0,0],6); t(k.n===10,'100% kortste over alles: geen vrijstelling') }
   { const k=rangKeuze([0,2,3,3,2,0],10,[0,1,1,1,0,0],3); t(k.n===10,'minder dan 6 andere vragen: alles telt') }
   t(!KORT_UIT(['sinaasappelsap','een ei','melk']),'meer dan 8 tekens verschil telt wel mee');

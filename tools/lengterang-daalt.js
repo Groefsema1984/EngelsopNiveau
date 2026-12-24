@@ -24,6 +24,8 @@ function basisFouten(nieuw,basis){ const fout=[];
 function herijkFouten(){ const fout=[];
   if(METING_AKKOORD.meting!==meting(nieuwLijst)) fout.push('tools/lengterang-meting.json noemt meting '+METING_AKKOORD.meting+', de lijst meting '+meting(nieuwLijst));
   if(typeof METING_AKKOORD.akkoord!=='string'||!METING_AKKOORD.akkoord.trim()) fout.push('tools/lengterang-meting.json: nog geen akkoord van de keuring voor de nieuwe meting');
+  // het akkoord geldt alleen voor de controleer.js die de keuring zag: elke latere wijziging vraagt een nieuw akkoord
+  if(METING_AKKOORD.controleer_sha256!==sha256(path.join(__dirname,'controleer.js'))) fout.push('tools/lengterang-meting.json: het akkoord hoort bij een andere controleer.js (sha256 klopt niet)');
   const os=require('os'), wt=fs.mkdtempSync(path.join(os.tmpdir(),'lengterang-live-')), uit=path.join(wt,'..',path.basename(wt)+'.json');
   try{ execSync('git worktree add -q --detach '+JSON.stringify(wt)+' FETCH_HEAD',{stdio:['ignore','ignore','pipe']});
     fs.copyFileSync(path.join(__dirname,'controleer.js'),path.join(wt,'tools','controleer.js'));
@@ -33,6 +35,21 @@ function herijkFouten(){ const fout=[];
     fout.push(...basisFouten(nieuw,basis)) }
   catch(e){ fout.push('meting op de live inhoud mislukt: '+String(e.stderr||e.message).trim()) }
   finally{ try{ execSync('git worktree remove --force '+JSON.stringify(wt),{stdio:'ignore'}) }catch(e){} }
+  return fout }
+const sha256=f=>require('crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+// keuring 16 (PR 104 r2): zonder metingwissel meet de controleer.js van de LIVE tak de inhoud van deze PR. Zo kan een
+// PR de bewaking niet omzeilen door controleer.js zelf te veranderen. Elke rang boven 40% moet op de lijst staan en
+// mag niet boven de lijst komen.
+function liveMeetFouten(){ const fout=[], tmp=path.join(__dirname,'.live-controleer.js'), uit=path.join(require('os').tmpdir(),'lengterang-pr-'+process.pid+'.json');
+  try{ fs.writeFileSync(tmp,execSync('git show FETCH_HEAD:tools/controleer.js',{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
+    try{ execSync('node '+JSON.stringify(tmp)+' --rang-dump '+JSON.stringify(uit),{stdio:['ignore','ignore','ignore']}) }catch(e){}
+    if(!fs.existsSync(uit)) fout.push('de controleer.js van de live tak gaf geen meting (--rang-dump)');
+    else fout.push(...lijstDekt(JSON.parse(fs.readFileSync(uit,'utf8')),nieuw)) }
+  catch(e){ fout.push('meten met de live controleer.js mislukt: '+String(e.stderr||e.message).trim()) }
+  finally{ try{ fs.unlinkSync(tmp) }catch(e){} try{ fs.unlinkSync(uit) }catch(e){} }
+  return fout }
+function lijstDekt(meting,lijst){ const fout=[];
+  for(const [id,v] of Object.entries(meting)) v.forEach((x,i)=>{ if(x>40&&!(lijst[id]&&x<=(lijst[id][i]||0))) fout.push(id+': rang '+(i+1)+' '+x+'% (gemeten met de live controleer.js) staat niet of lager op de lijst') });
   return fout }
 const CTRL_METING=(()=>{ const m=/const RANG_METING=(\d+);/.exec(fs.readFileSync(path.join(__dirname,'controleer.js'),'utf8')); return m?+m[1]:1 })();
 // geeft {oud} of {geen:true} (bestand bestaat nog niet op de live tak); al het andere is een fout
@@ -71,7 +88,11 @@ function vergelijk(oud,nieuw){
   t(basisFouten({A:[50,30,20,0,0]},{A:[50,30,20,0,0]}).length===0,'gelijk aan live meting mag');
   t(basisFouten({A:[30,30,40.5,0,0]},{A:[30,40,20,0,0]}).length===1,'nieuwe cue op rang 3');
   t(basisFouten({A:[38,30,32,0,0]},{A:[38,30,32,0,0]}).length===0,'alles onder 40 mag');
-  t(basisFouten({B:[60,20,20,0,0]},{}).length===1,'leerdoel dat live onder 40 zat'); }
+  t(basisFouten({B:[60,20,20,0,0]},{}).length===1,'leerdoel dat live onder 40 zat');
+  t(lijstDekt({A:[45,30,25,0,0]},{A:[45,30,25,0,0]}).length===0,'meting gelijk aan lijst');
+  t(lijstDekt({A:[46,30,24,0,0]},{A:[45,30,25,0,0]}).length===1,'meting boven lijst');
+  t(lijstDekt({C:[20,20,60,0,0]},{}).length===1,'meting boven 40 en niet op de lijst');
+  t(lijstDekt({D:[30,30,40,0,0]},{}).length===0,'precies 40 mag'); }
 let r; try{ r=laadOud() }catch(e){ console.log('✗ lengterang-daalt: '+e.message); process.exit(1) }
 if(r.geen){ console.log('lengterang-daalt: de live tak heeft tools/lengterang-bekend.json nog niet, dus er is niets om mee te vergelijken. Vanaf de eerste merge vergelijkt deze stap per rang.'); process.exit(0) }
 const mo=metingOordeel(meting(r.oud),meting(nieuwLijst),CTRL_METING);
@@ -80,6 +101,6 @@ if(mo==='herijkt'){ const f=herijkFouten(); if(f.length){ f.forEach(x=>console.l
   console.log('lengterang-daalt: nieuwe meting '+meting(nieuwLijst)+' (akkoord keuring: '+METING_AKKOORD.akkoord+'). '+Object.keys(nieuw).length+' leerdoelen, per rang niet boven de nieuwe meting op de live inhoud.'); process.exit(0) }
 const oud=zonderMeta(r.oud);
 const oudLijst=Object.values(oud).every(Array.isArray);
-const fout=vergelijk(oudLijst?oud:Object.fromEntries(Object.keys(oud).map(k=>[k,null])),nieuw);
+const fout=vergelijk(oudLijst?oud:Object.fromEntries(Object.keys(oud).map(k=>[k,null])),nieuw).concat(liveMeetFouten());
 if(fout.length){ fout.forEach(f=>console.log('✗ '+f)); console.log(fout.length+' fout(en) in tools/lengterang-bekend.json'); process.exit(1) }
 console.log('lengterang-daalt: '+Object.keys(nieuw).length+' leerdoelen, niets gestegen of bijgekomen ('+(oudLijst?'per rang vergeleken met de live tak':'oude lijst had nog geen verdeling; alleen nieuwe leerdoelen gecontroleerd')+')');
