@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '75f24c9d0c';
+const BOUW = '0ca5081290';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -438,6 +438,7 @@ function laad(){
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
   if(verlopen(S)){ S=null; try{ localStorage.removeItem(KEY+'-reserve') }catch(e){} }
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
+  if(S&&(S.gv||0)<3){ try{ gegevenOpschonen(S); bewaar(false); localStorage.setItem(KEY+'-reserve',JSON.stringify(S)); const vk=lees(KEY+'-v1-kopie'); if(vk){ gegevenDiep(vk,0); localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(vk)) } }catch(e){} }   // getypte tekst volgens de witte lijst van 24-12 (privacy), ook de reservekopieën
 }
 function bewaar(sync=true){
   if(!S) return; S.upd=Date.now();
@@ -519,7 +520,7 @@ async function sync(){
     const extra=()=>S.school&&typeof samenvattingRij==='function'?{samenvatting:samenvattingRij()}:{};
     let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?Object.assign({staat:uit()},extra()):{},typeof opnDossierVak==='function'&&opnDossierVak()?{vak:opnDossierVak()}:{}));
     if(j.vraagStaat) j=await api('sync2',Object.assign({id:S.id,code:S.code,staat:uit(),events:[]},extra()));
-    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang,school:S.school,eigenNaam:S.eigenNaam}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin||bew.school) Object.assign(S,bew) }
+    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang,school:S.school,eigenNaam:S.eigenNaam}; S=gegevenOpschonen(mergeStaat(S,migreer(j.staat))); S.code=bew.code; if(bew.gezin||bew.school) Object.assign(S,bew) }
     if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
     if(j.steun&&S&&S.gezin&&typeof steunVanServer==='function') steunVanServer(j.steun);
     const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
@@ -753,11 +754,11 @@ function maakItem(ldId,opt={}){
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = '';
   if(vorm==='mc'){
-    if(ld.opties) it.opties=it.r.shuffle(ld.opties(v).map(o=>({t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''})));
+    if(ld.opties) it.opties=it.r.shuffle(ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''})));
     else { // meerkeuze uit het goede antwoord en de bekende fouten
       const f=(ld.fouten?ld.fouten(v):[]).filter(x=>!tekstGelijk(x[0],it.antw,ld));
       const uniek=[]; f.forEach(x=>{ if(!uniek.some(u=>normTekst(u[0],ld)===normTekst(x[0],ld))) uniek.push(x) });
-      it.opties=it.r.shuffle([{t:esc(it.antw),goed:true}].concat(uniek.slice(0,3).map(x=>({t:esc(x[0]),goed:false,fb:x[1]||'',tag:x[2]||''}))));
+      it.opties=it.r.shuffle([{n:0,t:esc(it.antw),goed:true}].concat(uniek.slice(0,3).map((x,j)=>({n:j+1,t:esc(x[0]),goed:false,fb:x[1]||'',tag:x[2]||''}))));
     }
   }
   if(vorm==='faded1'||vorm==='faded2'){ it.stappen=ld.stappen(v) }
@@ -1007,6 +1008,102 @@ function aandachtspunten(n,d,max=3){
 }
 
 // ---------- verwerken van een antwoord ----------
+// ---------- Getypte tekst naar de server (24-12, privacy; keuring 16 GV2/GV3, ronde 5) ----------
+// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de
+// staat) gaat daarom alleen een waarde die op één strikte witte lijst staat:
+//   een getal of som met hooguit 6 cijfers, eventueel met een gewone eenheid (geen datum); "zin N" of "stap N" (saboteur)
+//   met daarachter zo'n waarde; één letter A-F (keuze); een rijtje korte tekens (koppel, volgorde: "A-2, B-1", "1 → 3 → 2";
+//   hooguit 8 cijfers en geen voorloopnul); ja, nee, waar, niet waar, goed, fout; het eigen oordeel bij v3
+//   ("Eigen aanpak: goed|bijna|nog niet");
+//   precies één woord (hooguit 20 letters, alleen letters, hooguit één koppelteken, geen hoofdletter midden in het woord),
+//   en dan alleen als het op het goede antwoord ('juist') lijkt: op het hele goede antwoord of een woord daaruit van minstens
+//   3 letters, met een lengteverschil van hoogstens 1 (2 bij 8 letters of meer) en Levenshtein 0 (3 letters), ≤ 1 (4), ≤ 2 (5-7)
+//   of ≤ 3 (8+). Zonder 'juist' gaat een woord nooit door (een losse naam valt zo weg); een woord van de stoplijst nooit.
+// Al het andere wordt "[eigen antwoord, N tekens]". Een zin gaat er nooit door. De server (regels.js) en de database
+// (prive.gegeven_veilig) doen precies hetzelfde. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+const GEGEVEN_MAX = 40;
+const GEGEVEN_EENHEDEN = ['millimeter', 'centimeter', 'kilometer', 'milliliter', 'kilogram', 'seconden', 'procent', 'minuten', 'seconde', 'graden', 'meter', 'liter', 'gram', 'kilo', 'euro', 'cent', 'minuut', 'dagen', 'weken', 'jaar', 'keer', 'stuks', 'g/cm³', 'km/u', 'km/h', 'm/s', 'mm²', 'cm²', 'dm²', 'km²', 'mm³', 'cm³', 'dm³', 'kWh', 'ton', 'sec', 'min', 'uur', 'dag', '°C', 'm²', 'm³', 'mm', 'cm', 'dm', 'km', 'ha', 'ml', 'cl', 'dl', 'mg', 'kg', 'kW', 'kN', 'Pa', 'Hz', 'dB', 'm', 'l', 'g', 's', 'u', 'h', 'N', 'W', 'V', 'J', '€', '%'];
+const GEGEVEN_DEEL = "[A-Za-zÀ-ÖØ-öø-ÿĀ-ž][a-zß-öø-ÿĀ-ž]*";
+const GEGEVEN_WOORD = new RegExp('^' + GEGEVEN_DEEL + '(-' + GEGEVEN_DEEL + ')?$');
+const GEGEVEN_TOKEN = '([A-Ha-h]|[1-9]\\d?|0)';
+const GEGEVEN_RIJTJE = new RegExp('^' + GEGEVEN_TOKEN + '(\\s*[,;→>–-]\\s*' + GEGEVEN_TOKEN + ')+$');
+const GEGEVEN_HOOG = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞ', GEGEVEN_KLEIN = 'abcdefghijklmnopqrstuvwxyzàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþ';
+const GEGEVEN_STOP = ['gepest', 'geslagen', 'mishandeld', 'misbruikt', 'geschopt', 'bedreigd'];
+function gegevenLengte(t) { return [...String(t)].length; }
+function gegevenPlek(t) { return '[eigen antwoord, ' + gegevenLengte(t) + ' tekens]'; }
+function gegevenKlein(t) { return [...String(t)].map(c => { const i = GEGEVEN_HOOG.indexOf(c); return i < 0 ? c : GEGEVEN_KLEIN[i]; }).join(''); }
+// 'juist' als tekst: een rijtje wordt met spaties aan elkaar gezet, een object telt niet.
+function gegevenJuist(j) { return j == null ? '' : Array.isArray(j) ? j.map(x => x == null || typeof x === 'object' ? '' : String(x)).join(' ') : typeof j === 'object' ? '' : String(j); }
+function gegevenAfstand(a, b) {
+  a = [...a]; b = [...b]; let v = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const w = [i]; for (let j = 1; j <= b.length; j++) w[j] = Math.min(v[j] + 1, w[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); v = w; }
+  return v[b.length];
+}
+// Lijkt één woord op het goede antwoord (of op een woord daaruit)?
+function gegevenLijkt(w, juist) {
+  const j = gegevenKlein(gegevenJuist(juist).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); if (!j) return false;
+  const x = gegevenKlein(w), n = gegevenLengte(w), tol = n <= 3 ? 0 : n <= 4 ? 1 : n <= 7 ? 2 : 3, lv = n >= 8 ? 2 : 1;
+  if (GEGEVEN_STOP.includes(x)) return false;
+  return [j].concat(j.split(/[^a-zß-öø-ÿĀ-ž-]+/)).some(c => gegevenLengte(c) >= 3 && Math.abs(gegevenLengte(c) - n) <= lv && gegevenAfstand(x, c) <= tol);
+}
+// De bewaarde vorm van een waarde op de witte lijst, of null als de waarde er niet op staat.
+function gegevenOpLijst(t, juist) {
+  if (/\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}/.test(t)) return null;   // een datum (1-1-2015, 3.3.15) nooit
+  if (/^[A-Fa-f]$/.test(t)) return t.toUpperCase();
+  if (/^(ja|nee|waar|niet waar|goed|fout)$/i.test(t)) return t.toLowerCase();
+  const v3 = /^Eigen aanpak: (goed|bijna|nog niet)( · .*)?$/.exec(t); if (v3) return 'Eigen aanpak: ' + v3[1];
+  let k = t, e = '';
+  for (const u of GEGEVEN_EENHEDEN) {
+    if (k.endsWith(' ' + u)) { e = ' ' + u; k = k.slice(0, -e.length); break; }
+    if (k.length > u.length && k.endsWith(u) && /\d$/.test(k.slice(0, -u.length))) { e = u; k = k.slice(0, -u.length); break; }
+  }
+  k = k.trim(); const cijfers = (k.match(/\d/g) || []).length;
+  if (k && /^[-+]?[\d\s.,:/%€()=x×·-]+$/.test(k) && cijfers >= 1 && cijfers <= 6) return (k + e).slice(0, GEGEVEN_MAX);
+  if (GEGEVEN_RIJTJE.test(t) && (t.match(/\d/g) || []).length <= 8) return t.slice(0, GEGEVEN_MAX);   // geen telefoonnummer als rijtje
+  if (gegevenLengte(t) <= 20 && GEGEVEN_WOORD.test(t) && gegevenLijkt(t, juist)) return t;
+  return null;
+}
+function gegevenSchoon(v, juist) {
+  if (v == null || typeof v === 'number' || typeof v === 'boolean') return v;
+  if (Array.isArray(v)) return v.every(x => typeof x === 'number' || (typeof x === 'string' && /^([A-Ha-h]|[1-9]\d?|0)$/.test(x))) ? v : gegevenPlek(v.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(', '));
+  if (typeof v === 'object') return '[eigen antwoord]';
+  const g = String(v).replace(/\s+/g, ' ').trim(); if (!g) return '';
+  if (/^((zin|stap) \d{1,2}: )?(\[eigen antwoord(, \d+ tekens)?\]|\[weggelaten\])$/.test(g) || g === '(niet gemaakt)') return g;   // al schoon
+  const z = /^(zin|stap) (\d{1,2}):? ?(.*)$/.exec(g);
+  if (z) { const r = z[3].trim(), kop = z[1] + ' ' + z[2]; if (!r) return kop; const w = gegevenOpLijst(r, juist); return kop + ': ' + (w === null ? gegevenPlek(r) : w); }
+  const w = gegevenOpLijst(g, juist); return w === null ? gegevenPlek(g) : w;
+}
+// In de app: een keuze uit onze eigen lijst gaat als letter (A-F) mee, in de vaste volgorde van de opties vóór het schudden
+// (o.n), zodat de letter overal hetzelfde betekent. Bij v3 alleen het eigen oordeel. De rest via gegevenSchoon, met 'juist'.
+function gegevenVeilig(it, res) {
+  const g = String(res && res.gegeven != null ? res.gegeven : '').replace(/\s+/g, ' ').trim(); if (!g) return '';
+  if (it && it.vorm === 'v3') { const o = g.split(' · ')[0]; return /^Eigen aanpak: (goed|bijna|nog niet)$/.test(o) ? o : gegevenPlek(g); }
+  if (it && Array.isArray(it.opties)) { const z = t => gegevenKaal(t).toLowerCase().replace(/\s+/g, ''); const i = it.opties.findIndex(o => z(o && o.t) === z(g)); if (i >= 0) { const n = typeof it.opties[i].n === 'number' ? it.opties[i].n : i; return n < 6 ? 'ABCDEF'[n] : gegevenPlek(g); } }
+  return gegevenSchoon(g, res && res.juist);
+}
+function gegevenKaal(t) { return String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
+// Zo staat een bewaard antwoord op het scherm (foutenbank, docentenscherm): een keuze heet "keuze B".
+function gegevenTekst(v) { return /^[A-F]$/.test(String(v || '')) ? 'keuze ' + v : (v == null ? '' : String(v)); }
+// De gekozen optie als onze eigen tekst ('kz'), of '' als het geen keuze uit onze lijst was. Gaat mee in het fout-event en
+// staat in de foutenbank, zodat kind en docent zien wat er gekozen is. Het is altijd onze eigen tekst, nooit iets getypts.
+function gegevenKeuze(it, res) {
+  if (!it || !Array.isArray(it.opties) || !res || res.goed) return '';
+  const g = gegevenKaal(res.gegeven).toLowerCase().replace(/\s+/g, ''); if (!g) return '';
+  const o = it.opties.find(x => gegevenKaal(x && x.t).toLowerCase().replace(/\s+/g, '') === g); return o ? gegevenKaal(o.t).slice(0, 80) : '';
+}
+// Alles wat 'gegeven' heet, in de staat en in de wachtrij naar de server, opnieuw door de witte lijst (ook genest).
+function gegevenDiep(o, d) {
+  if (!o || typeof o !== 'object' || d > 12) return;
+  if (Array.isArray(o)) { o.forEach(x => gegevenDiep(x, d + 1)); return; }
+  for (const k of Object.keys(o)) { if (k === 'gegeven') o[k] = gegevenSchoon(o[k], o.juist); else if (o[k] && typeof o[k] === 'object') gegevenDiep(o[k], d + 1); }
+}
+// Bij het laden (één keer per regelversie) en na elke sync met de server.
+function gegevenOpschonen(st) {
+  if (!st || typeof st !== 'object') return st;
+  gegevenDiep(st, 0);
+  try { if (typeof outbox === 'function') { const l = outbox(); if (Array.isArray(l) && JSON.stringify(l).indexOf('"gegeven"') >= 0) { gegevenDiep(l, 0); zetOutbox(l); } } } catch (e) {}
+  st.gv = 3; try { localStorage.removeItem(KEY + '-keuzes'); } catch (e) {} return st;
+}
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
@@ -1051,8 +1148,8 @@ function verwerk(it,res){
   werkDomBij(it.niv,it.dom);
   // 5. log voor de Sheet
   if(!res.goed&&it.trede!==1) event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:TREDE_LABEL[it.vorm]||it.vorm,trede:it.trede,
-    gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),misc:misTag(res.fb,res.mis),regelkaart:!!it.rkGebruikt});
-  if(it.bron==='spiegel'&&Q&&Q.vorigeFout) event({t:'fout',eid:Q.vorigeFout+'-sp',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Spiegelvraag',trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,spiegelGoed:res.goed});
+    gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),misc:misTag(res.fb,res.mis),regelkaart:!!it.rkGebruikt});
+  if(it.bron==='spiegel'&&Q&&Q.vorigeFout) event({t:'fout',eid:Q.vorigeFout+'-sp',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Spiegelvraag',trede:3,gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,spiegelGoed:res.goed});
   badgesBijwerken();
   bewaar();
 }
@@ -1073,7 +1170,7 @@ function foutenbank(it,res){
   if(it.bron==='herhaal'&&f&&!f.opgelost){
     const g=Object.assign({},f,{u:nu});
     if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5 } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
-    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=res.gegeven; g.juist=res.juist; g.keer=(g.keer||1)+1 }
+    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=gegevenVeilig(it,res); g.kz=gegevenKeuze(it,res); g.juist=res.juist; g.keer=(g.keer||1)+1 }
     g.geparkeerd=false; S.fb[k]=g; return;
   }
   // Frustratie-noodrem: is na hint en uitleg ook de spiegelvraag fout, dan komt dit leerdoel niet nog eens in deze
@@ -1082,7 +1179,7 @@ function foutenbank(it,res){
   if(res.goed||it.bron==='spiegel') return;
   const zf=res.zeker===true;   // alleen als het kind echt Zeker koos (niet bij zeker=null: uitgewerkt voorbeeld, opdracht)
   const basis=f&&(!f.opgelost||f.na)?f:{keer:0,t0:nu};   // fout bij de week-terugkomst: verder op het oude item (keer, zf)
-  S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,
+  S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,
     zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
 }
 const NOODREM_DAGEN = 2;
@@ -1146,16 +1243,41 @@ function volgende(ctx){
 // groep 3-4: een nieuw leerdoel met een uitgewerkt voorbeeld (stappen) begint met 2 voorbeeldbeurten. Alleen voor een kind dat zelf op
 // niveau 1-2 zit (bij een ouder kind werken voorbeelden minder goed: expertise-reversal) en alleen als er echt een voorbeeld is.
 const jongVoorbeeld = id => !!(LD[id] && LD[id].niv <= 2 && LD[id].stappen && S && (S.niv || 1) <= 2);
+// ---------- Afwisselregel voor het hele oefenen (24-12) ----------
+// Nooit drie meerkeuzevragen achter elkaar. Elke getoonde oefenvraag telt mee (ook spiegel-, herhaal-, onderhoud-, succes- en
+// wachtrijvragen): vormGetoond() zet hem in SES.vormen. Na twee keer meerkeuze krijgt de volgende vraag eerst een andere vorm
+// van hetzelfde leerdoel (afgewisseld); kan dat leerdoel alleen meerkeuze, dan kiest volgendeItem een ander leerdoel.
+const oefenVormen = () => (typeof SES!=='undefined'&&SES&&SES.soort==='oefen')?(SES.vormen=SES.vormen||[]):null;
+const tweeKeerMc = () => { const h=oefenVormen(); return !!h&&h.length>=2&&h.slice(-2).every(v=>v==='mc') };
+function nietMcVormen(ld){ let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
+  if(typeof sjabloonFilter==='function'&&vs.length) vs=[...new Set(sjabloonFilter(ld,vs))];
+  if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee'].concat(TIKVORMEN).includes(v));
+  return vs }
+// tweelingvragen: de hele ronde telt mee, spiegelvragen ook (keuring 16)
+const RONDE_TW = 60;
+function rondeTweeling(x){ if(!x||typeof SES==='undefined'||!SES||!SES.tw) return false; const gehad=[].concat(...SES.tw); return tweelingSleutels(x).some(k=>gehad.includes(k)) }
+function andereVorm(it){
+  const ld=LD[it.ld]; if(!ld) return null; const vs=nietMcVormen(ld);
+  const gehad=(typeof SES!=='undefined'&&SES&&SES.tw)?[].concat(...SES.tw):[];   // geen tweelingvraag van wat net geweest is
+  for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen
+    try{ const n=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm}); if(n.vorm!=='mc'&&!tweelingSleutels(n).some(x=>gehad.includes(x))){ if(it.leeropdracht) n.leeropdracht=it.leeropdracht; return it.lang?taalladder(n):n } }catch(e){} }
+  return null }
+function afgewisseld(it){ if(!it||it.vorm!=='mc'||!tweeKeerMc()) return it;
+  if(typeof SES!=='undefined'&&SES&&SES.ctx&&SES.ctx.modus==='denkfout') return it;   // oefen je denkfout: bewust meerkeuze met die denkfout als keuze
+  return andereVorm(it)||it }
+// laatste redmiddel na twee keer meerkeuze: een leerdoel van dit niveau (of één lager) dat echt een andere vorm kan
+function nietMcItem(ctx,gehad){ const niv=ctx.niv||S.niv, recent=ctx.recent||[];
+  const kan=l=>{ const t=ldS(l.id).tr; return t===1||t===2||nietMcVormen(l).length>0 };
+  const kand=shuffle(LDS.filter(l=>l.niv<=niv&&l.niv>=niv-1&&(!ctx.dom||l.dom===ctx.dom)&&(!ctx.sub||l.sub===ctx.sub)&&!l.oefen&&!recent.slice(-2).includes(l.id)&&kan(l)));
+  for(const l of kand.slice(0,8)){ let x=null; try{ x=afgewisseld(itemVoor(l.id)) }catch(e){}
+    if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>(gehad||[]).includes(k))) return x }
+  return null }
+function vormGetoond(it){ const h=oefenVormen(); if(h&&it){ h.push(it.vorm); if(h.length>10) h.shift();
+  // één leerdoel oefenen: een getoonde vraag uit een ander leerdoel is een tussenvraag (label, telt niet mee); tel hoeveel vragen sindsdien
+  if(SES.ctx&&SES.ctx.modus==='ld'&&SES.ctx.ld){ if(it.ld!==SES.ctx.ld) it.tussen=true; SES.sindsTussen=it.tussen?0:(SES.sindsTussen==null?99:SES.sindsTussen)+1 } } }
 function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?(jongVoorbeeld(id)?1:3):x.tr,bron:x.tr===0?'nieuw':'oefen'};
   let it=maakItem(id,opt);
-  const h=(typeof SES!=='undefined'&&SES&&SES.soort==='oefen')?(SES.vormen=SES.vormen||[]):null;
-  if(h&&it.vorm==='mc'&&h.length>=2&&h.slice(-2).every(v=>v==='mc')){
-    const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
-    if(typeof sjabloonFilter==='function'&&vs.length) vs=[...new Set(sjabloonFilter(ld,vs))];
-    if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee'].includes(v));
-    zoek: for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen (5 was soms te weinig)
-      try{ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break zoek } }catch(e){} } }
-  if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
+  it=afgewisseld(it);
   // nieuw leerdoel (alle niveaus): eerst een korte uitleg met een uitgewerkt voorbeeld, één keer per leerdoel (Rosenshine)
   if(x.tr===0&&opt.bron==='nieuw'&&LD[id].uitleg&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
   return it }
@@ -11220,7 +11342,7 @@ fouten(){
    <div class="wrap smal"><div class="kaart">
    <p>Elke fout komt hier terug, met een andere opgave van dezelfde soort. Na <b>2 keer achter elkaar goed</b> is hij opgelost. Bij <b>Zeker én fout</b> (je dacht dat je het wist) moet het 3 keer goed. ${opgelost?`Je hebt al ${opgelost} fouten opgelost.`:''}</p>
    ${open.length?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefen({modus:'fouten'})">Herhaal nu (${Math.min(10,open.length)})</button></div>`:''}
-   ${open.map(([k,f])=>{ const l=LD[k]; return `<div class="rij"><span class="fbicoon ${f.zf?'zf':''}">${f.zf?'!':'?'}</span><div style="flex:1"><b>${esc(l.naam)}</b><br><small class="zacht">Niveau ${l.niv} · ${DOM[l.dom].naam} · jouw antwoord: ${esc(f.gegeven||'–')} · goed: ${esc(f.juist||'–')} · ${f.rij||0}/${f.nodig} keer goed · terug ${wanneerTekst(f.dueT||Date.now())}</small></div><button class="knop zacht klein" onclick="startOefen({modus:'ld',ld:'${k}',niv:${l.niv}})">Oefen</button></div>` }).join('')||'<p class="zacht">Er staan geen open fouten in je foutenbank.</p>'}
+   ${open.map(([k,f])=>{ const l=LD[k]; return `<div class="rij"><span class="fbicoon ${f.zf?'zf':''}">${f.zf?'!':'?'}</span><div style="flex:1"><b>${esc(l.naam)}</b><br><small class="zacht">Niveau ${l.niv} · ${DOM[l.dom].naam} · jouw antwoord: ${esc(f.kz||gegevenTekst(f.gegeven)||'–')} · goed: ${esc(f.juist||'–')} · ${f.rij||0}/${f.nodig} keer goed · terug ${wanneerTekst(f.dueT||Date.now())}</small></div><button class="knop zacht klein" onclick="startOefen({modus:'ld',ld:'${k}',niv:${l.niv}})">Oefen</button></div>` }).join('')||'<p class="zacht">Er staan geen open fouten in je foutenbank.</p>'}
    </div></div>${VOET()}`;
 },
 klasKiezen(){
@@ -11256,21 +11378,29 @@ function startOefen(ctx){
 function volgendeItem(){
   if(SES.i>=SES.n) return eindeSessie();
   let it;
-  if(SES.soort==='oefen'){ if(SES.noodrem){ const ld=SES.noodrem; SES.noodrem=null; it=succesItem(SES.ctx,ld) }
-    if(!it){ const gehad=[].concat(...(SES.tw||[]).slice(-15)), tw=x=>x&&tweelingSleutels(x).some(k=>gehad.includes(k));   // tweelingvragen: dezelfde vraag niet twee keer in een ronde
+  if(SES.soort==='oefen'){ if(SES.noodrem&&(SES.ctx.modus!=='ld'||(SES.sindsTussen==null?99:SES.sindsTussen)>=2)){ const ld=SES.noodrem; SES.noodrem=null; for(let p=0;p<4&&!it;p++){ let x=succesItem(SES.ctx,ld); if(x&&SES.ctx.modus==='ld'&&x.vorm==='mc') x=andereVorm(x); if(x&&!rondeTweeling(x)) it=x } }   /* bij één leerdoel is de succesvraag een tussenvraag: dan geen meerkeuze */   // ook de succesvraag niet als tweeling (keuring 16 C4)
+    if(!it){ const gehad=[].concat(...(SES.tw||[])), tw=x=>x&&tweelingSleutels(x).some(k=>gehad.includes(k));   // tweelingvragen: dezelfde vraag niet twee keer in een ronde
       for(let p=0;p<6;p++){ it=geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent})),gehad); if(!tw(it)) break }
-      if(tw(it)&&SES.ctx.modus==='ld') it=null }   // één leerdoel en alle vragen al gehad: de ronde is klaar
+      if(tw(it)&&SES.ctx.modus!=='ld'){ for(let p=0;p<6;p++){ const x=geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent.concat([it.ld,it.ld,it.ld])})),gehad); if(!tw(x)){ it=x; break } } }   /* nog steeds een tweeling: een ander leerdoel */
+      if(tw(it)&&SES.ctx.modus==='ld'){ it=null; SES.alGehad=true } }   // één leerdoel en alle vragen al gehad: de ronde is klaar
+    // afwisselregel: na twee keer meerkeuze een andere vorm, en kan dit leerdoel alleen meerkeuze, dan een ander leerdoel
+    it=afgewisseld(it);
+    if(it&&it.vorm==='mc'&&tweeKeerMc()&&SES.ctx.modus!=='denkfout'){ const gehad=[].concat(...(SES.tw||[]));
+      for(let p=0;p<6;p++){ let x=null; try{ x=afgewisseld(geenTweeling(volgende(Object.assign({},SES.ctx,{recent:SES.recent})),gehad)) }catch(e){}
+        if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>gehad.includes(k))){ it=x; break } }
+      if(it.vorm==='mc'&&(SES.ctx.modus!=='ld'||(SES.sindsTussen==null?99:SES.sindsTussen)>=2)){ const l0=SES.ctx.modus==='ld'&&LD[SES.ctx.ld], c=Object.assign({},SES.ctx,{recent:SES.recent});
+        const x=(l0&&(nietMcItem(Object.assign({},c,{dom:l0.dom,sub:l0.sub}),gehad)||nietMcItem(Object.assign({},c,{dom:l0.dom}),gehad)))||nietMcItem(c,gehad); if(x) it=x } }
     if(!it) return eindeSessie() }
   else if(SES.soort==='instap') it=SES.blok[SES.bi];
   else it=SES.items[SES.i];
-  if(SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(it)); if(SES.tw.length>20) SES.tw.shift() }   // tweelingvragen: onthoud wat net geweest is
+  if(SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(it)); if(SES.tw.length>RONDE_TW) SES.tw.shift() }   // tweelingvragen: onthoud wat net geweest is
   toonItem(it);
 }
-function toonItem(it){ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
+function toonItem(it){ if(SES&&SES.soort==='oefen') vormGetoond(it);   /* wisselen gebeurt in volgendeItem en bij de spiegel; een vraag die hier expliciet komt (dev, na de toets) blijft zoals hij is */ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;
-  const label = it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
+  const label = it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const tk = regelkaartKnop(it);
   const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
@@ -11310,7 +11440,7 @@ function opgaveOverslaan(){
   try{ if(typeof SJ!=='undefined'&&SJ.blok&&!SJ.blok.includes(it.ld+'|'+it.vorm)) SJ.blok.push(it.ld+'|'+it.vorm) }catch(e){}
   try{ event({t:'item',sj:it.ld+'|'+it.vorm,ld:it.ld,vorm:it.vorm,niv:it.niv,skip:true,render:false}) }catch(e){}
   if(_overslaan>5){ _overslaan=0; melding('Deze opgave kon niet worden getoond. Probeer het zo nog eens.'); return go('home') }
-  if(SES.soort==='oefen') return setTimeout(volgendeItem,0);
+  if(SES.soort==='oefen'){ if(SES.vormen&&SES.vormen.length) SES.vormen.pop(); if(SES.tw&&SES.tw.length) SES.tw.pop(); return setTimeout(volgendeItem,0) }   // niet getoond: telt niet mee
   // instap of toets: vervang door een opgave van hetzelfde niveau (liefst hetzelfde domein), open of meerkeuze
   const zelfde=LDS.filter(l=>l.niv===it.niv&&l.id!==it.ld&&l.dom===it.dom), kand=zelfde.length?zelfde:LDS.filter(l=>l.niv===it.niv&&l.id!==it.ld);
   let nieuw=null; for(const l of shuffle(kand)){ try{ nieuw=maakItem(l.id,{trede:3,vorm:l.antw?'open':'mc',bron:it.bron}); break }catch(e){} }
@@ -11347,7 +11477,7 @@ function indienen(zeker){
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
   // oefenen: verwerken + feedback
   onthoudBegin(it); verwerk(it,res);
-  if(it.bron!=='spiegel'){ SES.res.push(res.goed); SES.recent.push(it.ld) }
+  if(it.bron!=='spiegel'){ if(!it.tussen) SES.res.push(res.goed); SES.recent.push(it.ld) }
   toonFeedback(it,res);
 }
 // ---------- hintladder ----------
@@ -11381,17 +11511,24 @@ function toonFeedback(it,res){
     const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>${LD[it.ld].foutZoek?'Dit klopt niet: ':'Het goede antwoord is '}<b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?'':'.'}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
-    const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1';
+    // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
+    let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
+    const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !!sp && !(sp.vorm==='mc'&&tweeKeerMc());
+    if(!spiegel&&sp&&SES&&SES.soort==='oefen') SES.spiegelLater=it;   // zou het de derde meerkeuzevraag op rij worden: na de volgende vraag met een andere vorm alsnog aanbieden
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
     if(it.bron==='spiegel'){   // frustratie-noodrem: niet nog een keer dezelfde stap, eerst weer succes
       const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld;
       fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`) }
   }
+  // uitgestelde spiegelvraag: na een vraag met een andere vorm alsnog aanbieden (keuring 16)
+  if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
+    let sp2=null; for(let p=0;p<5&&!sp2;p++){ let x=null; try{ x=spiegelVan(oud) }catch(e){} if(x&&!rondeTweeling(x)) sp2=x }
+    if(sp2){ Q.spiegel=sp2; Q.spiegelVan=oud; kn.insertAdjacentHTML('afterbegin',`<button class="knop zacht spiegelknop" onclick="naarSpiegel()">Spiegelvraag van daarnet →</button> `) } }
   try{ meldKnop(it,res) }catch(e){}
   try{ woordenMarkeren(fb) }catch(e){}
   fb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function naarSpiegel(){ const vorig=Q.it; const sp=spiegelVan(vorig); Q={it:sp,keuze:null,klaar:false,vorigeFout:vorig.key}; go('quiz') }
+function naarSpiegel(){ const vorig=Q.spiegelVan||Q.it; const sp=Q.spiegel||afgewisseld(spiegelVan(vorig)); vormGetoond(sp); if(SES&&SES.soort==='oefen'){ (SES.tw=SES.tw||[]).push(tweelingSleutels(sp)); if(SES.tw.length>RONDE_TW) SES.tw.shift() } Q={it:sp,keuze:null,klaar:false,vorigeFout:vorig.key}; go('quiz') }
 function naVraag(){
   SES.i=SES.res.length;
   if(checkVastgelopen()) melding('Dit gaat nog lastig. Bij een paar onderdelen krijg je weer eerst een uitgewerkt voorbeeld.',5000);
@@ -11405,6 +11542,7 @@ function eindeSessie(){
   const open=toetsOpen(S.niv);
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">${g/n>=.8?'🚀':g/n>=.5?'💪':'🧠'}</div><h2 style="margin-top:0">${g} van de ${n} goed</h2>
     <p class="zacht">${g/n>=.8?'Sterk gewerkt!':g/n>=.5?'Goed bezig. De fouten komen later terug in je foutenbank.':'Lastige ronde. Juist hiervan leer je het meest: je fouten komen terug met uitleg.'}</p>
+    ${SES.alGehad?'<p class="zacht">Je hebt alle vragen van dit onderdeel gehad. Kies een ander onderdeel of oefen later nog eens.</p>':''}
     ${rijen?`<div style="text-align:left;margin:18px 0">${rijen}</div>`:''}
     ${ditKunJeNuHtml()}
     ${open?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
@@ -11433,7 +11571,7 @@ function v3Stap(){
   Q.klaar=true; const res={goed:Q.v3goed,zeker:null,gegeven:'Eigen aanpak: '+['goed','bijna','nog niet'][Q.zelf]+' · '+($('#eigen').value||'').slice(0,120),juist:'',mis:''};
   try{ itemEvent(it,res) }catch(e){}
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
-  onthoudBegin(it); verwerk(it,res); SES.res.push(res.goed); SES.recent.push(it.ld);
+  onthoudBegin(it); verwerk(it,res); if(!it.tussen) SES.res.push(res.goed); SES.recent.push(it.ld);
   $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
 }
 function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] button`).forEach(b=>b.classList.toggle('kies',+b.dataset.x===x)) }
@@ -11894,7 +12032,7 @@ function meldStuur(){
     vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):''});
   else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
     vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
-    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(res&&res.gegeven,120),goed:!!(res&&res.goed)});
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)});
   if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
   MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
@@ -12244,7 +12382,7 @@ function eindeToets(){
 }
 function verwerkStil(it,res){ // toetsvraag: beheersing en foutenbank bijwerken zonder feedbackscherm
   const x=Object.assign({},ldS(it.ld)); x.b=rondaf(x.b+(res.goed?.15:.25)*((res.goed?100:0)-x.b),1); x.n++; x.u=Date.now(); if(x.tr===0) x.tr=res.goed?3:1; S.ld[it.ld]=x;
-  if(!res.goed){ foutenbank(it,res); event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Toets: '+(TREDE_LABEL[it.vorm]||it.vorm),trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,misc:misTag(res.fb,res.mis)}) }
+  if(!res.goed){ foutenbank(it,res); event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Toets: '+(TREDE_LABEL[it.vorm]||it.vorm),trede:3,gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,misc:misTag(res.fb,res.mis)}) }
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
 }
 function toonToetsUitslag(){
@@ -12271,7 +12409,7 @@ function toonReview(){
 }
 function kiesFouttype(f){
   const fout=SES.antw.filter(a=>!a.res.goed); const a=fout[SES.ri]; a.fouttype=f;
-  event({t:'fout',eid:a.it.key+'-ft',niveau:a.it.niv,domein:a.it.dom,leerdoel:a.it.ld,opgave:a.it.key,type:'Fouttypering na toets',trede:3,gegeven:a.res.gegeven,juist:a.res.juist,zeker:a.res.zeker,fouttype:f});
+  event({t:'fout',eid:a.it.key+'-ft',niveau:a.it.niv,domein:a.it.dom,leerdoel:a.it.ld,opgave:a.it.key,type:'Fouttypering na toets',trede:3,gegeven:gegevenVeilig(a.it,a.res),kz:gegevenKeuze(a.it,a.res),juist:a.res.juist,zeker:a.res.zeker,fouttype:f});
   SES.ri++; toonReview();
 }
 function naReview(){
@@ -12921,9 +13059,9 @@ SCHERMEN.docentLeerling=function(){
       <div class="legenda">${domsVan(n).map(d=>`<span><i style="background:${d.k}"></i>${d.kort} ${domB(n,d.id)}%</span>`).join('')}</div></aside>
      <div class="kaart"><h3 class="kaartkop">Voortgang per niveau</h3><div class="tabelwrap"><table><thead><tr><th>Niveau</th>${DOMEINEN.map(d=>`<th>${d.kort}</th>`).join('')}<th>Toets</th></tr></thead><tbody>${NIVEAUS.filter(x=>x.n<=Math.max(n,S.max||0)).map(x=>`<tr><td><b>${x.n}</b> <small class="zacht">${x.ref}</small></td>${DOMEINEN.map(d=>`<td>${x.n>=d.vanaf?domB(x.n,d.id)+'%':'–'}</td>`).join('')}<td>${S.diplomas[x.n]?'🎓 '+S.diplomas[x.n].score+'%':''}</td></tr>`).join('')}</tbody></table></div>
       <h3 class="kaartkop" style="margin-top:18px">Onderdelen op Niveau ${n}</h3>${domsVan(n).map(d=>`<p class="klein" style="margin:4px 0"><b style="color:${d.k}">${d.kort}:</b> ${SUBDOMEINEN[d.id].map(s=>{const b=subB(n,d.id,s.id);return b===null?'':`${esc(s.naam)} ${b}%`}).filter(x=>x).join(' · ')}</p>`).join('')}</div></div>
-    <h2 class="sectie">Foutenbank (open)</h2><div class="kaart tabelwrap"><table><thead><tr><th></th><th>Leerdoel</th><th>Niveau</th><th>Domein</th><th>Keer fout</th><th>Laatste antwoord</th><th>Goed</th><th>Herhaald goed</th></tr></thead><tbody>${open.map(([k,f])=>`<tr><td>${f.zf?'<b style="color:var(--fout)" title="Zeker én fout">!</b>':''}</td><td>${esc(LD[k].naam)}</td><td>${LD[k].niv}</td><td>${DOM[LD[k].dom].kort}</td><td>${f.keer||1}</td><td>${esc(f.gegeven||'')}</td><td>${esc(f.juist||'')}</td><td>${f.rij||0}/${f.nodig}</td></tr>`).join('')||'<tr><td colspan="8" class="zacht">Geen open fouten.</td></tr>'}</tbody></table></div>
+    <h2 class="sectie">Foutenbank (open)</h2><div class="kaart tabelwrap"><table><thead><tr><th></th><th>Leerdoel</th><th>Niveau</th><th>Domein</th><th>Keer fout</th><th>Laatste antwoord</th><th>Goed</th><th>Herhaald goed</th></tr></thead><tbody>${open.map(([k,f])=>`<tr><td>${f.zf?'<b style="color:var(--fout)" title="Zeker én fout">!</b>':''}</td><td>${esc(LD[k].naam)}</td><td>${LD[k].niv}</td><td>${DOM[LD[k].dom].kort}</td><td>${f.keer||1}</td><td>${esc(f.kz||gegevenTekst(f.gegeven)||'')}</td><td>${esc(f.juist||'')}</td><td>${f.rij||0}/${f.nodig}</td></tr>`).join('')||'<tr><td colspan="8" class="zacht">Geen open fouten.</td></tr>'}</tbody></table></div>
     <h2 class="sectie">Toetsen</h2><div class="kaart tabelwrap"><table><thead><tr><th>Datum</th><th>Soort</th><th>Niveau</th><th>Poging</th><th>Totaal</th><th>Geslaagd</th><th>Terug naar</th></tr></thead><tbody>${(j.toetsen||[]).slice().reverse().map(t=>`<tr><td>${datumKort(t['Datum/tijd'])}</td><td>${esc(t.Soort||'Niveautoets')}</td><td>${t.Niveau}</td><td>${t.Poging||''}</td><td>${t['Totaal %']}%</td><td>${t.Geslaagd}</td><td>${esc(t['Terug naar domeinen']||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="zacht">Nog geen toetsen.</td></tr>'}</tbody></table></div>
-    ${(j.fouten||[]).length?`<h2 class="sectie">Laatste fouten</h2><div class="kaart tabelwrap"><table><thead><tr><th>Datum</th><th>Niveau</th><th>Leerdoel</th><th>Vraagtype</th><th>Antwoord</th><th>Goed</th><th>Zeker/gok</th><th>Fouttype</th></tr></thead><tbody>${j.fouten.slice(-40).reverse().map(f=>`<tr><td>${datumKort(f['Datum/tijd'])}</td><td>${f.Niveau}</td><td>${esc(LD[f.Leerdoel]?LD[f.Leerdoel].naam:f.Leerdoel)}</td><td>${esc(f.Vraagtype)}</td><td>${esc(f['Gegeven antwoord'])}</td><td>${esc(f['Juiste antwoord'])}</td><td>${esc(f['Zeker/gok'])}</td><td>${esc(f.Fouttype)}</td></tr>`).join('')}</tbody></table></div>`:''}
+    ${(j.fouten||[]).length?`<h2 class="sectie">Laatste fouten</h2><div class="kaart tabelwrap"><table><thead><tr><th>Datum</th><th>Niveau</th><th>Leerdoel</th><th>Vraagtype</th><th>Antwoord</th><th>Goed</th><th>Zeker/gok</th><th>Fouttype</th></tr></thead><tbody>${j.fouten.slice(-40).reverse().map(f=>`<tr><td>${datumKort(f['Datum/tijd'])}</td><td>${f.Niveau}</td><td>${esc(LD[f.Leerdoel]?LD[f.Leerdoel].naam:f.Leerdoel)}</td><td>${esc(f.Vraagtype)}</td><td>${esc(f['Gekozen optie']||gegevenTekst(f['Gegeven antwoord']))}</td><td>${esc(f['Juiste antwoord'])}</td><td>${esc(f['Zeker/gok'])}</td><td>${esc(f.Fouttype)}</td></tr>`).join('')}</tbody></table></div>`:''}
     </div>`;
   });
 };
@@ -14792,7 +14930,7 @@ SCHERMEN.contact = function(){
     <form id="contactForm" onsubmit="contactVerstuur(event)" novalidate>
      <label class="label" for="cRol">Ik ben</label>
      <select id="cRol">${opt('','Kies…')}${opt('ouder','Ouder of verzorger')}${opt('leerkracht','Leerkracht of docent')}${opt('schoolleiding','Schoolleiding of bestuur')}${opt('leerling','Leerling')}${opt('anders','Iets anders')}</select>
-     <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="${S&&S.naam?esc(S.naam):''}">
+     <label class="label" for="cNaam">Naam <span class="zacht">(niet nodig)</span></label><input type="text" id="cNaam" autocomplete="off" maxlength="60" value="">
      <label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">
      <label class="label" for="cOnderwerp">Onderwerp</label><input type="text" id="cOnderwerp" maxlength="120">
      <label class="label" for="cBericht">Bericht</label><textarea id="cBericht" rows="6" maxlength="3000"></textarea>
@@ -14805,14 +14943,13 @@ SCHERMEN.contact = function(){
 };
 
 function contactMailto(v){
-  const tekst = `${v.bericht}\n\n${v.naam}${v.rol?' ('+v.rol+')':''}`;
+  const tekst = `${v.bericht}\n\n${v.naam?v.naam+(v.rol?' ('+v.rol+')':''):(v.rol||'')}`;
   return `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(v.onderwerp||'Vraag over '+'Engels op Niveau')}&body=${encodeURIComponent(tekst)}`;
 }
 async function contactVerstuur(e){
   if(e) e.preventDefault();
   const v = { rol:$('#cRol').value, naam:$('#cNaam').value.trim(), email:$('#cMail').value.trim(), onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
   if(!v.rol){ melding('Kies wie u bent.'); return }
-  if(v.naam.length<2){ melding('Vul uw naam in.'); return }
   if(!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v.email)){ melding('Vul een geldig e-mailadres in, dan kunnen we u antwoorden.'); return }
   if(v.bericht.length<5){ melding('Vul uw bericht in.'); return }
   const knop=$('#cKnop'); knop.disabled=true; knop.textContent='Bezig met versturen…';
