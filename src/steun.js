@@ -44,7 +44,7 @@ function woordenMarkeren(root){
     const s=document.createElement('button'); s.type='button'; s.className='term'; s.textContent=m[1]; s.title=WOORDEN[k]; s.onclick=e=>{ e.preventDefault(); toonWoord(k) }; r.deleteContents(); r.insertNode(s) });
 }
 function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
-// voorlezen met de stemmen van het apparaat: Nederlands (nl-NL) voor de uitleg, Brits Engels (en-GB) voor alles met lang="en".
+// voorlezen met de stemmen van het apparaat: Nederlands (nl-NL) voor de uitleg, Brits-Engels (en-GB) voor alles met lang="en".
 // De serverstem (ElevenLabs) van de andere apps is Nederlands; die staat hier uit. Engels leest het apparaat voor met een Britse stem.
 let STEM={uit:true,audio:null,bezig:false,actief:false};
 // stukken tekst met hun taal, in leesvolgorde
@@ -121,7 +121,7 @@ function voorlezen(){
   const st=voorleesStukken(); if(!st.length) return;
   ontgrendelAudio(); speelStukken(st,undefined,true);
 }
-// ----- opgenomen stem: Google Chirp 3 HD, stem Aoede (Brits Engels en Nederlands) -----
+// ----- opgenomen stem: Google Chirp 3 HD, stem Aoede (Brits-Engels en Nederlands) -----
 // Elke zin uit de opgaven is vooraf opgenomen als stem/en/<sleutel>.mp3 of stem/nl/<sleutel>.mp3 (tools/stem/). De sleutel komt uit de zin zelf.
 // Zinnen zonder opname vraagt de app op bij de server (Aoede, zie aoedeServer); zonder internet leest het apparaat voor.
 // Groep 3 t/m 6 (niveau 1-4) is rustiger opgenomen. Naar de server gaat alleen de zin zelf, niets over het kind.

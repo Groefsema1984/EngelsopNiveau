@@ -288,7 +288,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9b67eb8299';
+const BOUW = 'a625f69989';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1729,7 +1729,7 @@ function leesLeerdoelen(){
 
 // ===== Engels op Niveau: fabrieken voor Engelse leerdoelen =====
 // Taal in de opgaven: uitleg en vragen in het Nederlands, Engels in een element met lang="en". Dat regelt de stem
-// (Nederlands of Brits Engels) en helpt schermlezers. Notatie in de lijsten:
+// (Nederlands of Brits-Engels) en helpt schermlezers. Notatie in de lijsten:
 //   [[tekst]]  Engels midden in een Nederlandse zin
 //   @tekst     de hele tekst is Engels
 // Bij leerdoelen met optEN:true zijn alle antwoordopties Engels (grammatica, woorden vertalen).
@@ -5220,7 +5220,7 @@ bouwEN(12,'Bouw de zin','Formele inversie: [[Had I known…]], [[Were the govern
 
 // ===== Extra woordenschat groep 5 t/m klas 2 (niveau 3-8), december 2026 =====
 // Zes extra thema's per twee niveaus, elk 12 woorden: zo groeit de woordenschat van niveau 3-8 van ruim 200 naar ruim 400 woorden.
-// Regel: 'Engels woord|betekenis|voorbeeldzin met ~|plaatje|synoniem|tegenstelling' (Brits Engels).
+// Regel: 'Engels woord|betekenis|voorbeeldzin met ~|plaatje|synoniem|tegenstelling' (Brits-Engels).
 
 // ---------- Niveau 3 (groep 5) ----------
 woordenEN(3,'maanden','De maanden van het jaar',[
@@ -5549,7 +5549,7 @@ PE({id:'G9.nl-ing',niv:9,dom:'G',sub:'werkwoorden',naam:'Engels voor Nederlander
 // ===== Kijk- en luistertoetsen per leerjaar (Sander 10-12-2026, stap 1 van "Engels volledig") =====
 // Opgezet zoals de kijk- en luistertoetsen van Cito (schoolexamen vo) en de luisterdelen van Cambridge (Key, Preliminary, First):
 // fragmenten met één of meer sprekers, elk fragment hoor je twee keer, vooraf lees je de vragen.
-// Verschillende stemmen en accenten (Brits, Amerikaans, Australisch, Indiaas Engels): kerndoel 34A (taalvariëteiten, Engels als wereldtaal).
+// Verschillende stemmen en accenten (Brits-, Amerikaans-, Australisch- en Indiaas-Engels): kerndoel 34A (taalvariëteiten, Engels als wereldtaal).
 // Alleen gegevens (geen andere code nodig): tools/stem/luistertoets.mjs leest dit bestand om alle regels op te nemen.
 //
 // toets:     {id, naam, voor, klassen:[S.klas-patronen], niv, ref, taal (taal van de vragen), tempo (spreektempo opname), fragmenten}
@@ -5561,7 +5561,7 @@ const LT_STEMMEN = {
   usV:'en-US-Chirp3-HD-Leda', usM:'en-US-Chirp3-HD-Fenrir', auV:'en-AU-Chirp3-HD-Zephyr', auM:'en-AU-Chirp3-HD-Orus',
   inV:'en-IN-Chirp3-HD-Despina', inM:'en-IN-Chirp3-HD-Iapetus'
 };
-const LT_ACCENT = {gb:'Brits Engels', us:'Amerikaans Engels', au:'Australisch Engels', in:'Indiaas Engels'};
+const LT_ACCENT = {gb:'Brits-Engels', us:'Amerikaans-Engels', au:'Australisch-Engels', in:'Indiaas-Engels'};
 const LT_VAARDIGHEDEN = {
   detail:{naam:'Informatie opzoeken',tip:'Lees vooraf de vraag en onthoud de sleutelwoorden. Let op: vaak hoor je eerst een fout antwoord en daarna het goede ("No, wait…", "Actually…").'},
   getal:{naam:'Getallen, tijden en prijzen',tip:'Schrijf getallen en tijden meteen op terwijl je luistert. Let op het verschil tussen fifteen (15) en fifty (50), en reken zo nodig na (twee kaartjes van 8 pond = 16 pond).'},
@@ -5632,7 +5632,7 @@ const LUISTERTOETSEN = [
    {v:'Hoe laat begint de film? Typ de tijd, bijvoorbeeld 2:00.',a:['4:00','4.00','16:00','16.00','4','16','4 uur','vier uur'],s:'getal',u:'The film starts at four o\'clock: om vier uur. Om half vier spreken ze af.'},
    {v:'Waar spreken ze af?',o:['bij de bioscoop','bij Mia thuis','op het station'],s:'detail',u:'Shall we meet at the cinema: bij de bioscoop.'}]},
  {titel:'Vakantie in Spanje',beeld:'🏖️',situatie:'Ella uit Amerika vertelt over haar vakantie.',wie:{Ella:'usV'},tekst:"Ella: Last summer we went to Spain. We stayed in a small hotel near the beach. Every day I swam in the sea. The food was great, but my little brother only ate fries! On the last day it rained, so we went to a museum.",
-  vragen:[{v:'Wat at haar broertje?',o:['alleen patat','alleen pizza','alleen vis'],s:'detail',u:'My little brother only ate fries. Fries is Amerikaans Engels voor patat (in Brits Engels: chips).'},
+  vragen:[{v:'Wat at haar broertje?',o:['alleen patat','alleen pizza','alleen vis'],s:'detail',u:'My little brother only ate fries. Fries is Amerikaans-Engels voor patat (in Brits-Engels: chips).'},
    {v:'Wat deden ze op de laatste dag?',o:['ze gingen naar een museum','ze zwommen in zee','ze gingen naar het strand'],s:'detail',u:'On the last day it rained, so we went to a museum.'}]},
  {titel:'Een mededeling op school',beeld:'📢',situatie:'De directeur doet een mededeling.',wie:{Headteacher:'gbM'},tekst:"Headteacher: Good morning, everyone. This is an announcement. Today there is no PE in the gym. The gym is closed, because there is water on the floor. PE is in the playground today. Please bring your trainers.",
   vragen:[{v:'Waarom is de gymzaal dicht?',o:['er ligt water op de vloer','het is er te koud','er is een feest'],s:'detail',u:'Because there is water on the floor.'},
@@ -5805,7 +5805,7 @@ const ltSleutel=(stem,tempo,t)=>ltHash(LT_STEMMEN[stem]+'|'+tempo+'|'+t);
 // De thema's in de leerdoelen (woordenEN) geven de basis. De woordtrainer voegt daar de woorden aan toe die je nodig hebt voor
 // A1 (eind basisschool) en A2 (Cambridge A2 Key, eind onderbouw): veel werkwoorden, bijvoeglijke naamwoorden, kleine woorden
 // (voorzetsels, bijwoorden, verbindingswoorden) en de onderwerpen van Cambridge A2 Key. Ongeveer 1.500 woorden tot en met A2.
-// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels). niv = vanaf welk niveau het thema meedoet.
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits-Engels). niv = vanaf welk niveau het thema meedoet.
 const WT_THEMAS = [
 // ---------- A1: groep 5 t/m 8 ----------
 {id:'ww1',niv:3,band:'A1',naam:'Werkwoorden 1',w:[
@@ -5867,7 +5867,7 @@ const WT_THEMAS = [
 ];
 
 // ===== Woordtrainer A2 (klas 1 t/m 3, Cambridge A2 Key): onderwerpen en woordsoorten uit de A2-woordenlijst =====
-// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels).
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits-Engels).
 WT_THEMAS.push(
 {id:'a2ww1',niv:7,band:'A2',naam:'Werkwoorden A2 (1)',w:[
  'agree|het eens zijn|I ~ with you.','allow|toestaan|My parents don\'t ~ phones at dinner.','arrange|regelen, afspreken|Let\'s ~ a meeting for Friday.','believe|geloven|I don\'t ~ you!',
@@ -6020,7 +6020,7 @@ WT_THEMAS.push(
 );
 
 // ===== Woordtrainer A2, deel 2: meer onderwerpen en woordsoorten uit de A2-woordenlijst =====
-// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels). Woorden die al in een leerdoel staan, slaat de trainer over.
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits-Engels). Woorden die al in een leerdoel staan, slaat de trainer over.
 WT_THEMAS.push(
 {id:'a2kleding',niv:7,band:'A2',naam:'Kleding en accessoires',w:[
  'belt|riem|These trousers need a ~.','boots|laarzen|Wear your ~ in the snow.','bracelet|armband|She has a silver ~.','button|knoop|A ~ fell off my shirt.',
@@ -6593,7 +6593,7 @@ TEKSTE(12,{titel:'The cult of productivity',examen:true,bron:'Eigen tekst (opini
  ['kritisch','Welk effect heeft de herhaling van [[staring out of the window]] in alinea 4 en 6?','De schrijver maakt wat eerst als verspilling gold, tot iets waardevols.','De schrijver laat zien dat dit een slechte gewoonte is.§In alinea 6 wordt het juist aangeraden.','De schrijver wil dat lezers vaker en langer op sociale media posten.§Daar gaat de herhaling niet over.','De schrijver vat de tekst samen in één zin.§De herhaling geeft een nieuwe betekenis, geen samenvatting.']]});
 
 // ===== Woordtrainer B1 (niveau 10: eind vmbo-gt/mavo, havo 3-4; Cambridge Preliminary-niveau) — stap 5 "Engels volledig" =====
-// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels). Woorden die al bestaan, slaat de trainer over.
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits-Engels). Woorden die al bestaan, slaat de trainer over.
 WT_THEMAS.push(
 {id:'b1ww1',niv:10,band:'B1',naam:'B1 werkwoorden 1',w:[
  'achieve|bereiken (een doel)|She worked hard to ~ her goals.','admit|toegeven|He didn\'t want to ~ that he was wrong.','afford|zich kunnen veroorloven|We can\'t ~ a new car.','apply|solliciteren, aanvragen|I want to ~ for that job.',
@@ -8004,18 +8004,18 @@ PE({id:'M5.wereld',niv:5,dom:'M',sub:'cultuur',naam:'Engels: een taal voor de he
   'Welke stad ligt in een land waar de meeste mensen Engels spreken?|Sydney|Parijs§Parijs ligt in Frankrijk. Daar spreken ze Frans.|Madrid§Madrid ligt in Spanje. Daar spreken ze Spaans.|Berlijn§Berlijn ligt in Duitsland. Daar spreken ze Duits.',
   'Op een vliegveld in Zweden staat [[Welcome]] op een bord. Waarom in het Engels?|Zo snappen reizigers het|In Zweden praten ze thuis Engels§In Zweden spreken ze Zweeds. Het Engels is voor reizigers uit veel landen.|Het bord is gemaakt in Engeland§Waar het bord gemaakt is, maakt niet uit. Het Engels is voor reizigers uit veel landen.|Engels is de taal van Zweden§De taal van Zweden is Zweeds. Het Engels is voor reizigers uit veel landen.'
 ]);
-PG({id:'W6.britsamerikaans',niv:6,dom:'W',sub:'valkuilen',naam:'Brits en Amerikaans: andere woorden',kd:['EN-PO-34A'],
+PG({id:'W6.britsamerikaans',niv:6,dom:'W',sub:'valkuilen',naam:'Brits en Amerikaans: andere woorden',kd:['EN-PO-34B'],
   opdracht:'Brits-Engels en Amerikaans-Engels gebruiken soms een ander woord. Welk woord zeggen ze in Amerika?',
-  uitleg:'In Groot-Brittannië en in Amerika spreken ze allebei Engels. Toch gebruiken ze soms een ander woord voor hetzelfde ding. Brits: [[lift]], Amerikaans: [[elevator]]. Allebei zijn goed. Let op: [[pants]] is in Amerika een broek, maar in Groot-Brittannië een onderbroek!'},[
-  'In Groot-Brittannië zeg je [[lift]]. Wat zeggen ze in Amerika?|elevator|escalator§[[escalator]] betekent roltrap.|stairs§[[stairs]] betekent trap.|ladder§[[ladder]] betekent ladder.',
-  'In Groot-Brittannië zeg je [[flat]]. Wat zeggen ze in Amerika?|apartment|basement§[[basement]] betekent kelder.|department§[[department]] betekent afdeling.|garden§[[garden]] betekent tuin.',
-  'In Groot-Brittannië zeg je [[biscuit]]. Wat zeggen ze in Amerika?|cookie|bread§[[bread]] betekent brood.|cake§[[cake]] betekent taart.|soup§[[soup]] betekent soep.',
-  'In Groot-Brittannië zeg je [[holiday]]. Wat zeggen ze in Amerika?|vacation|invitation§[[invitation]] betekent uitnodiging.|station§[[station]] betekent station.|location§[[location]] betekent plek.',
-  'In Groot-Brittannië zeg je [[autumn]]. Wat zeggen ze in Amerika?|fall|spring§[[spring]] betekent lente.|winter§[[winter]] betekent winter.|summer§[[summer]] betekent zomer.',
+  uitleg:'In Groot-Brittannië en in Amerika spreken ze allebei Engels. Toch gebruiken ze soms een ander woord voor hetzelfde ding. Brits: [[nappy]], Amerikaans: [[diaper]]. Allebei zijn goed.'},[
+  'In Groot-Brittannië zeg je [[nappy]]. Wat zeggen ze in Amerika?|diaper|dinner§[[dinner]] betekent avondeten.|diamond§[[diamond]] betekent diamant.|dryer§[[dryer]] betekent droger.',
+  'In Groot-Brittannië zeg je [[motorway]]. Wat zeggen ze in Amerika?|freeway|railway§[[railway]] betekent spoorlijn.|doorway§[[doorway]] betekent deuropening.|runway§[[runway]] betekent startbaan.',
+  'In Groot-Brittannië zeg je [[chemist]]. Wat zeggen ze in Amerika?|drugstore|bookstore§[[bookstore]] betekent boekwinkel.|dentist§[[dentist]] betekent tandarts.|bakery§[[bakery]] betekent bakkerij.',
+  'In Groot-Brittannië zeg je [[timetable]]. Wat zeggen ze in Amerika?|schedule|schoolbag§[[schoolbag]] betekent schooltas.|stopwatch§[[stopwatch]] betekent stopwatch.|notebook§[[notebook]] betekent schrift.',
+  'In Groot-Brittannië zeg je [[mum]]. Wat zeggen ze in Amerika?|mom|aunt§[[aunt]] betekent tante.|sister§[[sister]] betekent zus.|dad§[[dad]] betekent papa.',
   'In Groot-Brittannië zeg je [[sweets]]. Wat zeggen ze in Amerika?|candy|cereal§[[cereal]] betekent ontbijtgranen.|butter§[[butter]] betekent boter.|gravy§[[gravy]] betekent jus.',
   'In Groot-Brittannië zeg je [[rubbish]]. Wat zeggen ze in Amerika?|trash|brush§[[brush]] betekent borstel.|cash§[[cash]] betekent contant geld.|rush§[[rush]] betekent haast.',
-  'In Groot-Brittannië zeg je [[queue]]. Wat zeggen ze in Amerika?|line|crowd§[[crowd]] betekent menigte: een grote groep mensen door elkaar.|club§[[club]] betekent club.|circle§[[circle]] betekent cirkel.',
-  'In Groot-Brittannië zeg je [[trousers]]. Wat zeggen ze in Amerika?|pants|shirt§[[shirt]] betekent overhemd.|socks§[[socks]] betekent sokken.|sweater§[[sweater]] betekent trui.',
+  'In Groot-Brittannië zeg je [[maths]]. Wat zeggen ze in Amerika?|math|music§[[music]] betekent muziek.|art§[[art]] betekent kunst.|science§[[science]] betekent natuurwetenschappen.',
+  'In Groot-Brittannië zeg je [[wardrobe]]. Wat zeggen ze in Amerika?|closet|drawer§[[drawer]] betekent la.|curtain§[[curtain]] betekent gordijn.|carpet§[[carpet]] betekent tapijt.',
   'In Groot-Brittannië zeg je [[pavement]]. Wat zeggen ze in Amerika?|sidewalk|highway§[[highway]] betekent snelweg.|driveway§[[driveway]] betekent oprit.|hallway§[[hallway]] betekent gang.',
   'In Groot-Brittannië zeg je [[petrol]]. Wat zeggen ze in Amerika?|gas|oil§[[oil]] betekent olie.|air§[[air]] betekent lucht.|coal§[[coal]] betekent steenkool.',
   'In Groot-Brittannië zeg je [[underground]]. Wat zeggen ze in Amerika?|subway|tram§[[tram]] betekent tram: die rijdt over de straat.|ferry§[[ferry]] betekent veerboot.|taxi§[[taxi]] betekent taxi.',
@@ -8025,17 +8025,17 @@ PG({id:'W6.britsamerikaans',niv:6,dom:'W',sub:'valkuilen',naam:'Brits en Amerika
 ]);
 PG({id:'W7.spelling',niv:7,dom:'W',sub:'valkuilen',naam:'Britse en Amerikaanse spelling',kd:['EN-VO-34A'],
   opdracht:'Dit woord staat in Britse spelling. Hoe schrijven Amerikanen het?',
-  uitleg:'Amerikanen schrijven sommige woorden anders dan Britten. <b>-our</b> wordt vaak <b>-or</b>: [[colour]] wordt [[color]]. <b>-re</b> wordt vaak <b>-er</b>: [[centre]] wordt [[center]]. En de l wordt minder vaak dubbel: [[travelling]] wordt [[traveling]]. Allebei is goed Engels. Kies in één tekst wel één spelling.'},[
-  'Britse spelling: [[colour]]. Hoe schrijven Amerikanen het?|color|colur§[[colur]] bestaat niet. Amerikanen laten de u weg: color.|collor§[[collor]] bestaat niet. Amerikanen laten de u weg: color.|culor§[[culor]] bestaat niet. Amerikanen laten de u weg: color.',
+  uitleg:'Amerikanen schrijven sommige woorden anders dan Britten. <b>-our</b> wordt vaak <b>-or</b>: [[humour]] wordt [[humor]]. <b>-re</b> wordt vaak <b>-er</b>: [[litre]] wordt [[liter]]. En de l wordt minder vaak dubbel: [[travelling]] wordt [[traveling]]. Allebei is goed Engels. Kies in één tekst wel één spelling.'},[
+  'Britse spelling: [[humour]]. Hoe schrijven Amerikanen het?|humor|humur§[[humur]] bestaat niet. Amerikanen laten de u weg: humor.|hummor§[[hummor]] bestaat niet. Amerikanen laten de u weg: humor.|hoomor§[[hoomor]] bestaat niet. Amerikanen laten de u weg: humor.',
   'Britse spelling: [[favourite]]. Hoe schrijven Amerikanen het?|favorite|favorit§[[favorit]] bestaat niet. Amerikanen laten alleen de u weg: favorite.|faverite§[[faverite]] bestaat niet. Amerikanen laten alleen de u weg: favorite.|favourit§[[favourit]] bestaat niet. Amerikanen laten alleen de u weg: favorite.',
-  'Britse spelling: [[centre]]. Hoe schrijven Amerikanen het?|center|centar§[[centar]] bestaat niet. Bij Amerikanen wordt -re -er: center.|sentre§[[sentre]] bestaat niet. Bij Amerikanen wordt -re -er: center.|centur§[[centur]] bestaat niet. Bij Amerikanen wordt -re -er: center.',
+  'Britse spelling: [[litre]]. Hoe schrijven Amerikanen het?|liter|litar§[[litar]] bestaat niet. Bij Amerikanen wordt -re -er: liter.|leeter§[[leeter]] bestaat niet. Bij Amerikanen wordt -re -er: liter.|litur§[[litur]] bestaat niet. Bij Amerikanen wordt -re -er: liter.',
   'Britse spelling: [[theatre]]. Hoe schrijven Amerikanen het?|theater|theatur§[[theatur]] bestaat niet. Bij Amerikanen wordt -re -er: theater.|teater§[[teater]] bestaat niet. Bij Amerikanen wordt -re -er: theater.|theeter§[[theeter]] bestaat niet. Bij Amerikanen wordt -re -er: theater.',
   'Britse spelling: [[travelling]]. Hoe schrijven Amerikanen het?|traveling|traveeling§[[traveeling]] bestaat niet. Amerikanen schrijven één l: traveling.|travling§[[travling]] bestaat niet. Amerikanen schrijven één l: traveling.|travelin§[[travelin]] bestaat niet. Amerikanen schrijven één l: traveling.',
   'Britse spelling: [[defence]]. Hoe schrijven Amerikanen het?|defense|defensse§[[defensse]] bestaat niet. Amerikanen schrijven een s in plaats van de c: defense.|difence§[[difence]] bestaat niet. Amerikanen schrijven een s in plaats van de c: defense.|defens§[[defens]] bestaat niet. Amerikanen schrijven een s in plaats van de c: defense.',
   'Britse spelling: [[grey]]. Hoe schrijven Amerikanen het?|gray|grai§[[grai]] bestaat niet. Amerikanen schrijven een a: gray.|grae§[[grae]] bestaat niet. Amerikanen schrijven een a: gray.|greigh§[[greigh]] bestaat niet. Amerikanen schrijven een a: gray.',
   'Britse spelling: [[neighbour]]. Hoe schrijven Amerikanen het?|neighbor|nieghbor§[[nieghbor]] bestaat niet: eerst e, dan i. Amerikanen laten alleen de u weg: neighbor.|neighber§[[neighber]] bestaat niet. Amerikanen laten alleen de u weg: neighbor.|nabor§[[nabor]] bestaat niet. Amerikanen laten alleen de u weg: neighbor.',
   'Britse spelling: [[jewellery]]. Hoe schrijven Amerikanen het?|jewelry|jewlery§[[jewlery]] bestaat niet. Amerikanen schrijven één l en geen tweede e: jewelry.|juwelry§[[juwelry]] bestaat niet. Amerikanen schrijven één l en geen tweede e: jewelry.|jewellry§[[jewellry]] bestaat niet. Amerikanen schrijven één l: jewelry.',
-  'Britse spelling: [[tyre]]. Hoe schrijven Amerikanen het?|tire|tyer§[[tyer]] bestaat niet. Amerikanen schrijven een i en -re wordt -e: tire.|tyr§[[tyr]] bestaat niet. Amerikanen schrijven een i: tire.|tiar§[[tiar]] bestaat niet. Amerikanen schrijven een i: tire.',
+  'Britse spelling: [[tyre]]. Hoe schrijven Amerikanen het?|tire|tyer§[[tyer]] bestaat niet. Amerikanen schrijven een i in plaats van de y: tire.|tyr§[[tyr]] bestaat niet. Amerikanen schrijven een i in plaats van de y: tire.|tiar§[[tiar]] bestaat niet. Amerikanen schrijven een i in plaats van de y: tire.',
   'Britse spelling: [[aluminium]]. Hoe schrijven Amerikanen het?|aluminum|aluminim§[[aluminim]] bestaat niet. Amerikanen laten de tweede i weg: aluminum.|alumenum§[[alumenum]] bestaat niet. Amerikanen laten de tweede i weg: aluminum.|aluminiom§[[aluminiom]] bestaat niet. Amerikanen laten de tweede i weg: aluminum.',
   'Britse spelling: [[behaviour]]. Hoe schrijven Amerikanen het?|behavior|behavor§[[behavor]] bestaat niet. Amerikanen laten alleen de u weg: behavior.|behaivor§[[behaivor]] bestaat niet. Amerikanen laten alleen de u weg: behavior.|behavyor§[[behavyor]] bestaat niet. Amerikanen laten alleen de u weg: behavior.'
 ]);
@@ -8058,7 +8058,7 @@ PE({id:'M8.wereld',niv:8,dom:'M',sub:'cultuur',naam:'Engels in de wereld: landen
 PE({id:'M9.accenten',niv:9,dom:'M',sub:'cultuur',naam:'Accenten: Brits, Amerikaans, Australisch, Indiaas',optEN:false,kd:['EN-VO-35A','EN-VO-34A','EN-VO-36B'],
   opdracht:'Wat weet je over accenten in het Engels?',
   uitleg:'Engels klinkt in elk land anders. Veel Amerikanen zeggen de r in [[car]], in standaard Brits-Engels hoor je die niet. Brits-, Amerikaans-, Australisch- en Indiaas-Engels zijn allemaal goed Engels. Wil je de accenten horen? In de luistertoetsen spreken Britse, Amerikaanse, Australische en Indiase stemmen.'},[
-  'Een Amerikaan en een Brit zeggen allebei [[car]]. Wat hoor je vaak bij de Amerikaan, maar niet bij de Brit?|De r aan het eind|Een s aan het eind§Er komt geen s achter [[car]]. Het verschil is de r: veel Amerikanen zeggen die, standaard Brits-Engels niet.|Een korte e in het midden§Het verschil zit niet in het midden. Veel Amerikanen zeggen de r aan het eind.|Een h aan het begin§Niemand zegt een h voor [[car]]. Het verschil is de r aan het eind.',
+  'Een Amerikaan en een Brit zeggen allebei [[car]]. Wat hoor je vaak bij de Amerikaan, maar meestal niet bij de Brit?|De r aan het eind|Een s aan het eind§Er komt geen s achter [[car]]. Het verschil is de r: veel Amerikanen zeggen die, standaard Brits-Engels niet.|Een korte e in het midden§Het verschil zit niet in het midden. Veel Amerikanen zeggen de r aan het eind.|Een h aan het begin§Niemand zegt een h voor [[car]]. Het verschil is de r aan het eind.',
   'Hoe zeggen veel Amerikanen de t in [[water]]?|Zacht, bijna als een d|Heel hard, als een dubbele t§Veel Amerikanen zeggen de t juist zacht, bijna als een d: wader.|Als een s, zoals in sap§De t wordt geen s. Veel Amerikanen zeggen hem zacht, bijna als een d.|Als een k, zoals in kat§De t wordt geen k. Veel Amerikanen zeggen hem zacht, bijna als een d.',
   'Hoe klinkt [[tomato]] in standaard Brits-Engels?|to-MAA-to, met een lange aa|to-MEE-to, met een ee-klank§Zo zeggen veel Amerikanen het. In standaard Brits-Engels hoor je een lange aa.|TO-ma-to, met de klemtoon vooraan§De klemtoon ligt in het midden. In standaard Brits-Engels hoor je daar een lange aa.|to-MOE-to, met een oe-klank§Er zit geen oe in. In standaard Brits-Engels hoor je een lange aa.',
   'Hoe begint [[schedule]] in standaard Amerikaans-Engels?|Met sk, zoals in [[school]]|Met sj, zoals in sjaal§Veel Britten beginnen zo. In Amerikaans-Engels begint het met sk, zoals in [[school]].|Met een z, zoals in zon§[[schedule]] begint nooit met een z-klank. Amerikanen zeggen sk.|Met sch, zoals in schip§De Nederlandse sch-klank hoor je niet. Amerikanen zeggen sk, zoals in [[school]].',
@@ -8069,7 +8069,7 @@ PE({id:'M9.accenten',niv:9,dom:'M',sub:'cultuur',naam:'Accenten: Brits, Amerikaa
   'Hoe klinkt de a in [[bath]] in standaard Brits-Engels?|Lang, als de aa in baas|Kort, als de a in bak§Zo zeggen veel Amerikanen en Noord-Engelsen het. Standaard Brits-Engels heeft een lange aa.|Als de ee in been§Er zit geen ee in [[bath]]. Standaard Brits-Engels heeft een lange aa.|Als de oe in boek§Er zit geen oe in [[bath]]. Standaard Brits-Engels heeft een lange aa.',
   'Een Schot en iemand uit Londen klinken anders. Hoe komt dat?|Elke streek heeft een eigen accent|Schotten spreken geen echt Engels§Schotten spreken gewoon Engels, met een Schots accent.|Een van de twee spreekt fout Engels§Geen van beiden spreekt fout. Elke streek heeft een eigen accent.|Schotten praten altijd veel sneller§Het verschil zit niet in het tempo, maar in het accent van de streek.',
   'Wat is een <b>accent</b> als je praat?|De manier waarop je klinkt|Een fout in je grammatica§Een accent is geen grammaticafout. Het is hoe je klinkt als je praat.|Een taal die bijna niemand spreekt§Dat is geen accent. Een accent is hoe je klinkt als je een taal spreekt.|Een woord uit een andere taal§Dat is een leenwoord. Een accent is hoe je klinkt als je praat.',
-  'Hoe klinkt de a in [[can\'t]] in standaard Brits-Engels?|Als de aa in kaart|Als de e in kent§Dat lijkt meer op hoe veel Amerikanen het zeggen. Standaard Brits-Engels heeft een lange aa.|Als de oo in koon§Er zit geen oo in. Standaard Brits-Engels heeft een lange aa, zoals in kaart.|Als de ie in kies§Er zit geen ie in. Standaard Brits-Engels heeft een lange aa, zoals in kaart.',
+  'Hoe klinkt de a in [[can\'t]] in standaard Brits-Engels?|Als de aa in kaart|Kort, als de a in bak§Zo zeggen veel Amerikanen het. Standaard Brits-Engels heeft een lange aa, zoals in kaart.|Als de oo in koon§Er zit geen oo in. Standaard Brits-Engels heeft een lange aa, zoals in kaart.|Als de ie in kies§Er zit geen ie in. Standaard Brits-Engels heeft een lange aa, zoals in kaart.',
   'Een Australische vriend zegt: [[See you this arvo!]] Wat betekent [[arvo]]?|vanmiddag|morgenochtend§[[arvo]] is Australisch voor [[afternoon]]: vanmiddag.|volgend jaar§[[arvo]] is Australisch voor [[afternoon]]: vanmiddag.|op het strand§[[arvo]] is Australisch voor [[afternoon]]: vanmiddag.',
   'Iemand in Mumbai zegt: [[I will do the needful.]] Wat bedoelt hij?|Ik doe wat nodig is|Ik doe er helemaal niets aan§In Indiaas-Engels betekent [[do the needful]]: doen wat nodig is.|Ik heb zelf hulp nodig§In Indiaas-Engels betekent [[do the needful]]: doen wat nodig is.|Ik heb er nu geen tijd voor§In Indiaas-Engels betekent [[do the needful]]: doen wat nodig is.',
   'Je hoort je eigen Nederlandse accent als je Engels praat. Is dat erg?|Nee, als mensen je goed verstaan|Ja, je moet klinken als een Brit§Dat hoeft niet. Een accent is prima, zolang mensen je goed verstaan.|Ja, met een accent is je Engels fout§Een accent maakt je Engels niet fout. Het gaat erom dat mensen je verstaan.|Nee, want een accent hoor je nooit§Een accent hoor je wel. Maar dat is prima, zolang mensen je verstaan.',
@@ -10367,7 +10367,7 @@ TEKSTE(12,{titel:'The quiet pleasure of rereading',bron:'Eigen tekst (column).',
 })();
 
 // ===== Ook goed bij zelf typen: Amerikaanse spelling en gangbare andere woorden (besluit 2-12-2026) =====
-// Brits Engels is de standaard, maar een Amerikaans woord of Amerikaanse spelling rekenen we niet fout.
+// Brits-Engels is de standaard, maar een Amerikaans woord of Amerikaanse spelling rekenen we niet fout.
 // Niet bij de spellingsdictees: daar oefen je juist de Britse spelling van het woord dat je hoort.
 (function(){
   const ANDERS={ propose:['suggest'], convince:['persuade'], maths:['math'], headteacher:['head teacher','headmaster','headmistress','head','principal'], sofa:['couch','settee'], bike:['bicycle'], football:['soccer'],
@@ -12853,7 +12853,7 @@ function woordenMarkeren(root){
     const s=document.createElement('button'); s.type='button'; s.className='term'; s.textContent=m[1]; s.title=WOORDEN[k]; s.onclick=e=>{ e.preventDefault(); toonWoord(k) }; r.deleteContents(); r.insertNode(s) });
 }
 function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
-// voorlezen met de stemmen van het apparaat: Nederlands (nl-NL) voor de uitleg, Brits Engels (en-GB) voor alles met lang="en".
+// voorlezen met de stemmen van het apparaat: Nederlands (nl-NL) voor de uitleg, Brits-Engels (en-GB) voor alles met lang="en".
 // De serverstem (ElevenLabs) van de andere apps is Nederlands; die staat hier uit. Engels leest het apparaat voor met een Britse stem.
 let STEM={uit:true,audio:null,bezig:false,actief:false};
 // stukken tekst met hun taal, in leesvolgorde
@@ -12930,7 +12930,7 @@ function voorlezen(){
   const st=voorleesStukken(); if(!st.length) return;
   ontgrendelAudio(); speelStukken(st,undefined,true);
 }
-// ----- opgenomen stem: Google Chirp 3 HD, stem Aoede (Brits Engels en Nederlands) -----
+// ----- opgenomen stem: Google Chirp 3 HD, stem Aoede (Brits-Engels en Nederlands) -----
 // Elke zin uit de opgaven is vooraf opgenomen als stem/en/<sleutel>.mp3 of stem/nl/<sleutel>.mp3 (tools/stem/). De sleutel komt uit de zin zelf.
 // Zinnen zonder opname vraagt de app op bij de server (Aoede, zie aoedeServer); zonder internet leest het apparaat voor.
 // Groep 3 t/m 6 (niveau 1-4) is rustiger opgenomen. Naar de server gaat alleen de zin zelf, niets over het kind.

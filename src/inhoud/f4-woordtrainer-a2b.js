@@ -1,5 +1,5 @@
 // ===== Woordtrainer A2, deel 2: meer onderwerpen en woordsoorten uit de A2-woordenlijst =====
-// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels). Woorden die al in een leerdoel staan, slaat de trainer over.
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits-Engels). Woorden die al in een leerdoel staan, slaat de trainer over.
 WT_THEMAS.push(
 {id:'a2kleding',niv:7,band:'A2',naam:'Kleding en accessoires',w:[
  'belt|riem|These trousers need a ~.','boots|laarzen|Wear your ~ in the snow.','bracelet|armband|She has a silver ~.','button|knoop|A ~ fell off my shirt.',

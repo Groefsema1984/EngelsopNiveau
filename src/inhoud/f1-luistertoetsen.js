@@ -1,7 +1,7 @@
 // ===== Kijk- en luistertoetsen per leerjaar (Sander 10-12-2026, stap 1 van "Engels volledig") =====
 // Opgezet zoals de kijk- en luistertoetsen van Cito (schoolexamen vo) en de luisterdelen van Cambridge (Key, Preliminary, First):
 // fragmenten met één of meer sprekers, elk fragment hoor je twee keer, vooraf lees je de vragen.
-// Verschillende stemmen en accenten (Brits, Amerikaans, Australisch, Indiaas Engels): kerndoel 34A (taalvariëteiten, Engels als wereldtaal).
+// Verschillende stemmen en accenten (Brits-, Amerikaans-, Australisch- en Indiaas-Engels): kerndoel 34A (taalvariëteiten, Engels als wereldtaal).
 // Alleen gegevens (geen andere code nodig): tools/stem/luistertoets.mjs leest dit bestand om alle regels op te nemen.
 //
 // toets:     {id, naam, voor, klassen:[S.klas-patronen], niv, ref, taal (taal van de vragen), tempo (spreektempo opname), fragmenten}
@@ -13,7 +13,7 @@ const LT_STEMMEN = {
   usV:'en-US-Chirp3-HD-Leda', usM:'en-US-Chirp3-HD-Fenrir', auV:'en-AU-Chirp3-HD-Zephyr', auM:'en-AU-Chirp3-HD-Orus',
   inV:'en-IN-Chirp3-HD-Despina', inM:'en-IN-Chirp3-HD-Iapetus'
 };
-const LT_ACCENT = {gb:'Brits Engels', us:'Amerikaans Engels', au:'Australisch Engels', in:'Indiaas Engels'};
+const LT_ACCENT = {gb:'Brits-Engels', us:'Amerikaans-Engels', au:'Australisch-Engels', in:'Indiaas-Engels'};
 const LT_VAARDIGHEDEN = {
   detail:{naam:'Informatie opzoeken',tip:'Lees vooraf de vraag en onthoud de sleutelwoorden. Let op: vaak hoor je eerst een fout antwoord en daarna het goede ("No, wait…", "Actually…").'},
   getal:{naam:'Getallen, tijden en prijzen',tip:'Schrijf getallen en tijden meteen op terwijl je luistert. Let op het verschil tussen fifteen (15) en fifty (50), en reken zo nodig na (twee kaartjes van 8 pond = 16 pond).'},
@@ -84,7 +84,7 @@ const LUISTERTOETSEN = [
    {v:'Hoe laat begint de film? Typ de tijd, bijvoorbeeld 2:00.',a:['4:00','4.00','16:00','16.00','4','16','4 uur','vier uur'],s:'getal',u:'The film starts at four o\'clock: om vier uur. Om half vier spreken ze af.'},
    {v:'Waar spreken ze af?',o:['bij de bioscoop','bij Mia thuis','op het station'],s:'detail',u:'Shall we meet at the cinema: bij de bioscoop.'}]},
  {titel:'Vakantie in Spanje',beeld:'🏖️',situatie:'Ella uit Amerika vertelt over haar vakantie.',wie:{Ella:'usV'},tekst:"Ella: Last summer we went to Spain. We stayed in a small hotel near the beach. Every day I swam in the sea. The food was great, but my little brother only ate fries! On the last day it rained, so we went to a museum.",
-  vragen:[{v:'Wat at haar broertje?',o:['alleen patat','alleen pizza','alleen vis'],s:'detail',u:'My little brother only ate fries. Fries is Amerikaans Engels voor patat (in Brits Engels: chips).'},
+  vragen:[{v:'Wat at haar broertje?',o:['alleen patat','alleen pizza','alleen vis'],s:'detail',u:'My little brother only ate fries. Fries is Amerikaans-Engels voor patat (in Brits-Engels: chips).'},
    {v:'Wat deden ze op de laatste dag?',o:['ze gingen naar een museum','ze zwommen in zee','ze gingen naar het strand'],s:'detail',u:'On the last day it rained, so we went to a museum.'}]},
  {titel:'Een mededeling op school',beeld:'📢',situatie:'De directeur doet een mededeling.',wie:{Headteacher:'gbM'},tekst:"Headteacher: Good morning, everyone. This is an announcement. Today there is no PE in the gym. The gym is closed, because there is water on the floor. PE is in the playground today. Please bring your trainers.",
   vragen:[{v:'Waarom is de gymzaal dicht?',o:['er ligt water op de vloer','het is er te koud','er is een feest'],s:'detail',u:'Because there is water on the floor.'},

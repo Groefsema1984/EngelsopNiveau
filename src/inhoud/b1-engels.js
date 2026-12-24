@@ -1,6 +1,6 @@
 // ===== Engels op Niveau: fabrieken voor Engelse leerdoelen =====
 // Taal in de opgaven: uitleg en vragen in het Nederlands, Engels in een element met lang="en". Dat regelt de stem
-// (Nederlands of Brits Engels) en helpt schermlezers. Notatie in de lijsten:
+// (Nederlands of Brits-Engels) en helpt schermlezers. Notatie in de lijsten:
 //   [[tekst]]  Engels midden in een Nederlandse zin
 //   @tekst     de hele tekst is Engels
 // Bij leerdoelen met optEN:true zijn alle antwoordopties Engels (grammatica, woorden vertalen).

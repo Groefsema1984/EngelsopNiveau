@@ -292,6 +292,9 @@ MORFOLOGIK_RULE_NL_NL | gl | mavo (vmbo gl/tl)
 MORFOLOGIK_RULE_NL_NL | grae | grae bestaat niet. Amerikanen schrijven een a: gray.
 MORFOLOGIK_RULE_NL_NL | grai | grai bestaat niet. Amerikanen schrijven een a: gray.
 MORFOLOGIK_RULE_NL_NL | greigh | greigh bestaat niet. Amerikanen schrijven een a: gray.
+MORFOLOGIK_RULE_NL_NL | hoomor | hoomor bestaat niet. Amerikanen laten de u weg: humor.
+MORFOLOGIK_RULE_NL_NL | hummor | hummor bestaat niet. Amerikanen laten de u weg: humor.
+MORFOLOGIK_RULE_NL_NL | humur | humur bestaat niet. Amerikanen laten de u weg: humor.
 MORFOLOGIK_RULE_NL_NL | ie-klank | Het is green. De lange ie-klank schrijf je hier als ee.
 MORFOLOGIK_RULE_NL_NL | if-zinnen | Tik de foute vorm aan: if-zinnen, past perfect en wish
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
@@ -326,15 +329,19 @@ MORFOLOGIK_RULE_NL_NL | th | Luister goed naar de Engelse stem. Zeg het daarna h
 MORFOLOGIK_RULE_NL_NL | th | Luister goed naar de Engelse stem. Zeg het daarna hardop na, rustig en duidelijk. Let op klanken die het Nederlands niet heeft, zoals de th in thank you en de w
 MORFOLOGIK_RULE_NL_NL | theatur | theatur bestaat niet. Bij Amerikanen wordt -re -er: theater.
 MORFOLOGIK_RULE_NL_NL | theeter | theeter bestaat niet. Bij Amerikanen wordt -re -er: theater.
+MORFOLOGIK_RULE_NL_NL | tiar | tiar bestaat niet. Amerikanen schrijven een i in plaats van de y: tire.
 MORFOLOGIK_RULE_NL_NL | tiar | tiar bestaat niet. Amerikanen schrijven een i: tire.
 MORFOLOGIK_RULE_NL_NL | traveeling | traveeling bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | travelin | travelin bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | traveling | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: colour wordt color. -re wordt vaak -er: centre wordt center. En de l wordt minder 
+MORFOLOGIK_RULE_NL_NL | traveling | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: humour wordt humor. -re wordt vaak -er: litre wordt liter. En de l wordt minder va
 MORFOLOGIK_RULE_NL_NL | traveling | traveeling bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | traveling | travelin bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | traveling | travling bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | travling | travling bestaat niet. Amerikanen schrijven één l: traveling.
 MORFOLOGIK_RULE_NL_NL | tyer | tyer bestaat niet. Amerikanen schrijven een i en -re wordt -e: tire.
+MORFOLOGIK_RULE_NL_NL | tyer | tyer bestaat niet. Amerikanen schrijven een i in plaats van de y: tire.
+MORFOLOGIK_RULE_NL_NL | tyr | tyr bestaat niet. Amerikanen schrijven een i in plaats van de y: tire.
 MORFOLOGIK_RULE_NL_NL | tyr | tyr bestaat niet. Amerikanen schrijven een i: tire.
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
 MORFOLOGIK_RULE_NL_NL | vijfminutenregel | Wat is het idee achter de vijfminutenregel?
@@ -594,6 +601,7 @@ XXXYJE | : -er | Kort woord: -er.
 XXXYJE | GCSEs | In het VK beginnen kinderen met 4 of 5 jaar op de primary school. Met 11 gaan ze naar de secondary school, waar ze vaak een uniform dragen. Op hun 16e doen ze e
 XXXYJE | SATs | SATs zijn toetsen op de Engelse basisschool (en in Amerika een toelatingstoets).
 XXXYJE | vaak -er | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: colour wordt color. -re wordt vaak -er: centre wordt center. En de l wordt minder 
+XXXYJE | vaak -er | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: humour wordt humor. -re wordt vaak -er: litre wordt liter. En de l wordt minder va
 XXX_DING | 1I love | 1I love cooking.
 XXX_DING | 2I am | 2I am in Spain.
 XXX_DING | 4A more | 4A more nuanced view is therefore needed.
