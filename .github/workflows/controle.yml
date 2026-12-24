@@ -84,6 +84,7 @@ jobs:
           node tools/apptest.js
           node tools/signaaltest.js
           node tools/afwisseltest.js
+          node tools/toetsafwisseltest.js
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765
           node tools/eeninstaptest.js
