@@ -341,7 +341,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b55bd92002';
+const BOUW = '378dd5876d';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -12400,7 +12400,7 @@ function meldStuur(){
   const getypt=reden==='meer'&&!it.opties&&!(typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='rekenen')&&res&&!res.goed&&typeof res.gegeven==='string'&&res.gegeven.trim()?res.gegeven:null;
   if(!getypt) gewoon();
   else meldLijst().then(w=>{ const g=meldGegeven(getypt,vraag,opties,w,typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='engels');
-    if(g) meldAnoniem(Object.assign({},basis,{gegeven:g},anoniem?{}:{kg:1})); else gewoon() });   // kg: van een gekoppeld kind, zonder te zeggen welk kind (telt mee voor het uitzetten)
+    if(g) meldAnoniem(Object.assign({},basis,{gegeven:g})); else gewoon() });   /* geen vlag kg: die koppelde meldingen aan elkaar (R5-01) */
   if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
   MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
