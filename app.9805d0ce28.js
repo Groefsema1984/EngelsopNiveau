@@ -341,7 +341,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'adc50d1cdf';
+const BOUW = '9805d0ce28';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11221,15 +11221,26 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     const oud=ld.alt;
     // alleen als het goede antwoord zelf een getal in cijfers is (bij het gatdictee is het antwoord een woord: daar blijft alles zo)
     ld.alt=function(v){ const al=oud?oud.call(this,v)||[]:[]; let a=''; try{ a=ld.antw(v) }catch(e){}
-      return /^£?\d{1,3}$/.test(String(a).trim())?al.concat(getalOok([a]).filter(w=>!al.includes(w))):al };
+      if(!/^£?\d{1,3}$/.test(String(a).trim())) return al;
+      const n=String(a).trim().replace(/^£/,''), extra=getalOok([a]);
+      // "71 procent" is ook goed als 71% of 71 %
+      if(al.some(x=>String(x).trim()===n+' procent')) extra.push(n+'%',n+' %');
+      return al.concat(extra.filter(w=>!al.includes(w))) };
   }
   if(typeof LUISTERTOETSEN!=='undefined') LUISTERTOETSEN.forEach(t=>(t.fragmenten||[]).forEach(f=>(f.vragen||[]).forEach(q=>{
-    if(Array.isArray(q.a)) getalOok(q.a).forEach(w=>{ if(!q.a.includes(w)) q.a.push(w) }) })));
+    if(!Array.isArray(q.a)) return;
+    getalOok(q.a).forEach(w=>{ if(!q.a.includes(w)) q.a.push(w) });
+    // de eenheid uit de vraag mag erbij: "Hoeveel dagen …?" → ook "3 dagen"
+    const m=String(q.v||'').match(/^Hoeveel (pond|dollar|euro|dagen|nachten|weken|minuten|uur|milliliter|liter|kilometer|meter|jaar|keer)\b/i);
+    if(m) q.a.filter(x=>/^\d+$/.test(String(x).trim())).forEach(x=>{ const w=x.trim()+' '+m[1].toLowerCase(); if(!q.a.includes(w)) q.a.push(w) }) })));
   // "Zo zit het" bij luistervragen (Leer van je fouten, Andere uitleg): de uitleg van déze vraag met wat je hoorde,
   // in plaats van de algemene luistertip van het leerdoel.
   for(const ld of LDS){
     if(ld.dom!=='K'||ld.anders||typeof ld.goedUitleg!=='function') continue;
-    ld.anders=function(v){ let u=''; try{ u=ld.goedUitleg(v)||'' }catch(e){} return String(u).trim()?u:ld.uitleg };
+    // Bij oefenen staat "Je hoorde …" al in het vak erboven: dan alleen een verwijzing, geen tweede keer dezelfde tekst.
+    ld.anders=function(v){ let u=''; try{ u=ld.goedUitleg(v)||'' }catch(e){} if(!String(u).trim()) return ld.uitleg;
+      const oefen=typeof Q!=='undefined'&&Q&&Q.it&&Q.it.v===v&&!(typeof SES!=='undefined'&&SES&&SES.soort&&SES.soort!=='oefen');
+      return oefen?'Lees hierboven wat je hoorde. Zoek het stukje dat bij de vraag past: daar staat het antwoord.':u };
   }
 })();
 
