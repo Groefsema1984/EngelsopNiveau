@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '42ea57ede4';
+const BOUW = '0eb71cbf67';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -887,6 +887,7 @@ function maakItem(ldId,opt={}){
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
   if(geenTypen(ld)&&(vorm==='open'||vorm==='faded2')) vorm='mc';   // groep 3-6: niet typen
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
+  if(ld.proef&&typeof proefArm==='function'){ const a=proefArm(ldId); if(a){ it.arm=a; it.pi=v&&v.proefItem&&vorm!=='volgorde'&&vorm!=='koppel'?1:0 } }   /* werkvormen meten; bij volgorde of koppel geen plaatje */
   it.vraag = ld.vraag?ld.vraag(v):'';
   it.tekst = ld.tekst?ld.tekst(v):'';
   it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
@@ -12401,7 +12402,16 @@ function itemExtra(it,res,skip){
   const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const x={vc:vraagCode(it)}, vt=kaal(it.vraag); if(vt) x.vt=vt.slice(0,120);
   if(!skip&&res&&!res.goed&&Array.isArray(it.opties)&&it.opties.some(o=>kaal(o.t)===kaal(res.gegeven))) x.kz=kaal(res.gegeven).slice(0,80);
+  if(it.arm==='A'||it.arm==='B'){ x.arm=it.arm; x.pi=it.pi?1:0 }   /* werkvormen meten: groep en of dit de proefvorm was */
   return x;
+}
+// Werkvormen meten (Sander 25-12, akkoord 16 en 19): bij een leerdoel met een proef (ld.proef) krijgt een thuisaccount
+// toevallig groep A of B. Afgeleid van de bestaande apparaatcode, dus er komt niets extra op het apparaat. School- en
+// pilotaccounts doen niet mee: die krijgen altijd de gewone stof (groep A). Beide groepen krijgen volwaardige lesstof.
+function proefArm(ldId){
+  if(!S||!S.gezin||S.pilot||S.demo||demoModus) return '';
+  let h=2166136261; for(const c of apparaatNr()+'|'+ldId){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0 }
+  return h%2?'B':'A';
 }
 
 // ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
