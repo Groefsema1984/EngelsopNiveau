@@ -1,4 +1,4 @@
-#meldwoorden 2 engels
+#meldwoorden 3 engels
 #blok
 account
 adres
@@ -531,6 +531,7 @@ amye
 amélia
 amélie
 améline
+an
 an-sofie
 ana
 anabal
@@ -556,6 +557,7 @@ andeee
 andel
 andelst
 anderea
+anderen
 andi
 andie
 andijk
@@ -709,6 +711,7 @@ appelscha
 appeltern
 appingedam
 appolonia
+april
 aprilette
 ara
 arabel
@@ -940,6 +943,7 @@ baaiduinen
 baaium
 baak
 baambrugge
+baard
 baarland
 baarle-nassau
 baarlo
@@ -1096,6 +1100,7 @@ benoit
 benoite
 benoît
 benschop
+bent
 bente
 bentelo
 benthe
@@ -1164,6 +1169,7 @@ bes
 bess
 bessie
 bessy
+best
 beth
 bethanne
 bethany
@@ -1214,6 +1220,7 @@ biezenmortel
 biggekerke
 bilal
 bili
+bill
 billi
 billie
 billy
@@ -1223,6 +1230,7 @@ bingelrade
 binni
 binnie
 binny
+bird
 birdie
 birger
 birgit
@@ -1291,6 +1299,7 @@ bodegraven
 bodhi
 boekel
 boelenslaan
+boer
 boerakker
 boesingheliede
 boijl
@@ -1410,6 +1419,7 @@ britteny
 brittne
 brittney
 brittni
+broek
 broekhuizen
 broekhuizenvorst
 broekland
@@ -1519,6 +1529,7 @@ candide
 candie
 candis
 candra
+candy
 cansu
 caprice
 capucine
@@ -1599,6 +1610,7 @@ carri
 carrie
 carrissa
 carroll
+carry
 carsten
 cary
 caryl
@@ -2183,6 +2195,7 @@ dax
 dayle
 dayna
 ddene
+de
 dean
 deana
 deane
@@ -2264,6 +2277,7 @@ denni
 dennie
 dennis
 denny
+deny
 denys
 denyse
 denzel
@@ -2317,6 +2331,7 @@ diena
 diepenheim
 diepenveen
 dierdre
+dieren
 diessen
 diete
 dieter
@@ -2361,6 +2376,7 @@ dodewaard
 dodi
 dodie
 dody
+doe
 doenrade
 doesburg
 doetinchem
@@ -2370,6 +2386,7 @@ dogukan
 doha
 dokkum
 doldersum
+doll
 dolley
 dolli
 dollie
@@ -2404,6 +2421,7 @@ donni
 donnie
 donny
 donovan
+door
 doorn
 doornenburg
 doornspijk
@@ -2450,6 +2468,7 @@ dorri
 dorrie
 dorris
 dorry
+dorst
 dorthea
 dorthy
 dory
@@ -2559,6 +2578,7 @@ ebonee
 ebony
 ebru
 ece
+echt
 echteld
 echten
 echtenerbrug
@@ -2601,6 +2621,7 @@ eelderwolde
 eemdijk
 eemnes
 eemshaven
+een
 een-west
 eenrum
 eenum
@@ -2703,6 +2724,7 @@ elizabeth
 elizan
 elize
 elka
+elke
 elkenrade
 ell
 ella
@@ -2862,6 +2884,7 @@ ens
 ensar
 enschede
 enspijk
+enter
 enumatil
 enya
 enzo
@@ -3023,6 +3046,7 @@ falco
 falke
 fallon
 famke
+fan
 fanchette
 fanchon
 fancie
@@ -3139,6 +3163,7 @@ fleringen
 fleur
 fleurette
 flo
+floor
 floortje
 flor
 flora
@@ -3220,6 +3245,7 @@ fredi
 fredia
 fredra
 fredrika
+free
 freek
 freida
 freya
@@ -3469,6 +3495,7 @@ giuseppe
 giustina
 gizela
 gizem
+glad
 gladi
 gladys
 glane
@@ -3530,6 +3557,7 @@ grathem
 gratia
 gratiana
 grave
+gray
 grayce
 grazia
 greer
@@ -3651,6 +3679,7 @@ halie
 halil
 halima
 halimeda
+hall
 halle
 halley
 halli
@@ -3680,6 +3709,7 @@ hantum
 hantumerútbuorren
 hantumhuzen
 hapert
+happy
 haps
 harbrinkhoek
 hardenberg
@@ -3765,6 +3795,7 @@ hedwiga
 hedy
 hee
 heeg
+heel
 heelsum
 heelweg
 heemserveen
@@ -3805,6 +3836,7 @@ hekelingen
 hekendorp
 helaina
 helaine
+helden
 helder
 heleen
 helen
@@ -3826,6 +3858,7 @@ heloise
 helsa
 helvoirt
 helyn
+hem
 hemelum
 hemmen
 hempens
@@ -3961,6 +3994,7 @@ hoogwoud
 hoorn
 hoornaar
 hoornsterzwaag
+hope
 horatia
 horn
 hornhuizen
@@ -3977,6 +4011,7 @@ huijbergen
 huisduinen
 huisseling
 huissen
+huizen
 huizinge
 hulda
 hulsberg
@@ -4462,6 +4497,7 @@ joanna
 joanne
 joannes
 joaquin
+job
 jobbe
 jobey
 jobi
@@ -4617,6 +4653,7 @@ jul
 jule
 julee
 jules
+juli
 julia
 julian
 juliana
@@ -4786,6 +4823,7 @@ kassey
 kassi
 kassia
 kassie
+kat
 kata
 katalin
 katarina
@@ -4966,6 +5004,7 @@ kinderdijk
 kinna
 kinnum
 kiona
+kip
 kipp
 kippie
 kippy
@@ -5004,6 +5043,7 @@ klarrisa
 klazienaveen
 klazienaveen-noord
 klijndijk
+klimmen
 kloetinge
 kloosterburen
 kloosterhaar
@@ -5304,6 +5344,7 @@ lenny
 lenora
 lenore
 lent
+lente
 lentel
 lenthe
 lentl
@@ -5456,6 +5497,7 @@ lindsay
 lindsey
 lindsy
 lindy
+line
 linea
 linell
 linet
@@ -5472,6 +5514,7 @@ linsey
 linus
 linzy
 lio
+lion
 lionel
 lior
 lippenhuizen
@@ -5602,9 +5645,11 @@ lorrayne
 lorri
 lorrie
 lorrin
+lorry
 lory
 losdorp
 losser
+lot
 lothar
 lotta
 lotte
@@ -5630,6 +5675,7 @@ louka
 loulou
 louna
 loutitia
+lovely
 lowie
 lowiek
 loënga
@@ -5773,6 +5819,7 @@ maddi
 maddie
 maddox
 maddy
+made
 madel
 madelaine
 madeleine
@@ -5796,6 +5843,7 @@ mady
 mae
 maegan
 maeva
+mag
 magali
 magalie
 magda
@@ -6226,6 +6274,7 @@ meghann
 mehdi
 mehetabel
 mehmet
+mei
 meijel
 meike
 mel
@@ -6417,6 +6466,7 @@ milou
 milsbeek
 milzie
 mimi
+min
 mina
 minda
 mindy
@@ -6518,6 +6568,7 @@ morgana
 morgane
 morganica
 morganne
+morgen
 moria
 mories
 moris
@@ -6535,6 +6586,7 @@ moussa
 moyna
 moyra
 mozelle
+muffin
 mufi
 mufinella
 muhamed
@@ -6628,6 +6680,7 @@ nariko
 narjis
 nasim
 nassim
+nat
 nata
 natacha
 natala
@@ -6673,6 +6726,7 @@ nedi
 neede
 neel
 neely
+neer
 neerijnen
 neeritter
 neerkant
@@ -6895,6 +6949,7 @@ noordbeemster
 noordbroek
 noordeinde
 noordeloos
+noorden
 noordgouwe
 noordhoek
 noordhorn
@@ -7099,6 +7154,7 @@ oralia
 oralie
 oralla
 oralle
+oranje
 oranjewoud
 orel
 orelee
@@ -7249,6 +7305,7 @@ peins
 peize
 pelin
 pelle
+pen
 penelopa
 penelope
 penni
@@ -7258,6 +7315,7 @@ peperga
 pepi
 pepijn
 pepita
+per
 peri
 peria
 perl
@@ -7269,6 +7327,7 @@ perry
 persingen
 persis
 pesse
+pet
 peta
 peter
 petra
@@ -7675,6 +7734,7 @@ rolde
 romain
 romaisa
 romaissa
+roman
 romane
 romanie
 romaysa
@@ -7781,6 +7841,7 @@ rozalin
 rozamond
 rozanna
 rozanne
+roze
 rozele
 rozella
 rozelle
@@ -7850,6 +7911,7 @@ safouan
 safouane
 safwan
 sahra
+said
 saidee
 sakina
 sal
@@ -8386,6 +8448,7 @@ stoddard
 stokkum
 stolwijk
 stompetoren
+storm
 stormi
 stormie
 stormy
@@ -8410,6 +8473,7 @@ sula
 sultan
 sumar
 sumaya
+summer
 sunny
 sunshine
 surhuisterveen
@@ -8532,6 +8596,7 @@ ted
 tedda
 teddi
 teddie
+teddy
 tedi
 tedra
 teeffelen
@@ -8776,6 +8841,7 @@ trudey
 trudi
 trudie
 trudy
+trui
 trula
 tuana
 tubbergen
@@ -8881,6 +8947,7 @@ valry
 valthe
 valthermond
 valérie
+van
 vanda
 vanessa
 vania
@@ -9068,6 +9135,7 @@ waaksens
 waal
 waalre
 waalwijk
+waarde
 waardenburg
 waarder
 waardhuizen
@@ -9223,6 +9291,7 @@ wilhelminadorp
 wilhelminaoord
 wilhelmine
 wilie
+will
 willa
 willabella
 willamina
@@ -9252,6 +9321,7 @@ windraak
 windy
 wini
 winifred
+winkel
 winna
 winnah
 winne
@@ -9266,6 +9336,7 @@ winschoten
 winssen
 winsum
 wintelre
+winter
 winterswijk
 wirdum
 wissal
@@ -9283,6 +9354,7 @@ woensdrecht
 woerden
 wognum
 woldendorp
+wolf
 wolfheze
 wolphaartsdijk
 wolsum
@@ -9499,6 +9571,7 @@ zenia
 zenna
 zennewijnen
 zeno
+zetten
 zevenaar
 zevenbergen
 zevenhoven
@@ -10236,7 +10309,6 @@ bestaande
 bestaat
 beste
 besteden
-bestellen
 bestelling
 bestellingen
 bestemming
@@ -10793,7 +10865,6 @@ compliments
 comprehensible
 comprehensive
 compressed
-compromise
 compulsory
 computer
 computers
@@ -11063,7 +11134,6 @@ dichter
 dichtging
 dictionaries
 did
-didn
 didn't
 die
 died
@@ -11146,7 +11216,6 @@ doelen
 doelpunt
 doen
 does
-doesn
 doesn't
 doet
 dog
@@ -11162,7 +11231,6 @@ dollar
 dollars
 dom
 domestic
-don
 don't
 donations
 donder
@@ -11272,7 +11340,6 @@ duurzamer
 duwde
 dynamic
 e-books
-e-eeuws
 e-mailen
 e-mails
 e-step
@@ -12159,7 +12226,6 @@ halen
 half
 half-time
 halfuur
-halfway
 hall
 hallway
 halsband
@@ -12239,7 +12305,6 @@ hebben
 hebt
 hectic
 heeft
-heel
 heen
 heengaan
 heerlijk
@@ -12567,7 +12632,6 @@ intrekken
 introduce
 introduced
 introduceert
-introduceren
 introductieles
 inuit
 inval
@@ -13419,7 +13483,6 @@ minute
 minuten
 minutes
 minuut
-mis
 misdaad
 misgaat
 misging
@@ -13946,7 +14009,6 @@ overbodig
 overdag
 overdreven
 overdrijft
-overdrijving
 overgenomen
 overgevoelig
 overhalen
@@ -14429,8 +14491,6 @@ rate
 rather
 rauw
 raw
-rd
-re
 reach
 reactie
 read
@@ -14488,7 +14548,6 @@ recyclen
 red
 redde
 redden
-redelijk
 reden
 redenen
 reduce
@@ -14969,7 +15028,6 @@ shortly
 shorts
 shot
 should
-shouldn
 shouldn't
 shout
 shouted
@@ -15311,7 +15369,6 @@ stekker
 stelde
 stelen
 stellen
-stellig
 stelling
 stelt
 stem
@@ -15660,7 +15717,6 @@ tevreden
 teweegbrengen
 textiel
 texting
-th
 thailand
 than
 thank
@@ -15969,7 +16025,6 @@ uitspraak
 uitspraken
 uitstalling
 uitstallingen
-uitstekend
 uitstoot
 uitverkocht
 uitverkoop
@@ -16994,3 +17049,680 @@ zwijnen
 árbol
 én
 óf
+#groep
+'s been playing
+'ve never seen
+aantal jongeren dat meedeed
+aardappels schillen
+additional funding is required
+advies geven
+algorithms are
+als het hard regent
+am doing
+am going to
+am knowing
+am waiting
+am wanting
+american football
+anderhalf uur
+apen springen en spelen
+are cleaned
+are going to
+are having
+are making
+are running
+are singing
+are sold
+are swimming
+are there
+are watching
+are you hungry
+argumenten tegen het verbod
+arise from
+as a result
+as long as
+authorities there
+back up
+beetje zenuwachtig
+beleefd maar kritisch
+beleefd maar vastberaden
+ben je blij
+beroemde klok in londen
+bezienswaardigheden bekijken
+bezoekers van het sportcentrum
+big ben
+bij de pinguïns
+binnen een spelletje doen
+blank verse
+blauw t-shirt
+bordspel doen
+borrow your
+boxing day
+bram stoker
+bring about
+britse koning
+buitengesloten en eenzaam
+bus is sometimes late
+bus station
+bus stop
+call off
+can you swim
+carry out
+cash by
+cell phone
+charles dickens
+charlotte brontë
+chill out
+chirurgen en piloten
+chronic boredom
+city hall
+climate change
+come across
+compliment geven
+consequently consent
+cool down
+cut back on
+dank je wel
+dat ginger weer thuiskomt
+dat is drie pond
+dat is geen probleem
+deeltjes van de zon
+democraten en de republikeinen
+did not
+die bleef ongeveer gelijk
+diep geraakt en positief
+do not have to
+do the dishes
+do the washing-up
+do you know
+do you like pizza
+do you mind waiting
+don't call
+don't have to
+don't water
+drie dunne katten
+drie jaar
+drie keer per dag
+drie pond
+een dag laten staan
+eens zijn
+eerst het weerbericht bekijken
+eerst je handen wassen
+eerste indruk telt
+eigen bal
+einde gaat te snel
+elke vier jaar
+elke woensdag
+ermee stoppen voor vandaag
+eromheen draaien
+even though
+experts say
+experts suspect
+fall through
+fijne dag
+first-person narrator
+fish and chips
+fish tank
+flesje water
+gaan zitten
+gebouw is erg groot
+gebraden kalkoen met groenten
+gedicht van veertien regels
+geeft direct opluchting
+geleidelijk afschaffen
+get better
+get off
+get on
+gevoel van hun verhalen
+geïnteresseerd maar kritisch
+give in
+go in
+go shopping
+good luck
+good morning
+gooi de bal
+grappen en woordspelingen
+grote boom
+had i
+had known
+had listened
+had lost
+had seen
+had taken
+had to
+hadn't been
+hadn't eaten
+hadn't said
+half drie
+half negen
+half tien
+harper lee
+has already finished
+has been playing
+has broken
+has lived
+has lost
+has written
+have had
+have just bought
+have known
+have lived
+have lost
+have never been
+have never eaten
+have never ever seen
+have never seen
+have not been swimming
+have read
+have seen
+haven't been swimming
+haven't seen
+haven't seen anna for
+haven't seen anna in
+haven't seen her for
+haven't seen her in
+he doesn't play tennis
+he knew
+head teacher
+heat up
+heb je een huisdier
+heel af en toe
+heel erg bedankt
+heel makkelijk
+here you are
+hervulbare waterfles gebruiken
+hij baalt
+hij bedankt iemand
+hij biedt hulp aan
+hij feliciteert iemand
+hij geeft een advies
+hij geeft een compliment
+hij is jarig
+hij is teleurgesteld
+hij is ziek
+hij kan niet voetballen
+hij kende nog niemand
+hij vertelt altijd moppen
+hij vindt ze grappig
+hij waarschuwt
+hij was al oud
+hij weigert iets
+hoe het noorderlicht ontstaat
+hoe is het weer
+hoe oud ben je
+hoe pinguïns leven
+hoeveel je gaat verdienen
+hoeveel katten zijn er
+hoeveel kost het
+hoofdpijn en een hoest
+hotel zit vol
+how long
+how many
+how much
+how much is it
+how old are you
+hulp aanbieden
+i agree with you
+i believe you
+i didn't see him
+i don't like cats
+i don't like dogs
+i don't like drawing
+i don't like fish
+i don't like football
+i don't like music
+i don't like pizza
+i don't like swimming
+i enjoy swimming
+i had
+i know the answer
+i like cats
+i like dogs
+i like drawing
+i like football
+i like ice cream
+i like music
+i like pizza
+i like this song
+i never drink coffee
+i stand corrected
+i wish
+i would
+i'm a medium
+i'm finished
+ice cream
+iemand uitnodigen
+iets langere schooldagen
+iets uitleggen
+if i hadn't been
+in australië
+in bristol
+in charge
+in de keuken
+in de koelkast
+in de zomervakantie
+in dienst hebben
+in een bakkerij
+in groot-brittannië
+in het buitenland
+in het park voetballen
+in line
+in londen
+in manchester
+in one
+in schuurtjes en garages
+in september
+in spite of
+in the
+informatie vragen
+informatieve tekst
+ironisch en geïrriteerd
+is blauw
+is cooking
+is een tegenvoorbeeld
+is going to
+is groen
+is knocking
+is made
+is op dinsdag
+is raining
+is rood
+is singing
+is sleeping
+is snowing
+is speak
+is spoken
+is staying
+is te groot
+is visited
+is working
+is writing
+it should
+it's a gentle reminder
+jaar in onze schooltuin
+jake is heel grappig
+jane austen
+je fiets
+je geld terug
+je hoed
+je jas
+je kunt elkaar begrijpen
+je voetbal
+je zaklamp
+je zegt ook gedag
+je zegt ook goedemorgen
+je zwempak
+jump rope
+kaartje kopen voor wonderlab
+kaartjes zijn op
+kan gaan regenen
+kinderen en hun ouders
+klant komt morgen terug
+klant vraagt naar blauw
+klavertje drie
+koning charles
+korte broek
+kost heel veel geld
+krans van olijfbladeren
+kun je zwemmen
+kwart over acht
+kwart over tien
+kwart van het water
+kwart voor acht
+kwart voor drie
+kwart voor negen
+kwart voor twee
+lead to
+leuk je te ontmoeten
+lezer overtuigen
+licht adviserend
+licht grappig
+licht uitdagend en positief
+lily heeft een wedstrijd
+look for
+look into
+lot of
+manier waarop je klinkt
+margaret thatcher
+martin luther king jr
+mary shelley
+max heeft pianoles
+max heeft veel huiswerk
+meer dan drie ton
+meer dan drie uur
+meestal in maart
+meeting will commence shortly
+melk en honing toevoegen
+mening van jake
+met de fiets
+met een zekere bewondering
+met een zomerdag
+met zijn vader
+mia heeft zwemles
+mia is ziek
+might have missed
+might've missed
+miss brown
+more difficult
+more interesting
+most apps
+most beautiful
+most teenagers
+must have
+must not
+my brother
+my cat
+my dad
+my name is lisa
+my only
+my parents
+my sister
+na hun laatste les
+na zes weken
+naar de bioscoop gaan
+naar de boerderij
+naar de dierentuin
+naar de dokter gaan
+naar het bos
+naar het strand
+naar het strand fietsen
+naast de bank
+naast de kerk
+naast de kooien
+naast de supermarkt
+naast het schoolkantoor
+nauwkeurig onderzoeken
+needn't have
+netjes gekleed
+new york
+niet lekker
+nineteen eighty-four
+no sooner
+nog steeds
+not only
+not to touch
+not until
+number of
+old enough
+om half negen
+om half vier
+om half vijf
+om half zeven
+om hulp vragen
+om kwart over vijf
+om kwart voor zeven
+omdat het busbedrijf staakt
+omdat het gaat regenen
+omniscient narrator
+on time
+one explanation
+one hundred and four
+oneens zijn
+ongeveer de helft
+ongeveer een eeuw
+ongeveer zestig kilometer
+only then
+onrustig en ongerust
+oorzaak en gevolg
+op dinsdag
+op donderdag
+op getallen en tijden
+op maandag
+op maandag dicht
+op vrijdag
+op vrijdagmiddag
+op woensdag
+op zaterdag
+op zondag
+others worry
+oven aanzetten
+over ginger
+over jake
+over twintig minuten
+papieren rietjes
+parking lot
+pay back
+perhaps the
+periode van het schooljaar
+phase out
+pizzas were excellent
+plastic in de zee
+play the piano
+pocket money
+police officer
+poster maken
+precies de kern geraakt
+price increased considerably
+prime minister
+put forward
+r aan het eind
+raam opendoen
+rather than
+recensie van een restaurant
+regels van een zwembad
+regende de hele dag
+remember friendships
+ride a horse
+robin hood
+rode draak
+rode en witte rozen
+rode konijn rent
+roller skates
+rosa laughed
+rustig en zelfverzekerd
+safety bicycle
+sales assistant
+sam heeft veel huiswerk
+sam heeft voetbaltraining
+samen gaan zwemmen
+sarcastisch en geïrriteerd
+scheutje melk
+scholen besparen geld
+schooldagen zijn langer
+schuldig zijn
+screen time
+scrolling through
+serieuze kwaliteitskrant
+set out
+set up
+she is always late
+she is never late
+she plays
+shop assistant
+sinds maandag
+sinds vorige maand
+skipping rope
+slecht weer
+sneller gaan
+so hot that
+soep langzaam roeren
+some researchers
+some weeks
+sorry i'm late
+sporten met vrienden
+spreker is erg blij
+spreker is geïrriteerd
+st patrick's day
+stem from
+stomach ache
+stoppen voor vandaag
+stream of consciousness
+studies in
+talk about
+tallest boy in
+tallest child in
+tallest in
+tallest one in
+tallest person in
+tallest pupil in
+tallest student in
+teddy bear
+tekst met adviezen
+that is
+that's a great idea
+that's ok
+their main
+there are
+there is
+therefore the
+this does
+this is
+this is a misunderstanding
+this song
+thuis in de keuken
+tidy up
+tien over zeven
+tip geven
+tips geven
+tips geven als oplossing
+to build
+to close
+to drink
+to go
+to pay
+to raises
+to read
+to see
+to study
+to swim
+to take
+toni morrison
+tot morgen
+town hall
+troostend en bemoedigend
+try on
+tummy ache
+turn out
+twee dagen thuisblijven
+twee keer per maand
+tweedehands schooluniformen
+twijfel nog
+twijfel of bezwaar uiten
+uien vijf minuten bakken
+uit nederland
+uit spanje
+uitermate dankbaar
+uitzondering op de regel
+under no circumstances
+unreliable narrator
+urban foxes
+van de koning
+van september tot maart
+vanwege de storm
+veertig minuten
+vergelijking met volwassenen
+verhaal is vrij kort
+verklapte het geheim
+verontwaardigd en defensief
+verwachte spijt neemt toe
+verwarming en wifi
+very cold
+very hungry
+very old
+very small
+vind je appels lekker
+virginia woolf
+voer voor zijn konijn
+voetballen in het park
+voor de bioscoop
+voor de ouders
+voorstel doen
+voortkomen uit
+voorzichtig oneens
+voting research
+vriendelijk en geruststellend
+vriendschap en verlegenheid
+vrijdagochtend om tien uur
+waar is het brood
+waar is het raam
+waarom er schrikkeljaren zijn
+waren vroeger britse kolonies
+warm up
+warme chocolademelk
+was built
+was canceled
+was cancelled
+was caught
+was discovered
+was having
+was je handen
+was reading
+was sent
+was sleeping
+was stole
+was stolen
+was working
+was written
+wash up
+wat is dit
+wat is je lievelingskleur
+wat vind jij
+watch television
+watch tv
+water is te koud
+we have
+we often play tennis
+we will
+we would have
+weer goedmaken
+weer is heerlijk vandaag
+weer is warm
+welke kleur is het
+were cooking
+were made to
+were moving
+were playing
+were singing
+were sitting
+what time
+what time is breakfast
+what's today's soup
+when other
+wij willen water
+will call
+will miss
+william golding
+william shakespeare
+winston churchill
+without a
+would buy
+would have
+would have helped
+would have passed
+would have won
+would pass
+wouldn't have missed
+yet a
+you should
+you're welcome
+zakelijk en overtuigend
+ze doet een voorstel
+ze geeft een advies
+ze geeft een compliment
+ze geeft het eindoordeel
+ze is blij verrast
+ze is dolblij
+ze is geïrriteerd
+ze is nieuwsgierig
+ze nodigt iemand uit
+ze planten zaadjes
+ze slapen
+ze vraagt om hulp
+ze waarschuwt
+ze zijn vooral dankbaar
+zes uur later
+zes weken
+zich verontschuldigen
+zich verzetten tegen
+zijn arm
+zijn konijn speelt graag
+zip code
+zo snappen reizigers het
+zodat je snel boekt
+zoe heeft voetbaltraining
+zomer duurt maar kort
+zomerkamp voor kinderen
+zon schijnt
+zonnig en warm
+zwart en wit
+één minuut
