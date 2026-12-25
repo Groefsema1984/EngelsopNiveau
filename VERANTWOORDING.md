@@ -84,6 +84,12 @@ Een kind dat gokt, kiest vaak het langste antwoord. Daarom meet de automatische 
 - Leerdoelen die nog boven de 40% zitten, staan op een lijst. Ze mogen alleen beter worden, en gaan in rondes omlaag.
 - Bij spreektaken heeft een keuze soms meerdere varianten met precies dezelfde fout. De app kiest per vraag de variant die de lengte goed verdeelt.
 
+## Nakijken van getallen
+- Vraagt een vraag om een getal ("Typ het getal"), dan tellen ook de uitgeschreven vormen in het Engels en het Nederlands als goed:
+  5, five en vijf, of 21, twenty-one, twenty one en eenentwintig. Zo'n vraag toetst of je het getal hebt verstaan of gelezen, niet hoe
+  je het schrijft. Bij het gatdictee is het antwoord juist het Engelse woord: daar verandert niets.
+- Bij een luistervraag laat "Zo zit het" zien wat je bij die vraag hoorde, niet een algemene luistertip.
+
 ## Wat de app (nog) niet kan claimen
 - De niveaus en toetsen zijn **niet geijkt** op een normgroep of vergeleken met het centraal examen; een gehaald niveau is een indicatie, en
   de ERK-meter is een schatting op basis van de oefenresultaten, geen officiële ERK-beoordeling.
