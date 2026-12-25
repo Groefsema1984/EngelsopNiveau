@@ -341,7 +341,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9805d0ce28';
+const BOUW = '34d4b50e37';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11044,6 +11044,10 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
     return it };
 })();
+// Melding Sander 25-12: "Waarom is het slim om eerst de antwoordkeuzes te lezen?" stond in de instaptoets. Zo'n aanpakvraag
+// is Nederlands zonder Engels en meet dus geen Engels. De twee aanpakleerdoelen zijn daarom alleen om te oefenen (vlag oefen):
+// ze komen niet in de instaptoets, de niveautoets, de oefentoets of de meting, en ook niet als succesvraag na de noodrem.
+['K5.strategie','L7.strategie'].forEach(id=>{ if(typeof LD!=='undefined'&&LD[id]) LD[id].oefen=true });
 
 // ===== Ronde 12A (12-12-2026): kerndoelcode bij elk leerdoel =====
 // Bron: definitieve conceptkerndoelen moderne vreemde talen (SLO, november 2025), Engels. Status: concept, beoogd wettelijk
@@ -11242,6 +11246,27 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
       const oefen=typeof Q!=='undefined'&&Q&&Q.it&&Q.it.v===v&&!(typeof SES!=='undefined'&&SES&&SES.soort&&SES.soort!=='oefen');
       return oefen?'Lees hierboven wat je hoorde. Zoek het stukje dat bij de vraag past: daar staat het antwoord.':u };
   }
+})();
+
+// ===== Opdracht past bij de vraagvorm (melding Sander 25-12) =====
+// "Kies of schrijf de goede vorm" stond boven een invulvak zonder keuzes. Nu krijgt het kind de opdracht die bij de vorm hoort:
+// "Schrijf ..." bij typen en "Kies ..." bij keuzes. En bij de schrijfopdrachten met keuzes (G10-G12.schrijven) staat duidelijk
+// dat het kind niet zelf schrijft, maar het beste antwoord kiest bij die opdracht.
+(function(){
+  const KOP=/^((?:<[^>]+>|\s)*)Kies of schrijf /;
+  function pasOpdracht(it){
+    if(!it||typeof it.vraag!=='string') return it;
+    if(KOP.test(it.vraag)){
+      const typen=it.vorm==='open';
+      it.vraag=it.vraag.replace(KOP,(m,voor)=>voor+(typen?'Schrijf ':'Kies '));
+    } else if(it.vorm==='mc'&&/^((?:<[^>]+>|\s)*)Schrijf /.test(it.vraag)&&/Welk antwoord is het best\?/.test(it.vraag)){
+      it.vraag=it.vraag.replace(/^((?:<[^>]+>|\s)*)Schrijf /,(m,voor)=>voor+'De opdracht is: schrijf ').replace('Welk antwoord is het best?','Welk antwoord past het best bij die opdracht?');
+    }
+    return it;
+  }
+  const _maakItemVorm=maakItem;
+  maakItem=function(id,opt){ return pasOpdracht(_maakItemVorm(id,opt)) };
+  globalThis.pasOpdrachtVorm=pasOpdracht;
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====

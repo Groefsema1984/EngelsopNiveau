@@ -54,3 +54,7 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
     return it };
 })();
+// Melding Sander 25-12: "Waarom is het slim om eerst de antwoordkeuzes te lezen?" stond in de instaptoets. Zo'n aanpakvraag
+// is Nederlands zonder Engels en meet dus geen Engels. De twee aanpakleerdoelen zijn daarom alleen om te oefenen (vlag oefen):
+// ze komen niet in de instaptoets, de niveautoets, de oefentoets of de meting, en ook niet als succesvraag na de noodrem.
+['K5.strategie','L7.strategie'].forEach(id=>{ if(typeof LD!=='undefined'&&LD[id]) LD[id].oefen=true });
