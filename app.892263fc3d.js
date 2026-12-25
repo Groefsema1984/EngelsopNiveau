@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5e5533bf39';
+const BOUW = '892263fc3d';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -873,6 +873,34 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
+/* Verbetervraag (sab): het foute stuk van de foute zin mag tussen [ ] staan, bijv. "*Het idee met de [minste] stemmen won."
+   Dan telt naast de lijst met goede antwoorden ook een goede woordgroep of de hele verbeterde zin goed: elk stuk van de
+   verbeterde zin waar het goede antwoord helemaal in staat ("de meeste stemmen", "Het idee met de meeste stemmen won.").
+   Zonder [ ] blijft alleen de lijst gelden: de plek van de fout raden is niet betrouwbaar genoeg (keuring 16, 25-12). */
+function sabMetStuk(sb){
+  if(!sb||typeof sb.fw!=='string') return sb;
+  /* [stuk]{alt1/alt2}: alleen die antwoorden passen op de plek van het stuk (keuring 16 batch J). Zonder {…} past
+     alleen sb.juist in de zin; de andere alts tellen dan alleen als los antwoord. */
+  const m=/\[([^\]]+)\](?:\{([^}]*)\})?/.exec(sb.fw); const weg=x=>typeof x==='string'?x.replace(/\[([^\]]+)\](?:\{[^}]*\})?/g,'$1'):x;
+  const uit=Object.assign({},sb,{fw:weg(sb.fw)});
+  if(Array.isArray(sb.stappen)) uit.stappen=sb.stappen.map(weg);
+  if(m){ const voor=weg(sb.fw.slice(0,m.index)); uit.stuk={voor,fout:m[1],inZin:m[2]!=null?m[2].split('/').map(x=>x.trim()).filter(Boolean):[sb.juist]} }
+  return uit }
+function sabWoorden(s){ return (typeof soepelTekst==='function'?soepelTekst:x=>x)(normTekst(String(s||'').replace(/<[^>]+>/g,' '),{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean) }
+function sabZinGoed(getypt,sb){
+  if(!sb||!sb.stuk) return false;
+  const T=sabWoorden(getypt), F=sabWoorden(sb.fw), s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length;
+  if(!T.length||!k) return false;
+  return (sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length).some(a=>{
+    /* de rest van de zin blijft gelijk aan de foute zin: staat een woord van het goede antwoord al voor of na het
+       gemarkeerde stuk ('de meeste' na 'de'), dan telt dat woord maar één keer (keuring 16: geen 'de de meeste') */
+    let pre=F.slice(0,s), post=F.slice(s+k);
+    /* alleen als het antwoord meer is dan de overlap: 'Ik weet [wat] dat waar is.' met 'dat' blijft 'dat dat' */
+    for(let n=Math.min(a.length-1,pre.length);n>0;n--) if(a.slice(0,n).join(' ')===pre.slice(pre.length-n).join(' ')){ pre=pre.slice(0,pre.length-n); break }
+    for(let n=Math.min(a.length-1,post.length);n>0;n--) if(a.slice(a.length-n).join(' ')===post.slice(0,n).join(' ')){ post=post.slice(n); break }
+    const C=pre.concat(a,post), b=pre.length, e=b+a.length;
+    for(let i=0;i<=b;i++){ const j=i+T.length; if(j<e||j>C.length) continue; if(T.every((x,n)=>C[i+n]===x)) return true }
+    return false }) }
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
   const trede=opt.trede||3;
@@ -909,7 +937,7 @@ function maakItem(ldId,opt={}){
     it.leeg=(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
   if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[]; it.kring=!!g.kring;
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
-  if(vorm==='sab') it.sab=ld.sab(v);
+  if(vorm==='sab') it.sab=sabMetStuk(ld.sab(v));
   if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
@@ -1086,11 +1114,12 @@ function nakijk(){
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{})));
+      const goedTxt=sb.vraag?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{})))||sabZinGoed(getypt,sb);
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
-      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;
-      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je verbetering klopt nog niet.`;
+      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
+      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je ${sb.vraag?'antwoord':'verbetering'} klopt nog niet. ${goedTxt}: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
       else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
       if(!goed) mis=sb.tag||'';
       break; }

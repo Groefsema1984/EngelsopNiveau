@@ -93,6 +93,7 @@ jobs:
           sleep 1
           POORT=8797 node tools/slimbloktest.js
           node tools/koppelkoptest.js
+          POORT=8797 node tools/verbetertest.js
       - name: App in de browser
         run: |
           npm install --no-save playwright@1.49.1
