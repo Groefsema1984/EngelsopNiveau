@@ -427,8 +427,9 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .vstap:disabled{opacity:.3}
 .koppelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .koppelgrid>div{display:grid;gap:8px;align-content:start}
-.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 28px;font-size:16px;min-height:54px}
-.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:10px;height:10px;border-radius:50%;transform:translateY(-50%)}
+.kopkop{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--zacht,#5b6475)}
+.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 40px;font-size:16px;min-height:54px}
+.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:24px;height:24px;border-radius:50%;transform:translateY(-50%);display:grid;place-items:center;color:#fff;font:700 13px/1 system-ui,sans-serif;font-style:normal}
 .kp.goed{background:color-mix(in srgb,var(--goed) 9%,var(--kaart))}.kp.fout{background:color-mix(in srgb,var(--fout) 8%,var(--kaart))}
 textarea{width:100%;font:inherit;padding:12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));background:var(--kaart);color:var(--ink)}
 .v3ant{border:1px solid var(--lijn);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--bg)}
@@ -463,7 +464,7 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 @media (max-width:1180px){.gotdash{grid-template-columns:270px minmax(0,1fr)}.rechterkol{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}}
 @media (max-width:980px){.domlayout{grid-template-columns:1fr}}
 @media (max-width:860px){.gotdash,.gotdash.docent{grid-template-columns:1fr}.rechterkol{grid-template-columns:1fr}.domgrid{grid-template-columns:1fr}.niveaukop h1{font-size:34px}}
-@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
+@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr;gap:22px}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
 .kp .mini{width:120px;height:auto;display:block;color:var(--zacht)}
 .breuk{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.85em;line-height:1.05;margin:0 2px}
 .breuk sup{border-bottom:1.5px solid currentColor;padding:0 2px;font-size:1em;vertical-align:baseline}.breuk sub{font-size:1em;vertical-align:baseline}
@@ -985,6 +986,14 @@ body.filmopen{overflow:hidden}
 .klopties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px;margin:18px auto}.klop{font-size:96px;line-height:1.1;padding:14px;border:3px solid var(--lijn,#ddd);border-radius:16px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center}
 .klop small{font-size:24px;margin-top:6px}.klop.goed{border-color:#1f7a55;background:#e7f6ee}.klop.fout{border-color:#b3261e;background:#fdecea}
 .ik-vuurtoren{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M12 12h8l2 16H10z%22 fill=%22%23fff%22 stroke=%22%23444%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M11.5 17h9l.6 5h-10.2z%22 fill=%22%23d9443a%22/%3E%3Crect x=%2211%22 y=%227%22 width=%2210%22 height=%225%22 fill=%22%23f4c430%22 stroke=%22%23444%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 7l6-4 6 4z%22 fill=%22%23d9443a%22 stroke=%22%23444%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M6 28h20%22 fill=%22none%22 stroke=%22%23444%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M4 8l5 1.5M28 8l-5 1.5%22 fill=%22none%22 stroke=%22%23f4c430%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+/* filmpje als beeld: één tik speelt af (25-12) */
+.filmbeeld{margin:10px 0 4px}
+.filmvideo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0f1c3f;display:block}
+.filmna{margin:10px 0 0}
+.filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.filmtegel{cursor:default}
+.filmtegel .filmvideo{border-radius:0}
+.filmtegel span{padding:8px 10px}
 
 /* ===== Huisstijl Op Niveau v1 (2-12-2026): kleur alleen in boven- en onderbanner, de lesomgeving rustig =====
    Zelfde bestand als in Taal op Niveau; alleen --vak verschilt (zie shell.html: body data-vak).
@@ -1073,7 +1082,7 @@ body.schoolthema .topnav .logo .lw small{color:rgba(255,255,255,.85)}
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Engels oefenen op het eigen niveau, van groep 3 tot het eindexamen vwo</h1><p>Engels op Niveau groeit met uw kind mee, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo. Uw kind oefent op het eigen niveau: uitdagend, maar niet te moeilijk. Alle Engelse zinnen worden voorgelezen met een Britse stem.</p><h2>Wat oefent uw kind?</h2><ul><li><b>Luisteren en spreken</b>: luisteren naar Engelse zinnen, en thuis hardop nazeggen met de microfoon.</li><li><b>Woordenschat</b>: veelgebruikte woorden in een zin, met uitspraak. Zelf Engels typen komt vanaf groep 7.</li><li><b>Lezen</b>: Engelse teksten op het eigen niveau, van een kaartje tot een examentekst, vanaf groep 5.</li><li><b>Grammatica en schrijven</b>: zinsbouw en werkwoordstijden, met de regel in het Nederlands erbij.</li></ul><h2>Zo werkt het</h2><p>Bij elke fout krijgt uw kind uitleg. Per onderdeel ziet uw kind hoe ver het is. De ERK-meter laat zien welk niveau het eindexamen vraagt en geeft een indicatie van waar uw kind nu staat. De vragen wisselen steeds van vorm.</p><p><a href="https://engelsopniveau.nl/uitleg/">Zo werkt Engels op Niveau</a></p><p>Voorbeeldvragen per groep: <a href="https://op-niveau.nl/engels/groep-5/">groep 5</a>, <a href="https://op-niveau.nl/engels/groep-6/">groep 6</a>, <a href="https://op-niveau.nl/engels/groep-7/">groep 7</a>, <a href="https://op-niveau.nl/engels/groep-8/">groep 8</a>, <a href="https://op-niveau.nl/engels/brugklas/">brugklas</a>.</p><p>Engels op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>: oefenen op het eigen niveau, met tien vakken in één account. Probeer het zonder account in de <a href="https://op-niveau.nl/demo/">demo</a>. Gemaakt door een docent en vader. Uw kind blijft anoniem: er wordt geen naam gevraagd.</p></section><!--/vindtekst--></div>
-<script src="app.34d4b50e37.js"></script>
+<script src="app.9bd997fa76.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
