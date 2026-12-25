@@ -33,6 +33,16 @@ jobs:
         run: node tools/motortest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: ERK-meter (toetsen en opdrachten tellen mee)
@@ -82,6 +92,7 @@ jobs:
           python3 -m http.server 8797 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8797 node tools/slimbloktest.js
+          node tools/koppelkoptest.js
       - name: App in de browser
         run: |
           npm install --no-save playwright@1.49.1
