@@ -13,13 +13,16 @@ ctx.globalThis=ctx; vm.createContext(ctx);
 try{ vm.runInContext(fs.readFileSync(pad+'/'+app,'utf8'),ctx) }catch(e){}
 const r=vm.runInContext(`(function(){
   const fout={}; let n=0;
-  for(const ld of LDS){ const vormen=['mc']; if(ld.antw) vormen.push('open');
+  if(TREDE_LABEL.tik!=='Tik de goede antwoorden aan') fout['kopje tik']='tik: kopje zegt "'+TREDE_LABEL.tik+'"';
+  for(const ld of LDS){ const vormen=['mc','v3']; if(ld.antw) vormen.push('open');
     for(const vorm of vormen) for(let s=1;s<=10;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7919+s,trede:3,vorm}) }catch(e){ continue }
       if(!it||it.vorm!==vorm||typeof it.vraag!=='string') continue; n++;
-      const t=it.vraag.replace(/<[^>]+>/g,' ').replace(/^[^A-Za-zÀ-ÿ]+/,'').trim();
+      const t=(vorm==='v3'&&it.v3&&typeof it.v3.vraag==='string'?it.v3.vraag:it.vraag).replace(/<[^>]+>/g,' ').replace(/^[^A-Za-zÀ-ÿ]+/,'').trim();
       let p='';
       if(/^Kies of (schrijf|typ)/i.test(t)) p='kies of schrijf';
-      else if(vorm==='open'&&/^Kies\\b/.test(t)&&!/Kies uit/.test(t)) p='kies bij typen';
+      else if(vorm==='open'&&/^Kies\\b/.test(t)) p='kies bij typen';
+      else if(vorm==='open'&&/Kies uit:/.test(t)&&!/^(Schrijf|Typ|Vul|Maak)\\b/.test(t)) p='kies uit zonder schrijfopdracht';
+      else if(vorm==='v3'&&/^Kies\\b/.test(t)) p='kies bij zelf schrijven (v3)';
       else if(vorm==='mc'&&/^(Schrijf|Typ)\\b/.test(t)) p='schrijf bij keuzes';
       if(p&&!fout[ld.id]) fout[ld.id]=vorm+': '+p+' | '+t.slice(0,80); } }
   return {n,fout:Object.entries(fout).map(([k,v])=>k+' '+v)};
