@@ -93,6 +93,9 @@ jobs:
           sleep 1
           POORT=8797 node tools/slimbloktest.js
           node tools/koppelkoptest.js
+          # opdracht past bij de vorm (keuring 16, 25-12); lat = bekende gevallen die de vakthread herschrijft, alleen omlaag
+          POORT=8797 node tools/opdrachtvormcheck.js --max 25
+          POORT=8797 node tools/tikkoptest.js
       - name: App in de browser
         run: |
           npm install --no-save playwright@1.49.1
