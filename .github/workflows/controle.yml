@@ -75,6 +75,8 @@ jobs:
           kill %1
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
+      - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
+        run: node tools/slimbloktest.js
       - name: App in de browser
         run: |
           npm install --no-save playwright@1.49.1
