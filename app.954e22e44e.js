@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a72ab2b76a';
+const BOUW = '954e22e44e';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11254,6 +11254,63 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     return it };
 })();
 
+// ===== Nakijken (25-12-2026, vraag Sander): een getal uitgeschreven is ook goed =====
+// Bij "Typ het getal" toetsen we of je het getal hebt verstaan of gelezen, niet hoe je het schrijft.
+// Wie "five" of "vijf" typt in plaats van "5", heeft het begrip. Dat rekenen we goed, in elk leerdoel met zelf typen
+// en in de luistertoetsen. Andersom (het antwoord is een woord, zoals bij het gatdictee) verandert er niets.
+// Past de gedeelde motor niet aan: alleen alt(v) per leerdoel en de antwoordlijst van de luistertoetsen.
+(function(){
+  const EN0=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  const ENT=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  const NL0=['nul','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien'];
+  const NLT=['','','twintig','dertig','veertig','vijftig','zestig','zeventig','tachtig','negentig'];
+  // onder de 100: alle gangbare schrijfwijzen
+  const en99=n=>n<20?[EN0[n]]:n%10===0?[ENT[n/10]]:[ENT[Math.floor(n/10)]+'-'+EN0[n%10],ENT[Math.floor(n/10)]+' '+EN0[n%10]];
+  const nl99=n=>{ if(n<20) return n===1?['een','één']:[NL0[n]]; if(n%10===0) return [NLT[n/10]];
+    const e=n%10, t=NLT[Math.floor(n/10)];
+    return /[ae]$/.test(NL0[e])?[NL0[e]+'ën'+t,NL0[e]+'en'+t]:[NL0[e]+'en'+t] };
+  const woorden=n=>{
+    if(n<100) return en99(n).concat(nl99(n));
+    if(n>999) return [];
+    const h=Math.floor(n/100), r=n%100, uit=[];
+    const enH=EN0[h]+' hundred', nlH=(h===1?'':NL0[h])+'honderd';
+    if(!r) return [enH,nlH].concat(h===1?['a hundred','one hundred']:[]);
+    en99(r).forEach(x=>{ uit.push(enH+' and '+x, enH+' '+x) });
+    nl99(r).forEach(x=>{ uit.push(nlH+x, nlH+' '+x) });
+    return uit };
+  // "5", "£300" of "gangpad 5" → de uitgeschreven vormen van dat getal
+  const getalOok=lijst=>{ const uit=[];
+    (lijst||[]).forEach(a=>{ const m=String(a==null?'':a).trim().match(/^£?(\d{1,3})$/); if(m) woorden(+m[1]).forEach(w=>{ if(!uit.includes(w)) uit.push(w) }) });
+    return uit };
+  if(typeof globalThis!=='undefined') globalThis.getalOokEN=getalOok;
+  for(const ld of LDS){
+    if(typeof ld.antw!=='function') continue;
+    const oud=ld.alt;
+    // alleen als het goede antwoord zelf een getal in cijfers is (bij het gatdictee is het antwoord een woord: daar blijft alles zo)
+    ld.alt=function(v){ const al=oud?oud.call(this,v)||[]:[]; let a=''; try{ a=ld.antw(v) }catch(e){}
+      if(!/^£?\d{1,3}$/.test(String(a).trim())) return al;
+      const n=String(a).trim().replace(/^£/,''), extra=getalOok([a]);
+      // "71 procent" is ook goed als 71% of 71 %
+      if(al.some(x=>String(x).trim()===n+' procent')) extra.push(n+'%',n+' %');
+      return al.concat(extra.filter(w=>!al.includes(w))) };
+  }
+  if(typeof LUISTERTOETSEN!=='undefined') LUISTERTOETSEN.forEach(t=>(t.fragmenten||[]).forEach(f=>(f.vragen||[]).forEach(q=>{
+    if(!Array.isArray(q.a)) return;
+    getalOok(q.a).forEach(w=>{ if(!q.a.includes(w)) q.a.push(w) });
+    // de eenheid uit de vraag mag erbij: "Hoeveel dagen …?" → ook "3 dagen"
+    const m=String(q.v||'').match(/^Hoeveel (pond|dollar|euro|dagen|nachten|weken|minuten|uur|milliliter|liter|kilometer|meter|jaar|keer)\b/i);
+    if(m) q.a.filter(x=>/^\d+$/.test(String(x).trim())).forEach(x=>{ const w=x.trim()+' '+m[1].toLowerCase(); if(!q.a.includes(w)) q.a.push(w) }) })));
+  // "Zo zit het" bij luistervragen (Leer van je fouten, Andere uitleg): de uitleg van déze vraag met wat je hoorde,
+  // in plaats van de algemene luistertip van het leerdoel.
+  for(const ld of LDS){
+    if(ld.dom!=='K'||ld.anders||typeof ld.goedUitleg!=='function') continue;
+    // Bij oefenen staat "Je hoorde …" al in het vak erboven: dan alleen een verwijzing, geen tweede keer dezelfde tekst.
+    ld.anders=function(v){ let u=''; try{ u=ld.goedUitleg(v)||'' }catch(e){} if(!String(u).trim()) return ld.uitleg;
+      const oefen=typeof Q!=='undefined'&&Q&&Q.it&&Q.it.v===v&&!(typeof SES!=='undefined'&&SES&&SES.soort&&SES.soort!=='oefen');
+      return oefen?'Lees hierboven wat je hoorde. Zoek het stukje dat bij de vraag past: daar staat het antwoord.':u };
+  }
+})();
+
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de
 // strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
@@ -12330,15 +12387,87 @@ function meldOpen(){
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
 }
 function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
+// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 en privacy 19, ronde 3):
+// een WITTE LIJST met alleen de woordenschat van DIT vak. Mee gaat alleen een antwoord van hooguit 2 woorden met alleen
+// letters (na NFKC), waarvan elk woord in de lesstof van het vak staat, of een gewone vorm daarvan is (lampjes, katten,
+// bomen, verdampt), of uit twee woorden van de lesstof bestaat (fietslampje). Woorden uit de vraag of de opties mogen
+// ook. Een woord van de stoplijst (contact, social, school, familie, 'ik', 'mijn') of een telwoord mag alleen als het in
+// de vraag of de opties staat. Een voornaam alleen als hij zelf in de lesstof staat (roos, merel), nooit via een
+// vorm of samenstelling. Al het andere wordt null. De lijst per vak: meldwoorden.txt (gemaakt door
+// tools/meldwoorden/maak.py in Rekenen). Opgeslagen in kleine letters. Letterlijk dezelfde regel in de app
+// (src/kwaliteit.js) en op de server (_shared/regels.js). In beheer is een getypt antwoord pas te zien als het minstens
+// 3 keer los gemeld is.
+const MELD_GEGEVEN_MAX=30;
+const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|honderd|duizend|miljoen|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)(de|ste|e|en|s)?$/;
+function meldLijstUitTekst(t){
+  const w={blok:new Set(),naam:new Set(),nl:new Set(),en:new Set(),groep:new Set()};let deel=null;
+  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#naam'||r==='#nl'||r==='#en'||r==='#groep'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
+  return w;
+}
+// de vormen van een getypt woord terug naar het woord uit de lesstof: lampjes -> lamp, katten -> kat, bomen -> boom,
+// verdampt -> verdampen. Alleen gewone uitgangen; een meervoud op -s alleen na -el, -er, -en, -em of -je (tafels).
+const MELD_AF=['etjes','etje','tjes','pjes','jes','tje','pje','je','en','e'], MELD_WW=['ten','den','te','de','t','d'], MELD_EN=['ies','es','ed','ing','s'];
+function meldStammen(k,engels){
+  const uit=new Set([k]);
+  const stam=b=>{ uit.add(b);
+    if(b.length>=4&&b[b.length-1]===b[b.length-2]) uit.add(b.slice(0,-1));
+    const l=/[^aeiou][aeiou][^aeiou]$/.test(b)?b.slice(0,-2)+b[b.length-2]+b.slice(-2):null;
+    for(const x of l?[b,l]:[b]){ uit.add(x); if(x.endsWith('v')) uit.add(x.slice(0,-1)+'f'); if(x.endsWith('z')) uit.add(x.slice(0,-1)+'s') } };
+  for(const s of MELD_AF) if(k.endsWith(s)&&k.length-s.length>=3) stam(k.slice(0,-s.length));
+  if(/(el|er|en|em|je)s$/.test(k)) uit.add(k.slice(0,-1));
+  for(const s of MELD_WW) if(k.endsWith(s)&&k.length-s.length>=3){ const b=k.slice(0,-s.length); uit.add(b+'en'); if(b.endsWith('v')) uit.add(b.slice(0,-1)+'ven'); if(b.endsWith('z')) uit.add(b.slice(0,-1)+'zen') }
+  if(k.length>=6&&k.startsWith('ge')) for(const s of ['t','d']) if(k.endsWith(s)) uit.add(k.slice(2,-1)+'en');
+  if(engels) for(const s of MELD_EN) if(k.endsWith(s)&&k.length-s.length>=3){ const b=k.slice(0,-s.length); uit.add(b); if(s==='ies'||s==='ied') uit.add(b+'y'); if(s==='ed'||s==='ing') uit.add(b+'e') }
+  return uit;
+}
+function meldGegeven(g,vraag,opties,w,engels){
+  if(typeof g!=='string'||!w||!w.nl||!w.nl.size) return null;
+  const n=g.normalize('NFKC');
+  if(/[\p{C}\p{N}<>&@:\/]/u.test(n)) return null;
+  const s=n.toLowerCase().replace(/\s+/g,' ').trim();
+  if(s.length<2||s.length>MELD_GEGEVEN_MAX||!/^[a-zà-öø-ÿ' -]+$/.test(s)) return null;
+  // ronde 5 (keuring 16, 25-12): één woord, eventueel met een lidwoord ervoor. Meer woorden alleen als die hele woordgroep
+  // letterlijk zo een antwoord van dit vak is (tweede kamer, rode loper): een lijst van woordgroepen, niet per woord.
+  // Zo kan een voornaam + achternaam of een naam + woonplaats er nooit door. Geen samenstellingen buiten de lijst.
+  const kern=s.replace(/^(?:de|het|een|'t|the|an|a) /,'');
+  if(kern.indexOf(' ')>-1||kern.indexOf('-')>-1) return w.groep&&w.groep.has(kern)?s:null;
+  const k=kern.replace(/^'+|'+$/g,'');
+  if(k.length<2) return null;
+  for(const y of meldStammen(k,engels)) if(w.blok.has(y)) return null;   // ook mailtje, appjes: de stoplijst geldt voor elke vorm
+  const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).normalize('NFKC').toLowerCase().split(/[^a-zà-öø-ÿ'-]+/));
+  if(k.length>2&&bekend.has(k)) return s;   // staat in de vraag of de opties van deze melding
+  if(MELD_TEL.test(k)||/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)(jarig|jarige|jaar)/.test(k)) return null;
+  if(w.nl.has(k)) return s;   // precies een antwoordwoord van dit vak (ook roos de bloem)
+  if(w.naam&&w.naam.has(k)) return null;
+  // een gewone vorm van een antwoordwoord (lampjes -> lamp), maar nooit van een voornaam of plaats (roosje, merels: keuring R4-09)
+  const st=[...meldStammen(k,engels)];
+  if(w.naam&&st.some(y=>w.naam.has(y))) return null;
+  for(const y of st) if(y.length>=2&&w.nl.has(y)) return s;
+  return null;
+}
+// De woordenlijst van dit vak (meldwoorden.txt, rond 100 kB) laden we pas bij een melding met een getypt antwoord.
+// Lukt dat niet (offline, oude browser), dan gaat het getypte antwoord niet mee. Relatief pad: werkt ook als het vak
+// later onder op-niveau.nl/<vak>/ staat (privacy 19, R2-11).
+let MELD_LIJST=null;
+function meldLijst(){
+  if(!MELD_LIJST) MELD_LIJST=fetch('meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
+  return MELD_LIJST;
+}
 const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 function meldStuur(){
   if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
-  const vc=vraagCode(it);
-  if(!S||!S.id||S.demo||demoModus||!serverModus()) meldAnoniem({vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden:r?r.value:'antwoord',
-    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):''});
-  else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden:r?r.value:'antwoord',
-    vraag:meldTekst(it.vraag,400),opties:it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'',
-    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)});
+  const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(it.vraag,400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
+  const basis={vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties};
+  const anoniem=!S||!S.id||S.demo||demoModus||!serverModus();
+  const gewoon=()=>{ if(anoniem) meldAnoniem(basis); else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden,vraag,opties,
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)}) };
+  // getypt antwoord alleen bij "meer goede antwoorden" en een typvraag, door de witte lijst (Sander 25-12-2026, keuring 16 + 19).
+  // Rekenen stuurt nooit een getypt antwoord mee: daar zijn het bijna altijd getallen (keuring R4-11).
+  // Gaat het mee, dan alleen in een losse melding zonder koppeling; een gekoppeld meldevent slaan we dan over (MG-07).
+  const getypt=reden==='meer'&&!it.opties&&!(typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='rekenen')&&res&&!res.goed&&typeof res.gegeven==='string'&&res.gegeven.trim()?res.gegeven:null;
+  if(!getypt) gewoon();
+  else meldLijst().then(w=>{ const g=meldGegeven(getypt,vraag,opties,w,typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='engels');
+    if(g) meldAnoniem(Object.assign({},basis,{gegeven:g})); else gewoon() });   /* geen vlag kg: die koppelde meldingen aan elkaar (R5-01) */
   if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
   MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
