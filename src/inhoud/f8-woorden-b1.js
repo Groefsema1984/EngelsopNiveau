@@ -1,5 +1,5 @@
 // ===== Woordtrainer B1 (niveau 10: eind vmbo-gt/mavo, havo 3-4; Cambridge Preliminary-niveau) — stap 5 "Engels volledig" =====
-// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels). Woorden die al bestaan, slaat de trainer over.
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits-Engels). Woorden die al bestaan, slaat de trainer over.
 WT_THEMAS.push(
 {id:'b1ww1',niv:10,band:'B1',naam:'B1 werkwoorden 1',w:[
  'achieve|bereiken (een doel)|She worked hard to ~ her goals.','admit|toegeven|He didn\'t want to ~ that he was wrong.','afford|zich kunnen veroorloven|We can\'t ~ a new car.','apply|solliciteren, aanvragen|I want to ~ for that job.',

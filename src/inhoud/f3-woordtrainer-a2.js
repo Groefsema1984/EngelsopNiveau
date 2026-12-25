@@ -1,5 +1,5 @@
 // ===== Woordtrainer A2 (klas 1 t/m 3, Cambridge A2 Key): onderwerpen en woordsoorten uit de A2-woordenlijst =====
-// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels).
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits-Engels).
 WT_THEMAS.push(
 {id:'a2ww1',niv:7,band:'A2',naam:'Werkwoorden A2 (1)',w:[
  'agree|het eens zijn|I ~ with you.','allow|toestaan|My parents don\'t ~ phones at dinner.','arrange|regelen, afspreken|Let\'s ~ a meeting for Friday.','believe|geloven|I don\'t ~ you!',

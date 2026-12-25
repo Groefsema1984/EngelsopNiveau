@@ -27,6 +27,16 @@ De motor is dezelfde als die van Rekenen en Taal op Niveau; hier staat wat speci
   de -s bij he/she/it, en valse vrienden (*eventually*, *actually*, *sensible*). De foutantwoorden van de meerkeuzevragen zijn op die fouten
   gebouwd, zodat elke fout een herkenbare denkfout oplevert met gerichte uitleg (zie `src/misconcepties.js`).
 
+## Taal- en cultuurbewustzijn
+- Kerndoel basisschool 34A (talen vergelijken) en 34B (culturen verkennen): woorden die Nederlands én Engels zijn, één woord in vier
+  talen (Engels, Nederlands, Duits, Frans, Spaans), lijkende woorden, valse vrienden, Engels als wereldtaal en Brits tegenover Amerikaans
+  Engels. We vragen een kind nooit welke taal het thuis spreekt.
+- Onderbouw vo: Britse en Amerikaanse spelling, landen waar Engels een officiële taal is, Engels als *lingua franca* (34A: taalvariëteiten
+  en Engels als gemeenschappelijke taal), accenten (35A: klanken van Engelse taalvariëteiten onderscheiden; 36B: geen accent is "het goede")
+  en duidelijk communiceren met mensen met een andere moedertaal (36C).
+- Accenten echt horen gebeurt in de luistertoetsen: daar spreken Britse, Amerikaanse, Australische en Indiase stemmen. De leerdoelen over
+  accenten beschrijven de verschillen in tekst; de gewone voorleesstem is Brits-Engels.
+
 ## Spreken met de microfoon
 - Spreken wordt geoefend met **nazeggen** (uitspraak) en **reageren** in een situatie. De browser zet het gesproken antwoord om in tekst;
   de app vergelijkt die met de goede antwoorden (met ruimte voor kleine verschillen). De app slaat geen geluid op en stuurt het niet naar

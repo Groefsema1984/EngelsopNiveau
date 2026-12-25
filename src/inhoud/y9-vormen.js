@@ -73,7 +73,7 @@
 })();
 
 // ===== Ook goed bij zelf typen: Amerikaanse spelling en gangbare andere woorden (besluit 2-12-2026) =====
-// Brits Engels is de standaard, maar een Amerikaans woord of Amerikaanse spelling rekenen we niet fout.
+// Brits-Engels is de standaard, maar een Amerikaans woord of Amerikaanse spelling rekenen we niet fout.
 // Niet bij de spellingsdictees: daar oefen je juist de Britse spelling van het woord dat je hoort.
 (function(){
   const ANDERS={ propose:['suggest'], convince:['persuade'], maths:['math'], headteacher:['head teacher','headmaster','headmistress','head','principal'], sofa:['couch','settee'], bike:['bicycle'], football:['soccer'],

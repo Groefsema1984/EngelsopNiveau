@@ -44,7 +44,7 @@ LUISTERTOETSEN.concat(KIJKTOETSEN).forEach(t=>{
 });
 ok(!prob.length,`inhoud: ${LUISTERTOETSEN.length} luistertoetsen en ${KIJKTOETSEN.length} kijktoetsen (${KIJKTOETSEN.reduce((n,t)=>n+t.fragmenten.reduce((m,f)=>m+f.vragen.length,0),0)} vragen), ${LUISTERTOETSEN.reduce((n,t)=>n+t.fragmenten.length,0)} fragmenten, ${LUISTERTOETSEN.reduce((n,t)=>n+t.fragmenten.reduce((m,f)=>m+f.vragen.length,0),0)} vragen`+(prob.length?'\n   '+prob.join('\n   '):''));
 const accenten=new Set(LUISTERTOETSEN.flatMap(t=>t.fragmenten.flatMap(f=>Object.values(f.wie).map(s=>s.slice(0,2)))));
-ok(['gb','us','au','in'].every(a=>accenten.has(a)),'Brits, Amerikaans, Australisch en Indiaas Engels komen voor');
+ok(['gb','us','au','in'].every(a=>accenten.has(a)),'Brits-, Amerikaans-, Australisch- en Indiaas-Engels komen voor');
 // elke klas van de app heeft een passende toets
 const KLASSEN=['groep 3','groep 4','groep 5','groep 6','groep 7','groep 8'];
 [['vmbo-bb',4],['vmbo-kb',4],['mavo',4],['havo',5],['vwo',6]].forEach(([s,j])=>{ for(let i=1;i<=j;i++) KLASSEN.push(`klas ${i} ${s}`) });

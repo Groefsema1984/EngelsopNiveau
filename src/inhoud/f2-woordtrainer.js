@@ -2,7 +2,7 @@
 // De thema's in de leerdoelen (woordenEN) geven de basis. De woordtrainer voegt daar de woorden aan toe die je nodig hebt voor
 // A1 (eind basisschool) en A2 (Cambridge A2 Key, eind onderbouw): veel werkwoorden, bijvoeglijke naamwoorden, kleine woorden
 // (voorzetsels, bijwoorden, verbindingswoorden) en de onderwerpen van Cambridge A2 Key. Ongeveer 1.500 woorden tot en met A2.
-// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits Engels). niv = vanaf welk niveau het thema meedoet.
+// Regel: 'Engels woord|Nederlandse betekenis|voorbeeldzin met ~' (Brits-Engels). niv = vanaf welk niveau het thema meedoet.
 const WT_THEMAS = [
 // ---------- A1: groep 5 t/m 8 ----------
 {id:'ww1',niv:3,band:'A1',naam:'Werkwoorden 1',w:[

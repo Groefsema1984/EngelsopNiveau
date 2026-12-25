@@ -1,6 +1,6 @@
 # Kwaliteit van de inhoud
 
-Kwaliteit staat op één. Elke vraag, elk antwoord, elke uitleg en elke knop moet kloppen: inhoudelijk, didactisch en in correct Nederlands (bij Engels: correct Brits Engels). Dit document geldt voor elke Op Niveau-app, nu en in de toekomst. Een nieuwe app krijgt deze map en dit bestand vanaf de eerste versie.
+Kwaliteit staat op één. Elke vraag, elk antwoord, elke uitleg en elke knop moet kloppen: inhoudelijk, didactisch en in correct Nederlands (bij Engels: correct Brits-Engels). Dit document geldt voor elke Op Niveau-app, nu en in de toekomst. Een nieuwe app krijgt deze map en dit bestand vanaf de eerste versie.
 
 **Kwaliteitsstandaard Op Niveau (vastgesteld door Sander op 15-12-2026).** Alles wat nieuw wordt gemaakt, volgt de 12 normen en de werkwijze uit de standaard: [Kwaliteitsstandaard](https://claude.ai/artifact/VFbXAe7w18rXYb81kNCZzm). De werkversie voor makers staat in `/mnt/project-files/onderwijskwaliteit/KWALITEITSNORMEN-NIEUW.md` (gedeelde projectmap). Nieuw werk gaat pas live na een groene keuring door thread 16 Onderwijskwaliteit. Elke maandag om 05:05 meet de kwaliteitsmonitor alle vakken.
 
@@ -49,7 +49,7 @@ Gebruik in alle apps dezelfde termen als de gangbare schoolmethodes.
 - **Werkwoordspelling:** stam, stam + t, voltooid deelwoord, 't kofschip.
 - **Rekenen:** de termen van de referentieniveaus (1F, 1S, 2F, 3F), zoals breuk, kommagetal, procent, verhouding, schaal, omtrek, oppervlakte en inhoud.
 - **Verkeer:** de termen uit het RVV 1990 en het theorie-examen, zoals voorrang verlenen, bijzondere beweging en dode hoek.
-- **Engels:** Brits Engels (en-GB); Amerikaanse varianten rekenen we goed.
+- **Engels:** Brits-Engels (en-GB); Amerikaanse varianten rekenen we goed.
 
 Voeg een term aan deze lijst toe als je hem in een nieuwe app gaat gebruiken.
 

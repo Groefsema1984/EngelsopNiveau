@@ -2,7 +2,7 @@
 
 Eén adaptieve leerlijn Engels zonder klasgrenzen, van groep 3 tot het eindexamen vwo. Een losse app van **Op Niveau**, met dezelfde
 motor als Rekenen en Taal op Niveau (adaptief oefenen, foutenbank, herhaalplanning, instaptoets, niveautoets, docentenscherm, ouders,
-offline wachtrij, itemanalyse) en de huisstijl Op Niveau (`huisstijl/`, `data-vak="engels"`). Brits Engels (en-GB); Amerikaanse
+offline wachtrij, itemanalyse) en de huisstijl Op Niveau (`huisstijl/`, `data-vak="engels"`). Brits-Engels (en-GB); Amerikaanse
 spelling en woorden worden goed gerekend.
 
 Twaalf niveaus, vijf domeinen:

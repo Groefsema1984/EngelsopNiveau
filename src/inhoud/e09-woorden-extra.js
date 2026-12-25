@@ -1,6 +1,6 @@
 // ===== Extra woordenschat groep 5 t/m klas 2 (niveau 3-8), december 2026 =====
 // Zes extra thema's per twee niveaus, elk 12 woorden: zo groeit de woordenschat van niveau 3-8 van ruim 200 naar ruim 400 woorden.
-// Regel: 'Engels woord|betekenis|voorbeeldzin met ~|plaatje|synoniem|tegenstelling' (Brits Engels).
+// Regel: 'Engels woord|betekenis|voorbeeldzin met ~|plaatje|synoniem|tegenstelling' (Brits-Engels).
 
 // ---------- Niveau 3 (groep 5) ----------
 woordenEN(3,'maanden','De maanden van het jaar',[
