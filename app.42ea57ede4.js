@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9bd997fa76';
+const BOUW = '42ea57ede4';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11359,6 +11359,16 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     if(KOP.test(it.vraag)){
       const typen=it.vorm==='open';
       it.vraag=it.vraag.replace(KOP,(m,voor)=>voor+(typen?'Schrijf ':'Kies '));
+    } else if(it.vorm==='open'&&/^((?:<[^>]+>|\s)*)Kies (de|het|een) /.test(it.vraag)){
+      // keuring 16 (25-12): "Kies de beste vorm" boven een invulvak (G8.toekomst), ook als er een lijst "Kies uit" onder staat
+      it.vraag=it.vraag.replace(/^((?:<[^>]+>|\s)*)Kies (de|het|een) /,(m,voor,lw)=>voor+'Schrijf '+lw+' ');
+    } else if(it.vorm==='open'&&/Kies uit:/.test(it.vraag)&&/^((?:<[^>]+>|\s)*)Welk/.test(it.vraag)){
+      // "Welk woord past? ... Kies uit:" boven een invulvak: eerst zeggen dat je het woord typt (de lijst mag blijven)
+      it.vraag=it.vraag.replace(/^((?:<[^>]+>|\s)*)Welk/,(m,voor)=>voor+'Schrijf het goede woord. Welk');
+    } else if(it.vorm==='v3'&&/^((?:<[^>]+>|\s)*)Kies (de|het|een) /.test(it.vraag)){
+      // keuring 16 (25-12): bij drie antwoorden vergelijken schrijft het kind eerst zelf (G12.schrijven)
+      const bedenk=t=>String(t).replace(/^((?:<[^>]+>|\s)*)Kies (de|het|een) /,(m,voor,lw)=>voor+'Bedenk '+lw+' ');
+      it.vraag=bedenk(it.vraag); if(it.v3&&typeof it.v3.vraag==='string') it.v3.vraag=bedenk(it.v3.vraag);
     } else if(it.vorm==='mc'&&/^((?:<[^>]+>|\s)*)Schrijf /.test(it.vraag)&&/Welk antwoord is het best\?/.test(it.vraag)){
       it.vraag=it.vraag.replace(/^((?:<[^>]+>|\s)*)Schrijf /,(m,voor)=>voor+'De opdracht is: schrijf ').replace('Welk antwoord is het best?','Welk antwoord past het best bij die opdracht?');
     }
@@ -11367,6 +11377,8 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
   const _maakItemVorm=maakItem;
   maakItem=function(id,opt){ return pasOpdracht(_maakItemVorm(id,opt)) };
   globalThis.pasOpdrachtVorm=pasOpdracht;
+  // keuring 16 (25-12): het kopje bij tikvragen zei "woorden", ook als je zinnen aantikt (M1.groeten, M2.eten ...)
+  if(typeof TREDE_LABEL!=='undefined') TREDE_LABEL.tik='Tik de goede antwoorden aan';
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
