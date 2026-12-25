@@ -678,3 +678,11 @@ body.filmopen{overflow:hidden}
 .klopties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px;margin:18px auto}.klop{font-size:96px;line-height:1.1;padding:14px;border:3px solid var(--lijn,#ddd);border-radius:16px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center}
 .klop small{font-size:24px;margin-top:6px}.klop.goed{border-color:#1f7a55;background:#e7f6ee}.klop.fout{border-color:#b3261e;background:#fdecea}
 .ik-vuurtoren{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M12 12h8l2 16H10z%22 fill=%22%23fff%22 stroke=%22%23444%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M11.5 17h9l.6 5h-10.2z%22 fill=%22%23d9443a%22/%3E%3Crect x=%2211%22 y=%227%22 width=%2210%22 height=%225%22 fill=%22%23f4c430%22 stroke=%22%23444%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 7l6-4 6 4z%22 fill=%22%23d9443a%22 stroke=%22%23444%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M6 28h20%22 fill=%22none%22 stroke=%22%23444%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M4 8l5 1.5M28 8l-5 1.5%22 fill=%22none%22 stroke=%22%23f4c430%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+/* filmpje als beeld: één tik speelt af (25-12) */
+.filmbeeld{margin:10px 0 4px}
+.filmvideo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0f1c3f;display:block}
+.filmna{margin:10px 0 0}
+.filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.filmtegel{cursor:default}
+.filmtegel .filmvideo{border-radius:0}
+.filmtegel span{padding:8px 10px}
