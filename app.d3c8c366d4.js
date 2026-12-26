@@ -395,7 +395,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '0eb71cbf67';
+const BOUW = 'd3c8c366d4';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11208,7 +11208,8 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     if(ld.pool.filter(p=>kort(p.goed)).length<6) continue;   // te weinig korte antwoorden: blijft meerkeuze
     if(ld.niv<=4&&ld.pool.some(p=>{ const k=kort(p.goed); return k&&k.soort==='dag' })) continue; // groep 5-6: geen dagen spellen
     ld.antw=v=>{ const k=kort(v.goed); return k?k.a:kaal(v.goed) };
-    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook:[] };
+    // keuring 16 (25-12): bij een dag telt ook 'on Sunday', en de kale dag (het getoonde antwoord is 'zondag (Sunday)')
+    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook.concat(k.soort==='dag'?[k.a,'on '+DAG[k.a]]:[]):[] };
     ld.fouten=v=>v.fout.map(f=>{ const k=kort(f[0]); return k?[k.a,f[1]||'Luister nog een keer.',f[2]||'luisteren']:null }).filter(Boolean);
     OPEN13.add(ld.id);
   }
@@ -11233,6 +11234,8 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
       const k=kort(it.v&&it.v.goed);
       if(!k) return _maakItem13(id,Object.assign({},opt,{vorm:'mc'}));   // lang antwoord: meerkeuze met hetzelfde zaadje
       it.vraag+=k.soort==='getal'?'<br><i>Typ alleen het getal.</i>':'<br><i>Typ de dag, in het Nederlands of in het Engels.</i>';
+      // keuring 16 (25-12): Nederlands en Engels mogen allebei, dus het getoonde antwoord noemt ze ook allebei
+      if(k.soort==='dag') it.antw=k.a+' ('+DAG[k.a].charAt(0).toUpperCase()+DAG[k.a].slice(1)+')';
     }
     if(ZONDER.has(id)&&it.vorm==='mc'&&it.opties&&it.v&&it.v.q){
       const m=String(it.v.q.vraag).match(/\[\[(.+?)\]\]/);
