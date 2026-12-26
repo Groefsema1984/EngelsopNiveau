@@ -399,7 +399,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '2e648339e0';
+const BOUW = '4cb763f0fb';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11148,6 +11148,10 @@ PE({id:'L7.strategie',niv:7,dom:'L',sub:'hoofdzaak',naam:'Slim lezen: wat doe je
     it.vraag+=`<p class="zacht klein strategietip">💡 Tip: ${t}</p>`;
     return it };
 })();
+// Melding Sander 25-12: "Waarom is het slim om eerst de antwoordkeuzes te lezen?" stond in de instaptoets. Zo'n aanpakvraag
+// is Nederlands zonder Engels en meet dus geen Engels. De twee aanpakleerdoelen zijn daarom alleen om te oefenen (vlag oefen):
+// ze komen niet in de instaptoets, de niveautoets, de oefentoets of de meting, en ook niet als succesvraag na de noodrem.
+['K5.strategie','L7.strategie'].forEach(id=>{ if(typeof LD!=='undefined'&&LD[id]) LD[id].oefen=true });
 
 // ===== Ronde 12A (12-12-2026): kerndoelcode bij elk leerdoel =====
 // Bron: definitieve conceptkerndoelen moderne vreemde talen (SLO, november 2025), Engels. Status: concept, beoogd wettelijk
@@ -11207,7 +11211,8 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     if(ld.pool.filter(p=>kort(p.goed)).length<6) continue;   // te weinig korte antwoorden: blijft meerkeuze
     if(ld.niv<=4&&ld.pool.some(p=>{ const k=kort(p.goed); return k&&k.soort==='dag' })) continue; // groep 5-6: geen dagen spellen
     ld.antw=v=>{ const k=kort(v.goed); return k?k.a:kaal(v.goed) };
-    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook:[] };
+    // keuring 16 (25-12): bij een dag telt ook 'on Sunday', en de kale dag (het getoonde antwoord is 'zondag (Sunday)')
+    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook.concat(k.soort==='dag'?[k.a,'on '+DAG[k.a]]:[]):[] };
     ld.fouten=v=>v.fout.map(f=>{ const k=kort(f[0]); return k?[k.a,f[1]||'Luister nog een keer.',f[2]||'luisteren']:null }).filter(Boolean);
     OPEN13.add(ld.id);
   }
@@ -11232,6 +11237,8 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
       const k=kort(it.v&&it.v.goed);
       if(!k) return _maakItem13(id,Object.assign({},opt,{vorm:'mc'}));   // lang antwoord: meerkeuze met hetzelfde zaadje
       it.vraag+=k.soort==='getal'?'<br><i>Typ alleen het getal.</i>':'<br><i>Typ de dag, in het Nederlands of in het Engels.</i>';
+      // keuring 16 (25-12): Nederlands en Engels mogen allebei, dus het getoonde antwoord noemt ze ook allebei
+      if(k.soort==='dag') it.antw=k.a+' ('+DAG[k.a].charAt(0).toUpperCase()+DAG[k.a].slice(1)+')';
     }
     if(ZONDER.has(id)&&it.vorm==='mc'&&it.opties&&it.v&&it.v.q){
       const m=String(it.v.q.vraag).match(/\[\[(.+?)\]\]/);
@@ -11346,6 +11353,39 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
       const oefen=typeof Q!=='undefined'&&Q&&Q.it&&Q.it.v===v&&!(typeof SES!=='undefined'&&SES&&SES.soort&&SES.soort!=='oefen');
       return oefen?'Lees hierboven wat je hoorde. Zoek het stukje dat bij de vraag past: daar staat het antwoord.':u };
   }
+})();
+
+// ===== Opdracht past bij de vraagvorm (melding Sander 25-12) =====
+// "Kies of schrijf de goede vorm" stond boven een invulvak zonder keuzes. Nu krijgt het kind de opdracht die bij de vorm hoort:
+// "Schrijf ..." bij typen en "Kies ..." bij keuzes. En bij de schrijfopdrachten met keuzes (G10-G12.schrijven) staat duidelijk
+// dat het kind niet zelf schrijft, maar het beste antwoord kiest bij die opdracht.
+(function(){
+  const KOP=/^((?:<[^>]+>|\s)*)Kies of schrijf /;
+  function pasOpdracht(it){
+    if(!it||typeof it.vraag!=='string') return it;
+    if(KOP.test(it.vraag)){
+      const typen=it.vorm==='open';
+      it.vraag=it.vraag.replace(KOP,(m,voor)=>voor+(typen?'Schrijf ':'Kies '));
+    } else if(it.vorm==='open'&&/^((?:<[^>]+>|\s)*)Kies (de|het|een) /.test(it.vraag)){
+      // keuring 16 (25-12): "Kies de beste vorm" boven een invulvak (G8.toekomst), ook als er een lijst "Kies uit" onder staat
+      it.vraag=it.vraag.replace(/^((?:<[^>]+>|\s)*)Kies (de|het|een) /,(m,voor,lw)=>voor+'Schrijf '+lw+' ');
+    } else if(it.vorm==='open'&&/Kies uit:/.test(it.vraag)&&/^((?:<[^>]+>|\s)*)Welk/.test(it.vraag)){
+      // "Welk woord past? ... Kies uit:" boven een invulvak: eerst zeggen dat je het woord typt (de lijst mag blijven)
+      it.vraag=it.vraag.replace(/^((?:<[^>]+>|\s)*)Welk/,(m,voor)=>voor+'Schrijf het goede woord. Welk');
+    } else if(it.vorm==='v3'&&/^((?:<[^>]+>|\s)*)Kies (de|het|een) /.test(it.vraag)){
+      // keuring 16 (25-12): bij drie antwoorden vergelijken schrijft het kind eerst zelf (G12.schrijven)
+      const bedenk=t=>String(t).replace(/^((?:<[^>]+>|\s)*)Kies (de|het|een) /,(m,voor,lw)=>voor+'Bedenk '+lw+' ');
+      it.vraag=bedenk(it.vraag); if(it.v3&&typeof it.v3.vraag==='string') it.v3.vraag=bedenk(it.v3.vraag);
+    } else if(it.vorm==='mc'&&/^((?:<[^>]+>|\s)*)Schrijf /.test(it.vraag)&&/Welk antwoord is het best\?/.test(it.vraag)){
+      it.vraag=it.vraag.replace(/^((?:<[^>]+>|\s)*)Schrijf /,(m,voor)=>voor+'De opdracht is: schrijf ').replace('Welk antwoord is het best?','Welk antwoord past het best bij die opdracht?');
+    }
+    return it;
+  }
+  const _maakItemVorm=maakItem;
+  maakItem=function(id,opt){ return pasOpdracht(_maakItemVorm(id,opt)) };
+  globalThis.pasOpdrachtVorm=pasOpdracht;
+  // keuring 16 (25-12): het kopje bij tikvragen zei "woorden", ook als je zinnen aantikt (M1.groeten, M2.eten ...)
+  if(typeof TREDE_LABEL!=='undefined') TREDE_LABEL.tik='Tik de goede antwoorden aan';
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
