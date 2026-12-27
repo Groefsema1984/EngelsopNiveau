@@ -41,6 +41,7 @@ const MISCONCEPTIES = [
    tip:'Bespreek de drie antwoorden uit de app klassikaal: waarom is het beste antwoord het best? Laat leerlingen daarna zelf een eigen versie schrijven met dezelfde kijkwijzer.'},
 ];
 function misTag(fb,tag){
+  if(tag==='woordvorm') return 'Woordvorm (betekenis goed)';   // geen spelling: het woord klopt, de vorm niet
   if(tag){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
   const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return '';
   const m=MISCONCEPTIES.find(x=>x.re.test(t)); return m?m.naam:'Overige denkfout';
