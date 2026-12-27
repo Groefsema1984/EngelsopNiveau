@@ -84,8 +84,6 @@ jobs:
         run: node tools/dashboardtoetstest.js
       - name: Beslisschema in de motor
         run: node tools/schemavormtest.js
-      - name: Beslisschema in de motor
-        run: node tools/schemavormtest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
