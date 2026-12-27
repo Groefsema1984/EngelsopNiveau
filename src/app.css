@@ -700,3 +700,5 @@ body.filmopen{overflow:hidden}
 .wwstap .nr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--knop);color:#fff;font-size:14px;margin-right:6px}
 .wwstap .opties{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .wwfb{margin:8px 0 0}
+.tijdenkaart{max-width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto}
+.tijdenkaart li{margin-bottom:10px;line-height:1.4}
