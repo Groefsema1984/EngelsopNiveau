@@ -38,6 +38,15 @@ let fout = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if 
   ok(await p.locator('.wwfb:not([hidden])').count() === n, 'bij een foute stap staat er uitleg');
   ok(await p.locator('#wwslot').isVisible(), 'na alle stappen: zelf de vorm schrijven');
   const breed = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1); ok(breed, 'past op een telefoon (390 px)');
+  ok(await p.evaluate(() => [...document.querySelectorAll('.wwstap .sopt')].filter(x => x.style.display !== 'none' && !x.classList.contains('goed') && !x.classList.contains('fout')).length === 0), 'na een stap blijven alleen het goede en je eigen foute antwoord staan (kort op een telefoon)');
+  // keuring 16: het schema is een steunvraag en bouwt af
+  const af = await p.evaluate(() => { const id = Object.keys(LD).find(k => LD[k].schema && LD[k].antw); const tel = (o) => { let n = 0; for (let i = 1; i <= 60; i++) { try { if (maakItem(id, Object.assign({ trede: 3, seed: i * 7919 }, o)).vorm === 'schema') n++ } catch (e) {} } return n };
+    const nieuw = tel({ bron: 'oefen' }), onderhoud = tel({ bron: 'onderhoud' }); S.ld[id] = Object.assign({}, ldS(id), { b: 95 }); const beheerst = tel({ bron: 'oefen' });
+    return { nieuw, onderhoud, beheerst, vormen: vormen(LD[id]).filter(x => x === 'schema').length } });
+  ok(af.vormen === 1 && af.nieuw <= 25, `hooguit één op de vijf vormen is het schema (${af.nieuw}/60)`);
+  ok(af.onderhoud === 0 && af.beheerst === 0, `geen schema bij onderhoud (${af.onderhoud}) of als het leerdoel beheerst is (${af.beheerst})`);
+  const gw = await p.evaluate(() => { const id = Object.keys(LD).find(k => LD[k].schema && LD[k].antw); const oud = S.ld; const na = (vorm) => { S.ld = {}; verwerk({ ld: id, vorm, trede: 3, bron: 'oefen' }, { goed: true }); return ldS(id).b }; const r = { schema: na('schema'), open: na('open') }; S.ld = oud; return r });
+  ok(gw.schema < gw.open, `een goed schema telt minder dan een goede open vraag (${gw.schema} < ${gw.open})`);
   if (process.env.FOTO) await p.screenshot({ path: process.env.FOTO + '/schema-engels.png', fullPage: true });
   ok(e.length === 0, 'geen fouten in de pagina ' + e.join(' | ').slice(0, 200));
   await b.close(); if (srv) srv.kill(); console.log(fout ? fout + ' fout(en)' : 'Alles goed'); process.exit(fout ? 1 : 0);

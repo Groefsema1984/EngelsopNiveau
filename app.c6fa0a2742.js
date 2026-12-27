@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '2aa7f5d505';
+const BOUW = 'c6fa0a2742';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -882,7 +882,7 @@ function vormen(ld){
   if(ld.antw) v.push('open','open');
   if(ld.sab) v.push('sab'); if(ld.volg) v.push('volgorde'); if(ld.tik) v.push('tik','tik');
   if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
-  if(ld.schema&&ld.antw) v.push('schema','schema');
+  if(ld.schema&&ld.antw) v.push('schema');   // keuring 16: hooguit één op de vijf, en alleen zolang het leerdoel nog niet beheerst is (zie maakItem)
   let u=geenTypen(ld)?v.filter(x=>x!=='open'):v;
   // De Saboteur (foute zin zoeken en verbeteren) pas vanaf de brugklas en niet in de dyslexiemodus, als er een andere vorm is
   if((ld.niv<7||(typeof leesSteun==='function'&&leesSteun()))&&u.some(x=>x!=='sab')) u=u.filter(x=>x!=='sab');
@@ -943,7 +943,9 @@ function maakItem(ldId,opt={}){
     else if(trede<=2&&ld.stappen&&heeftInvulstap(ld,v)&&!blok('faded2')) vorm='faded2';
     else if(ld.schema&&ld.antw&&opt.bron==='nieuw'&&!blok('schema')) vorm='schema';   // nieuw leerdoel: eerst met het beslisschema
     else if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.opties&&!blok('mc')) vorm='mc';   // jonge leerlingen: eerst tikken, later typen
-    else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
+    else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs);
+      if(['onderhoud','herhaal'].includes(opt.bron)||(typeof S!=='undefined'&&S&&S.ld&&ldS(ldId).b>=DREMPEL)) vs=(f=>f.length?f:vs)(vs.filter(x=>x!=='schema'));   // het schema bouwt af: niet bij onderhoud of als het leerdoel beheerst is (keuring 16)
+      vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
   // het beslisschema hoort bij oefenen; in een toets of instaptoets wordt het een open vraag
@@ -1085,7 +1087,7 @@ function wisVolg(){ if(Q.klaar) return; Q.volg=[]; $$('.vstap').forEach(b=>b.dis
 // beslisschema: per stap één keer tikken. Fout? Dan zie je meteen wat goed is en ga je verder.
 function tikSchema(s,i){ if(Q.klaar) return; Q.sch=Q.sch||[]; if(Q.sch[s]!=null||Q.sch.length!==s) return; Q.sch[s]=i;
   const x=Q.it.schema[s], stap=$(`.wwstap[data-s="${s}"]`), o=x.opties[i];
-  stap.querySelectorAll('.sopt').forEach(b=>{ const k=+b.dataset.i; if(x.opties[k].goed) b.classList.add('goed'); else if(k===i) b.classList.add('fout'); b.disabled=true });
+  stap.querySelectorAll('.sopt').forEach(b=>{ const k=+b.dataset.i; if(x.opties[k].goed) b.classList.add('goed'); else if(k===i) b.classList.add('fout'); else b.style.display='none'; b.disabled=true });   // klaar: alleen het goede (en je eigen foute) antwoord blijft staan, zo blijft het schema kort op een telefoon (keuring 16)
   const fb=stap.querySelector('.wwfb'); if(!o.goed){ fb.innerHTML=`<b>Kijk goed:</b> ${o.fb||'het goede antwoord is groen.'}`; fb.hidden=false }
   const volgende=s+1<Q.it.schema.length?$(`.wwstap[data-s="${s+1}"]`):$('#wwslot'); if(volgende){ volgende.hidden=false; if(volgende.id==='wwslot'){ const a=$('#antw'); if(a) setTimeout(()=>a.focus(),50) } }
 }
@@ -1369,10 +1371,11 @@ function gegevenOpschonen(st) {
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
-  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen';
+  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen' && it.vorm!=='schema';   // het schema is een steunvraag (keuring 16)
   // 1. beheersing
   let w;
   if(it.bron==='spiegel') w=res.goed?GEWICHT.spg:GEWICHT.spf;
+  else if(it.vorm==='schema') w=res.goed?GEWICHT.t2g:GEWICHT.t2f;   // het schema is een steunvraag: weegt als trede 2, niet als zelfstandige open vraag (keuring 16)
   else if(it.trede===1) w=res.goed?GEWICHT.t1g:GEWICHT.t1f;
   else if(it.trede===2) w=res.goed?GEWICHT.t2g:GEWICHT.t2f;
   else if(res.metHint) w=res.goed?GEWICHT.hint:GEWICHT.t3gf;
