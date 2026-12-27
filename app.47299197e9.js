@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b899cbb64c';
+const BOUW = '47299197e9';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -12189,9 +12189,9 @@ home(){
       ${st==='check'?`<span class="status check">${klaarTekst(n)}</span>`:st==='herkansing'?'<span class="status herk">Terug naar oefenen</span>':''}</div></div>
       <div class="dkvoet"><button class="knop klein" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="go('domein',{dom:'${d.id}'})">Bekijk je voortgang</button><button class="knop zacht klein" onclick="startOefen({modus:'domein',dom:'${d.id}'})">Oefen</button></div></div>` };
   const toets = S.diplomas[n] ? `<p>Je hebt de niveautoets van Niveau ${n} gehaald. 🎓</p>` :
-    (klaarVoorToets(n)&&toetsOpSlot()) ? `<p>Alle onderdelen staan op 80% of hoger. Je juf of meester zet de toets open.</p>` :
+    (klaarVoorToets(n)&&toetsOpSlot()) ? `<p>Alle onderdelen staan op 80% of hoger.</p>` :
     toetsOpen(n) ? `<p>Alle onderdelen staan op 80% of hoger. Je mag de niveautoets van Niveau ${n} maken.</p><button class="knop vol" onclick="go('toetsIntro',{niv:${n}})">Start de niveautoets</button>` :
-    `<p class="zacht klein">De niveautoets van Niveau ${n} gaat open als alle onderdelen op 80% staan.</p>${domsVan(n).map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
+    `<p class="zacht klein">De niveautoets van Niveau ${n} gaat open als alle onderdelen op 80% staan.${toetsOpSlot()?' Daarna zet je juf of meester hem open.':''}</p>${domsVan(n).map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
   return `<section class="foto niveaukop" style="${foto('start',1800)}"><div class="in">
      <div><span class="eyebrow">Niveau ${n} · ${esc(N.ref)}</span><h1>Hallo ${esc(S.naam.trim().split(/\s+/)[0])}!</h1><p><b class="niveautitel">${esc(N.titel)}</b><br>${esc(N.sub)}</p>
      <div class="ladder">${NIVEAUS.map(x=>`<span class="${x.n<n||S.diplomas[x.n]?'af':x.n===n?'nu':''}" title="Niveau ${x.n}">${S.diplomas[x.n]?'✓':x.n}</span>`).join('')}</div></div>
@@ -13171,7 +13171,7 @@ const klaarVoorToets = (n=S.niv) => !!n && toetsDomeinen(n).every(d=>domB(n,d.id
 const nogOnderdelen = (n=S.niv) => toetsDomeinen(n).filter(d=>domB(n,d.id)<DREMPEL).length;
 // keuring 16: zet de leerkracht de toets op slot, dan zegt het dashboard dat ook (zoals toetsOpen)
 const toetsOpSlot = () => !!(S.klasinst&&S.klasinst.toetsVrij===false);
-const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(!k&&toetsOpSlot()) return 'Klaar. Je juf of meester zet de toets open.'; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
+const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(toetsOpSlot()) return !k?'Klaar. Je juf of meester zet de toets open.':`Klaar. Nog ${k===1?'1 onderdeel':k+' onderdelen'}, dan zet je juf of meester de toets open.`; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
 // Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
 function groeiWeek(){
   const w=weekId(), p=opWeg();
