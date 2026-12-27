@@ -46,6 +46,8 @@ let fout = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if 
   ok(af.vormen === 1 && af.nieuw <= 25, `hooguit één op de vijf vormen is het schema (${af.nieuw}/60)`);
   ok(af.onderhoud === 0 && af.beheerst === 0, `geen schema bij onderhoud (${af.onderhoud}) of als het leerdoel beheerst is (${af.beheerst})`);
   const gw = await p.evaluate(() => { const id = Object.keys(LD).find(k => LD[k].schema && LD[k].antw); const oud = S.ld; const na = (vorm) => { S.ld = {}; verwerk({ ld: id, vorm, trede: 3, bron: 'oefen' }, { goed: true }); return ldS(id).b }; const r = { schema: na('schema'), open: na('open') }; S.ld = oud; return r });
+  const tr = await p.evaluate(() => { const id = Object.keys(LD).find(k => LD[k].schema && LD[k].antw); const oud = S.ld; S.ld = {}; const x0 = ldS(id).tr; verwerk({ ld: id, vorm: 'schema', trede: 3, bron: 'oefen' }, { goed: true, zeker: true }); const r = { x0, tr: ldS(id).tr, p3: ldS(id).p3 || 0 }; S.ld = oud; return r });
+  ok(tr.x0 !== 0 || (tr.tr <= 2 && tr.p3 === 0), `een nieuw leerdoel gaat na één goede schemavraag niet naar trede 3 en telt niet mee voor de leerkracht (trede ${tr.tr}, p3 ${tr.p3})`);
   ok(gw.schema < gw.open, `een goed schema telt minder dan een goede open vraag (${gw.schema} < ${gw.open})`);
   if (process.env.FOTO) await p.screenshot({ path: process.env.FOTO + '/schema-engels.png', fullPage: true });
   ok(e.length === 0, 'geen fouten in de pagina ' + e.join(' | ').slice(0, 200));
