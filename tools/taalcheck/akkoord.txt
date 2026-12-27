@@ -390,6 +390,7 @@ NL_MULTITOKEN_SPELLING_TWO | where I | Tweede voorwaardelijke zin: If + past sim
 NL_SIMPLE_REPLACE_ALL_IN | All in | Een korte opiniërende tekst: noem je standpunt (I believe…, In my opinion…), geef minstens twee argumenten met signaalwoorden (firstly, moreover, for example), 
 NL_SIMPLE_REPLACE_ALL_OVER | all over | De lijdende vorm gebruik je als het belangrijker is wat er gebeurt dan wie het doet: be + voltooid deelwoord. English is spoken all over the world. The bridge w
 NL_SIMPLE_REPLACE_ALL_OVER | all over | • all over
+NL_SIMPLE_REPLACE_ARTIFICIAL_INTELLIGENCE | artificial intelligence | De opdracht is: schrijf een openingszin voor een essay over: Should artificial intelligence be used to mark school exams? Welk antwoord past het best bij die op
 NL_SIMPLE_REPLACE_ARTIFICIAL_INTELLIGENCE | artificial intelligence | Schrijf een openingszin voor een essay over: Should artificial intelligence be used to mark school exams? Welk antwoord is het best?
 NL_SIMPLE_REPLACE_BACK_UP | back up | back up past hier niet. Het goede woord betekent: teweegbrengen.
 NL_SIMPLE_REPLACE_BACK_UP | back up | fall through betekent: niet doorgaan, mislukken. back up past daar niet bij.
