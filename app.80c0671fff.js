@@ -33,7 +33,7 @@ let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(locati
       if (q.get('slimverder') === '1' && o && o.d === vandaag && o.deel === deel) { sessionStorage.setItem('opn-slim-tot', String(Date.now() + (o.rest >= 15 ? Math.min(600, o.rest) * 1000 : 0)));
         if (o.rest < 15) sessionStorage.removeItem('opn-slim-start'); }   /* niets meer over: meteen de klaar-knop, geen nieuwe ronde (SR2b) */   /* minder dan 15 s over telt als klaar (SR2) */
       else localStorage.removeItem('opn-slimrest-vak'); }
-    /* Slimme Start van één vak (15 min): app dicht of tabblad weg? Dan verder met de rest, op weg naar de ster (Sander 27-12).
+    /* Slimme Start van één vak (15 min): app dicht of tabblad weg? Dan verder met de rest, op weg naar de ster (27-12).
        Gestopt via Stoppen of het menu: dan geeft het startscherm de rest mee als ?slims=. */
     if (!s && !deel) { const d = new Date(), vandaag = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
       const o = JSON.parse(localStorage.getItem('opn-slimrest-vak') || 'null');
@@ -60,7 +60,7 @@ const opnSlimTot = () => { try {
 // 'nog 5 minuten', 'nog 1 minuut', onder een minuut 'nog even' (keuring 16 T1: 'min' kent groep 3 niet, en in Rekenen is het het minteken)
 const opnMinuten = tot => { const ms = tot - Date.now(), r = Math.ceil(ms / 60000); return ms < 60000 ? 'even' : r === 1 ? '1 minuut' : r + ' minuten'; };
 function opnSlimBewaar() { try {
-  const tot = +sessionStorage.getItem('opn-slim-tot') || 0, deel = opnSlimDeel() || (tot ? 'vak' : ''); if (!deel) return;   /* 'vak' = Slimme Start van één vak (Sander 27-12) */
+  const tot = +sessionStorage.getItem('opn-slim-tot') || 0, deel = opnSlimDeel() || (tot ? 'vak' : ''); if (!deel) return;   /* 'vak' = Slimme Start van één vak (27-12) */
   const d = new Date(), rest = Math.round((tot - Date.now()) / 1000);
   if (tot) localStorage.setItem('opn-slimrest-vak', JSON.stringify({ d: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), deel, rest: rest >= 15 ? rest : 0 }));   /* 0 = klaar (SR2) */
   else localStorage.removeItem('opn-slimrest-vak'); } catch (e) { } }
@@ -264,7 +264,7 @@ function opnSlimNaRonde(el, vorig) {
       const herh = vorig && vorig.ctx && (vorig.ctx.modus === 'herhaal' || vorig.ctx.modus === 'fouten');
       const nog = 'Nog ' + opnMinuten(tot);   /* minuten voluit, onder een minuut 'Nog even' (keuring 16 SB2b, T1, T3) */
       p.textContent = herh ? 'Goed herhaald! Nu krijg je nieuwe vragen. ' + nog + '.' : 'Goed bezig! ' + nog + ' oefenen.';
-      /* Slimme Start van één vak: de knop noemt de minuten tot de ster (Sander 27-12) */
+      /* Slimme Start van één vak: de knop noemt de minuten tot de ster (27-12) */
       if (!deel) { p.textContent = herh ? 'Goed herhaald! Nu krijg je nieuwe vragen.' : 'Goed bezig!'; b.textContent = 'Speel nog ' + opnMinuten(tot) + ' voor een ster →'; }
       else b.textContent = 'Verder oefenen →';
       b.onclick = () => { if (Date.now() >= opnSlimTot()) { knop.remove(); opnSlimNaRonde(el, vorig); return; }   /* tijd intussen om: geen nieuwe ronde meer */
@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b5309b88d7';
+const BOUW = '80c0671fff';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -905,7 +905,7 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
    Zonder [ ] blijft alleen de lijst gelden: de plek van de fout raden is niet betrouwbaar genoeg (keuring 16, 25-12). */
 // Eigen vraag (bijv. Geschiedenis: "Bij welk tijdvak hoort die zin wel?"): geen verbetering van de zin zelf. Burgerschap vraagt
 // "Hoe moet het wel?": dat is wel een verbetering (keuring 16 B1, 27-12).
-const sabEigen = sb => !!(sb&&sb.vraag&&!/^hoe moet het wel\b/i.test(String(sb.vraag).trim()));
+const sabEigen = sb => !!(sb&&sb.vraag&&!/^hoe moet\b[^?]*\bwel\?/i.test(String(sb.vraag).trim()));   // ook 'Hoe moet "snuffeld" wel?' (Taal, Engels)
 function sabMetStuk(sb){
   if(!sb||typeof sb.fw!=='string') return sb;
   /* [stuk]{alt1/alt2}: alleen die antwoorden passen op de plek van het stuk (keuring 16 batch J). Zonder {…} past
@@ -12250,7 +12250,7 @@ function indienenRest(it,res){
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
   // oefenen: verwerken + feedback
   onthoudBegin(it); verwerk(it,res);
-  // hersteld-balkje (Sander 27-12): onthoud waar een fout in het balkje staat; een goede spiegelvraag maakt dat streepje 'hersteld'.
+  // hersteld-balkje (27-12): onthoud waar een fout in het balkje staat; een goede spiegelvraag maakt dat streepje 'hersteld'.
   // De eerste poging blijft tellen (SES.res, uitslag, leereffect); alleen de kleur van het streepje verandert.
   if(it.bron!=='spiegel'){ if(!it.tussen){ SES.res.push(res.goed); if(!res.goed) (SES.foutI=SES.foutI||{})[it.key]=SES.res.length-1 } SES.recent.push(it.ld) }
   else if(res.goed&&SES.foutI&&Q.vorigeFout!=null&&SES.foutI[Q.vorigeFout]!=null) (SES.herst=SES.herst||[]).push(SES.foutI[Q.vorigeFout]);
@@ -12288,7 +12288,7 @@ function toonFeedback(it,res){
     fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${Q.spelHint?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
-    const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
+    const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>${LD[it.ld].foutZoek?'Dit klopt niet: ':'Het goede antwoord is '}<b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?'':'.'}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
@@ -12386,10 +12386,11 @@ function sabKiesDrie(it,res){
   Q.sabKeuze=true; const sb=it.sab, kaal=t=>zonderHtml(String(t||'')).trim(), juist=kaal(sb.juist), fout=kaal(sb.stuk?sb.stuk.fout:sb.fw);
   /* keuring 16 K1 (27-12): een derde keuze ook uit andere leerdoelen met een verbetervraag, eerst uit hetzelfde onderwerp.
      Verschillen het goede en het foute antwoord alleen in hoofdletters (saturday/Saturday), dan hoofdlettergevoelig vergelijken. */
-  const sleutel=normTekst(juist,{})===normTekst(fout,{})?(x=>String(x).trim()):(x=>normTekst(x,{})), kan=j=>j&&j.split(' ').length<=6&&sleutel(j)!==sleutel(juist)&&sleutel(j)!==sleutel(fout)&&normTekst(j,{})!==normTekst(juist,{});
-  let ander=''; const romp=String(it.ld).replace(/[.\-_]?[^.\-_]*$/,''), lds=[it.ld].concat(Object.keys(LD).filter(k=>k!==it.ld&&LD[k].sab).sort((a,b)=>b.startsWith(romp)-a.startsWith(romp)));
-  for(const ld of lds.slice(0,25)){ for(let n=1;n<(ld===it.ld?12:3)&&!ander;n++){ try{ const x=maakItem(ld,{vorm:'sab',trede:3,seed:it.seed+n*7919}); const j=x.sab&&kaal(x.sab.juist); if(kan(j)) ander=j }catch(e){} } if(ander) break }
-  const opties=it.r.shuffle([juist,fout,ander].filter((x,i,l)=>x&&l.findIndex(y=>sleutel(y)===sleutel(x))===i));
+  const sleutel=normTekst(juist,{})===normTekst(fout,{})?(x=>String(x).trim()):(x=>normTekst(x,{})), alts=new Set((sb.alt||[]).map(x=>normTekst(kaal(x),{}))), eigen=sabEigen(sb), kan=j=>j&&j.split(' ').length<=6&&sleutel(j)!==sleutel(juist)&&sleutel(j)!==sleutel(fout)&&normTekst(j,{})!==normTekst(juist,{})&&!alts.has(normTekst(j,{}));
+  // bij een eigen vraag (bijv. tijdvak) is de foute zin zelf geen keuze: dan twee andere antwoorden (keuring 16 r2, Gesch K1)
+  const andere=[]; let ander=''; const romp=String(it.ld).replace(/[.\-_]?[^.\-_]*$/,''), lds=[it.ld].concat(Object.keys(LD).filter(k=>k!==it.ld&&LD[k].sab).sort((a,b)=>b.startsWith(romp)-a.startsWith(romp)));
+  for(const ld of lds.slice(0,25)){ for(let n=1;n<(ld===it.ld?12:3)&&!ander;n++){ try{ const x=maakItem(ld,{vorm:'sab',trede:3,seed:it.seed+n*7919}); const j=x.sab&&kaal(x.sab.juist); if(kan(j)&&!andere.some(y=>sleutel(y)===sleutel(j))){ andere.push(j); if(andere.length>=(eigen?2:1)) ander=j } }catch(e){} } if(ander) break }
+  const opties=it.r.shuffle((eigen?[juist].concat(andere):[juist,fout,andere[0]]).filter((x,i,l)=>x&&l.findIndex(y=>sleutel(y)===sleutel(x))===i));
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
   $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Kies ${sabEigen(sb)?'het goede antwoord':'de goede verbetering'} voor zin ${sb.fout+1}:</b><div class="sabkies">${opties.map((o,i)=>`<button type="button" class="optie" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
   $('#qknoppen').innerHTML='';
