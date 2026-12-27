@@ -13,8 +13,8 @@ ctx.globalThis=ctx; ctx.DUMP=process.argv.includes('--dump'); vm.createContext(c
 try{ vm.runInContext(fs.readFileSync(pad+'/'+app,'utf8'),ctx) }catch(e){}
 const r=vm.runInContext(`(function(){
   const k=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\\s+/g,' ').trim();
-  const {ontleed,maakEd,maakS,maakIng,IRR}=SCHEMA_EN;
-  const VERWACHT=['G5.simple','G5.ontkennen','G5.continuous','G6.past','G7.simplecont','G8.pastcont','G9.perfect'];
+  const {ontleed,maakEd,maakS,maakIng,IRR,basisVan}=SCHEMA_EN;
+  const VERWACHT=['G5.simple','G5.ontkennen','G5.continuous','G6.past','G7.simplecont','G8.pastcont','G9.perfect','G7.goingto','G8.toekomst','G9.perfectpast'];
   const fout=[], uit=[]; let n=0;
   VERWACHT.forEach(id=>{ if(!LD[id]||!LD[id].schema) fout.push(id+': geen schema') });
   for(const ld of LDS.filter(l=>l.schema)){
@@ -46,6 +46,11 @@ const r=vm.runInContext(`(function(){
       else if(ld.id==='G8.pastcont') bouw=/past continuous/.test(goedTekst[0].toLowerCase())?(o.ww?persoonWoord+' '+maakIng(o.ww):persoonWoord):(irr||maakEd(o.ww));
       else if(ld.id==='G9.perfect'){ const deel=irr||(o.ww?maakEd(o.ww):''); const h=persoonWoord?(o.bijwoord==='not'?persoonWoord+"n't":persoonWoord):'';
         bouw=[h,o.bijwoord&&o.bijwoord!=='not'&&h?o.bijwoord:'',deel].filter(Boolean).join(' ') }
+      else if(ld.id==='G7.goingto') bouw=/^(am|is|are)$/.test(g)?persoonWoord:persoonWoord+' going to';
+      else if(ld.id==='G8.toekomst') bouw=/going to$/.test(goedTekst[0].toLowerCase())?persoonWoord+' going to':((goedTekst[1]||'').match(/: ('ll|will|won't)$/i)||[])[1];
+      else if(ld.id==='G9.perfectpast'){ const vw=(goedTekst[0].match(/: (for|since|ago)$/i)||[])[1];
+        if(vw) bouw=vw; else if(/^present perfect/.test(goedTekst[0].toLowerCase())){ const d=g.split(' ')[1]; bouw=persoonWoord+(d?' '+(irr||maakEd(basisVan(d))):'') }
+        else if(/^did \+/.test((goedTekst[1]||'').toLowerCase())) bouw='did'; else bouw=irr||maakEd(basisVan(g)) }
       if(bouw.toLowerCase()!==g) fout.push(naam+': goede route geeft "'+bouw+'", antwoord is "'+g+'"');
     } }
   return {n,fout,uit};

@@ -161,5 +161,64 @@
       st.push({vraag:'Hoe maak je het ontkennend?',vast:true,opties:[[`${h}n't + voltooid deelwoord: ${h}n't ${deel}`,true],[`didn't + werkwoord: didn't ${o.ww}`,false,'Dit is present perfect: je ontkent met haven\'t of hasn\'t.']].map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])}) }
     return st });
 
-  globalThis.SCHEMA_EN={ontleed,maakEd,maakS,maakIng,IRR};
+  // ---------- G7.goingto: am / is / are + going to (keuring 16, 27-12) ----------
+  const goingStap=()=>({vraag:'Uit welke delen bestaat de toekomst met going to?',vast:true,opties:[
+    ['am, is of are + going to + werkwoord',true],
+    ['going to + werkwoord, zonder am, is of are',false,'Je mist am, is of are: I am going to, she is going to.'],
+    ['am, is of are + going + werkwoord, zonder to',false,'Je mist to: going to.']]});
+  const beVan=g=>{ const b=g.split(' ')[0].toLowerCase(); return b==='am'?'ik':b==='is'?'hij':'mv' };
+  zet('G7.goingto',v=>{ const o=ontleed(v), g=kaal(v.goed);
+    if(/^(am|is|are)$/i.test(g)) return [{vraag:'Het is een vraag met going to. Wat komt er vooraan?',vast:true,opties:[
+        ['am, is of are, vóór het onderwerp',true],['do of does',false,'Bij going to maak je de vraag met am, is of are: Are you going to…?']]},
+      wieStap(o.ond,beVan(g),wieBe)];
+    return [goingStap(),wieStap(o.ond,beVan(g),wieBe)] });
+
+  // ---------- G8.toekomst: will of going to? ----------
+  zet('G8.toekomst',v=>{ const o=ontleed(v), g=kaal(v.goed), going=/going to/i.test(g);
+    const na=((o.zin.split('___')[1]||'').trim().split(/\s+/)[0]||'').replace(/[.,!?]/g,'');
+    const st=[{vraag:'Waarom praat je hier over de toekomst?',vast:true,opties:[
+      ['Een plan dat al vaststond, of iets wat je al ziet aankomen: going to',going,'Het is een besluit op het moment zelf, een belofte, een aanbod of een voorspelling met I think: will.'],
+      ['Een besluit op het moment zelf, een belofte, een aanbod of een voorspelling met I think: will',!going,'Het plan stond al vast, of je ziet het al aankomen: going to.']]}];
+    if(going){ st.push(wieStap(o.ond,beVan(g),wieBe)); return st }
+    const vorm=/won't/i.test(g)?'w':/^'ll$/.test(g)?'k':'v';
+    st.push({vraag:'Hoe schrijf je will hier?',vast:true,opties:[
+      ["Kort, na I of we: 'll",vorm==='k',vorm==='w'?"Het is ontkennend: won't.":"Na een zelfstandig naamwoord, zoals Spain, schrijf je will voluit."],
+      ['Voluit: will',vorm==='v',"Het is ontkennend: won't."],
+      ["Ontkennend (will not): won't",vorm==='w','De zin is niet ontkennend.']].filter(x=>!(vorm==='k'&&/^Voluit/.test(x[0]))).map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])});
+    if(na) st.push({vraag:`Wat komt er na will?`,vast:true,opties:[[`Het hele werkwoord, zonder to: ${en('will '+na)}`,true],[`to + werkwoord: ${en('will to '+na)}`,false,'Na will komt geen to.']]});
+    return st });
+
+  // I'll = I will, won't = will not: bij typen allebei goed
+  if(LD['G8.toekomst']){ const ld=LD['G8.toekomst'], oud=ld.alt;
+    ld.alt=v=>{ const r=(oud?oud(v):[])||[], g=kaal(v.goed); if(g==="'ll") r.push('will'); if(/^won't$/i.test(g)) r.push('will not'); return r } }
+
+  // keuring 16 27-12: "had been cooking" (past perfect continuous) is in G8.pastcont ook goed Engels
+  if(LD['G8.pastcont']){ const ld=LD['G8.pastcont'], oud=ld.alt;
+    ld.alt=v=>{ const r=(oud?oud(v):[])||[], m=kaal(v.goed).match(/^(was|were) (\w+ing)$/i); if(m) r.push('had been '+m[2]); return r } }
+
+  // ---------- G9.perfectpast: present perfect of past simple? for, since, ago ----------
+  const basisVan=g=>{ g=g.toLowerCase(); for(const w in IRR){ if(IRR[w][0]===g||IRR[w][1]===g) return w }
+    return [g.replace(/ied$/,'y'),g.replace(/ed$/,''),g.replace(/d$/,''),g.replace(/(.)\1ed$/,'$1')].find(b=>b!==g&&(maakEd(b)===g))||'' };
+  zet('G9.perfectpast',v=>{ const o=ontleed(v), g=kaal(v.goed), gl=g.toLowerCase();
+    if(/^(for|since|ago)$/.test(gl)){ const na=((o.zin.split('___')[1]||'').trim().replace(/[.!?]+$/,''));
+      return [{vraag:na?`Wat zegt ${en(na)}?`:'Hoeveel tijd geleden?',vast:true,opties:[
+          ['Een periode, hoe lang het duurt: for',gl==='for',gl==='since'?'Het is een beginpunt, vanaf wanneer: since.':'Het gaat om hoe lang geleden: ago.'],
+          ['Een beginpunt, vanaf wanneer: since',gl==='since',gl==='for'?'Het is een periode, hoe lang: for.':'Het gaat om hoe lang geleden: ago.'],
+          ['Hoe lang geleden het gebeurde: ago',gl==='ago',gl==='for'?'Het is een periode, hoe lang: for.':'Het is een beginpunt, vanaf wanneer: since.']].map(x=>[x[0].replace(/: (\w+)$/,(m,w)=>': '+en(w)),x[1],x[2]])},
+        {vraag:`Bij welke tijd hoort ${en(gl)}?`,vast:true,opties:[
+          ['Present perfect: het begon toen en duurt nog',gl!=='ago','Ago gaat over een afgelopen moment: past simple.'],
+          ['Past simple: een afgelopen moment',gl==='ago','For en since gaan over iets wat nog duurt: present perfect.']]}] }
+    const pp=/^(have|has)\b/.test(gl), sig=/^when\b/i.test(o.zin)?{w:'When'}:signaal(o.zin,['vroeger','perfect']);
+    const zonder=/shakespeare/i.test(o.zin)?'Shakespeare leeft niet meer, dus die periode is voorbij.':pp?'het gaat om een ervaring of iets wat nu nog belangrijk is, zonder tijdstip.':'de periode is voorbij.';
+    const st=[{vraag:sig?`Welke tijd is het? Kijk naar het signaalwoord: ${en(sig.w)}.`:`Welke tijd is het? Er staat geen signaalwoord: ${zonder}`,vast:true,opties:[
+      ['Past simple: een afgelopen tijdstip, of de periode is voorbij',!pp,'Er staat geen afgelopen tijdstip. Het gaat om tot nu toe of om een ervaring: present perfect.'],
+      ['Present perfect: tot nu toe, een ervaring, of nu nog belangrijk',pp,sig&&sig.w==='When'?'Met when vraag je naar een tijdstip: past simple.':'Er staat een afgelopen tijdstip, of de periode is voorbij: past simple.']]}];
+    if(pp){ const w=gl.split(' '); st.push(wieStap(o.ond,w[0]==='has'?'hij':'mv',wieHave));
+      if(w[1]){ const b=basisVan(w[1]); if(b){ const reg=!IRR[b]; st.push(regStap(b,reg)); st.push(reg?Object.assign(edSpelling(b),{vraag:`Hoe schrijf je het voltooid deelwoord van ${en(b)}? Het is een regelmatig werkwoord.`}):irrStap(b,1,w[1])) } }
+      return st }
+    if(gl==='did'){ st.push({vraag:'Hoe maak je een vraag in de past simple?',vast:true,opties:[['did + het hele werkwoord',true],['have + voltooid deelwoord',false,'Dat is de present perfect. Bij een tijdstip vraag je met did.']]}); return st }
+    const b=basisVan(gl); if(b){ const reg=!IRR[b]; st.push(regStap(b,reg),reg?edSpelling(b):irrStap(b,0,g)) }
+    return st });
+
+  globalThis.SCHEMA_EN={ontleed,maakEd,maakS,maakIng,IRR,basisVan};
 })();
