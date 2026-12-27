@@ -126,7 +126,7 @@ SCHERMEN.films=function(){
     return f?h.replace('</div><p class="eyebrow">Nu jij!</p>',f+'</div><p class="eyebrow">Nu jij!</p>'):h };
   const _home=SCHERMEN.home;
   SCHERMEN.home=function(...a){ const h=_home.apply(this,a); const k=`<div id="filmKaart">${filmKaartHtml()}</div>`;
-    const plek=h.indexOf('<div class="kaart"><h3 class="kaartkop">Jouw niveautoets');
+    const plek=h.indexOf('<div class="kaart"><h3 class="kaartkop">Foutenbank');
     return plek>0?h.slice(0,plek)+k+h.slice(plek):h };
   const _quiz=quizHtml;
   quizHtml=function(...a){ const h=_quiz.apply(this,a);
