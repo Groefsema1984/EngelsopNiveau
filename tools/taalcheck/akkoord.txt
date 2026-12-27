@@ -288,6 +288,8 @@ MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. 
 MORFOLOGIK_RULE_NL_NL | downcycling | Alinea 4 noemt een probleem: downcycling.
 MORFOLOGIK_RULE_NL_NL | downcycling | Waarom gebruiken sommige experts het woord downcycling? 💡 Tip: Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Twaalf niveaus, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo (ERK pre-A1 tot C1). In groep 3 en 4 luistert en spreekt uw kind alleen. In gro
+MORFOLOGIK_RULE_NL_NL | eated | In deze zin klopt eated niet.
+MORFOLOGIK_RULE_NL_NL | eated | Wat moet er staan in plaats van eated?
 MORFOLOGIK_RULE_NL_NL | examentaal | Sterk: je kent de examentaal.
 MORFOLOGIK_RULE_NL_NL | flaver | flaver bestaat niet. Amerikanen laten alleen de u weg: flavor.
 MORFOLOGIK_RULE_NL_NL | flavoor | flavoor bestaat niet. Amerikanen laten de u weg: flavor.
@@ -366,6 +368,8 @@ MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voor
 MORFOLOGIK_RULE_NL_NL | vijfminutenregel | Wat is het idee achter de vijfminutenregel?
 MORFOLOGIK_RULE_NL_NL | vmbo-kb | Voor vmbo-bb en vmbo-kb
 MORFOLOGIK_RULE_NL_NL | voluntourism | Wat bedoelen critici met voluntourism (alinea 2)?
+MORFOLOGIK_RULE_NL_NL | washs | Je koos washs. Dat past hier niet.
+MORFOLOGIK_RULE_NL_NL | watchs | Je koos watchs. Dat past hier niet.
 MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Doe de woordenschatmeter (± 5 minuten)
 MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Gemeten met de woordenschatmeter, plus de woorden die je daarna in de trainer leerde.
 MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Gemeten met de woordenschatmeter. De woorden uit de trainer tellen ook mee.
@@ -382,6 +386,7 @@ NL_MULTITOKEN_SPELLING_TWO | any more | not on Monday any more: daar was de trai
 NL_MULTITOKEN_SPELLING_TWO | any more | not on Tuesday any more: daar was de training eerst.
 NL_MULTITOKEN_SPELLING_TWO | but not | Some homework is useful, but not too much.
 NL_MULTITOKEN_SPELLING_TWO | call off | call off past hier niet. Het goede woord betekent: uitvoeren.
+NL_MULTITOKEN_SPELLING_TWO | did went | Je koos did went. Dat past hier niet.
 NL_MULTITOKEN_SPELLING_TWO | go ahead | Het programma gaat wel door: will still go ahead!
 NL_MULTITOKEN_SPELLING_TWO | little energy | De tekst zegt niet dat koala's lui zijn. Er staat: That is because their food gives them very little energy.
 NL_MULTITOKEN_SPELLING_TWO | new school | Je Engelse vriendin Amy schreef: What is your new school like? Do you like your teachers? Je antwoordt. Welk antwoord is het best?
@@ -445,6 +450,7 @@ NL_SIMPLE_REPLACE___ | …. | Bij uitleggen en beschrijven: begin met het belang
 NL_SIMPLE_REPLACE___ | …. | Cars cause air p….
 NL_SIMPLE_REPLACE___ | …. | Change is i….
 NL_SIMPLE_REPLACE___ | …. | Het werkwoord past bij de kern van het onderwerp: The number of students has…, Everybody has…. Na It's time en I'd rather (you) volgt de verleden tijd. Na deny 
+NL_SIMPLE_REPLACE___ | …. | Het werkwoord past bij de kern van het onderwerp: The number of students has…, Everybody has…. News is enkelvoud, police meervoud. Na deny de -ing-vorm. Na Hard
 NL_SIMPLE_REPLACE___ | …. | In London we take the u….
 NL_SIMPLE_REPLACE___ | …. | In formeel Engels kun je nadruk leggen door een ontkennend of beperkend woord vooraan te zetten. Dan volgt inversie (hulpwerkwoord vóór het onderwerp): Never ha
 NL_SIMPLE_REPLACE___ | …. | It is cold in w….
