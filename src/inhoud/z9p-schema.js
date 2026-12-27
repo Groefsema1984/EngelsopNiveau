@@ -118,7 +118,13 @@
       regStap(o.ww,reg),reg?edSpelling(o.ww):irrStap(o.ww,0,g)] });
 
   // ---------- G7.simplecont: present simple of continuous ----------
+  // melding Sander 27-12 (want): bij want, know, like, love, need eerst de vraag of het een actie is
+  const STATIEF=/^(know|want|like|love|need|hate|understand|believe|prefer|mean)$/;
+  const statiefStap=(ww,ond)=>({vraag:`Is ${en(ww)} een actie, of iets wat je wilt, weet, vindt of voelt?`,vast:true,opties:[
+    ['Een actie: iets wat je doet, zoals lopen of eten',false,`${esc(ww)} is geen actie. Het is iets wat je wilt, weet, vindt of voelt.`],
+    ['Iets wat je wilt, weet, vindt of voelt: geen -ing, ook niet bij now',true,'']]});
   zet('G7.simplecont',v=>{ const o=ontleed(v), g=kaal(v.goed), cont=/ing$/.test(g);
+    if(!cont&&STATIEF.test(o.ww)){ const p=persoon(o.ond,g!==o.ww); const st=[statiefStap(o.ww,o.ond),wieStap(o.ond,p,wieS)]; if(p==='hij') st.push(sSpelling(o.ww)); return st }
     const zonder=cont?'het gebeurt op dit moment.':(/^(know|want|like|love|need)$/.test(o.ww)?`${o.ww} staat bijna nooit in de -ing-vorm.`:'het is een feit.');
     const fb={ps:'Het gebeurt nu of tijdelijk: present continuous.',pc:/^(know|want|like|love|need)$/.test(o.ww)?`${o.ww} staat bijna nooit in de -ing-vorm: present simple.`:'Het is een gewoonte of een feit: present simple.',past:'Het gaat niet over vroeger.'};
     const st=[tijdStap(o.zin,cont?'pc':'ps',zonder.replace(/^(\w+) staat/,(m,w)=>w+' staat'),fb)];

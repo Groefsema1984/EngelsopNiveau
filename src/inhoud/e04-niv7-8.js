@@ -110,18 +110,18 @@ TEKSTE(7,{titel:'Message board: what\'s your best holiday?',tekst:['@Jade_14: Mi
 
 // ---------- Niveau 7: grammatica en schrijven ----------
 PGO({id:'G7.simplecont',niv:7,dom:'G',sub:'werkwoorden',naam:'Present simple of present continuous?',opdracht:'Kies of schrijf de goede vorm.',
-  uitleg:'<b>Present simple</b>: gewoontes en feiten ([[every day, usually, often, never]]): [[She plays tennis on Mondays.]] <b>Present continuous</b>: nu bezig of tijdelijk ([[now, at the moment, look!, this week]]): [[She is playing tennis now.]] Werkwoorden als [[like, know, want, need]] staan bijna nooit in de -ing-vorm.'},[
+  uitleg:'<b>Present simple</b>: gewoontes en feiten ([[every day, usually, often, never]]): [[She plays tennis on Mondays.]] <b>Present continuous</b>: nu bezig of tijdelijk ([[now, at the moment, look!, this week]]): [[She is playing tennis now.]] Let op: [[like, know, want, need]] zijn geen acties. Ze krijgen geen -ing, ook niet bij [[now]]: [[I want a drink now.]]'},[
   '@I usually ___ (walk) to school, but today I\'m taking the bus.|walk|am walking§Usually: gewoonte, dus present simple.|walks§Bij I: geen -s.',
   '@Look! It ___ (snow)!|is snowing|snows§Look! Het gebeurt nu: present continuous.|snowing§Je mist is.',
-  '@My dad ___ (work) in a hospital.|works|is working§Een feit (zijn baan): present simple.|work§Bij my dad: -s.',
+  '@My dad ___ (work) in a hospital every day.|works|is working§Every day: een gewoonte, dus present simple.|work§Bij my dad: -s.',
   '@Be quiet! The baby ___ (sleep).|is sleeping|sleeps§Be quiet! Het gebeurt nu.|sleep§Bij the baby: is sleeping.',
   '@Water ___ (boil) at 100 degrees.|boils|is boiling§Een feit dat altijd waar is: present simple.|boil§Water (it): -s.',
-  '@I ___ (know) the answer!|know|am knowing§Know staat bijna nooit in de -ing-vorm.|knows§Bij I: geen -s.',
+  '@Oh, now I ___ (know) the answer!|know|am knowing§Er staat now. Maar [[know]] is geen actie: geen -ing, ook niet bij now.|knows§Bij I: geen -s.',
   '@We ___ (have) dinner at the moment. Can I call you back?|are having|have§At the moment: present continuous (have = eten hier).|has§Bij we: are having.',
   '@She never ___ (drink) coffee.|drinks|is drinking§Never: gewoonte, present simple.|drink§Bij she: -s.',
   '@Listen! Somebody ___ (knock) at the door.|is knocking|knocks§Listen! Het gebeurt nu: present continuous.|knocking§Je mist is.',
   '@The sun ___ (rise) in the east.|rises|is rising§Een feit dat altijd waar is: present simple.|rise§The sun (it): -s.',
-  '@I ___ (want) a new phone for my birthday.|want|am wanting§Want staat bijna nooit in de -ing-vorm.|wants§Bij I: geen -s.',
+  '@I\'m so thirsty! I ___ (want) a glass of water right now.|want|am wanting§Er staat right now. Maar [[want]] is geen actie: geen -ing, ook niet bij now.|wants§Bij I: geen -s.',
   '@This week my aunt ___ (stay) with us.|is staying|stays§This week: tijdelijk, dus present continuous.|stay§Bij my aunt: is staying.',
   '@We often ___ (go) camping in the summer.|go|are going§Often: gewoonte, dus present simple.|goes§Bij we: geen -s.']);
 PGO({id:'G7.goingto',niv:7,dom:'G',sub:'werkwoorden',naam:'Toekomst met going to',opdracht:'Maak de zin af met <b>going to</b>.',

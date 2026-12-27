@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '6a9be9475e';
+const BOUW = '8e21b191d3';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -3558,18 +3558,18 @@ TEKSTE(7,{titel:'Message board: what\'s your best holiday?',tekst:['@Jade_14: Mi
 
 // ---------- Niveau 7: grammatica en schrijven ----------
 PGO({id:'G7.simplecont',niv:7,dom:'G',sub:'werkwoorden',naam:'Present simple of present continuous?',opdracht:'Kies of schrijf de goede vorm.',
-  uitleg:'<b>Present simple</b>: gewoontes en feiten ([[every day, usually, often, never]]): [[She plays tennis on Mondays.]] <b>Present continuous</b>: nu bezig of tijdelijk ([[now, at the moment, look!, this week]]): [[She is playing tennis now.]] Werkwoorden als [[like, know, want, need]] staan bijna nooit in de -ing-vorm.'},[
+  uitleg:'<b>Present simple</b>: gewoontes en feiten ([[every day, usually, often, never]]): [[She plays tennis on Mondays.]] <b>Present continuous</b>: nu bezig of tijdelijk ([[now, at the moment, look!, this week]]): [[She is playing tennis now.]] Let op: [[like, know, want, need]] zijn geen acties. Ze krijgen geen -ing, ook niet bij [[now]]: [[I want a drink now.]]'},[
   '@I usually ___ (walk) to school, but today I\'m taking the bus.|walk|am walking§Usually: gewoonte, dus present simple.|walks§Bij I: geen -s.',
   '@Look! It ___ (snow)!|is snowing|snows§Look! Het gebeurt nu: present continuous.|snowing§Je mist is.',
-  '@My dad ___ (work) in a hospital.|works|is working§Een feit (zijn baan): present simple.|work§Bij my dad: -s.',
+  '@My dad ___ (work) in a hospital every day.|works|is working§Every day: een gewoonte, dus present simple.|work§Bij my dad: -s.',
   '@Be quiet! The baby ___ (sleep).|is sleeping|sleeps§Be quiet! Het gebeurt nu.|sleep§Bij the baby: is sleeping.',
   '@Water ___ (boil) at 100 degrees.|boils|is boiling§Een feit dat altijd waar is: present simple.|boil§Water (it): -s.',
-  '@I ___ (know) the answer!|know|am knowing§Know staat bijna nooit in de -ing-vorm.|knows§Bij I: geen -s.',
+  '@Oh, now I ___ (know) the answer!|know|am knowing§Er staat now. Maar [[know]] is geen actie: geen -ing, ook niet bij now.|knows§Bij I: geen -s.',
   '@We ___ (have) dinner at the moment. Can I call you back?|are having|have§At the moment: present continuous (have = eten hier).|has§Bij we: are having.',
   '@She never ___ (drink) coffee.|drinks|is drinking§Never: gewoonte, present simple.|drink§Bij she: -s.',
   '@Listen! Somebody ___ (knock) at the door.|is knocking|knocks§Listen! Het gebeurt nu: present continuous.|knocking§Je mist is.',
   '@The sun ___ (rise) in the east.|rises|is rising§Een feit dat altijd waar is: present simple.|rise§The sun (it): -s.',
-  '@I ___ (want) a new phone for my birthday.|want|am wanting§Want staat bijna nooit in de -ing-vorm.|wants§Bij I: geen -s.',
+  '@I\'m so thirsty! I ___ (want) a glass of water right now.|want|am wanting§Er staat right now. Maar [[want]] is geen actie: geen -ing, ook niet bij now.|wants§Bij I: geen -s.',
   '@This week my aunt ___ (stay) with us.|is staying|stays§This week: tijdelijk, dus present continuous.|stay§Bij my aunt: is staying.',
   '@We often ___ (go) camping in the summer.|go|are going§Often: gewoonte, dus present simple.|goes§Bij we: geen -s.']);
 PGO({id:'G7.goingto',niv:7,dom:'G',sub:'werkwoorden',naam:'Toekomst met going to',opdracht:'Maak de zin af met <b>going to</b>.',
@@ -11598,7 +11598,13 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
       regStap(o.ww,reg),reg?edSpelling(o.ww):irrStap(o.ww,0,g)] });
 
   // ---------- G7.simplecont: present simple of continuous ----------
+  // melding Sander 27-12 (want): bij want, know, like, love, need eerst de vraag of het een actie is
+  const STATIEF=/^(know|want|like|love|need|hate|understand|believe|prefer|mean)$/;
+  const statiefStap=(ww,ond)=>({vraag:`Is ${en(ww)} een actie, of iets wat je wilt, weet, vindt of voelt?`,vast:true,opties:[
+    ['Een actie: iets wat je doet, zoals lopen of eten',false,`${esc(ww)} is geen actie. Het is iets wat je wilt, weet, vindt of voelt.`],
+    ['Iets wat je wilt, weet, vindt of voelt: geen -ing, ook niet bij now',true,'']]});
   zet('G7.simplecont',v=>{ const o=ontleed(v), g=kaal(v.goed), cont=/ing$/.test(g);
+    if(!cont&&STATIEF.test(o.ww)){ const p=persoon(o.ond,g!==o.ww); const st=[statiefStap(o.ww,o.ond),wieStap(o.ond,p,wieS)]; if(p==='hij') st.push(sSpelling(o.ww)); return st }
     const zonder=cont?'het gebeurt op dit moment.':(/^(know|want|like|love|need)$/.test(o.ww)?`${o.ww} staat bijna nooit in de -ing-vorm.`:'het is een feit.');
     const fb={ps:'Het gebeurt nu of tijdelijk: present continuous.',pc:/^(know|want|like|love|need)$/.test(o.ww)?`${o.ww} staat bijna nooit in de -ing-vorm: present simple.`:'Het is een gewoonte of een feit: present simple.',past:'Het gaat niet over vroeger.'};
     const st=[tijdStap(o.zin,cont?'pc':'ps',zonder.replace(/^(\w+) staat/,(m,w)=>w+' staat'),fb)];
@@ -11834,6 +11840,40 @@ function woordVormen(x){
         for(let k=1;k<12&&!n;k++){ const o=Object.assign({},opt||{}); if(o.seed!=null) o.seed=o.seed+k*104729; const m=_mi(id,o); if(m&&!(m.vorm==='tik'&&m.v&&NIET_KIEZEN_TIK(m.v))) n=m }
         it=n||_mi(id,Object.assign({},opt||{},{vorm:'mc'})) }
       if(ld&&ld._oudVraag&&it&&it.vorm!=='mc'&&it.v) it.vraag=ld._oudVraag(it.v); return it } }
+})();
+
+// Melding Sander 27-12: "Het wordt bijna niet duidelijk welke tijd het nu is" en "bij fout mag de uitleg uitgebreider".
+// 1) Andere uitleg na een fout = de stappen van het beslisschema (signaalwoord, welke tijd, wie, vorm) met het goede antwoord per stap.
+// 2) Een knop "Tijden" bij werkwoordstijden tijdens het oefenen: signaalwoorden, wanneer, vorm en voorbeeld per tijd,
+//    alleen de tijden tot en met het niveau van de vraag. Niet bij toetsen.
+(function(){
+  if(typeof LDS==='undefined') return;
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  // ---------- 1) uitleg in stappen ----------
+  LDS.filter(l=>typeof l.schema==='function').forEach(ld=>{
+    const oud=ld.anders;
+    ld.anders=v=>{ let st=null; try{ st=ld.schema(v) }catch(e){}
+      if(!Array.isArray(st)||!st.length) return oud?oud(v):ld.uitleg;
+      const r=st.map((x,i)=>{ const g=(x.opties||[]).find(o=>o[1]); return `<b>${i+1}.</b> ${x.vraag} → <b>${g?g[0]:''}</b>` });
+      return `<b>Zo vind je de goede vorm:</b><br>${r.join('<br>')}` };
+  });
+  // ---------- 2) tijdenkaart ----------
+  const TIJDEN=[
+    {niv:5,naam:'Present simple',wanneer:'Een gewoonte of een feit.',sig:'every day, usually, often, always, never',vorm:'I play, he plays (met -s bij he, she, it)',vb:'She plays tennis every Monday.'},
+    {niv:5,naam:'Present continuous',wanneer:'Nu bezig, of even tijdelijk.',sig:'now, right now, at the moment, Look!, Listen!, this week',vorm:'am / is / are + -ing',vb:'She is playing tennis now.'},
+    {niv:5,naam:'Let op',wanneer:'want, like, know, need en love zijn geen acties. Ze krijgen geen -ing, ook niet bij now.',sig:'',vorm:'',vb:'I want a drink now.'},
+    {niv:6,naam:'Past simple',wanneer:'Gebeurd en klaar, op een moment in het verleden.',sig:'yesterday, last week, two days ago, in 2010',vorm:'-ed (played) of onregelmatig (went, saw)',vb:'We visited the castle last Saturday.'},
+    {niv:8,naam:'Past continuous',wanneer:'Even bezig in het verleden, toen er iets anders gebeurde.',sig:'when, while, at eight o\'clock last night',vorm:'was / were + -ing',vb:'I was reading when the lights went out.'},
+    {niv:8,naam:'Toekomst',wanneer:'will: je besluit het nu, belooft het of denkt het. going to: een plan, of je ziet het al aankomen.',sig:'I think, I promise, tomorrow, next week, Look!',vorm:'will + werkwoord / am, is, are going to + werkwoord',vb:'Look at the clouds! It is going to rain.'},
+    {niv:9,naam:'Present perfect',wanneer:'Gebeurd zonder tijdstip, of het duurt tot nu.',sig:'ever, never, just, already, yet, since, for, so far',vorm:'have / has + voltooid deelwoord',vb:'I have never been to London.'}];
+  const TIJD_LDS=new Set(LDS.filter(l=>l.dom==='G'&&l.sub==='werkwoorden'&&l.niv>=5&&l.niv<=9&&!/modaal/.test(l.id)).map(l=>l.id));
+  globalThis.TIJDEN_EN=TIJDEN; globalThis.TIJD_LDS=TIJD_LDS;
+  globalThis.tijdenKaartHtml=niv=>`<div class="kaart tafelkaart regelkaart tijdenkaart"><div class="mkop"><b>De tijden</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><ul>${
+    TIJDEN.filter(t=>t.niv<=niv).map(t=>`<li><b>${esc(t.naam)}</b>: ${esc(t.wanneer)}${t.sig?`<br>Signaalwoorden: ${E(esc(t.sig))}`:''}${t.vorm?`<br>Vorm: ${esc(t.vorm)}`:''}<br>Voorbeeld: ${E(esc(t.vb))}</li>`).join('')}</ul></div>`;
+  globalThis.toonTijdenkaart=function(){ const el=$('#rekenmachine'); if(!el) return; if(!el.hidden&&el.dataset.soort==='tk'){ el.hidden=true; return }
+    const it=Q&&Q.it; if(!it) return; it.rkGebruikt=true; el.dataset.soort='tk'; el.hidden=false; el.innerHTML=tijdenKaartHtml(Math.max(5,it.niv)) };
+  if(typeof regelkaartKnop==='function'){ const _rk=regelkaartKnop;
+    regelkaartKnop=function(it){ if(it&&TIJD_LDS.has(it.ld)&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen') return `<button class="rmknop" onclick="toonTijdenkaart()" title="Overzicht van de tijden">📋 Tijden</button>`; return _rk(it) } }
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
