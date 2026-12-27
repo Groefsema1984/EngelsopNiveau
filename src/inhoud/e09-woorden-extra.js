@@ -6,11 +6,13 @@
 woordenEN(3,'maanden','De maanden van het jaar',[
   'January|januari|My birthday is in ~.|❄️','February|februari|~ is a short month.|⛸️','March|maart|Spring starts in ~.|🌷','April|april|It often rains in ~.|🌧️',
   'May|mei|In ~ the trees are green.|🌳','June|juni|In ~ the days are long.|☀️','July|juli|We go on holiday in ~.|🏖️','August|augustus|It is hot in ~.|🍦',
-  'September|september|School starts again in ~.|🎒','October|oktober|In ~ the leaves fall.|🍂','November|november|~ is cold and dark.|🌫️','December|december|Christmas is in ~.|🎄']);
+  'September|september|School starts again in ~.|🎒','October|oktober|In ~ the leaves fall.|🍂','November|november|~ is cold and dark.|🌫️','December|december|Christmas is in ~.|🎄',
+  'month|maand|There are twelve ~s in a year.|🗓️','year|jaar|Happy New ~!|🎆','calendar|kalender|Write it on the ~.|📅','today|vandaag|It is my birthday ~!|🎂']);
 woordenEN(3,'lichaam','Mijn hoofd en lijf',[
   'head|hoofd|Put your hat on your ~.|🗣️','eye|oog|I have blue ~s.|👁️','ear|oor|I can hear with my ~s.|👂','nose|neus|My ~ is cold.|👃',
   'mouth|mond|Open your ~, please.|👄','hair|haar|She has long ~.|💇','hand|hand|Raise your ~.|✋','foot|voet|My ~ hurts.|🦶',
-  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.']);
+  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.',
+  'toe|teen|I hurt my big ~.|']);
 woordenEN(3,'speelgoed','Speelgoed en buiten spelen',[
   'roller skates|rolschaatsen|I go to the park on my ~.|<i class="ik ik-rolschaats"></i>','doll|pop|My ~ has a red dress.|🎎','kite|vlieger|Let\'s fly a ~!|<i class="ik ik-vlieger"></i>','swing|schommel|I love the ~ in the park.',
   'slide|glijbaan|Go down the ~!|<i class="ik ik-glijbaan"></i>','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',
@@ -24,11 +26,15 @@ woordenEN(4,'getallen','Getallen tot honderd',[
 woordenEN(4,'vervoer','Vervoer',[
   'train|trein|We go to London by ~.|🚆','plane|vliegtuig|The ~ is in the sky.|✈️','boat|boot|We sail on a ~.|⛵','taxi|taxi|Let\'s take a ~ to the hotel.|🚕',
   'underground|metro (in Londen)|In London we take the ~.|🚇','helicopter|helikopter|A ~ can fly very low.|🚁','motorbike|motor (motorfiets)|My uncle rides a ~.|🏍️','lorry|vrachtwagen|A big ~ is on the road.|🚚',
-  'ferry|veerboot|We take the ~ to England.|⛴️','tram|tram|The ~ stops in front of the station.|🚊','scooter|scooter, step|I go to school on my ~.|🛴','driver|chauffeur, bestuurder|The bus ~ says hello.']);
+  'ferry|veerboot|We take the ~ to England.|⛴️','tram|tram|The ~ stops in front of the station.|🚊','scooter|scooter, step|I go to school on my ~.|🛴','driver|chauffeur, bestuurder|The bus ~ says hello.',
+  'rocket|raket|The ~ flies to the moon.|🚀',
+  'van|busje|The builder drives a white ~.|🚐',
+  'wheel|wiel|A bike has two ~s.|']);
 woordenEN(4,'dierentuin','In de dierentuin',[
   'lion|leeuw|The ~ is the king of the animals.|🦁','tiger|tijger|A ~ has orange and black stripes.|🐯','elephant|olifant|An ~ has big ears.|🐘','monkey|aap|The ~ is eating a banana.|🐒',
   'giraffe|giraf|A ~ has a very long neck.|🦒','bear|beer|The brown ~ is sleeping.|🐻','snake|slang|A ~ has no legs.|🐍','zebra|zebra|A ~ is black and white.|🦓',
-  'penguin|pinguïn|A ~ can swim but it can\'t fly.|🐧','shark|haai|A ~ lives in the sea.|🦈','whale|walvis|The blue ~ is very big.|🐋','crocodile|krokodil|The ~ has big teeth.|🐊']);
+  'penguin|pinguïn|A ~ can swim but it can\'t fly.|🐧','shark|haai|A ~ lives in the sea.|🦈','whale|walvis|The blue ~ is very big.|🐋','crocodile|krokodil|The ~ has big teeth.|🐊',
+  'kangaroo|kangoeroe|A ~ can jump very far.|🦘']);
 
 // ---------- Niveau 5 (groep 7) ----------
 woordenEN(5,'feest','Feest vieren',[
@@ -57,7 +63,9 @@ woordenEN(6,'wonen','Wonen en klusjes',[
 woordenEN(6,'seizoenen','Seizoenen en weerbericht',[
   'spring|lente|In ~ the flowers come out.|🌷','summer|zomer|We go to the beach in ~.|☀️','autumn|herfst|The leaves turn brown in ~.|🍂','winter|winter|It is cold in ~.|⛄',
   'foggy|mistig|It is ~. I can\'t see the road.|🌫️','storm|storm|There was a big ~ last night.|⛈️','degrees|graden|It is twenty ~ today.|🌡️','freezing|ijskoud|It\'s ~ outside! Wear a coat.|🥶|very cold|boiling',
-  'thunder|donder|I heard ~ in the night.|🌩️','lightning|bliksem|The ~ lit up the sky.|⚡','forecast|weersverwachting|The ~ says it will rain tomorrow.|📺','shower|bui|There will be a ~ this afternoon.|🌦️']);
+  'thunder|donder|I heard ~ in the night.|🌩️','lightning|bliksem|The ~ lit up the sky.|⚡','forecast|weersverwachting|The ~ says it will rain tomorrow.|📺','shower|bui|There will be a ~ this afternoon.|🌦️',
+  'heat|hitte|I can\'t sleep in this ~.|',
+  'cloudy|bewolkt|It is grey and ~ today.|☁️']);
 woordenEN(6,'vriendschap','Vrienden en ruzie',[
   'trust|vertrouwen|I ~ my best friend.|🤝','lie|liegen, leugen|Never ~ to your friends.|🤥||tell the truth','share|delen|We ~ a room.|🍫','promise|beloven, belofte|I ~ I will help you.|🤞',
   'apologise|sorry zeggen, je verontschuldigen|You should ~ to your sister.|🙇','forgive|vergeven|Can you ~ me?|💗','jealous|jaloers|He is ~ of his brother\'s new phone.|😒','lonely|eenzaam|She felt ~ at her new school.|😔',
@@ -67,7 +75,8 @@ woordenEN(6,'vriendschap','Vrienden en ruzie',[
 woordenEN(7,'woonplaats','Stad en platteland',[
   'village|dorp|I live in a small ~ near the sea.|🏡|town|city','countryside|platteland|My grandparents live in the ~.|🌾','traffic|verkeer|There is a lot of ~ in the city centre.|🚗','crossroads|kruispunt|Turn left at the ~.|🚦',
   'pavement|stoep|Walk on the ~, not on the road.|🚶','building|gebouw|That ~ has forty floors.|🏢','factory|fabriek|My aunt works in a car ~.|🏭','town hall|gemeentehuis, stadhuis|The ~ is next to the market.|🏛️',
-  'square|plein|There is a market on the ~ every Friday.|⛲','harbour|haven|The boats are in the ~.|⚓','castle|kasteel|The king lived in this ~.|🏰','museum|museum|We visited a science ~.|🖼️']);
+  'square|plein|There is a market on the ~ every Friday.|⛲','harbour|haven|The boats are in the ~.|⚓','castle|kasteel|The king lived in this ~.|🏰','museum|museum|We visited a science ~.|🖼️',
+  'farm|boerderij|My uncle has cows on his ~.|']);
 woordenEN(7,'uiterlijk','Kleding en uiterlijk',[
   'jeans|spijkerbroek|I usually wear ~ and a T-shirt.|👖','jumper|trui|Put on a warm ~.|🧶|sweater|','trainers|sportschoenen|My new ~ are white.|👟','earrings|oorbellen|She is wearing silver ~.|💍',
   'sunglasses|zonnebril|Don\'t forget your ~!|🕶️','glasses|bril|I can\'t read without my ~.|👓','curly|krullend|He has ~ hair.|👩‍🦱||straight','straight|steil, recht|Her hair is long and ~.|💇‍♀️||curly',
@@ -80,7 +89,10 @@ woordenEN(7,'uiterlijk','Kleding en uiterlijk',[
 woordenEN(7,'wild','Wilde dieren en natuur',[
   'wild|wild|Wolves are ~ animals.|🐺||tame','tail|staart|The dog is wagging its ~.|🐕','wing|vleugel|A bird has two ~s.|🕊️','feather|veer|This ~ is from a peacock.|🦚',
   'fur|vacht|The cat has soft ~.|🐈','nest|nest|The birds built a ~ in the tree.|🐣','hunt|jagen|Owls ~ at night.|🦉','insect|insect|An ant is an ~.|🐜',
-  'field|veld, weiland|The cows are in the ~.|🐄','river|rivier|We swam in the ~.|🏞️','mountain|berg|Ben Nevis is the highest ~ in Britain.|⛰️','island|eiland|Texel is an ~.|🏝️']);
+  'field|veld, weiland|The cows are in the ~.|🐄','river|rivier|We swam in the ~.|🏞️','mountain|berg|Ben Nevis is the highest ~ in Britain.|⛰️','island|eiland|Texel is an ~.|🏝️',
+  'deer|hert|A ~ ran across the road.|',
+  'fox|vos|The ~ has a red tail.|🦊',
+  'beak|snavel|The bird has a yellow ~.|']);
 
 // ---------- Niveau 8 (klas 2) ----------
 woordenEN(8,'geld','Geld en zakgeld',[

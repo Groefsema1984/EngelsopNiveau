@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '0783dd6818';
+const BOUW = 'a817ecf56f';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2023,7 +2023,8 @@ function woordenEN(niv,thema,naam,regels){
   const OVERLAP={bird:['chicken','duck','owl','parrot','penguin'],fish:['shark','goldfish'],grandparents:['grandma','grandpa'],
     mother:['aunt'],father:['uncle'],sister:['twins','aunt'],brother:['twins','uncle'],book:['notebook'],pen:['crayon'],shoes:['boots'],
     yellow:['gold','orange'],gold:['orange','brown'],head:['face'],'teddy bear':['toy'],bed:['bedroom'],ball:['football'],doctor:['nurse'],ferry:['boat'],
-    'orange juice':['juice','apple juice'],driver:['taxi','lorry'],soup:['tea']};
+    'orange juice':['juice','apple juice'],driver:['taxi','lorry'],soup:['tea'],
+    refugee:['immigrant'],climate:['environment'],trophy:['champion'],cable:['connection'],van:['lorry'],heat:['freezing']};
   const overlapW=(a,b)=>(OVERLAP[a.w]||[]).includes(b.w)||(OVERLAP[b.w]||[]).includes(a.w);
   // bij plaatjesvragen telt ook hetzelfde plaatje als overlap (in woordvragen niet: maandag en dinsdag mogen daar samen)
   const overlap=(a,b)=>overlapW(a,b)||!!(a.pic&&a.pic===b.pic);
@@ -2047,7 +2048,9 @@ function woordenEN(niv,thema,naam,regels){
   }
   // checkronde 17-12: woorden die in het Nederlands hetzelfde zijn (museum, laptop, winter) niet vragen bij betekenis en vertalen:
   // het antwoord staat dan al in de vraag. In de zin (context) blijven ze wel.
-  const leer=(()=>{ const l=lijst.filter(x=>!delen(x).includes(String(x.w).toLowerCase())); return l.length>=(niv>=9?15:12)?l:lijst })();   // te weinig woorden over: lijst blijft zoals hij was
+  // keuring 27-12: nooit meer terugvallen op de hele lijst; elk thema heeft genoeg eigen woorden (alleen de maanden: 8 van 12 verschillen)
+  const leer=lijst.filter(x=>!delen(x).includes(String(x.w).toLowerCase()));
+  (globalThis.W_LIJST=globalThis.W_LIJST||{})[id]={lijst,leer,niv};
   L({id:id+'.betekenis',niv,dom:'W',sub:'betekenis',naam:`${naam}: wat betekent het?`,flits:true,
     uitleg:'Lees het Engelse woord en zeg het zacht voor jezelf. Lijkt het op een Nederlands woord? Pas op: soms lijkt het erop, maar betekent het iets anders.',
     gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'bet')} },
@@ -2062,7 +2065,8 @@ function woordenEN(niv,thema,naam,regels){
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
     gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'w')} },
-    vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
+    // keuring 27-12: geen plaatje achter het Nederlandse woord; het woord staat er al en het plaatje misleidde soms (⏸️ bij schoolpauze)
+    vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     // keuring 22-12: Amerikaanse spelling (color, favorite) is ook goed (amEN staat in z9c-actief.js)
     antw:v=>v.e.w, alt:v=>ookGoed(v.e).concat(amEN(String(v.e.w).toLowerCase())),
@@ -2502,7 +2506,8 @@ woordenEN(3,'huis','In huis',[
   'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|<i class="ik ik-trap"></i>',
   'toilet|wc|Where is the ~, please?|🚽',
   'lamp|lamp|Turn on the ~.|💡',
-  'floor|vloer|My toys are on the ~.|']);
+  'floor|vloer|My toys are on the ~.|',
+  'chair|stoel|Sit on this ~, please.|<i class="ik ik-stoel"></i>']);
 woordenEN(3,'weer','Dagen en weer',[
   'Monday|maandag|On ~ I go to school.|📅','Wednesday|woensdag|On ~ afternoon I play football.|📅','Saturday|zaterdag|On ~ we go shopping.|📅','Sunday|zondag|On ~ I visit grandma.|📅',
   'sun|zon|The ~ is hot.|☀️','rain|regen|I don\'t like the ~.|🌧️','snow|sneeuw|We play in the ~.|❄️','wind|wind|The ~ is strong today.|🌬️',
@@ -2517,7 +2522,9 @@ woordenEN(3,'sport','Sport en spel',[
   'win|winnen|We always ~!|🏆','park|park|Let\'s go to the ~.|🌳',
   'tennis|tennis|I play ~ with my dad.|🎾',
   'jump|springen|Can you ~ high?|🦘',
-  'goal|doelpunt|We score a ~!|🥅']);
+  'goal|doelpunt|We score a ~!|🥅',
+  'throw|gooien|~ the ball to me!|',
+  'catch|vangen|Can you ~ the ball?|']);
 
 // ---------- Niveau 3: luisteren ----------
 luisterZinnen(3,'woorden','Weer en dagen',[
@@ -2711,7 +2718,8 @@ zegEN({id:'M3.situaties',niv:3,dom:'M',sub:'situaties',naam:'Iets vragen in de k
 woordenEN(4,'stad','In de stad',[
   'shop|winkel|I buy bread at the ~.|🏪','street|straat|I live in this ~.|🛣️','station|station|The train is at the ~.|🚉','hospital|ziekenhuis|The doctor works in a ~.|🏥',
   'library|bibliotheek|I get books at the ~.|📚','bridge|brug|We walk over the ~.|🌉','car|auto|My dad has a new ~.|🚗','bus stop|bushalte|Wait at the ~.|🚏',
-  'left|links|Turn ~ at the shop.|⬅️','right|rechts|Turn ~ at the bridge.|➡️','money|geld|I have no ~.|💷','cheap|goedkoop|This T-shirt is ~.|🏷️']);
+  'left|links|Turn ~ at the shop.|⬅️','right|rechts|Turn ~ at the bridge.|➡️','money|geld|I have no ~.|💷','cheap|goedkoop|This T-shirt is ~.|🏷️',
+  'church|kerk|The ~ has a tall tower.|⛪']);
 woordenEN(4,'beroepen','Beroepen',[
   'doctor|dokter|The ~ helps sick people.|👩‍⚕️','farmer|boer|The ~ has cows.|👨‍🌾','police officer|politieagent|The ~ stops the car.|👮','cook|kok|The ~ makes soup.|👨‍🍳',
   'nurse|verpleegkundige|The ~ works in a hospital.|💉','firefighter|brandweerman of brandweervrouw|The ~ puts out the fire.|👨‍🚒','pilot|piloot|The ~ flies the plane.|👩‍✈️','shop assistant|verkoper|The ~ helps me find shoes.|🛍️',
@@ -3177,14 +3185,18 @@ woordenEN(6,'reizen','Op reis',[
 woordenEN(6,'natuur','Natuur en milieu',[
   'environment|milieu|We must protect the ~.|🌱','rubbish|afval|Put your ~ in the bin.|🗑️|litter|','recycle|recyclen|We ~ paper and glass.|♻️','pollution|vervuiling|Cars cause air ~.|🏭',
   'forest|bos|Many animals live in the ~.|🌲|woods|','plastic|plastic|There is too much ~ in the sea.|🧴','save|redden, besparen|Turn off the light to ~ energy.|💡|protect|waste','waste|verspillen|Don\'t ~ water!|🚰||save',
-  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|✅||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
+  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|✅||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge',
+  'climate|klimaat|The ~ is getting warmer.|🌍']);
 woordenEN(6,'media','Telefoon, internet en media',[
   'screen|scherm|Don\'t look at a ~ before bed.|📱','download|downloaden|You can ~ the app for free.|⬇️','password|wachtwoord|Never share your ~.|🔑','message|bericht|I sent you a ~.|💬',
   'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|I ~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
   'follower|volger|He has a thousand ~s.|👥','news|nieuws|I watch the ~ every evening.|📰',
   'app|app|I use this ~ to learn English.|📱||',
   'laptop|laptop|I do my homework on my ~.|💻||',
-  'link|link|Can you send me the ~ to the video?|🔗||']);
+  'link|link|Can you send me the ~ to the video?|🔗||',
+  'keyboard|toetsenbord|Type your name on the ~.|⌨️',
+  'headphones|koptelefoon|Put on your ~ and listen.|🎧',
+  'charger|oplader|Can I borrow your phone ~?|🔌']);
 
 // ---------- Niveau 6: luisteren ----------
 luisterEN(6,'verhaal','Verhalen en gesprekken',[
@@ -3448,7 +3460,8 @@ woordenEN(7,'sport','Sport en wedstrijden',[
   'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|👨‍⚖️','coach|trainer (van een sportteam)|Our ~ is very strict.|📣',
   'win|winnen|I hope we ~ today.|🏆|beat|lose','lose|verliezen|Nobody likes to ~.|😞||win','fit|fit, in vorm|Swimming keeps you ~.|💪|healthy|unfit','champion|kampioen|She is the national ~.|🥇|winner|',
   'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🤕','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|',
-  'opponent|tegenstander|Our ~ was very strong.|🤼|rival|teammate']);
+  'opponent|tegenstander|Our ~ was very strong.|🤼|rival|teammate',
+  'trophy|beker, trofee|Our team won a big silver ~.|🏆']);
 PG({id:'W7.valkuilen',optEN:false,niv:7,dom:'W',sub:'valkuilen',naam:'Valse vrienden: lijkt Nederlands, betekent iets anders',opdracht:'Wat betekent het vetgedrukte woord?',
   uitleg:'Sommige Engelse woorden lijken op Nederlandse woorden, maar betekenen iets anders. Dat zijn <b>valse vrienden</b>. Bekende: [[brave]] = dapper (niet braaf), [[also]] = ook (niet alsof), [[become]] = worden (niet bekomen), [[map]] = landkaart (niet: een map voor papieren), [[kind]] = aardig.'},[
   '@The firefighter was very <b>brave</b>.|dapper|braaf§Valse vriend! brave betekent dapper. Braaf is well-behaved.|bang|boos',
@@ -3936,7 +3949,9 @@ woordenEN(9,'techniek','Technologie',[
   'device|apparaat|Switch off all electronic ~s.|📱|gadget|','invent|uitvinden|Who ~ed the telephone?|💡||','robot|robot|A ~ can clean the floor.|🤖','battery|batterij, accu|My phone ~ is almost empty.|🔋',
   'update|bijwerken, update|You need to ~ the app.|🔄','connection|verbinding|The internet ~ is very slow.|📶','digital|digitaal|We use ~ textbooks at school.|💻||analogue','delete|verwijderen|Did you ~ that photo?|🗑️|remove|',
   'reliable|betrouwbaar|Is this website ~?|✅|trustworthy|unreliable','screen time|schermtijd|Parents worry about ~.|⏱️','user|gebruiker|The app has millions of ~s.|👤','privacy|privacy|Protect your ~ online.|🔒',
-  'install|installeren|You have to ~ the app first.|⬇️|set up|uninstall','wireless|draadloos|I use ~ headphones.|🎧|cordless|wired','online|online, met internet|Are you ~ right now?|🌐|connected|offline','repair|repareren|Can you ~ my laptop?|🔧|fix|break','upload|uploaden|She ~ed the video to YouTube.|⬆️||download','advanced|geavanceerd|This is a very ~ computer.|🚀|sophisticated|basic']);
+  'install|installeren|You have to ~ the app first.|⬇️|set up|uninstall','wireless|draadloos|I use ~ headphones.|🎧|cordless|wired','online|online, met internet|Are you ~ right now?|🌐|connected|offline','repair|repareren|Can you ~ my laptop?|🔧|fix|break','upload|uploaden|She ~ed the video to YouTube.|⬆️||download','advanced|geavanceerd|This is a very ~ computer.|🚀|sophisticated|basic',
+  'socket|stopcontact|Plug the charger into the ~ on the wall.|🔌',
+  'cable|kabel|This ~ is too short to reach the socket.|']);
 woordenEN(9,'reizen','Reizen en vervoer',[
   'destination|bestemming|Our final ~ is Rome.|📍','departure|vertrek|The ~ is at 7.30.|🛫||arrival','arrival|aankomst|Check the ~ time on the board.|🛬||departure','delay|vertraging|There is a two-hour ~.|⏳',
   'cancel|afzeggen, annuleren|The flight was ~led because of the storm.|❌||book','book|boeken, reserveren|We ~ed a hotel online.|📅|reserve|cancel','accommodation|accommodatie, verblijf|The price includes ~.|🏨','luggage|bagage|You can take one piece of hand ~.|🧳|baggage|',
@@ -4491,7 +4506,9 @@ woordenEN(11,'maatschappij','Maatschappij en politiek',[
   'inequality|ongelijkheid|Income ~ is rising.|⚖️||equality','welfare|welzijn, sociale zekerheid|The ~ state supports people without work.|🤝','immigrant|immigrant|Many ~s came to Britain after the war.|🧳|newcomer|emigrant','policy|beleid|The government changed its ~ on energy.|📑|strategy|',
   'vote|stemmen, stem|Young people should ~ more.|🗳️','legislation|wetgeving|New ~ will protect workers.|📜|law|','debate|debat, debatteren|The ~ in Parliament lasted hours.|🎙️|discussion|','minority|minderheid|The rights of ~ groups must be protected.|👥||majority',
   'tolerance|verdraagzaamheid|~ is the basis of a free society.|☮️|acceptance|intolerance','privacy|privacy|Social media threaten our ~.|🔒','surveillance|toezicht, bewaking|Cameras increase ~ in public spaces.|📹|monitoring|','sustainable|duurzaam|We need ~ solutions.|🌱|green|unsustainable',
-  'abolish|afschaffen|They want to ~ the monarchy.|🗑️|scrap|introduce','corrupt|corrupt|The ~ official took bribes.|💰|dishonest|honest','prosperous|welvarend|It is a ~ country.|💹|wealthy|poor','oppose|zich verzetten tegen|Many people ~ the new tax.|✋|resist|support']);
+  'abolish|afschaffen|They want to ~ the monarchy.|🗑️|scrap|introduce','corrupt|corrupt|The ~ official took bribes.|💰|dishonest|honest','prosperous|welvarend|It is a ~ country.|💹|wealthy|poor','oppose|zich verzetten tegen|Many people ~ the new tax.|✋|resist|support',
+  'refugee|vluchteling|The ~ had to leave her country because of the war.|',
+  'unemployment|werkloosheid|~ is rising, so many people are looking for a job.|']);
 PG({id:'W11.idioom',optEN:false,niv:11,dom:'W',sub:'collocaties',naam:'Uitdrukkingen en idioom',opdracht:'Wat betekent de uitdrukking?',
   uitleg:'Idiomatische uitdrukkingen kun je niet woord voor woord vertalen. Gebruik de context: wat zou de spreker hier bedoelen? Bekende: [[a piece of cake]] (een fluitje van een cent), [[break the ice]] (het ijs breken), [[under the weather]] (niet lekker), [[once in a blue moon]] (zelden), [[hit the nail on the head]] (de spijker op de kop slaan).'},[
   '@The exam was <b>a piece of cake</b>.|heel makkelijk|heel lekker§Het gaat niet over eten: a piece of cake = heel makkelijk.|een beetje moeilijk|heel kort',
@@ -5435,11 +5452,13 @@ bouwEN(12,'Bouw de zin','Formele inversie: [[Had I known…]], [[Were the govern
 woordenEN(3,'maanden','De maanden van het jaar',[
   'January|januari|My birthday is in ~.|❄️','February|februari|~ is a short month.|⛸️','March|maart|Spring starts in ~.|🌷','April|april|It often rains in ~.|🌧️',
   'May|mei|In ~ the trees are green.|🌳','June|juni|In ~ the days are long.|☀️','July|juli|We go on holiday in ~.|🏖️','August|augustus|It is hot in ~.|🍦',
-  'September|september|School starts again in ~.|🎒','October|oktober|In ~ the leaves fall.|🍂','November|november|~ is cold and dark.|🌫️','December|december|Christmas is in ~.|🎄']);
+  'September|september|School starts again in ~.|🎒','October|oktober|In ~ the leaves fall.|🍂','November|november|~ is cold and dark.|🌫️','December|december|Christmas is in ~.|🎄',
+  'month|maand|There are twelve ~s in a year.|🗓️','year|jaar|Happy New ~!|🎆','calendar|kalender|Write it on the ~.|📅','today|vandaag|It is my birthday ~!|🎂']);
 woordenEN(3,'lichaam','Mijn hoofd en lijf',[
   'head|hoofd|Put your hat on your ~.|🗣️','eye|oog|I have blue ~s.|👁️','ear|oor|I can hear with my ~s.|👂','nose|neus|My ~ is cold.|👃',
   'mouth|mond|Open your ~, please.|👄','hair|haar|She has long ~.|💇','hand|hand|Raise your ~.|✋','foot|voet|My ~ hurts.|🦶',
-  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.']);
+  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.',
+  'toe|teen|I hurt my big ~.|']);
 woordenEN(3,'speelgoed','Speelgoed en buiten spelen',[
   'roller skates|rolschaatsen|I go to the park on my ~.|<i class="ik ik-rolschaats"></i>','doll|pop|My ~ has a red dress.|🎎','kite|vlieger|Let\'s fly a ~!|<i class="ik ik-vlieger"></i>','swing|schommel|I love the ~ in the park.',
   'slide|glijbaan|Go down the ~!|<i class="ik ik-glijbaan"></i>','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',
@@ -5453,11 +5472,15 @@ woordenEN(4,'getallen','Getallen tot honderd',[
 woordenEN(4,'vervoer','Vervoer',[
   'train|trein|We go to London by ~.|🚆','plane|vliegtuig|The ~ is in the sky.|✈️','boat|boot|We sail on a ~.|⛵','taxi|taxi|Let\'s take a ~ to the hotel.|🚕',
   'underground|metro (in Londen)|In London we take the ~.|🚇','helicopter|helikopter|A ~ can fly very low.|🚁','motorbike|motor (motorfiets)|My uncle rides a ~.|🏍️','lorry|vrachtwagen|A big ~ is on the road.|🚚',
-  'ferry|veerboot|We take the ~ to England.|⛴️','tram|tram|The ~ stops in front of the station.|🚊','scooter|scooter, step|I go to school on my ~.|🛴','driver|chauffeur, bestuurder|The bus ~ says hello.']);
+  'ferry|veerboot|We take the ~ to England.|⛴️','tram|tram|The ~ stops in front of the station.|🚊','scooter|scooter, step|I go to school on my ~.|🛴','driver|chauffeur, bestuurder|The bus ~ says hello.',
+  'rocket|raket|The ~ flies to the moon.|🚀',
+  'van|busje|The builder drives a white ~.|🚐',
+  'wheel|wiel|A bike has two ~s.|']);
 woordenEN(4,'dierentuin','In de dierentuin',[
   'lion|leeuw|The ~ is the king of the animals.|🦁','tiger|tijger|A ~ has orange and black stripes.|🐯','elephant|olifant|An ~ has big ears.|🐘','monkey|aap|The ~ is eating a banana.|🐒',
   'giraffe|giraf|A ~ has a very long neck.|🦒','bear|beer|The brown ~ is sleeping.|🐻','snake|slang|A ~ has no legs.|🐍','zebra|zebra|A ~ is black and white.|🦓',
-  'penguin|pinguïn|A ~ can swim but it can\'t fly.|🐧','shark|haai|A ~ lives in the sea.|🦈','whale|walvis|The blue ~ is very big.|🐋','crocodile|krokodil|The ~ has big teeth.|🐊']);
+  'penguin|pinguïn|A ~ can swim but it can\'t fly.|🐧','shark|haai|A ~ lives in the sea.|🦈','whale|walvis|The blue ~ is very big.|🐋','crocodile|krokodil|The ~ has big teeth.|🐊',
+  'kangaroo|kangoeroe|A ~ can jump very far.|🦘']);
 
 // ---------- Niveau 5 (groep 7) ----------
 woordenEN(5,'feest','Feest vieren',[
@@ -5486,7 +5509,9 @@ woordenEN(6,'wonen','Wonen en klusjes',[
 woordenEN(6,'seizoenen','Seizoenen en weerbericht',[
   'spring|lente|In ~ the flowers come out.|🌷','summer|zomer|We go to the beach in ~.|☀️','autumn|herfst|The leaves turn brown in ~.|🍂','winter|winter|It is cold in ~.|⛄',
   'foggy|mistig|It is ~. I can\'t see the road.|🌫️','storm|storm|There was a big ~ last night.|⛈️','degrees|graden|It is twenty ~ today.|🌡️','freezing|ijskoud|It\'s ~ outside! Wear a coat.|🥶|very cold|boiling',
-  'thunder|donder|I heard ~ in the night.|🌩️','lightning|bliksem|The ~ lit up the sky.|⚡','forecast|weersverwachting|The ~ says it will rain tomorrow.|📺','shower|bui|There will be a ~ this afternoon.|🌦️']);
+  'thunder|donder|I heard ~ in the night.|🌩️','lightning|bliksem|The ~ lit up the sky.|⚡','forecast|weersverwachting|The ~ says it will rain tomorrow.|📺','shower|bui|There will be a ~ this afternoon.|🌦️',
+  'heat|hitte|I can\'t sleep in this ~.|',
+  'cloudy|bewolkt|It is grey and ~ today.|☁️']);
 woordenEN(6,'vriendschap','Vrienden en ruzie',[
   'trust|vertrouwen|I ~ my best friend.|🤝','lie|liegen, leugen|Never ~ to your friends.|🤥||tell the truth','share|delen|We ~ a room.|🍫','promise|beloven, belofte|I ~ I will help you.|🤞',
   'apologise|sorry zeggen, je verontschuldigen|You should ~ to your sister.|🙇','forgive|vergeven|Can you ~ me?|💗','jealous|jaloers|He is ~ of his brother\'s new phone.|😒','lonely|eenzaam|She felt ~ at her new school.|😔',
@@ -5496,7 +5521,8 @@ woordenEN(6,'vriendschap','Vrienden en ruzie',[
 woordenEN(7,'woonplaats','Stad en platteland',[
   'village|dorp|I live in a small ~ near the sea.|🏡|town|city','countryside|platteland|My grandparents live in the ~.|🌾','traffic|verkeer|There is a lot of ~ in the city centre.|🚗','crossroads|kruispunt|Turn left at the ~.|🚦',
   'pavement|stoep|Walk on the ~, not on the road.|🚶','building|gebouw|That ~ has forty floors.|🏢','factory|fabriek|My aunt works in a car ~.|🏭','town hall|gemeentehuis, stadhuis|The ~ is next to the market.|🏛️',
-  'square|plein|There is a market on the ~ every Friday.|⛲','harbour|haven|The boats are in the ~.|⚓','castle|kasteel|The king lived in this ~.|🏰','museum|museum|We visited a science ~.|🖼️']);
+  'square|plein|There is a market on the ~ every Friday.|⛲','harbour|haven|The boats are in the ~.|⚓','castle|kasteel|The king lived in this ~.|🏰','museum|museum|We visited a science ~.|🖼️',
+  'farm|boerderij|My uncle has cows on his ~.|']);
 woordenEN(7,'uiterlijk','Kleding en uiterlijk',[
   'jeans|spijkerbroek|I usually wear ~ and a T-shirt.|👖','jumper|trui|Put on a warm ~.|🧶|sweater|','trainers|sportschoenen|My new ~ are white.|👟','earrings|oorbellen|She is wearing silver ~.|💍',
   'sunglasses|zonnebril|Don\'t forget your ~!|🕶️','glasses|bril|I can\'t read without my ~.|👓','curly|krullend|He has ~ hair.|👩‍🦱||straight','straight|steil, recht|Her hair is long and ~.|💇‍♀️||curly',
@@ -5509,7 +5535,10 @@ woordenEN(7,'uiterlijk','Kleding en uiterlijk',[
 woordenEN(7,'wild','Wilde dieren en natuur',[
   'wild|wild|Wolves are ~ animals.|🐺||tame','tail|staart|The dog is wagging its ~.|🐕','wing|vleugel|A bird has two ~s.|🕊️','feather|veer|This ~ is from a peacock.|🦚',
   'fur|vacht|The cat has soft ~.|🐈','nest|nest|The birds built a ~ in the tree.|🐣','hunt|jagen|Owls ~ at night.|🦉','insect|insect|An ant is an ~.|🐜',
-  'field|veld, weiland|The cows are in the ~.|🐄','river|rivier|We swam in the ~.|🏞️','mountain|berg|Ben Nevis is the highest ~ in Britain.|⛰️','island|eiland|Texel is an ~.|🏝️']);
+  'field|veld, weiland|The cows are in the ~.|🐄','river|rivier|We swam in the ~.|🏞️','mountain|berg|Ben Nevis is the highest ~ in Britain.|⛰️','island|eiland|Texel is an ~.|🏝️',
+  'deer|hert|A ~ ran across the road.|',
+  'fox|vos|The ~ has a red tail.|🦊',
+  'beak|snavel|The bird has a yellow ~.|']);
 
 // ---------- Niveau 8 (klas 2) ----------
 woordenEN(8,'geld','Geld en zakgeld',[
@@ -11264,7 +11293,7 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     if(ld.niv<=4&&ld.pool.some(p=>{ const k=kort(p.goed); return k&&k.soort==='dag' })) continue; // groep 5-6: geen dagen spellen
     ld.antw=v=>{ const k=kort(v.goed); return k?k.a:kaal(v.goed) };
     // keuring 16 (25-12): bij een dag telt ook 'on Sunday', en de kale dag (het getoonde antwoord is 'zondag (Sunday)')
-    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook.concat(k.soort==='dag'?[k.a,'on '+DAG[k.a]]:[]):[] };
+    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook.concat(k.soort==='dag'?[k.a,'on '+DAG[k.a],'next '+DAG[k.a],'this '+DAG[k.a],'on '+DAG[k.a]+' next week','next week '+DAG[k.a],'volgende '+k.a,'aanstaande '+k.a,'deze '+k.a,'komende '+k.a,'volgende week '+k.a,'op '+k.a]:[]):[] };
     ld.fouten=v=>v.fout.map(f=>{ const k=kort(f[0]); return k?[k.a,f[1]||'Luister nog een keer.',f[2]||'luisteren']:null }).filter(Boolean);
     OPEN13.add(ld.id);
   }
@@ -11591,6 +11620,70 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     return st });
 
   globalThis.SCHEMA_EN={ontleed,maakEd,maakS,maakIng,IRR};
+})();
+
+// ===== Meer goede antwoorden bij zelf typen (keuring Onderwijskwaliteit, ronde 27-12) =====
+// Engelse spelling blijft streng, maar een goed Engels woord mag niet fout tellen:
+// - met of zonder lidwoord (a bowl, the guest) en werkwoorden met to (to relax);
+// - Amerikaanse spelling, ook midden in een samenstelling (neighborhood) en bij woorden die amEN niet kent (gray, mom);
+// - vaste extra vertalingen die even goed zijn (school uniform, misty, bully, physics, ...), alleen bij de bedoelde betekenis.
+// woordExtra en amENVarianten gebruikt de woordtrainer en de woordenschatmeter ook (woordtrainer.js, woordfamilies.js).
+// Past de gedeelde motor niet aan: alleen ld.alt van de vertaal- en contextleerdoelen.
+
+// [Engels woord, stukje van de Nederlandse betekenis, extra goede antwoorden]
+const WOORD_EXTRA=[
+  ['uniform','schooluniform',['school uniform']],
+  ['interview','sollicitatie',['job interview']],
+  ['forecast','weersverwachting',['weather forecast']],
+  ['foggy','mistig',['misty']],
+  ['tease','pesten',['bully']],
+  ['honest','eerlijk',['fair']],
+  ['rude','onbeleefd',['impolite']],
+  ['science','natuurkunde',['physics']],
+  ['earn','verdienen',['deserve']],
+  ['price','prijs',['prize']],
+  ['card','kaart',['ticket']],
+  ['wrap','inpakken',['pack']],
+  ['break','pauze',['playtime']],
+  ['lesson','les',['class']],
+  ['mess','rommel',['rubbish','junk']],
+  ['poor','arm',['arm']],
+  ['scared','bang',['afraid','frightened']],
+  ['afraid','bang',['scared','frightened']]
+];
+function woordExtra(w,bet){
+  const k=String(w||'').toLowerCase(), b=String(bet||'').toLowerCase();
+  return WOORD_EXTRA.filter(x=>x[0]===k&&b.includes(x[1])).flatMap(x=>x[2]);
+}
+const AM_LOS={grey:'gray',programme:'program',tyre:'tire',mum:'mom',jewellery:'jewelry',pyjamas:'pajamas',licence:'license',defence:'defense',offence:'offense',cheque:'check',plough:'plow',kerb:'curb',moustache:'mustache',storey:'story'};
+function amENVarianten(x){
+  const s=String(x||'').toLowerCase(), uit=new Set();
+  const perWoord=s.split(' ').map(w=>{ const v=(typeof amEN==='function'?amEN(w):[])[0]||AM_LOS[w]||w;
+    return v.replace(/(neighb|col|fav|behavi|harb|flav|hum|lab|hon|rum|vap|savi|endeav)our/g,'$1or') }).join(' ');
+  if(perWoord!==s) uit.add(perWoord);
+  (typeof amEN==='function'?amEN(s):[]).forEach(v=>uit.add(v));
+  return [...uit];
+}
+// alle vormen van één goed antwoord: zonder/met lidwoord, met to, Amerikaanse spelling
+function woordVormen(x){
+  const s=String(x||'').trim(); if(!s) return [];
+  const kaal=s.replace(/^(a|an|the|to) /i,'');
+  const basis=[s,kaal].concat(amENVarianten(kaal));
+  return [...new Set(basis.flatMap(b=>[b,'a '+b,'an '+b,'the '+b,'to '+b]))];
+}
+(function(){
+  if(typeof LDS==='undefined') return;
+  LDS.filter(l=>l.dom==='W'&&/\.vertalen$/.test(l.id)&&typeof l.alt==='function').forEach(ld=>{
+    const oud=ld.alt;
+    ld.alt=v=>{ const e=v&&v.e||{}; const basis=[e.w].concat(oud(v)||[],woordExtra(e.w,e.bet));
+      return [...new Set(basis.flatMap(woordVormen))].filter(x=>x!==e.w) };
+  });
+  // context: de eerste letter staat er al; wie alleen de rest typt (imetable bij t…) heeft het woord ook goed
+  LDS.filter(l=>l.dom==='W'&&/\.context$/.test(l.id)&&typeof l.alt==='function').forEach(ld=>{
+    const oud=ld.alt;
+    ld.alt=v=>{ const e=v&&v.e||{}, w=String(e.w||''); const extra=w.length>=4&&!/\s/.test(w)?[w.slice(1)]:[];
+      return [...new Set((oud(v)||[]).concat(extra,amENVarianten(w)))] };
+  });
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
@@ -14428,7 +14521,7 @@ const wtBand=n=>n<=6?'A1':n<=9?'A2':n===10?'B1':n===11?'B2':'C1';
 let _wtAlle=null;
 function wtAlle(){
   if(_wtAlle) return _wtAlle;
-  const m=new Map(), voeg=(e,niv,thema)=>{ if(!e||!e.w) return; const k=e.w.toLowerCase(); if(m.has(k)) return; m.set(k,{w:e.w,bet:e.bet,zin:e.zin||'',pic:e.pic||'',niv,band:wtBand(niv),thema}) };
+  const m=new Map(), voeg=(e,niv,thema)=>{ if(!e||!e.w) return; const k=e.w.toLowerCase(); if(m.has(k)) return; m.set(k,{w:e.w,bet:e.bet,zin:e.zin||'',pic:e.pic||'',syn:e.syn||'',niv,band:wtBand(niv),thema}) };
   (typeof WT_BESTAAND!=='undefined'?WT_BESTAAND:[]).slice().sort((a,b)=>a.niv-b.niv).forEach(t=>t.lijst.forEach(e=>voeg(e,Math.max(3,t.niv),t.naam)));
   (typeof WT_THEMAS!=='undefined'?WT_THEMAS:[]).slice().sort((a,b)=>a.niv-b.niv).forEach(t=>t.w.forEach(r=>{ const [w,bet,zin]=r.split('|').map(x=>(x||'').trim()); voeg({w,bet,zin},t.niv,t.naam) }));
   return _wtAlle=[...m.values()];
@@ -14519,13 +14612,24 @@ SCHERMEN.wtKaart=function(){
 function wtSpreek(){ if(!WT) return; try{ spreek(WT.rij[WT.i].e.w) }catch(e){} }
 function wtIntroKlaar(){ const k=WT.rij[WT.i]; k.intro=false; go('wtKaart') }
 const wtNorm=x=>String(x||'').toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/^to /,'').replace(/[.!?]$/,'').trim();
+// keuring 27-12: ook goed bij zelf typen: met of zonder lidwoord (the Netherlands, a cat), Amerikaanse spelling (neighbor),
+// een ander woord uit de lijst met dezelfde Nederlandse betekenis (bang: scared of afraid), het synoniem en vaste extra's
+const wtKaal=x=>wtNorm(x).replace(/^(a|an|the) /,'');
+function wtGoedSet(e){
+  const delen=b=>String(b||'').split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const mijn=delen(e.bet), w=[e.w,e.syn].concat(wtAlle().filter(x=>x!==e&&delen(x.bet).some(d=>mijn.includes(d))).map(x=>x.w));
+  if(typeof woordExtra==='function') w.push(...woordExtra(e.w,e.bet));
+  const set=new Set(); w.filter(Boolean).forEach(x=>{ const k=wtKaal(x); set.add(k); if(typeof amENVarianten==='function') amENVarianten(k).forEach(y=>set.add(y)) });
+  return set;
+}
+function wtIsGoed(e,a){ const k=wtKaal(a); return !!k&&wtGoedSet(e).has(k) }
 function wtTyp(weetNiet){
   const k=WT.rij[WT.i], el=document.getElementById('wtIn'); if(!el||k.af) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
-  const goed=!weetNiet&&a===wtNorm(k.e.w);
+  const goed=!weetNiet&&wtIsGoed(k.e,a), ander=goed&&wtKaal(a)!==wtKaal(k.e.w);
   // dyslexiemodus of één letter verschil bij een lang woord: bijna goed, telt als goed maar laat de spelling zien
   const bijna=!goed&&!weetNiet&&a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1;
-  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:'');
+  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:ander?'✓ Goed! Op deze kaart staat:':'');
   el.disabled=true; el.classList.add(goed||bijna?'goed':'fout');
 }
 function wtAntwoord(i){
@@ -14655,7 +14759,7 @@ function wmAntwoord(i){ if(!WM) return; wmNoteer(i===0,i===-1,false) }
 function wmTyp(weetNiet){
   const k=WM.rij[WM.i], el=document.getElementById('wmIn'); if(!el) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
-  const goed=!weetNiet&&(a===wtNorm(k.e.w)||(a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1));
+  const goed=!weetNiet&&(wtIsGoed(k.e,a)||(a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1));
   wmNoteer(goed,weetNiet,true);
 }
 function wmStoppen(){ WM=null; go('woorden') }

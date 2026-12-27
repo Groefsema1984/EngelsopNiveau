@@ -252,14 +252,18 @@ woordenEN(6,'reizen','Op reis',[
 woordenEN(6,'natuur','Natuur en milieu',[
   'environment|milieu|We must protect the ~.|🌱','rubbish|afval|Put your ~ in the bin.|🗑️|litter|','recycle|recyclen|We ~ paper and glass.|♻️','pollution|vervuiling|Cars cause air ~.|🏭',
   'forest|bos|Many animals live in the ~.|🌲|woods|','plastic|plastic|There is too much ~ in the sea.|🧴','save|redden, besparen|Turn off the light to ~ energy.|💡|protect|waste','waste|verspillen|Don\'t ~ water!|🚰||save',
-  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|✅||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
+  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|✅||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge',
+  'climate|klimaat|The ~ is getting warmer.|🌍']);
 woordenEN(6,'media','Telefoon, internet en media',[
   'screen|scherm|Don\'t look at a ~ before bed.|📱','download|downloaden|You can ~ the app for free.|⬇️','password|wachtwoord|Never share your ~.|🔑','message|bericht|I sent you a ~.|💬',
   'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|I ~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
   'follower|volger|He has a thousand ~s.|👥','news|nieuws|I watch the ~ every evening.|📰',
   'app|app|I use this ~ to learn English.|📱||',
   'laptop|laptop|I do my homework on my ~.|💻||',
-  'link|link|Can you send me the ~ to the video?|🔗||']);
+  'link|link|Can you send me the ~ to the video?|🔗||',
+  'keyboard|toetsenbord|Type your name on the ~.|⌨️',
+  'headphones|koptelefoon|Put on your ~ and listen.|🎧',
+  'charger|oplader|Can I borrow your phone ~?|🔌']);
 
 // ---------- Niveau 6: luisteren ----------
 luisterEN(6,'verhaal','Verhalen en gesprekken',[

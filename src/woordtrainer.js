@@ -19,7 +19,7 @@ const wtBand=n=>n<=6?'A1':n<=9?'A2':n===10?'B1':n===11?'B2':'C1';
 let _wtAlle=null;
 function wtAlle(){
   if(_wtAlle) return _wtAlle;
-  const m=new Map(), voeg=(e,niv,thema)=>{ if(!e||!e.w) return; const k=e.w.toLowerCase(); if(m.has(k)) return; m.set(k,{w:e.w,bet:e.bet,zin:e.zin||'',pic:e.pic||'',niv,band:wtBand(niv),thema}) };
+  const m=new Map(), voeg=(e,niv,thema)=>{ if(!e||!e.w) return; const k=e.w.toLowerCase(); if(m.has(k)) return; m.set(k,{w:e.w,bet:e.bet,zin:e.zin||'',pic:e.pic||'',syn:e.syn||'',niv,band:wtBand(niv),thema}) };
   (typeof WT_BESTAAND!=='undefined'?WT_BESTAAND:[]).slice().sort((a,b)=>a.niv-b.niv).forEach(t=>t.lijst.forEach(e=>voeg(e,Math.max(3,t.niv),t.naam)));
   (typeof WT_THEMAS!=='undefined'?WT_THEMAS:[]).slice().sort((a,b)=>a.niv-b.niv).forEach(t=>t.w.forEach(r=>{ const [w,bet,zin]=r.split('|').map(x=>(x||'').trim()); voeg({w,bet,zin},t.niv,t.naam) }));
   return _wtAlle=[...m.values()];
@@ -110,13 +110,24 @@ SCHERMEN.wtKaart=function(){
 function wtSpreek(){ if(!WT) return; try{ spreek(WT.rij[WT.i].e.w) }catch(e){} }
 function wtIntroKlaar(){ const k=WT.rij[WT.i]; k.intro=false; go('wtKaart') }
 const wtNorm=x=>String(x||'').toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/^to /,'').replace(/[.!?]$/,'').trim();
+// keuring 27-12: ook goed bij zelf typen: met of zonder lidwoord (the Netherlands, a cat), Amerikaanse spelling (neighbor),
+// een ander woord uit de lijst met dezelfde Nederlandse betekenis (bang: scared of afraid), het synoniem en vaste extra's
+const wtKaal=x=>wtNorm(x).replace(/^(a|an|the) /,'');
+function wtGoedSet(e){
+  const delen=b=>String(b||'').split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const mijn=delen(e.bet), w=[e.w,e.syn].concat(wtAlle().filter(x=>x!==e&&delen(x.bet).some(d=>mijn.includes(d))).map(x=>x.w));
+  if(typeof woordExtra==='function') w.push(...woordExtra(e.w,e.bet));
+  const set=new Set(); w.filter(Boolean).forEach(x=>{ const k=wtKaal(x); set.add(k); if(typeof amENVarianten==='function') amENVarianten(k).forEach(y=>set.add(y)) });
+  return set;
+}
+function wtIsGoed(e,a){ const k=wtKaal(a); return !!k&&wtGoedSet(e).has(k) }
 function wtTyp(weetNiet){
   const k=WT.rij[WT.i], el=document.getElementById('wtIn'); if(!el||k.af) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
-  const goed=!weetNiet&&a===wtNorm(k.e.w);
+  const goed=!weetNiet&&wtIsGoed(k.e,a), ander=goed&&wtKaal(a)!==wtKaal(k.e.w);
   // dyslexiemodus of één letter verschil bij een lang woord: bijna goed, telt als goed maar laat de spelling zien
   const bijna=!goed&&!weetNiet&&a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1;
-  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:'');
+  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:ander?'✓ Goed! Op deze kaart staat:':'');
   el.disabled=true; el.classList.add(goed||bijna?'goed':'fout');
 }
 function wtAntwoord(i){

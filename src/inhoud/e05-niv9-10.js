@@ -12,7 +12,9 @@ woordenEN(9,'techniek','Technologie',[
   'device|apparaat|Switch off all electronic ~s.|📱|gadget|','invent|uitvinden|Who ~ed the telephone?|💡||','robot|robot|A ~ can clean the floor.|🤖','battery|batterij, accu|My phone ~ is almost empty.|🔋',
   'update|bijwerken, update|You need to ~ the app.|🔄','connection|verbinding|The internet ~ is very slow.|📶','digital|digitaal|We use ~ textbooks at school.|💻||analogue','delete|verwijderen|Did you ~ that photo?|🗑️|remove|',
   'reliable|betrouwbaar|Is this website ~?|✅|trustworthy|unreliable','screen time|schermtijd|Parents worry about ~.|⏱️','user|gebruiker|The app has millions of ~s.|👤','privacy|privacy|Protect your ~ online.|🔒',
-  'install|installeren|You have to ~ the app first.|⬇️|set up|uninstall','wireless|draadloos|I use ~ headphones.|🎧|cordless|wired','online|online, met internet|Are you ~ right now?|🌐|connected|offline','repair|repareren|Can you ~ my laptop?|🔧|fix|break','upload|uploaden|She ~ed the video to YouTube.|⬆️||download','advanced|geavanceerd|This is a very ~ computer.|🚀|sophisticated|basic']);
+  'install|installeren|You have to ~ the app first.|⬇️|set up|uninstall','wireless|draadloos|I use ~ headphones.|🎧|cordless|wired','online|online, met internet|Are you ~ right now?|🌐|connected|offline','repair|repareren|Can you ~ my laptop?|🔧|fix|break','upload|uploaden|She ~ed the video to YouTube.|⬆️||download','advanced|geavanceerd|This is a very ~ computer.|🚀|sophisticated|basic',
+  'socket|stopcontact|Plug the charger into the ~ on the wall.|🔌',
+  'cable|kabel|This ~ is too short to reach the socket.|']);
 woordenEN(9,'reizen','Reizen en vervoer',[
   'destination|bestemming|Our final ~ is Rome.|📍','departure|vertrek|The ~ is at 7.30.|🛫||arrival','arrival|aankomst|Check the ~ time on the board.|🛬||departure','delay|vertraging|There is a two-hour ~.|⏳',
   'cancel|afzeggen, annuleren|The flight was ~led because of the storm.|❌||book','book|boeken, reserveren|We ~ed a hotel online.|📅|reserve|cancel','accommodation|accommodatie, verblijf|The price includes ~.|🏨','luggage|bagage|You can take one piece of hand ~.|🧳|baggage|',

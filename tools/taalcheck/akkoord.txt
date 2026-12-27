@@ -120,6 +120,7 @@ EN_A_VS_AN | a | My uncle rides a m….
 EN_A_VS_AN | a | Na a of an komt één ding, geen meervoud.
 EN_A_VS_AN | a | She is a f… singer.
 EN_A_VS_AN | a | Speel "I spy" met a en an: I spy an apple, a cup…
+EN_A_VS_AN | a | The birds built a n… in the tree.
 EN_A_VS_AN | a | The shoes were broken, so I asked for a r….
 EN_A_VS_AN | an | Na a of an komt één ding, geen meervoud.
 EN_A_VS_AN | an | a voor een medeklinkerklank (a dog), an voor een klinkerklank (an apple, an hour).
@@ -384,6 +385,12 @@ NL_MULTITOKEN_SPELLING_TWO | call off | call off past hier niet. Het goede woord
 NL_MULTITOKEN_SPELLING_TWO | go ahead | Het programma gaat wel door: will still go ahead!
 NL_MULTITOKEN_SPELLING_TWO | little energy | De tekst zegt niet dat koala's lui zijn. Er staat: That is because their food gives them very little energy.
 NL_MULTITOKEN_SPELLING_TWO | new school | Je Engelse vriendin Amy schreef: What is your new school like? Do you like your teachers? Je antwoordt. Welk antwoord is het best?
+NL_MULTITOKEN_SPELLING_TWO | town hall | town hall is een ander woord. dorp = village.
+NL_MULTITOKEN_SPELLING_TWO | town hall | town hall is een ander woord. haven = harbour.
+NL_MULTITOKEN_SPELLING_TWO | town hall | town hall is een ander woord. kruispunt = crossroads.
+NL_MULTITOKEN_SPELLING_TWO | town hall | town hall past hier niet. Het goede woord betekent: dorp.
+NL_MULTITOKEN_SPELLING_TWO | town hall | town hall past hier niet. Het goede woord betekent: kasteel.
+NL_MULTITOKEN_SPELLING_TWO | town hall | town hall past hier niet. Het goede woord betekent: stoep.
 NL_MULTITOKEN_SPELLING_TWO | watch a | Je vriend zegt: Let's watch a film. Jij wilt liever voetballen. Wat zeg je?
 NL_MULTITOKEN_SPELLING_TWO | watch a | We watch a film last night.
 NL_MULTITOKEN_SPELLING_TWO | where I | Tweede voorwaardelijke zin: If + past simple, + would + hele werkwoord. Indirecte rede: She told me that she was tired. Een ingesloten vraag heeft de gewone woo
@@ -403,6 +410,7 @@ NL_SIMPLE_REPLACE_HAVE_FUN | Have fun | That's great! Have fun!
 NL_SIMPLE_REPLACE_HMM | Hmm | Hmm, why
 NL_SIMPLE_REPLACE_IN_THE_END | In the end | In the end, eleven companies sponsored us.
 NL_SIMPLE_REPLACE_IS_WE | is we | Jij en je zus: dat is we, dus our.
+NL_SIMPLE_REPLACE_IS_ZON | is zon | Wat is zon in het Engels?
 NL_SIMPLE_REPLACE_IS_ZON | is zon | Wat is zon in het Engels? ☀️
 NL_SIMPLE_REPLACE_ITS | its | Bezit: my, your, his, her, its, our, their. Let op: its (van het) en it's (it is).
 NL_SIMPLE_REPLACE_ITS | its | Het is its. its = zijn (van een ding of dier), zonder apostrof.
@@ -420,6 +428,7 @@ NL_SIMPLE_REPLACE_PUSH_UP | push up | Dat zegt Emma niet. Emma zegt: but too man
 NL_SIMPLE_REPLACE_PUSH_UP | push up | Over dit onderwerp ging het niet. Emma zegt: but too many tourists push up house prices.
 NL_SIMPLE_REPLACE_RADIO_INTERVIEW | radio interview | A radio interview
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
+NL_SIMPLE_REPLACE_SET_UP | set up | repair betekent: repareren. set up past daar niet bij.
 NL_SIMPLE_REPLACE_SIT | sit | Present continuous gebruik je voor iets wat nu, op dit moment, bezig is (now, at the moment, look!, listen!). Vorm: am / is / are + werkwoord + -ing: She is rea
 NL_SIMPLE_REPLACE_SIT | sit | knit rijmt op sit.
 NL_SIMPLE_REPLACE_TAX | tax | De prijzen stegen nauwelijks: the tax hardly raised prices.
@@ -453,6 +462,7 @@ NL_SIMPLE_REPLACE___ | …. | This bike is too e….
 NL_SIMPLE_REPLACE___ | …. | We do experiments in s….
 NL_SIMPLE_REPLACE___ | …. | We go to London by t….
 NL_SIMPLE_REPLACE___ | …. | We must protect the e….
+NL_SIMPLE_REPLACE___ | …. | We play games o….
 NL_SIMPLE_REPLACE___ | …. | We play outside during the b….
 NL_SIMPLE_REPLACE___ | …. | We spent the day s….
 NL_SIMPLE_REPLACE___ | …. | We swam in the r….
@@ -482,10 +492,13 @@ ON_IN_THE_AFTERNOON | on the afternoon | Let me see. The morning flight is full,
 ON_IN_THE_AFTERNOON | on the afternoon | The morning flight is full, but there are seats on the afternoon flight.
 OUR_OUT | out | We ran out ___ milk, so I went to the shop.
 PASSWORD | password | password is een ander woord. app = app.
+PASSWORD | password | password is een ander woord. bericht = message.
 PASSWORD | password | password is een ander woord. opladen = charge.
 PASSWORD | password | password is een ander woord. plaatsen (online) = post.
 PASSWORD | password | password is een ander woord. scherm = screen.
 PASSWORD | password | password past hier niet. Het goede woord betekent: app.
+PASSWORD | password | password past hier niet. Het goede woord betekent: nieuws.
+PASSWORD | password | password past hier niet. Het goede woord betekent: online.
 PASSWORD | password | password past hier niet. Het goede woord betekent: opladen.
 PASSWORD | password | password past hier niet. Het goede woord betekent: plaatsen (online).
 PASSWORD | password | password past hier niet. Het goede woord betekent: scherm.
@@ -577,6 +590,8 @@ STAM_ZONDER_IK | als delete | Typ een woord dat ongeveer hetzelfde betekent als 
 STAM_ZONDER_IK | als delete | Welk woord betekent ongeveer hetzelfde als delete?
 STAM_ZONDER_IK | als relax | Welk woord betekent ongeveer hetzelfde als relax?
 STAM_ZONDER_IK | betekent cancel | Wat betekent cancel?
+STAM_ZONDER_IK | betekent deer | Wat betekent deer?
+STAM_ZONDER_IK | betekent delete | Wat betekent delete?
 STAM_ZONDER_IK | betekent fever | Wat betekent fever?
 STAM_ZONDER_IK | betekent relax | Wat betekent relax?
 STAM_ZONDER_IK | betekent search | Wat betekent search?
@@ -602,6 +617,7 @@ TO_TOO | , to | entirely convinced, to
 USE_TO_VERB | use to | I use to play the piano when I was young.
 USE_TO_VERB | use to | We use to live in a flat, but now we have a house.
 VLAKBIJ | vlakbij | Het station ligt vlakbij, maar daar staat niets over hulp van het personeel.
+WANT_TO_NN | to l | Nobody likes to l….
 WEEKDAGEN_MAANDEN | April | Wat betekent April?
 WEEKDAGEN_MAANDEN | December | Opening hours: daily 10.00 – 18.00 (closed 24–26 December). Entry is free, but some special exhibitions cost £12.
 WEEKDAGEN_MAANDEN | Donderdag | Je hoorde: Thursday the third of three. Dat betekent: Donderdag de derde van drie.
@@ -626,3 +642,4 @@ XXXYJE | vaak -er | Amerikanen schrijven sommige woorden anders dan Britten. -ou
 XXX_DING | 1I love | 1I love cooking.
 XXX_DING | 2I am | 2I am in Spain.
 XXX_DING | 4A more | 4A more nuanced view is therefore needed.
+YOU_R | you r | Can you r… my laptop?

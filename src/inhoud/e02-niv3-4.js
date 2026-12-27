@@ -8,7 +8,8 @@ woordenEN(3,'huis','In huis',[
   'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|<i class="ik ik-trap"></i>',
   'toilet|wc|Where is the ~, please?|🚽',
   'lamp|lamp|Turn on the ~.|💡',
-  'floor|vloer|My toys are on the ~.|']);
+  'floor|vloer|My toys are on the ~.|',
+  'chair|stoel|Sit on this ~, please.|<i class="ik ik-stoel"></i>']);
 woordenEN(3,'weer','Dagen en weer',[
   'Monday|maandag|On ~ I go to school.|📅','Wednesday|woensdag|On ~ afternoon I play football.|📅','Saturday|zaterdag|On ~ we go shopping.|📅','Sunday|zondag|On ~ I visit grandma.|📅',
   'sun|zon|The ~ is hot.|☀️','rain|regen|I don\'t like the ~.|🌧️','snow|sneeuw|We play in the ~.|❄️','wind|wind|The ~ is strong today.|🌬️',
@@ -23,7 +24,9 @@ woordenEN(3,'sport','Sport en spel',[
   'win|winnen|We always ~!|🏆','park|park|Let\'s go to the ~.|🌳',
   'tennis|tennis|I play ~ with my dad.|🎾',
   'jump|springen|Can you ~ high?|🦘',
-  'goal|doelpunt|We score a ~!|🥅']);
+  'goal|doelpunt|We score a ~!|🥅',
+  'throw|gooien|~ the ball to me!|',
+  'catch|vangen|Can you ~ the ball?|']);
 
 // ---------- Niveau 3: luisteren ----------
 luisterZinnen(3,'woorden','Weer en dagen',[
@@ -217,7 +220,8 @@ zegEN({id:'M3.situaties',niv:3,dom:'M',sub:'situaties',naam:'Iets vragen in de k
 woordenEN(4,'stad','In de stad',[
   'shop|winkel|I buy bread at the ~.|🏪','street|straat|I live in this ~.|🛣️','station|station|The train is at the ~.|🚉','hospital|ziekenhuis|The doctor works in a ~.|🏥',
   'library|bibliotheek|I get books at the ~.|📚','bridge|brug|We walk over the ~.|🌉','car|auto|My dad has a new ~.|🚗','bus stop|bushalte|Wait at the ~.|🚏',
-  'left|links|Turn ~ at the shop.|⬅️','right|rechts|Turn ~ at the bridge.|➡️','money|geld|I have no ~.|💷','cheap|goedkoop|This T-shirt is ~.|🏷️']);
+  'left|links|Turn ~ at the shop.|⬅️','right|rechts|Turn ~ at the bridge.|➡️','money|geld|I have no ~.|💷','cheap|goedkoop|This T-shirt is ~.|🏷️',
+  'church|kerk|The ~ has a tall tower.|⛪']);
 woordenEN(4,'beroepen','Beroepen',[
   'doctor|dokter|The ~ helps sick people.|👩‍⚕️','farmer|boer|The ~ has cows.|👨‍🌾','police officer|politieagent|The ~ stops the car.|👮','cook|kok|The ~ makes soup.|👨‍🍳',
   'nurse|verpleegkundige|The ~ works in a hospital.|💉','firefighter|brandweerman of brandweervrouw|The ~ puts out the fire.|👨‍🚒','pilot|piloot|The ~ flies the plane.|👩‍✈️','shop assistant|verkoper|The ~ helps me find shoes.|🛍️',

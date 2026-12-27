@@ -20,7 +20,7 @@
     if(ld.niv<=4&&ld.pool.some(p=>{ const k=kort(p.goed); return k&&k.soort==='dag' })) continue; // groep 5-6: geen dagen spellen
     ld.antw=v=>{ const k=kort(v.goed); return k?k.a:kaal(v.goed) };
     // keuring 16 (25-12): bij een dag telt ook 'on Sunday', en de kale dag (het getoonde antwoord is 'zondag (Sunday)')
-    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook.concat(k.soort==='dag'?[k.a,'on '+DAG[k.a]]:[]):[] };
+    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook.concat(k.soort==='dag'?[k.a,'on '+DAG[k.a],'next '+DAG[k.a],'this '+DAG[k.a],'on '+DAG[k.a]+' next week','next week '+DAG[k.a],'volgende '+k.a,'aanstaande '+k.a,'deze '+k.a,'komende '+k.a,'volgende week '+k.a,'op '+k.a]:[]):[] };
     ld.fouten=v=>v.fout.map(f=>{ const k=kort(f[0]); return k?[k.a,f[1]||'Luister nog een keer.',f[2]||'luisteren']:null }).filter(Boolean);
     OPEN13.add(ld.id);
   }

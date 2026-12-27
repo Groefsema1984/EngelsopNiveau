@@ -21,7 +21,7 @@ const r=vm.runInContext(`(function(){
       if(!it||it.vorm!=='open'||!/Typ de dag/.test(String(it.vraag))) continue; n++;
       const m=String(it.antw).match(dagAntw); if(!m){ fout.push(ld.id+' getoond antwoord noemt geen Engelse dag: '+it.antw); continue }
       const d=m[1], e=m[2];
-      for(const t of [d,'op '+d,e,e.toLowerCase(),'on '+e,it.antw]){ Q.it=it; zet(t); if(!nakijk().goed) fout.push(ld.id+' "'+t+'" fout gerekend') }
+      for(const t of [d,'op '+d,e,e.toLowerCase(),'on '+e,it.antw,'next '+e,'this '+e,'volgende '+d,'volgende week '+d]){ Q.it=it; zet(t); if(!nakijk().goed) fout.push(ld.id+' "'+t+'" fout gerekend') }
       Q.it=it; zet('gisteren'); if(nakijk().goed) fout.push(ld.id+' "gisteren" goed gerekend');
     } }
   if(n<20) fout.push('te weinig dagvragen gevonden: '+n);

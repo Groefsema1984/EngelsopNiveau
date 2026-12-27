@@ -97,7 +97,7 @@ function wmAntwoord(i){ if(!WM) return; wmNoteer(i===0,i===-1,false) }
 function wmTyp(weetNiet){
   const k=WM.rij[WM.i], el=document.getElementById('wmIn'); if(!el) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
-  const goed=!weetNiet&&(a===wtNorm(k.e.w)||(a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1));
+  const goed=!weetNiet&&(wtIsGoed(k.e,a)||(a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1));
   wmNoteer(goed,weetNiet,true);
 }
 function wmStoppen(){ WM=null; go('woorden') }
