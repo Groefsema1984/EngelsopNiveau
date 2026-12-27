@@ -27,6 +27,5 @@
   const _maakItemVorm=maakItem;
   maakItem=function(id,opt){ return pasOpdracht(_maakItemVorm(id,opt)) };
   globalThis.pasOpdrachtVorm=pasOpdracht;
-  // keuring 16 (25-12): het kopje bij tikvragen zei "woorden", ook als je zinnen aantikt (M1.groeten, M2.eten ...)
-  if(typeof TREDE_LABEL!=='undefined') TREDE_LABEL.tik='Tik de goede antwoorden aan';
+  // het kopje bij tikvragen (woorden, zinnen of antwoorden) komt sinds PR 120 uit de motor: vormLabel(it)
 })();

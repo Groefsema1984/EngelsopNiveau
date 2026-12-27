@@ -1,0 +1,153 @@
+// ===== Beslisschema bij werkwoordsvormen (vraag Sander 27-12, voorbeeld: Taal wwSchemaVD) =====
+// Het kind loopt stap voor stap door een vast schema: welke tijd (signaalwoord), wie doet het, hoe schrijf je het.
+// Daarna schrijft het zelf de vorm op. De motor (thread 20) toont ld.schema(v) als vorm 'schema', ook als
+// spiegelvraag na een fout. Formaat zoals Taal: [{vraag, opties:[[tekst, goed, uitleg bij fout]], vast}].
+// Elke stap wordt per vraag uit de zin en het goede antwoord afgeleid; tools/schematest.js controleert dat
+// elke stap precies één goed antwoord heeft en dat de goede route ook echt bij het antwoord uitkomt.
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/^@/,'').replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+  const en=s=>`<span lang="en">${esc(s)}</span>`;
+  const IRR={be:['was / were','been'],go:['went','gone'],see:['saw','seen'],have:['had','had'],buy:['bought','bought'],eat:['ate','eaten'],
+    write:['wrote','written'],fall:['fell','fallen'],lose:['lost','lost'],sit:['sat','sat'],know:['knew','known'],break:['broke','broken'],
+    read:['read','read'],sing:['sang','sung'],do:['did','done'],make:['made','made'],take:['took','taken'],come:['came','come'],
+    get:['got','got'],give:['gave','given'],run:['ran','run'],swim:['swam','swum'],drink:['drank','drunk'],sleep:['slept','slept'],
+    teach:['taught','taught'],bring:['brought','brought'],think:['thought','thought'],find:['found','found'],tell:['told','told'],
+    say:['said','said'],leave:['left','left'],meet:['met','met'],speak:['spoke','spoken'],steal:['stole','stolen'],ride:['rode','ridden'],
+    fly:['flew','flown'],forget:['forgot','forgotten'],begin:['began','begun'],win:['won','won'],build:['built','built'],send:['sent','sent']};
+  const KLINKER=/[aeiou]/;
+  // spelling van -ed, -s en -ing (regelmatig)
+  const edVorm=w=>/e$/.test(w)?'d':/[^aeiou]y$/.test(w)?'ied':/^[^aeiou]*[aeiou][bdgmnpt]$/.test(w)?'dubbel':'ed';
+  const maakEd=w=>{ const s=edVorm(w); return s==='d'?w+'d':s==='ied'?w.slice(0,-1)+'ied':s==='dubbel'?w+w.slice(-1)+'ed':w+'ed' };
+  const sVorm=w=>w==='have'?'has':/(s|sh|ch|x|o)$/.test(w)?'es':/[^aeiou]y$/.test(w)?'ies':'s';
+  const maakS=w=>{ const s=sVorm(w); return s==='has'?'has':s==='es'?w+'es':s==='ies'?w.slice(0,-1)+'ies':w+'s' };
+  const ingVorm=w=>/ie$/.test(w)?'ie':/[^e]e$/.test(w)?'e':/^[^aeiou]*[aeiou][bdgmnpt]$/.test(w)?'dubbel':'ing';
+  const maakIng=w=>{ const s=ingVorm(w); return s==='ie'?w.slice(0,-2)+'ying':s==='e'?w.slice(0,-1)+'ing':s==='dubbel'?w+w.slice(-1)+'ing':w+'ing' };
+
+  // zin, werkwoord tussen haakjes en onderwerp
+  function ontleed(v){
+    const zin=kaal(v.vraag), m=zin.match(/\(([^)]+)\)/), haak=m?m[1].split('/').map(x=>x.trim()):[];
+    const ww=haak.length?haak[haak.length-1]:'', bijwoord=haak.length>1?haak[0]:'';
+    // onderwerp: het stukje vóór het (eerste) gat, na het laatste leesteken, zonder tijdsbepaling vooraan en zonder bijwoord achteraan
+    let voor=zin.split('___')[0];
+    voor=voor.split(/[.!?,–]\s/).pop().split(/\b(?:while|when)\b/i).pop().trim();
+    voor=voor.replace(/^(yesterday|last (summer|night|week|saturday|year)|this (week|morning)|at (ten o'clock last night|this time yesterday)|when [^,]+|while [^,]+)\s*/i,'');
+    voor=voor.replace(/\s+(always|usually|often|never|sometimes)$/i,'').trim();
+    let ond=/^(what|where|who|how|why|have|has|did|do|does|was|were)\b/i.test(voor)?'':voor;
+    if(!ond){ const na=zin.split('___')[1]||''; const n=na.trim().match(/^(you|it|he|she|we|they|I)\b/i); ond=n?n[1]:'' }   // vraag: ___ you finished?
+    return {zin,ww,bijwoord,ond};
+  }
+  const DERDE=/^(he|she|it)$/i, MEER=/^(i|you|we|they)$/i;
+  // he/she/it, of I/you/we/they: afgeleid van het onderwerp; bij twijfel van het goede antwoord
+  function persoon(ond,derdeVolgensAntw){
+    if(DERDE.test(ond)) return 'hij'; if(/^i$/i.test(ond)) return 'ik'; if(MEER.test(ond)) return 'mv';
+    if(/\b(and)\b/i.test(ond)||/(s|children|people)$/i.test(ond.split(' ').pop())&&!/(bus|class)$/i.test(ond)) return derdeVolgensAntw===true?'hij':'mv';
+    return derdeVolgensAntw===false?'mv':'hij';
+  }
+  const wieStap=(ond,p,keuze)=>({vraag:`Wie doet het? Het onderwerp is ${en(ond||'…')}.`,vast:true,opties:keuze(p)});
+  const wieS=p=>[['he, she of it (één persoon of ding): er komt een -s achter',p==='hij','Het onderwerp is I, you, we of they (of meer dan één): dan komt er geen -s achter.'],
+    ['I, you, we of they (of meer dan één): geen -s',p!=='hij','Eén persoon of ding is he, she of it: dan komt er een -s achter.']];
+  const wieBe=p=>[['I: am',p==='ik','Het onderwerp is niet I.'],['he, she of it (één persoon of ding): is',p==='hij','Het onderwerp is niet he, she of it.'],
+    ['you, we of they (of meer dan één): are',p==='mv','Het onderwerp is niet you, we of they.']];
+  const wieWas=p=>[['I, he, she of it: was',p!=='mv','Bij you, we en they (en meer dan één) hoort were.'],['you, we of they (of meer dan één): were',p==='mv','Bij I, he, she en it hoort was.']];
+  const wieHave=p=>[['he, she of it (één persoon of ding): has',p==='hij','Bij I, you, we en they (en meer dan één) hoort have.'],['I, you, we of they (of meer dan één): have',p!=='hij','Bij he, she en it (één persoon of ding) hoort has.']];
+
+  // signaalwoord in de zin → welke tijd
+  const SIGNAAL=[
+    [/\b(at the moment|right now|now|this week)\b|^(look|listen|be quiet)!/i,'nu'],
+    [/\b(yesterday|last (summer|night|week|saturday|year)|(\w+ \w+ )?ago|this morning|in (19|20)\d\d)\b/i,'vroeger'],
+    [/\b(since|ever|never|just|already|yet|so far|how long)\b/i,'perfect'],
+    [/\b(every \w+|always|usually|often|never|sometimes)\b/i,'gewoonte']];
+  // alleen de signaalwoorden die bij de keuze in dit leerdoel horen
+  function signaal(zin,soorten){ for(const [re,s] of SIGNAAL){ if(soorten&&!soorten.includes(s)) continue; const m=zin.match(re); if(m) return {w:m[0],soort:s} } return null }
+  const tijdVraag=(zin,zonder,soorten)=>{ const s=signaal(zin,soorten); return s?`Welke tijd is het? Kijk naar het signaalwoord: ${en(s.w)}${/!$/.test(s.w)?'':'.'}`:`Welke tijd is het? Er staat geen signaalwoord: ${zonder}` };
+  const SOORT={ps:'gewoonte',pc:'nu',past:'vroeger',pp:'perfect'};
+  const tijdStap=(zin,goed,zonder,fbs)=>({vraag:tijdVraag(zin,zonder,[SOORT[goed]].concat(goed==='ps'?['nu']:goed==='pc'?['gewoonte']:[])),vast:true,opties:[
+    ['Present simple: een gewoonte of een feit',goed==='ps',fbs.ps],
+    ['Present continuous: nu of tijdelijk bezig',goed==='pc',fbs.pc],
+    ['Past simple: in het verleden gebeurd en klaar',goed==='past',fbs.past]].concat(goed==='pp'||fbs.pp?[['Present perfect: in het verleden begonnen of gebeurd, nu nog belangrijk',goed==='pp',fbs.pp]]:[])});
+  const sSpelling=w=>{ const s=sVorm(w); return {vraag:`Hoe schrijf je ${en(w)} met de -s?`,vast:true,opties:[
+    ['Gewoon -s erachter',s==='s',`Na s, sh, ch, x of o komt -es. Medeklinker + y wordt -ies. Hier: ${esc(maakS(w))}.`],
+    ['-es erachter (na s, sh, ch, x of o)',s==='es',`${esc(w)} eindigt niet op s, sh, ch, x of o.`],
+    ['Medeklinker + y wordt -ies',s==='ies',`${esc(w)} eindigt niet op medeklinker + y.`],
+    ['Uitzondering: have wordt has',s==='has',`${esc(w)} is geen uitzondering. Alleen have wordt has.`]]} };
+  const ingSpelling=w=>{ const s=ingVorm(w); return {vraag:`Hoe schrijf je ${en(w)} met -ing?`,vast:true,opties:[
+    ['Gewoon -ing erachter',s==='ing',`Hier verandert er iets: ${esc(maakIng(w))}.`],
+    ['De e aan het eind valt weg',s==='e',`${esc(w)} eindigt niet op een e die wegvalt.`],
+    ['De laatste medeklinker wordt dubbel (korte klank)',s==='dubbel',`Bij ${esc(w)} wordt de laatste letter niet dubbel.`],
+    ['ie wordt y',s==='ie',`${esc(w)} eindigt niet op ie.`]].filter(o=>o[1]||o[0]!=='ie wordt y')} };
+  const edSpelling=w=>{ const s=edVorm(w); return {vraag:`Hoe schrijf je ${en(w)} in de verleden tijd? Het is een regelmatig werkwoord.`,vast:true,opties:[
+    ['Gewoon -ed erachter',s==='ed',`Hier verandert er iets: ${esc(maakEd(w))}.`],
+    ['Alleen -d (het werkwoord eindigt op e)',s==='d',`${esc(w)} eindigt niet op een e.`],
+    ['Medeklinker + y wordt -ied',s==='ied',`${esc(w)} eindigt niet op medeklinker + y.`],
+    ['Laatste medeklinker dubbel + -ed (korte klank)',s==='dubbel',`Bij ${esc(w)} wordt de laatste letter niet dubbel.`]]} };
+  const regStap=(w,regelmatig)=>({vraag:`Is ${en(w)} regelmatig of onregelmatig?`,vast:true,opties:[
+    ['Regelmatig: er komt -ed achter',regelmatig,`${esc(w)} is onregelmatig. Die vormen leer je uit je hoofd.`],
+    ['Onregelmatig: een eigen vorm die je uit je hoofd leert',!regelmatig,`${esc(w)} is regelmatig: er komt -ed achter.`]]});
+  const irrStap=(w,welke,goed)=>{ const f=IRR[w]; const andere=welke===0?f[1]:f[0];
+    const opts=[[goed,true]]; if(andere!==goed&&!/\//.test(andere)) opts.push([andere,false,welke===0?`${esc(andere)} is het voltooid deelwoord (na have). De verleden tijd is ${esc(goed)}.`:`${esc(andere)} is de verleden tijd. Na have/has komt het voltooid deelwoord: ${esc(goed)}.`]);
+    if(w==='be'&&welke===1) opts.push(['was',false,'was is de verleden tijd. Na have of has komt het voltooid deelwoord: been.'],['be',false,'be is het hele werkwoord. Na have of has komt het voltooid deelwoord: been.']);
+    if(maakEd(w)!==goed&&w!=='be') opts.push([maakEd(w),false,`${esc(w)} is onregelmatig: geen -ed.`]);
+    return {vraag:welke===0?`Wat is de verleden tijd van ${en(w)}?`:`Wat is het voltooid deelwoord van ${en(w)}?`,opties:opts.map(o=>[en(o[0]),o[1],o[2]])} };
+  const zet=(ld,f)=>{ if(LD[ld]&&LD[ld].antw) LD[ld].schema=v=>{ try{ return f(v) }catch(e){ return null } } };
+
+  // ---------- G5.simple: present simple ----------
+  zet('G5.simple',v=>{ const o=ontleed(v), g=kaal(v.goed), derde=g!==o.ww, p=persoon(o.ond,derde);
+    const st=[tijdStap(o.zin,'ps','het is een gewoonte of een feit.',{pc:'Er gebeurt niets op dit moment: het is een gewoonte of een feit.',past:'Het gaat niet over vroeger.'}),wieStap(o.ond,p,wieS)];
+    if(p==='hij') st.push(sSpelling(o.ww)); return st });
+
+  // ---------- G5.ontkennen: don't / doesn't ----------
+  zet('G5.ontkennen',v=>{ const o=ontleed(v), g=kaal(v.goed), na=(o.zin.split('___')[1]||'').trim().split(/\s+/)[0].replace(/[.,!?]/g,'');
+    const p=persoon(o.ond,/doesn/.test(g));
+    return [{vraag:`Welk werkwoord staat er na het gat? ${en(na)}. Is dat een vorm van to be (am, is, are)?`,vast:true,opties:[
+        ['Nee, een gewoon werkwoord: je ontkent met don\'t of doesn\'t',true,'am, is en are zijn vormen van to be. Hier staat een gewoon werkwoord: dan gebruik je don\'t of doesn\'t.'],
+        ['Ja: je ontkent met isn\'t of aren\'t',false,'Hier staat een gewoon werkwoord, geen am, is of are. Dan gebruik je don\'t of doesn\'t.']]},
+      wieStap(o.ond,p,q=>[['he, she of it (één persoon of ding): doesn\'t',q==='hij','Bij I, you, we en they (en meer dan één) hoort don\'t.'],['I, you, we of they (of meer dan één): don\'t',q!=='hij','Bij he, she en it (één persoon of ding) hoort doesn\'t.']]),
+      {vraag:`Wat komt er na don't of doesn't?`,vast:true,opties:[[`Het hele werkwoord, zonder -s: ${na}`,true],[`Het werkwoord met -s: ${maakS(na)}`,false,`Na doesn't komt nooit een -s: doesn't ${esc(na)}.`]].map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])}] });
+
+  // ---------- G5.continuous: present continuous ----------
+  zet('G5.continuous',v=>{ const o=ontleed(v), g=kaal(v.goed), be=g.split(' ')[0].toLowerCase(), p=be==='am'?'ik':be==='is'?'hij':'mv';
+    return [tijdStap(o.zin,'pc','het gebeurt op dit moment.',{ps:'Het gebeurt nu, op dit moment. Geen gewoonte.',past:'Het gaat niet over vroeger: het gebeurt nu.'}),
+      wieStap(o.ond,p,wieBe),ingSpelling(o.ww)] });
+
+  // ---------- G6.past: past simple ----------
+  zet('G6.past',v=>{ const o=ontleed(v), g=kaal(v.goed), reg=!IRR[o.ww];
+    return [tijdStap(o.zin,'past','het gebeurde al en is klaar.',{ps:'Het is geen gewoonte nu: het gebeurde in het verleden.',pc:'Het is niet nu bezig: het gebeurde in het verleden.'}),
+      regStap(o.ww,reg),reg?edSpelling(o.ww):irrStap(o.ww,0,g)] });
+
+  // ---------- G7.simplecont: present simple of continuous ----------
+  zet('G7.simplecont',v=>{ const o=ontleed(v), g=kaal(v.goed), cont=/ing$/.test(g);
+    const zonder=cont?'het gebeurt op dit moment.':(/^(know|want|like|love|need)$/.test(o.ww)?`${o.ww} staat bijna nooit in de -ing-vorm.`:'het is een feit.');
+    const fb={ps:'Het gebeurt nu of tijdelijk: present continuous.',pc:/^(know|want|like|love|need)$/.test(o.ww)?`${o.ww} staat bijna nooit in de -ing-vorm: present simple.`:'Het is een gewoonte of een feit: present simple.',past:'Het gaat niet over vroeger.'};
+    const st=[tijdStap(o.zin,cont?'pc':'ps',zonder.replace(/^(\w+) staat/,(m,w)=>w+' staat'),fb)];
+    if(cont){ const be=g.split(' ')[0].toLowerCase(); st.push(wieStap(o.ond,be==='am'?'ik':be==='is'?'hij':'mv',wieBe),ingSpelling(o.ww)) }
+    else { const p=persoon(o.ond,g!==o.ww); st.push(wieStap(o.ond,p,wieS)); if(p==='hij') st.push(sSpelling(o.ww)) }
+    return st });
+
+  // ---------- G8.pastcont: past simple of past continuous ----------
+  zet('G8.pastcont',v=>{ const o=ontleed(v), g=kaal(v.goed), cont=/ing$/.test(g)||/^(was|were)$/i.test(g);
+    const st=[{vraag:'Was het in het verleden een tijdje bezig, of was het een korte actie?',vast:true,opties:[
+      ['Een tijdje bezig (toen er iets anders gebeurde): past continuous, was / were + -ing',cont,'Het is een korte actie die gebeurde: past simple.'],
+      ['Een korte actie die gebeurde: past simple',!cont,'Het was een tijdje bezig toen er iets anders gebeurde: past continuous.']]}];
+    if(cont){ const be=g.split(' ')[0].toLowerCase(); st.push(wieStap(o.ond,be==='was'?'hij':'mv',wieWas)); if(/ing$/.test(g)) st.push(ingSpelling(o.ww)) }
+    else { const reg=!IRR[o.ww]; st.push(regStap(o.ww,reg),reg?edSpelling(o.ww):irrStap(o.ww,0,g)) }
+    return st });
+
+  // ---------- G9.perfect: present perfect ----------
+  zet('G9.perfect',v=>{ const o=ontleed(v), g=kaal(v.goed), woorden=g.replace(/…/g,' ').split(/\s+/).filter(Boolean);
+    // alleen het voltooid deelwoord gevraagd (have/has staat al in de zin): dan geen stap voor have/has
+    const alleenDeel=woorden.length===1&&!/^(have|has)(n't)?$/i.test(woorden[0]);
+    const aux=woorden[0].toLowerCase().replace(/n't$/,''), deel=alleenDeel?woorden[0]:woorden.length>1?woorden[woorden.length-1]:'';
+    const st=[tijdStap(o.zin,'pp','het gebeurde in het verleden en het gevolg is nu nog belangrijk.',{ps:'Het gaat over iets wat al gebeurd is (of tot nu toe duurt): present perfect.',pc:'Het is niet nu bezig: present perfect.',past:'Er staat geen tijdstip in het verleden bij, en het is nu nog belangrijk (of het duurt tot nu): present perfect.',pp:''}),
+      wieStap(o.ond,aux==='has'?'hij':'mv',wieHave)].slice(0,alleenDeel?1:2);
+    if(deel&&o.ww){ const reg=!IRR[o.ww]; st.push(regStap(o.ww,reg)); st.push(reg?Object.assign(edSpelling(o.ww),{vraag:`Hoe schrijf je het voltooid deelwoord van ${en(o.ww)}? Het is een regelmatig werkwoord.`}):irrStap(o.ww,1,deel)) }
+    // never, already, just, ever: tussen have/has en het voltooid deelwoord
+    // (niet bij already: "have seen this film already" is ook goed Engels)
+    if(/^(never|just|ever)$/.test(o.bijwoord)&&!alleenDeel&&deel){ const h=woorden[0].toLowerCase(), b=o.bijwoord, O=o.ond||'I', uitl=`${esc(b)} staat tussen ${h} en het voltooid deelwoord: ${esc(h)} ${esc(b)} ${esc(deel)}.`;
+      st.push({vraag:`Waar komt ${en(b)}?`,vast:true,opties:[[`Tussen ${h} en het voltooid deelwoord: ${O} ${h} ${b} ${deel}`,true],[`Na het voltooid deelwoord: ${O} ${h} ${deel} ${b}`,false,uitl]].map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])}) }
+    // not: have/has + n't
+    if(o.bijwoord==='not'&&deel){ const h=woorden[0].toLowerCase().replace(/n't$/,'');
+      st.push({vraag:'Hoe maak je het ontkennend?',vast:true,opties:[[`${h}n't + voltooid deelwoord: ${h}n't ${deel}`,true],[`didn't + werkwoord: didn't ${o.ww}`,false,'Dit is present perfect: je ontkent met haven\'t of hasn\'t.']].map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])}) }
+    return st });
+
+  globalThis.SCHEMA_EN={ontleed,maakEd,maakS,maakIng,IRR};
+})();

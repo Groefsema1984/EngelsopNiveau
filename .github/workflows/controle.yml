@@ -108,6 +108,7 @@ jobs:
           node tools/aanpaktest.js
           node tools/opdrachtvormtest.js
           node tools/dagantwoordtest.js
+      - run: node tools/schematest.js
           node tools/signaaltest.js
           node tools/afwisseltest.js
           node tools/toetsafwisseltest.js
