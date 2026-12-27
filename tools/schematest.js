@@ -27,8 +27,9 @@ const r=vm.runInContext(`(function(){
         if(st.opties.length<2) fout.push(naam+': stap '+(i+1)+' heeft maar één keuze');
         st.opties.filter(o=>!o[1]&&!k(o[2])).forEach(o=>fout.push(naam+': stap '+(i+1)+' foute keuze zonder uitleg: '+k(o[0])));
         const teksten=st.opties.map(o=>k(o[0]).toLowerCase()); if(new Set(teksten).size!==teksten.length) fout.push(naam+': stap '+(i+1)+' heeft twee gelijke keuzes');
-        // leesnorm groep 7-8 (niveau 5-6): hoogstens 15 woorden per zin
-        if(ld.niv<=6) [st.vraag].concat(...st.opties.map(o=>[o[0],o[2]])).forEach(x=>k(x).split(/(?<=[.!?])\s+/).forEach(z=>{ if(z.split(/\s+/).filter(Boolean).length>15) fout.push(naam+': zin te lang voor niveau '+ld.niv+': '+z) }));
+        // leesnorm (KWALITEIT.md): hoogstens 8 woorden per zin tot niveau 2, 12 tot niveau 4, 15 tot niveau 6, daarboven 20
+        const max=ld.niv<=2?8:ld.niv<=4?12:ld.niv<=6?15:20;
+        [st.vraag].concat(...st.opties.map(o=>[o[0],o[2]])).forEach(x=>k(x).split(/(?<=[.!?])\s+/).forEach(z=>{ if(z.split(/\s+/).filter(Boolean).length>max) fout.push(naam+': zin te lang voor niveau '+ld.niv+' ('+max+'): '+z) }));
         goedTekst.push(k(g[0]&&g[0][0]));
         if(DUMP) uit.push('  '+(i+1)+'. '+k(st.vraag)+'\\n     ✓ '+k(g[0]&&g[0][0])+st.opties.filter(o=>!o[1]).map(o=>'\\n     ✗ '+k(o[0])+'  ('+k(o[2])+')').join('')) });
       // route nabouwen uit de goede keuzes
@@ -38,7 +39,7 @@ const r=vm.runInContext(`(function(){
       const spel=/gewoon -s|-es erachter|-ies|have wordt has/.test(t)?'s':/gewoon -ing|e aan het eind valt weg|laatste medeklinker wordt dubbel|ie wordt y/.test(t)?'ing':/gewoon -ed|alleen -d|-ied|dubbel \\+ -ed/.test(t)?'ed':'';
       const irr=/onregelmatig: een eigen vorm/.test(t)?goedTekst[goedTekst.length-1-(/waar komt|ontkennend/.test(k(sc[sc.length-1].vraag).toLowerCase())?1:0)].toLowerCase():'';
       let bouw='';
-      if(ld.id==='G5.ontkennen') bouw=persoonWoord;
+      if(ld.id==='G5.ontkennen') bouw=((goedTekst[1]||'').toLowerCase().match(/: (doesn't|don't)$/)||[])[1];
       else if(/^G(5\\.simple|7\\.simplecont)$/.test(ld.id)&&!/present continuous/.test(goedTekst[0].toLowerCase())) bouw=sKomt?maakS(o.ww):geenS?o.ww:'?';
       else if(/^G(5\\.continuous|7\\.simplecont)$/.test(ld.id)) bouw=persoonWoord+' '+maakIng(o.ww);
       else if(ld.id==='G6.past') bouw=irr||maakEd(o.ww);

@@ -54,12 +54,13 @@
   // signaalwoord in de zin → welke tijd
   const SIGNAAL=[
     [/\b(at the moment|right now|now|this week)\b|^(look|listen|be quiet)!/i,'nu'],
-    [/\b(yesterday|last (summer|night|week|saturday|year)|(\w+ \w+ )?ago|this morning|in (19|20)\d\d)\b/i,'vroeger'],
+    [/\b(yesterday|last (summer|night|week|saturday|year)|(\w+ \w+ )?ago|in (19|20)\d\d)\b/i,'vroeger'],
     [/\b(since|ever|never|just|already|yet|so far|how long)\b/i,'perfect'],
     [/\b(every \w+|always|usually|often|never|sometimes)\b/i,'gewoonte']];
   // alleen de signaalwoorden die bij de keuze in dit leerdoel horen
   function signaal(zin,soorten){ for(const [re,s] of SIGNAAL){ if(soorten&&!soorten.includes(s)) continue; const m=zin.match(re); if(m) return {w:m[0],soort:s} } return null }
-  const tijdVraag=(zin,zonder,soorten)=>{ const s=signaal(zin,soorten); return s?`Welke tijd is het? Kijk naar het signaalwoord: ${en(s.w)}${/!$/.test(s.w)?'':'.'}`:`Welke tijd is het? Er staat geen signaalwoord: ${zonder}` };
+  const tijdVraag=(zin,zonder,soorten)=>{ const s=signaal(zin,soorten); const tweeTijden=s&&/^(never|ever)$/i.test(s.w)?' Dit woord past bij twee tijden. Gaat het om een gewoonte, of om iets wat je tot nu toe (n)ooit hebt meegemaakt?':'';
+    return s?`Welke tijd is het? Kijk naar het signaalwoord: ${en(s.w)}${/!$/.test(s.w)?'':'.'}${tweeTijden}`:`Welke tijd is het? Er staat geen signaalwoord: ${zonder}` };
   const SOORT={ps:'gewoonte',pc:'nu',past:'vroeger',pp:'perfect'};
   const tijdStap=(zin,goed,zonder,fbs)=>({vraag:tijdVraag(zin,zonder,[SOORT[goed]].concat(goed==='ps'?['nu']:goed==='pc'?['gewoonte']:[])),vast:true,opties:[
     ['Present simple: een gewoonte of een feit',goed==='ps',fbs.ps],
@@ -98,9 +99,11 @@
   // ---------- G5.ontkennen: don't / doesn't ----------
   zet('G5.ontkennen',v=>{ const o=ontleed(v), g=kaal(v.goed), na=(o.zin.split('___')[1]||'').trim().split(/\s+/)[0].replace(/[.,!?]/g,'');
     const p=persoon(o.ond,/doesn/.test(g));
-    return [{vraag:`Welk werkwoord staat er na het gat? ${en(na)}. Is dat een vorm van to be (am, is, are)?`,vast:true,opties:[
-        ['Nee, een gewoon werkwoord: je ontkent met don\'t of doesn\'t',true,'am, is en are zijn vormen van to be. Hier staat een gewoon werkwoord: dan gebruik je don\'t of doesn\'t.'],
-        ['Ja: je ontkent met isn\'t of aren\'t',false,'Hier staat een gewoon werkwoord, geen am, is of are. Dan gebruik je don\'t of doesn\'t.']]},
+    const zo=s=>en(s), fb='Bij een gewoon werkwoord zet je don\'t of doesn\'t vóór het werkwoord.';
+    return [{vraag:`Hoe zeg je 'niet' bij een gewoon werkwoord, zoals ${en(na)}?`,vast:true,opties:[
+        ['Met don\'t of doesn\'t vóór het werkwoord',true],
+        [`Met not vóór het werkwoord: ${zo(o.ond+' not '+na)}`,false,fb+' Je zegt niet: '+esc(o.ond)+' not '+esc(na)+'.'],
+        [`Met not achter het werkwoord: ${zo(o.ond+' '+na+' not')}`,false,fb+' Not achter het werkwoord is oud Engels.']]},
       wieStap(o.ond,p,q=>[['he, she of it (één persoon of ding): doesn\'t',q==='hij','Bij I, you, we en they (en meer dan één) hoort don\'t.'],['I, you, we of they (of meer dan één): don\'t',q!=='hij','Bij he, she en it (één persoon of ding) hoort doesn\'t.']]),
       {vraag:`Wat komt er na don't of doesn't?`,vast:true,opties:[[`Het hele werkwoord, zonder -s: ${na}`,true],[`Het werkwoord met -s: ${maakS(na)}`,false,`Na doesn't komt nooit een -s: doesn't ${esc(na)}.`]].map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])}] });
 
@@ -137,7 +140,10 @@
     // alleen het voltooid deelwoord gevraagd (have/has staat al in de zin): dan geen stap voor have/has
     const alleenDeel=woorden.length===1&&!/^(have|has)(n't)?$/i.test(woorden[0]);
     const aux=woorden[0].toLowerCase().replace(/n't$/,''), deel=alleenDeel?woorden[0]:woorden.length>1?woorden[woorden.length-1]:'';
-    const st=[tijdStap(o.zin,'pp','het gebeurde in het verleden en het gevolg is nu nog belangrijk.',{ps:'Het gaat over iets wat al gebeurd is (of tot nu toe duurt): present perfect.',pc:'Het is niet nu bezig: present perfect.',past:'Er staat geen tijdstip in het verleden bij, en het is nu nog belangrijk (of het duurt tot nu): present perfect.',pp:''}),
+    const sinds=/\b(since|for|how long)\b/i.test(o.zin), ooit=/\b(never|ever)\b/i.test(o.zin);
+    const fbPast=sinds?'Met since of how long gaat het om iets wat tot nu toe duurt. Dan gebruik je present perfect.':ooit?'Het gaat om iets wat je tot nu toe (n)ooit hebt meegemaakt. Dan gebruik je present perfect.':'Er staat geen tijdstip in het verleden bij. Het gevolg is nu nog belangrijk: present perfect.';
+    const fbPs=ooit?'Het gaat niet om een gewoonte, maar om iets wat je tot nu toe (n)ooit hebt meegemaakt: present perfect.':sinds?'Het duurt van toen tot nu. Dan gebruik je present perfect.':'Het gaat over iets wat al gebeurd is: present perfect.';
+    const st=[tijdStap(o.zin,'pp','het gebeurde in het verleden en het gevolg is nu nog belangrijk.',{ps:fbPs,pc:'Het is niet nu bezig: present perfect.',past:fbPast,pp:''}),
       wieStap(o.ond,aux==='has'?'hij':'mv',wieHave)].slice(0,alleenDeel?1:2);
     if(deel&&o.ww){ const reg=!IRR[o.ww]; st.push(regStap(o.ww,reg)); st.push(reg?Object.assign(edSpelling(o.ww),{vraag:`Hoe schrijf je het voltooid deelwoord van ${en(o.ww)}? Het is een regelmatig werkwoord.`}):irrStap(o.ww,1,deel)) }
     // never, already, just, ever: tussen have/has en het voltooid deelwoord

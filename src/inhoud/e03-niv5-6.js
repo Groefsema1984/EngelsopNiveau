@@ -338,15 +338,15 @@ PGO({id:'G6.past',niv:6,dom:'G',sub:'werkwoorden',naam:'Past simple: regelmatig 
   '@Last summer we ___ (go) to Italy.|went|goed§go is onregelmatig: went.|go§Last summer: verleden tijd.',
   '@She ___ (see) a whale last week.|saw|seed§see is onregelmatig: saw.|seen§seen is het voltooid deelwoord (have seen).',
   '@We ___ (have) pizza for dinner yesterday.|had|haved§have is onregelmatig: had.|have§Yesterday: verleden tijd.',
-  '@He ___ (stop) the car at the traffic lights.|stopped|stoped§Kort klinker + medeklinker: verdubbelen. stopped.|stop§Verleden tijd: -ed.',
+  '@Yesterday he ___ (stop) the car at the traffic lights.|stopped|stoped§Kort klinker + medeklinker: verdubbelen. stopped.|stop§Verleden tijd: -ed.',
   '@I ___ (buy) a new phone two days ago.|bought|buyed§buy is onregelmatig: bought.|brought§brought is de verleden tijd van bring.',
   '@They ___ (study) for the test last night.|studied|studyed§Medeklinker + y: -ied.|study§Last night: verleden tijd.',
   '@My grandparents ___ (live) in Leeds in 1990.|lived|liveed§Eindigt op e: alleen -d.|live§In 1990: verleden tijd.',
-  '@Tom ___ (eat) three pancakes this morning.|ate|eated§eat is onregelmatig: ate.|eat§This morning (voorbij): verleden tijd.',
+  '@Tom ___ (eat) three pancakes yesterday morning.|ate|eated§eat is onregelmatig: ate.|eat§Yesterday morning: verleden tijd.',
   '@We ___ (visit) the castle last Saturday.|visited|visit§Last Saturday: verleden tijd.|visitted§visit krijgt gewoon -ed: visited.',
   '@I ___ (write) a letter to my grandma yesterday.|wrote|writed§write is onregelmatig: wrote.|written§written is het voltooid deelwoord (have written).',
   '@The film ___ (start) at eight o\'clock last night.|started|start§Last night: verleden tijd.|startted§start krijgt gewoon -ed: started.',
-  '@She ___ (cry) at the end of the film.|cried|cryed§Medeklinker + y: -ied.|cry§Het gebeurde al: verleden tijd.']);
+  '@She ___ (cry) at the end of the film last night.|cried|cryed§Medeklinker + y: -ied.|cry§Het gebeurde al: verleden tijd.']);
 PG({id:'G6.waswere',niv:6,dom:'G',sub:'werkwoorden',naam:'was en were, did en didn\'t',opdracht:'Kies het goede woord.',
   uitleg:'Verleden tijd van to be: [[I / he / she / it was]], [[you / we / they were]]. Vragen en ontkenningen met een gewoon werkwoord: [[Did you…? I didn\'t…]] + het hele werkwoord (zonder -ed): [[Did you see it? I didn\'t go.]]'},[
   '@I ___ at home yesterday.|was|were§Bij I hoort was.|am§Yesterday: verleden tijd.',
