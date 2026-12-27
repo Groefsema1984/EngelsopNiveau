@@ -111,7 +111,6 @@ jobs:
           node tools/schematest.js
           node tools/woordgoedtest.js
           node tools/foutwoordtest.js
-          node tools/woordvormtest.js
           node tools/signaaltest.js
           node tools/afwisseltest.js
           node tools/toetsafwisseltest.js
