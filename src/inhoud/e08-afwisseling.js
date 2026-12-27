@@ -238,7 +238,7 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'I wish I *have* a bigger bedroom.|Na [[I wish]] een stap terug in de tijd: [[I wish I had a bigger bedroom.]]|tijd',
   'She asked me where *did I live*.|In een indirecte vraag gewone woordvolgorde: [[She asked me where I lived.]]|zinsbouw',
   'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
-  'I wish I *didn\'t say* that yesterday.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
+  'I wish I *didn\'t say* that last night.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
 bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
   'I # would # travel # the world # if I had more money|ook=4,0,1,2,3',
   'She # told me # that # she # was tired',

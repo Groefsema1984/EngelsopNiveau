@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b607e2baf5';
+const BOUW = 'f5a265d00d';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -5365,7 +5365,7 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'I wish I *have* a bigger bedroom.|Na [[I wish]] een stap terug in de tijd: [[I wish I had a bigger bedroom.]]|tijd',
   'She asked me where *did I live*.|In een indirecte vraag gewone woordvolgorde: [[She asked me where I lived.]]|zinsbouw',
   'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
-  'I wish I *didn\'t say* that yesterday.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
+  'I wish I *didn\'t say* that last night.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
 bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would + hele werkwoord]]. Indirecte rede: [[She told me that she was tired]]. Een ingesloten vraag heeft de gewone woordvolgorde: [[He asked me where I lived]].',[
   'I # would # travel # the world # if I had more money|ook=4,0,1,2,3',
   'She # told me # that # she # was tired',
@@ -11829,7 +11829,7 @@ function woordVormen(x){
     'She don\'t like fish.':['She'],'I likes reading comics.':['I'],'We doesn\'t have a dog.':['We'],'She don\'t like horror films.':['She'],
     'We have visited London last year.':['last'],'The new school will be build next year.':['be'],
     // keuring 16 r2: wish -> hope/think maakt de zin ook goed
-    'I wish I have a bigger bedroom.':['wish'],'I wish I didn\'t say that yesterday.':['wish']};
+    'I wish I have a bigger bedroom.':['wish'],'I wish I didn\'t say that last night.':['wish']};
   // keuring 27-12: een vaste afleider waar de lengte anders steeds het goede antwoord verraadt
   const EXTRA_KIEZEN={'If it rains tomorrow, we would stay at home.':['tomorrow']};
   globalThis.FOUTWOORD_NIET=NIET_KIEZEN; globalThis.NIET_KIEZEN_TIK=v=>!!NIET_KIEZEN[v.zin];

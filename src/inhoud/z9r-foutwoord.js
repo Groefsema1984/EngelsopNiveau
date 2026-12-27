@@ -110,7 +110,7 @@
     'She don\'t like fish.':['She'],'I likes reading comics.':['I'],'We doesn\'t have a dog.':['We'],'She don\'t like horror films.':['She'],
     'We have visited London last year.':['last'],'The new school will be build next year.':['be'],
     // keuring 16 r2: wish -> hope/think maakt de zin ook goed
-    'I wish I have a bigger bedroom.':['wish'],'I wish I didn\'t say that yesterday.':['wish']};
+    'I wish I have a bigger bedroom.':['wish'],'I wish I didn\'t say that last night.':['wish']};
   // keuring 27-12: een vaste afleider waar de lengte anders steeds het goede antwoord verraadt
   const EXTRA_KIEZEN={'If it rains tomorrow, we would stay at home.':['tomorrow']};
   globalThis.FOUTWOORD_NIET=NIET_KIEZEN; globalThis.NIET_KIEZEN_TIK=v=>!!NIET_KIEZEN[v.zin];

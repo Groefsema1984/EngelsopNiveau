@@ -73,6 +73,7 @@ COMMA_COMPOUND_SENTENCE_2 |  and | Please start your presentation. What is your 
 COMMA_COMPOUND_SENTENCE_2 |  and | Socks were darned, shoes were repaired and broken radios were taken apart and fixed.
 COMMA_COMPOUND_SENTENCE_2 |  and | Starfall is the new space adventure from the makers of Ocean Quest, and I have been playing it all week. You are a young pilot who has to save a planet from a m
 CONDITIONAL_CLAUSE | will rain | If it will rain, we will stay at home.
+CONDITIONAL_CLAUSE | would have | If I would have money, I would buy a new phone.
 CONDITIONAL_CLAUSE | would have | If I would have more time, I would learn Spanish.
 DAT | Dat | Dat is a cup of hot chocolate. Je hoorde a glass of orange juice.
 DAT | Dat | Dat is a glass of apple juice. Je hoorde a glass of orange juice.
