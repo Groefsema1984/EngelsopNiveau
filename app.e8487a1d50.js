@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '4cdc491c57';
+const BOUW = 'e8487a1d50';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -12909,11 +12909,17 @@ function meldVraagTekst(it){ if(!it) return '';
   /* de vraag zoals het kind hem op het scherm zag (keuring 16 punt 7): bij een tikvraag met het aantal (tikVraagMetAantal) en de
      woorden om aan te tikken, bij 'twee' de inleiding met beide deelvragen, bij een schrijfopdracht de taak */
   if(it.vorm==='tik'&&it.tik){ const t=it.tik, q=typeof tikVraagMetAantal==='function'&&Array.isArray(t.goed)?tikVraagMetAantal(t):t.vraag;
-    return [q,(t.woorden||[]).join(t.zin?' ':' | ')].filter(x=>typeof x==='string'&&x.trim()).join(' ') }
+    const w=(t.woorden||[]).map(String), g=Array.isArray(t.goed)?t.goed:[];
+    /* hele zinnen om aan te tikken (bewijszinnen): eerst de goede, anders valt die bij 400 tekens weg (keuring 16 punt 7 r2) */
+    if(!t.zin&&w.join(' | ').length+String(q||'').length>300&&g.length) return [q,'Goed: '+g.map(i=>w[i]).filter(Boolean).join(' | '),'Andere: '+w.filter((x,i)=>!g.includes(i)).join(' | ')].filter(x=>typeof x==='string'&&x.trim()).join(' ');
+    return [q,w.join(t.zin?' ':' | ')].filter(x=>typeof x==='string'&&x.trim()).join(' ') }
   if(it.vorm==='twee'&&it.twee) return [it.twee.intro].concat((it.twee.delen||[]).map((d,k)=>(k+1)+'. '+d.vraag)).filter(x=>typeof x==='string'&&x.trim()).join(' ');
   if(it.vorm==='opdracht'&&it.opdr&&typeof it.opdr.taak==='string') return it.opdr.taak;
   const v=[it.sab&&it.sab.intro, it.vorm==='volgorde'&&it.vvraag, it.vorm==='koppel'&&it.kvraag,
-  it.v3&&it.v3.vraag, it.vraag].find(x=>typeof x==='string'&&x.trim()); return v||'' }
+  it.v3&&it.v3.vraag, it.vraag].find(x=>typeof x==='string'&&x.trim()); return meldVraagVoor(v||'') }
+/* een lange vraag met eerst een tekst (Taal schrijfopdracht, Engels L11): de vraagzin zelf vooraan, anders valt hij bij 400 tekens weg */
+function meldVraagVoor(t){ const plat=String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); if(plat.length<=400) return t;
+  const m=/([^.!?:]{3,}\?)[^?]*$/.exec(plat); return m?m[1].trim()+' · '+plat:t }
 function meldStuur(){
   if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
   const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(meldVraagTekst(it),400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
