@@ -288,6 +288,8 @@ MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. 
 MORFOLOGIK_RULE_NL_NL | downcycling | Alinea 4 noemt een probleem: downcycling.
 MORFOLOGIK_RULE_NL_NL | downcycling | Waarom gebruiken sommige experts het woord downcycling? 💡 Tip: Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.
 MORFOLOGIK_RULE_NL_NL | dyslexiemodus | Twaalf niveaus, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo (ERK pre-A1 tot C1). In groep 3 en 4 luistert en spreekt uw kind alleen. In gro
+MORFOLOGIK_RULE_NL_NL | eated | In deze zin klopt eated niet.
+MORFOLOGIK_RULE_NL_NL | eated | Wat moet er staan in plaats van eated?
 MORFOLOGIK_RULE_NL_NL | examentaal | Sterk: je kent de examentaal.
 MORFOLOGIK_RULE_NL_NL | flaver | flaver bestaat niet. Amerikanen laten alleen de u weg: flavor.
 MORFOLOGIK_RULE_NL_NL | flavoor | flavoor bestaat niet. Amerikanen laten de u weg: flavor.
