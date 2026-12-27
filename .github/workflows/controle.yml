@@ -32,7 +32,7 @@ jobs:
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js
       - name: Bijna goed bij een andere woordvorm
-        run: node tools/woordvormtest.js
+        run: node tools/woordvormmotortest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
@@ -108,6 +108,7 @@ jobs:
           node tools/dagantwoordtest.js
           node tools/schematest.js
           node tools/woordgoedtest.js
+          node tools/foutwoordtest.js
           node tools/signaaltest.js
           node tools/afwisseltest.js
           node tools/toetsafwisseltest.js

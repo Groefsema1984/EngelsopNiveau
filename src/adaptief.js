@@ -131,10 +131,11 @@ function gegevenOpschonen(st) {
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
-  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen';
+  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen' && it.vorm!=='schema';   // het schema is een steunvraag (keuring 16)
   // 1. beheersing
   let w;
   if(it.bron==='spiegel') w=res.goed?GEWICHT.spg:GEWICHT.spf;
+  else if(it.vorm==='schema') w=res.goed?GEWICHT.t2g:GEWICHT.t2f;   // het schema is een steunvraag: weegt als trede 2, niet als zelfstandige open vraag (keuring 16)
   else if(it.trede===1) w=res.goed?GEWICHT.t1g:GEWICHT.t1f;
   else if(it.trede===2) w=res.goed?GEWICHT.t2g:GEWICHT.t2f;
   else if(res.metHint) w=res.goed?GEWICHT.hint:GEWICHT.t3gf;
