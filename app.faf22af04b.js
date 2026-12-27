@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '4aa42e7433';
+const BOUW = 'faf22af04b';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -853,6 +853,8 @@ function winkelKnoppen() {
 //   v3(v)      → {vraag, goed, bijna, fout, kijkwijzer:[...]}   drie antwoorden vergelijken (schrijven)
 //   tekst(v)   → leestekst (html) die boven de vraag staat
 //   dictee(v)  → woord of zin die de app voorleest (dictee); de leerling schrijft het op
+//   schema(v)  → [{vraag, opties:[[tekst, goed, uitleg bij fout]], vast}]  (vast: opties niet husselen)   beslisschema: eerst de stappen aantikken, dan zelf het
+//                antwoord schrijven (werkwoordspelling: tijd, onderwerp, stam, regel). Alleen bij oefenen, niet in toetsen.
 const LD = {}; const LDS = [];
 function L(def){
   def.rm = false;
@@ -880,6 +882,7 @@ function vormen(ld){
   if(ld.antw) v.push('open','open');
   if(ld.sab) v.push('sab'); if(ld.volg) v.push('volgorde'); if(ld.tik) v.push('tik','tik');
   if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
+  if(ld.schema&&ld.antw) v.push('schema','schema');
   let u=geenTypen(ld)?v.filter(x=>x!=='open'):v;
   // De Saboteur (foute zin zoeken en verbeteren) pas vanaf de brugklas en niet in de dyslexiemodus, als er een andere vorm is
   if((ld.niv<7||(typeof leesSteun==='function'&&leesSteun()))&&u.some(x=>x!=='sab')) u=u.filter(x=>x!=='sab');
@@ -938,10 +941,13 @@ function maakItem(ldId,opt={}){
     const blok=k=>typeof sjGeblokkeerd==='function'&&sjGeblokkeerd(ldId+'|'+k);
     if(trede===1&&ld.stappen&&!blok('faded1')) vorm='faded1';
     else if(trede<=2&&ld.stappen&&heeftInvulstap(ld,v)&&!blok('faded2')) vorm='faded2';
+    else if(ld.schema&&ld.antw&&opt.bron==='nieuw'&&!blok('schema')) vorm='schema';   // nieuw leerdoel: eerst met het beslisschema
     else if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.opties&&!blok('mc')) vorm='mc';   // jonge leerlingen: eerst tikken, later typen
     else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
+  // het beslisschema hoort bij oefenen; in een toets of instaptoets wordt het een open vraag
+  if(vorm==='schema'&&(!ld.schema||!ld.antw||!['oefen','nieuw','onderhoud','herhaal','spiegel'].includes(opt.bron||'oefen'))) vorm=ld.antw?'open':'mc';
   if(geenTypen(ld)&&(vorm==='open'||vorm==='faded2')) vorm='mc';   // groep 3-6: niet typen
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
   if(ld.proef&&typeof proefGroep==='function'){ const a=proefGroep(ldId,ld.proef); if(a){ it.proef={[ld.proef]:a}; it.pi=v&&v.proefItem&&vorm!=='volgorde'&&vorm!=='koppel'?1:0 } }   /* werkvormen meten; bij volgorde of koppel geen plaatje */
@@ -971,13 +977,16 @@ function maakItem(ldId,opt={}){
   if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
+  if(vorm==='schema'){ const sc=ld.schema(v); if(!sc||!sc.length) it.vorm=ld.antw?'open':'mc'; }   // geen schema voor deze opgave: gewone vraag
+  if(it.vorm==='schema') it.schema=ld.schema(v).map(x=>{ const o=x.opties.map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''})); return {vraag:x.vraag,opties:x.vast?o:it.r.shuffle(o)} });
   return it;
 }
 function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>typeof s[1]==='string'&&s[1]!=='') }catch(e){ return false } }
-const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
+// spiegelvraag na een fout: met het beslisschema als het leerdoel er een heeft (stap voor stap de regel nog eens doorlopen)
+const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].schema&&LD[it.ld].antw&&bron==='spiegel'?'schema':LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
 
 // ---------- tonen ----------
-const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan'};
+const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan',schema:'Stap voor stap met het schema'};
 /* Kopje boven de vraag. Bij een tikvraag volgt het kopje de keuzes: hele zinnen geven 'zinnen', losse woorden 'woorden', woordgroepen 'antwoorden' (keuring 16, 25-12). */
 function tikLosseWoorden(t){ return ((t&&t.woorden)||[]).every(x=>!/\s/.test(String(x).replace(/<[^>]+>/g,' ').trim())) }   /* woordgroepen ('je schoolfoto') geven 'antwoorden' */
 /* een keuze is een zin als hij met een hoofdletter begint en op een leesteken eindigt (keuring 16): 'op je telefoon kijken' is geen zin */
@@ -1036,6 +1045,9 @@ function itemHtml(it){
     case 'koppel':
       h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">${koppelUitleg(koppelKoppen(it))}</p><div class="koppelgrid"><div><div class="kopkop">${koppelKoppen(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${koppelKoppen(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
       break;
+    case 'schema':
+      h=vraag+`<div class="wwschema"><p class="zacht klein">Werk het schema stap voor stap af. Tik bij elke stap het goede antwoord aan.</p>${it.schema.map((x,s)=>`<div class="wwstap" data-s="${s}" ${s?'hidden':''}><p class="label"><span class="nr">${s+1}</span> ${x.vraag}</p><div class="opties">${x.opties.map((o,i)=>`<button type="button" class="optie sopt" data-i="${i}" onclick="tikSchema(${s},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div><p class="wwfb klein" hidden></p></div>`).join('')}<div class="wwstap" id="wwslot" hidden><p class="label"><span class="nr">${it.schema.length+1}</span> Schrijf nu het woord op.</p>${invoerVak('antw')}</div></div>`;
+      break;
     case 'v3':
       h=`${tekstBlok(it)}<div class="vraag">${it.v3.vraag}</div><label class="label">Stap 1 · Schrijf eerst zelf je antwoord</label><textarea id="eigen" rows="3" placeholder="Mijn antwoord…" autocapitalize="sentences"></textarea><div id="v3deel2" hidden></div>`;
       break;
@@ -1070,6 +1082,13 @@ function kiesOptie(i){ if(Q.klaar) return; Q.keuze=i; $$('.optie').forEach(b=>b.
 function kiesSab(i){ if(Q.klaar) return; Q.sabStap=i; $$('.sabstap').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); const v=$('#sabverb'); v.hidden=false; setTimeout(()=>$('#antw').focus(),50) }
 function tikVolg(i){ if(Q.klaar) return; Q.volg=Q.volg||[]; if(Q.volg.includes(i)) return; Q.volg.push(i); $(`.vstap[data-i="${i}"]`).disabled=true; $('#volgDoel').insertAdjacentHTML('beforeend',`<li>${Q.it.stappen[i][0]}</li>`) }
 function wisVolg(){ if(Q.klaar) return; Q.volg=[]; $$('.vstap').forEach(b=>b.disabled=false); $('#volgDoel').innerHTML='' }
+// beslisschema: per stap één keer tikken. Fout? Dan zie je meteen wat goed is en ga je verder.
+function tikSchema(s,i){ if(Q.klaar) return; Q.sch=Q.sch||[]; if(Q.sch[s]!=null||Q.sch.length!==s) return; Q.sch[s]=i;
+  const x=Q.it.schema[s], stap=$(`.wwstap[data-s="${s}"]`), o=x.opties[i];
+  stap.querySelectorAll('.sopt').forEach(b=>{ const k=+b.dataset.i; if(x.opties[k].goed) b.classList.add('goed'); else if(k===i) b.classList.add('fout'); b.disabled=true });
+  const fb=stap.querySelector('.wwfb'); if(!o.goed){ fb.innerHTML=`<b>Kijk goed:</b> ${o.fb||'het goede antwoord is groen.'}`; fb.hidden=false }
+  const volgende=s+1<Q.it.schema.length?$(`.wwstap[data-s="${s+1}"]`):$('#wwslot'); if(volgende){ volgende.hidden=false; if(volgende.id==='wwslot'){ const a=$('#antw'); if(a) setTimeout(()=>a.focus(),50) } }
+}
 function tikWoord(i){ if(Q.klaar) return; Q.tik=Q.tik||[]; const j=Q.tik.indexOf(i);
   if(j>=0) Q.tik.splice(j,1); else { if(Q.tik.length>=Q.it.tik.goed.length) Q.tik.shift(); Q.tik.push(i) }
   $$('.tikwoord').forEach(b=>b.classList.toggle('kies',Q.tik.includes(+b.dataset.i))) }
@@ -1124,6 +1143,7 @@ function heeftAntwoord(){
     case 'tik': return (Q.tik||[]).length===it.tik.goed.length;
     case 'koppel': return Object.keys(Q.paar||{}).length===it.paren.length;
     case 'v3': return true;
+    case 'schema': return (Q.sch||[]).length===it.schema.length&&$('#antw').value.trim()!=='';
   }
   return true;
 }
@@ -1133,7 +1153,7 @@ const zelfde = (a,b) => a===b;
 function nakijk(){
   const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
   switch(it.vorm){
-    case 'open': {
+    case 'open': case 'schema': {
       gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
       goed=tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
@@ -12261,7 +12281,7 @@ function indienenRest(it,res){
 // poging. Stap 2 (weer fout): de gewone feedback met model en uitwerking. Goed na een hint telt als invulsom en de
 // opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
 function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen'&&Q&&Q.sabStapGoed&&it.bron!=='spiegel');   // verbetervraag: goede zin gekozen, verbetering nog niet goed: nog één poging (27-12)
-  const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+  const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&(it.vorm==='open'||it.vorm==='schema')&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
 // Bijna goed: het goede woord in een andere vorm (fouten-regel met tag 'woordvorm', bijv. Engels winning/win). Nog één poging,
 // zonder 'bekende denkfout' en niet als zekere fout (melding Engels 27-12).
 function bijnaVorm(it,res){ return !!(res&&res.mis==='woordvorm'&&res.fb&&SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.bron!=='spiegel') }
