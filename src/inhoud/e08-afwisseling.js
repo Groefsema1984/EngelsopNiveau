@@ -102,7 +102,7 @@ bouwEN(5,'Bouw de zin','Vragen in de present simple maak je met [[do/does]]: [[W
 tikEN(6,'Tik de foute vorm aan: past simple','Voor iets wat voorbij is (gisteren, vorige week): past simple. Regelmatig: -ed ([[watched]]). Onregelmatig: leren ([[go → went]], [[buy → bought]]). Na [[did]] en [[didn\'t]] komt het hele werkwoord: [[Did you see…?]]',[
   'Yesterday I *go* to the beach.|Yesterday = voorbij: [[went]]. [[Yesterday I went to the beach.]]|tijd',
   'We *watch* a film last night.|Last night = voorbij: [[We watched a film last night.]]|tijd',
-  'She *buyed* a new bag.|[[buy]] is onregelmatig: [[bought]]. [[She bought a new bag.]]|vorm',
+  'Yesterday she *buyed* a new bag.|[[buy]] is onregelmatig: [[bought]]. [[Yesterday she bought a new bag.]]|vorm',
   'Did you *saw* the match?|Na [[did]] het hele werkwoord: [[Did you see the match?]]|vorm',
   'He didn\'t *came* to school.|Na [[didn\'t]] het hele werkwoord: [[He didn\'t come to school.]]|vorm',
   'Last summer they *swimmed* in the lake.|[[swim]] is onregelmatig: [[swam]]. [[Last summer they swam in the lake.]]|vorm',
@@ -226,7 +226,7 @@ bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: 
 tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnlijk of onwerkelijk: [[If I had…, I would…]] (geen [[would]] na [[if]]). Eerder in het verleden: [[had + voltooid deelwoord]]. Na [[I wish]] een stap terug in de tijd: [[I wish I could…]]',[
   'If I *would* have more time, I would learn Spanish.|Na [[if]] geen [[would]]: [[If I had more time, I would learn Spanish.]]|tijd',
   'When I got to the station, the train *has* left.|Eerder in het verleden: [[had left]].|tijd',
-  'I wish I *can* speak French.|Na [[I wish]]: [[could]]. [[I wish I could speak French.]]|tijd',
+  'If it rains tomorrow, we *would* stay at home.|Echte kans (if + present simple), dan [[will]]: [[If it rains tomorrow, we will stay at home.]]|tijd',
   'The letter was *wrote* by my grandmother.|Voltooid deelwoord: [[written]]. [[The letter was written by my grandmother.]]|vorm',
   'You mustn\'t *to* shout in the library.|Na [[mustn\'t]] geen [[to]]: [[You mustn\'t shout.]]|vorm',
   'If he *studied* harder, he would have passed the test.|Onwerkelijk verleden: [[If he had studied harder, he would have passed.]]|tijd',
@@ -257,7 +257,7 @@ bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would
   'I wish # I # had # listened # to you']);
 
 // ---------- niveau 11 (eind havo, B2) ----------
-tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkwoord past bij de kern van het onderwerp: [[The number of students has…]], [[Everybody has…]]. Na [[It\'s time]] en [[I\'d rather (you)]] volgt de verleden tijd. Na [[deny]] de -ing-vorm. Na [[Hardly]] vooraan volgt inversie: [[Hardly had I…]]',[
+tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkwoord past bij de kern van het onderwerp: [[The number of students has…]], [[Everybody has…]]. [[News]] is enkelvoud, [[police]] meervoud. Na [[deny]] de -ing-vorm. Na [[Hardly]] vooraan volgt inversie: [[Hardly had I…]]',[
   'The number of students *have* increased this year.|De kern is [[the number]] (enkelvoud): [[has increased]].|vorm',
   'Everybody *have* a role to play.|[[Everybody]] is enkelvoud: [[Everybody has a role to play.]]|vorm',
   'He has lived here *since* three years.|Bij een tijdsduur gebruik je [[for]], bij een beginpunt [[since]]: [[He has lived here for three years.]]|vorm',
@@ -270,12 +270,12 @@ tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkw
   'He made me *to clean* my room.|Na [[make someone]] komt het hele werkwoord zonder to: [[He made me clean my room.]]|vorm',
   'Every one of the answers *were* correct.|De kern is [[every one]] (enkelvoud): [[Every one of the answers was correct.]]|vorm',
   'Hardly *I had* sat down when the phone rang.|Na [[Hardly]] vooraan: inversie. [[Hardly had I sat down…]]|zinsbouw',
-  'She avoided *to answer* the question.|Na [[avoid]] komt de -ing-vorm: [[She avoided answering the question.]]|vorm',
+  'She avoided *to answer* my question.|Na [[avoid]] komt de -ing-vorm: [[She avoided answering my question.]]|vorm',
   'The police *is* investigating the case.|[[Police]] is altijd meervoud: [[The police are investigating the case.]]|vorm',
   'He suggested *to go* to the cinema.|Na [[suggest]] de -ing-vorm of een that-zin: [[He suggested going to the cinema.]]|vorm',
-  'Let him *to finish* his sentence.|Na [[let someone]] komt het hele werkwoord zonder to: [[Let him finish his sentence.]]|vorm',
-  'She denied *to take* the money.|Na [[deny]] volgt de -ing-vorm: [[She denied taking the money.]]|vorm',
-  'We have been waiting *since* two hours.|Bij een tijdsduur gebruik je [[for]]: [[We have been waiting for two hours.]]|vorm']);
+  'Each student *have* to bring a laptop.|[[Each student]] is enkelvoud: [[Each student has to bring a laptop.]]|vorm',
+  '*Who\'s* bag is this?|Bij bezit gebruik je [[whose]]. [[Who\'s]] betekent [[who is]]: [[Whose bag is this?]]|vorm',
+  'She is the *more* intelligent student in the class.|Bij de hoogste van een groep: [[the most]]. [[She is the most intelligent student in the class.]]|vorm']);
 bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([[Hardly, Not only, Never]]), dan volgt inversie: [[Hardly + had + we + arrived]]. Vergelijkende constructie: [[The more…, the better…]]. [[Neither… nor…]] verbindt twee onderwerpen.',[
   'Hardly # had # we # arrived # when the storm began',
   'Not only # is # she # clever, # she is also kind',
@@ -305,7 +305,7 @@ tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een
   'Should you *needed* any help, please contact us.|Na [[Should you]] het hele werkwoord: [[Should you need any help…]]|vorm',
   'Not until the next morning she *realised* what had happened.|Na [[Not until …]] vooraan: inversie. [[Not until the next morning did she realise…]]|zinsbouw',
   'Having *spend* years abroad, she spoke four languages.|Deelwoordzin: [[Having spent years abroad…]]|vorm',
-  'I am used to *get* up early.|Na [[be used to]] komt de -ing-vorm: [[I am used to getting up early.]]|vorm',
+  'The film was so *bored* that I fell asleep.|Iets wat jou verveelt is [[boring]]; jij bent [[bored]]: [[The film was so boring that I fell asleep.]]|vorm',
   'Seldom *we have* seen such dedication.|Na [[Seldom]] vooraan: inversie. [[Seldom have we seen…]]|zinsbouw',
   'The report, *who* was published yesterday, caused a stir.|Bij een ding: [[which]]. [[The report, which was published yesterday…]]|vorm',
   'On no account *you should* leave the building.|Na [[On no account]]: inversie. [[On no account should you leave the building.]]|zinsbouw',

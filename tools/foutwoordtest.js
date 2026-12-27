@@ -23,7 +23,8 @@ const r=vm.runInContext(`(function(){
       if(p.soort==='kies'){ const vorig=x=>{ const i=v.woorden.findIndex(y=>y.replace(/[.,!?:;"]+$/,'')===x); return i>0?v.woorden[i-1].replace(/[.,!?:;"]+$/,'').toLowerCase():'' };
         if(FOUTWOORD_ISWW(p.opties[0])&&!p.opties.slice(1).some(x=>FOUTWOORD_ISWW(x,vorig(x)))) fout.push(naam+': het foute woord is het enige werkwoord tussen de keuzes') }
       else { vervang++; if(p.opties.some(x=>x.toLowerCase()===p.fout.toLowerCase())) fout.push(naam+': het foute woord '+p.fout+' staat tussen de keuzes');
-        if(p.opties.length<4) fout.push(naam+': vervangvraag met maar '+(p.opties.length-1)+' foute vormen') }
+        if(p.opties.length<4) fout.push(naam+': vervangvraag met maar '+(p.opties.length-1)+' foute vormen');
+        const gs=' '+p.opties[0].toLowerCase()+' '; if(p.opties.slice(1).some(x=>(' '+x.toLowerCase()+' ').includes(gs))) fout.push(naam+': het goede antwoord staat als los woord in een afleider') }
       const gw=p.opties[0].toLowerCase().split(' ');
       if(p.soort==='kies'){ if(p.opties.slice(1).some(x=>gw.length>1&&gw.includes(x.toLowerCase()))) fout.push(naam+': een keuze is een deel van het goede antwoord');
         const enkel=p.opties.slice(1).filter(x=>!x.includes(' ')).map(x=>x.toLowerCase());
@@ -36,7 +37,8 @@ const r=vm.runInContext(`(function(){
       Q.it=it; const fz=LD[ld.id].foutZoek; if(fz!==(p.soort!=='vervang')) fout.push(ld.id+': na een fout verkeerde zin (foutZoek '+fz+')');
       if(p.soort==='vervang'&&!/Wat moet er staan in plaats van/.test(kaal(it.vraag))) fout.push(ld.id+': vervangvraag zonder opdracht') }
     for(let s=1;s<40;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'tik'}) }catch(e){ continue } if(!it||it.vorm==='mc') continue;
-      if(/Wat moet er staan in plaats van/.test(kaal(it.vraag))) fout.push(ld.id+': vervangopdracht bij '+it.vorm) } }
+      if(/Wat moet er staan in plaats van/.test(kaal(it.vraag))) fout.push(ld.id+': vervangopdracht bij '+it.vorm);
+      if(it.vorm==='tik'&&FOUTWOORD_NIET[it.v.zin]) fout.push(ld.id+': aantikken met een tweede verdedigbaar woord: '+it.v.zin) } }
   Q.it=null;
   if(vervang<20) fout.push('te weinig vervangvragen: '+vervang);
   return {n,vervang,items,fout};

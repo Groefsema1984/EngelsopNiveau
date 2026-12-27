@@ -44,29 +44,31 @@
   // vormen van hetzelfde werkwoord die in deze zin fout zijn (geen andere tijd die ook zou kunnen)
   // vormen van hetzelfde werkwoord die in deze zin fout zijn (geen andere tijd die ook zou kunnen);
   // keuring 27-12: steeds minstens twee vervoegde vormen erbij, anders is het enige vervoegde woord het antwoord
+  // vormen van hetzelfde werkwoord die in deze zin fout zijn (geen andere tijd die ook zou kunnen);
+  // keuring 27-12: minstens drie vervoegde vormen, en het goede antwoord staat nooit als los woord in een afleider
   function vormen(r){ const c=r.goed, w=r.fout.toLowerCase(), uit=[];
-    const zet=a=>a.forEach(x=>{ if(x&&x!==c&&x!==w&&!uit.includes(x)) uit.push(x) });
+    const bevat=x=>(' '+x.toLowerCase()+' ').includes(' '+c.toLowerCase()+' ');
+    const zet=a=>a.forEach(x=>{ if(x&&x!==c&&x.toLowerCase()!==w&&!bevat(x)&&!uit.includes(x)) uit.push(x) });
+    const verl=b=>IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b), deelw=b=>IRR[b]?IRR[b][1]:maakEd(b);
     if(c==='am') zet(['are','is','were','be']);
     else if(c==='is') zet(['am','are','were','be']);
     else if(c==='are') zet(['am','is','was','be']);
     else if(c==='was') zet(['were','are','am','been']);
     else if(c==='were') zet(['was','is','am','been']);
-    else if(c==='have') zet(['haves','is have','has got']);
-    else if(c==='has') zet(['haves','is have','have got']);
+    else if(c==='have') zet(['haves','has got','having']);
+    else if(c==='has') zet(['haves','have got','is have']);
     else if(/^(don't|doesn't)$/.test(c)) zet(['don\'t','doesn\'t','isn\'t','aren\'t','not']);
     else if(/^(have|has) \w+$/.test(c)){ const [h,x]=c.split(' '), b=basis(x); if(!b) return [];
-      const ver=IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b);
-      zet([(h==='have'?'has':'have')+' '+x,ver===x?'':ver,(h==='have'?'has':'have')+' '+b,maakIng(b)]) }
+      const ander=h==='have'?'has':'have'; zet([ander+' '+b,verl(b)===x?'':verl(b),maakIng(b),'is '+maakIng(b),ander+' '+maakS(b)]) }
     else if(/^(is|are|was|were|be) \w+$/.test(c)){ const [h,x]=c.split(' '), b=basis(x); if(!b) return [];
-      const ver=IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b);
-      zet([h+' '+b,ver!==x?h+' '+ver:'',IRR[b]?h+' '+maakEd(b):'',maakIng(b)]) }
+      zet([h+' '+b,verl(b)!==x?h+' '+verl(b):'',IRR[b]?h+' '+maakEd(b):'',maakIng(b)]) }
     else if(c.split(' ').length===1){ const b=basis(c); if(!b) return [];
-      const ver=(IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b)), dl=(IRR[b]?IRR[b][1]:maakEd(b));
+      const ver=verl(b), dl=deelw(b);
       if(c===dl&&r.hulp&&c!==b) zet([ver!==dl?ver:'',maakS(b),b,maakIng(b)]);
-      else if(c===ver&&c!==b) zet([maakS(b),'did '+c,dl!==ver?dl:'',maakIng(b)]);
-      else if(c===maakIng(b)) zet(r.voor==='to'?[b,maakS(b),IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b),'be '+c]:[b,maakS(b),'to '+c,'to '+b]);
-      else if(c===maakS(b)) zet(['does '+c,'is '+b,maakIng(b),'to '+b]);
-      else zet(['does '+b,'is '+b,maakS(b),maakIng(b),'to '+b]) }
+      else if(c===ver&&c!==b) zet([maakS(b),dl!==ver?dl:'',maakIng(b),'is '+b,'has '+b]);
+      else if(c===maakIng(b)) zet(r.voor==='to'?[b,maakS(b),ver,'be '+b]:[b,maakS(b),'to '+b,'to '+maakS(b)]);
+      else if(c===maakS(b)) zet(['is '+b,maakIng(b),'to '+b,'to '+c]);
+      else zet(['is '+maakIng(b),maakIng(b),maakS(b),'does '+maakS(b)]) }
     return uit }
   function plan(v){
     const g=v.goed.map(i=>kaal(v.woorden[i])).join(' '), gw=g.toLowerCase().split(' ');
@@ -89,9 +91,13 @@
     return {soort:'kies',opties:[g].concat(paarKeus,r.shuffle(restP)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4)} }
   // keuring 27-12: werkwoorden die je ook zou kunnen veranderen om de zin goed te maken (will -> want, enjoys -> likes) zijn geen afleider
   const NIET_KIEZEN={'We will to visit you soon.':['will'],'It will to rain tomorrow.':['will'],'He enjoys to read comics.':['enjoys'],
-    'He denied to steal the money.':['denied'],'She denied to take the money.':['denied'],'He suggested to go to the cinema.':['suggested'],
-    'I wish I can speak Chinese.':['wish'],'I wish I can speak French.':['wish'],'Have you ever eat sushi?':['Have'],'I have never drive a car.':['have'],
-    'She is used to work late.':['used','is'],'I am used to get up early.':['used','am'],'If she had studied, she would pass the exam.':['had']};
+    'He denied to steal the money.':['denied'],'He suggested to go to the cinema.':['suggested'],
+    'I wish I can speak Chinese.':['wish'],'Have you ever eat sushi?':['Have'],'I have never drive a car.':['have'],
+    'She is used to work late.':['used','is'],'If she had studied, she would pass the exam.':['had'],
+    'If it rains tomorrow, we would stay at home.':['rains'],'He has lived here since three years.':['years'],'Despite of the rain, we went for a walk.':['Despite'],
+    'He made me to clean my room.':['made'],'She avoided to answer my question.':['avoided'],'Would you mind to open the window?':['mind'],
+    'She is the more intelligent student in the class.':['the']};
+  globalThis.FOUTWOORD_NIET=NIET_KIEZEN; globalThis.NIET_KIEZEN_TIK=v=>!!NIET_KIEZEN[v.zin];
   globalThis.FOUTWOORD_PLAN=plan; globalThis.FOUTWOORD_ISWW=isWW;
   LDS.filter(l=>/^G\d+\.foutwoord$/.test(l.id)).forEach(ld=>{
     const oudVraag=ld.vraag; ld._oudVraag=oudVraag;
@@ -106,6 +112,9 @@
   });
   // de vervangvraag alleen bij meerkeuze; bij aantikken (en in meldingen en de docentweergave) de gewone vraag
   if(typeof maakItem==='function'){ const _mi=maakItem;
-    maakItem=function(id,opt){ const it=_mi(id,opt); const ld=it&&LD[it.ld];
-      if(ld&&ld._oudVraag&&it.vorm!=='mc'&&it.v) it.vraag=ld._oudVraag(it.v); return it } }
+    maakItem=function(id,opt){ let it=_mi(id,opt); const ld=it&&LD[it.ld];
+      if(ld&&ld._oudVraag&&it&&it.vorm==='tik'&&it.v&&NIET_KIEZEN_TIK(it.v)){ let n=null;
+        for(let k=1;k<12&&!n;k++){ const o=Object.assign({},opt||{}); if(o.seed!=null) o.seed=o.seed+k*104729; const m=_mi(id,o); if(m&&!(m.vorm==='tik'&&m.v&&NIET_KIEZEN_TIK(m.v))) n=m }
+        it=n||_mi(id,Object.assign({},opt||{},{vorm:'mc'})) }
+      if(ld&&ld._oudVraag&&it&&it.vorm!=='mc'&&it.v) it.vraag=ld._oudVraag(it.v); return it } }
 })();

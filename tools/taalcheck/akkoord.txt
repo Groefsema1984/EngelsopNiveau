@@ -448,6 +448,7 @@ NL_SIMPLE_REPLACE___ | …. | Bij uitleggen en beschrijven: begin met het belang
 NL_SIMPLE_REPLACE___ | …. | Cars cause air p….
 NL_SIMPLE_REPLACE___ | …. | Change is i….
 NL_SIMPLE_REPLACE___ | …. | Het werkwoord past bij de kern van het onderwerp: The number of students has…, Everybody has…. Na It's time en I'd rather (you) volgt de verleden tijd. Na deny 
+NL_SIMPLE_REPLACE___ | …. | Het werkwoord past bij de kern van het onderwerp: The number of students has…, Everybody has…. News is enkelvoud, police meervoud. Na deny de -ing-vorm. Na Hard
 NL_SIMPLE_REPLACE___ | …. | In London we take the u….
 NL_SIMPLE_REPLACE___ | …. | In formeel Engels kun je nadruk leggen door een ontkennend of beperkend woord vooraan te zetten. Dan volgt inversie (hulpwerkwoord vóór het onderwerp): Never ha
 NL_SIMPLE_REPLACE___ | …. | It is cold in w….
