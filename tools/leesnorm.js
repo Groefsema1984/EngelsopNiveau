@@ -17,6 +17,8 @@ for(const ld of ctx.LDS){ const N=NORM(ld.niv); if(N===Infinity) continue; const
     add('vraag',it.vraag); add('tekst',/lang="en"/.test(it.tekst)?'':it.tekst);
     (it.opties||[]).forEach(o=>{ add('keuze',o.t); add('feedback',o.fb) });
     if(ld.goedUitleg) try{ add('uitleg na goed',ld.goedUitleg(it.v)) }catch(e){}
+    // keuring 16 27-12: ook de tekst onder "Andere uitleg"
+    if(ld.anders) try{ const a=ld.anders(it.v); add('andere uitleg',typeof a==='string'?a:a&&a.tekst) }catch(e){}
     if(it.tik) add('tik-uitleg',it.tik.uitleg); if(it.vvraag) add('vraag',it.vvraag); if(it.kvraag) add('vraag',it.kvraag) }
   for(const [z,w] of te){ fout++; uit.push(`✗ ${ld.id} (${w}): ${z}`) } }
 // vaste schermteksten die een kind in groep 5-8 ziet (keuring 16, 23-12): de tekst tussen de tags in deze functies.
