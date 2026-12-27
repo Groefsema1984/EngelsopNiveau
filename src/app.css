@@ -705,3 +705,5 @@ body.filmopen{overflow:hidden}
 .groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
 .groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
 .groeitoets p{margin:0 0 8px}
+.tijdenkaart{max-width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto}
+.tijdenkaart li{margin-bottom:10px;line-height:1.4}
