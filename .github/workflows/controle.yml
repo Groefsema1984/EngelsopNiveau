@@ -33,18 +33,8 @@ jobs:
         run: node tools/motortest.js
       - name: Bijna goed bij een andere woordvorm
         run: node tools/woordvormtest.js
-      - name: Beslisschema in de motor
-        run: node tools/schemavormtest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
-      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
-        run: node tools/meldgegeventest.js
-      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
-        run: node tools/meldgegeventest.js
-      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
-        run: node tools/meldgegeventest.js
-      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
-        run: node tools/meldgegeventest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
         run: node tools/meldgegeventest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
@@ -90,6 +80,8 @@ jobs:
           node tools/instapplektest.js
           node tools/voorleestest.js http://127.0.0.1:8765/index.html 6
           kill %1
+      - name: Beslisschema in de motor
+        run: node tools/schemavormtest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
