@@ -17,17 +17,26 @@ const r=vm.runInContext(`(function(){
   const fout=[]; let n=0, vervang=0, items=0;
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&').trim();
   const lds=LDS.filter(l=>/^G[0-9]+[.]foutwoord$/.test(l.id)); if(lds.length<10) fout.push('maar '+lds.length+' foutwoord-leerdoelen');
-  for(const ld of lds){ for(const v of ld.pool){ n++; const p=FOUTWOORD_PLAN(v), naam=ld.id+' | '+v.zin;
+  for(const ld of lds){ const dubbel=new Set(); for(const v of ld.pool){ n++; const p=FOUTWOORD_PLAN(v), naam=ld.id+' | '+v.zin;
       if(new Set(p.opties.map(x=>x.toLowerCase())).size!==p.opties.length) fout.push(naam+': dubbele keuze');
       if(p.opties.length<3) fout.push(naam+': maar '+p.opties.length+' keuzes');
       if(p.soort==='kies'){ const vorig=x=>{ const i=v.woorden.findIndex(y=>y.replace(/[.,!?:;"]+$/,'')===x); return i>0?v.woorden[i-1].replace(/[.,!?:;"]+$/,'').toLowerCase():'' };
         if(FOUTWOORD_ISWW(p.opties[0])&&!p.opties.slice(1).some(x=>FOUTWOORD_ISWW(x,vorig(x)))) fout.push(naam+': het foute woord is het enige werkwoord tussen de keuzes') }
-      else { vervang++; if(p.opties.some(x=>x.toLowerCase()===p.fout.toLowerCase())) fout.push(naam+': het foute woord '+p.fout+' staat tussen de keuzes') } }
+      else { vervang++; if(p.opties.some(x=>x.toLowerCase()===p.fout.toLowerCase())) fout.push(naam+': het foute woord '+p.fout+' staat tussen de keuzes');
+        if(p.opties.length<4) fout.push(naam+': vervangvraag met maar '+(p.opties.length-1)+' foute vormen') }
+      const gw=p.opties[0].toLowerCase().split(' ');
+      if(p.soort==='kies'){ if(p.opties.slice(1).some(x=>gw.length>1&&gw.includes(x.toLowerCase()))) fout.push(naam+': een keuze is een deel van het goede antwoord');
+        const enkel=p.opties.slice(1).filter(x=>!x.includes(' ')).map(x=>x.toLowerCase());
+        if(p.opties.slice(1).some(x=>x.includes(' ')&&x.toLowerCase().split(' ').some(y=>enkel.includes(y)))) fout.push(naam+': een keuze is een deel van een andere keuze');
+        if(gw.length===2&&!p.opties.slice(1).some(x=>x.includes(' '))) fout.push(naam+': goed antwoord van twee woorden is de enige keuze van twee woorden') }
+      if(dubbel.has(v.zin)) fout.push(naam+': zin staat dubbel in de lijst'); dubbel.add(v.zin) }
     for(let s=1;s<80;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'mc'}) }catch(e){ continue } if(!it||it.vorm!=='mc'||!it.opties) continue; items++;
       const p=FOUTWOORD_PLAN(it.v), g=it.opties.filter(o=>o.goed);
       if(g.length!==1) fout.push(ld.id+': '+g.length+' goede keuzes'); else if(kaal(g[0].t)!==p.opties[0]) fout.push(ld.id+': goede keuze '+kaal(g[0].t)+' is niet '+p.opties[0]);
       Q.it=it; const fz=LD[ld.id].foutZoek; if(fz!==(p.soort!=='vervang')) fout.push(ld.id+': na een fout verkeerde zin (foutZoek '+fz+')');
-      if(p.soort==='vervang'&&!/Wat moet er staan in plaats van/.test(kaal(it.vraag))) fout.push(ld.id+': vervangvraag zonder opdracht') } }
+      if(p.soort==='vervang'&&!/Wat moet er staan in plaats van/.test(kaal(it.vraag))) fout.push(ld.id+': vervangvraag zonder opdracht') }
+    for(let s=1;s<40;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'tik'}) }catch(e){ continue } if(!it||it.vorm==='mc') continue;
+      if(/Wat moet er staan in plaats van/.test(kaal(it.vraag))) fout.push(ld.id+': vervangopdracht bij '+it.vorm) } }
   Q.it=null;
   if(vervang<20) fout.push('te weinig vervangvragen: '+vervang);
   return {n,vervang,items,fout};

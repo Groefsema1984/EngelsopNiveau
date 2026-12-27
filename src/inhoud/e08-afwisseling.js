@@ -234,7 +234,7 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'I wish I *can* speak Chinese.|Na [[I wish]] over nu: past simple. [[I wish I could speak Chinese.]]|tijd',
   'When we arrived, the film already *started*.|Eerder in het verleden: past perfect. [[the film had already started.]]|tijd',
   'If she had studied, she *would pass* the exam.|Derde voorwaardelijke zin: [[would have passed]].|tijd',
-  'He said that he *is* tired.|Indirecte rede na [[said]]: een stap terug in de tijd. [[He said that he was tired.]]|tijd',
+  'Last week he said that he *is* ill, but now he feels fine.|Indirecte rede na [[said]]: een stap terug in de tijd. Hij is nu niet meer ziek. [[Last week he said that he was ill, but now he feels fine.]]|tijd',
   'If I *was* you, I would apologise.|Bij advies gebruik je [[If I were you]].|vorm',
   'She asked me where *did I live*.|In een indirecte vraag gewone woordvolgorde: [[She asked me where I lived.]]|zinsbouw',
   'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
@@ -260,22 +260,22 @@ bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would
 tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkwoord past bij de kern van het onderwerp: [[The number of students has…]], [[Everybody has…]]. Na [[It\'s time]] en [[I\'d rather (you)]] volgt de verleden tijd. Na [[deny]] de -ing-vorm. Na [[Hardly]] vooraan volgt inversie: [[Hardly had I…]]',[
   'The number of students *have* increased this year.|De kern is [[the number]] (enkelvoud): [[has increased]].|vorm',
   'Everybody *have* a role to play.|[[Everybody]] is enkelvoud: [[Everybody has a role to play.]]|vorm',
-  'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] de verleden tijd: [[I\'d rather you didn\'t tell anyone.]]|tijd',
-  'It\'s time we *go* home.|Na [[It\'s time we]] de verleden tijd: [[It\'s time we went home.]]|tijd',
+  'He has lived here *since* three years.|Bij een tijdsduur gebruik je [[for]], bij een beginpunt [[since]]: [[He has lived here for three years.]]|vorm',
+  'Despite *of* the rain, we went for a walk.|Na [[despite]] komt geen [[of]]: [[Despite the rain, we went for a walk.]]|vorm',
   'He denied *to steal* the money.|Na [[deny]] de -ing-vorm: [[He denied stealing the money.]]|vorm',
   'Hardly *I had* arrived when it started to rain.|Na [[Hardly]] vooraan: inversie. [[Hardly had I arrived when…]]|zinsbouw',
   'The number of students *are* growing every year.|De kern is [[the number]] (enkelvoud): [[The number of students is growing.]]|vorm',
-  'Neither of my brothers *are* coming to the party.|Na [[neither of]] meestal enkelvoud in formeel Engels: [[Neither of my brothers is coming.]]|vorm',
+  'The news *are* not very good today.|[[News]] is enkelvoud, ook al eindigt het op -s: [[The news is not very good today.]]|vorm',
   'Not only *she plays* the piano, but she also sings.|Na [[Not only]] vooraan: inversie. [[Not only does she play the piano…]]|zinsbouw',
-  'It\'s time we *go* home.|Na [[It\'s time we]] volgt de past simple: [[It\'s time we went home.]]|tijd',
+  'He made me *to clean* my room.|Na [[make someone]] komt het hele werkwoord zonder to: [[He made me clean my room.]]|vorm',
   'Every one of the answers *were* correct.|De kern is [[every one]] (enkelvoud): [[Every one of the answers was correct.]]|vorm',
   'Hardly *I had* sat down when the phone rang.|Na [[Hardly]] vooraan: inversie. [[Hardly had I sat down…]]|zinsbouw',
-  'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] volgt de past simple: [[I\'d rather you didn\'t tell anyone.]]|tijd',
+  'She avoided *to answer* the question.|Na [[avoid]] komt de -ing-vorm: [[She avoided answering the question.]]|vorm',
   'The police *is* investigating the case.|[[Police]] is altijd meervoud: [[The police are investigating the case.]]|vorm',
   'He suggested *to go* to the cinema.|Na [[suggest]] de -ing-vorm of een that-zin: [[He suggested going to the cinema.]]|vorm',
-  'Neither of the answers *are* correct.|Na [[neither of]] volgt in formeel Engels enkelvoud: [[Neither of the answers is correct.]]|vorm',
+  'Let him *to finish* his sentence.|Na [[let someone]] komt het hele werkwoord zonder to: [[Let him finish his sentence.]]|vorm',
   'She denied *to take* the money.|Na [[deny]] volgt de -ing-vorm: [[She denied taking the money.]]|vorm',
-  'It\'s time we *go* home.|Na [[It\'s time]] + onderwerp volgt de verleden tijd: [[It\'s time we went home.]]|vorm']);
+  'We have been waiting *since* two hours.|Bij een tijdsduur gebruik je [[for]]: [[We have been waiting for two hours.]]|vorm']);
 bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([[Hardly, Not only, Never]]), dan volgt inversie: [[Hardly + had + we + arrived]]. Vergelijkende constructie: [[The more…, the better…]]. [[Neither… nor…]] verbindt twee onderwerpen.',[
   'Hardly # had # we # arrived # when the storm began',
   'Not only # is # she # clever, # she is also kind',
@@ -305,11 +305,11 @@ tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een
   'Should you *needed* any help, please contact us.|Na [[Should you]] het hele werkwoord: [[Should you need any help…]]|vorm',
   'Not until the next morning she *realised* what had happened.|Na [[Not until …]] vooraan: inversie. [[Not until the next morning did she realise…]]|zinsbouw',
   'Having *spend* years abroad, she spoke four languages.|Deelwoordzin: [[Having spent years abroad…]]|vorm',
-  'It is essential that every student *attends* the meeting.|Na [[It is essential that]] de aanvoegende wijs zonder -s: [[that every student attend the meeting.]]|vorm',
+  'I am used to *get* up early.|Na [[be used to]] komt de -ing-vorm: [[I am used to getting up early.]]|vorm',
   'Seldom *we have* seen such dedication.|Na [[Seldom]] vooraan: inversie. [[Seldom have we seen…]]|zinsbouw',
   'The report, *who* was published yesterday, caused a stir.|Bij een ding: [[which]]. [[The report, which was published yesterday…]]|vorm',
   'On no account *you should* leave the building.|Na [[On no account]]: inversie. [[On no account should you leave the building.]]|zinsbouw',
-  'She insisted that he *apologises* immediately.|Na [[insist that]] de aanvoegende wijs: [[that he apologise immediately.]]|vorm']);
+  'Would you mind *to open* the window?|Na [[Would you mind]] komt de -ing-vorm: [[Would you mind opening the window?]]|vorm']);
 bouwEN(12,'Bouw de zin','Formele inversie: [[Had I known…]], [[Were the government to…]], [[Little did he know…]], [[Not until…did we…]], [[Only then did she…]]. Het hulpwerkwoord staat dan vóór het onderwerp.',[
   'Had I # known # about the delay, # I would have # taken # the train',
   'Little # did # he # know # what was waiting for him',

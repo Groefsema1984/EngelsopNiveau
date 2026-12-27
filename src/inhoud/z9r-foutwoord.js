@@ -40,46 +40,72 @@
     const fout=f.slice(P,f.length-S), goed=g.slice(P,g.length-S);
     const idx=[]; for(let i=P;i<f.length-S;i++) idx.push(i);
     if(!fout.length||!goed.length||goed.length>2||idx.join()!==v.goed.join()) return null;
-    return {fout:v.goed.map(i=>kaal(v.woorden[i])).join(' '),goed:goed.join(' '),voor:f[P-1]||''} }
+    return {fout:v.goed.map(i=>kaal(v.woorden[i])).join(' '),goed:goed.join(' '),voor:f[P-1]||'',hulp:f.slice(0,P).some(x=>/^(have|has|had|was|were|be|been|is|are|am)$/.test(x))} }
   // vormen van hetzelfde werkwoord die in deze zin fout zijn (geen andere tijd die ook zou kunnen)
-  function vormen(r){ const c=r.goed, w=r.fout.toLowerCase(), uit=new Set();
-    const zet=a=>a.forEach(x=>{ if(x&&x!==c&&x!==w&&!x.includes(' undefined')) uit.add(x) });
-    if(/^(am|is|are)$/.test(c)) zet(['am','is','are','be','being']);
-    else if(/^(was|were)$/.test(c)) zet(['was','were','be','been','being']);
-    else if(/^(have|has)$/.test(c)) zet(['have','has','having','to have']);
-    else if(/^(don't|doesn't)$/.test(c)) zet(['don\'t','doesn\'t','not','isn\'t','aren\'t']);
+  // vormen van hetzelfde werkwoord die in deze zin fout zijn (geen andere tijd die ook zou kunnen);
+  // keuring 27-12: steeds minstens twee vervoegde vormen erbij, anders is het enige vervoegde woord het antwoord
+  function vormen(r){ const c=r.goed, w=r.fout.toLowerCase(), uit=[];
+    const zet=a=>a.forEach(x=>{ if(x&&x!==c&&x!==w&&!uit.includes(x)) uit.push(x) });
+    if(c==='am') zet(['are','is','were','be']);
+    else if(c==='is') zet(['am','are','were','be']);
+    else if(c==='are') zet(['am','is','was','be']);
+    else if(c==='was') zet(['were','are','am','been']);
+    else if(c==='were') zet(['was','is','am','been']);
+    else if(c==='have') zet(['haves','is have','has got']);
+    else if(c==='has') zet(['haves','is have','have got']);
+    else if(/^(don't|doesn't)$/.test(c)) zet(['don\'t','doesn\'t','isn\'t','aren\'t','not']);
     else if(/^(have|has) \w+$/.test(c)){ const [h,x]=c.split(' '), b=basis(x); if(!b) return [];
       const ver=IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b);
-      zet([(h==='have'?'has':'have')+' '+x,ver===x?'':ver,maakIng(b),(h==='have'?'has':'have')+' '+b]) }
+      zet([(h==='have'?'has':'have')+' '+x,ver===x?'':ver,(h==='have'?'has':'have')+' '+b,maakIng(b)]) }
     else if(/^(is|are|was|were|be) \w+$/.test(c)){ const [h,x]=c.split(' '), b=basis(x); if(!b) return [];
       const ver=IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b);
-      zet([h+' '+b,ver!==x?h+' '+ver:'',maakIng(b),IRR[b]?h+' '+maakEd(b):'']) }
+      zet([h+' '+b,ver!==x?h+' '+ver:'',IRR[b]?h+' '+maakEd(b):'',maakIng(b)]) }
     else if(c.split(' ').length===1){ const b=basis(c); if(!b) return [];
       const ver=(IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b)), dl=(IRR[b]?IRR[b][1]:maakEd(b));
-      const naHulp=/^(have|has|had|was|were|be|been|is|are|am)$/.test(r.voor);
-      if(c===dl&&naHulp&&c!==b) zet([b,maakS(b),maakIng(b)].concat(ver!==dl?[ver]:[]));
-      else if(c===ver&&c!==b) zet([maakS(b),maakIng(b)].concat(dl!==ver?[dl]:[]));
-      else if(c===maakIng(b)) zet([b,maakS(b),'to '+b]);
-      else zet([b,maakS(b),maakIng(b),'to '+b]) }
-    return [...uit] }
+      if(c===dl&&r.hulp&&c!==b) zet([ver!==dl?ver:'',maakS(b),b,maakIng(b)]);
+      else if(c===ver&&c!==b) zet([maakS(b),'did '+c,dl!==ver?dl:'',maakIng(b)]);
+      else if(c===maakIng(b)) zet(r.voor==='to'?[b,maakS(b),IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b),'be '+c]:[b,maakS(b),'to '+c,'to '+b]);
+      else if(c===maakS(b)) zet(['does '+c,'is '+b,maakIng(b),'to '+b]);
+      else zet(['does '+b,'is '+b,maakS(b),maakIng(b),'to '+b]) }
+    return uit }
   function plan(v){
-    const g=v.goed.map(i=>kaal(v.woorden[i])).join(' ');
-    const rest=[...new Set(v.woorden.filter((x,i)=>!v.goed.includes(i)).map(kaal))].filter(x=>x&&x.toLowerCase()!==g.toLowerCase());
+    const g=v.goed.map(i=>kaal(v.woorden[i])).join(' '), gw=g.toLowerCase().split(' ');
+    const niet=(NIET_KIEZEN[v.zin]||[]).map(x=>x.toLowerCase());
+    const rest=[...new Set(v.woorden.filter((x,i)=>!v.goed.includes(i)).map(kaal))].filter(x=>x&&!gw.includes(x.toLowerCase())&&!niet.includes(x.toLowerCase()));
     const vorig=x=>{ const i=v.woorden.findIndex(y=>kaal(y)===x); return i>0?kaal(v.woorden[i-1]).toLowerCase():'' };
-    const ww=rest.filter(x=>isWW(x,vorig(x))), anders=rest.filter(x=>!isWW(x,vorig(x)));
+    let ww=rest.filter(x=>isWW(x,vorig(x))); let anders=rest.filter(x=>!isWW(x,vorig(x)));
+    // lange woorden (12+ letters) alleen als er anders te weinig keuzes zijn: een heel lang woord valt op
+    const kort=a=>{ const k=a.filter(x=>x.length<12); return k.length>=2?k:a }; ww=kort(ww); anders=kort(anders);
     const r=RNG(v.woorden.length*7+v.goed[0]);
-    if(ww.length) return {soort:'kies',opties:[g].concat(r.shuffle(ww).slice(0,Math.min(2,ww.length)),r.shuffle(anders)).slice(0,4)};
+    // twee woorden als goed antwoord: ook een afleider van twee woorden (twee naast elkaar, niet uit het goede stuk)
+    const paar=[]; if(gw.length===2) for(let i=0;i<v.woorden.length-1;i++){ if(v.goed.includes(i)||v.goed.includes(i+1)) continue; const a=kaal(v.woorden[i]), b=kaal(v.woorden[i+1]);
+      if(a&&b&&kaal(v.woorden[i])===v.woorden[i]&&!niet.includes(a.toLowerCase())&&!niet.includes(b.toLowerCase())) paar.push(a+' '+b) }
+    const paarK=paar.filter(x=>x.split(' ').some(y=>isWW(y))), paarKeus=(paarK.length?paarK:paar).slice().sort((x,y)=>Math.abs(x.length-g.length)-Math.abs(y.length-g.length)).slice(0,1);
+    const inPaar=x=>paarKeus.some(q=>q.toLowerCase().split(' ').includes(x.toLowerCase()));
+    ww=ww.filter(x=>!inPaar(x)); anders=anders.filter(x=>!inPaar(x)); const restP=kort(rest.filter(x=>!inPaar(x)));
+    if(ww.length){ const k=r.shuffle(ww).slice(0,Math.min(2,ww.length)); return {soort:'kies',opties:[g].concat(paarKeus,k,r.shuffle(anders)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4)} }
     const vv=vervanging(v), vs=vv?vormen(vv):[];
-    if(vv&&vs.length>=2) return {soort:'vervang',fout:vv.fout,goed:vv.goed,opties:[vv.goed].concat(r.shuffle(vs).slice(0,3))};
-    return {soort:'kies',opties:[g].concat(r.shuffle(rest).slice(0,3))} }
+    if(vv&&vs.length>=3) return {soort:'vervang',fout:vv.fout,goed:vv.goed,opties:[vv.goed].concat(vs.filter(x=>x.length<12).concat(vs.filter(x=>x.length>=12)).slice(0,3))};
+    return {soort:'kies',opties:[g].concat(paarKeus,r.shuffle(restP)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4)} }
+  // keuring 27-12: werkwoorden die je ook zou kunnen veranderen om de zin goed te maken (will -> want, enjoys -> likes) zijn geen afleider
+  const NIET_KIEZEN={'We will to visit you soon.':['will'],'It will to rain tomorrow.':['will'],'He enjoys to read comics.':['enjoys'],
+    'He denied to steal the money.':['denied'],'She denied to take the money.':['denied'],'He suggested to go to the cinema.':['suggested'],
+    'I wish I can speak Chinese.':['wish'],'I wish I can speak French.':['wish'],'Have you ever eat sushi?':['Have'],'I have never drive a car.':['have'],
+    'She is used to work late.':['used','is'],'I am used to get up early.':['used','am'],'If she had studied, she would pass the exam.':['had']};
   globalThis.FOUTWOORD_PLAN=plan; globalThis.FOUTWOORD_ISWW=isWW;
   LDS.filter(l=>/^G\d+\.foutwoord$/.test(l.id)).forEach(ld=>{
-    const oudVraag=ld.vraag;
+    const oudVraag=ld.vraag; ld._oudVraag=oudVraag;
+    // dubbele zinnen maar één keer (gen kiest uit dezelfde lijst)
+    { const gezien=new Set(); for(let i=ld.pool.length-1;i>=0;i--){ const k=ld.pool[i].zin; if(gezien.has(k)) ld.pool.splice(i,1); else gezien.add(k) } }
     // na een fout zegt de app "Dit klopt niet: …" (foutZoek); bij de vervangvraag is het juiste antwoord een goede vorm: dan "Het goede antwoord is …"
     Object.defineProperty(ld,'foutZoek',{configurable:true,get(){ const it=typeof Q!=='undefined'&&Q&&Q.it; return !(it&&it.ld===ld.id&&it.vorm==='mc'&&it.v&&plan(it.v).soort==='vervang') }});
     ld.vraag=v=>{ const p=plan(v); return p.soort==='vervang'?`In deze zin klopt ${E('<b>'+esc(p.fout)+'</b>')} niet.<br>${E('<i>'+esc(v.zin)+'</i>')}<br>Wat moet er staan in plaats van ${E(esc(p.fout))}?`:oudVraag(v) };
     ld.opties=v=>{ const p=plan(v);
-      if(p.soort==='vervang') return p.opties.map((x,i)=>[E(esc(x)),i===0,i===0?'':`${E(esc(x))} past hier niet. ${enM(v.uitleg)}`,v.tag||ld.tag||'']);
+      if(p.soort==='vervang') return p.opties.map((x,i)=>[E(esc(x)),i===0,i===0?'':`Je koos ${E(esc(x))}. Dat past hier niet.`,v.tag||ld.tag||'']);
       return p.opties.map((x,i)=>[E(esc(x)),i===0,i===0?'':`Dit woord klopt wel: ${E(esc(x))}.`,v.tag||ld.tag||'']) };
   });
+  // de vervangvraag alleen bij meerkeuze; bij aantikken (en in meldingen en de docentweergave) de gewone vraag
+  if(typeof maakItem==='function'){ const _mi=maakItem;
+    maakItem=function(id,opt){ const it=_mi(id,opt); const ld=it&&LD[it.ld];
+      if(ld&&ld._oudVraag&&it.vorm!=='mc'&&it.v) it.vraag=ld._oudVraag(it.v); return it } }
 })();

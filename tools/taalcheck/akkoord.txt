@@ -384,6 +384,7 @@ NL_MULTITOKEN_SPELLING_TWO | any more | not on Monday any more: daar was de trai
 NL_MULTITOKEN_SPELLING_TWO | any more | not on Tuesday any more: daar was de training eerst.
 NL_MULTITOKEN_SPELLING_TWO | but not | Some homework is useful, but not too much.
 NL_MULTITOKEN_SPELLING_TWO | call off | call off past hier niet. Het goede woord betekent: uitvoeren.
+NL_MULTITOKEN_SPELLING_TWO | did went | Je koos did went. Dat past hier niet.
 NL_MULTITOKEN_SPELLING_TWO | go ahead | Het programma gaat wel door: will still go ahead!
 NL_MULTITOKEN_SPELLING_TWO | little energy | De tekst zegt niet dat koala's lui zijn. Er staat: That is because their food gives them very little energy.
 NL_MULTITOKEN_SPELLING_TWO | new school | Je Engelse vriendin Amy schreef: What is your new school like? Do you like your teachers? Je antwoordt. Welk antwoord is het best?

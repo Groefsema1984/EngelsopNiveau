@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '2055c64f85';
+const BOUW = '0f082b5927';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -5361,7 +5361,7 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'I wish I *can* speak Chinese.|Na [[I wish]] over nu: past simple. [[I wish I could speak Chinese.]]|tijd',
   'When we arrived, the film already *started*.|Eerder in het verleden: past perfect. [[the film had already started.]]|tijd',
   'If she had studied, she *would pass* the exam.|Derde voorwaardelijke zin: [[would have passed]].|tijd',
-  'He said that he *is* tired.|Indirecte rede na [[said]]: een stap terug in de tijd. [[He said that he was tired.]]|tijd',
+  'Last week he said that he *is* ill, but now he feels fine.|Indirecte rede na [[said]]: een stap terug in de tijd. Hij is nu niet meer ziek. [[Last week he said that he was ill, but now he feels fine.]]|tijd',
   'If I *was* you, I would apologise.|Bij advies gebruik je [[If I were you]].|vorm',
   'She asked me where *did I live*.|In een indirecte vraag gewone woordvolgorde: [[She asked me where I lived.]]|zinsbouw',
   'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
@@ -5387,22 +5387,22 @@ bouwEN(10,'Bouw de zin','Tweede voorwaardelijke zin: [[If + past simple, + would
 tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkwoord past bij de kern van het onderwerp: [[The number of students has…]], [[Everybody has…]]. Na [[It\'s time]] en [[I\'d rather (you)]] volgt de verleden tijd. Na [[deny]] de -ing-vorm. Na [[Hardly]] vooraan volgt inversie: [[Hardly had I…]]',[
   'The number of students *have* increased this year.|De kern is [[the number]] (enkelvoud): [[has increased]].|vorm',
   'Everybody *have* a role to play.|[[Everybody]] is enkelvoud: [[Everybody has a role to play.]]|vorm',
-  'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] de verleden tijd: [[I\'d rather you didn\'t tell anyone.]]|tijd',
-  'It\'s time we *go* home.|Na [[It\'s time we]] de verleden tijd: [[It\'s time we went home.]]|tijd',
+  'He has lived here *since* three years.|Bij een tijdsduur gebruik je [[for]], bij een beginpunt [[since]]: [[He has lived here for three years.]]|vorm',
+  'Despite *of* the rain, we went for a walk.|Na [[despite]] komt geen [[of]]: [[Despite the rain, we went for a walk.]]|vorm',
   'He denied *to steal* the money.|Na [[deny]] de -ing-vorm: [[He denied stealing the money.]]|vorm',
   'Hardly *I had* arrived when it started to rain.|Na [[Hardly]] vooraan: inversie. [[Hardly had I arrived when…]]|zinsbouw',
   'The number of students *are* growing every year.|De kern is [[the number]] (enkelvoud): [[The number of students is growing.]]|vorm',
-  'Neither of my brothers *are* coming to the party.|Na [[neither of]] meestal enkelvoud in formeel Engels: [[Neither of my brothers is coming.]]|vorm',
+  'The news *are* not very good today.|[[News]] is enkelvoud, ook al eindigt het op -s: [[The news is not very good today.]]|vorm',
   'Not only *she plays* the piano, but she also sings.|Na [[Not only]] vooraan: inversie. [[Not only does she play the piano…]]|zinsbouw',
-  'It\'s time we *go* home.|Na [[It\'s time we]] volgt de past simple: [[It\'s time we went home.]]|tijd',
+  'He made me *to clean* my room.|Na [[make someone]] komt het hele werkwoord zonder to: [[He made me clean my room.]]|vorm',
   'Every one of the answers *were* correct.|De kern is [[every one]] (enkelvoud): [[Every one of the answers was correct.]]|vorm',
   'Hardly *I had* sat down when the phone rang.|Na [[Hardly]] vooraan: inversie. [[Hardly had I sat down…]]|zinsbouw',
-  'I\'d rather you *don\'t* tell anyone.|Na [[I\'d rather you]] volgt de past simple: [[I\'d rather you didn\'t tell anyone.]]|tijd',
+  'She avoided *to answer* the question.|Na [[avoid]] komt de -ing-vorm: [[She avoided answering the question.]]|vorm',
   'The police *is* investigating the case.|[[Police]] is altijd meervoud: [[The police are investigating the case.]]|vorm',
   'He suggested *to go* to the cinema.|Na [[suggest]] de -ing-vorm of een that-zin: [[He suggested going to the cinema.]]|vorm',
-  'Neither of the answers *are* correct.|Na [[neither of]] volgt in formeel Engels enkelvoud: [[Neither of the answers is correct.]]|vorm',
+  'Let him *to finish* his sentence.|Na [[let someone]] komt het hele werkwoord zonder to: [[Let him finish his sentence.]]|vorm',
   'She denied *to take* the money.|Na [[deny]] volgt de -ing-vorm: [[She denied taking the money.]]|vorm',
-  'It\'s time we *go* home.|Na [[It\'s time]] + onderwerp volgt de verleden tijd: [[It\'s time we went home.]]|vorm']);
+  'We have been waiting *since* two hours.|Bij een tijdsduur gebruik je [[for]]: [[We have been waiting for two hours.]]|vorm']);
 bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([[Hardly, Not only, Never]]), dan volgt inversie: [[Hardly + had + we + arrived]]. Vergelijkende constructie: [[The more…, the better…]]. [[Neither… nor…]] verbindt twee onderwerpen.',[
   'Hardly # had # we # arrived # when the storm began',
   'Not only # is # she # clever, # she is also kind',
@@ -5432,11 +5432,11 @@ tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een
   'Should you *needed* any help, please contact us.|Na [[Should you]] het hele werkwoord: [[Should you need any help…]]|vorm',
   'Not until the next morning she *realised* what had happened.|Na [[Not until …]] vooraan: inversie. [[Not until the next morning did she realise…]]|zinsbouw',
   'Having *spend* years abroad, she spoke four languages.|Deelwoordzin: [[Having spent years abroad…]]|vorm',
-  'It is essential that every student *attends* the meeting.|Na [[It is essential that]] de aanvoegende wijs zonder -s: [[that every student attend the meeting.]]|vorm',
+  'I am used to *get* up early.|Na [[be used to]] komt de -ing-vorm: [[I am used to getting up early.]]|vorm',
   'Seldom *we have* seen such dedication.|Na [[Seldom]] vooraan: inversie. [[Seldom have we seen…]]|zinsbouw',
   'The report, *who* was published yesterday, caused a stir.|Bij een ding: [[which]]. [[The report, which was published yesterday…]]|vorm',
   'On no account *you should* leave the building.|Na [[On no account]]: inversie. [[On no account should you leave the building.]]|zinsbouw',
-  'She insisted that he *apologises* immediately.|Na [[insist that]] de aanvoegende wijs: [[that he apologise immediately.]]|vorm']);
+  'Would you mind *to open* the window?|Na [[Would you mind]] komt de -ing-vorm: [[Would you mind opening the window?]]|vorm']);
 bouwEN(12,'Bouw de zin','Formele inversie: [[Had I known…]], [[Were the government to…]], [[Little did he know…]], [[Not until…did we…]], [[Only then did she…]]. Het hulpwerkwoord staat dan vóór het onderwerp.',[
   'Had I # known # about the delay, # I would have # taken # the train',
   'Little # did # he # know # what was waiting for him',
@@ -11753,48 +11753,74 @@ function woordVormen(x){
     const fout=f.slice(P,f.length-S), goed=g.slice(P,g.length-S);
     const idx=[]; for(let i=P;i<f.length-S;i++) idx.push(i);
     if(!fout.length||!goed.length||goed.length>2||idx.join()!==v.goed.join()) return null;
-    return {fout:v.goed.map(i=>kaal(v.woorden[i])).join(' '),goed:goed.join(' '),voor:f[P-1]||''} }
+    return {fout:v.goed.map(i=>kaal(v.woorden[i])).join(' '),goed:goed.join(' '),voor:f[P-1]||'',hulp:f.slice(0,P).some(x=>/^(have|has|had|was|were|be|been|is|are|am)$/.test(x))} }
   // vormen van hetzelfde werkwoord die in deze zin fout zijn (geen andere tijd die ook zou kunnen)
-  function vormen(r){ const c=r.goed, w=r.fout.toLowerCase(), uit=new Set();
-    const zet=a=>a.forEach(x=>{ if(x&&x!==c&&x!==w&&!x.includes(' undefined')) uit.add(x) });
-    if(/^(am|is|are)$/.test(c)) zet(['am','is','are','be','being']);
-    else if(/^(was|were)$/.test(c)) zet(['was','were','be','been','being']);
-    else if(/^(have|has)$/.test(c)) zet(['have','has','having','to have']);
-    else if(/^(don't|doesn't)$/.test(c)) zet(['don\'t','doesn\'t','not','isn\'t','aren\'t']);
+  // vormen van hetzelfde werkwoord die in deze zin fout zijn (geen andere tijd die ook zou kunnen);
+  // keuring 27-12: steeds minstens twee vervoegde vormen erbij, anders is het enige vervoegde woord het antwoord
+  function vormen(r){ const c=r.goed, w=r.fout.toLowerCase(), uit=[];
+    const zet=a=>a.forEach(x=>{ if(x&&x!==c&&x!==w&&!uit.includes(x)) uit.push(x) });
+    if(c==='am') zet(['are','is','were','be']);
+    else if(c==='is') zet(['am','are','were','be']);
+    else if(c==='are') zet(['am','is','was','be']);
+    else if(c==='was') zet(['were','are','am','been']);
+    else if(c==='were') zet(['was','is','am','been']);
+    else if(c==='have') zet(['haves','is have','has got']);
+    else if(c==='has') zet(['haves','is have','have got']);
+    else if(/^(don't|doesn't)$/.test(c)) zet(['don\'t','doesn\'t','isn\'t','aren\'t','not']);
     else if(/^(have|has) \w+$/.test(c)){ const [h,x]=c.split(' '), b=basis(x); if(!b) return [];
       const ver=IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b);
-      zet([(h==='have'?'has':'have')+' '+x,ver===x?'':ver,maakIng(b),(h==='have'?'has':'have')+' '+b]) }
+      zet([(h==='have'?'has':'have')+' '+x,ver===x?'':ver,(h==='have'?'has':'have')+' '+b,maakIng(b)]) }
     else if(/^(is|are|was|were|be) \w+$/.test(c)){ const [h,x]=c.split(' '), b=basis(x); if(!b) return [];
       const ver=IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b);
-      zet([h+' '+b,ver!==x?h+' '+ver:'',maakIng(b),IRR[b]?h+' '+maakEd(b):'']) }
+      zet([h+' '+b,ver!==x?h+' '+ver:'',IRR[b]?h+' '+maakEd(b):'',maakIng(b)]) }
     else if(c.split(' ').length===1){ const b=basis(c); if(!b) return [];
       const ver=(IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b)), dl=(IRR[b]?IRR[b][1]:maakEd(b));
-      const naHulp=/^(have|has|had|was|were|be|been|is|are|am)$/.test(r.voor);
-      if(c===dl&&naHulp&&c!==b) zet([b,maakS(b),maakIng(b)].concat(ver!==dl?[ver]:[]));
-      else if(c===ver&&c!==b) zet([maakS(b),maakIng(b)].concat(dl!==ver?[dl]:[]));
-      else if(c===maakIng(b)) zet([b,maakS(b),'to '+b]);
-      else zet([b,maakS(b),maakIng(b),'to '+b]) }
-    return [...uit] }
+      if(c===dl&&r.hulp&&c!==b) zet([ver!==dl?ver:'',maakS(b),b,maakIng(b)]);
+      else if(c===ver&&c!==b) zet([maakS(b),'did '+c,dl!==ver?dl:'',maakIng(b)]);
+      else if(c===maakIng(b)) zet(r.voor==='to'?[b,maakS(b),IRR[b]?IRR[b][0].split(' / ')[0]:maakEd(b),'be '+c]:[b,maakS(b),'to '+c,'to '+b]);
+      else if(c===maakS(b)) zet(['does '+c,'is '+b,maakIng(b),'to '+b]);
+      else zet(['does '+b,'is '+b,maakS(b),maakIng(b),'to '+b]) }
+    return uit }
   function plan(v){
-    const g=v.goed.map(i=>kaal(v.woorden[i])).join(' ');
-    const rest=[...new Set(v.woorden.filter((x,i)=>!v.goed.includes(i)).map(kaal))].filter(x=>x&&x.toLowerCase()!==g.toLowerCase());
+    const g=v.goed.map(i=>kaal(v.woorden[i])).join(' '), gw=g.toLowerCase().split(' ');
+    const niet=(NIET_KIEZEN[v.zin]||[]).map(x=>x.toLowerCase());
+    const rest=[...new Set(v.woorden.filter((x,i)=>!v.goed.includes(i)).map(kaal))].filter(x=>x&&!gw.includes(x.toLowerCase())&&!niet.includes(x.toLowerCase()));
     const vorig=x=>{ const i=v.woorden.findIndex(y=>kaal(y)===x); return i>0?kaal(v.woorden[i-1]).toLowerCase():'' };
-    const ww=rest.filter(x=>isWW(x,vorig(x))), anders=rest.filter(x=>!isWW(x,vorig(x)));
+    let ww=rest.filter(x=>isWW(x,vorig(x))); let anders=rest.filter(x=>!isWW(x,vorig(x)));
+    // lange woorden (12+ letters) alleen als er anders te weinig keuzes zijn: een heel lang woord valt op
+    const kort=a=>{ const k=a.filter(x=>x.length<12); return k.length>=2?k:a }; ww=kort(ww); anders=kort(anders);
     const r=RNG(v.woorden.length*7+v.goed[0]);
-    if(ww.length) return {soort:'kies',opties:[g].concat(r.shuffle(ww).slice(0,Math.min(2,ww.length)),r.shuffle(anders)).slice(0,4)};
+    // twee woorden als goed antwoord: ook een afleider van twee woorden (twee naast elkaar, niet uit het goede stuk)
+    const paar=[]; if(gw.length===2) for(let i=0;i<v.woorden.length-1;i++){ if(v.goed.includes(i)||v.goed.includes(i+1)) continue; const a=kaal(v.woorden[i]), b=kaal(v.woorden[i+1]);
+      if(a&&b&&kaal(v.woorden[i])===v.woorden[i]&&!niet.includes(a.toLowerCase())&&!niet.includes(b.toLowerCase())) paar.push(a+' '+b) }
+    const paarK=paar.filter(x=>x.split(' ').some(y=>isWW(y))), paarKeus=(paarK.length?paarK:paar).slice().sort((x,y)=>Math.abs(x.length-g.length)-Math.abs(y.length-g.length)).slice(0,1);
+    const inPaar=x=>paarKeus.some(q=>q.toLowerCase().split(' ').includes(x.toLowerCase()));
+    ww=ww.filter(x=>!inPaar(x)); anders=anders.filter(x=>!inPaar(x)); const restP=kort(rest.filter(x=>!inPaar(x)));
+    if(ww.length){ const k=r.shuffle(ww).slice(0,Math.min(2,ww.length)); return {soort:'kies',opties:[g].concat(paarKeus,k,r.shuffle(anders)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4)} }
     const vv=vervanging(v), vs=vv?vormen(vv):[];
-    if(vv&&vs.length>=2) return {soort:'vervang',fout:vv.fout,goed:vv.goed,opties:[vv.goed].concat(r.shuffle(vs).slice(0,3))};
-    return {soort:'kies',opties:[g].concat(r.shuffle(rest).slice(0,3))} }
+    if(vv&&vs.length>=3) return {soort:'vervang',fout:vv.fout,goed:vv.goed,opties:[vv.goed].concat(vs.filter(x=>x.length<12).concat(vs.filter(x=>x.length>=12)).slice(0,3))};
+    return {soort:'kies',opties:[g].concat(paarKeus,r.shuffle(restP)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4)} }
+  // keuring 27-12: werkwoorden die je ook zou kunnen veranderen om de zin goed te maken (will -> want, enjoys -> likes) zijn geen afleider
+  const NIET_KIEZEN={'We will to visit you soon.':['will'],'It will to rain tomorrow.':['will'],'He enjoys to read comics.':['enjoys'],
+    'He denied to steal the money.':['denied'],'She denied to take the money.':['denied'],'He suggested to go to the cinema.':['suggested'],
+    'I wish I can speak Chinese.':['wish'],'I wish I can speak French.':['wish'],'Have you ever eat sushi?':['Have'],'I have never drive a car.':['have'],
+    'She is used to work late.':['used','is'],'I am used to get up early.':['used','am'],'If she had studied, she would pass the exam.':['had']};
   globalThis.FOUTWOORD_PLAN=plan; globalThis.FOUTWOORD_ISWW=isWW;
   LDS.filter(l=>/^G\d+\.foutwoord$/.test(l.id)).forEach(ld=>{
-    const oudVraag=ld.vraag;
+    const oudVraag=ld.vraag; ld._oudVraag=oudVraag;
+    // dubbele zinnen maar één keer (gen kiest uit dezelfde lijst)
+    { const gezien=new Set(); for(let i=ld.pool.length-1;i>=0;i--){ const k=ld.pool[i].zin; if(gezien.has(k)) ld.pool.splice(i,1); else gezien.add(k) } }
     // na een fout zegt de app "Dit klopt niet: …" (foutZoek); bij de vervangvraag is het juiste antwoord een goede vorm: dan "Het goede antwoord is …"
     Object.defineProperty(ld,'foutZoek',{configurable:true,get(){ const it=typeof Q!=='undefined'&&Q&&Q.it; return !(it&&it.ld===ld.id&&it.vorm==='mc'&&it.v&&plan(it.v).soort==='vervang') }});
     ld.vraag=v=>{ const p=plan(v); return p.soort==='vervang'?`In deze zin klopt ${E('<b>'+esc(p.fout)+'</b>')} niet.<br>${E('<i>'+esc(v.zin)+'</i>')}<br>Wat moet er staan in plaats van ${E(esc(p.fout))}?`:oudVraag(v) };
     ld.opties=v=>{ const p=plan(v);
-      if(p.soort==='vervang') return p.opties.map((x,i)=>[E(esc(x)),i===0,i===0?'':`${E(esc(x))} past hier niet. ${enM(v.uitleg)}`,v.tag||ld.tag||'']);
+      if(p.soort==='vervang') return p.opties.map((x,i)=>[E(esc(x)),i===0,i===0?'':`Je koos ${E(esc(x))}. Dat past hier niet.`,v.tag||ld.tag||'']);
       return p.opties.map((x,i)=>[E(esc(x)),i===0,i===0?'':`Dit woord klopt wel: ${E(esc(x))}.`,v.tag||ld.tag||'']) };
   });
+  // de vervangvraag alleen bij meerkeuze; bij aantikken (en in meldingen en de docentweergave) de gewone vraag
+  if(typeof maakItem==='function'){ const _mi=maakItem;
+    maakItem=function(id,opt){ const it=_mi(id,opt); const ld=it&&LD[it.ld];
+      if(ld&&ld._oudVraag&&it.vorm!=='mc'&&it.v) it.vraag=ld._oudVraag(it.v); return it } }
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
