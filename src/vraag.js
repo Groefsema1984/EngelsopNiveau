@@ -68,7 +68,7 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
    Zonder [ ] blijft alleen de lijst gelden: de plek van de fout raden is niet betrouwbaar genoeg (keuring 16, 25-12). */
 // Eigen vraag (bijv. Geschiedenis: "Bij welk tijdvak hoort die zin wel?"): geen verbetering van de zin zelf. Burgerschap vraagt
 // "Hoe moet het wel?": dat is wel een verbetering (keuring 16 B1, 27-12).
-const sabEigen = sb => !!(sb&&sb.vraag&&!/^hoe moet\b[^?]*\bwel\?/i.test(String(sb.vraag).trim()));   // ook 'Hoe moet "snuffeld" wel?' (Taal, Engels)
+const sabEigen = sb => !!(sb&&sb.vraag&&!/^(hoe moet\b[^?]*\bwel\?|herschrijf\b)/i.test(String(sb.vraag).trim()));   // ook 'Hoe moet "snuffeld" wel?' (Taal, Engels)
 function sabMetStuk(sb){
   if(!sb||typeof sb.fw!=='string') return sb;
   /* [stuk]{alt1/alt2}: alleen die antwoorden passen op de plek van het stuk (keuring 16 batch J). Zonder {…} past
