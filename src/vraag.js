@@ -303,7 +303,7 @@ function nakijk(){
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       // dyslexiemodus: bij Lezen en Woordenschat telt een kleine spelfout (één letter) niet mee; bij Spelling en Grammatica wel
-      if(!goed&&!mis&&leesSteun()&&['L','W','K'].includes(it.dom)&&normTekst(it.antw).length>=5&&bijnaGoed(gegeven,it.antw)){ goed=true; fb=''; Q.spelHint=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.` }
+      if(!goed&&(!mis||mis==='woordvorm')&&leesSteun()&&['L','W','K'].includes(it.dom)&&normTekst(it.antw).length>=5&&bijnaGoed(gegeven,it.antw)){ goed=true; fb=''; Q.spelHint=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.` }
       break; }
     case 'mc': case 'faded1': {
       const l=it.vorm==='mc'?it.opties:it.check.opties; const o=l[Q.keuze]; goed=o.goed; gegeven=zonderHtml(o.t);
