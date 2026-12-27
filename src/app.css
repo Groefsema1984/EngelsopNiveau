@@ -686,3 +686,8 @@ body.filmopen{overflow:hidden}
 .filmtegel{cursor:default}
 .filmtegel .filmvideo{border-radius:0}
 .filmtegel span{padding:8px 10px}
+/* keuring 27-12: lange titels (Woordenschatmeter, Examentaal · 1 van 20) passen op een telefoon van 390 px; een heel lang woord breekt af met een streepje */
+.top h1{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:420px){.top h1{font-size:22px;min-width:0}}
+.ettabel td{overflow-wrap:break-word}
+@media (max-width:420px){.ettabel{font-size:.85em}.ettabel td,.ettabel th{padding:6px 4px}.ettabel td+td{hyphens:auto;-webkit-hyphens:auto}}

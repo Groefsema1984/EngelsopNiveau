@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '7584e256aa';
+const BOUW = '35042df9dd';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2033,7 +2033,8 @@ function woordenEN(niv,thema,naam,regels){
   const OVERLAP={bird:['chicken','duck','owl','parrot','penguin'],fish:['shark','goldfish'],grandparents:['grandma','grandpa'],
     mother:['aunt'],father:['uncle'],sister:['twins','aunt'],brother:['twins','uncle'],book:['notebook'],pen:['crayon'],shoes:['boots'],
     yellow:['gold','orange'],gold:['orange','brown'],head:['face'],'teddy bear':['toy'],bed:['bedroom'],ball:['football'],doctor:['nurse'],ferry:['boat'],
-    'orange juice':['juice','apple juice'],driver:['taxi','lorry'],soup:['tea']};
+    'orange juice':['juice','apple juice'],driver:['taxi','lorry'],soup:['tea'],
+    refugee:['immigrant'],climate:['environment'],trophy:['champion'],cable:['connection'],van:['lorry'],heat:['freezing']};
   const overlapW=(a,b)=>(OVERLAP[a.w]||[]).includes(b.w)||(OVERLAP[b.w]||[]).includes(a.w);
   // bij plaatjesvragen telt ook hetzelfde plaatje als overlap (in woordvragen niet: maandag en dinsdag mogen daar samen)
   const overlap=(a,b)=>overlapW(a,b)||!!(a.pic&&a.pic===b.pic);
@@ -2057,7 +2058,9 @@ function woordenEN(niv,thema,naam,regels){
   }
   // checkronde 17-12: woorden die in het Nederlands hetzelfde zijn (museum, laptop, winter) niet vragen bij betekenis en vertalen:
   // het antwoord staat dan al in de vraag. In de zin (context) blijven ze wel.
-  const leer=(()=>{ const l=lijst.filter(x=>!delen(x).includes(String(x.w).toLowerCase())); return l.length>=(niv>=9?15:12)?l:lijst })();   // te weinig woorden over: lijst blijft zoals hij was
+  // keuring 27-12: nooit meer terugvallen op de hele lijst; elk thema heeft genoeg eigen woorden (alleen de maanden: 8 van 12 verschillen)
+  const leer=lijst.filter(x=>!delen(x).includes(String(x.w).toLowerCase()));
+  (globalThis.W_LIJST=globalThis.W_LIJST||{})[id]={lijst,leer,niv};
   L({id:id+'.betekenis',niv,dom:'W',sub:'betekenis',naam:`${naam}: wat betekent het?`,flits:true,
     uitleg:'Lees het Engelse woord en zeg het zacht voor jezelf. Lijkt het op een Nederlands woord? Pas op: soms lijkt het erop, maar betekent het iets anders.',
     gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'bet')} },
@@ -2072,7 +2075,8 @@ function woordenEN(niv,thema,naam,regels){
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
     gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'w')} },
-    vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
+    // keuring 27-12: geen plaatje achter het Nederlandse woord; het woord staat er al en het plaatje misleidde soms (⏸️ bij schoolpauze)
+    vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     // keuring 22-12: Amerikaanse spelling (color, favorite) is ook goed (amEN staat in z9c-actief.js)
     antw:v=>v.e.w, alt:v=>ookGoed(v.e).concat(amEN(String(v.e.w).toLowerCase())),
@@ -2512,7 +2516,8 @@ woordenEN(3,'huis','In huis',[
   'sofa|bank (om op te zitten)|The cat is on the ~.|🛋️','stairs|trap|Go up the ~.|<i class="ik ik-trap"></i>',
   'toilet|wc|Where is the ~, please?|🚽',
   'lamp|lamp|Turn on the ~.|💡',
-  'floor|vloer|My toys are on the ~.|']);
+  'floor|vloer|My toys are on the ~.|',
+  'chair|stoel|Sit on this ~, please.|<i class="ik ik-stoel"></i>']);
 woordenEN(3,'weer','Dagen en weer',[
   'Monday|maandag|On ~ I go to school.|📅','Wednesday|woensdag|On ~ afternoon I play football.|📅','Saturday|zaterdag|On ~ we go shopping.|📅','Sunday|zondag|On ~ I visit grandma.|📅',
   'sun|zon|The ~ is hot.|☀️','rain|regen|I don\'t like the ~.|🌧️','snow|sneeuw|We play in the ~.|❄️','wind|wind|The ~ is strong today.|🌬️',
@@ -2527,7 +2532,9 @@ woordenEN(3,'sport','Sport en spel',[
   'win|winnen|We always ~!|🏆','park|park|Let\'s go to the ~.|🌳',
   'tennis|tennis|I play ~ with my dad.|🎾',
   'jump|springen|Can you ~ high?|🦘',
-  'goal|doelpunt|We score a ~!|🥅']);
+  'goal|doelpunt|We score a ~!|🥅',
+  'throw|gooien|~ the ball to me!|',
+  'catch|vangen|Can you ~ the ball?|']);
 
 // ---------- Niveau 3: luisteren ----------
 luisterZinnen(3,'woorden','Weer en dagen',[
@@ -2721,7 +2728,8 @@ zegEN({id:'M3.situaties',niv:3,dom:'M',sub:'situaties',naam:'Iets vragen in de k
 woordenEN(4,'stad','In de stad',[
   'shop|winkel|I buy bread at the ~.|🏪','street|straat|I live in this ~.|🛣️','station|station|The train is at the ~.|🚉','hospital|ziekenhuis|The doctor works in a ~.|🏥',
   'library|bibliotheek|I get books at the ~.|📚','bridge|brug|We walk over the ~.|🌉','car|auto|My dad has a new ~.|🚗','bus stop|bushalte|Wait at the ~.|🚏',
-  'left|links|Turn ~ at the shop.|⬅️','right|rechts|Turn ~ at the bridge.|➡️','money|geld|I have no ~.|💷','cheap|goedkoop|This T-shirt is ~.|🏷️']);
+  'left|links|Turn ~ at the shop.|⬅️','right|rechts|Turn ~ at the bridge.|➡️','money|geld|I have no ~.|💷','cheap|goedkoop|This T-shirt is ~.|🏷️',
+  'church|kerk|The ~ has a tall tower.|⛪']);
 woordenEN(4,'beroepen','Beroepen',[
   'doctor|dokter|The ~ helps sick people.|👩‍⚕️','farmer|boer|The ~ has cows.|👨‍🌾','police officer|politieagent|The ~ stops the car.|👮','cook|kok|The ~ makes soup.|👨‍🍳',
   'nurse|verpleegkundige|The ~ works in a hospital.|💉','firefighter|brandweerman of brandweervrouw|The ~ puts out the fire.|👨‍🚒','pilot|piloot|The ~ flies the plane.|👩‍✈️','shop assistant|verkoper|The ~ helps me find shoes.|🛍️',
@@ -3187,14 +3195,18 @@ woordenEN(6,'reizen','Op reis',[
 woordenEN(6,'natuur','Natuur en milieu',[
   'environment|milieu|We must protect the ~.|🌱','rubbish|afval|Put your ~ in the bin.|🗑️|litter|','recycle|recyclen|We ~ paper and glass.|♻️','pollution|vervuiling|Cars cause air ~.|🏭',
   'forest|bos|Many animals live in the ~.|🌲|woods|','plastic|plastic|There is too much ~ in the sea.|🧴','save|redden, besparen|Turn off the light to ~ energy.|💡|protect|waste','waste|verspillen|Don\'t ~ water!|🚰||save',
-  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|✅||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge']);
+  'dangerous|gevaarlijk|Swimming here is ~.|⚠️|unsafe|safe','safe|veilig|This beach is ~ for children.|✅||dangerous','huge|enorm|An elephant is a ~ animal.|🐘|enormous|tiny','tiny|piepklein|An ant is ~.|🐜|very small|huge',
+  'climate|klimaat|The ~ is getting warmer.|🌍']);
 woordenEN(6,'media','Telefoon, internet en media',[
   'screen|scherm|Don\'t look at a ~ before bed.|📱','download|downloaden|You can ~ the app for free.|⬇️','password|wachtwoord|Never share your ~.|🔑','message|bericht|I sent you a ~.|💬',
   'post|plaatsen (online)|She ~s a photo every day.|📸|share|','search|zoeken|I ~ for information online.|🔍|look for|','online|online|We play games ~.|🌐||offline','charge|opladen|I need to ~ my phone.|🔌',
   'follower|volger|He has a thousand ~s.|👥','news|nieuws|I watch the ~ every evening.|📰',
   'app|app|I use this ~ to learn English.|📱||',
   'laptop|laptop|I do my homework on my ~.|💻||',
-  'link|link|Can you send me the ~ to the video?|🔗||']);
+  'link|link|Can you send me the ~ to the video?|🔗||',
+  'keyboard|toetsenbord|Type your name on the ~.|⌨️',
+  'headphones|koptelefoon|Put on your ~ and listen.|🎧',
+  'charger|oplader|Can I borrow your phone ~?|🔌']);
 
 // ---------- Niveau 6: luisteren ----------
 luisterEN(6,'verhaal','Verhalen en gesprekken',[
@@ -3269,15 +3281,15 @@ PGO({id:'G6.past',niv:6,dom:'G',sub:'werkwoorden',naam:'Past simple: regelmatig 
   '@Last summer we ___ (go) to Italy.|went|goed§go is onregelmatig: went.|go§Last summer: verleden tijd.',
   '@She ___ (see) a whale last week.|saw|seed§see is onregelmatig: saw.|seen§seen is het voltooid deelwoord (have seen).',
   '@We ___ (have) pizza for dinner yesterday.|had|haved§have is onregelmatig: had.|have§Yesterday: verleden tijd.',
-  '@He ___ (stop) the car at the traffic lights.|stopped|stoped§Kort klinker + medeklinker: verdubbelen. stopped.|stop§Verleden tijd: -ed.',
+  '@Yesterday he ___ (stop) the car at the traffic lights.|stopped|stoped§Kort klinker + medeklinker: verdubbelen. stopped.|stop§Verleden tijd: -ed.',
   '@I ___ (buy) a new phone two days ago.|bought|buyed§buy is onregelmatig: bought.|brought§brought is de verleden tijd van bring.',
   '@They ___ (study) for the test last night.|studied|studyed§Medeklinker + y: -ied.|study§Last night: verleden tijd.',
   '@My grandparents ___ (live) in Leeds in 1990.|lived|liveed§Eindigt op e: alleen -d.|live§In 1990: verleden tijd.',
-  '@Tom ___ (eat) three pancakes this morning.|ate|eated§eat is onregelmatig: ate.|eat§This morning (voorbij): verleden tijd.',
+  '@Tom ___ (eat) three pancakes yesterday morning.|ate|eated§eat is onregelmatig: ate.|eat§Yesterday morning: verleden tijd.',
   '@We ___ (visit) the castle last Saturday.|visited|visit§Last Saturday: verleden tijd.|visitted§visit krijgt gewoon -ed: visited.',
   '@I ___ (write) a letter to my grandma yesterday.|wrote|writed§write is onregelmatig: wrote.|written§written is het voltooid deelwoord (have written).',
   '@The film ___ (start) at eight o\'clock last night.|started|start§Last night: verleden tijd.|startted§start krijgt gewoon -ed: started.',
-  '@She ___ (cry) at the end of the film.|cried|cryed§Medeklinker + y: -ied.|cry§Het gebeurde al: verleden tijd.']);
+  '@She ___ (cry) at the end of the film last night.|cried|cryed§Medeklinker + y: -ied.|cry§Het gebeurde al: verleden tijd.']);
 PG({id:'G6.waswere',niv:6,dom:'G',sub:'werkwoorden',naam:'was en were, did en didn\'t',opdracht:'Kies het goede woord.',
   uitleg:'Verleden tijd van to be: [[I / he / she / it was]], [[you / we / they were]]. Vragen en ontkenningen met een gewoon werkwoord: [[Did you…? I didn\'t…]] + het hele werkwoord (zonder -ed): [[Did you see it? I didn\'t go.]]'},[
   '@I ___ at home yesterday.|was|were§Bij I hoort was.|am§Yesterday: verleden tijd.',
@@ -3458,7 +3470,8 @@ woordenEN(7,'sport','Sport en wedstrijden',[
   'match|wedstrijd|We won the ~ 3–1.|🏟️|game|','score|scoren|Who ~d the goal?|⚽','referee|scheidsrechter|The ~ blew the whistle.|👨‍⚖️','coach|trainer (van een sportteam)|Our ~ is very strict.|📣',
   'win|winnen|I hope we ~ today.|🏆|beat|lose','lose|verliezen|Nobody likes to ~.|😞||win','fit|fit, in vorm|Swimming keeps you ~.|💪|healthy|unfit','champion|kampioen|She is the national ~.|🥇|winner|',
   'competition|wedstrijd, competitie|I entered a swimming ~.|🏅|contest|','practise|oefenen (Brits)|You need to ~ every day.|🔁|train|','injury|blessure|He can\'t play because of an ~.|🤕','fan|fan, supporter|He is a big ~ of Liverpool.|📣|supporter|',
-  'opponent|tegenstander|Our ~ was very strong.|🤼|rival|teammate']);
+  'opponent|tegenstander|Our ~ was very strong.|🤼|rival|teammate',
+  'trophy|beker, trofee|Our team won a big silver ~.|🏆']);
 PG({id:'W7.valkuilen',optEN:false,niv:7,dom:'W',sub:'valkuilen',naam:'Valse vrienden: lijkt Nederlands, betekent iets anders',opdracht:'Wat betekent het vetgedrukte woord?',
   uitleg:'Sommige Engelse woorden lijken op Nederlandse woorden, maar betekenen iets anders. Dat zijn <b>valse vrienden</b>. Bekende: [[brave]] = dapper (niet braaf), [[also]] = ook (niet alsof), [[become]] = worden (niet bekomen), [[map]] = landkaart (niet: een map voor papieren), [[kind]] = aardig.'},[
   '@The firefighter was very <b>brave</b>.|dapper|braaf§Valse vriend! brave betekent dapper. Braaf is well-behaved.|bang|boos',
@@ -3946,7 +3959,9 @@ woordenEN(9,'techniek','Technologie',[
   'device|apparaat|Switch off all electronic ~s.|📱|gadget|','invent|uitvinden|Who ~ed the telephone?|💡||','robot|robot|A ~ can clean the floor.|🤖','battery|batterij, accu|My phone ~ is almost empty.|🔋',
   'update|bijwerken, update|You need to ~ the app.|🔄','connection|verbinding|The internet ~ is very slow.|📶','digital|digitaal|We use ~ textbooks at school.|💻||analogue','delete|verwijderen|Did you ~ that photo?|🗑️|remove|',
   'reliable|betrouwbaar|Is this website ~?|✅|trustworthy|unreliable','screen time|schermtijd|Parents worry about ~.|⏱️','user|gebruiker|The app has millions of ~s.|👤','privacy|privacy|Protect your ~ online.|🔒',
-  'install|installeren|You have to ~ the app first.|⬇️|set up|uninstall','wireless|draadloos|I use ~ headphones.|🎧|cordless|wired','online|online, met internet|Are you ~ right now?|🌐|connected|offline','repair|repareren|Can you ~ my laptop?|🔧|fix|break','upload|uploaden|She ~ed the video to YouTube.|⬆️||download','advanced|geavanceerd|This is a very ~ computer.|🚀|sophisticated|basic']);
+  'install|installeren|You have to ~ the app first.|⬇️|set up|uninstall','wireless|draadloos|I use ~ headphones.|🎧|cordless|wired','online|online, met internet|Are you ~ right now?|🌐|connected|offline','repair|repareren|Can you ~ my laptop?|🔧|fix|break','upload|uploaden|She ~ed the video to YouTube.|⬆️||download','advanced|geavanceerd|This is a very ~ computer.|🚀|sophisticated|basic',
+  'socket|stopcontact|Plug the charger into the ~ on the wall.|🔌',
+  'cable|kabel|This ~ is too short to reach the socket.|']);
 woordenEN(9,'reizen','Reizen en vervoer',[
   'destination|bestemming|Our final ~ is Rome.|📍','departure|vertrek|The ~ is at 7.30.|🛫||arrival','arrival|aankomst|Check the ~ time on the board.|🛬||departure','delay|vertraging|There is a two-hour ~.|⏳',
   'cancel|afzeggen, annuleren|The flight was ~led because of the storm.|❌||book','book|boeken, reserveren|We ~ed a hotel online.|📅|reserve|cancel','accommodation|accommodatie, verblijf|The price includes ~.|🏨','luggage|bagage|You can take one piece of hand ~.|🧳|baggage|',
@@ -4051,7 +4066,7 @@ TEKSTE(9,{titel:'Fast fashion: the real price of a cheap T-shirt',tekst:['A T-sh
 PGO({id:'G9.perfect',niv:9,dom:'G',sub:'werkwoorden',naam:'Present perfect: have done, ever, never, just',opdracht:'Kies of schrijf de goede vorm.',
   uitleg:'<b>Present perfect</b> ([[have / has + voltooid deelwoord]]): iets in het verleden dat nu nog belangrijk is, ervaringen ([[ever, never]]) en net gebeurd ([[just, already, yet]]). Je noemt géén precies moment in het verleden: [[I have seen that film]] (maar: [[I saw it yesterday]]).'},[
   '@Have you ever ___ (be) to London?|been|was§Na have komt het voltooid deelwoord: been.|be§Na have komt het voltooid deelwoord.',
-  '@I ___ (never / eat) sushi.|have never eaten|never ate§Een ervaring zonder tijdstip: present perfect.|has never eaten§Bij I: have.',
+  '@I ___ (never / eat) sushi in my whole life.|have never eaten|never ate§Een ervaring zonder tijdstip: present perfect.|has never eaten§Bij I: have.',
   '@We ___ (know) each other since we were five.|have known|knew§Met since (sinds) en iets wat nog steeds zo is: present perfect.|are knowing§Know gebruik je niet in de -ing-vorm, en bij since hoort de present perfect.',
   '@We ___ (already / see) this film.|have already seen|already saw§Met already gebruik je de present perfect.|have already saw§Na have: seen, niet saw.',
   '@___ you finished yet?|Have|Did§Met yet en finished: present perfect, dus Have.|Has§Bij you: Have.',
@@ -4501,7 +4516,9 @@ woordenEN(11,'maatschappij','Maatschappij en politiek',[
   'inequality|ongelijkheid|Income ~ is rising.|⚖️||equality','welfare|welzijn, sociale zekerheid|The ~ state supports people without work.|🤝','immigrant|immigrant|Many ~s came to Britain after the war.|🧳|newcomer|emigrant','policy|beleid|The government changed its ~ on energy.|📑|strategy|',
   'vote|stemmen, stem|Young people should ~ more.|🗳️','legislation|wetgeving|New ~ will protect workers.|📜|law|','debate|debat, debatteren|The ~ in Parliament lasted hours.|🎙️|discussion|','minority|minderheid|The rights of ~ groups must be protected.|👥||majority',
   'tolerance|verdraagzaamheid|~ is the basis of a free society.|☮️|acceptance|intolerance','privacy|privacy|Social media threaten our ~.|🔒','surveillance|toezicht, bewaking|Cameras increase ~ in public spaces.|📹|monitoring|','sustainable|duurzaam|We need ~ solutions.|🌱|green|unsustainable',
-  'abolish|afschaffen|They want to ~ the monarchy.|🗑️|scrap|introduce','corrupt|corrupt|The ~ official took bribes.|💰|dishonest|honest','prosperous|welvarend|It is a ~ country.|💹|wealthy|poor','oppose|zich verzetten tegen|Many people ~ the new tax.|✋|resist|support']);
+  'abolish|afschaffen|They want to ~ the monarchy.|🗑️|scrap|introduce','corrupt|corrupt|The ~ official took bribes.|💰|dishonest|honest','prosperous|welvarend|It is a ~ country.|💹|wealthy|poor','oppose|zich verzetten tegen|Many people ~ the new tax.|✋|resist|support',
+  'refugee|vluchteling|The ~ had to leave her country because of the war.|',
+  'unemployment|werkloosheid|~ is rising, so many people are looking for a job.|']);
 PG({id:'W11.idioom',optEN:false,niv:11,dom:'W',sub:'collocaties',naam:'Uitdrukkingen en idioom',opdracht:'Wat betekent de uitdrukking?',
   uitleg:'Idiomatische uitdrukkingen kun je niet woord voor woord vertalen. Gebruik de context: wat zou de spreker hier bedoelen? Bekende: [[a piece of cake]] (een fluitje van een cent), [[break the ice]] (het ijs breken), [[under the weather]] (niet lekker), [[once in a blue moon]] (zelden), [[hit the nail on the head]] (de spijker op de kop slaan).'},[
   '@The exam was <b>a piece of cake</b>.|heel makkelijk|heel lekker§Het gaat niet over eten: a piece of cake = heel makkelijk.|een beetje moeilijk|heel kort',
@@ -5445,11 +5462,13 @@ bouwEN(12,'Bouw de zin','Formele inversie: [[Had I known…]], [[Were the govern
 woordenEN(3,'maanden','De maanden van het jaar',[
   'January|januari|My birthday is in ~.|❄️','February|februari|~ is a short month.|⛸️','March|maart|Spring starts in ~.|🌷','April|april|It often rains in ~.|🌧️',
   'May|mei|In ~ the trees are green.|🌳','June|juni|In ~ the days are long.|☀️','July|juli|We go on holiday in ~.|🏖️','August|augustus|It is hot in ~.|🍦',
-  'September|september|School starts again in ~.|🎒','October|oktober|In ~ the leaves fall.|🍂','November|november|~ is cold and dark.|🌫️','December|december|Christmas is in ~.|🎄']);
+  'September|september|School starts again in ~.|🎒','October|oktober|In ~ the leaves fall.|🍂','November|november|~ is cold and dark.|🌫️','December|december|Christmas is in ~.|🎄',
+  'month|maand|There are twelve ~s in a year.|🗓️','year|jaar|Happy New ~!|🎆','calendar|kalender|Write it on the ~.|📅','today|vandaag|It is my birthday ~!|🎂']);
 woordenEN(3,'lichaam','Mijn hoofd en lijf',[
   'head|hoofd|Put your hat on your ~.|🗣️','eye|oog|I have blue ~s.|👁️','ear|oor|I can hear with my ~s.|👂','nose|neus|My ~ is cold.|👃',
   'mouth|mond|Open your ~, please.|👄','hair|haar|She has long ~.|💇','hand|hand|Raise your ~.|✋','foot|voet|My ~ hurts.|🦶',
-  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.']);
+  'leg|been|A dog has four ~s.|🦵','finger|vinger|I have ten ~s.|☝️','face|gezicht|Wash your ~.|😊','back|rug|Lie on your ~.',
+  'toe|teen|I hurt my big ~.|']);
 woordenEN(3,'speelgoed','Speelgoed en buiten spelen',[
   'roller skates|rolschaatsen|I go to the park on my ~.|<i class="ik ik-rolschaats"></i>','doll|pop|My ~ has a red dress.|🎎','kite|vlieger|Let\'s fly a ~!|<i class="ik ik-vlieger"></i>','swing|schommel|I love the ~ in the park.',
   'slide|glijbaan|Go down the ~!|<i class="ik ik-glijbaan"></i>','puzzle|puzzel|This ~ has 100 pieces.|🧩','teddy bear|teddybeer|I sleep with my ~.|🧸','balloon|ballon|The ~ is red.|🎈',
@@ -5463,11 +5482,15 @@ woordenEN(4,'getallen','Getallen tot honderd',[
 woordenEN(4,'vervoer','Vervoer',[
   'train|trein|We go to London by ~.|🚆','plane|vliegtuig|The ~ is in the sky.|✈️','boat|boot|We sail on a ~.|⛵','taxi|taxi|Let\'s take a ~ to the hotel.|🚕',
   'underground|metro (in Londen)|In London we take the ~.|🚇','helicopter|helikopter|A ~ can fly very low.|🚁','motorbike|motor (motorfiets)|My uncle rides a ~.|🏍️','lorry|vrachtwagen|A big ~ is on the road.|🚚',
-  'ferry|veerboot|We take the ~ to England.|⛴️','tram|tram|The ~ stops in front of the station.|🚊','scooter|scooter, step|I go to school on my ~.|🛴','driver|chauffeur, bestuurder|The bus ~ says hello.']);
+  'ferry|veerboot|We take the ~ to England.|⛴️','tram|tram|The ~ stops in front of the station.|🚊','scooter|scooter, step|I go to school on my ~.|🛴','driver|chauffeur, bestuurder|The bus ~ says hello.',
+  'rocket|raket|The ~ flies to the moon.|🚀',
+  'van|busje|The builder drives a white ~.|🚐',
+  'wheel|wiel|A bike has two ~s.|']);
 woordenEN(4,'dierentuin','In de dierentuin',[
   'lion|leeuw|The ~ is the king of the animals.|🦁','tiger|tijger|A ~ has orange and black stripes.|🐯','elephant|olifant|An ~ has big ears.|🐘','monkey|aap|The ~ is eating a banana.|🐒',
   'giraffe|giraf|A ~ has a very long neck.|🦒','bear|beer|The brown ~ is sleeping.|🐻','snake|slang|A ~ has no legs.|🐍','zebra|zebra|A ~ is black and white.|🦓',
-  'penguin|pinguïn|A ~ can swim but it can\'t fly.|🐧','shark|haai|A ~ lives in the sea.|🦈','whale|walvis|The blue ~ is very big.|🐋','crocodile|krokodil|The ~ has big teeth.|🐊']);
+  'penguin|pinguïn|A ~ can swim but it can\'t fly.|🐧','shark|haai|A ~ lives in the sea.|🦈','whale|walvis|The blue ~ is very big.|🐋','crocodile|krokodil|The ~ has big teeth.|🐊',
+  'kangaroo|kangoeroe|A ~ can jump very far.|🦘']);
 
 // ---------- Niveau 5 (groep 7) ----------
 woordenEN(5,'feest','Feest vieren',[
@@ -5496,7 +5519,9 @@ woordenEN(6,'wonen','Wonen en klusjes',[
 woordenEN(6,'seizoenen','Seizoenen en weerbericht',[
   'spring|lente|In ~ the flowers come out.|🌷','summer|zomer|We go to the beach in ~.|☀️','autumn|herfst|The leaves turn brown in ~.|🍂','winter|winter|It is cold in ~.|⛄',
   'foggy|mistig|It is ~. I can\'t see the road.|🌫️','storm|storm|There was a big ~ last night.|⛈️','degrees|graden|It is twenty ~ today.|🌡️','freezing|ijskoud|It\'s ~ outside! Wear a coat.|🥶|very cold|boiling',
-  'thunder|donder|I heard ~ in the night.|🌩️','lightning|bliksem|The ~ lit up the sky.|⚡','forecast|weersverwachting|The ~ says it will rain tomorrow.|📺','shower|bui|There will be a ~ this afternoon.|🌦️']);
+  'thunder|donder|I heard ~ in the night.|🌩️','lightning|bliksem|The ~ lit up the sky.|⚡','forecast|weersverwachting|The ~ says it will rain tomorrow.|📺','shower|bui|There will be a ~ this afternoon.|🌦️',
+  'heat|hitte|I can\'t sleep in this ~.|',
+  'cloudy|bewolkt|It is grey and ~ today.|☁️']);
 woordenEN(6,'vriendschap','Vrienden en ruzie',[
   'trust|vertrouwen|I ~ my best friend.|🤝','lie|liegen, leugen|Never ~ to your friends.|🤥||tell the truth','share|delen|We ~ a room.|🍫','promise|beloven, belofte|I ~ I will help you.|🤞',
   'apologise|sorry zeggen, je verontschuldigen|You should ~ to your sister.|🙇','forgive|vergeven|Can you ~ me?|💗','jealous|jaloers|He is ~ of his brother\'s new phone.|😒','lonely|eenzaam|She felt ~ at her new school.|😔',
@@ -5506,7 +5531,8 @@ woordenEN(6,'vriendschap','Vrienden en ruzie',[
 woordenEN(7,'woonplaats','Stad en platteland',[
   'village|dorp|I live in a small ~ near the sea.|🏡|town|city','countryside|platteland|My grandparents live in the ~.|🌾','traffic|verkeer|There is a lot of ~ in the city centre.|🚗','crossroads|kruispunt|Turn left at the ~.|🚦',
   'pavement|stoep|Walk on the ~, not on the road.|🚶','building|gebouw|That ~ has forty floors.|🏢','factory|fabriek|My aunt works in a car ~.|🏭','town hall|gemeentehuis, stadhuis|The ~ is next to the market.|🏛️',
-  'square|plein|There is a market on the ~ every Friday.|⛲','harbour|haven|The boats are in the ~.|⚓','castle|kasteel|The king lived in this ~.|🏰','museum|museum|We visited a science ~.|🖼️']);
+  'square|plein|There is a market on the ~ every Friday.|⛲','harbour|haven|The boats are in the ~.|⚓','castle|kasteel|The king lived in this ~.|🏰','museum|museum|We visited a science ~.|🖼️',
+  'farm|boerderij|My uncle has cows on his ~.|']);
 woordenEN(7,'uiterlijk','Kleding en uiterlijk',[
   'jeans|spijkerbroek|I usually wear ~ and a T-shirt.|👖','jumper|trui|Put on a warm ~.|🧶|sweater|','trainers|sportschoenen|My new ~ are white.|👟','earrings|oorbellen|She is wearing silver ~.|💍',
   'sunglasses|zonnebril|Don\'t forget your ~!|🕶️','glasses|bril|I can\'t read without my ~.|👓','curly|krullend|He has ~ hair.|👩‍🦱||straight','straight|steil, recht|Her hair is long and ~.|💇‍♀️||curly',
@@ -5519,7 +5545,10 @@ woordenEN(7,'uiterlijk','Kleding en uiterlijk',[
 woordenEN(7,'wild','Wilde dieren en natuur',[
   'wild|wild|Wolves are ~ animals.|🐺||tame','tail|staart|The dog is wagging its ~.|🐕','wing|vleugel|A bird has two ~s.|🕊️','feather|veer|This ~ is from a peacock.|🦚',
   'fur|vacht|The cat has soft ~.|🐈','nest|nest|The birds built a ~ in the tree.|🐣','hunt|jagen|Owls ~ at night.|🦉','insect|insect|An ant is an ~.|🐜',
-  'field|veld, weiland|The cows are in the ~.|🐄','river|rivier|We swam in the ~.|🏞️','mountain|berg|Ben Nevis is the highest ~ in Britain.|⛰️','island|eiland|Texel is an ~.|🏝️']);
+  'field|veld, weiland|The cows are in the ~.|🐄','river|rivier|We swam in the ~.|🏞️','mountain|berg|Ben Nevis is the highest ~ in Britain.|⛰️','island|eiland|Texel is an ~.|🏝️',
+  'deer|hert|A ~ ran across the road.|',
+  'fox|vos|The ~ has a red tail.|🦊',
+  'beak|snavel|The bird has a yellow ~.|']);
 
 // ---------- Niveau 8 (klas 2) ----------
 woordenEN(8,'geld','Geld en zakgeld',[
@@ -11274,7 +11303,7 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     if(ld.niv<=4&&ld.pool.some(p=>{ const k=kort(p.goed); return k&&k.soort==='dag' })) continue; // groep 5-6: geen dagen spellen
     ld.antw=v=>{ const k=kort(v.goed); return k?k.a:kaal(v.goed) };
     // keuring 16 (25-12): bij een dag telt ook 'on Sunday', en de kale dag (het getoonde antwoord is 'zondag (Sunday)')
-    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook.concat(k.soort==='dag'?[k.a,'on '+DAG[k.a]]:[]):[] };
+    ld.alt=v=>{ const k=kort(v.goed); return k?k.ook.concat(k.soort==='dag'?[k.a,'on '+DAG[k.a],'next '+DAG[k.a],'this '+DAG[k.a],'on '+DAG[k.a]+' next week','next week '+DAG[k.a],'volgende '+k.a,'aanstaande '+k.a,'deze '+k.a,'komende '+k.a,'volgende week '+k.a,'op '+k.a]:[]):[] };
     ld.fouten=v=>v.fout.map(f=>{ const k=kort(f[0]); return k?[k.a,f[1]||'Luister nog een keer.',f[2]||'luisteren']:null }).filter(Boolean);
     OPEN13.add(ld.id);
   }
@@ -11446,8 +11475,240 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
   const _maakItemVorm=maakItem;
   maakItem=function(id,opt){ return pasOpdracht(_maakItemVorm(id,opt)) };
   globalThis.pasOpdrachtVorm=pasOpdracht;
-  // keuring 16 (25-12): het kopje bij tikvragen zei "woorden", ook als je zinnen aantikt (M1.groeten, M2.eten ...)
-  if(typeof TREDE_LABEL!=='undefined') TREDE_LABEL.tik='Tik de goede antwoorden aan';
+  // het kopje bij tikvragen (woorden, zinnen of antwoorden) komt sinds PR 120 uit de motor: vormLabel(it)
+})();
+
+// ===== Beslisschema bij werkwoordsvormen (vraag Sander 27-12, voorbeeld: Taal wwSchemaVD) =====
+// Het kind loopt stap voor stap door een vast schema: welke tijd (signaalwoord), wie doet het, hoe schrijf je het.
+// Daarna schrijft het zelf de vorm op. De motor (thread 20) toont ld.schema(v) als vorm 'schema', ook als
+// spiegelvraag na een fout. Formaat zoals Taal: [{vraag, opties:[[tekst, goed, uitleg bij fout]], vast}].
+// Elke stap wordt per vraag uit de zin en het goede antwoord afgeleid; tools/schematest.js controleert dat
+// elke stap precies één goed antwoord heeft en dat de goede route ook echt bij het antwoord uitkomt.
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/^@/,'').replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+  const en=s=>`<span lang="en">${esc(s)}</span>`;
+  const IRR={be:['was / were','been'],go:['went','gone'],see:['saw','seen'],have:['had','had'],buy:['bought','bought'],eat:['ate','eaten'],
+    write:['wrote','written'],fall:['fell','fallen'],lose:['lost','lost'],sit:['sat','sat'],know:['knew','known'],break:['broke','broken'],
+    read:['read','read'],sing:['sang','sung'],do:['did','done'],make:['made','made'],take:['took','taken'],come:['came','come'],
+    get:['got','got'],give:['gave','given'],run:['ran','run'],swim:['swam','swum'],drink:['drank','drunk'],sleep:['slept','slept'],
+    teach:['taught','taught'],bring:['brought','brought'],think:['thought','thought'],find:['found','found'],tell:['told','told'],
+    say:['said','said'],leave:['left','left'],meet:['met','met'],speak:['spoke','spoken'],steal:['stole','stolen'],ride:['rode','ridden'],
+    fly:['flew','flown'],forget:['forgot','forgotten'],begin:['began','begun'],win:['won','won'],build:['built','built'],send:['sent','sent']};
+  const KLINKER=/[aeiou]/;
+  // spelling van -ed, -s en -ing (regelmatig)
+  const edVorm=w=>/e$/.test(w)?'d':/[^aeiou]y$/.test(w)?'ied':/^[^aeiou]*[aeiou][bdgmnpt]$/.test(w)?'dubbel':'ed';
+  const maakEd=w=>{ const s=edVorm(w); return s==='d'?w+'d':s==='ied'?w.slice(0,-1)+'ied':s==='dubbel'?w+w.slice(-1)+'ed':w+'ed' };
+  const sVorm=w=>w==='have'?'has':/(s|sh|ch|x|o)$/.test(w)?'es':/[^aeiou]y$/.test(w)?'ies':'s';
+  const maakS=w=>{ const s=sVorm(w); return s==='has'?'has':s==='es'?w+'es':s==='ies'?w.slice(0,-1)+'ies':w+'s' };
+  const ingVorm=w=>/ie$/.test(w)?'ie':/[^e]e$/.test(w)?'e':/^[^aeiou]*[aeiou][bdgmnpt]$/.test(w)?'dubbel':'ing';
+  const maakIng=w=>{ const s=ingVorm(w); return s==='ie'?w.slice(0,-2)+'ying':s==='e'?w.slice(0,-1)+'ing':s==='dubbel'?w+w.slice(-1)+'ing':w+'ing' };
+
+  // zin, werkwoord tussen haakjes en onderwerp
+  function ontleed(v){
+    const zin=kaal(v.vraag), m=zin.match(/\(([^)]+)\)/), haak=m?m[1].split('/').map(x=>x.trim()):[];
+    const ww=haak.length?haak[haak.length-1]:'', bijwoord=haak.length>1?haak[0]:'';
+    // onderwerp: het stukje vóór het (eerste) gat, na het laatste leesteken, zonder tijdsbepaling vooraan en zonder bijwoord achteraan
+    let voor=zin.split('___')[0];
+    voor=voor.split(/[.!?,–]\s/).pop().split(/\b(?:while|when)\b/i).pop().trim();
+    voor=voor.replace(/^(yesterday|last (summer|night|week|saturday|year)|this (week|morning)|at (ten o'clock last night|this time yesterday)|when [^,]+|while [^,]+)\s*/i,'');
+    voor=voor.replace(/\s+(always|usually|often|never|sometimes)$/i,'').trim();
+    let ond=/^(what|where|who|how|why|have|has|did|do|does|was|were)\b/i.test(voor)?'':voor;
+    if(!ond){ const na=zin.split('___')[1]||''; const n=na.trim().match(/^(you|it|he|she|we|they|I)\b/i); ond=n?n[1]:'' }   // vraag: ___ you finished?
+    return {zin,ww,bijwoord,ond};
+  }
+  const DERDE=/^(he|she|it)$/i, MEER=/^(i|you|we|they)$/i;
+  // he/she/it, of I/you/we/they: afgeleid van het onderwerp; bij twijfel van het goede antwoord
+  function persoon(ond,derdeVolgensAntw){
+    if(DERDE.test(ond)) return 'hij'; if(/^i$/i.test(ond)) return 'ik'; if(MEER.test(ond)) return 'mv';
+    if(/\b(and)\b/i.test(ond)||/(s|children|people)$/i.test(ond.split(' ').pop())&&!/(bus|class)$/i.test(ond)) return derdeVolgensAntw===true?'hij':'mv';
+    return derdeVolgensAntw===false?'mv':'hij';
+  }
+  const wieStap=(ond,p,keuze)=>({vraag:`Wie doet het? Het onderwerp is ${en(ond||'…')}.`,vast:true,opties:keuze(p)});
+  const wieS=p=>[['he, she of it (één persoon of ding): er komt een -s achter',p==='hij','Het onderwerp is I, you, we of they (of meer dan één): dan komt er geen -s achter.'],
+    ['I, you, we of they (of meer dan één): geen -s',p!=='hij','Eén persoon of ding is he, she of it: dan komt er een -s achter.']];
+  const wieBe=p=>[['I: am',p==='ik','Het onderwerp is niet I.'],['he, she of it (één persoon of ding): is',p==='hij','Het onderwerp is niet he, she of it.'],
+    ['you, we of they (of meer dan één): are',p==='mv','Het onderwerp is niet you, we of they.']];
+  const wieWas=p=>[['I, he, she of it: was',p!=='mv','Bij you, we en they (en meer dan één) hoort were.'],['you, we of they (of meer dan één): were',p==='mv','Bij I, he, she en it hoort was.']];
+  const wieHave=p=>[['he, she of it (één persoon of ding): has',p==='hij','Bij I, you, we en they (en meer dan één) hoort have.'],['I, you, we of they (of meer dan één): have',p!=='hij','Bij he, she en it (één persoon of ding) hoort has.']];
+
+  // signaalwoord in de zin → welke tijd
+  const SIGNAAL=[
+    [/\b(at the moment|right now|now|this week)\b|^(look|listen|be quiet)!/i,'nu'],
+    [/\b(yesterday|last (summer|night|week|saturday|year)|(\w+ \w+ )?ago|in (19|20)\d\d)\b/i,'vroeger'],
+    [/\b(since|ever|never|just|already|yet|so far|how long)\b/i,'perfect'],
+    [/\b(every \w+|always|usually|often|never|sometimes)\b/i,'gewoonte']];
+  // alleen de signaalwoorden die bij de keuze in dit leerdoel horen
+  function signaal(zin,soorten){ for(const [re,s] of SIGNAAL){ if(soorten&&!soorten.includes(s)) continue; const m=zin.match(re); if(m) return {w:m[0],soort:s} } return null }
+  const tijdVraag=(zin,zonder,soorten)=>{ const s=signaal(zin,soorten); const tweeTijden=s&&/^(never|ever)$/i.test(s.w)?' Dit woord past bij twee tijden. Gaat het om een gewoonte, of om iets wat je tot nu toe (n)ooit hebt meegemaakt?':'';
+    return s?`Welke tijd is het? Kijk naar het signaalwoord: ${en(s.w)}${/!$/.test(s.w)?'':'.'}${tweeTijden}`:`Welke tijd is het? Er staat geen signaalwoord: ${zonder}` };
+  const SOORT={ps:'gewoonte',pc:'nu',past:'vroeger',pp:'perfect'};
+  const tijdStap=(zin,goed,zonder,fbs)=>({vraag:tijdVraag(zin,zonder,[SOORT[goed]].concat(goed==='ps'?['nu']:goed==='pc'?['gewoonte']:[])),vast:true,opties:[
+    ['Present simple: een gewoonte of een feit',goed==='ps',fbs.ps],
+    ['Present continuous: nu of tijdelijk bezig',goed==='pc',fbs.pc],
+    ['Past simple: in het verleden gebeurd en klaar',goed==='past',fbs.past]].concat(goed==='pp'||fbs.pp?[['Present perfect: in het verleden begonnen of gebeurd, nu nog belangrijk',goed==='pp',fbs.pp]]:[])});
+  const sSpelling=w=>{ const s=sVorm(w); return {vraag:`Hoe schrijf je ${en(w)} met de -s?`,vast:true,opties:[
+    ['Gewoon -s erachter',s==='s',`Na s, sh, ch, x of o komt -es. Medeklinker + y wordt -ies. Hier: ${esc(maakS(w))}.`],
+    ['-es erachter (na s, sh, ch, x of o)',s==='es',`${esc(w)} eindigt niet op s, sh, ch, x of o.`],
+    ['Medeklinker + y wordt -ies',s==='ies',`${esc(w)} eindigt niet op medeklinker + y.`],
+    ['Uitzondering: have wordt has',s==='has',`${esc(w)} is geen uitzondering. Alleen have wordt has.`]]} };
+  const ingSpelling=w=>{ const s=ingVorm(w); return {vraag:`Hoe schrijf je ${en(w)} met -ing?`,vast:true,opties:[
+    ['Gewoon -ing erachter',s==='ing',`Hier verandert er iets: ${esc(maakIng(w))}.`],
+    ['De e aan het eind valt weg',s==='e',`${esc(w)} eindigt niet op een e die wegvalt.`],
+    ['De laatste medeklinker wordt dubbel (korte klank)',s==='dubbel',`Bij ${esc(w)} wordt de laatste letter niet dubbel.`],
+    ['ie wordt y',s==='ie',`${esc(w)} eindigt niet op ie.`]].filter(o=>o[1]||o[0]!=='ie wordt y')} };
+  const edSpelling=w=>{ const s=edVorm(w); return {vraag:`Hoe schrijf je ${en(w)} in de verleden tijd? Het is een regelmatig werkwoord.`,vast:true,opties:[
+    ['Gewoon -ed erachter',s==='ed',`Hier verandert er iets: ${esc(maakEd(w))}.`],
+    ['Alleen -d (het werkwoord eindigt op e)',s==='d',`${esc(w)} eindigt niet op een e.`],
+    ['Medeklinker + y wordt -ied',s==='ied',`${esc(w)} eindigt niet op medeklinker + y.`],
+    ['Laatste medeklinker dubbel + -ed (korte klank)',s==='dubbel',`Bij ${esc(w)} wordt de laatste letter niet dubbel.`]]} };
+  const regStap=(w,regelmatig)=>({vraag:`Is ${en(w)} regelmatig of onregelmatig?`,vast:true,opties:[
+    ['Regelmatig: er komt -ed achter',regelmatig,`${esc(w)} is onregelmatig. Die vormen leer je uit je hoofd.`],
+    ['Onregelmatig: een eigen vorm die je uit je hoofd leert',!regelmatig,`${esc(w)} is regelmatig: er komt -ed achter.`]]});
+  const irrStap=(w,welke,goed)=>{ const f=IRR[w]; const andere=welke===0?f[1]:f[0];
+    const opts=[[goed,true]]; if(andere!==goed&&!/\//.test(andere)) opts.push([andere,false,welke===0?`${esc(andere)} is het voltooid deelwoord (na have). De verleden tijd is ${esc(goed)}.`:`${esc(andere)} is de verleden tijd. Na have/has komt het voltooid deelwoord: ${esc(goed)}.`]);
+    if(w==='be'&&welke===1) opts.push(['was',false,'was is de verleden tijd. Na have of has komt het voltooid deelwoord: been.'],['be',false,'be is het hele werkwoord. Na have of has komt het voltooid deelwoord: been.']);
+    if(maakEd(w)!==goed&&w!=='be') opts.push([maakEd(w),false,`${esc(w)} is onregelmatig: geen -ed.`]);
+    return {vraag:welke===0?`Wat is de verleden tijd van ${en(w)}?`:`Wat is het voltooid deelwoord van ${en(w)}?`,opties:opts.map(o=>[en(o[0]),o[1],o[2]])} };
+  const zet=(ld,f)=>{ if(LD[ld]&&LD[ld].antw) LD[ld].schema=v=>{ try{ return f(v) }catch(e){ return null } } };
+
+  // ---------- G5.simple: present simple ----------
+  zet('G5.simple',v=>{ const o=ontleed(v), g=kaal(v.goed), derde=g!==o.ww, p=persoon(o.ond,derde);
+    const st=[tijdStap(o.zin,'ps','het is een gewoonte of een feit.',{pc:'Er gebeurt niets op dit moment: het is een gewoonte of een feit.',past:'Het gaat niet over vroeger.'}),wieStap(o.ond,p,wieS)];
+    if(p==='hij') st.push(sSpelling(o.ww)); return st });
+
+  // ---------- G5.ontkennen: don't / doesn't ----------
+  zet('G5.ontkennen',v=>{ const o=ontleed(v), g=kaal(v.goed), na=(o.zin.split('___')[1]||'').trim().split(/\s+/)[0].replace(/[.,!?]/g,'');
+    const p=persoon(o.ond,/doesn/.test(g));
+    const zo=s=>en(s), fb='Bij een gewoon werkwoord zet je don\'t of doesn\'t vóór het werkwoord.';
+    return [{vraag:`Hoe zeg je 'niet' bij een gewoon werkwoord, zoals ${en(na)}?`,vast:true,opties:[
+        ['Met don\'t of doesn\'t vóór het werkwoord',true],
+        [`Met not vóór het werkwoord: ${zo(o.ond+' not '+na)}`,false,fb+' Je zegt niet: '+esc(o.ond)+' not '+esc(na)+'.'],
+        [`Met not achter het werkwoord: ${zo(o.ond+' '+na+' not')}`,false,fb+' Not achter het werkwoord is oud Engels.']]},
+      wieStap(o.ond,p,q=>[['he, she of it (één persoon of ding): doesn\'t',q==='hij','Bij I, you, we en they (en meer dan één) hoort don\'t.'],['I, you, we of they (of meer dan één): don\'t',q!=='hij','Bij he, she en it (één persoon of ding) hoort doesn\'t.']]),
+      {vraag:`Wat komt er na don't of doesn't?`,vast:true,opties:[[`Het hele werkwoord, zonder -s: ${na}`,true],[`Het werkwoord met -s: ${maakS(na)}`,false,`Na doesn't komt nooit een -s: doesn't ${esc(na)}.`]].map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])}] });
+
+  // ---------- G5.continuous: present continuous ----------
+  zet('G5.continuous',v=>{ const o=ontleed(v), g=kaal(v.goed), be=g.split(' ')[0].toLowerCase(), p=be==='am'?'ik':be==='is'?'hij':'mv';
+    return [tijdStap(o.zin,'pc','het gebeurt op dit moment.',{ps:'Het gebeurt nu, op dit moment. Geen gewoonte.',past:'Het gaat niet over vroeger: het gebeurt nu.'}),
+      wieStap(o.ond,p,wieBe),ingSpelling(o.ww)] });
+
+  // ---------- G6.past: past simple ----------
+  zet('G6.past',v=>{ const o=ontleed(v), g=kaal(v.goed), reg=!IRR[o.ww];
+    return [tijdStap(o.zin,'past','het gebeurde al en is klaar.',{ps:'Het is geen gewoonte nu: het gebeurde in het verleden.',pc:'Het is niet nu bezig: het gebeurde in het verleden.'}),
+      regStap(o.ww,reg),reg?edSpelling(o.ww):irrStap(o.ww,0,g)] });
+
+  // ---------- G7.simplecont: present simple of continuous ----------
+  zet('G7.simplecont',v=>{ const o=ontleed(v), g=kaal(v.goed), cont=/ing$/.test(g);
+    const zonder=cont?'het gebeurt op dit moment.':(/^(know|want|like|love|need)$/.test(o.ww)?`${o.ww} staat bijna nooit in de -ing-vorm.`:'het is een feit.');
+    const fb={ps:'Het gebeurt nu of tijdelijk: present continuous.',pc:/^(know|want|like|love|need)$/.test(o.ww)?`${o.ww} staat bijna nooit in de -ing-vorm: present simple.`:'Het is een gewoonte of een feit: present simple.',past:'Het gaat niet over vroeger.'};
+    const st=[tijdStap(o.zin,cont?'pc':'ps',zonder.replace(/^(\w+) staat/,(m,w)=>w+' staat'),fb)];
+    if(cont){ const be=g.split(' ')[0].toLowerCase(); st.push(wieStap(o.ond,be==='am'?'ik':be==='is'?'hij':'mv',wieBe),ingSpelling(o.ww)) }
+    else { const p=persoon(o.ond,g!==o.ww); st.push(wieStap(o.ond,p,wieS)); if(p==='hij') st.push(sSpelling(o.ww)) }
+    return st });
+
+  // ---------- G8.pastcont: past simple of past continuous ----------
+  zet('G8.pastcont',v=>{ const o=ontleed(v), g=kaal(v.goed), cont=/ing$/.test(g)||/^(was|were)$/i.test(g);
+    const st=[{vraag:'Was het in het verleden een tijdje bezig, of was het een korte actie?',vast:true,opties:[
+      ['Een tijdje bezig (toen er iets anders gebeurde): past continuous, was / were + -ing',cont,'Het is een korte actie die gebeurde: past simple.'],
+      ['Een korte actie die gebeurde: past simple',!cont,'Het was een tijdje bezig toen er iets anders gebeurde: past continuous.']]}];
+    if(cont){ const be=g.split(' ')[0].toLowerCase(); st.push(wieStap(o.ond,be==='was'?'hij':'mv',wieWas)); if(/ing$/.test(g)) st.push(ingSpelling(o.ww)) }
+    else { const reg=!IRR[o.ww]; st.push(regStap(o.ww,reg),reg?edSpelling(o.ww):irrStap(o.ww,0,g)) }
+    return st });
+
+  // ---------- G9.perfect: present perfect ----------
+  zet('G9.perfect',v=>{ const o=ontleed(v), g=kaal(v.goed), woorden=g.replace(/…/g,' ').split(/\s+/).filter(Boolean);
+    // alleen het voltooid deelwoord gevraagd (have/has staat al in de zin): dan geen stap voor have/has
+    const alleenDeel=woorden.length===1&&!/^(have|has)(n't)?$/i.test(woorden[0]);
+    const aux=woorden[0].toLowerCase().replace(/n't$/,''), deel=alleenDeel?woorden[0]:woorden.length>1?woorden[woorden.length-1]:'';
+    const sinds=/\b(since|for|how long)\b/i.test(o.zin), ooit=/\b(never|ever)\b/i.test(o.zin);
+    const fbPast=sinds?'Met since of how long gaat het om iets wat tot nu toe duurt. Dan gebruik je present perfect.':ooit?'Het gaat om iets wat je tot nu toe (n)ooit hebt meegemaakt. Dan gebruik je present perfect.':'Er staat geen tijdstip in het verleden bij. Het gevolg is nu nog belangrijk: present perfect.';
+    const fbPs=ooit?'Het gaat niet om een gewoonte, maar om iets wat je tot nu toe (n)ooit hebt meegemaakt: present perfect.':sinds?'Het duurt van toen tot nu. Dan gebruik je present perfect.':'Het gaat over iets wat al gebeurd is: present perfect.';
+    const st=[tijdStap(o.zin,'pp','het gebeurde in het verleden en het gevolg is nu nog belangrijk.',{ps:fbPs,pc:'Het is niet nu bezig: present perfect.',past:fbPast,pp:''}),
+      wieStap(o.ond,aux==='has'?'hij':'mv',wieHave)].slice(0,alleenDeel?1:2);
+    if(deel&&o.ww){ const reg=!IRR[o.ww]; st.push(regStap(o.ww,reg)); st.push(reg?Object.assign(edSpelling(o.ww),{vraag:`Hoe schrijf je het voltooid deelwoord van ${en(o.ww)}? Het is een regelmatig werkwoord.`}):irrStap(o.ww,1,deel)) }
+    // never, already, just, ever: tussen have/has en het voltooid deelwoord
+    // (niet bij already: "have seen this film already" is ook goed Engels)
+    if(/^(never|just|ever)$/.test(o.bijwoord)&&!alleenDeel&&deel){ const h=woorden[0].toLowerCase(), b=o.bijwoord, O=o.ond||'I', uitl=`${esc(b)} staat tussen ${h} en het voltooid deelwoord: ${esc(h)} ${esc(b)} ${esc(deel)}.`;
+      st.push({vraag:`Waar komt ${en(b)}?`,vast:true,opties:[[`Tussen ${h} en het voltooid deelwoord: ${O} ${h} ${b} ${deel}`,true],[`Na het voltooid deelwoord: ${O} ${h} ${deel} ${b}`,false,uitl]].map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])}) }
+    // not: have/has + n't
+    if(o.bijwoord==='not'&&deel){ const h=woorden[0].toLowerCase().replace(/n't$/,'');
+      st.push({vraag:'Hoe maak je het ontkennend?',vast:true,opties:[[`${h}n't + voltooid deelwoord: ${h}n't ${deel}`,true],[`didn't + werkwoord: didn't ${o.ww}`,false,'Dit is present perfect: je ontkent met haven\'t of hasn\'t.']].map(x=>[x[0].replace(/: (.+)$/,(m,w)=>': '+en(w)),x[1],x[2]])}) }
+    return st });
+
+  globalThis.SCHEMA_EN={ontleed,maakEd,maakS,maakIng,IRR};
+})();
+
+// ===== Meer goede antwoorden bij zelf typen (keuring Onderwijskwaliteit, ronde 27-12) =====
+// Engelse spelling blijft streng, maar een goed Engels woord mag niet fout tellen:
+// - met of zonder lidwoord (a bowl, the guest) en werkwoorden met to (to relax);
+// - Amerikaanse spelling, ook midden in een samenstelling (neighborhood) en bij woorden die amEN niet kent (gray, mom);
+// - vaste extra vertalingen die even goed zijn (school uniform, misty, bully, physics, ...), alleen bij de bedoelde betekenis.
+// woordExtra en amENVarianten gebruikt de woordtrainer en de woordenschatmeter ook (woordtrainer.js, woordfamilies.js).
+// Past de gedeelde motor niet aan: alleen ld.alt van de vertaal- en contextleerdoelen.
+
+// [Engels woord, stukje van de Nederlandse betekenis, extra goede antwoorden]
+const WOORD_EXTRA=[
+  ['uniform','schooluniform',['school uniform']],
+  ['interview','sollicitatie',['job interview']],
+  ['forecast','weersverwachting',['weather forecast']],
+  ['foggy','mistig',['misty']],
+  ['tease','pesten',['bully']],
+  ['honest','eerlijk',['fair']],
+  ['rude','onbeleefd',['impolite']],
+  ['science','natuurkunde',['physics']],
+  ['earn','verdienen',['deserve']],
+  ['price','prijs',['prize']],
+  ['card','kaart',['ticket']],
+  ['wrap','inpakken',['pack']],
+  ['break','pauze',['playtime']],
+  ['lesson','les',['class']],
+  ['mess','rommel',['rubbish','junk']],
+  ['scared','bang',['afraid','frightened']],
+  ['afraid','bang',['scared','frightened']]
+];
+// met a/an verandert de betekenis (a few, a little, a cold): nooit een lidwoord erbij of eraf
+const WT_GEEN_LIDWOORD=new Set(['few','little','cold','lot','bit','couple','while','number','dozen','hundred','thousand','million']);
+// woordtrainer en woordenschatmeter: alleen deze nagekeken synoniemen tellen ook goed (de kaart toont een zin; ze passen erin)
+const WT_SYN={scared:['afraid','frightened'],afraid:['scared','frightened'],frightened:['scared','afraid'],
+  glad:['happy'],big:['large'],large:['big'],
+  mistake:['error'],error:['mistake'],begin:['start'],start:['begin'],
+  movie:['film'],film:['movie'],autumn:['fall'],holiday:['vacation'],rubbish:['garbage','trash'],flat:['apartment'],
+  lorry:['truck'],underground:['subway'],pavement:['sidewalk'],biscuit:['cookie'],sweets:['candy'],mobile:['cell phone'],
+  shop:['store'],queue:['line'],petrol:['gas'],trousers:['pants'],nappy:['diaper'],tap:['faucet']};
+function woordExtra(w,bet){
+  const k=String(w||'').toLowerCase(), b=String(bet||'').toLowerCase();
+  return WOORD_EXTRA.filter(x=>x[0]===k&&b.includes(x[1])).flatMap(x=>x[2]);
+}
+const AM_LOS={grey:'gray',programme:'program',tyre:'tire',mum:'mom',jewellery:'jewelry',pyjamas:'pajamas',licence:'license',defence:'defense',offence:'offense',cheque:'check',plough:'plow',kerb:'curb',moustache:'mustache',storey:'story'};
+function amENVarianten(x){
+  const s=String(x||'').toLowerCase(), uit=new Set();
+  const perWoord=s.split(' ').map(w=>{ const v=(typeof amEN==='function'?amEN(w):[])[0]||AM_LOS[w]||w;
+    return v.replace(/(neighb|col|fav|behavi|harb|flav|hum|lab|hon|rum|vap|savi|endeav)our/g,'$1or') }).join(' ');
+  if(perWoord!==s) uit.add(perWoord);
+  (typeof amEN==='function'?amEN(s):[]).forEach(v=>uit.add(v));
+  return [...uit];
+}
+// alle vormen van één goed antwoord: zonder/met lidwoord, met to, Amerikaanse spelling
+function woordVormen(x){
+  const s=String(x||'').trim(); if(!s) return [];
+  // the en to mogen weg; a/an niet (a few, a little, a cold betekenen iets anders dan few, little, cold)
+  const kaal=s.replace(/^(the|to) /i,'');
+  const basis=[s,kaal].concat(amENVarianten(kaal));
+  return [...new Set(basis.flatMap(b=>/^(a|an) /i.test(b)||WT_GEEN_LIDWOORD.has(b.toLowerCase())?[b,'the '+b]:[b,'a '+b,'an '+b,'the '+b,'to '+b]))];
+}
+(function(){
+  if(typeof LDS==='undefined') return;
+  LDS.filter(l=>l.dom==='W'&&/\.vertalen$/.test(l.id)&&typeof l.alt==='function').forEach(ld=>{
+    const oud=ld.alt;
+    ld.alt=v=>{ const e=v&&v.e||{}; const basis=[e.w].concat(oud(v)||[],woordExtra(e.w,e.bet));
+      return [...new Set(basis.flatMap(woordVormen))].filter(x=>x!==e.w) };
+  });
+  // context: de eerste letter staat er al; wie alleen de rest typt (imetable bij t…) heeft het woord ook goed
+  LDS.filter(l=>l.dom==='W'&&/\.context$/.test(l.id)&&typeof l.alt==='function').forEach(ld=>{
+    const oud=ld.alt;
+    ld.alt=v=>{ const e=v&&v.e||{}, w=String(e.w||''); const extra=w.length>=4&&!/\s/.test(w)?[w.slice(1)]:[];
+      return [...new Set((oud(v)||[]).concat(extra,amENVarianten(w)))] };
+  });
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
@@ -14296,7 +14557,7 @@ const wtBand=n=>n<=6?'A1':n<=9?'A2':n===10?'B1':n===11?'B2':'C1';
 let _wtAlle=null;
 function wtAlle(){
   if(_wtAlle) return _wtAlle;
-  const m=new Map(), voeg=(e,niv,thema)=>{ if(!e||!e.w) return; const k=e.w.toLowerCase(); if(m.has(k)) return; m.set(k,{w:e.w,bet:e.bet,zin:e.zin||'',pic:e.pic||'',niv,band:wtBand(niv),thema}) };
+  const m=new Map(), voeg=(e,niv,thema)=>{ if(!e||!e.w) return; const k=e.w.toLowerCase(); if(m.has(k)) return; m.set(k,{w:e.w,bet:e.bet,zin:e.zin||'',pic:e.pic||'',syn:e.syn||'',niv,band:wtBand(niv),thema}) };
   (typeof WT_BESTAAND!=='undefined'?WT_BESTAAND:[]).slice().sort((a,b)=>a.niv-b.niv).forEach(t=>t.lijst.forEach(e=>voeg(e,Math.max(3,t.niv),t.naam)));
   (typeof WT_THEMAS!=='undefined'?WT_THEMAS:[]).slice().sort((a,b)=>a.niv-b.niv).forEach(t=>t.w.forEach(r=>{ const [w,bet,zin]=r.split('|').map(x=>(x||'').trim()); voeg({w,bet,zin},t.niv,t.naam) }));
   return _wtAlle=[...m.values()];
@@ -14387,13 +14648,25 @@ SCHERMEN.wtKaart=function(){
 function wtSpreek(){ if(!WT) return; try{ spreek(WT.rij[WT.i].e.w) }catch(e){} }
 function wtIntroKlaar(){ const k=WT.rij[WT.i]; k.intro=false; go('wtKaart') }
 const wtNorm=x=>String(x||'').toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/^to /,'').replace(/[.!?]$/,'').trim();
+// keuring 27-12 (r2): ook goed bij zelf typen, alleen waar de betekenis gelijk blijft:
+// - the mag weg of erbij (the Netherlands / Netherlands); a of an alleen erbij als het kaartwoord er geen heeft (a cat),
+//   nooit weg (a cold is iets anders dan cold, a few iets anders dan few)
+// - Amerikaanse spelling (neighbor, apologize)
+// - een nagekeken lijst met echte synoniemen per kaart (WT_SYN in z9q-woordgoed.js); geen automatische koppeling op betekenis
+const wtZonderThe=x=>wtNorm(x).replace(/^the /,'');
+function wtGoedSet(e){
+  const w=[e.w].concat(typeof WT_SYN!=='undefined'&&WT_SYN[String(e.w).toLowerCase()]||[]), set=new Set();
+  w.forEach(x=>{ const k=wtZonderThe(x); [k].concat(typeof amENVarianten==='function'?amENVarianten(k):[]).forEach(y=>{ set.add(y); if(!/^(a|an) /.test(y)&&!WT_GEEN_LIDWOORD.has(y)) ['a ','an '].forEach(l=>set.add(l+y)) }) });
+  return set;
+}
+function wtIsGoed(e,a){ const k=wtZonderThe(a); return !!k&&wtGoedSet(e).has(k) }
 function wtTyp(weetNiet){
   const k=WT.rij[WT.i], el=document.getElementById('wtIn'); if(!el||k.af) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
-  const goed=!weetNiet&&a===wtNorm(k.e.w);
+  const goed=!weetNiet&&wtIsGoed(k.e,a), ander=goed&&wtZonderThe(a).replace(/^(a|an) /,'')!==wtZonderThe(k.e.w).replace(/^(a|an) /,'');
   // dyslexiemodus of één letter verschil bij een lang woord: bijna goed, telt als goed maar laat de spelling zien
   const bijna=!goed&&!weetNiet&&a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1;
-  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:'');
+  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:ander?'✓ Goed! Op deze kaart staat:':'');
   el.disabled=true; el.classList.add(goed||bijna?'goed':'fout');
 }
 function wtAntwoord(i){
@@ -14523,7 +14796,7 @@ function wmAntwoord(i){ if(!WM) return; wmNoteer(i===0,i===-1,false) }
 function wmTyp(weetNiet){
   const k=WM.rij[WM.i], el=document.getElementById('wmIn'); if(!el) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
-  const goed=!weetNiet&&(a===wtNorm(k.e.w)||(a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1));
+  const goed=!weetNiet&&(wtIsGoed(k.e,a)||(a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1));
   wmNoteer(goed,weetNiet,true);
 }
 function wmStoppen(){ WM=null; go('woorden') }

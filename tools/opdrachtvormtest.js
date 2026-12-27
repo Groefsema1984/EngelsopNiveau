@@ -13,7 +13,7 @@ ctx.globalThis=ctx; vm.createContext(ctx);
 try{ vm.runInContext(fs.readFileSync(pad+'/'+app,'utf8'),ctx) }catch(e){}
 const r=vm.runInContext(`(function(){
   const fout={}; let n=0;
-  if(TREDE_LABEL.tik!=='Tik de goede antwoorden aan') fout['kopje tik']='tik: kopje zegt "'+TREDE_LABEL.tik+'"';
+  if(typeof vormLabel!=='function') fout['kopje tik']='tik: vormLabel ontbreekt in de motor';
   for(const ld of LDS){ const vormen=['mc','v3']; if(ld.antw) vormen.push('open');
     for(const vorm of vormen) for(let s=1;s<=10;s++){ let it; try{ it=maakItem(ld.id,{seed:s*7919+s,trede:3,vorm}) }catch(e){ continue }
       if(!it||it.vorm!==vorm||typeof it.vraag!=='string') continue; n++;

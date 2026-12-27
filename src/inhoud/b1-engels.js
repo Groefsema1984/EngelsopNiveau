@@ -85,7 +85,8 @@ function woordenEN(niv,thema,naam,regels){
   const OVERLAP={bird:['chicken','duck','owl','parrot','penguin'],fish:['shark','goldfish'],grandparents:['grandma','grandpa'],
     mother:['aunt'],father:['uncle'],sister:['twins','aunt'],brother:['twins','uncle'],book:['notebook'],pen:['crayon'],shoes:['boots'],
     yellow:['gold','orange'],gold:['orange','brown'],head:['face'],'teddy bear':['toy'],bed:['bedroom'],ball:['football'],doctor:['nurse'],ferry:['boat'],
-    'orange juice':['juice','apple juice'],driver:['taxi','lorry'],soup:['tea']};
+    'orange juice':['juice','apple juice'],driver:['taxi','lorry'],soup:['tea'],
+    refugee:['immigrant'],climate:['environment'],trophy:['champion'],cable:['connection'],van:['lorry'],heat:['freezing']};
   const overlapW=(a,b)=>(OVERLAP[a.w]||[]).includes(b.w)||(OVERLAP[b.w]||[]).includes(a.w);
   // bij plaatjesvragen telt ook hetzelfde plaatje als overlap (in woordvragen niet: maandag en dinsdag mogen daar samen)
   const overlap=(a,b)=>overlapW(a,b)||!!(a.pic&&a.pic===b.pic);
@@ -109,7 +110,9 @@ function woordenEN(niv,thema,naam,regels){
   }
   // checkronde 17-12: woorden die in het Nederlands hetzelfde zijn (museum, laptop, winter) niet vragen bij betekenis en vertalen:
   // het antwoord staat dan al in de vraag. In de zin (context) blijven ze wel.
-  const leer=(()=>{ const l=lijst.filter(x=>!delen(x).includes(String(x.w).toLowerCase())); return l.length>=(niv>=9?15:12)?l:lijst })();   // te weinig woorden over: lijst blijft zoals hij was
+  // keuring 27-12: nooit meer terugvallen op de hele lijst; elk thema heeft genoeg eigen woorden (alleen de maanden: 8 van 12 verschillen)
+  const leer=lijst.filter(x=>!delen(x).includes(String(x.w).toLowerCase()));
+  (globalThis.W_LIJST=globalThis.W_LIJST||{})[id]={lijst,leer,niv};
   L({id:id+'.betekenis',niv,dom:'W',sub:'betekenis',naam:`${naam}: wat betekent het?`,flits:true,
     uitleg:'Lees het Engelse woord en zeg het zacht voor jezelf. Lijkt het op een Nederlands woord? Pas op: soms lijkt het erop, maar betekent het iets anders.',
     gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'bet')} },
@@ -124,7 +127,8 @@ function woordenEN(niv,thema,naam,regels){
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
     uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
     gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'w')} },
-    vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?${v.e.pic&&niv<=5?' '+v.e.pic:''}`,
+    // keuring 27-12: geen plaatje achter het Nederlandse woord; het woord staat er al en het plaatje misleidde soms (⏸️ bij schoolpauze)
+    vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?`,
     opties:v=>[[E(esc(v.e.w)),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(x))} is een ander woord. ${esc(v.e.bet)} = ${E(esc(v.e.w))}.`,'woord'])),
     // keuring 22-12: Amerikaanse spelling (color, favorite) is ook goed (amEN staat in z9c-actief.js)
     antw:v=>v.e.w, alt:v=>ookGoed(v.e).concat(amEN(String(v.e.w).toLowerCase())),
