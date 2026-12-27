@@ -68,6 +68,9 @@
       voor:ws.slice(0,i).join(' ').toLowerCase(), i, g:goedeZin(v) } }
   function regel(v){ const c=ctx(v); for(const [t,r] of REGELS){ if(t(c)) return typeof r==='function'?r(c):r } return '' }
   globalThis.FOUTWOORD_REGEL=regel;
+  // keuring 16 27-12: boven een foutwoord-tikvraag stond "Tik de goede woorden aan"; hier tik je juist wat NIET klopt
+  if(typeof vormLabel==='function'){ const _vl=vormLabel;
+    vormLabel=function(it){ if(it&&it.vorm==='tik'&&/^G\d+\.foutwoord$/.test(it.ld||'')) return 'Tik aan wat niet klopt'; return _vl.apply(this,arguments) } }
   LDS.filter(l=>/^G\d+\.foutwoord$/.test(l.id)).forEach(ld=>{ const oud=ld.anders;
     ld.anders=v=>{ const r=v&&v.woorden&&v.goed?regel(v):''; return r?enM(r):(oud?oud(v):ld.uitleg) } });
 })();
