@@ -59,7 +59,8 @@ function voorleesStukken(el,dom){
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen,button.knop,[onclick^="wisVolg"]').forEach(x=>x.remove());
   if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
-  kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));   // een nieuwe regel is een pauze (checkronde 17-12: '• is Wat komt eerst?')
+  kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));
+  kloon.querySelectorAll('.wwschema').forEach(sc=>{ const w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) n.nodeValue=n.nodeValue.replace(/\s\+\s/g,' plus ') });   // schema: 'medeklinker + y' leest als 'medeklinker plus y'   // een nieuwe regel is een pauze (checkronde 17-12: '• is Wat komt eerst?')
   kloon.querySelectorAll('.gat').forEach(g=>{ const n=g.nextSibling; g.textContent=(!n||(n.nodeType===3&&!n.nodeValue.trim()))?'… .':'…'; if(n&&n.nodeType===3) n.nodeValue=n.nodeValue.replace(/^[a-z]{1,3}\b/,'') });   // uitgang achter de open plek ('e… s') niet los voorlezen   // beginletter als hint niet voorlezen ("Don't t…")
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
   // een rij losse Engelse woorden (geen zin: geen hoofdletter vooraan, geen punt aan het eind) krijgt ook pauzes ('cat. ant. insect.')
