@@ -17,6 +17,9 @@ const r=vm.runInContext(`(function(){
   const VERWACHT=['G5.simple','G5.ontkennen','G5.continuous','G6.past','G7.simplecont','G8.pastcont','G9.perfect','G7.goingto','G8.toekomst','G9.perfectpast'];
   const fout=[], uit=[]; let n=0;
   VERWACHT.forEach(id=>{ if(!LD[id]||!LD[id].schema) fout.push(id+': geen schema') });
+  // keuring 16 r1: de getoonde basisvorm moet een echt werkwoord zijn (lived gaf "liv")
+  [['lived','live'],['visited','visit'],['moved','move'],['closed','close'],['stopped','stop'],['planned','plan'],['studied','study'],['worked','work'],['started','start'],['cried','cry'],['slept','sleep'],['wrote','write'],['saw','see'],['danced','dance'],['arrived','arrive'],['used','use'],['opened','open'],['cried','cry']]
+    .forEach(([v,b])=>{ const x=basisVan(v); if(x!==b) fout.push('basisVan('+v+') geeft '+x+', moet '+b+' zijn') });
   for(const ld of LDS.filter(l=>l.schema)){
     for(const v of ld.pool){ n++; const naam=ld.id+' | '+k(v.vraag).replace(/^@/,'');
       const sc=ld.schema(v); if(!Array.isArray(sc)||sc.length<2){ fout.push(naam+': schema ontbreekt of te kort'); continue }
