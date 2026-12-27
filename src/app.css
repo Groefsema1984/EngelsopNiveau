@@ -691,3 +691,5 @@ body.filmopen{overflow:hidden}
 @media (max-width:420px){.top h1{font-size:22px;min-width:0}}
 .ettabel td{overflow-wrap:break-word}
 @media (max-width:420px){.ettabel{font-size:.85em}.ettabel td,.ettabel th{padding:6px 4px}.ettabel td+td{hyphens:auto;-webkit-hyphens:auto}}
+.tijdenkaart{max-width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto}
+.tijdenkaart li{margin-bottom:10px;line-height:1.4}
