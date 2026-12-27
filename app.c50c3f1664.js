@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'a2b167457f';
+const BOUW = 'c50c3f1664';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -3799,12 +3799,12 @@ TEKSTE(8,{titel:'Why do cats purr?',tekst:['Everybody knows that cats purr when 
 // ---------- Niveau 8: grammatica en schrijven ----------
 PGO({id:'G8.pastcont',niv:8,dom:'G',sub:'werkwoorden',naam:'Past simple en past continuous',opdracht:'Kies of schrijf de goede vorm.',
   uitleg:'<b>Past continuous</b> ([[was / were + -ing]]): iets was bezig in het verleden. <b>Past simple</b>: een korte actie die gebeurde. Vaak samen: [[I was watching TV when the phone rang.]] Na [[while]] staat meestal de past continuous.'},[
-  '@I ___ (read) a book when the lights went out.|was reading|read§Het lezen was bezig toen het licht uitging: past continuous.|were reading§Bij I: was.',
+  '@I ___ (read) a book in bed when suddenly the lights went out.|was reading|read§Het lezen was bezig toen plotseling het licht uitging: past continuous.|were reading§Bij I: was.',
   '@While we were walking home, it ___ (start) to rain.|started|was starting§De korte actie (het begon te regenen): past simple.|starts§Het gebeurde in het verleden.',
   '@They ___ (play) football when Tom broke his leg.|were playing|was playing§Bij they: were.|played§Het voetballen was bezig: past continuous.',
   '@What ___ you doing at eight o\'clock last night?|were|was§Bij you: were.|did§Bij doing hoort was/were.',
   '@She ___ (fall) asleep while she was watching the film.|fell|was falling§Korte actie: past simple. fall → fell.|falled§fall is onregelmatig: fell.',
-  '@When I arrived, my parents ___ (cook) dinner.|were cooking|cooked§Ze waren al bezig toen ik aankwam: past continuous.|was cooking§Bij my parents (they): were.',
+  '@When I arrived, my parents ___ (cook) dinner. It was almost ready.|were cooking|cooked§Ze waren al bezig toen ik aankwam (het eten was bijna klaar): past continuous.|was cooking§Bij my parents (they): were.',
   '@The phone rang while I ___ (have) a shower.|was having|had§Het douchen was bezig toen de telefoon ging: past continuous.|were having§Bij I: was.',
   '@We ___ (sit) in the garden when it started to snow.|were sitting|sat§Het zitten was bezig: past continuous.|was sitting§Bij we: were.',
   '@He ___ (see) an accident while he was cycling to school.|saw|was seeing§Korte actie: past simple. see → saw.|seed§see is onregelmatig: saw.',
@@ -4071,11 +4071,11 @@ PGO({id:'G9.perfect',niv:9,dom:'G',sub:'werkwoorden',naam:'Present perfect: have
   '@We ___ (already / see) this film.|have already seen|already saw§Met already gebruik je de present perfect.|have already saw§Na have: seen, niet saw.',
   '@___ you finished yet?|Have|Did§Met yet en finished: present perfect, dus Have.|Has§Bij you: Have.',
   '@My parents ___ (live) in this house since 2010.|have lived|live§Met since (sinds) en tot nu: present perfect.|lived§Ze wonen er nog steeds: present perfect.',
-  '@He ___ (lose) his keys. He can\'t get in.|has lost|lost§Het gevolg is nu nog belangrijk (hij kan niet naar binnen).|have lost§Bij he: has.',
+  '@He ___ (lose) his keys. He can\'t get in.|has lost|lost§Het gevolg is nu nog belangrijk (hij kan niet naar binnen). In Amerikaans-Engels hoor je ook lost. Op school leer je: has lost.|have lost§Bij he: has.',
   '@She ___ (already / finish) her homework.|has already finished|already finished§Met already en iets wat nu nog geldt: present perfect.|have already finished§Bij she: has.',
   '@___ you ___ (see) the new Marvel film yet?|Have … seen|Did … see§Met yet in een vraag: present perfect.|Has … seen§Bij you: have.',
   '@My parents ___ (just / buy) a new car.|have just bought|just buyed§Buy is onregelmatig: bought. En met just: present perfect.|has just bought§Bij my parents (meervoud): have.',
-  '@I ___ (lose) my keys. I can\'t open the door.|have lost|lost§Het gevolg is nu nog belangrijk (ik kan niet naar binnen): present perfect.|have losed§Lose is onregelmatig: lost.',
+  '@I ___ (lose) my keys. I can\'t open the door.|have lost|lost§Het gevolg is nu nog belangrijk (ik kan niet naar binnen): present perfect. In Amerikaans-Engels hoor je ook lost. Op school leer je: have lost.|have losed§Lose is onregelmatig: lost.',
   '@We ___ (not / see) Grandma since Christmas.|haven\'t seen|didn\'t see§Met since en iets wat tot nu toe duurt: present perfect.|hasn\'t seen§Bij we: haven\'t.',
   '@How long ___ you ___ (have) your dog?|have … had|did … have§How long tot nu toe: present perfect.|has … had§Bij you: have.',
   '@He ___ (write) three books so far.|has written|wrote§So far (tot nu toe): present perfect.|has wrote§Voltooid deelwoord van write: written.',
@@ -5356,13 +5356,13 @@ tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnl
   'If it rains tomorrow, we *would* stay at home.|Echte kans (if + present simple), dan [[will]]: [[If it rains tomorrow, we will stay at home.]]|tijd',
   'The letter was *wrote* by my grandmother.|Voltooid deelwoord: [[written]]. [[The letter was written by my grandmother.]]|vorm',
   'You mustn\'t *to* shout in the library.|Na [[mustn\'t]] geen [[to]]: [[You mustn\'t shout.]]|vorm',
-  'If he *studied* harder, he would have passed the test.|Onwerkelijk verleden: [[If he had studied harder, he would have passed.]]|tijd',
+  'If he *studied* harder last month, he would have passed the test.|Onwerkelijk verleden: [[If he had studied harder last month, he would have passed.]]|tijd',
   'If I *would have* money, I would buy a new phone.|In de if-zin geen would: [[If I had money, I would buy a new phone.]]|tijd',
   'I wish I *can* speak Chinese.|Na [[I wish]] over nu: past simple. [[I wish I could speak Chinese.]]|tijd',
   'When we arrived, the film already *started*.|Eerder in het verleden: past perfect. [[the film had already started.]]|tijd',
-  'If she had studied, she *would pass* the exam.|Derde voorwaardelijke zin: [[would have passed]].|tijd',
+  'If she had studied, she *would pass* the exam yesterday.|Derde voorwaardelijke zin: [[If she had studied, she would have passed the exam yesterday.]]|tijd',
   'Last week he said that he *is* ill, but now he feels fine.|Indirecte rede na [[said]]: een stap terug in de tijd. Hij is nu niet meer ziek. [[Last week he said that he was ill, but now he feels fine.]]|tijd',
-  'If I *was* you, I would apologise.|Bij advies gebruik je [[If I were you]].|vorm',
+  'I wish I *have* a bigger bedroom.|Na [[I wish]] een stap terug in de tijd: [[I wish I had a bigger bedroom.]]|tijd',
   'She asked me where *did I live*.|In een indirecte vraag gewone woordvolgorde: [[She asked me where I lived.]]|zinsbouw',
   'By the time the police came, the thief *escaped*.|Eerder in het verleden: [[had escaped]].|tijd',
   'I wish I *didn\'t say* that yesterday.|Spijt over het verleden: [[I wish I hadn\'t said that.]]|tijd']);
@@ -11511,7 +11511,7 @@ for(const ld of LDS){ if(!ld.kd) ld.kd=kerndoelenEN(ld) }
     let voor=zin.split('___')[0];
     voor=voor.split(/[.!?,–]\s/).pop().split(/\b(?:while|when)\b/i).pop().trim();
     voor=voor.replace(/^(yesterday|last (summer|night|week|saturday|year)|this (week|morning)|at (ten o'clock last night|this time yesterday)|when [^,]+|while [^,]+)\s*/i,'');
-    voor=voor.replace(/\s+(always|usually|often|never|sometimes)$/i,'').trim();
+    voor=voor.replace(/^(oh|now|well|so|look|listen)\s+/i,'').replace(/\s+(always|usually|often|never|sometimes)$/i,'').trim();
     let ond=/^(what|where|who|how|why|have|has|did|do|does|was|were)\b/i.test(voor)?'':voor;
     if(!ond){ const na=zin.split('___')[1]||''; const n=na.trim().match(/^(you|it|he|she|we|they|I)\b/i); ond=n?n[1]:'' }   // vraag: ___ you finished?
     return {zin,ww,bijwoord,ond};
@@ -11814,14 +11814,20 @@ function woordVormen(x){
   const NIET_KIEZEN={'We will to visit you soon.':['will'],'It will to rain tomorrow.':['will'],'He enjoys to read comics.':['enjoys'],
     'He denied to steal the money.':['denied'],'He suggested to go to the cinema.':['suggested'],
     'I wish I can speak Chinese.':['wish'],'Have you ever eat sushi?':['Have'],'I have never drive a car.':['have'],
-    'She is used to work late.':['used','is'],'If she had studied, she would pass the exam.':['had'],
+    'She is used to work late.':['used','is'],'If she had studied, she would pass the exam yesterday.':['had','yesterday'],
     'If it rains tomorrow, we would stay at home.':['rains'],'He has lived here since three years.':['years'],'Despite of the rain, we went for a walk.':['Despite'],
     'He made me to clean my room.':['made'],'She avoided to answer my question yesterday.':['avoided'],'Would you mind to open the window?':['mind'],
     'She is the more intelligent student in the class.':['the'],
     // melding Sander 27-12: ook een woord dat je kunt WEGHALEN maakt de zin goed (She can swims -> She swims)
     'She can swims very well.':['can'],'He can plays the guitar.':['can'],'I was read when the phone rang.':['was'],
     'Yesterday I go to the beach.':['Yesterday'],'I have seen him yesterday.':['yesterday'],'When we arrived, the film already started.':['already'],
-    'Little he knew what was waiting for him.':['Little'],'Not until the next morning she realised what had happened.':['Not']};
+    'Little he knew what was waiting for him.':['Little'],'Not until the next morning she realised what had happened.':['Not'],
+    // keuring 16 27-12: doesn't/didn't weghalen geeft ook een goede zin (He plays tennis)
+    'He doesn\'t plays tennis.':['doesn\'t'],'The shop doesn\'t opens on Sunday.':['doesn\'t'],'He didn\'t came to school.':['didn\'t'],
+    'We didn\'t played outside.':['didn\'t'],'They didn\'t went to the party.':['didn\'t'],
+    // het onderwerp vervangen maakt de zin ook goed (She don't -> They don't)
+    'She don\'t like fish.':['She'],'I likes reading comics.':['I'],'We doesn\'t have a dog.':['We'],'She don\'t like horror films.':['She'],
+    'We have visited London last year.':['last'],'The new school will be build next year.':['be']};
   // keuring 27-12: een vaste afleider waar de lengte anders steeds het goede antwoord verraadt
   const EXTRA_KIEZEN={'If it rains tomorrow, we would stay at home.':['tomorrow']};
   globalThis.FOUTWOORD_NIET=NIET_KIEZEN; globalThis.NIET_KIEZEN_TIK=v=>!!NIET_KIEZEN[v.zin];
@@ -11929,11 +11935,11 @@ function woordVormen(x){
     [c=>heeft(c,/^english speaks/),'Lijdende vorm: een vorm van [[be]] + voltooid deelwoord: [[English is spoken in many countries.]]'],
     [c=>/ing$/.test(c.f)&&/^(am|is|are) /.test(c.f),'[[know]], [[want]], [[like]] en [[need]] zijn geen acties. Ze krijgen geen -ing: [[I know]], [[I want]].'],
     [c=>/^(has|have)\b/.test(c.f)&&heeft(c,/\b(ago|last|yesterday|in \d{4})\b/),'Staat er een afgelopen tijdstip, zoals [[yesterday]], [[last year]], [[ago]] of [[in 2020]]? Dan gebruik je de past simple, zonder [[have]] of [[has]].'],
-    [c=>heeft(c,/\bsince \d/),'Loopt iets nog door, met [[since]] of [[for]]? Dan gebruik je de present perfect: [[have]] of [[has]] + voltooid deelwoord.'],
     [c=>/^(have|has|haven't|hasn't|had)$/.test(c.p)||heeft(c,/^(have|has) \w+ (ever|never) /)||/^(have|has|haven't|hasn't) (never|ever|already|just) /.test(c.voor.split(' ').slice(-2).join(' ')+' '),
       'Na [[have]] of [[has]] komt het voltooid deelwoord. Bij onregelmatige werkwoorden leer je dat uit je hoofd: [[go – went – gone]], [[write – wrote – written]].'],
-    [c=>/^(will|can|must|mustn't)$/.test(c.p),'Na [[will]], [[can]] en [[must]] komt het hele werkwoord, zonder -s en zonder [[to]]: [[she can swim]], [[it will rain]].'],
-    [c=>/^(do|does|did|don't|doesn't|didn't)$/.test(c.p)||(/^(do|does|did) /.test(c.z)&&c.i===2),'Na [[do]], [[does]] en [[did]] (ook [[don\'t]], [[doesn\'t]], [[didn\'t]]) komt het hele werkwoord, zonder -s en zonder -ed: [[Does she like…?]], [[He didn\'t come.]]'],
+    [c=>heeft(c,/\bsince \d/),'Loopt iets nog door, met [[since]] of [[for]]? Dan gebruik je de present perfect: [[have]] of [[has]] + voltooid deelwoord.'],
+    [c=>/^(will|can|must|mustn't)$/.test(c.p),'Na [[will]], [[can]] en [[must]] komt het hele werkwoord. Dus geen -s en geen [[to]]: [[she can swim]], [[it will rain]].'],
+    [c=>/^(do|does|did|don't|doesn't|didn't)$/.test(c.p)||(/^(do|does|did) /.test(c.z)&&c.i===2),'Na [[do]], [[does]] en [[did]] komt het hele werkwoord. Dus geen -s en geen -ed. Dat geldt ook na [[don\'t]], [[doesn\'t]] en [[didn\'t]]: [[Does she like…?]]'],
     [c=>/^(don't|doesn't)$/.test(c.f),'Bij [[he]], [[she]] en [[it]] hoort [[doesn\'t]]. Bij [[I]], [[you]], [[we]] en [[they]] hoort [[don\'t]].'],
     [c=>/^(was|were)$/.test(c.p),'Was iemand ergens mee bezig toen er iets gebeurde? Dan [[was]] of [[were]] + -ing: [[We were playing when it started to rain.]]'],
     [c=>/^(am|is|are)$/.test(c.p)||heeft(c,/^(look|listen) it /),'Is iets nu bezig? Dan [[am]], [[is]] of [[are]] + het werkwoord met -ing: [[The baby is sleeping.]]'],
@@ -11943,7 +11949,7 @@ function woordVormen(x){
     [c=>/^(am|is|are)$/.test(c.f),'Bij [[I]] hoort [[am]]. Bij [[he]], [[she]], [[it]] en één persoon of ding hoort [[is]]. Bij [[you]], [[we]], [[they]] en meer dingen hoort [[are]].'],
     [c=>/^(have|has)$/.test(c.f),'Bij [[he]], [[she]], [[it]] en één persoon of ding hoort [[has]]. Bij [[I]], [[you]], [[we]] en [[they]] hoort [[have]].'],
     [c=>/s$/.test(c.f)&&/^(i|you|we|they)$/.test(c.p),'Bij [[I]], [[you]], [[we]] en [[they]] krijgt het werkwoord geen -s: [[I like]], [[they play]].'],
-    [c=>/^(he|she|it)$/.test(c.p)||/^(my|the) \w+$/.test(c.voor)||/^[A-Z][a-z]+$/.test(c.P),'Bij [[he]], [[she]], [[it]] en één persoon of ding krijgt het werkwoord een -s: [[she plays]], [[he watches]].'],
+    [c=>/^(he|she|it)$/.test(c.p)||/^(my|the) \w+$/.test(c.voor)||/^[A-Z][a-z]+$/.test(c.P),'Bij [[he]], [[she]] en [[it]] krijgt het werkwoord een -s. Dat geldt ook bij één persoon of ding: [[she plays]], [[my mum likes]].'],
   ];
   function ctx(v){ const ws=v.woorden.map(kaal), i=v.goed[0];
     return { z:ws.join(' ').toLowerCase(), f:v.goed.map(j=>ws[j]).join(' ').toLowerCase(), p:(ws[i-1]||'').toLowerCase(), P:ws[i-1]||'', n:(ws[v.goed[v.goed.length-1]+1]||'').toLowerCase(),

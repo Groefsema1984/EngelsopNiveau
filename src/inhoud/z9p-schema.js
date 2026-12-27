@@ -31,7 +31,7 @@
     let voor=zin.split('___')[0];
     voor=voor.split(/[.!?,–]\s/).pop().split(/\b(?:while|when)\b/i).pop().trim();
     voor=voor.replace(/^(yesterday|last (summer|night|week|saturday|year)|this (week|morning)|at (ten o'clock last night|this time yesterday)|when [^,]+|while [^,]+)\s*/i,'');
-    voor=voor.replace(/\s+(always|usually|often|never|sometimes)$/i,'').trim();
+    voor=voor.replace(/^(oh|now|well|so|look|listen)\s+/i,'').replace(/\s+(always|usually|often|never|sometimes)$/i,'').trim();
     let ond=/^(what|where|who|how|why|have|has|did|do|does|was|were)\b/i.test(voor)?'':voor;
     if(!ond){ const na=zin.split('___')[1]||''; const n=na.trim().match(/^(you|it|he|she|we|they|I)\b/i); ond=n?n[1]:'' }   // vraag: ___ you finished?
     return {zin,ww,bijwoord,ond};

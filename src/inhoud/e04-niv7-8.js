@@ -351,12 +351,12 @@ TEKSTE(8,{titel:'Why do cats purr?',tekst:['Everybody knows that cats purr when 
 // ---------- Niveau 8: grammatica en schrijven ----------
 PGO({id:'G8.pastcont',niv:8,dom:'G',sub:'werkwoorden',naam:'Past simple en past continuous',opdracht:'Kies of schrijf de goede vorm.',
   uitleg:'<b>Past continuous</b> ([[was / were + -ing]]): iets was bezig in het verleden. <b>Past simple</b>: een korte actie die gebeurde. Vaak samen: [[I was watching TV when the phone rang.]] Na [[while]] staat meestal de past continuous.'},[
-  '@I ___ (read) a book when the lights went out.|was reading|read§Het lezen was bezig toen het licht uitging: past continuous.|were reading§Bij I: was.',
+  '@I ___ (read) a book in bed when suddenly the lights went out.|was reading|read§Het lezen was bezig toen plotseling het licht uitging: past continuous.|were reading§Bij I: was.',
   '@While we were walking home, it ___ (start) to rain.|started|was starting§De korte actie (het begon te regenen): past simple.|starts§Het gebeurde in het verleden.',
   '@They ___ (play) football when Tom broke his leg.|were playing|was playing§Bij they: were.|played§Het voetballen was bezig: past continuous.',
   '@What ___ you doing at eight o\'clock last night?|were|was§Bij you: were.|did§Bij doing hoort was/were.',
   '@She ___ (fall) asleep while she was watching the film.|fell|was falling§Korte actie: past simple. fall → fell.|falled§fall is onregelmatig: fell.',
-  '@When I arrived, my parents ___ (cook) dinner.|were cooking|cooked§Ze waren al bezig toen ik aankwam: past continuous.|was cooking§Bij my parents (they): were.',
+  '@When I arrived, my parents ___ (cook) dinner. It was almost ready.|were cooking|cooked§Ze waren al bezig toen ik aankwam (het eten was bijna klaar): past continuous.|was cooking§Bij my parents (they): were.',
   '@The phone rang while I ___ (have) a shower.|was having|had§Het douchen was bezig toen de telefoon ging: past continuous.|were having§Bij I: was.',
   '@We ___ (sit) in the garden when it started to snow.|were sitting|sat§Het zitten was bezig: past continuous.|was sitting§Bij we: were.',
   '@He ___ (see) an accident while he was cycling to school.|saw|was seeing§Korte actie: past simple. see → saw.|seed§see is onregelmatig: saw.',

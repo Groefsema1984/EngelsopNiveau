@@ -47,11 +47,11 @@
     [c=>heeft(c,/^english speaks/),'Lijdende vorm: een vorm van [[be]] + voltooid deelwoord: [[English is spoken in many countries.]]'],
     [c=>/ing$/.test(c.f)&&/^(am|is|are) /.test(c.f),'[[know]], [[want]], [[like]] en [[need]] zijn geen acties. Ze krijgen geen -ing: [[I know]], [[I want]].'],
     [c=>/^(has|have)\b/.test(c.f)&&heeft(c,/\b(ago|last|yesterday|in \d{4})\b/),'Staat er een afgelopen tijdstip, zoals [[yesterday]], [[last year]], [[ago]] of [[in 2020]]? Dan gebruik je de past simple, zonder [[have]] of [[has]].'],
-    [c=>heeft(c,/\bsince \d/),'Loopt iets nog door, met [[since]] of [[for]]? Dan gebruik je de present perfect: [[have]] of [[has]] + voltooid deelwoord.'],
     [c=>/^(have|has|haven't|hasn't|had)$/.test(c.p)||heeft(c,/^(have|has) \w+ (ever|never) /)||/^(have|has|haven't|hasn't) (never|ever|already|just) /.test(c.voor.split(' ').slice(-2).join(' ')+' '),
       'Na [[have]] of [[has]] komt het voltooid deelwoord. Bij onregelmatige werkwoorden leer je dat uit je hoofd: [[go – went – gone]], [[write – wrote – written]].'],
-    [c=>/^(will|can|must|mustn't)$/.test(c.p),'Na [[will]], [[can]] en [[must]] komt het hele werkwoord, zonder -s en zonder [[to]]: [[she can swim]], [[it will rain]].'],
-    [c=>/^(do|does|did|don't|doesn't|didn't)$/.test(c.p)||(/^(do|does|did) /.test(c.z)&&c.i===2),'Na [[do]], [[does]] en [[did]] (ook [[don\'t]], [[doesn\'t]], [[didn\'t]]) komt het hele werkwoord, zonder -s en zonder -ed: [[Does she like…?]], [[He didn\'t come.]]'],
+    [c=>heeft(c,/\bsince \d/),'Loopt iets nog door, met [[since]] of [[for]]? Dan gebruik je de present perfect: [[have]] of [[has]] + voltooid deelwoord.'],
+    [c=>/^(will|can|must|mustn't)$/.test(c.p),'Na [[will]], [[can]] en [[must]] komt het hele werkwoord. Dus geen -s en geen [[to]]: [[she can swim]], [[it will rain]].'],
+    [c=>/^(do|does|did|don't|doesn't|didn't)$/.test(c.p)||(/^(do|does|did) /.test(c.z)&&c.i===2),'Na [[do]], [[does]] en [[did]] komt het hele werkwoord. Dus geen -s en geen -ed. Dat geldt ook na [[don\'t]], [[doesn\'t]] en [[didn\'t]]: [[Does she like…?]]'],
     [c=>/^(don't|doesn't)$/.test(c.f),'Bij [[he]], [[she]] en [[it]] hoort [[doesn\'t]]. Bij [[I]], [[you]], [[we]] en [[they]] hoort [[don\'t]].'],
     [c=>/^(was|were)$/.test(c.p),'Was iemand ergens mee bezig toen er iets gebeurde? Dan [[was]] of [[were]] + -ing: [[We were playing when it started to rain.]]'],
     [c=>/^(am|is|are)$/.test(c.p)||heeft(c,/^(look|listen) it /),'Is iets nu bezig? Dan [[am]], [[is]] of [[are]] + het werkwoord met -ing: [[The baby is sleeping.]]'],
@@ -61,7 +61,7 @@
     [c=>/^(am|is|are)$/.test(c.f),'Bij [[I]] hoort [[am]]. Bij [[he]], [[she]], [[it]] en één persoon of ding hoort [[is]]. Bij [[you]], [[we]], [[they]] en meer dingen hoort [[are]].'],
     [c=>/^(have|has)$/.test(c.f),'Bij [[he]], [[she]], [[it]] en één persoon of ding hoort [[has]]. Bij [[I]], [[you]], [[we]] en [[they]] hoort [[have]].'],
     [c=>/s$/.test(c.f)&&/^(i|you|we|they)$/.test(c.p),'Bij [[I]], [[you]], [[we]] en [[they]] krijgt het werkwoord geen -s: [[I like]], [[they play]].'],
-    [c=>/^(he|she|it)$/.test(c.p)||/^(my|the) \w+$/.test(c.voor)||/^[A-Z][a-z]+$/.test(c.P),'Bij [[he]], [[she]], [[it]] en één persoon of ding krijgt het werkwoord een -s: [[she plays]], [[he watches]].'],
+    [c=>/^(he|she|it)$/.test(c.p)||/^(my|the) \w+$/.test(c.voor)||/^[A-Z][a-z]+$/.test(c.P),'Bij [[he]], [[she]] en [[it]] krijgt het werkwoord een -s. Dat geldt ook bij één persoon of ding: [[she plays]], [[my mum likes]].'],
   ];
   function ctx(v){ const ws=v.woorden.map(kaal), i=v.goed[0];
     return { z:ws.join(' ').toLowerCase(), f:v.goed.map(j=>ws[j]).join(' ').toLowerCase(), p:(ws[i-1]||'').toLowerCase(), P:ws[i-1]||'', n:(ws[v.goed[v.goed.length-1]+1]||'').toLowerCase(),

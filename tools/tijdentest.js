@@ -18,6 +18,8 @@ const r=vm.runInContext(`(function(){
       const a=kaal(ld.anders(it.v)); if(!/^Zo vind je de goede vorm/.test(a)) fout.push(ld.id+': Andere uitleg zonder stappen');
       if(a===kaal(ld.uitleg)) fout.push(ld.id+': Andere uitleg gelijk aan de uitleg');
       if(st.length&&(a.match(/→/g)||[]).length!==st.length) fout.push(ld.id+': niet elke stap in de uitleg');
+      // keuring 16 27-12: "Het onderwerp is now I" mag niet: het onderwerp bevat geen signaal- of uitroepwoord
+      if(SCHEMA_EN.ontleed){ const o=SCHEMA_EN.ontleed(it.v).ond||''; if(/\\b(now|oh|yesterday|today|every|always|look|listen|right)\\b/i.test(o)) fout.push(ld.id+': onderwerp "'+o+'" bevat een signaalwoord') }
       const q=kaal(it.vraag); if(ld.id==='G7.simplecont'&&/\\((know|want|like|need|love)\\)/.test(q)){ statief++;
         if(!/actie/.test(st[0].vraag)) fout.push(ld.id+': geen stap "is het een actie?" bij '+q) } } }
   if(n<50) fout.push('maar '+n+' schemavragen');
