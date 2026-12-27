@@ -15,7 +15,7 @@ try{ vm.runInContext(fs.readFileSync(pad+'/'+app,'utf8'),ctx) }catch(e){}
 const r=vm.runInContext(`(function(){
   if(typeof Q==='undefined'||!Q) Q={};
   const fout=[]; let n=0, vervang=0, items=0;
-  const HULP=/^(do|does|did|don't|doesn't|didn't|have|has|had|haven't|hasn't|am|is|are|was|were|be|will|can|must|mustn't|should|would)$/;
+  const HULP=/^(do|does|did|don't|doesn't|didn't|have|has|had|haven't|hasn't|hadn't|am|is|are|isn't|aren't|was|were|wasn't|weren't|be|will|won't|can|can't|could|may|might|must|mustn't|should|would)$/;
   // nagekeken (keuring 16, 27-12): zonder het hulpwerkwoord is de zin fout of alleen spreektaal (vraag zonder do/does/did)
   const HULP_NAGEKEKEN={'Do you likes music?':'spreektaalvraag','Does she likes cats?':'spreektaalvraag','Does she has a phone?':'spreektaalvraag',
     'Do you wants some cake?':'spreektaalvraag','Did you saw the match?':'spreektaalvraag','Did she went to school?':'spreektaalvraag','Did you used to play the piano?':'spreektaalvraag',
@@ -43,6 +43,7 @@ const r=vm.runInContext(`(function(){
         if(gw.length===2&&!p.opties.slice(1).some(x=>x.includes(' '))) fout.push(naam+': goed antwoord van twee woorden is de enige keuze van twee woorden') }
       if(dubbel.has(v.zin)) fout.push(naam+': zin staat dubbel in de lijst'); dubbel.add(v.zin);
       // Andere uitleg: precies de regel bij deze fout, niet de hele lijst regels van het niveau en niet dezelfde tekst als de feedback
+      if(/\\bI wish\\b/.test(v.zin)&&!(FOUTWOORD_NIET[v.zin]||[]).includes('wish')) fout.push(naam+': zin met I wish zonder wish in NIET_KIEZEN (wish -> hope/think)');
       const rg=FOUTWOORD_REGEL(v); if(!rg) fout.push(naam+': geen passende regel voor Andere uitleg');
       else if(kaal(LD[ld.id].anders(v))===kaal(LD[ld.id].uitleg)) fout.push(naam+': Andere uitleg is de hele niveauregel');
       // melding Sander 27-12 + keuring 16: haal je het hulpwerkwoord vóór de fout weg (They have went, He doesn't plays), dan kan de zin

@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'c50c3f1664';
+const BOUW = 'b607e2baf5';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11827,7 +11827,9 @@ function woordVormen(x){
     'We didn\'t played outside.':['didn\'t'],'They didn\'t went to the party.':['didn\'t'],
     // het onderwerp vervangen maakt de zin ook goed (She don't -> They don't)
     'She don\'t like fish.':['She'],'I likes reading comics.':['I'],'We doesn\'t have a dog.':['We'],'She don\'t like horror films.':['She'],
-    'We have visited London last year.':['last'],'The new school will be build next year.':['be']};
+    'We have visited London last year.':['last'],'The new school will be build next year.':['be'],
+    // keuring 16 r2: wish -> hope/think maakt de zin ook goed
+    'I wish I have a bigger bedroom.':['wish'],'I wish I didn\'t say that yesterday.':['wish']};
   // keuring 27-12: een vaste afleider waar de lengte anders steeds het goede antwoord verraadt
   const EXTRA_KIEZEN={'If it rains tomorrow, we would stay at home.':['tomorrow']};
   globalThis.FOUTWOORD_NIET=NIET_KIEZEN; globalThis.NIET_KIEZEN_TIK=v=>!!NIET_KIEZEN[v.zin];
