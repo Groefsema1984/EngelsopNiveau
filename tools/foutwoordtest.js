@@ -30,7 +30,14 @@ const r=vm.runInContext(`(function(){
         const enkel=p.opties.slice(1).filter(x=>!x.includes(' ')).map(x=>x.toLowerCase());
         if(p.opties.slice(1).some(x=>x.includes(' ')&&x.toLowerCase().split(' ').some(y=>enkel.includes(y)))) fout.push(naam+': een keuze is een deel van een andere keuze');
         if(gw.length===2&&!p.opties.slice(1).some(x=>x.includes(' '))) fout.push(naam+': goed antwoord van twee woorden is de enige keuze van twee woorden') }
-      if(dubbel.has(v.zin)) fout.push(naam+': zin staat dubbel in de lijst'); dubbel.add(v.zin) }
+      if(dubbel.has(v.zin)) fout.push(naam+': zin staat dubbel in de lijst'); dubbel.add(v.zin);
+      // Andere uitleg: precies de regel bij deze fout, niet de hele lijst regels van het niveau en niet dezelfde tekst als de feedback
+      const rg=FOUTWOORD_REGEL(v); if(!rg) fout.push(naam+': geen passende regel voor Andere uitleg');
+      else if(kaal(LD[ld.id].anders(v))===kaal(LD[ld.id].uitleg)) fout.push(naam+': Andere uitleg is de hele niveauregel');
+      // melding Sander 27-12: haal je have/has weg uit "They have went", dan is de zin goed. Zo'n zin heeft een signaal dat de present perfect vraagt
+      { const ws=v.woorden.map(x=>x.replace(/[.,!?:;"]+$/,'').toLowerCase()), i=v.goed[0], vw=ws[i-1];
+        if(/^(have|has)$/.test(vw)&&!/\\b(yet|since|for|ever)\\b|\\?$/.test(v.zin.toLowerCase())&&!(FOUTWOORD_NIET[v.zin]||[]).map(x=>x.toLowerCase()).includes(vw))
+          fout.push(naam+': zonder '+vw+' is de zin ook goed; voeg een signaal toe (yet, since, ever) of zet '+vw+' bij NIET_KIEZEN') } }
     for(let s=1;s<80;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'mc'}) }catch(e){ continue } if(!it||it.vorm!=='mc'||!it.opties) continue; items++;
       const p=FOUTWOORD_PLAN(it.v), g=it.opties.filter(o=>o.goed);
       if(g.length!==1) fout.push(ld.id+': '+g.length+' goede keuzes'); else if(kaal(g[0].t)!==p.opties[0]) fout.push(ld.id+': goede keuze '+kaal(g[0].t)+' is niet '+p.opties[0]);

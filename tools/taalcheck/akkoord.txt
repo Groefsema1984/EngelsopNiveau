@@ -136,11 +136,14 @@ FINAL_ADVERB_COMMA |  however | Gebruik meer verbindingswoorden, zoals because, 
 FIRST_OF_ALL | First of all | 2This is a pity, because cooking is one of the most useful skills you can learn. First of all, it saves money. A simple pasta dish made at home costs about a qu
 FIRST_OF_ALL | First of all | Ask a group of sixteen-year-olds what they had for dinner yesterday, and many will name a ready meal, a pizza from the freezer or a takeaway. Only a few will sa
 HAAS_ALTIJD | haas is | Een haas is in het Engels a hare.
+HAVE_PART_AGREEMENT | broke | He has broke his arm twice since January.
 HAVE_PART_AGREEMENT | broke | He has broke his arm.
+HAVE_PART_AGREEMENT | flew | He has flew to Spain three times since May.
 HAVE_PART_AGREEMENT | flew | He has never flew in a plane.
 HAVE_PART_AGREEMENT | knew | Had I knew about the problem, I would have helped.
 HAVE_PART_AGREEMENT | see | Kies uit: have never see · have never seen · never saw
 HAVE_PART_AGREEMENT | went | She has went home.
+HAVE_PART_AGREEMENT | wrote | She has wrote three books since 2020.
 HAVE_PART_AGREEMENT | wrote | She has wrote three books.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 en kies Zet op beginscherm 3, daarna Voeg toe.
@@ -215,6 +218,7 @@ MORFOLOGIK_RULE_EN_GB | leestik | [hidden],[aria-hidden="true"],.verborgen,.vraa
 MORFOLOGIK_RULE_EN_GB | readed | Kies uit: have read · have readed · read yesterday
 MORFOLOGIK_RULE_EN_GB | saturday | 2My birthday is on saturday.
 MORFOLOGIK_RULE_EN_GB | st | When in eternal lines to time thou grow'st:
+MORFOLOGIK_RULE_EN_GB | swimmed | Last summer they swimmed in the lake.
 MORFOLOGIK_RULE_EN_GB | voluntourism | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local
 MORFOLOGIK_RULE_EN_GB | voluntourism | Every year, thousands of young Europeans spend part of their gap year or summer holiday working as volunteers in Africa, Asia or South America. They build schoo
 MORFOLOGIK_RULE_NL_NL | Als-zinnen | Als-zinnen (first en second conditional)

@@ -98,7 +98,11 @@
     'She is used to work late.':['used','is'],'If she had studied, she would pass the exam.':['had'],
     'If it rains tomorrow, we would stay at home.':['rains'],'He has lived here since three years.':['years'],'Despite of the rain, we went for a walk.':['Despite'],
     'He made me to clean my room.':['made'],'She avoided to answer my question yesterday.':['avoided'],'Would you mind to open the window?':['mind'],
-    'She is the more intelligent student in the class.':['the']};
+    'She is the more intelligent student in the class.':['the'],
+    // melding Sander 27-12: ook een woord dat je kunt WEGHALEN maakt de zin goed (She can swims -> She swims)
+    'She can swims very well.':['can'],'He can plays the guitar.':['can'],'I was read when the phone rang.':['was'],
+    'Yesterday I go to the beach.':['Yesterday'],'I have seen him yesterday.':['yesterday'],'When we arrived, the film already started.':['already'],
+    'Little he knew what was waiting for him.':['Little'],'Not until the next morning she realised what had happened.':['Not']};
   // keuring 27-12: een vaste afleider waar de lengte anders steeds het goede antwoord verraadt
   const EXTRA_KIEZEN={'If it rains tomorrow, we would stay at home.':['tomorrow']};
   globalThis.FOUTWOORD_NIET=NIET_KIEZEN; globalThis.NIET_KIEZEN_TIK=v=>!!NIET_KIEZEN[v.zin];

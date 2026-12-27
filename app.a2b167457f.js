@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8e21b191d3';
+const BOUW = 'a2b167457f';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -5260,13 +5260,13 @@ tikEN(7,'Tik de foute vorm aan: tijden in de brugklas','Was je ergens mee bezig?
   'We were *play* football when it started to rain.|Bezig in het verleden: [[were playing]].|tijd',
   'Have you ever *eat* sushi?|Na [[have]] komt het voltooid deelwoord: [[Have you ever eaten sushi?]]|vorm',
   'They didn\'t *went* to the party.|Na [[didn\'t]] het hele werkwoord: [[They didn\'t go to the party.]]|vorm',
-  'She has *went* home.|Voltooid deelwoord van [[go]] is [[gone]]: [[She has gone home.]]|vorm',
+  'She hasn\'t *went* home yet.|Voltooid deelwoord van [[go]] is [[gone]]: [[She hasn\'t gone home yet.]]|vorm',
   'It will *to* rain tomorrow.|Na [[will]] geen [[to]]: [[It will rain tomorrow.]]|vorm',
   'She *is* born in 2012.|Geboren worden is voorbij: [[She was born in 2012.]]|tijd',
   'I was *read* when the phone rang.|Bezig in het verleden: [[was reading]]. [[I was reading when the phone rang.]]|tijd',
   'Has he ever *saw* a whale?|Na [[has]] het voltooid deelwoord: [[Has he ever seen a whale?]]|vorm',
   'We will *to* visit you soon.|Na [[will]] geen [[to]]: [[We will visit you soon.]]|vorm',
-  'They have *went* to the beach.|Voltooid deelwoord van [[go]] is [[gone]]: [[They have gone to the beach.]]|vorm',
+  'They haven\'t *went* to the beach yet.|Voltooid deelwoord van [[go]] is [[gone]]: [[They haven\'t gone to the beach yet.]]|vorm',
   'She *don\'t* like horror films.|Bij [[she]] hoort [[doesn\'t]]: [[She doesn\'t like horror films.]]|s3',
   'I have never *drive* a car.|Na [[have]] het voltooid deelwoord: [[I have never driven a car.]]|vorm',
   'We were *sit* in the garden when it started to rain.|Bezig in het verleden: [[were sitting]].|tijd']);
@@ -5291,13 +5291,13 @@ tikEN(8,'Tik de foute vorm aan: present perfect of past simple?','Staat er een a
   'She *has* finished her homework an hour ago.|[[an hour ago]] is een afgelopen tijdstip: [[She finished her homework an hour ago.]]|tijd',
   'We *have* visited London last year.|[[last year]] is voorbij: [[We visited London last year.]]|tijd',
   'If it *will* rain, we will stay at home.|Na [[if]] geen [[will]]: [[If it rains, we will stay at home.]]|tijd',
-  'He has never *flew* in a plane.|Voltooid deelwoord van [[fly]] is [[flown]]: [[He has never flown in a plane.]]|vorm',
+  'He has *flew* to Spain three times since May.|Voltooid deelwoord van [[fly]] is [[flown]]: [[He has flown to Spain three times since May.]]|vorm',
   'I *am knowing* the answer.|[[know]] gebruik je niet met -ing: [[I know the answer.]]|tijd',
   'I *have seen* him yesterday.|[[yesterday]] is voorbij: [[I saw him yesterday.]]|tijd',
-  'She has *wrote* three books.|Voltooid deelwoord van [[write]] is [[written]]: [[She has written three books.]]|vorm',
+  'She has *wrote* three books since 2020.|Voltooid deelwoord van [[write]] is [[written]]: [[She has written three books since 2020.]]|vorm',
   'We *know* each other since 2018.|[[since]] en het loopt nog door: [[We have known each other since 2018.]]|tijd',
   'If you *will* help me, I will help you.|Na [[if]] geen [[will]]: [[If you help me, I will help you.]]|tijd',
-  'He has *broke* his arm.|Voltooid deelwoord van [[break]] is [[broken]]: [[He has broken his arm.]]|vorm',
+  'He has *broke* his arm twice since January.|Voltooid deelwoord van [[break]] is [[broken]]: [[He has broken his arm twice since January.]]|vorm',
   'I *am wanting* a new bike.|[[want]] gebruik je niet met -ing: [[I want a new bike.]]|tijd',
   'They *have* moved to Spain in 2020.|[[in 2020]] is een afgelopen tijdstip: [[They moved to Spain in 2020.]]|tijd']);
 bouwEN(8,'Bouw de zin','Present perfect met [[for]] (een periode) of [[since]] (een beginpunt): [[I + have lived + here + for ten years]]. Overtreffende trap: [[the best player]]. Advies: [[should + hele werkwoord]].',[
@@ -11817,7 +11817,11 @@ function woordVormen(x){
     'She is used to work late.':['used','is'],'If she had studied, she would pass the exam.':['had'],
     'If it rains tomorrow, we would stay at home.':['rains'],'He has lived here since three years.':['years'],'Despite of the rain, we went for a walk.':['Despite'],
     'He made me to clean my room.':['made'],'She avoided to answer my question yesterday.':['avoided'],'Would you mind to open the window?':['mind'],
-    'She is the more intelligent student in the class.':['the']};
+    'She is the more intelligent student in the class.':['the'],
+    // melding Sander 27-12: ook een woord dat je kunt WEGHALEN maakt de zin goed (She can swims -> She swims)
+    'She can swims very well.':['can'],'He can plays the guitar.':['can'],'I was read when the phone rang.':['was'],
+    'Yesterday I go to the beach.':['Yesterday'],'I have seen him yesterday.':['yesterday'],'When we arrived, the film already started.':['already'],
+    'Little he knew what was waiting for him.':['Little'],'Not until the next morning she realised what had happened.':['Not']};
   // keuring 27-12: een vaste afleider waar de lengte anders steeds het goede antwoord verraadt
   const EXTRA_KIEZEN={'If it rains tomorrow, we would stay at home.':['tomorrow']};
   globalThis.FOUTWOORD_NIET=NIET_KIEZEN; globalThis.NIET_KIEZEN_TIK=v=>!!NIET_KIEZEN[v.zin];
@@ -11874,6 +11878,80 @@ function woordVormen(x){
     const it=Q&&Q.it; if(!it) return; it.rkGebruikt=true; el.dataset.soort='tk'; el.hidden=false; el.innerHTML=tijdenKaartHtml(Math.max(5,it.niv)) };
   if(typeof regelkaartKnop==='function'){ const _rk=regelkaartKnop;
     regelkaartKnop=function(it){ if(it&&TIJD_LDS.has(it.ld)&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen') return `<button class="rmknop" onclick="toonTijdenkaart()" title="Overzicht van de tijden">📋 Tijden</button>`; return _rk(it) } }
+})();
+
+// Engels op Niveau © 2026 Op Niveau.
+// "Welk woord klopt niet?" (G3-G12.foutwoord): onder "Andere uitleg" alleen de regel die bij déze fout past.
+// Melding Sander 27-12: bij "They have went to the beach" stonden drie regels, waarvan er maar één over deze fout ging.
+// De zin-eigen uitleg (met de goede zin) staat al in de feedback; hier komt de algemene regel erachter.
+(function(){
+  const kaal=w=>String(w||'').replace(/[.,!?:;"]+$/,'').replace(/^[“"]/,'');
+  const goedeZin=v=>{ const m=[...String(v.uitleg||'').matchAll(/\[\[([^\]]+)\]\]/g)].map(x=>x[1]).filter(x=>x.trim().split(/\s+/).length>=3); return m.length?m[m.length-1]:'' };
+  const heeft=(c,re)=>re.test(c.z);
+  const INVERSIE=['hardly','not only','little','under no circumstances','seldom','not until','on no account'];
+  const ING_NA=[['look forward to','look forward to'],['looking forward to','look forward to'],['good at','good at'],['enjoys','enjoy'],['enjoy','enjoy'],
+    ['gave up','give up'],['avoided','avoid'],['denied','deny'],['suggested','suggest'],['mind','mind'],['used to','be used to']];
+  // volgorde telt: de eerste regel die past, wint
+  const REGELS=[
+    [c=>c.f==='who\'s','[[Whose]] betekent "van wie". [[Who\'s]] is kort voor [[who is]].'],
+    [c=>c.f==='who'&&heeft(c,/^the report/),'Gaat het over een ding? Dan gebruik je [[which]]. Over een persoon: [[who]].'],
+    [c=>c.f==='with'&&heeft(c,/married/),'Je zegt [[married to]] (getrouwd met), niet [[married with]].'],
+    [c=>c.f==='more'&&heeft(c,/\bthe more\b/),'Vergelijk je met meer dan twee? Dan gebruik je [[the most]]: [[the most intelligent student in the class]].'],
+    [c=>c.f==='of'&&heeft(c,/^despite/),'Na [[despite]] komt geen [[of]]: [[Despite the rain]]. Met [[of]] is het [[in spite of]].'],
+    [c=>c.f==='since'&&heeft(c,/three years/),'Bij een tijdsduur gebruik je [[for]] ([[for three years]]). Bij een beginpunt gebruik je [[since]] ([[since 2015]]).'],
+    [c=>c.f==='bored','Iets wat verveelt, is [[boring]]. Iemand die zich verveelt, is [[bored]].'],
+    [c=>/^having /.test(c.z),'Na [[having]] komt het voltooid deelwoord: [[having finished]], [[having spent]].'],
+    [c=>/^had i /.test(c.z),'Na [[had]] komt het voltooid deelwoord, ook als [[had]] vooraan staat: [[Had I known…]] (= [[If I had known…]]).'],
+    [c=>/^should you /.test(c.z),'Na [[should]] komt het hele werkwoord, zonder -s of -ed: [[Should you need any help, …]]'],
+    [c=>/^were .* to /.test(c.z),'Na [[to]] komt het hele werkwoord, zonder -s: [[Were the government to raise taxes, …]]'],
+    [c=>INVERSIE.some(x=>c.z.startsWith(x+' ')),c=>{ const x=INVERSIE.find(y=>c.z.startsWith(y+' ')); const X=x.charAt(0).toUpperCase()+x.slice(1);
+      return `Staat [[${X}]] vooraan? Dan komt het hulpwerkwoord vóór het onderwerp: [[${c.g}]]` }],
+    [c=>heeft(c,/^the news /),'[[News]] is enkelvoud, ook al eindigt het op -s: [[The news is…]]'],
+    [c=>heeft(c,/^the police /),'[[Police]] is altijd meervoud: [[The police are…]]'],
+    [c=>heeft(c,/^(the number of|everybody|every one of)\b/),'Het werkwoord past bij de kern van het onderwerp. [[The number]], [[everybody]] en [[every one]] zijn enkelvoud: [[has]], [[is]], [[was]].'],
+    [c=>heeft(c,/^he made me/),'Na [[make]] + iemand komt het hele werkwoord zonder [[to]]: [[He made me clean my room.]]'],
+    [c=>heeft(c,/would sooner/),'Na [[I would sooner you]] gebruik je voor het verleden [[had]] + voltooid deelwoord: [[I would sooner you had asked me.]]'],
+    [c=>heeft(c,/\bi wish\b/),'Na [[I wish]] ga je een stap terug in de tijd: [[can]] wordt [[could]], [[didn\'t say]] wordt [[hadn\'t said]].'],
+    [c=>heeft(c,/^if i was you/),'In [[If I were you]] gebruik je altijd [[were]], ook bij [[I]].'],
+    [c=>heeft(c,/asked me where did/),'In een vraag die je doorvertelt, komt geen [[did]] en verandert de volgorde niet: [[She asked me where I lived.]]'],
+    [c=>heeft(c,/\bsaid that\b/),'Vertel je na [[said]] door wat iemand zei? Dan ga je een stap terug in de tijd: [[is]] wordt [[was]].'],
+    [c=>heeft(c,/^if it rains tomorrow/),'Is er een echte kans? Dan [[if]] + present simple, en daarna [[will]]: [[If it rains tomorrow, we will stay at home.]]'],
+    [c=>heeft(c,/^if (she had studied|he studied harder)/),'Gaat het over het verleden, dat anders liep? Dan [[If]] + [[had]] + voltooid deelwoord, en daarna [[would have]] + voltooid deelwoord.'],
+    [c=>heeft(c,/^if \w+ would/),'Gaat het over iets wat niet echt zo is? Na [[if]] komt dan geen [[would]], maar de verleden tijd: [[If I had more time, I would…]]'],
+    [c=>heeft(c,/^if \w+ will\b/)&&c.f==='will','Na [[if]] komt geen [[will]]: [[If it rains, we will stay at home.]] De [[will]] staat in het andere deel van de zin.'],
+    [c=>heeft(c,/^(when i got to the station|when we arrived|by the time)/),'Gebeurde iets nog eerder dan iets anders in het verleden? Dan [[had]] + voltooid deelwoord: [[the train had left]].'],
+    [c=>/used/.test(c.f)&&heeft(c,/^did you/),'In een vraag met [[did]] schrijf je [[use to]] zonder -d: [[Did you use to play the piano?]]'],
+    [c=>c.f==='use'&&c.n==='to','Vroeger wel, nu niet meer? Dan [[used to]] + werkwoord: [[I used to play the piano.]]'],
+    [c=>ING_NA.some(x=>new RegExp('\\b'+x[0]+'$').test(c.voor)),c=>{ const x=ING_NA.find(y=>new RegExp('\\b'+y[0]+'$').test(c.voor));
+      return `Na [[${x[1]}]] komt de -ing-vorm: [[${c.g}]]` }],
+    [c=>heeft(c,/\bis born\b/),'Over je geboorte praat je in de verleden tijd: [[I was born in 2012.]]'],
+    [c=>(/^(is|was|were|are|be)$/.test(c.p)||/^(is|was|were|are|be) /.test(c.f))&&!/ing$/.test(c.f)&&heeft(c,/\b(built?|build|speak|wrote|stole|spoken|written)\b/),'Lijdende vorm: een vorm van [[be]] + voltooid deelwoord: [[was built]], [[is spoken]], [[was written]].'],
+    [c=>heeft(c,/^english speaks/),'Lijdende vorm: een vorm van [[be]] + voltooid deelwoord: [[English is spoken in many countries.]]'],
+    [c=>/ing$/.test(c.f)&&/^(am|is|are) /.test(c.f),'[[know]], [[want]], [[like]] en [[need]] zijn geen acties. Ze krijgen geen -ing: [[I know]], [[I want]].'],
+    [c=>/^(has|have)\b/.test(c.f)&&heeft(c,/\b(ago|last|yesterday|in \d{4})\b/),'Staat er een afgelopen tijdstip, zoals [[yesterday]], [[last year]], [[ago]] of [[in 2020]]? Dan gebruik je de past simple, zonder [[have]] of [[has]].'],
+    [c=>heeft(c,/\bsince \d/),'Loopt iets nog door, met [[since]] of [[for]]? Dan gebruik je de present perfect: [[have]] of [[has]] + voltooid deelwoord.'],
+    [c=>/^(have|has|haven't|hasn't|had)$/.test(c.p)||heeft(c,/^(have|has) \w+ (ever|never) /)||/^(have|has|haven't|hasn't) (never|ever|already|just) /.test(c.voor.split(' ').slice(-2).join(' ')+' '),
+      'Na [[have]] of [[has]] komt het voltooid deelwoord. Bij onregelmatige werkwoorden leer je dat uit je hoofd: [[go – went – gone]], [[write – wrote – written]].'],
+    [c=>/^(will|can|must|mustn't)$/.test(c.p),'Na [[will]], [[can]] en [[must]] komt het hele werkwoord, zonder -s en zonder [[to]]: [[she can swim]], [[it will rain]].'],
+    [c=>/^(do|does|did|don't|doesn't|didn't)$/.test(c.p)||(/^(do|does|did) /.test(c.z)&&c.i===2),'Na [[do]], [[does]] en [[did]] (ook [[don\'t]], [[doesn\'t]], [[didn\'t]]) komt het hele werkwoord, zonder -s en zonder -ed: [[Does she like…?]], [[He didn\'t come.]]'],
+    [c=>/^(don't|doesn't)$/.test(c.f),'Bij [[he]], [[she]] en [[it]] hoort [[doesn\'t]]. Bij [[I]], [[you]], [[we]] en [[they]] hoort [[don\'t]].'],
+    [c=>/^(was|were)$/.test(c.p),'Was iemand ergens mee bezig toen er iets gebeurde? Dan [[was]] of [[were]] + -ing: [[We were playing when it started to rain.]]'],
+    [c=>/^(am|is|are)$/.test(c.p)||heeft(c,/^(look|listen) it /),'Is iets nu bezig? Dan [[am]], [[is]] of [[are]] + het werkwoord met -ing: [[The baby is sleeping.]]'],
+    [c=>/^there$/.test(c.p),'Na [[there]] kijk je naar wat erna komt. Eén ding: [[there is]]. Meer dingen: [[there are]].'],
+    [c=>/^(buyed|swimmed|eated)$/.test(c.f),'Sommige werkwoorden zijn onregelmatig. De verleden tijd leer je uit je hoofd: [[buy – bought]], [[eat – ate]], [[swim – swam]].'],
+    [c=>heeft(c,/\b(yesterday|last|ago)\b/),'[[Yesterday]], [[last week]] en [[ago]] gaan over iets wat voorbij is. Dan gebruik je de verleden tijd: [[went]], [[watched]], [[were]].'],
+    [c=>/^(am|is|are)$/.test(c.f),'Bij [[I]] hoort [[am]]. Bij [[he]], [[she]], [[it]] en één persoon of ding hoort [[is]]. Bij [[you]], [[we]], [[they]] en meer dingen hoort [[are]].'],
+    [c=>/^(have|has)$/.test(c.f),'Bij [[he]], [[she]], [[it]] en één persoon of ding hoort [[has]]. Bij [[I]], [[you]], [[we]] en [[they]] hoort [[have]].'],
+    [c=>/s$/.test(c.f)&&/^(i|you|we|they)$/.test(c.p),'Bij [[I]], [[you]], [[we]] en [[they]] krijgt het werkwoord geen -s: [[I like]], [[they play]].'],
+    [c=>/^(he|she|it)$/.test(c.p)||/^(my|the) \w+$/.test(c.voor)||/^[A-Z][a-z]+$/.test(c.P),'Bij [[he]], [[she]], [[it]] en één persoon of ding krijgt het werkwoord een -s: [[she plays]], [[he watches]].'],
+  ];
+  function ctx(v){ const ws=v.woorden.map(kaal), i=v.goed[0];
+    return { z:ws.join(' ').toLowerCase(), f:v.goed.map(j=>ws[j]).join(' ').toLowerCase(), p:(ws[i-1]||'').toLowerCase(), P:ws[i-1]||'', n:(ws[v.goed[v.goed.length-1]+1]||'').toLowerCase(),
+      voor:ws.slice(0,i).join(' ').toLowerCase(), i, g:goedeZin(v) } }
+  function regel(v){ const c=ctx(v); for(const [t,r] of REGELS){ if(t(c)) return typeof r==='function'?r(c):r } return '' }
+  globalThis.FOUTWOORD_REGEL=regel;
+  LDS.filter(l=>/^G\d+\.foutwoord$/.test(l.id)).forEach(ld=>{ const oud=ld.anders;
+    ld.anders=v=>{ const r=v&&v.woorden&&v.goed?regel(v):''; return r?enM(r):(oud?oud(v):ld.uitleg) } });
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
