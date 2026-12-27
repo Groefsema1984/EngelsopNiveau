@@ -95,10 +95,22 @@
   const NIET_KIEZEN={'We will to visit you soon.':['will'],'It will to rain tomorrow.':['will'],'He enjoys to read comics.':['enjoys'],
     'He denied to steal the money.':['denied'],'He suggested to go to the cinema.':['suggested'],
     'I wish I can speak Chinese.':['wish'],'Have you ever eat sushi?':['Have'],'I have never drive a car.':['have'],
-    'She is used to work late.':['used','is'],'If she had studied, she would pass the exam.':['had'],
+    'She is used to work late.':['used','is'],'If she had studied, she would pass the exam yesterday.':['had','yesterday'],
     'If it rains tomorrow, we would stay at home.':['rains'],'He has lived here since three years.':['years'],'Despite of the rain, we went for a walk.':['Despite'],
     'He made me to clean my room.':['made'],'She avoided to answer my question yesterday.':['avoided'],'Would you mind to open the window?':['mind'],
-    'She is the more intelligent student in the class.':['the']};
+    'She is the more intelligent student in the class.':['the'],
+    // melding Sander 27-12: ook een woord dat je kunt WEGHALEN maakt de zin goed (She can swims -> She swims)
+    'She can swims very well.':['can'],'He can plays the guitar.':['can'],'I was read when the phone rang.':['was'],
+    'Yesterday I go to the beach.':['Yesterday'],'I have seen him yesterday.':['yesterday'],'When we arrived, the film already started.':['already'],
+    'Little he knew what was waiting for him.':['Little'],'Not until the next morning she realised what had happened.':['Not'],
+    // keuring 16 27-12: doesn't/didn't weghalen geeft ook een goede zin (He plays tennis)
+    'He doesn\'t plays tennis.':['doesn\'t'],'The shop doesn\'t opens on Sunday.':['doesn\'t'],'He didn\'t came to school.':['didn\'t'],
+    'We didn\'t played outside.':['didn\'t'],'They didn\'t went to the party.':['didn\'t'],
+    // het onderwerp vervangen maakt de zin ook goed (She don't -> They don't)
+    'She don\'t like fish.':['She'],'I likes reading comics.':['I'],'We doesn\'t have a dog.':['We'],'She don\'t like horror films.':['She'],
+    'We have visited London last year.':['last'],'The new school will be build next year.':['be'],
+    // keuring 16 r2: wish -> hope/think maakt de zin ook goed
+    'I wish I have a bigger bedroom.':['wish'],'I wish I didn\'t say that last night.':['wish']};
   // keuring 27-12: een vaste afleider waar de lengte anders steeds het goede antwoord verraadt
   const EXTRA_KIEZEN={'If it rains tomorrow, we would stay at home.':['tomorrow']};
   globalThis.FOUTWOORD_NIET=NIET_KIEZEN; globalThis.NIET_KIEZEN_TIK=v=>!!NIET_KIEZEN[v.zin];

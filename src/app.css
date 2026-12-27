@@ -692,3 +692,5 @@ body.filmopen{overflow:hidden}
 .ettabel td{overflow-wrap:break-word}
 @media (max-width:420px){.ettabel{font-size:.85em}.ettabel td,.ettabel th{padding:6px 4px}.ettabel td+td{hyphens:auto;-webkit-hyphens:auto}}
 .sabkies{display:grid;gap:8px;margin-top:10px}   /* verbetervraag: kiezen uit drie (27-12) */
+.tijdenkaart{max-width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto}
+.tijdenkaart li{margin-bottom:10px;line-height:1.4}
