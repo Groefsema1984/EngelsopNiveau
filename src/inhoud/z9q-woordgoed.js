@@ -23,10 +23,18 @@ const WOORD_EXTRA=[
   ['break','pauze',['playtime']],
   ['lesson','les',['class']],
   ['mess','rommel',['rubbish','junk']],
-  ['poor','arm',['arm']],
   ['scared','bang',['afraid','frightened']],
   ['afraid','bang',['scared','frightened']]
 ];
+// met a/an verandert de betekenis (a few, a little, a cold): nooit een lidwoord erbij of eraf
+const WT_GEEN_LIDWOORD=new Set(['few','little','cold','lot','bit','couple','while','number','dozen','hundred','thousand','million']);
+// woordtrainer en woordenschatmeter: alleen deze nagekeken synoniemen tellen ook goed (de kaart toont een zin; ze passen erin)
+const WT_SYN={scared:['afraid','frightened'],afraid:['scared','frightened'],frightened:['scared','afraid'],
+  glad:['happy'],big:['large'],large:['big'],
+  mistake:['error'],error:['mistake'],begin:['start'],start:['begin'],
+  movie:['film'],film:['movie'],autumn:['fall'],holiday:['vacation'],rubbish:['garbage','trash'],flat:['apartment'],
+  lorry:['truck'],underground:['subway'],pavement:['sidewalk'],biscuit:['cookie'],sweets:['candy'],mobile:['cell phone'],
+  shop:['store'],queue:['line'],petrol:['gas'],trousers:['pants'],nappy:['diaper'],tap:['faucet']};
 function woordExtra(w,bet){
   const k=String(w||'').toLowerCase(), b=String(bet||'').toLowerCase();
   return WOORD_EXTRA.filter(x=>x[0]===k&&b.includes(x[1])).flatMap(x=>x[2]);
@@ -43,9 +51,10 @@ function amENVarianten(x){
 // alle vormen van één goed antwoord: zonder/met lidwoord, met to, Amerikaanse spelling
 function woordVormen(x){
   const s=String(x||'').trim(); if(!s) return [];
-  const kaal=s.replace(/^(a|an|the|to) /i,'');
+  // the en to mogen weg; a/an niet (a few, a little, a cold betekenen iets anders dan few, little, cold)
+  const kaal=s.replace(/^(the|to) /i,'');
   const basis=[s,kaal].concat(amENVarianten(kaal));
-  return [...new Set(basis.flatMap(b=>[b,'a '+b,'an '+b,'the '+b,'to '+b]))];
+  return [...new Set(basis.flatMap(b=>/^(a|an) /i.test(b)||WT_GEEN_LIDWOORD.has(b.toLowerCase())?[b,'the '+b]:[b,'a '+b,'an '+b,'the '+b,'to '+b]))];
 }
 (function(){
   if(typeof LDS==='undefined') return;

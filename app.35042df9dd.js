@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5f3c7e5f0a';
+const BOUW = '35042df9dd';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -4066,7 +4066,7 @@ TEKSTE(9,{titel:'Fast fashion: the real price of a cheap T-shirt',tekst:['A T-sh
 PGO({id:'G9.perfect',niv:9,dom:'G',sub:'werkwoorden',naam:'Present perfect: have done, ever, never, just',opdracht:'Kies of schrijf de goede vorm.',
   uitleg:'<b>Present perfect</b> ([[have / has + voltooid deelwoord]]): iets in het verleden dat nu nog belangrijk is, ervaringen ([[ever, never]]) en net gebeurd ([[just, already, yet]]). Je noemt géén precies moment in het verleden: [[I have seen that film]] (maar: [[I saw it yesterday]]).'},[
   '@Have you ever ___ (be) to London?|been|was§Na have komt het voltooid deelwoord: been.|be§Na have komt het voltooid deelwoord.',
-  '@I ___ (never / eat) sushi.|have never eaten|never ate§Een ervaring zonder tijdstip: present perfect.|has never eaten§Bij I: have.',
+  '@I ___ (never / eat) sushi in my whole life.|have never eaten|never ate§Een ervaring zonder tijdstip: present perfect.|has never eaten§Bij I: have.',
   '@We ___ (know) each other since we were five.|have known|knew§Met since (sinds) en iets wat nog steeds zo is: present perfect.|are knowing§Know gebruik je niet in de -ing-vorm, en bij since hoort de present perfect.',
   '@We ___ (already / see) this film.|have already seen|already saw§Met already gebruik je de present perfect.|have already saw§Na have: seen, niet saw.',
   '@___ you finished yet?|Have|Did§Met yet en finished: present perfect, dus Have.|Has§Bij you: Have.',
@@ -11663,10 +11663,18 @@ const WOORD_EXTRA=[
   ['break','pauze',['playtime']],
   ['lesson','les',['class']],
   ['mess','rommel',['rubbish','junk']],
-  ['poor','arm',['arm']],
   ['scared','bang',['afraid','frightened']],
   ['afraid','bang',['scared','frightened']]
 ];
+// met a/an verandert de betekenis (a few, a little, a cold): nooit een lidwoord erbij of eraf
+const WT_GEEN_LIDWOORD=new Set(['few','little','cold','lot','bit','couple','while','number','dozen','hundred','thousand','million']);
+// woordtrainer en woordenschatmeter: alleen deze nagekeken synoniemen tellen ook goed (de kaart toont een zin; ze passen erin)
+const WT_SYN={scared:['afraid','frightened'],afraid:['scared','frightened'],frightened:['scared','afraid'],
+  glad:['happy'],big:['large'],large:['big'],
+  mistake:['error'],error:['mistake'],begin:['start'],start:['begin'],
+  movie:['film'],film:['movie'],autumn:['fall'],holiday:['vacation'],rubbish:['garbage','trash'],flat:['apartment'],
+  lorry:['truck'],underground:['subway'],pavement:['sidewalk'],biscuit:['cookie'],sweets:['candy'],mobile:['cell phone'],
+  shop:['store'],queue:['line'],petrol:['gas'],trousers:['pants'],nappy:['diaper'],tap:['faucet']};
 function woordExtra(w,bet){
   const k=String(w||'').toLowerCase(), b=String(bet||'').toLowerCase();
   return WOORD_EXTRA.filter(x=>x[0]===k&&b.includes(x[1])).flatMap(x=>x[2]);
@@ -11683,9 +11691,10 @@ function amENVarianten(x){
 // alle vormen van één goed antwoord: zonder/met lidwoord, met to, Amerikaanse spelling
 function woordVormen(x){
   const s=String(x||'').trim(); if(!s) return [];
-  const kaal=s.replace(/^(a|an|the|to) /i,'');
+  // the en to mogen weg; a/an niet (a few, a little, a cold betekenen iets anders dan few, little, cold)
+  const kaal=s.replace(/^(the|to) /i,'');
   const basis=[s,kaal].concat(amENVarianten(kaal));
-  return [...new Set(basis.flatMap(b=>[b,'a '+b,'an '+b,'the '+b,'to '+b]))];
+  return [...new Set(basis.flatMap(b=>/^(a|an) /i.test(b)||WT_GEEN_LIDWOORD.has(b.toLowerCase())?[b,'the '+b]:[b,'a '+b,'an '+b,'the '+b,'to '+b]))];
 }
 (function(){
   if(typeof LDS==='undefined') return;
@@ -14639,21 +14648,22 @@ SCHERMEN.wtKaart=function(){
 function wtSpreek(){ if(!WT) return; try{ spreek(WT.rij[WT.i].e.w) }catch(e){} }
 function wtIntroKlaar(){ const k=WT.rij[WT.i]; k.intro=false; go('wtKaart') }
 const wtNorm=x=>String(x||'').toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/^to /,'').replace(/[.!?]$/,'').trim();
-// keuring 27-12: ook goed bij zelf typen: met of zonder lidwoord (the Netherlands, a cat), Amerikaanse spelling (neighbor),
-// een ander woord uit de lijst met dezelfde Nederlandse betekenis (bang: scared of afraid), het synoniem en vaste extra's
-const wtKaal=x=>wtNorm(x).replace(/^(a|an|the) /,'');
+// keuring 27-12 (r2): ook goed bij zelf typen, alleen waar de betekenis gelijk blijft:
+// - the mag weg of erbij (the Netherlands / Netherlands); a of an alleen erbij als het kaartwoord er geen heeft (a cat),
+//   nooit weg (a cold is iets anders dan cold, a few iets anders dan few)
+// - Amerikaanse spelling (neighbor, apologize)
+// - een nagekeken lijst met echte synoniemen per kaart (WT_SYN in z9q-woordgoed.js); geen automatische koppeling op betekenis
+const wtZonderThe=x=>wtNorm(x).replace(/^the /,'');
 function wtGoedSet(e){
-  const delen=b=>String(b||'').split(/,\s*|\s*\/\s*|\s*;\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
-  const mijn=delen(e.bet), w=[e.w,e.syn].concat(wtAlle().filter(x=>x!==e&&delen(x.bet).some(d=>mijn.includes(d))).map(x=>x.w));
-  if(typeof woordExtra==='function') w.push(...woordExtra(e.w,e.bet));
-  const set=new Set(); w.filter(Boolean).forEach(x=>{ const k=wtKaal(x); set.add(k); if(typeof amENVarianten==='function') amENVarianten(k).forEach(y=>set.add(y)) });
+  const w=[e.w].concat(typeof WT_SYN!=='undefined'&&WT_SYN[String(e.w).toLowerCase()]||[]), set=new Set();
+  w.forEach(x=>{ const k=wtZonderThe(x); [k].concat(typeof amENVarianten==='function'?amENVarianten(k):[]).forEach(y=>{ set.add(y); if(!/^(a|an) /.test(y)&&!WT_GEEN_LIDWOORD.has(y)) ['a ','an '].forEach(l=>set.add(l+y)) }) });
   return set;
 }
-function wtIsGoed(e,a){ const k=wtKaal(a); return !!k&&wtGoedSet(e).has(k) }
+function wtIsGoed(e,a){ const k=wtZonderThe(a); return !!k&&wtGoedSet(e).has(k) }
 function wtTyp(weetNiet){
   const k=WT.rij[WT.i], el=document.getElementById('wtIn'); if(!el||k.af) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
-  const goed=!weetNiet&&wtIsGoed(k.e,a), ander=goed&&wtKaal(a)!==wtKaal(k.e.w);
+  const goed=!weetNiet&&wtIsGoed(k.e,a), ander=goed&&wtZonderThe(a).replace(/^(a|an) /,'')!==wtZonderThe(k.e.w).replace(/^(a|an) /,'');
   // dyslexiemodus of één letter verschil bij een lang woord: bijna goed, telt als goed maar laat de spelling zien
   const bijna=!goed&&!weetNiet&&a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1;
   wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:ander?'✓ Goed! Op deze kaart staat:':'');

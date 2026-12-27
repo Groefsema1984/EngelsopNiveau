@@ -119,7 +119,7 @@ TEKSTE(9,{titel:'Fast fashion: the real price of a cheap T-shirt',tekst:['A T-sh
 PGO({id:'G9.perfect',niv:9,dom:'G',sub:'werkwoorden',naam:'Present perfect: have done, ever, never, just',opdracht:'Kies of schrijf de goede vorm.',
   uitleg:'<b>Present perfect</b> ([[have / has + voltooid deelwoord]]): iets in het verleden dat nu nog belangrijk is, ervaringen ([[ever, never]]) en net gebeurd ([[just, already, yet]]). Je noemt géén precies moment in het verleden: [[I have seen that film]] (maar: [[I saw it yesterday]]).'},[
   '@Have you ever ___ (be) to London?|been|was§Na have komt het voltooid deelwoord: been.|be§Na have komt het voltooid deelwoord.',
-  '@I ___ (never / eat) sushi.|have never eaten|never ate§Een ervaring zonder tijdstip: present perfect.|has never eaten§Bij I: have.',
+  '@I ___ (never / eat) sushi in my whole life.|have never eaten|never ate§Een ervaring zonder tijdstip: present perfect.|has never eaten§Bij I: have.',
   '@We ___ (know) each other since we were five.|have known|knew§Met since (sinds) en iets wat nog steeds zo is: present perfect.|are knowing§Know gebruik je niet in de -ing-vorm, en bij since hoort de present perfect.',
   '@We ___ (already / see) this film.|have already seen|already saw§Met already gebruik je de present perfect.|have already saw§Na have: seen, niet saw.',
   '@___ you finished yet?|Have|Did§Met yet en finished: present perfect, dus Have.|Has§Bij you: Have.',

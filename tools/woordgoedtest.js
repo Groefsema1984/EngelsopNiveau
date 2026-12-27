@@ -28,7 +28,7 @@ const r=vm.runInContext(`(function(){
     ['W6.seizoenen.vertalen','forecast',['weather forecast']],['W6.seizoenen.vertalen','foggy',['misty']],
     ['W6.vriendschap.vertalen','tease',['bully','to tease']],['W5.karakter.vertalen','honest',['fair']],['W5.karakter.vertalen','rude',['impolite']],
     ['W5.school.vertalen','science',['physics']],['W8.werk.vertalen','earn',['deserve','to earn']],['W5.winkel.vertalen','price',['prize']],
-    ['W8.geld.vertalen','poor',['arm']],['W5.school.vertalen','break',['playtime']]];
+['W5.school.vertalen','break',['playtime']]];
   for(const [id,w,ok] of GEVAL){ if(!LD[id]){ fout.push(id+' bestaat niet'); continue } const it=vind(id,w); if(!it){ fout.push(id+' '+w+': geen typvraag gevonden'); continue }
     for(const t of [w].concat(ok)) if(!goed(it,t)) fout.push(id+' "'+t+'" telt fout bij '+w);
     for(const t of ['dog','xyz',w.slice(0,-1)+'q']) if(goed(it,t)) fout.push(id+' "'+t+'" telt goed bij '+w) }
@@ -49,15 +49,17 @@ const r=vm.runInContext(`(function(){
   // 3) context: alleen de rest van het woord
   { const it=vind('W7.school.context','timetable')||vind('W5.school.context','timetable'); if(!it) fout.push('context: geen typvraag met timetable gevonden');
     else { for(const t of ['timetable','imetable']) if(!goed(it,t)) fout.push('context "'+t+'" telt fout'); if(goed(it,'table')) fout.push('context "table" telt goed') } }
-  // 4) woordtrainer en woordenschatmeter
+  // 4) woordtrainer en woordenschatmeter: alleen nagekeken synoniemen, lidwoord zonder betekeniswissel, Amerikaanse spelling
   const kaart=w=>wtAlle().find(x=>x.w.toLowerCase()===w.toLowerCase());
   const WT=[['scared','afraid',1],['afraid','scared',1],['the Netherlands','Netherlands',1],['cat','a cat',1],['neighbour','neighbor',1],['apologise','apologize',1],
-    ['uniform','school uniform',1],['cat','dog',0],['sofa','bank',0],['neighbour','neighbur',0]];
-  for(const [w,t,moet] of WT){ const e=kaart(w); if(!e){ fout.push('woordtrainer: geen kaart '+w); continue } if(!!wtIsGoed(e,wtNorm(t))!==!!moet) fout.push('woordtrainer: "'+t+'" bij '+w+(moet?' telt fout':' telt goed')) }
-  // elk woord met dezelfde Nederlandse betekenis telt goed (waar: true en where)
-  let dubbel=0; const per={}; wtAlle().forEach(e=>String(e.bet).split(/,\\s*|\\s*\\/\\s*|\\s*;\\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean).forEach(d=>(per[d]=per[d]||[]).push(e)));
-  Object.values(per).filter(l=>l.length>1).forEach(l=>{ dubbel++; l.forEach(a=>l.forEach(b=>{ if(!wtIsGoed(a,wtNorm(b.w))) fout.push('woordtrainer: '+b.w+' telt fout bij '+a.w+' ('+a.bet+')') })) });
+    ['cat','dog',0],['neighbour','neighbur',0],['sofa','bank',0],['weather','again',0],['where','true',0],['true','where',0],['voice','vote',0],['face','sight',0],['slow','slowly',0],['proud','pride',0],
+    ['a cold','cold',0],['a few','few',0],['a little','little',0],['few','a few',0],['little','a little',0]];
+  for(const [w,t,moet] of WT){ const e=kaart(w); if(!e){ if(moet) fout.push('woordtrainer: geen kaart '+w); continue } if(!!wtIsGoed(e,wtNorm(t))!==!!moet) fout.push('woordtrainer: "'+t+'" bij '+w+(moet?' telt fout':' telt goed')) }
+  // geen automatische koppeling: alleen het kaartwoord en WT_SYN tellen goed (op lidwoord en spelling na)
+  let dubbel=0; const alle=wtAlle(); for(const e of alle){ const syn=(WT_SYN[e.w.toLowerCase()]||[]).map(x=>x.toLowerCase()); dubbel+=syn.length;
+    for(const x of alle){ if(x===e) continue; const k=x.w.toLowerCase(); if(k===e.w.toLowerCase()||syn.includes(k)) continue; if(amENVarianten(e.w.toLowerCase()).includes(k)) continue;
+      if(wtIsGoed(e,wtNorm(x.w))&&wtNorm(x.w).replace(/^(the|a|an) /,'')!==wtNorm(e.w).replace(/^(the|a|an) /,'')) fout.push('woordtrainer: kaart '+x.w+' telt goed bij '+e.w) } }
   return {n,dubbel,fout};
 })()`,ctx);
 if(r.fout.length){ console.log('FOUT woorden typen ('+r.fout.length+'):\n'+r.fout.slice(0,40).join('\n')); process.exit(1) }
-console.log('OK: '+r.n+' vertaalvragen en '+r.dubbel+' gedeelde betekenissen in de woordtrainer; goede Engelse woorden tellen goed, spelling blijft streng.');
+console.log('OK: '+r.n+' vertaalvragen en '+r.dubbel+' nagekeken synoniemen in de woordtrainer; goede Engelse woorden tellen goed, spelling blijft streng.');
