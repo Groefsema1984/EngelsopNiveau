@@ -46,8 +46,8 @@ tikEN(4,'Tik de foute vorm aan: present simple en can','Bij [[he, she, it]] krij
   'She can *swims* very well.|Na [[can]] komt het hele werkwoord zonder -s: [[She can swim very well.]]|vorm',
   'There *is* three books on the table.|Drie boeken = meer dingen: [[There are three books on the table.]]|vorm',
   'Do you *likes* music?|Na [[do]] geen -s: [[Do you like music?]]|s3',
-  'She *play* tennis on Monday.|Bij [[she]] krijgt het werkwoord een -s: [[She plays tennis on Monday.]]|s3',
-  'We *likes* pizza.|Bij [[we]] geen -s: [[We like pizza.]]|s3',
+  'He *watch* cartoons on Saturday.|Bij [[he]] krijgt het werkwoord -es na ch: [[He watches cartoons on Saturday.]]|s3',
+  'She *wash* her hands before dinner.|Bij [[she]] krijgt het werkwoord -es na sh: [[She washes her hands before dinner.]]|s3',
   'He can *plays* the guitar.|Na [[can]] komt het hele werkwoord zonder -s: [[He can play the guitar.]]|vorm',
   'Does she *likes* cats?|Na [[does]] geen -s: [[Does she like cats?]]|s3',
   'My brother *watch* TV every day.|My brother = he, dus -es (na ch): [[My brother watches TV every day.]]|s3',
@@ -270,11 +270,11 @@ tikEN(11,'Tik de foute vorm aan: congruentie en lastige constructies','Het werkw
   'He made me *to clean* my room.|Na [[make someone]] komt het hele werkwoord zonder to: [[He made me clean my room.]]|vorm',
   'Every one of the answers *were* correct.|De kern is [[every one]] (enkelvoud): [[Every one of the answers was correct.]]|vorm',
   'Hardly *I had* sat down when the phone rang.|Na [[Hardly]] vooraan: inversie. [[Hardly had I sat down…]]|zinsbouw',
-  'She avoided *to answer* my question.|Na [[avoid]] komt de -ing-vorm: [[She avoided answering my question.]]|vorm',
+  'She avoided *to answer* my question yesterday.|Na [[avoid]] komt de -ing-vorm: [[She avoided answering my question yesterday.]]|vorm',
   'The police *is* investigating the case.|[[Police]] is altijd meervoud: [[The police are investigating the case.]]|vorm',
   'He suggested *to go* to the cinema.|Na [[suggest]] de -ing-vorm of een that-zin: [[He suggested going to the cinema.]]|vorm',
-  'Each student *have* to bring a laptop.|[[Each student]] is enkelvoud: [[Each student has to bring a laptop.]]|vorm',
-  '*Who\'s* bag is this?|Bij bezit gebruik je [[whose]]. [[Who\'s]] betekent [[who is]]: [[Whose bag is this?]]|vorm',
+  'He is married *with* a doctor.|Getrouwd met iemand is [[married to]]: [[He is married to a doctor.]]|vorm',
+  'I don\'t know *who\'s* bag this is.|Bij bezit gebruik je [[whose]]. [[Who\'s]] betekent [[who is]]: [[I don\'t know whose bag this is.]]|vorm',
   'She is the *more* intelligent student in the class.|Bij de hoogste van een groep: [[the most]]. [[She is the most intelligent student in the class.]]|vorm']);
 bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([[Hardly, Not only, Never]]), dan volgt inversie: [[Hardly + had + we + arrived]]. Vergelijkende constructie: [[The more…, the better…]]. [[Neither… nor…]] verbindt twee onderwerpen.',[
   'Hardly # had # we # arrived # when the storm began',
@@ -294,7 +294,7 @@ bouwEN(11,'Bouw de zin','Begint een zin met een ontkennend of beperkend woord ([
   'No sooner # had she # left # than # the phone rang']);
 
 // ---------- niveau 12 (eind vwo, C1) ----------
-tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een voorwaardelijke zin: [[Had I known…]] (= [[If I had known]]). Na [[Little]] of [[Under no circumstances]] vooraan: inversie met een hulpwerkwoord. [[Be used to]] + -ing. Een deelwoordzin: [[Having finished…]]',[
+tikEN(12,'Tik de foute vorm aan: formeel en geavanceerd Engels','Inversie in een voorwaardelijke zin: [[Had I known…]] (= [[If I had known]]). Na [[Little]] of [[Under no circumstances]] vooraan: inversie met een hulpwerkwoord. [[Be used to]] + -ing. Iets wat verveelt is [[boring]], wie zich verveelt is [[bored]]. Een deelwoordzin: [[Having finished…]]',[
   'Had I *knew* about the problem, I would have helped.|Na [[had]] het voltooid deelwoord: [[Had I known…]]|vorm',
   'Little *he knew* what was waiting for him.|Na [[Little]] vooraan: inversie. [[Little did he know…]]|zinsbouw',
   'I would sooner you *have* asked me first.|Na [[I would sooner you]] (over het verleden): [[had asked]].|tijd',

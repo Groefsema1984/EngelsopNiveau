@@ -368,6 +368,8 @@ MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voor
 MORFOLOGIK_RULE_NL_NL | vijfminutenregel | Wat is het idee achter de vijfminutenregel?
 MORFOLOGIK_RULE_NL_NL | vmbo-kb | Voor vmbo-bb en vmbo-kb
 MORFOLOGIK_RULE_NL_NL | voluntourism | Wat bedoelen critici met voluntourism (alinea 2)?
+MORFOLOGIK_RULE_NL_NL | washs | Je koos washs. Dat past hier niet.
+MORFOLOGIK_RULE_NL_NL | watchs | Je koos watchs. Dat past hier niet.
 MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Doe de woordenschatmeter (± 5 minuten)
 MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Gemeten met de woordenschatmeter, plus de woorden die je daarna in de trainer leerde.
 MORFOLOGIK_RULE_NL_NL | woordenschatmeter | Gemeten met de woordenschatmeter. De woorden uit de trainer tellen ook mee.
