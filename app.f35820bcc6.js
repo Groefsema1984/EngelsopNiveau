@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '39ea10dc48';
+const BOUW = 'f35820bcc6';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1216,10 +1216,18 @@ function spreekDictee(){ try{ if(Q&&Q.it&&Q.it.dictee) spreek(Q.it.dictee) }catc
 /* Keuzeletters (keuring 16, 27-12; gelijk in de zes motorvakken). Staan er losse letters in het plaatje (svg-tekst), in een
    tabelcel of in de keuzes zelf ("Toren C", "B", "Land A"), dan krijgen de keuzeknoppen cijfers, zodat knop A nooit "Toren C" is. */
 function keuzeLabels(html, opties){
-  const h=String(html||''), los=/^\s*(?:[A-F]|[\p{L}]+\s+[A-F])\s*$/u, kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,'');
+  /* Keuzeletters A-F botsen niet met letters die in de vraag of de keuzes al iets betekenen (keuring 16 punt 6, 27-12):
+     een letter in de tekening of een tabel, "woord + losse letter" (Standpunt A, Tekst B, Land C, Spreker A, "A:"),
+     of een keuze met een losse letter ("B, want", "Alleen A klopt"). Dan cijfers. Het Engelse lidwoord ("A dog") telt niet. */
+  const h=String(html||''), kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');
+  const los=/^\s*(?:[A-F]|(?![Vv]itamines?\s)[\p{L}]+\s+[A-F])\s*$/u;
+  const naamLetter=/(?:^|[^\p{L}])(?![Vv]itamines?\s)[\p{L}]{3,}\s+[A-F](?![\p{L}\p{N}'’-])/u;
+  const losInZin=/^\s*(?:[B-F]|A(?=\s*[,.:;)!?]|\s+(?:en|of|klopt|kloppen|is|zijn|want|heeft|zegt)\b))(?=\s*$|[\s,.:;)!?])/u;   // keuze begint met een losse letter
+  const dubbelpunt=/(?:^|\s)[A-F]:/;
   if(/<svg[\s\S]*>\s*[A-F]\s*<\/text>/.test(h)) return '123456';
   if(/<t[dh][^>]*>\s*(?:[\p{L}]+\s+)?[A-F]\s*<\/t[dh]>/u.test(h)) return '123456';
-  if(Array.isArray(opties)&&opties.some(o=>los.test(kaal(o&&o.t!==undefined?o.t:o)))) return '123456';
+  const tekst=kaal(h); if(naamLetter.test(tekst)||dubbelpunt.test(tekst)) return '123456';
+  if(Array.isArray(opties)&&opties.some(o=>{ const t=kaal(o&&o.t!==undefined?o.t:o); return los.test(t)||losInZin.test(t)||naamLetter.test(t)||dubbelpunt.test(t) })) return '123456';
   return 'ABCDEF';
 }
 
@@ -13315,7 +13323,7 @@ function startFit(){
 function fitVolgende(){
   const ld=FIT.lds[Math.floor(Math.random()*FIT.lds.length)]; let it; try{ it=maakItem(ld.id,{trede:3,vorm:'mc',bron:'flits'}) }catch(e){ return fitVolgende() }
   FIT.it=it; $('#fitSom').innerHTML=it.vraag;
-  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('');
+  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${keuzeLabels(it.vraag,it.opties)[i]}</span><span>${o.t}</span></button>`).join('');   // zelfde letters of cijfers als in het oefenen (keuring 16)
 }
 function fitTik(){ const over=Math.max(0,FIT_TIJD-(Date.now()-FIT.start)/1000); const b=$('#fitBalk'); if(!b){ clearInterval(FIT.tik); return } b.style.width=(100*over/FIT_TIJD)+'%'; $('#fitTijd').textContent=Math.ceil(over)+' s'; if(over<=0) fitKlaar() }
 function fitAntw(i){
@@ -14023,7 +14031,7 @@ function bordOpgave(ldId,i){
   const el=document.createElement('div'); el.id='bord'; el.className='bord';
   el.innerHTML=`<div class="wrap"><span class="eyebrow">${esc(naam||'Uitlegopgave')} · Niveau ${ld.niv} · ${esc(ld.naam)}</span>
     ${it.tekst?`<div class="leestekst">${it.tekst}</div>`:''}<div class="vraag" style="margin-top:12px">${it.vraag}${it.dictee?` <span class="zacht">(dictee: ${esc(it.dictee)})</span>`:''}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-    ${it.vorm==='mc'?`<ol type="A" class="vraag" style="font-size:clamp(18px,2vw,26px)">${it.opties.map(o=>`<li>${o.t}</li>`).join('')}</ol>`:''}
+    ${it.vorm==='mc'?`<ol type="${keuzeLabels(it.vraag,it.opties)[0]==='1'?'1':'A'}" class="vraag" style="font-size:clamp(18px,2vw,26px)">${it.opties.map(o=>`<li>${o.t}</li>`).join('')}</ol>`:''}
     <div id="bordUit" hidden style="margin-top:18px"><div class="fb goed"><b>Antwoord: ${juist||'zie de uitwerking'}</b></div>${uitwerkingHtml(it)||`<p>${ld.uitleg}</p>`}${contrastHtml(it)}</div>
     <div class="bordvoet"><button class="knop" onclick="const u=$('#bordUit');u.hidden=!u.hidden;this.textContent=u.hidden?'Toon de uitwerking':'Verberg de uitwerking'">Toon de uitwerking</button><button class="knop zacht" onclick="bordOpgave('${ldId}',${i})">Andere opgave</button><button class="knop zacht" onclick="$('#bord').remove()">Sluiten</button></div></div>`;
   document.body.appendChild(el); try{ toegankelijk(el) }catch(e){}
@@ -14363,7 +14371,7 @@ function ltVraagHtml(fi,qi,q,t,na){
   const goed=na?ltGoed(q,a):null;
   const voor=t.taal==='nl'&&t.niv<=4&&!na?` <button type="button" class="knop zacht klein ltvoor" onclick="ltLeesVraag(${fi},${qi})" aria-label="Lees de vraag voor">🔊</button>`:'';
   let h=`<li class="ltvraag${na?(goed?' goed':' fout'):''}" id="ltq-${k}"><p class="ltv"${en}>${esc(q.v)}${voor}</p>`;
-  if(q.o){ h+=`<div class="opties">${LT.volg[k].map((i,pos)=>{ const cls=na?(i===0?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="ltKies('${k}',${i})"><span class="l">${'ABCD'[pos]}</span><span${en}>${esc(ltOpt(q,i))}</span></button>` }).join('')}</div>` }
+  if(q.o){ h+=`<div class="opties">${LT.volg[k].map((i,pos)=>{ const cls=na?(i===0?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="ltKies('${k}',${i})"><span class="l">${keuzeLabels('',LT.volg[k].map(n=>ltOpt(q,n)))[pos]}</span><span${en}>${esc(ltOpt(q,i))}</span></button>` }).join('')}</div>` }
   else h+=`<input type="text" id="lti-${k}" class="ltopen${na?(goed?' goed':' fout'):''}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord" value="${esc(a||'')}" ${na?'disabled':''} oninput="LT.antw['${k}']=this.value">`;
   if(na) h+=`<div class="fb ${goed?'goed':'fout'}">${goed?'✓ Goed. ':`✗ ${q.o?(typeof a==='number'&&ltOptUitleg(q,a)?esc(ltOptUitleg(q,a))+' ':''):`Goed antwoord: <b>${esc(q.a[0])}</b>. `}`}${esc(q.u)}</div>`;
   return h+'</li>';
@@ -14645,7 +14653,7 @@ SCHERMEN.wtKaart=function(){
     <p class="zacht klein">Zeg het woord hardop na. Bedenk er een eigen zinnetje bij.</p>
     <div class="voet"><button class="knop" id="wtVerder" onclick="wtIntroKlaar()">Ik heb het bekeken</button></div></div></div>`;
   if(!k.soort){ k.soort=wtSoort(k); k.f=k.soort==='kies'?wtAfleiders(e,'w'):wtAfleiders(e,'bet'); k.volg=shuffle([0,1,2,3].slice(0,k.f.length+1)) }
-  const opties=(goed,f,en)=>`<div class="opties">${k.volg.map((i,pos)=>{ const t=i===0?goed:f[i-1]; return `<button type="button" class="optie" onclick="wtAntwoord(${i})"><span class="l">${'ABCD'[pos]}</span><span${en?' lang="en"':''}>${esc(t)}</span></button>` }).join('')}</div>`;
+  const opties=(goed,f,en)=>`<div class="opties">${k.volg.map((i,pos)=>{ const t=i===0?goed:f[i-1]; return `<button type="button" class="optie" onclick="wtAntwoord(${i})"><span class="l">${keuzeLabels('',k.volg.map(n=>n===0?goed:f[n-1]))[pos]}</span><span${en?' lang="en"':''}>${esc(t)}</span></button>` }).join('')}</div>`;
   let body='';
   if(k.soort==='betekenis') body=`<p class="wtvraag">Wat betekent dit woord?</p><p class="wtwoord" lang="en">${esc(e.w)} <button type="button" class="knop zacht klein" onclick="wtSpreek()" aria-label="Luister">🔊</button></p>${e.zin?`<p class="wtzin" lang="en">${wtZin(e)}</p>`:''}${opties(e.bet,k.f)}`;
   else if(k.soort==='hoor') body=`<p class="wtvraag">🎧 Luister. Wat betekent het woord dat je hoort?</p><p><button type="button" class="knop" onclick="wtSpreek()">🔊 Luister</button></p>${opties(e.bet,k.f)}`;
@@ -14783,7 +14791,7 @@ SCHERMEN.wmKaart=function(){
   const k=WM.rij[WM.i], e=k.e, n=WM.rij.length;
   let body=`<span class="eyebrow" style="color:#c8651a">Woordenschatmeter</span>`;
   if(k.soort==='kies') body+=`<p class="wtvraag">Wat betekent dit woord?</p><p class="wtwoord" lang="en">${esc(e.w)}</p>
-    <div class="opties">${k.volg.map((i,pos)=>`<button type="button" class="optie" onclick="wmAntwoord(${i})"><span class="l">${'ABCD'[pos]}</span><span>${esc(i===0?e.bet:k.f[i-1])}</span></button>`).join('')}
+    <div class="opties">${k.volg.map((i,pos)=>`<button type="button" class="optie" onclick="wmAntwoord(${i})"><span class="l">${keuzeLabels('',k.volg.map(n=>n===0?e.bet:k.f[n-1]))[pos]}</span><span>${esc(i===0?e.bet:k.f[i-1])}</span></button>`).join('')}
     <button type="button" class="optie" onclick="wmAntwoord(-1)"><span class="l">?</span><span>Ik weet het niet</span></button></div>`;
   else body+=`<p class="wtvraag">Typ het Engelse woord voor <b>${esc(e.bet)}</b>.</p><p class="wtzin" lang="en">${wtZin(e,true)}</p>
     <div class="reken"><input type="text" id="wmIn" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Het Engelse woord" placeholder="${esc(e.w[0])}…" onkeydown="if(event.key==='Enter'){event.preventDefault();wmTyp()}"></div>
@@ -14848,7 +14856,7 @@ SCHERMEN.wfKaart=function(){
   const k=WFR.rij[WFR.i], n=WFR.rij.length, kern=k.f.vormen[0].w;
   let body=`<span class="eyebrow" style="color:#c8651a">Woordfamilie · ${esc(kern)}</span>`;
   if(k.soort==='kies') body+=`<p class="wtvraag">Welke vorm past in de zin?</p><p class="wtzin" lang="en">${wfZin(k.z)}</p>
-    <div class="opties">${k.volg.map((w,pos)=>`<button type="button" class="optie" onclick="wfAntwoord(${pos})"><span class="l">${'ABCDE'[pos]}</span><span lang="en">${esc(w)}</span></button>`).join('')}</div>`;
+    <div class="opties">${k.volg.map((w,pos)=>`<button type="button" class="optie" onclick="wfAntwoord(${pos})"><span class="l">${keuzeLabels('',k.volg)[pos]}</span><span lang="en">${esc(w)}</span></button>`).join('')}</div>`;
   else body+=`<p class="wtvraag">Typ de vorm van <b lang="en">${esc(kern)}</b> die in de zin past.</p><p class="wtzin" lang="en">${wfZin(k.z)}</p>
     <div class="reken"><input type="text" id="wfIn" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="De juiste vorm" onkeydown="if(event.key==='Enter'){event.preventDefault();wfTyp()}"></div>
     <div class="voet"><button class="knop zacht" onclick="wfTyp(true)">Weet ik niet</button><button class="knop" onclick="wfTyp()">Controleer</button></div>`;
@@ -15508,7 +15516,7 @@ function exVraagHtml(ti,qi){
   if(v.items||v.antw) return exVraagHtml2(ti,qi,v,k,a,na);
   const gekozen=a!=null?v.opts[a]:null, en=v.en?' lang="en"':'';
   return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><button type="button" class="exlees nietvoorlezen" aria-label="Lees deze vraag voor" onclick="exLees('exq-${k}')">🔊</button><p${en}>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
-   <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${'ABCD'[pos]}</span><span${en}>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
+   <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${keuzeLabels(v.vraag,v.volg.map(n=>v.opts[n]))[pos]}</span><span${en}>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
    ${na&&gekozen?`<div class="fb ${gekozen.goed?'goed':'fout'}">${gekozen.goed?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gekozen.fb)} Het goede antwoord: <b>${esc(v.opts[0].t.replace(/[.?!]$/,''))}</b>.`} <small>${esc(EX_SOORT[v.s]||'')}</small></div>`:''}</li>`;
 }
 const exMd=t=>esc(t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>');
@@ -15609,7 +15617,7 @@ SCHERMEN.exTaalQ=function(){
   const q=ET.rij[ET.i], na=ET.keus!=null, gek=na?q.opts[ET.keus]:null;
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="ET=null;go('exTaal')">← Stoppen</button><h1>Examentaal · ${ET.i+1} van ${ET.rij.length}</h1></div>
    <div class="kaart"><p>${q.soort==='toon'?'Welke toon heeft dit fragment?':'Wat doet de schrijver in dit fragment?'}</p><blockquote class="etfrag" lang="en">${esc(q.frag)}</blockquote>
-   <div class="opties">${q.opts.map((o,j)=>`<button type="button" class="optie${na?(o===q.doel?' goed':(j===ET.keus?' fout':'')):''}" ${na?'disabled':''} onclick="etKies(${j})"><span class="l">${'ABCD'[j]}</span><span>${esc(o.w)}</span></button>`).join('')}</div>
+   <div class="opties">${q.opts.map((o,j)=>`<button type="button" class="optie${na?(o===q.doel?' goed':(j===ET.keus?' fout':'')):''}" ${na?'disabled':''} onclick="etKies(${j})"><span class="l">${keuzeLabels(q.vraag,q.opts)[j]}</span><span>${esc(o.w)}</span></button>`).join('')}</div>
    ${na?`<div class="fb ${gek===q.doel?'goed':'fout'}">${gek===q.doel?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gek.w)} betekent: ${esc(gek.u)}. Dat doet dit fragment niet.`} <b>${esc(q.doel.w)}</b> = ${esc(q.doel.u)}.${q.doel.hint?` Je herkent het aan woorden als <i lang="en">${esc(q.doel.hint)}</i>.`:''}</div>
    <div class="voet"><button class="knop" onclick="etVerder()">${ET.i+1<ET.rij.length?'Volgende':'Klaar'}</button></div>`:''}</div></div>`;
 };

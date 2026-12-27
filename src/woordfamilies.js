@@ -74,7 +74,7 @@ SCHERMEN.wmKaart=function(){
   const k=WM.rij[WM.i], e=k.e, n=WM.rij.length;
   let body=`<span class="eyebrow" style="color:#c8651a">Woordenschatmeter</span>`;
   if(k.soort==='kies') body+=`<p class="wtvraag">Wat betekent dit woord?</p><p class="wtwoord" lang="en">${esc(e.w)}</p>
-    <div class="opties">${k.volg.map((i,pos)=>`<button type="button" class="optie" onclick="wmAntwoord(${i})"><span class="l">${'ABCD'[pos]}</span><span>${esc(i===0?e.bet:k.f[i-1])}</span></button>`).join('')}
+    <div class="opties">${k.volg.map((i,pos)=>`<button type="button" class="optie" onclick="wmAntwoord(${i})"><span class="l">${keuzeLabels('',k.volg.map(n=>n===0?e.bet:k.f[n-1]))[pos]}</span><span>${esc(i===0?e.bet:k.f[i-1])}</span></button>`).join('')}
     <button type="button" class="optie" onclick="wmAntwoord(-1)"><span class="l">?</span><span>Ik weet het niet</span></button></div>`;
   else body+=`<p class="wtvraag">Typ het Engelse woord voor <b>${esc(e.bet)}</b>.</p><p class="wtzin" lang="en">${wtZin(e,true)}</p>
     <div class="reken"><input type="text" id="wmIn" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Het Engelse woord" placeholder="${esc(e.w[0])}…" onkeydown="if(event.key==='Enter'){event.preventDefault();wmTyp()}"></div>
@@ -139,7 +139,7 @@ SCHERMEN.wfKaart=function(){
   const k=WFR.rij[WFR.i], n=WFR.rij.length, kern=k.f.vormen[0].w;
   let body=`<span class="eyebrow" style="color:#c8651a">Woordfamilie · ${esc(kern)}</span>`;
   if(k.soort==='kies') body+=`<p class="wtvraag">Welke vorm past in de zin?</p><p class="wtzin" lang="en">${wfZin(k.z)}</p>
-    <div class="opties">${k.volg.map((w,pos)=>`<button type="button" class="optie" onclick="wfAntwoord(${pos})"><span class="l">${'ABCDE'[pos]}</span><span lang="en">${esc(w)}</span></button>`).join('')}</div>`;
+    <div class="opties">${k.volg.map((w,pos)=>`<button type="button" class="optie" onclick="wfAntwoord(${pos})"><span class="l">${keuzeLabels('',k.volg)[pos]}</span><span lang="en">${esc(w)}</span></button>`).join('')}</div>`;
   else body+=`<p class="wtvraag">Typ de vorm van <b lang="en">${esc(kern)}</b> die in de zin past.</p><p class="wtzin" lang="en">${wfZin(k.z)}</p>
     <div class="reken"><input type="text" id="wfIn" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="De juiste vorm" onkeydown="if(event.key==='Enter'){event.preventDefault();wfTyp()}"></div>
     <div class="voet"><button class="knop zacht" onclick="wfTyp(true)">Weet ik niet</button><button class="knop" onclick="wfTyp()">Controleer</button></div>`;
