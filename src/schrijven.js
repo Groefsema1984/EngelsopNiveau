@@ -35,8 +35,19 @@ function schrijfNakijken(o,tekst){
   SCHRIJF_VALKUILEN.forEach(([re,uitleg,formeel])=>{ if(formeel&&!o.formeel) return; const m=tekst.match(re); if(m) fouten.push({uitleg,voorbeeld:m[0].trim()}) });
   const kleineStart=schrijfZinnen(tekst).filter(z=>/^[a-z]/.test(z)&&!/^(e\.g|i\.e)/.test(z));
   if(kleineStart.length) fouten.push({uitleg:'Begin elke zin met een <b>hoofdletter</b>.',voorbeeld:kleineStart[0].slice(0,30)});
+  const lijk=schrijfLijktOpModel(o,tekst); if(lijk) fouten.push({uitleg:'Je tekst lijkt veel op het voorbeeld. Schrijf het in je <b>eigen woorden</b>.',voorbeeld:lijk});
   return {n,punten,fouten};
 }
+// overgeschreven? Meer dan 40% van de reeksen van vier woorden staat ook in de voorbeeldtekst (advies keuring 16, 28-12).
+// Geeft een stukje dat gelijk is, of '' als de tekst genoeg eigen woorden heeft.
+function schrijfLijktOpModel(o,tekst){ if(!o||!o.model) return '';
+  const w=x=>String(x||'').toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+  const t=w(tekst), m=w(o.model); if(t.length<12) return '';
+  const reeks=a=>{ const r=[]; for(let i=0;i+4<=a.length;i++) r.push(a.slice(i,i+4).join(' ')); return r };
+  // reeksen uit de handige zinnen en de opdracht zelf tellen niet: die mag je juist gebruiken
+  const mag=new Set(reeks(w([].concat(o.zinnen||[]).join(' . ')+' . '+(o.bericht||'')+' . '+(o.opdracht||''))));
+  const mr=new Set(reeks(m).filter(x=>!mag.has(x))), tr=reeks(t); const zelfde=tr.filter(x=>mr.has(x));
+  return zelfde.length>0.4*tr.length?zelfde[0]+' …':'' }
 // ----- vier beoordelingscriteria, zoals de schrijfschaal van de Cambridge-examens (Content, Communicative Achievement, Organisation, Language) -----
 // Dit is een zelfbeoordeling met een tip van de app, geen officieel cijfer. De leerling kiest per criterium: nog niet (0), deels (1) of goed (2).
 const SCHRIJF_VERBINDERS=/\b(and|but|because|so|then|after that|first|finally|also|however|although|while|when|if|or|for example|in addition|on the other hand|therefore|moreover|as a result|in my opinion|to sum up)\b/gi;
