@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '13eedad3df';
+const BOUW = '0635ad3173';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1134,7 +1134,7 @@ function tekenKoppel(){
   Object.entries(Q.paar).forEach(([l,r])=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}" aria-hidden="true">${+l+1}</i>`)}); bl.setAttribute('aria-label',zonderHtmlKp(bl)+', paar '+(+l+1)); br.setAttribute('aria-label',zonderHtmlKp(br)+', paar '+(+l+1)) });
 }
 
-// is er iets ingevuld? (voordat Zeker/Gok werkt)
+// is er iets ingevuld? (voordat Zeker/Twijfel werkt)
 function heeftAntwoord(){
   const it=Q.it;
   switch(it.vorm){
@@ -1209,7 +1209,7 @@ function nakijk(){
 }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
-  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))   /* twee buurletters verwisseld: affodr (melding Engels 28-12) */ }
 
 // uitwerking van een opgave en andere uitleg
 function uitwerkingHtml(it){
@@ -1416,7 +1416,7 @@ function verwerk(it,res){
   else if(it.vorm==='schema'){ if(x.tr===0) x.tr=res.goed?2:1 }   // het schema is een steunvraag: een nieuw leerdoel gaat hooguit naar trede 2 (keuring 16 r3)
   else if(x.tr===0&&it.trede!==1){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
   // groep 3-4 (niveau 1-2): twee voorbeeldbeurten (trede 1) voordat het kind zelf ophaalt (rapport 22-12 punt 4.2, Káldi e.a. 2025)
-  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)){ x.t1r=1 } else { x.tr=2; delete x.t1r } }
+  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)&&!(res.goed&&(S.rec||[]).slice(-2).join('')==='11')){   /* goed, en de vorige twee zelfstandige antwoorden op het eigen niveau (S.rec) ook goed: meteen zelf doen, geen tweede voorbeeldbeurt (leerroute 28-12, Kalyuga 2007) */ x.t1r=1 } else { x.tr=2; delete x.t1r } }
   else if(it.trede===2){ if(res.goed){ x.tr=3; x.frij=0 } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
   else if(res.metHint){ x.rij=0; if(!res.goed){ x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
   else { if(res.goed){ x.rij=(x.rij||0)+1; x.frij=0 } else { x.rij=0; x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
@@ -1430,6 +1430,10 @@ function verwerk(it,res){
   // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
+  // plaatsingscontrole na de instaptoets (leerroute 28-12): de eerste 20 opgaven. 90% of meer goed = voorstel een niveau omhoog.
+  // alleen zelfstandige opgaven op het eigen niveau: geen lager niveau, geen Vooruit, geen spiegel-, succes- of instapvraag (keuring 16)
+  if(S.plaatsCheck&&S.plaatsCheck.niv===S.niv&&it.niv===S.niv&&it.trede===3&&!it.vooruit&&!['spiegel','instap','succes'].includes(it.bron)){ const P=S.plaatsCheck; P.n++; if(res.goed) P.g++;
+    if(P.n>=20){ if(P.g/P.n>=.9&&S.niv<nivMax()) S.plaatsVoorstel=S.niv+1; delete S.plaatsCheck } }
   werkDomBij(it.niv,it.dom);
   // 5. log voor de Sheet
   if(!res.goed&&it.trede!==1) event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:TREDE_LABEL[it.vorm]||it.vorm,trede:it.trede,
@@ -1520,11 +1524,18 @@ function volgende(ctx){
   let kand=LDS.filter(l=>l.niv===niv&&l.dom===doms[0]&&(!ctx.sub||l.sub===ctx.sub));
   // af en toe onderhoud van lagere niveaus; vaker (35%) in een domein waar de instaptoets een lager niveau aangaf, tot dat lagere niveau op 80% staat
   const prof=S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[doms[0]]; const zwakDom=ctx.modus==='slim'&&prof&&prof<niv&&domB(prof,doms[0])<DREMPEL;
-  if(ctx.modus==='slim'&&Math.random()<(zwakDom?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
+  if(ctx.modus==='slim'&&Math.random()<((zwakDom||zwakNu())?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
   if(!kand.length) kand=LDS.filter(l=>l.niv===niv);
-  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
+  // Vooruit (leerroute 28-12): staat dit domein op 80% of meer, dan 30% kans op een leerdoel van het volgende niveau in dat domein.
+  // Telt niet mee voor toets, diploma, ouder of school: alleen het leerdoel zelf groeit.
+  let vooruit=false;
+  if(ctx.modus==='slim'&&!ctx.sub&&niv===S.niv&&niv<nivMax()&&domB(niv,doms[0])>=DREMPEL&&Math.random()<.3){ const v=LDS.filter(l=>l.niv===niv+1&&l.dom===doms[0]&&!l.regio); if(v.length){ kand=v; vooruit=true } }
+  // sterk kind (85% of meer goed): eerst de leerdoelen afmaken die al begonnen zijn, pas daarna nieuwe (het kind ziet iets af)
+  const bezig=sterkNu()?kand.filter(l=>{ const x=ldS(l.id); return x.n>0&&x.b<DREMPEL }).length:0;
+  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) + (bezig>=3?(x.n>0&&x.b<DREMPEL?40:x.n===0?-40:0):0) };
   kand.sort((a,b)=>score(b)-score(a));
-  return itemVoor(kand[0].id);
+  const it=itemVoor(kand[0].id); if(vooruit&&it) it.vooruit=true;
+  return it;
 }
 // Afwisselregel (standaardroutine vraagvormen): nooit meer dan twee keer achter elkaar meerkeuze als het leerdoel ook een andere vorm heeft.
 // groep 3-4: een nieuw leerdoel met een uitgewerkt voorbeeld (stappen) begint met 2 voorbeeldbeurten. Alleen voor een kind dat zelf op
@@ -1582,8 +1593,22 @@ function checkVastgelopen(){
   event({t:'signaal',soort:'vastgelopen',niveau:S.niv,leerdoelen:zwak.map(l=>l.id).join(' '),pGoed:Math.round(100*laatste.reduce((a,b)=>a+b,0)/10)});
   bewaar(); return true;
 }
+// Voorstel na de plaatsingscontrole: het kind kiest zelf of het een niveau omhoog gaat.
+function plaatsOmhoog(){ if(S.plaatsVoorstel!==S.niv+1||S.niv>=nivMax()) return go('home'); const van=S.niv; S.niv=van+1; S.max=Math.max(S.max||0,S.niv); S.rec=[]; S.recNiv=S.niv; delete S.plaatsVoorstel;
+  DOMEINEN.forEach(d=>werkDomBij(S.niv,d.id)); event({t:'niveau',van,naar:S.niv,reden:'plaatsingscontrole omhoog'}); bewaar(); go('home') }
+function plaatsNee(){ delete S.plaatsVoorstel; bewaar(); go('home') }
+// Hoe het nu gaat over de laatste 10 zelfstandige antwoorden op het eigen niveau (leerroute 28-12)
+const recP = () => { const r=(S.rec||[]).slice(-10); return r.length>=10?r.reduce((a,b)=>a+b,0)/r.length:null };
+const zwakNu = () => { const p=recP(); return p!==null&&p<.5 };
+const sterkNu = () => { const p=recP(); return p!==null&&p>=.85 };
+// Korte vaste zinnen voor groep 3-6 (melding Engels 28-12)
+const kortZin = () => /^groep [3-6]$/.test(String(S.klas||'')) || (!S.klas&&(S.niv||1)<=4);
 function checkNiveauOmlaag(){
-  if(!S.niv||S.niv<=nivMin()||S.recNiv!==S.niv||S.rec.length<24) return false;
+  // plaatsingscontrole: onder 40% goed na 10 opgaven gaat het niveau eerder terug (leerroute 28-12)
+  const P=S.plaatsCheck; if(P&&P.niv===S.niv&&S.niv>nivMin()&&P.n>=10&&P.g/P.n<.4){ const van=S.niv; S.niv=van-1; S.rec=[]; S.recNiv=S.niv; delete S.plaatsCheck; delete S.plaatsVoorstel;
+    event({t:'niveau',van,naar:S.niv,reden:'plaatsingscontrole'}); bewaar(); return true }
+  // na 14 zelfstandige antwoorden in plaats van 24 (leerroute 28-12: een zwak kind zit anders te lang te laag te scoren)
+  if(!S.niv||S.niv<=nivMin()||S.recNiv!==S.niv||S.rec.length<14) return false;
   const p=S.rec.reduce((a,b)=>a+b,0)/S.rec.length;
   if(p>=.4) return false;
   const van=S.niv; S.niv=van-1; S.rec=[]; S.recNiv=S.niv;
@@ -12747,7 +12772,7 @@ instapIntro(){
   return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
    <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de domeinen <b>Luisteren</b>, <b>Woordenschat</b>, <b>Lezen</b>, <b>Grammatica en schrijven</b> en <b>Spreken</b> (lezen en grammatica vanaf Niveau 3). Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
-   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag en elke tekst rustig. Bij luisteropgaven hoor je het Engels met 🔊; zet je geluid aan of gebruik een koptelefoon.</li></ul>
+   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Twijfel (?)</b>. Wees eerlijk: een goed antwoord met twijfel telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag en elke tekst rustig. Bij luisteropgaven hoor je het Engels met 🔊; zet je geluid aan of gebruik een koptelefoon.</li></ul>
    ${opnieuw?'<p class="zacht">Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.</p>':''}
    <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
 },
@@ -12855,10 +12880,14 @@ uitslag(p){ return p.html },
 // Oefensessies, instaptoets en niveautoets (één quizscherm)
 // ===================================================================
 let SES=null;
+// Over de rondegrens (melding Engels 28-12): na "Nog een ronde" of na de instaptoets tellen de laatste vormen en de tweelingvragen door.
+function vorigeVormen(){ if(typeof SES==='undefined'||!SES) return []; if(SES.vormen&&SES.soort==='oefen') return SES.vormen;
+  if(SES.soort==='instap'&&SES.log) return SES.log.map(x=>x.it&&x.it.vorm).filter(Boolean); return [] }
+function vorigeTw(){ return (typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&SES.tw)?SES.tw.slice(-RONDE_TW):[] }
 function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vorige ronde (Slimme Start: nooit 3x meerkeuze over de rondegrens)
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
   const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
-  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||[]).slice(-2),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
+  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||vorigeVormen()).slice(-2),tw:vorigeTw(),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
 function volgendeItem(){
@@ -12890,14 +12919,14 @@ function quizHtml(){
   const herst = i => !!(SES.herst&&SES.herst.includes(i));   // gestreept groen: fout, daarna de spiegelvraag goed (strepen, dus ook zonder kleur te zien)
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':herst(i)?'h':'f'):i===SES.i?'nu':''}"${i<SES.res.length?` title="${SES.res[i]?'goed':herst(i)?'hersteld':'nog fout'}"`:''}></i>`).join('')}</div>`
     + (SES.soort==='oefen'&&SES.res.some(x=>!x)?`<div class="voortgang-uitleg" aria-hidden="true"><span><i class="g"></i>goed</span><span><i class="h"></i>hersteld</span><span><i class="f"></i>nog fout</span></div>`:'');
-  const label = it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':vormLabel(it);
+  const label = it.vooruit&&it.bron!=='spiegel'?'Vooruit · alvast een stapje verder':it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':vormLabel(it);
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const tk = regelkaartKnop(it);
   const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
-     : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
+     : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik twijfel"><b>?</b> Twijfel</button>`;
   return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
    <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}</div>
-   <div id="qbody">${leeropdrachtHtml(it)}${modelSteun(it)}${itemHtml(it)}</div>
+   <div id="qbody">${leeropdrachtHtml(it)}${modelSteun(it)}${itemHtml(it)}</div>${twijfelUitleg(it)}
    <div id="modelpaneel" class="modelpaneel" hidden></div>
    <div id="qfb"></div>
    <div class="voet" id="qknoppen">${knoppen}</div></div></div><div id="rekenmachine" hidden></div>`;
@@ -12938,11 +12967,11 @@ function opgaveOverslaan(){
   if(SES.soort==='instap') SES.blok[SES.bi]=nieuw; else if(SES.items) SES.items[SES.i]=nieuw;
   setTimeout(()=>toonItem(nieuw),0);
 }
-// Enter is geen keuze: de leerling kiest zelf Zeker of Gok (anders klopt "Zeker én fout" niet)
+// Enter is geen keuze: de leerling kiest zelf Zeker of Twijfel (anders klopt "Zeker én fout" niet)
 function enterGedrukt(){
   if(!Q||Q.klaar) return; if(Q.it.vorm==='faded1'||Q.it.vorm==='v3') return indienen(null);
   const k=$$('.zekerknop,.gokknop'); k.forEach(b=>{ b.classList.toggle('pols',false); void b.offsetWidth; b.classList.add('pols') }); if(k[0]) k[0].focus();
-  melding('Kies <b>! Zeker</b> of <b>? Gok</b>.',2500);
+  melding('Kies <b>! Zeker</b> of <b>? Twijfel</b>.',2500);
 }
 function stopSessie(){
   if(SES&&SES.soort==='toets'&&!confirm('Wil je stoppen met de toets? Je antwoorden tellen dan niet.')) return;
@@ -12959,6 +12988,7 @@ function indienen(zeker){
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker; if(Q.hint.vorm) res.woordvorm=true }   // woordvorm: betekenis was al goed
   if(Q.hint&&Q.hint.vorm&&!res.goed&&res.mis==='woordvorm'){ res.zeker=null; res.vormWeer=true }   // weer een woordvorm: het woord kent het kind, dus geen zekere fout; de vorm komt nog één keer terug (melding Engels 28-12, keuring 16)
+  if(Q.it&&Q.it.vooruit&&!res.goed) res.zeker=null;   // Vooruit: stof van het volgende niveau, een fout is nooit een zekere fout (keuring 16)
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
   if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   // verbetervraag: na een tweede foute verbetering kiest het kind uit drie verbeteringen (de eerste poging telt; 27-12)
@@ -13023,17 +13053,17 @@ function toonFeedback(it,res){
     fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${Q.spelHint?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
-    const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
+    const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">${kortZin()?'Je was zeker, maar het was fout. Deze komt vaker terug.':'Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.'}</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>${LD[it.ld].foutZoek?'Dit klopt niet: ':'Het goede antwoord is '}<b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?'':'.'}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       ${andersHtml(it)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
-    let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
+    let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)); if(x&&it.vooruit) x.vooruit=true }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !!sp && !(sp.vorm==='mc'&&tweeKeerMc());
     if(!spiegel&&sp&&SES&&SES.soort==='oefen') SES.spiegelLater=it;   // zou het de derde meerkeuzevraag op rij worden: na de volgende vraag met een andere vorm alsnog aanbieden
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
-    if(it.bron==='spiegel'){   // frustratie-noodrem: niet nog een keer dezelfde stap, eerst weer succes
+    if(it.bron==='spiegel'&&!it.vooruit){   // Vooruit is stof van het volgende niveau: geen noodrem (keuring 16). frustratie-noodrem: niet nog een keer dezelfde stap, eerst weer succes
       const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld;
-      fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`) }
+      fb.insertAdjacentHTML('beforeend',(kortZin()?`<p class="noodrem">Deze is nog lastig. Dat is normaal. ${f&&f.geparkeerd?'Over 2 dagen komt hij terug.':'Je oefent hem later nog eens.'} Nu eerst iets wat je al kunt.</p>`:`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`)) }
   }
   // uitgestelde spiegelvraag: na een vraag met een andere vorm alsnog aanbieden (keuring 16)
   if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
@@ -13060,6 +13090,8 @@ function eindeSessie(){
     ${SES.alGehad?'<p class="zacht">Je hebt alle vragen van dit onderdeel gehad. Kies een ander onderdeel of oefen later nog eens.</p>':''}
     ${rijen?`<div style="text-align:left;margin:18px 0">${rijen}</div>`:''}
     ${ditKunJeNuHtml()}
+    ${(()=>{ const t=new Date(); t.setHours(0,0,0,0); const h=Object.values(S.fb||{}).filter(f=>f.opgelost&&f.opgelostOp>=+t).length; return h?`<p class="zacht">🌱 Vandaag ${h===1?'1 fout':h+' fouten'} hersteld.</p>`:'' })()}
+    ${S.plaatsVoorstel===S.niv+1&&S.niv<nivMax()?`<div class="kaart melden"><b>Dit gaat heel goed!</b> Je had bijna alles goed. Wil je naar Niveau ${S.niv+1}?<div class="voet" style="justify-content:center"><button class="knop zacht" onclick="plaatsNee()">Nee, hier blijven</button><button class="knop" onclick="plaatsOmhoog()">Ja, naar Niveau ${S.niv+1}</button></div></div>`:''}
     ${open?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
     <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde</button>`}</div></div></div>`});
 }
@@ -13134,6 +13166,16 @@ function sabKiesDrie(it,res){
     Q.sabKozenGoed=goed;   // keuring 16 K2: na een goede keuze geen 'Nog niet goed' of 'klopt nog niet'
     res.fb=goed?`Deze vraag komt later terug. ${sb.uitleg||''}`:`Dat is niet ${sabEigen(sb)?'het goede antwoord':'de goede verbetering'}. ${sabEigen(sb)?'Het goede antwoord':'De goede verbetering'} is <b>${esc(juist)}</b>. ${sb.uitleg||''}`;
     setTimeout(()=>indienenRest(it,res),goed?700:1100) })) }
+// Zeker en Twijfel (Sander 28-12): bij de allereerste vraag met deze knoppen staat één keer de uitleg erbij. Daarna hoort het kind hem bij voorlezen.
+function twijfelUitleg(it){ if(it.vorm==='faded1'||it.vorm==='v3'||S.twijfelUitleg) return '';
+  // pas onthouden als de knoppen echt in beeld staan; anders de uitleg weer weghalen (keuring 16)
+  setTimeout(()=>{ const g=document.querySelector('.gokknop'); if(g&&g.offsetParent!==null){ S.twijfelUitleg=1; try{ bewaar() }catch(e){} } else { const p=document.querySelector('.twijfeluitleg'); if(p) p.remove() } },60);
+  return '<p class="zacht klein nietlezen nietvoorlezen twijfeluitleg" style="margin-top:12px">Weet je het niet zeker? Kies dan <b>? Twijfel</b>.</p>' }
+// alleen bij de eerste 3 vragen van een ronde, anders wordt het voorlezen lang en saai (keuring 16)
+function twijfelVoorlees(){ return document.querySelector('.gokknop:not([disabled])')&&typeof SES!=='undefined'&&SES&&(SES.i||0)<3?' Weet je het niet zeker? Kies dan Twijfel.':'' }
+// Invulvak in beeld houden als het schermtoetsenbord opent (melding Engels 28-12)
+document.addEventListener('focusin',e=>{ const t=e.target; if(!t||!t.matches||!t.matches('#qbody input, #qbody textarea')) return;
+  setTimeout(()=>{ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(x){} },350) });
 
 // ===== Thuis met ouderaccount (ouderabonnement) =====
 // De ouder maakt op op-niveau.nl (account) een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
@@ -13451,7 +13493,7 @@ naRender=function(){
 
 // ===== Automatische kwaliteitscontrole van opgaven (itemanalyse per opgavesjabloon) =====
 // Een opgavesjabloon = leerdoel + vraagvorm (bv. "V4.terugrekenen|mc"). Na elke opgave stuurt de app
-// een klein event naar de Sheet: goed/fout, Zeker/Gok, tijd, overgeslagen, en of de leerling sterk is.
+// een klein event naar de Sheet: goed/fout, Zeker/Twijfel, tijd, overgeslagen, en of de leerling sterk is.
 // Code.gs telt alles op en zet sjablonen die slecht werken op "Geblokkeerd" (bv. bijna iedereen fout,
 // vaak overgeslagen, of sterke leerlingen maken hem vaker fout dan zwakke). De app haalt die lijst op
 // en biedt geblokkeerde sjablonen niet meer aan; sjablonen die goed werken krijgen vaker een beurt.
@@ -13715,7 +13757,7 @@ function herhaalInfo(it,res){
   if(it.bron==='herhaal'&&f.opgelost&&f.na&&Date.now()-(f.opgelostOp||0)<6e4) return `<p class="hinfo">🎉 Opgelost uit je foutenbank. Je was eerst zeker, maar het was fout. Over een week komt hij nog één keer.</p>`;
   if(it.bron==='herhaal'&&f.opgelost) return `<p class="hinfo">🎉 Opgelost uit je foutenbank. ${ldS(it.ld).hd?`Hij komt ${wanneerTekst(ldS(it.ld).hd)} nog terug als herhaalmoment.`:''}</p>`;
   if(!f.opgelost&&!res.goed&&f.geparkeerd&&it.bron==='spiegel') return '';   // de noodremtekst staat al in de feedback
-  if(!f.opgelost&&!res.goed) return `<p class="hinfo">📅 Deze komt terug in je foutenbank: nog in deze of de volgende ronde, daarna na 1 en 3 dagen.</p>`;
+  if(!f.opgelost&&!res.goed) return kortZin()?`<p class="hinfo">📅 Deze vraag komt later nog eens terug.</p>`:`<p class="hinfo">📅 Deze komt terug in je foutenbank: nog in deze of de volgende ronde, daarna na 1 en 3 dagen.</p>`;
   if(it.bron==='herhaal'&&res.goed) return `<p class="hinfo">📅 ${f.rij}/${f.nodig} keer goed. Volgende keer: ${wanneerTekst(f.dueT)}.</p>`;
   return '';
 }
@@ -13761,11 +13803,14 @@ const oefendagen = () => Object.values(S.dag||{}).filter(s=>s>=OEFENDAG_SEC).len
 function opWeg(n=S.niv){ if(!n) return 0; const l=DOMEINEN.map(d=>domB(n,d.id)); return Math.round(l.reduce((a,b)=>a+b,0)/l.length) }
 const toetsDomeinen = n => typeof domsVan==='function'?domsVan(n):DOMEINEN;   // Engels: niet elk domein op elk niveau
 const klaarVoorToets = (n=S.niv) => !!n && toetsDomeinen(n).every(d=>domB(n,d.id)>=DREMPEL);
-// "Klaar voor de toets. Nog 4 onderdelen." (Sander 27-12): hoeveel domeinen staan nog onder de drempel
+// "Dit beheers je goed. Nog 4 onderdelen tot de toets." (Sander 28-12): hoeveel domeinen staan nog onder de drempel
 const nogOnderdelen = (n=S.niv) => toetsDomeinen(n).filter(d=>domB(n,d.id)<DREMPEL).length;
 // keuring 16: zet de leerkracht de toets op slot, dan zegt het dashboard dat ook (zoals toetsOpen)
 const toetsOpSlot = () => !!(S.klasinst&&S.klasinst.toetsVrij===false);
-const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(toetsOpSlot()) return !k?'Klaar. Je juf of meester zet de toets open.':`Klaar. Nog ${k===1?'1 onderdeel':k+' onderdelen'}, dan zet je juf of meester de toets open.`; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
+const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n), jong=typeof instapJong==='function'&&instapJong(S.klas), kop=jong?'Dit gaat goed!':'Dit beheers je goed.', nog=k===1?'1 onderdeel':k+' onderdelen';   // Sander 28-12: groep 3-4 "Dit gaat goed!", vanaf groep 5 "Dit beheers je goed."
+  if(toetsOpSlot()) return k?(jong?`${kop} Nog ${nog}. Daarna opent je juf of meester de toets.`:`${kop} Nog ${nog}, dan zet je juf of meester de toets open.`):`${kop} Je juf of meester zet de toets open.`;   // groep 3-4: zinnen van hooguit 8 woorden (keuring 16)
+  if(k) return `${kop} Nog ${nog} tot de toets.`;
+  return (typeof klaarVoorToets!=='function'||klaarVoorToets(n))?`${kop} Je kunt de toets maken.`:kop };
 // Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
 function groeiWeek(){
   const w=weekId(), p=opWeg();
@@ -13836,7 +13881,7 @@ function instapBlok(k){
 // Twee keer achter elkaar goed op hetzelfde niveau → één niveau hoger. Zo komt de leerling uit op het
 // niveau waar hij ongeveer 70% goed heeft. Domeinen wisselen elke vraag (alleen de domeinen die op dat niveau bestaan), 20 vragen.
 // Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
-// antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
+// antwoord met "Twijfel" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
 const INSTAP_N = 20;
 // Groep 3-4 (22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
 // van de eigen groep: groep 3 krijgt groep-3-vragen, groep 4 een mix van groep 3 en 4. Pas na drie keer zeker goed achter
@@ -13866,7 +13911,7 @@ function instapUitslagJong(niv){
 }
 function instapIntroJong(){
   return `<div class="wrap smal"><div class="kaart instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Instaptoets</span><h1 style="margin-top:6px">We kijken wat je al kunt.</h1>
-   <ul class="lijst"><li>Je krijgt ${INSTAP_JONG_N} korte vragen.</li><li>Kies eerst een antwoord.</li><li>Weet je het zeker? Tik dan op <b>Zeker</b>.</li><li>Weet je het niet zeker? Tik dan op <b>Gok</b>.</li><li>Fout is niet erg. Zo leer je.</li></ul></div>
+   <ul class="lijst"><li>Je krijgt ${INSTAP_JONG_N} korte vragen.</li><li>Kies eerst een antwoord.</li><li>Weet je het zeker? Tik dan op <b>Zeker</b>.</li><li>Weet je het niet zeker? Tik dan op <b>Twijfel</b>.</li><li>Fout is niet erg. Zo leer je.</li></ul></div>
    <div class="voet"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button><button class="knop groot" onclick="stopVoorlezen();startInstap()">Begin</button></div></div></div>`;
 }
 // open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
@@ -13902,11 +13947,13 @@ function startInstap(){
 }
 const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
 function instapNiveau(log){
+  // Leerroute 28-12 (keuring 16, Levitt 1971): het niveau waar de trap op uitkomt (gemiddelde van de laatste 6 vragen),
+  // maar nooit boven een niveau waar de helft of meer fout was (minstens 2 vragen op dat niveau).
   const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=instapPunt(x) });
-  const ok=Object.keys(st).map(Number).filter(n=>st[n][1]>=3&&st[n][0]/st[n][1]>=.6);
-  if(ok.length) return Math.max(...ok);
-  // geen niveau met genoeg bewijs: het laagste niveau van de laatste 6 vragen (daar kwam de trap op uit)
-  return Math.max(nivMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
+  const laatste=log.slice(-6); let niv=Math.round(laatste.reduce((a,x)=>a+x.niv,0)/Math.max(1,laatste.length));
+  const slecht=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]<=.5);
+  if(slecht.length) niv=Math.min(niv,Math.min(...slecht));
+  return Math.max(nivMin(),niv);
 }
 // Profiel per domein: op welk niveau zit de leerling in dit domein ongeveer? Hoogste niveau waarop dit domein
 // een (zeker) goed antwoord had, maar nooit hoger dan het plaatsingsniveau; een fout op of onder het plaatsingsniveau
@@ -13923,7 +13970,7 @@ function instapAntwoord(res){
   const it=Q.it; SES.log.push({niv:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker,it,res}); SES.res.push(res.goed); SES.i++;
   if(SES.jong){ const J=SES.jong;
     // groep 3-4: omhoog na 3x zeker goed op rij (4x op rij als het naar boven de eigen groep gaat), nooit boven het plafond;
-    // omlaag na 2 fouten op rij. Gok-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
+    // omlaag na 2 fouten op rij. Twijfel-goed telt niet mee en breekt beide reeksen (op rij = zonder iets ertussen).
     if(res.goed&&res.zeker!==false){ J.fout=0; SES.reeks++; const nodig=SES.k>=J.eigen?4:3; if(SES.reeks>=nodig&&SES.k<instapPlafond(J)){ SES.k++; SES.reeks=0 } }
     else if(!res.goed){ SES.reeks=0; J.fout++; if(J.fout>=2&&SES.k>instapLaagste()){ SES.k--; J.fout=0 } }
     else { SES.reeks=0; J.fout=0 } }
@@ -13947,6 +13994,7 @@ function instapKlaar(niv){
   SES.log.forEach(x=>{ const s=ldS(x.ld); if(x.goed&&s.tr===0) S.ld[x.ld]=Object.assign({},s,{b:Math.max(s.b,x.zeker===false?20:35),n:1,tr:x.zeker===false?2:3,l:Date.now(),u:Date.now()}) });
   const vorige=S.niv;
   S.niv=(S.gezin||S.pilot)&&vorige>niv?vorige:niv; S.max=Math.max(S.max||0,niv);   /* met een account zakt het niveau nooit door een instaptoets (keuring 16, IP-5) */ S.rec=[]; S.recNiv=niv;
+  S.plaatsCheck={niv:S.niv,n:0,g:0}; delete S.plaatsVoorstel;   // plaatsingscontrole in de eerste 20 opgaven (leerroute 28-12)
   S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
   domsVan(niv).forEach(d=>werkDomBij(niv,d.id));
   const perNiv={}; SES.log.forEach(x=>{ perNiv[x.niv]=perNiv[x.niv]||[0,0]; perNiv[x.niv][1]++; if(x.goed) perNiv[x.niv][0]++ });
@@ -14057,7 +14105,7 @@ function toonReview(){
   go('uitslag',{html:`<div class="wrap" id="qz"><div class="top"><h1>Fout ${SES.ri+1} van ${fout.length}</h1></div><div class="kaart" style="--k:${d.k}">
    <span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(LD[it.ld].naam)}</span>
    ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?(typeof tikVraagMetAantal==='function'?tikVraagMetAantal(it.tik):it.tik.vraag):it.vorm==='volgorde'?it.vvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (gok)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
+   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (twijfel)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Uitwerking (kijkwijzer)</span>${uitwerkingHtml(it)||andersHtml(it)}</div>
    <label class="label">Wat ging er mis? Kies zelf.</label><div class="segment breed">${['Regel niet gekend','Woord niet gekend','Niet goed gelezen','Te snel gewerkt'].map(f=>`<button onclick="kiesFouttype('${f}')">${f}</button>`).join('')}</div></div></div>`});
 }
@@ -14399,7 +14447,7 @@ function luisterZinKlaar(){ LBALK.klaar+=LBALK.zin; LBALK.zin=0; LBALK.frac=0; L
 function luisterStop(af){ cancelAnimationFrame(LBALK.raf); if(af) luisterBalk(1); LBALK.aan=false; setTimeout(()=>{ if(!LBALK.aan) luisterBalk(af?1:0) },af?600:0) }
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
-  const st=voorleesStukken(); if(!st.length) return;
+  const st=voorleesStukken(); if(!st.length) return; if(twijfelVoorlees()) st.push({taal:'nl',t:twijfelVoorlees().trim()});   // Zeker/Twijfel uitleggen (Sander 28-12)
   ontgrendelAudio(); speelStukken(st,undefined,true);
 }
 // ----- opgenomen stem: Google Chirp 3 HD, stem Aoede (Brits-Engels en Nederlands) -----
@@ -14727,7 +14775,7 @@ SCHERMEN.docentLeerling=function(){
       <h3 class="kaartkop" style="margin-top:18px">Onderdelen op Niveau ${n}</h3>${domsVan(n).map(d=>`<p class="klein" style="margin:4px 0"><b style="color:${d.k}">${d.kort}:</b> ${SUBDOMEINEN[d.id].map(s=>{const b=subB(n,d.id,s.id);return b===null?'':`${esc(s.naam)} ${b}%`}).filter(x=>x).join(' · ')}</p>`).join('')}</div></div>
     <h2 class="sectie">Foutenbank (open)</h2><div class="kaart tabelwrap"><table><thead><tr><th></th><th>Leerdoel</th><th>Niveau</th><th>Domein</th><th>Keer fout</th><th>Laatste antwoord</th><th>Goed</th><th>Herhaald goed</th></tr></thead><tbody>${open.map(([k,f])=>`<tr><td>${f.zf?'<b style="color:var(--fout)" title="Zeker én fout">!</b>':''}</td><td>${esc(LD[k].naam)}</td><td>${LD[k].niv}</td><td>${DOM[LD[k].dom].kort}</td><td>${f.keer||1}</td><td>${esc(f.kz||gegevenTekst(f.gegeven)||'')}</td><td>${esc(f.juist||'')}</td><td>${f.rij||0}/${f.nodig}</td></tr>`).join('')||'<tr><td colspan="8" class="zacht">Geen open fouten.</td></tr>'}</tbody></table></div>
     <h2 class="sectie">Toetsen</h2><div class="kaart tabelwrap"><table><thead><tr><th>Datum</th><th>Soort</th><th>Niveau</th><th>Poging</th><th>Totaal</th><th>Geslaagd</th><th>Terug naar</th></tr></thead><tbody>${(j.toetsen||[]).slice().reverse().map(t=>`<tr><td>${datumKort(t['Datum/tijd'])}</td><td>${esc(t.Soort||'Niveautoets')}</td><td>${t.Niveau}</td><td>${t.Poging||''}</td><td>${t['Totaal %']}%</td><td>${t.Geslaagd}</td><td>${esc(t['Terug naar domeinen']||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="zacht">Nog geen toetsen.</td></tr>'}</tbody></table></div>
-    ${(j.fouten||[]).length?`<h2 class="sectie">Laatste fouten</h2><div class="kaart tabelwrap"><table><thead><tr><th>Datum</th><th>Niveau</th><th>Leerdoel</th><th>Vraagtype</th><th>Antwoord</th><th>Goed</th><th>Zeker/gok</th><th>Fouttype</th></tr></thead><tbody>${j.fouten.slice(-40).reverse().map(f=>`<tr><td>${datumKort(f['Datum/tijd'])}</td><td>${f.Niveau}</td><td>${esc(LD[f.Leerdoel]?LD[f.Leerdoel].naam:f.Leerdoel)}</td><td>${esc(f.Vraagtype)}</td><td>${esc(f['Gekozen optie']||gegevenTekst(f['Gegeven antwoord']))}</td><td>${esc(f['Juiste antwoord'])}</td><td>${esc(f['Zeker/gok'])}</td><td>${esc(f.Fouttype)}</td></tr>`).join('')}</tbody></table></div>`:''}
+    ${(j.fouten||[]).length?`<h2 class="sectie">Laatste fouten</h2><div class="kaart tabelwrap"><table><thead><tr><th>Datum</th><th>Niveau</th><th>Leerdoel</th><th>Vraagtype</th><th>Antwoord</th><th>Goed</th><th>Zeker/twijfel</th><th>Fouttype</th></tr></thead><tbody>${j.fouten.slice(-40).reverse().map(f=>`<tr><td>${datumKort(f['Datum/tijd'])}</td><td>${f.Niveau}</td><td>${esc(LD[f.Leerdoel]?LD[f.Leerdoel].naam:f.Leerdoel)}</td><td>${esc(f.Vraagtype)}</td><td>${esc(f['Gekozen optie']||gegevenTekst(f['Gegeven antwoord']))}</td><td>${esc(f['Juiste antwoord'])}</td><td>${esc(String(f['Zeker/gok']||'').replace(/^Gok/,'Twijfel'))}</td><td>${esc(f.Fouttype)}</td></tr>`).join('')}</tbody></table></div>`:''}
     </div>`;
   });
 };
@@ -17109,7 +17157,7 @@ function zegStart(){
   const r=new Spraak(); zegHerkenner=r; r.lang='en-GB'; r.interimResults=false; r.maxAlternatives=5; r.continuous=false;
   const knop=$('#zegKnop'), st=$('#zegStatus'); if(knop){ knop.disabled=true; knop.textContent='🎙️ Ik luister…' } if(st) st.textContent='Spreek nu.';
   r.onresult=e=>{ const alts=[...e.results[0]].map(x=>x.transcript); Q.zegAlts=alts; Q.zegTekst=alts[0]||'';
-    const g=$('#zegGehoord'); if(g) g.textContent='Ik hoorde: "'+Q.zegTekst+'"'; if(st) st.textContent='Klopt dit? Kies Zeker of Gok. Of druk nog een keer op de microfoon.' };
+    const g=$('#zegGehoord'); if(g) g.textContent='Ik hoorde: "'+Q.zegTekst+'"'; if(st) st.textContent='Klopt dit? Kies Zeker of Twijfel. Of druk nog een keer op de microfoon.' };
   r.onerror=e=>{ if(st) st.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'De microfoon mag niet gebruikt worden. Kies "Ik kan nu niet praten".':e.error==='no-speech'?'Ik hoorde niets. Probeer het nog een keer, iets harder.':'Dat lukte niet. Probeer het nog een keer.';
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; S.micUitT=Date.now(); bewaar(false) } };
   r.onend=()=>{ if(knop){ knop.disabled=false; knop.textContent=Q&&Q.zegTekst?'🎤 Nog een keer':'🎤 Druk en spreek' } };

@@ -91,7 +91,7 @@ function zegStart(){
   const r=new Spraak(); zegHerkenner=r; r.lang='en-GB'; r.interimResults=false; r.maxAlternatives=5; r.continuous=false;
   const knop=$('#zegKnop'), st=$('#zegStatus'); if(knop){ knop.disabled=true; knop.textContent='🎙️ Ik luister…' } if(st) st.textContent='Spreek nu.';
   r.onresult=e=>{ const alts=[...e.results[0]].map(x=>x.transcript); Q.zegAlts=alts; Q.zegTekst=alts[0]||'';
-    const g=$('#zegGehoord'); if(g) g.textContent='Ik hoorde: "'+Q.zegTekst+'"'; if(st) st.textContent='Klopt dit? Kies Zeker of Gok. Of druk nog een keer op de microfoon.' };
+    const g=$('#zegGehoord'); if(g) g.textContent='Ik hoorde: "'+Q.zegTekst+'"'; if(st) st.textContent='Klopt dit? Kies Zeker of Twijfel. Of druk nog een keer op de microfoon.' };
   r.onerror=e=>{ if(st) st.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'De microfoon mag niet gebruikt worden. Kies "Ik kan nu niet praten".':e.error==='no-speech'?'Ik hoorde niets. Probeer het nog een keer, iets harder.':'Dat lukte niet. Probeer het nog een keer.';
     if(e.error==='not-allowed'||e.error==='service-not-allowed'){ S.micUit=true; S.micUitT=Date.now(); bewaar(false) } };
   r.onend=()=>{ if(knop){ knop.disabled=false; knop.textContent=Q&&Q.zegTekst?'🎤 Nog een keer':'🎤 Druk en spreek' } };

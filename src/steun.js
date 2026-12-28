@@ -119,7 +119,7 @@ function luisterZinKlaar(){ LBALK.klaar+=LBALK.zin; LBALK.zin=0; LBALK.frac=0; L
 function luisterStop(af){ cancelAnimationFrame(LBALK.raf); if(af) luisterBalk(1); LBALK.aan=false; setTimeout(()=>{ if(!LBALK.aan) luisterBalk(af?1:0) },af?600:0) }
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
-  const st=voorleesStukken(); if(!st.length) return;
+  const st=voorleesStukken(); if(!st.length) return; if(twijfelVoorlees()) st.push({taal:'nl',t:twijfelVoorlees().trim()});   // Zeker/Twijfel uitleggen (Sander 28-12)
   ontgrendelAudio(); speelStukken(st,undefined,true);
 }
 // ----- opgenomen stem: Google Chirp 3 HD, stem Aoede (Brits-Engels en Nederlands) -----

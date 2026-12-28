@@ -72,7 +72,7 @@ De motor is dezelfde als die van Rekenen en Taal op Niveau; hier staat wat speci
 
 ## Algemene leerprincipes (zoals in Rekenen en Taal op Niveau)
 Ophaaloefening (retrieval practice), gespreide herhaling, uitgewerkte voorbeelden met afnemende ondersteuning (fading), interleaving van
-verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Gok om overmoedige fouten zichtbaar te maken.
+verwarbare leerdoelen, directe feedback op de denkfout, en Zeker/Twijfel om overmoedige fouten zichtbaar te maken.
 
 ## Het goede antwoord valt niet op door zijn lengte
 
