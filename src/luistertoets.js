@@ -67,7 +67,7 @@ function ltVraagHtml(fi,qi,q,t,na){
   const goed=na?ltGoed(q,a):null;
   const voor=t.taal==='nl'&&t.niv<=4&&!na?` <button type="button" class="knop zacht klein ltvoor" onclick="ltLeesVraag(${fi},${qi})" aria-label="Lees de vraag voor">🔊</button>`:'';
   let h=`<li class="ltvraag${na?(goed?' goed':' fout'):''}" id="ltq-${k}"><p class="ltv"${en}>${esc(q.v)}${voor}</p>`;
-  if(q.o){ h+=`<div class="opties">${LT.volg[k].map((i,pos)=>{ const cls=na?(i===0?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="ltKies('${k}',${i})"><span class="l">${'ABCD'[pos]}</span><span${en}>${esc(ltOpt(q,i))}</span></button>` }).join('')}</div>` }
+  if(q.o){ h+=`<div class="opties">${LT.volg[k].map((i,pos)=>{ const cls=na?(i===0?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="ltKies('${k}',${i})"><span class="l">${keuzeLabels('',LT.volg[k].map(n=>ltOpt(q,n)))[pos]}</span><span${en}>${esc(ltOpt(q,i))}</span></button>` }).join('')}</div>` }
   else h+=`<input type="text" id="lti-${k}" class="ltopen${na?(goed?' goed':' fout'):''}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord" value="${esc(a||'')}" ${na?'disabled':''} oninput="LT.antw['${k}']=this.value">`;
   if(na) h+=`<div class="fb ${goed?'goed':'fout'}">${goed?'✓ Goed. ':`✗ ${q.o?(typeof a==='number'&&ltOptUitleg(q,a)?esc(ltOptUitleg(q,a))+' ':''):`Goed antwoord: <b>${esc(q.a[0])}</b>. `}`}${esc(q.u)}</div>`;
   return h+'</li>';
