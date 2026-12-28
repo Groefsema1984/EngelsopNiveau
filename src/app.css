@@ -700,5 +700,10 @@ body.filmopen{overflow:hidden}
 .wwstap .nr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--knop);color:#fff;font-size:14px;margin-right:6px}
 .wwstap .opties{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .wwfb{margin:8px 0 0}
+
+/* niveautoets bovenaan bij Jouw groei (27-12) */
+.groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
+.groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
+.groeitoets p{margin:0 0 8px}
 .tijdenkaart{max-width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto}
 .tijdenkaart li{margin-bottom:10px;line-height:1.4}
