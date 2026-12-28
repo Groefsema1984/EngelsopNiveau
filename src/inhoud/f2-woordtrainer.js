@@ -25,7 +25,7 @@ const WT_THEMAS = [
  'empty|leeg|My glass is ~.','heavy|zwaar|This bag is ~.','strong|sterk|My brother is very ~.','quiet|stil, rustig|Be ~ in the library.',
  'loud|hard (geluid), luid|The music is too ~.','dark|donker|It is ~ at night.','right|goed, juist|That\'s the ~ answer.','wrong|fout|Sorry, that\'s ~.',
  'nice|leuk, aardig|She is very ~.','funny|grappig|That\'s a ~ joke.','kind|aardig, lief|It was ~ of you to help.','hungry|hongerig|I\'m ~. Let\'s eat!',
- 'thirsty|dorstig|I\'m ~. Can I have a drink?','rich|rijk|He is ~. He has a big house.','poor|arm|They are ~ and have no money.','cheap|goedkoop|This T-shirt is ~.']},
+ 'thirsty|dorstig|I\'m ~. Can I have a drink?','rich|rijk|He is ~. He has a big house.','poor|arm (niet rijk)|They are ~ and have no money.','cheap|goedkoop|This T-shirt is ~.']},
 {id:'waar',niv:4,band:'A1',naam:'Kleine woorden: waar?',w:[
  'in|in|The cat is ~ the box.','on|op|The book is ~ the table.','under|onder|The dog is ~ the bed.','behind|achter|The ball is ~ the tree.',
  'in front of|voor (de plek)|The bus stops ~ the school.','next to|naast|I sit ~ my friend.','between|tussen|The shop is ~ the bank and the café.','near|dichtbij|I live ~ the park.',

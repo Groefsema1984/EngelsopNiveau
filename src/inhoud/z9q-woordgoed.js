@@ -24,7 +24,17 @@ const WOORD_EXTRA=[
   ['lesson','les',['class']],
   ['mess','rommel',['rubbish','junk']],
   ['scared','bang',['afraid','frightened']],
-  ['afraid','bang',['scared','frightened']]
+  ['afraid','bang',['scared','frightened']],
+  // ronde 28-12: gangbare synoniemen
+  ['customer','klant',['client']],
+  ['cancel','afzeggen',['call off']],
+  ['cancel','annuleren',['call off']],
+  ['angry','boos',['mad','cross']],
+  ['exam','examen',['examination']],
+  ['stairs','trap',['staircase']],
+  ['device','apparaat',['appliance','machine','gadget']],
+  ['quick','snel',['fast']],
+  ['fast','snel',['quick']]
 ];
 // met a/an verandert de betekenis (a few, a little, a cold): nooit een lidwoord erbij of eraf
 const WT_GEEN_LIDWOORD=new Set(['few','little','cold','lot','bit','couple','while','number','dozen','hundred','thousand','million']);
@@ -34,7 +44,9 @@ const WT_SYN={scared:['afraid','frightened'],afraid:['scared','frightened'],frig
   mistake:['error'],error:['mistake'],begin:['start'],start:['begin'],
   movie:['film'],film:['movie'],autumn:['fall'],holiday:['vacation'],rubbish:['garbage','trash'],flat:['apartment'],
   lorry:['truck'],underground:['subway'],pavement:['sidewalk'],biscuit:['cookie'],sweets:['candy'],mobile:['cell phone'],
-  shop:['store'],queue:['line'],petrol:['gas'],trousers:['pants'],nappy:['diaper'],tap:['faucet']};
+  shop:['store'],queue:['line'],petrol:['gas'],trousers:['pants'],nappy:['diaper'],tap:['faucet'],
+  // ronde 28-12: dezelfde synoniemen als bij "Zeg het in het Engels" (W*.vertalen)
+  happy:['glad'],angry:['cross','mad'],ill:['sick'],customer:['client'],exam:['examination'],stairs:['staircase']};
 function woordExtra(w,bet){
   const k=String(w||'').toLowerCase(), b=String(bet||'').toLowerCase();
   return WOORD_EXTRA.filter(x=>x[0]===k&&b.includes(x[1])).flatMap(x=>x[2]);

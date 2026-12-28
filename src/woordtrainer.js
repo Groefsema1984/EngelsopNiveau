@@ -126,10 +126,12 @@ function wtTyp(weetNiet){
   const k=WT.rij[WT.i], el=document.getElementById('wtIn'); if(!el||k.af) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
   const goed=!weetNiet&&wtIsGoed(k.e,a), ander=goed&&wtZonderThe(a).replace(/^(a|an) /,'')!==wtZonderThe(k.e.w).replace(/^(a|an) /,'');
-  // dyslexiemodus of één letter verschil bij een lang woord: bijna goed, telt als goed maar laat de spelling zien
+  // één letter verschil bij een lang woord: bijna. Net als bij "Zeg het in het Engels" telt dat alleen in de
+  // dyslexiemodus als goed (ronde 28-12); anders fout, met de goede spelling erbij.
   const bijna=!goed&&!weetNiet&&a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1;
-  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:ander?'✓ Goed! Op deze kaart staat:':'');
-  el.disabled=true; el.classList.add(goed||bijna?'goed':'fout');
+  const steun=bijna&&typeof leesSteun==='function'&&leesSteun();
+  wtVerwerk(goed||steun, steun?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:bijna?`Je zit er dichtbij. Kijk letter voor letter: <b lang="en">${esc(k.e.w)}</b>.`:ander?'✓ Goed! Op deze kaart staat:':'');
+  el.disabled=true; el.classList.add(goed||steun?'goed':'fout');
 }
 function wtAntwoord(i){
   const k=WT.rij[WT.i]; if(k.af) return;

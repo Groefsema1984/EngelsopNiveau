@@ -60,6 +60,33 @@
     if(na&&!(/[^s]s$/.test(na)&&na.length>3)&&!/^(is|are|was|were|has|have|had|of|in|on|at|for|with|to|and|or|but|from|that|will|can|could|should|would|must|by|into|under|over|near|after|before|today|now|every|again|too|here|there|takes|makes|comes|goes|gives|looks|needs|helps|starts|said|says)$/i.test(na)) return false;
     if(LIDW.test(voor)&&!geenLidw.test(voor)||TELW.test(voor)) return true;
     return LIDW.test(voor2)&&!geenLidw.test(voor2)&&!/^(is|are|was|were|very|so|too|look|looks|feel|feels|be)$/i.test(voor) }
+  // ronde 28-12: als de zin geen uitsluitsel geeft, kijk ook naar de Nederlandse betekenis (hoesten = werkwoord, tandarts =
+  // zelfstandig naamwoord), maar nooit tegen de zin in: een lidwoord of getal ervoor, of is/very/too ervoor (bijvoeglijk).
+  function context(e){ const zin=String(e.zin||''); const i=zin.indexOf('~'); if(i<0) return null;
+    const achter=(zin.slice(i+1).match(/^[a-z]+/i)||[''])[0];
+    const vw=zin.slice(0,i).trim().split(/\s+/).map(x=>x.replace(/[^a-z'0-9]/gi,'')).filter(Boolean);
+    let voor=vw.pop()||'', voor2=vw.pop()||''; if((/ly$/i.test(voor)||BIJW.test(voor))&&voor2){ voor=voor2; voor2=vw.pop()||'' }
+    const na=(zin.slice(i+1+achter.length).match(/^\s+([a-z']+)/i)||['',''])[1];
+    const bnw=/^(is|are|was|were|be|been|am|'m|very|so|too|quite|look|looks|looked|feel|feels|felt|seem|seems|get|gets|got|became|become|stay|keep|really|pretty)$/i.test(voor)&&!achter&&!/^there$/i.test(voor2);
+    const w=String(e.w||'').toLowerCase(), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase(), bnwWoord=NL_BNW.test(bet)||EN_BNW.test(w);
+    // a ~ lunch: er volgt nog een zelfstandig naamwoord, dus ~ is bijvoeglijk; is long and ~: ook bijvoeglijk
+    const naZn=!!na&&!(/[^s]s$/.test(na)&&na.length>3)&&!/^(is|are|was|were|has|have|had|of|in|on|at|for|with|to|and|or|but|from|that|will|can|could|should|would|must|by|into|under|over|near|after|before|today|now|every|again|too|here|there|takes|makes|comes|goes|gives|looks|needs|helps|starts|said|says|the|a|an|my|your|this|is)$/i.test(na);
+    const enBnw=voor.toLowerCase()==='and'&&vw.concat([voor2]).some(x=>/^(is|are|was|were)$/i.test(x));
+    const zn=!naZn&&(LIDW.test(voor)&&!/^(very|so|too|more|most|of)$/i.test(voor)||TELW.test(voor)||/^e?s$/i.test(achter)||NA_ZN.test(na)&&!voor);
+    return {bnw:bnw||enBnw||naZn&&!achter&&bnwWoord,zn:zn||naZn&&!bnwWoord&&LIDW.test(voor),achter} }
+  const NL_BNW=/(ig|lijk|isch|baar|zaam|loos|end|ief|eel|aal)$/, EN_BNW=/(ful|ous|ive|ic|able|ible|ish|less|ed|ing|al)$/;
+  function nlWerkwoord(e){ const c=context(e); if(!c||c.bnw||c.zn||c.achter) return false;
+    const w=String(e.w||'').toLowerCase(), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+    return !/s$/.test(w)&&/^[a-zë]+en$/.test(bet)&&!/(tion|sion|ment|ness|ity|er|or|ist|ure|ance|ence|ship|hood|dom)$/.test(w)&&!EN_BNW.test(w) }
+  // geen meervoud: richting, rangtelwoord en woorden die je niet telt
+  const GEEN_MV=/^(left|right|far|second|third|first|money|homework|advice|furniture|luggage|rubbish|research|evidence|weather|information|music|news|traffic|equipment|knowledge|accommodation|health|sleep|heat|thunder|lightning|snow|rain|fur|hair|welfare|unemployment|pollution|tolerance|surveillance|legislation|summer|autumn|winter|spring|science|maths|history|geography|football|live|change|today|tomorrow|yesterday|enter|raw|busy|strong|rural|quick|huge|fresh|clean|brave|dark|straight|cheap|easy|hard|fast|slow|tall|short|long|old|new|young|ancient|temporary|reliable|paid|experienced|significant|profound|plausible|substantial|popular|rich|poor|kind|sweet|tight|safe|cold|warm|hot|big|small|nice|good|bad|great|sad|happy|angry|patient|proud|calm|wild|wet|dry|full|empty)$/;
+  globalThis.WOORD_GEEN_MV=GEEN_MV;
+  function nlZelfstNw(e){ const w=String(e.w||'').toLowerCase(), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+    if(GEEN_MV.test(w)) return false;
+    const c=context(e); if(!c||c.bnw) return false; if(c.zn&&!EN_BNW.test(w)&&!NL_BNW.test(bet)) return true;
+    if(!bet||/\s/.test(bet)&&!/^(de|het|een) [a-zë]+$/.test(bet)) return false;
+    return !NL_BNW.test(bet)&&!/en$/.test(bet)&&!EN_BNW.test(w)&&!/y$/.test(w) }
+  globalThis.WOORD_NL_WW=nlWerkwoord; globalThis.WOORD_NL_ZN=nlZelfstNw;
   function meervoud(w){ if(MEERV_IRR[w]) return MEERV_IRR[w]; if(/(s|sh|ch|x|z)$/.test(w)) return w+'es'; if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+'ies'; return w+'s' }
   function enkelvoud(w){ if(ENKV_IRR[w]) return ENKV_IRR[w];
     if(/(ous|ss|us|is|news|mas|maths|stairs|physics)$/.test(w)) return ''; if(/ies$/.test(w)) return w.slice(0,-3)+'y'; if(/(ss|sh|ch|x|z)es$/.test(w)) return w.slice(0,-2);
@@ -69,12 +96,13 @@
     // een woord op -ing in de lijst (swimming = zwemmen, als sport) is zelf het zelfstandig naamwoord: geen andere vormen
     if(/ing$/.test(w)&&w.length>5) return [];
     const uit=[];
-    if(isWerkwoord(e)){ const r1=/^[^aeiou]*[aeiou]r$/.test(w);
+    const ww=isWerkwoord(e)||!isZelfstNw(e)&&nlWerkwoord(e);
+    if(ww){ const r1=/^[^aeiou]*[aeiou]r$/.test(w);
       // stir, star: één lettergreep op klinker + r krijgt een dubbele r (stirred, stirring)
       uit.push(maakS(w),r1?w+'ring':maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(r1?w+'red':maakEd(w)) }
     else { const m=meervoud(w), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
       // enkelvoud alleen als ook de Nederlandse betekenis meervoud is (shoes = schoenen; niet glasses = bril, news = nieuws)
-      if(/s$/.test(w)){ const k=/(en|'s|ers|els|jes)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else if(isZelfstNw(e)) uit.push(m) }
+      if(/s$/.test(w)){ const k=/(en|'s|ers|els|jes)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else if(!GEEN_MV.test(w)&&(isZelfstNw(e)||nlZelfstNw(e))) uit.push(m) }
     return [...new Set(uit)].filter(x=>x&&x!==w) }
   globalThis.WOORD_ANDERE_VORMEN=andereVormen; globalThis.WOORD_IS_WERKWOORD=isWerkwoord;
   const VORM_ANDERS='Schrijf het woord zoals in de woordenlijst. Dus zonder -s, -ing of -ed. Twijfel je over de spelling? Zeg het woord zacht. Schrijf het dan stukje voor stukje.';

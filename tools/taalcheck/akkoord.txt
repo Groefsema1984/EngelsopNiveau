@@ -136,6 +136,7 @@ FILE_EXTENSIONS_CASE | pdf | Printen of als pdf bewaren
 FINAL_ADVERB_COMMA |  however | Gebruik meer verbindingswoorden, zoals because, so of however.
 FIRST_OF_ALL | First of all | 2This is a pity, because cooking is one of the most useful skills you can learn. First of all, it saves money. A simple pasta dish made at home costs about a qu
 FIRST_OF_ALL | First of all | Ask a group of sixteen-year-olds what they had for dinner yesterday, and many will name a ready meal, a pizza from the freezer or a takeaway. Only a few will sa
+FRIES | fries | Een Amerikaan zegt fries. Wat zegt een Brit?
 HAAS_ALTIJD | haas is | Een haas is in het Engels a hare.
 HAVE_PART_AGREEMENT | broke | He has broke his arm twice since January.
 HAVE_PART_AGREEMENT | broke | He has broke his arm.
@@ -383,7 +384,9 @@ MORFOLOGIK_RULE_NL_NL | wordfreq | Bron van de woordlijst: wordfreq van Robyn Sp
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | Œuf | Œuf is Frans. In het Engels is het egg.
+MOVIE_THEATER_CINEMA | movie theater | Jake (New York): Let's meet at the subway. Then we go to the movie theater.
 NL_CHECKCASE_JR | Jr | Martin Luther King Jr.
+NL_MULTITOKEN_SPELLING_TWO | Amerikanen football | Welke sport noemen Amerikanen football?
 NL_MULTITOKEN_SPELLING_TWO | New York | We have bought the tickets. We ___ visit New York in May.
 NL_MULTITOKEN_SPELLING_TWO | any more | Wel: eerst nervous, aan het eind not nervous any more.
 NL_MULTITOKEN_SPELLING_TWO | any more | not on Friday any more: daar was de training eerst.
@@ -394,6 +397,7 @@ NL_MULTITOKEN_SPELLING_TWO | call off | call off past hier niet. Het goede woord
 NL_MULTITOKEN_SPELLING_TWO | did went | Je koos did went. Dat past hier niet.
 NL_MULTITOKEN_SPELLING_TWO | go ahead | Het programma gaat wel door: will still go ahead!
 NL_MULTITOKEN_SPELLING_TWO | little energy | De tekst zegt niet dat koala's lui zijn. Er staat: That is because their food gives them very little energy.
+NL_MULTITOKEN_SPELLING_TWO | national park | Op een bord in de Verenigde Staten staat: Welcome to Yellowstone, America's first national park (1872). Stay at least 25 yards away from bison. Do not feed the 
 NL_MULTITOKEN_SPELLING_TWO | new school | Je Engelse vriendin Amy schreef: What is your new school like? Do you like your teachers? Je antwoordt. Welk antwoord is het best?
 NL_MULTITOKEN_SPELLING_TWO | town hall | town hall is een ander woord. dorp = village.
 NL_MULTITOKEN_SPELLING_TWO | town hall | town hall is een ander woord. haven = harbour.
@@ -404,6 +408,7 @@ NL_MULTITOKEN_SPELLING_TWO | town hall | town hall past hier niet. Het goede woo
 NL_MULTITOKEN_SPELLING_TWO | watch a | Je vriend zegt: Let's watch a film. Jij wilt liever voetballen. Wat zeg je?
 NL_MULTITOKEN_SPELLING_TWO | watch a | We watch a film last night.
 NL_MULTITOKEN_SPELLING_TWO | where I | Tweede voorwaardelijke zin: If + past simple, + would + hele werkwoord. Indirecte rede: She told me that she was tired. Een ingesloten vraag heeft de gewone woo
+NL_SIMPLE_REPLACE_ALL_IN | All in | 4. Sluit af met een conclusie: All in all…
 NL_SIMPLE_REPLACE_ALL_IN | All in | Een korte opiniërende tekst: noem je standpunt (I believe…, In my opinion…), geef minstens twee argumenten met signaalwoorden (firstly, moreover, for example), 
 NL_SIMPLE_REPLACE_ALL_OVER | all over | De lijdende vorm gebruik je als het belangrijker is wat er gebeurt dan wie het doet: be + voltooid deelwoord. English is spoken all over the world. The bridge w
 NL_SIMPLE_REPLACE_ALL_OVER | all over | • all over
@@ -413,6 +418,7 @@ NL_SIMPLE_REPLACE_BACK_UP | back up | back up past hier niet. Het goede woord be
 NL_SIMPLE_REPLACE_BACK_UP | back up | fall through betekent: niet doorgaan, mislukken. back up past daar niet bij.
 NL_SIMPLE_REPLACE_CHILL_OUT | chill out | active betekent: actief. chill out past daar niet bij.
 NL_SIMPLE_REPLACE_CHILL_OUT | chill out | tired betekent: moe. chill out past daar niet bij.
+NL_SIMPLE_REPLACE_FISH_AND_CHIPS | fish and chips | Wat kost fish and chips?
 NL_SIMPLE_REPLACE_HAT | hat | Dat is your hat. Je hoorde your swimsuit.
 NL_SIMPLE_REPLACE_HAT | hat | Een hoed is in het Engels a hat.
 NL_SIMPLE_REPLACE_HAT | hat | Een muts is in het Engels a woolly hat.
@@ -429,6 +435,7 @@ NL_SIMPLE_REPLACE_ITS | its | its = zijn of haar (van een ding of dier)
 NL_SIMPLE_REPLACE_ITS | its | my (mijn), your (jouw / jullie), his (zijn, van een jongen of man), her (haar, van een meisje of vrouw), its (van een ding of dier), our (ons / onze), their (hu
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer mag je NIET met een opblaasbeest zwemmen?
 NL_SIMPLE_REPLACE_MUST_HAVE | must have | Het gaat om het verleden: must have.
+NL_SIMPLE_REPLACE_MUST_HAVE | must have | • must have been: vrijwel zeker over het verleden.
 NL_SIMPLE_REPLACE_NIET_TE | NIET te | Wat hoef je NIET te hebben?
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
@@ -537,6 +544,7 @@ SEND_AN_EMAIL | Send an email to | Are you 16 or older? Do you like working with
 SENTENCE_END_CONTRACT | you're | Het is you're. you're = you are.
 SINCE_FOR | since | 2I have worked in a shop since two years.
 SINGULAR_AGREEMENT_SENT_START | are | My cat are black.
+SINT_X | St Patrick's | St Patrick's Day
 SOCIAL_MEDIA_DINGES | Social media are | Iemand zegt: Social media are dangerous. Je bent het er deels mee eens, maar je wilt zeggen dat ze helpen contact te houden met vrienden.
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Across | 2Across the room sat another candidate, a young man in a suit that was slightly too big for him. He was mouthing something to himself, and every few seconds he 
 SPACE_BETWEEN_NUMBER_AND_WORD | 2Critics | 2Critics have a name for this kind of travel: voluntourism. Their main objection is that many projects are designed for the volunteers rather than for the local

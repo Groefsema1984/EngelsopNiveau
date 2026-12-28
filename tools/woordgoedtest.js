@@ -1,5 +1,5 @@
 // Woorden zelf typen (keuring 16, ronde 27-12): een goed Engels woord telt goed, de spelling blijft streng.
-// - W*.vertalen: lidwoord en to mogen, Amerikaanse spelling mag, vaste extra's (school uniform, misty ...) tellen goed;
+// - W*.vertalen: lidwoord (bij een zelfstandig naamwoord) en to (bij een werkwoord) mogen, Amerikaanse spelling mag, vaste extra's (school uniform, misty ...) tellen goed;
 //   geen foute keuze in dezelfde vraag die ook goed zou tellen; het antwoord staat nooit al in de vraag; geen plaatje bij de vraag.
 // - W*.context: alleen de rest van het woord (na de gegeven beginletter) telt goed.
 // - woordtrainer en woordenschatmeter (wtIsGoed): synoniemen met dezelfde betekenis, lidwoord, Amerikaanse spelling.
@@ -41,7 +41,11 @@ const r=vm.runInContext(`(function(){
       if(/<span class="plaatje"|<i class="ik|[\\u{1F300}-\\u{1FAFF}\\u2600-\\u27BF]/u.test(String(it.vraag))) fout.push(ld.id+': plaatje bij de vraag: '+kaal(it.vraag));
       const alle=[e.w].concat(ld.alt?ld.alt(it.v):[]).map(x=>normTekst(x));
       (it.v.f||[]).forEach(f=>{ if(alle.includes(normTekst(f))) fout.push(ld.id+': foute keuze '+f+' telt ook goed bij '+e.w) });
-      if(it.vorm==='open'){ for(const t of ['the '+e.w,'to '+e.w]) if(!goed(it,t)) fout.push(ld.id+' "'+t+'" telt fout') }
+      // ronde 28-12: "to" alleen bij een werkwoord; the/a/an alleen bij een zelfstandig naamwoord ("to guest", "a excited" fout)
+      if(it.vorm==='open'){ const ww=WOORD_IS_WERKWOORD(e)||WOORD_NL_WW(e);
+        if(ww&&!/^to /.test(e.w)&&!goed(it,'to '+e.w)) fout.push(ld.id+' "to '+e.w+'" telt fout');
+        if(!ww&&/^(to|the|a|an) /.test(String(e.w))===false&&goed(it,'to '+e.w)) fout.push(ld.id+' "to '+e.w+'" telt goed, maar '+e.w+' is geen werkwoord');
+        if(ww&&!/^(the|a|an|to) /.test(e.w)&&goed(it,'the '+e.w)) fout.push(ld.id+' "the '+e.w+'" telt goed, maar '+e.w+' is een werkwoord') }
     } }
   // ook betekenis: het antwoord staat niet al in de vraag
   for(const ld of LDS.filter(l=>l.dom==='W'&&/[.]betekenis$/.test(l.id))) for(let s=1;s<40;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3}) }catch(e){ continue }
