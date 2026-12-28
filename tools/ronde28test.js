@@ -41,6 +41,7 @@ const r=vm.runInContext(`(function(){
   // 7. woordenschat: arm, synoniemen, to/a/an
   const W=(w)=>{ for(const ld of LDS.filter(l=>/\\.vertalen$/.test(l.id))) for(let s=1;s<150;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'open'}) }catch(e){ continue } if(it&&it.v&&it.v.e&&it.v.e.w===w) return {ld,it} } return null };
   [['customer','client'],['angry','mad'],['exam','examination'],['stairs','staircase'],['device','appliance']].forEach(([w,x])=>{ const r=W(w); if(r&&!nk(r.ld,r.it,x)) fout.push(x+' bij '+w+' telt fout') });
+  [['swing','a swing'],['swing','the swing'],['wing','a wing'],['wing','the wing'],['fish','a fish']].forEach(([w,x])=>{ const r=W(w); if(r&&!nk(r.ld,r.it,x)) fout.push(x+' telt fout') });
   [['timetable','to timetable'],['timetable','an timetable'],['guest','to guest'],['excited','a excited']].forEach(([w,x])=>{ const r=W(w); if(r&&nk(r.ld,r.it,x)) fout.push(x+' telt goed') });
   { const r=W('poor'); if(r&&!/niet rijk/.test(kaal(r.it.vraag))) fout.push('arm zonder (niet rijk)') }
   return {fout,n,zelfde} })()`,ctx);

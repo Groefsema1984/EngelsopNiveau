@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '0e32296160';
+const BOUW = 'cd038b47b0';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1465,7 +1465,7 @@ function foutenbank(it,res){
   const zf=res.zeker===true;   // alleen als het kind echt Zeker koos (niet bij zeker=null: uitgewerkt voorbeeld, opdracht)
   const basis=f&&(!f.opgelost||f.na)?f:{keer:0,t0:nu};   // fout bij de week-terugkomst: verder op het oude item (keer, zf)
   S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,
-    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
+    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:(res.vormWeer&&!basis.keer?1:2), vormWeer:!!res.vormWeer, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
 }
 const NOODREM_DAGEN = 2;
 // Na de noodrem: een opgave uit een leerdoel dat de leerling al beheerst (liefst hetzelfde domein), zodat de ronde
@@ -12282,7 +12282,11 @@ function woordVormen(x){
     ld.alt=v=>{ const r=(oud(v)||[]), e=v&&v.e||{};
       let ww=false; try{ ww=typeof WOORD_IS_WERKWOORD==='function'&&(WOORD_IS_WERKWOORD(e)||WOORD_NL_WW(e)) }catch(x){}
       const w0=String(e.w||'').toLowerCase();
-      let bnw=/(ed|ful|ous|ive|ic|able|ible|ish|less|ing)$/.test(w0)&&!/(table|cable)$/.test(w0)&&!/(thing|ring|ceiling|building|meeting|evening|morning|painting|wedding|ic)$/.test(w0)&&!/(music|traffic|topic|clinic|picnic|republic|public)$/.test(w0);
+      // bijvoeglijk naamwoord: sterke Engelse uitgang, of een zwakke uitgang (-ed, -ing, -ish, -ic) met een Nederlandse
+      // betekenis die er ook zo uitziet; swing = schommel, wing = vleugel en fish = vis blijven zo zelfstandig naamwoord
+      const bet0=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+      const nlBnw=/(ig|lijk|isch|baar|loos|zaam|ief|eus|end|d|t|en|lands)$/.test(bet0)&&!/\d/.test(String(e.bet||''))||/^(saai|moe|bang|gul|duur|druk|ruim|vol)$/.test(bet0);
+      let bnw=(/(ful|ous|ive|able|ible|less)$/.test(w0)&&!/(table|cable)$/.test(w0)||/(ed|ic|ish|ing)$/.test(w0)&&nlBnw)&&!/(thing|ring|ceiling|building|meeting|evening|morning|painting|wedding)$/.test(w0)&&!/(music|traffic|topic|clinic|picnic|republic|public|attic)$/.test(w0);
       try{ if(typeof WOORD_GEEN_MV!=='undefined'&&WOORD_GEEN_MV.test(w0)&&!/^(today|tomorrow|money|homework|advice|furniture|luggage|rubbish|research|evidence|weather|information|music|news|traffic|left|right|science|maths|history|geography|football|summer|autumn|winter|spring|sleep|heat|thunder|lightning|snow|rain|fur|hair|health|knowledge|equipment|accommodation|change|live|enter|second|third|first|welfare|unemployment|pollution|tolerance|surveillance|legislation)$/.test(w0)) bnw=true }catch(x){}
       return r.filter(x=>{ const m=String(x).match(/^(to|a|an|the) (.+)$/i); if(!m) return true;
         // staat het woord zelf al met to of een lidwoord in de lijst, dan laten we het staan
@@ -12850,6 +12854,7 @@ function indienen(zeker){
   if(!heeftAntwoord()){ melding(leegMelding()); return }
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker; if(Q.hint.vorm) res.woordvorm=true }   // woordvorm: betekenis was al goed
+  if(Q.hint&&Q.hint.vorm&&!res.goed&&res.mis==='woordvorm'){ res.zeker=null; res.vormWeer=true }   // weer een woordvorm: het woord kent het kind, dus geen zekere fout; de vorm komt nog één keer terug (melding Engels 28-12, keuring 16)
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
   if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   // verbetervraag: na een tweede foute verbetering kiest het kind uit drie verbeteringen (de eerste poging telt; 27-12)

@@ -57,7 +57,11 @@
     ld.alt=v=>{ const r=(oud(v)||[]), e=v&&v.e||{};
       let ww=false; try{ ww=typeof WOORD_IS_WERKWOORD==='function'&&(WOORD_IS_WERKWOORD(e)||WOORD_NL_WW(e)) }catch(x){}
       const w0=String(e.w||'').toLowerCase();
-      let bnw=/(ed|ful|ous|ive|ic|able|ible|ish|less|ing)$/.test(w0)&&!/(table|cable)$/.test(w0)&&!/(thing|ring|ceiling|building|meeting|evening|morning|painting|wedding|ic)$/.test(w0)&&!/(music|traffic|topic|clinic|picnic|republic|public)$/.test(w0);
+      // bijvoeglijk naamwoord: sterke Engelse uitgang, of een zwakke uitgang (-ed, -ing, -ish, -ic) met een Nederlandse
+      // betekenis die er ook zo uitziet; swing = schommel, wing = vleugel en fish = vis blijven zo zelfstandig naamwoord
+      const bet0=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+      const nlBnw=/(ig|lijk|isch|baar|loos|zaam|ief|eus|end|d|t|en|lands)$/.test(bet0)&&!/\d/.test(String(e.bet||''))||/^(saai|moe|bang|gul|duur|druk|ruim|vol)$/.test(bet0);
+      let bnw=(/(ful|ous|ive|able|ible|less)$/.test(w0)&&!/(table|cable)$/.test(w0)||/(ed|ic|ish|ing)$/.test(w0)&&nlBnw)&&!/(thing|ring|ceiling|building|meeting|evening|morning|painting|wedding)$/.test(w0)&&!/(music|traffic|topic|clinic|picnic|republic|public|attic)$/.test(w0);
       try{ if(typeof WOORD_GEEN_MV!=='undefined'&&WOORD_GEEN_MV.test(w0)&&!/^(today|tomorrow|money|homework|advice|furniture|luggage|rubbish|research|evidence|weather|information|music|news|traffic|left|right|science|maths|history|geography|football|summer|autumn|winter|spring|sleep|heat|thunder|lightning|snow|rain|fur|hair|health|knowledge|equipment|accommodation|change|live|enter|second|third|first|welfare|unemployment|pollution|tolerance|surveillance|legislation)$/.test(w0)) bnw=true }catch(x){}
       return r.filter(x=>{ const m=String(x).match(/^(to|a|an|the) (.+)$/i); if(!m) return true;
         // staat het woord zelf al met to of een lidwoord in de lijst, dan laten we het staan
