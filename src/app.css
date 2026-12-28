@@ -707,3 +707,7 @@ body.filmopen{overflow:hidden}
 .groeitoets p{margin:0 0 8px}
 .tijdenkaart{max-width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto}
 .tijdenkaart li{margin-bottom:10px;line-height:1.4}
+
+.schrmoet{border:1px solid var(--lijn);border-radius:8px;padding:10px 14px;margin-top:10px}.schrmoet ol{margin:6px 0 0 18px;padding:0}
+.schrplan{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid var(--lijn);border-radius:8px;margin:2px 0 8px;background:var(--kaart);color:inherit}
+.schrvorig{border-left:4px solid var(--knop)}

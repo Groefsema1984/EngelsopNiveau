@@ -49,6 +49,13 @@ const r=vm.runInContext(`(function(){
     const nb=ld.pool.filter(q=>q.bron).length; if(nb<4) fout.push(ld.id+': '+nb+' bronvragen');
     for(let s=1;s<120;s++){ const it=maakItem(ld.id,{seed:s,trede:3}); if(it.v&&it.v.bron&&it.vorm!=='mc'){ fout.push(ld.id+': bronvraag als '+it.vorm); break }
       if(it.vorm==='koppel'&&it.paren.some(p=>/<br>/.test(p[0]))){ fout.push(ld.id+': bron in een koppelset'); break } } }
+  // 9. schrijfopdracht zoals bij Taal: "Dit moet in je tekst", een planvakje per onderdeel, voorbeeld als hulp, check van de vorige keer
+  for(const o of SCHRIJFOPDRACHTEN){ SCHR={o,tekst:'',fase:'schrijf',na:null,vink:{},plan:[],start:0}; const h=SCHERMEN.schrijfOpdracht();
+    if(!/Dit moet in je tekst/.test(h)) fout.push(o.id+': geen Dit moet in je tekst');
+    if((h.match(/class="schrplan"/g)||[]).length!==o.punten.length) fout.push(o.id+': niet één planvakje per onderdeel');
+    if(!/als hulp gebruiken/.test(h)) fout.push(o.id+': geen voorbeeld als hulp');
+    SCHR.na={n:3,punten:[{t:o.punten[0][0],ok:false}],fouten:[]}; if(!/Check van de app/.test(SCHERMEN.schrijfOpdracht())) fout.push(o.id+': geen check van de vorige keer') }
+  SCHR=null;
   return {fout,n,zelfde} })()`,ctx);
 if(r.fout.length){ console.log('FOUT ronde 28-12 ('+r.fout.length+'):\n'+r.fout.slice(0,30).join('\n')); process.exit(1) }
 console.log('OK ronde 28-12: dictee-hoofdletter, Amerikaanse spelling, groep 3-4 zonder dubbele zin, hele zin goed, Andere uitleg anders ('+r.zelfde+' van '+r.n+' nog gelijk), geen @, synoniemen en lidwoorden.');
