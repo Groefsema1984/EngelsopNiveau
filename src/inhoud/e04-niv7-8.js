@@ -110,18 +110,18 @@ TEKSTE(7,{titel:'Message board: what\'s your best holiday?',tekst:['@Jade_14: Mi
 
 // ---------- Niveau 7: grammatica en schrijven ----------
 PGO({id:'G7.simplecont',niv:7,dom:'G',sub:'werkwoorden',naam:'Present simple of present continuous?',opdracht:'Kies of schrijf de goede vorm.',
-  uitleg:'<b>Present simple</b>: gewoontes en feiten ([[every day, usually, often, never]]): [[She plays tennis on Mondays.]] <b>Present continuous</b>: nu bezig of tijdelijk ([[now, at the moment, look!, this week]]): [[She is playing tennis now.]] Werkwoorden als [[like, know, want, need]] staan bijna nooit in de -ing-vorm.'},[
+  uitleg:'<b>Present simple</b>: gewoontes en feiten ([[every day, usually, often, never]]): [[She plays tennis on Mondays.]] <b>Present continuous</b>: nu bezig of tijdelijk ([[now, at the moment, look!, this week]]): [[She is playing tennis now.]] Let op: [[like, know, want, need]] zijn geen acties. Ze krijgen geen -ing, ook niet bij [[now]]: [[I want a drink now.]]'},[
   '@I usually ___ (walk) to school, but today I\'m taking the bus.|walk|am walking§Usually: gewoonte, dus present simple.|walks§Bij I: geen -s.',
   '@Look! It ___ (snow)!|is snowing|snows§Look! Het gebeurt nu: present continuous.|snowing§Je mist is.',
-  '@My dad ___ (work) in a hospital.|works|is working§Een feit (zijn baan): present simple.|work§Bij my dad: -s.',
+  '@My dad ___ (work) in a hospital every day.|works|is working§Every day: een gewoonte, dus present simple.|work§Bij my dad: -s.',
   '@Be quiet! The baby ___ (sleep).|is sleeping|sleeps§Be quiet! Het gebeurt nu.|sleep§Bij the baby: is sleeping.',
   '@Water ___ (boil) at 100 degrees.|boils|is boiling§Een feit dat altijd waar is: present simple.|boil§Water (it): -s.',
-  '@I ___ (know) the answer!|know|am knowing§Know staat bijna nooit in de -ing-vorm.|knows§Bij I: geen -s.',
+  '@Oh, now I ___ (know) the answer!|know|am knowing§Er staat now. Maar [[know]] is geen actie: geen -ing, ook niet bij now.|knows§Bij I: geen -s.',
   '@We ___ (have) dinner at the moment. Can I call you back?|are having|have§At the moment: present continuous (have = eten hier).|has§Bij we: are having.',
   '@She never ___ (drink) coffee.|drinks|is drinking§Never: gewoonte, present simple.|drink§Bij she: -s.',
   '@Listen! Somebody ___ (knock) at the door.|is knocking|knocks§Listen! Het gebeurt nu: present continuous.|knocking§Je mist is.',
   '@The sun ___ (rise) in the east.|rises|is rising§Een feit dat altijd waar is: present simple.|rise§The sun (it): -s.',
-  '@I ___ (want) a new phone for my birthday.|want|am wanting§Want staat bijna nooit in de -ing-vorm.|wants§Bij I: geen -s.',
+  '@I\'m so thirsty! I ___ (want) a glass of water right now.|want|am wanting§Er staat right now. Maar [[want]] is geen actie: geen -ing, ook niet bij now.|wants§Bij I: geen -s.',
   '@This week my aunt ___ (stay) with us.|is staying|stays§This week: tijdelijk, dus present continuous.|stay§Bij my aunt: is staying.',
   '@We often ___ (go) camping in the summer.|go|are going§Often: gewoonte, dus present simple.|goes§Bij we: geen -s.']);
 PGO({id:'G7.goingto',niv:7,dom:'G',sub:'werkwoorden',naam:'Toekomst met going to',opdracht:'Maak de zin af met <b>going to</b>.',
@@ -351,12 +351,12 @@ TEKSTE(8,{titel:'Why do cats purr?',tekst:['Everybody knows that cats purr when 
 // ---------- Niveau 8: grammatica en schrijven ----------
 PGO({id:'G8.pastcont',niv:8,dom:'G',sub:'werkwoorden',naam:'Past simple en past continuous',opdracht:'Kies of schrijf de goede vorm.',
   uitleg:'<b>Past continuous</b> ([[was / were + -ing]]): iets was bezig in het verleden. <b>Past simple</b>: een korte actie die gebeurde. Vaak samen: [[I was watching TV when the phone rang.]] Na [[while]] staat meestal de past continuous.'},[
-  '@I ___ (read) a book when the lights went out.|was reading|read§Het lezen was bezig toen het licht uitging: past continuous.|were reading§Bij I: was.',
+  '@I ___ (read) a book in bed when suddenly the lights went out.|was reading|read§Het lezen was bezig toen plotseling het licht uitging: past continuous.|were reading§Bij I: was.',
   '@While we were walking home, it ___ (start) to rain.|started|was starting§De korte actie (het begon te regenen): past simple.|starts§Het gebeurde in het verleden.',
   '@They ___ (play) football when Tom broke his leg.|were playing|was playing§Bij they: were.|played§Het voetballen was bezig: past continuous.',
   '@What ___ you doing at eight o\'clock last night?|were|was§Bij you: were.|did§Bij doing hoort was/were.',
   '@She ___ (fall) asleep while she was watching the film.|fell|was falling§Korte actie: past simple. fall → fell.|falled§fall is onregelmatig: fell.',
-  '@When I arrived, my parents ___ (cook) dinner.|were cooking|cooked§Ze waren al bezig toen ik aankwam: past continuous.|was cooking§Bij my parents (they): were.',
+  '@When I arrived, my parents ___ (cook) dinner. It was almost ready.|were cooking|cooked§Ze waren al bezig toen ik aankwam (het eten was bijna klaar): past continuous.|was cooking§Bij my parents (they): were.',
   '@The phone rang while I ___ (have) a shower.|was having|had§Het douchen was bezig toen de telefoon ging: past continuous.|were having§Bij I: was.',
   '@We ___ (sit) in the garden when it started to snow.|were sitting|sat§Het zitten was bezig: past continuous.|was sitting§Bij we: were.',
   '@He ___ (see) an accident while he was cycling to school.|saw|was seeing§Korte actie: past simple. see → saw.|seed§see is onregelmatig: saw.',
@@ -370,12 +370,12 @@ PGO({id:'G8.toekomst',niv:8,dom:'G',sub:'werkwoorden',naam:'will of going to?',o
   '@We have bought the tickets. We ___ visit New York in May.|are going to|will§Het plan stond al vast: going to.|is going to§Bij we hoort are, niet is.',
   '@I promise I ___ tell anyone.|won\'t|am not going to§Een belofte: will (won\'t).|don\'t§Het gaat om de toekomst: won\'t.',
   '@I think Spain ___ win the World Cup.|will|is going§Een voorspelling met I think: will.|wins§Het gaat om de toekomst: will win.',
-  '@Look out! You ___ fall!|are going to|will§Je ziet het al gebeuren: going to.|is going to§Bij you hoort are, niet is.',
+  '@Mum and Dad have already decided. They ___ buy a new car next week.|are going to|will§Het plan stond al vast: going to.|is going to§Bij they hoort are, niet is.',
   '@That bag looks heavy. I ___ carry it for you.|\'ll|am going to§Een aanbod op het moment zelf: I\'ll.|carry§Het gaat om de toekomst: I\'ll carry.',
   '@I\'m hungry. – I ___ make you a sandwich.|\'ll|am going to§Een aanbod op het moment zelf: I\'ll.|make§Het gaat om de toekomst: I\'ll make.',
   '@She has booked a flight. She ___ fly to Rome on Friday.|is going to|will§Het plan stond al vast: going to.|are going to§Bij she hoort is, niet are.',
   '@Don\'t worry, I ___ forget your birthday.|won\'t|am not going to§Een belofte: won\'t.|don\'t§Het gaat om de toekomst: won\'t.',
-  '@Look at the sky! It ___ rain.|is going to|will§Je ziet de wolken al: going to.|are going to§Bij it hoort is.',
+  '@Look at those dark clouds over the sea! It ___ rain.|is going to|will§Je ziet de wolken al: going to.|are going to§Bij it hoort is.',
   '@I think robots ___ do a lot of our work in the future.|will|are going§Je mist to. Bij een voorspelling met I think gebruik je will.|did§Het gaat om de toekomst, niet om het verleden: will.',
   '@We have decided. We ___ paint the room blue.|are going to|will§Het besluit is al genomen: going to.|is going to§Bij we hoort are.',
   '@The door is open. – Oh, I ___ close it.|\'ll|am going to§Een besluit op het moment zelf: I\'ll.|closed§Het gaat om de toekomst: I\'ll close.']);
