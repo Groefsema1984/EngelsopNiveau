@@ -692,5 +692,13 @@ body.filmopen{overflow:hidden}
 .ettabel td{overflow-wrap:break-word}
 @media (max-width:420px){.ettabel{font-size:.85em}.ettabel td,.ettabel th{padding:6px 4px}.ettabel td+td{hyphens:auto;-webkit-hyphens:auto}}
 .sabkies{display:grid;gap:8px;margin-top:10px}   /* verbetervraag: kiezen uit drie (27-12) */
+
+/* beslisschema werkwoordspelling: stap voor stap tikken, dan zelf schrijven */
+.wwschema{margin-top:14px}
+.wwstap{margin:12px 0;padding:10px 12px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--kaart));border-radius:6px}
+.wwstap .label{margin:0 0 8px;font-weight:700}
+.wwstap .nr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--knop);color:#fff;font-size:14px;margin-right:6px}
+.wwstap .opties{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.wwfb{margin:8px 0 0}
 .tijdenkaart{max-width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto}
 .tijdenkaart li{margin-bottom:10px;line-height:1.4}
