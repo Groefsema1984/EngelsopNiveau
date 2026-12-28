@@ -372,7 +372,7 @@ function nakijk(){
 }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
-  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))   /* twee buurletters verwisseld: affodr (melding Engels 28-12) */ }
 
 // uitwerking van een opgave en andere uitleg
 function uitwerkingHtml(it){

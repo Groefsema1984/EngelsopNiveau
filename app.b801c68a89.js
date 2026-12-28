@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '07876f3769';
+const BOUW = 'b801c68a89';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1209,7 +1209,7 @@ function nakijk(){
 }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
-  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))   /* twee buurletters verwisseld: affodr (melding Engels 28-12) */ }
 
 // uitwerking van een opgave en andere uitleg
 function uitwerkingHtml(it){
@@ -1416,7 +1416,7 @@ function verwerk(it,res){
   else if(it.vorm==='schema'){ if(x.tr===0) x.tr=res.goed?2:1 }   // het schema is een steunvraag: een nieuw leerdoel gaat hooguit naar trede 2 (keuring 16 r3)
   else if(x.tr===0&&it.trede!==1){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
   // groep 3-4 (niveau 1-2): twee voorbeeldbeurten (trede 1) voordat het kind zelf ophaalt (rapport 22-12 punt 4.2, Káldi e.a. 2025)
-  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)){ x.t1r=1 } else { x.tr=2; delete x.t1r } }
+  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)&&!(res.goed&&(S.rec||[]).slice(-2).join('')==='11')){   /* goed, en de vorige twee zelfstandige antwoorden op het eigen niveau (S.rec) ook goed: meteen zelf doen, geen tweede voorbeeldbeurt (leerroute 28-12, Kalyuga 2007) */ x.t1r=1 } else { x.tr=2; delete x.t1r } }
   else if(it.trede===2){ if(res.goed){ x.tr=3; x.frij=0 } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
   else if(res.metHint){ x.rij=0; if(!res.goed){ x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
   else { if(res.goed){ x.rij=(x.rij||0)+1; x.frij=0 } else { x.rij=0; x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
@@ -1430,6 +1430,10 @@ function verwerk(it,res){
   // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
+  // plaatsingscontrole na de instaptoets (leerroute 28-12): de eerste 20 opgaven. 90% of meer goed = voorstel een niveau omhoog.
+  // alleen zelfstandige opgaven op het eigen niveau: geen lager niveau, geen Vooruit, geen spiegel-, succes- of instapvraag (keuring 16)
+  if(S.plaatsCheck&&S.plaatsCheck.niv===S.niv&&it.niv===S.niv&&it.trede===3&&!it.vooruit&&!['spiegel','instap','succes'].includes(it.bron)){ const P=S.plaatsCheck; P.n++; if(res.goed) P.g++;
+    if(P.n>=20){ if(P.g/P.n>=.9&&S.niv<nivMax()) S.plaatsVoorstel=S.niv+1; delete S.plaatsCheck } }
   werkDomBij(it.niv,it.dom);
   // 5. log voor de Sheet
   if(!res.goed&&it.trede!==1) event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:TREDE_LABEL[it.vorm]||it.vorm,trede:it.trede,
@@ -1520,11 +1524,18 @@ function volgende(ctx){
   let kand=LDS.filter(l=>l.niv===niv&&l.dom===doms[0]&&(!ctx.sub||l.sub===ctx.sub));
   // af en toe onderhoud van lagere niveaus; vaker (35%) in een domein waar de instaptoets een lager niveau aangaf, tot dat lagere niveau op 80% staat
   const prof=S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[doms[0]]; const zwakDom=ctx.modus==='slim'&&prof&&prof<niv&&domB(prof,doms[0])<DREMPEL;
-  if(ctx.modus==='slim'&&Math.random()<(zwakDom?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
+  if(ctx.modus==='slim'&&Math.random()<((zwakDom||zwakNu())?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
   if(!kand.length) kand=LDS.filter(l=>l.niv===niv);
-  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
+  // Vooruit (leerroute 28-12): staat dit domein op 80% of meer, dan 30% kans op een leerdoel van het volgende niveau in dat domein.
+  // Telt niet mee voor toets, diploma, ouder of school: alleen het leerdoel zelf groeit.
+  let vooruit=false;
+  if(ctx.modus==='slim'&&!ctx.sub&&niv===S.niv&&niv<nivMax()&&domB(niv,doms[0])>=DREMPEL&&Math.random()<.3){ const v=LDS.filter(l=>l.niv===niv+1&&l.dom===doms[0]&&!l.regio); if(v.length){ kand=v; vooruit=true } }
+  // sterk kind (85% of meer goed): eerst de leerdoelen afmaken die al begonnen zijn, pas daarna nieuwe (het kind ziet iets af)
+  const bezig=sterkNu()?kand.filter(l=>{ const x=ldS(l.id); return x.n>0&&x.b<DREMPEL }).length:0;
+  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) + (bezig>=3?(x.n>0&&x.b<DREMPEL?40:x.n===0?-40:0):0) };
   kand.sort((a,b)=>score(b)-score(a));
-  return itemVoor(kand[0].id);
+  const it=itemVoor(kand[0].id); if(vooruit&&it) it.vooruit=true;
+  return it;
 }
 // Afwisselregel (standaardroutine vraagvormen): nooit meer dan twee keer achter elkaar meerkeuze als het leerdoel ook een andere vorm heeft.
 // groep 3-4: een nieuw leerdoel met een uitgewerkt voorbeeld (stappen) begint met 2 voorbeeldbeurten. Alleen voor een kind dat zelf op
@@ -1582,8 +1593,22 @@ function checkVastgelopen(){
   event({t:'signaal',soort:'vastgelopen',niveau:S.niv,leerdoelen:zwak.map(l=>l.id).join(' '),pGoed:Math.round(100*laatste.reduce((a,b)=>a+b,0)/10)});
   bewaar(); return true;
 }
+// Voorstel na de plaatsingscontrole: het kind kiest zelf of het een niveau omhoog gaat.
+function plaatsOmhoog(){ if(S.plaatsVoorstel!==S.niv+1||S.niv>=nivMax()) return go('home'); const van=S.niv; S.niv=van+1; S.max=Math.max(S.max||0,S.niv); S.rec=[]; S.recNiv=S.niv; delete S.plaatsVoorstel;
+  DOMEINEN.forEach(d=>werkDomBij(S.niv,d.id)); event({t:'niveau',van,naar:S.niv,reden:'plaatsingscontrole omhoog'}); bewaar(); go('home') }
+function plaatsNee(){ delete S.plaatsVoorstel; bewaar(); go('home') }
+// Hoe het nu gaat over de laatste 10 zelfstandige antwoorden op het eigen niveau (leerroute 28-12)
+const recP = () => { const r=(S.rec||[]).slice(-10); return r.length>=10?r.reduce((a,b)=>a+b,0)/r.length:null };
+const zwakNu = () => { const p=recP(); return p!==null&&p<.5 };
+const sterkNu = () => { const p=recP(); return p!==null&&p>=.85 };
+// Korte vaste zinnen voor groep 3-6 (melding Engels 28-12)
+const kortZin = () => /^groep [3-6]$/.test(String(S.klas||'')) || (!S.klas&&(S.niv||1)<=4);
 function checkNiveauOmlaag(){
-  if(!S.niv||S.niv<=nivMin()||S.recNiv!==S.niv||S.rec.length<24) return false;
+  // plaatsingscontrole: onder 40% goed na 10 opgaven gaat het niveau eerder terug (leerroute 28-12)
+  const P=S.plaatsCheck; if(P&&P.niv===S.niv&&S.niv>nivMin()&&P.n>=10&&P.g/P.n<.4){ const van=S.niv; S.niv=van-1; S.rec=[]; S.recNiv=S.niv; delete S.plaatsCheck; delete S.plaatsVoorstel;
+    event({t:'niveau',van,naar:S.niv,reden:'plaatsingscontrole'}); bewaar(); return true }
+  // na 14 zelfstandige antwoorden in plaats van 24 (leerroute 28-12: een zwak kind zit anders te lang te laag te scoren)
+  if(!S.niv||S.niv<=nivMin()||S.recNiv!==S.niv||S.rec.length<14) return false;
   const p=S.rec.reduce((a,b)=>a+b,0)/S.rec.length;
   if(p>=.4) return false;
   const van=S.niv; S.niv=van-1; S.rec=[]; S.recNiv=S.niv;
@@ -2277,7 +2302,7 @@ function TEKSTEN_EN_tel(niv){ return TEKSTEN_EN.filter(x=>x.niv===niv).length }
 function TEKSTE(niv,t){ t.niv=niv; t.id='e'+niv+'.'+(TEKSTEN_EN_tel(niv)+1); TEKSTEN_EN.push(t); if(typeof TEKSTEN!=='undefined') TEKSTEN.push(t); return t }
 function tekstHtmlEN(t,nummer){ return `<div lang="en"><h4>${esc(t.titel)}</h4>${t.tekst.map((a,i)=>`<p>${nummer&&t.tekst.length>2?`<span class="nr">${i+1}</span>`:''}${a}</p>`).join('')}</div>${t.bron?`<p class="zacht klein">${esc(t.bron)}</p>`:''}` }
 // Engelse examenvraag ('EN:' vooraan): vraag en keuzes Engels tonen en met de Engelse stem lezen, zonder 'EN:' in beeld
-const enVraag=q=>{ if(!/^EN:/.test(q.vraag)) return q; q.vraag='[['+q.vraag.slice(3).replace(/\[\[|\]\]/g,'').trim()+']]'; q.goed='@'+q.goed; q.fout=q.fout.map(f=>{ f=f.slice(); f[0]='@'+f[0]; return f }); return q };
+const enVraag=q=>{ if(!/^EN:/.test(q.vraag)) return q; q.vraag='[['+q.vraag.slice(3).replace(/\[\[|\]\]/g,'').trim()+']]'; const at=x=>/^@/.test(x)?x:'@'+x; q.goed=at(q.goed); q.fout=q.fout.map(f=>{ f=f.slice(); f[0]=at(f[0]); return f }); return q };
 function leesLeerdoelenEN(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch','fictie'];
   for(let niv=1;niv<=12;niv++){
@@ -3462,7 +3487,7 @@ zegEN({id:'M6.reageren',niv:6,dom:'M',sub:'reageren',naam:'Je mening geven en re
   'Je wilt voorstellen om samen een taart te bakken.|Shall we bake a cake? / Why don\'t we bake a cake together?|We baked a cake.§Dat is verleden tijd, geen voorstel.|Do you like chocolate cake?§Je vraagt of hij taart lekker vindt.|Bake a cake!§Dat is een bevel, geen voorstel.',
   'Je vriendin zegt: [[I think winter is the best season.]] Je denkt er anders over.|Really? I prefer summer, because it\'s warm. / I don\'t agree. I like summer better.|Yes, winter is the best!§Je bent het er juist niet mee eens.|It\'s cold.§Je zegt niet wat je zelf vindt.|I\'m sorry to hear that.§Dat zeg je bij slecht nieuws.']);
 PE({id:'M6.presenteren',niv:6,dom:'M',sub:'presenteren',naam:'Een korte presentatie houden',opdracht:'Je houdt een korte presentatie in het Engels.',
-  uitleg:'Een presentatie heeft een begin (groeten en het onderwerp noemen: [[Today I\'m going to talk about…]]), een middenstuk (een paar punten met [[First, … Then, … Finally, …]]) en een slot ([[Thank you for listening. Are there any questions?]]).'},[
+  uitleg:'Een presentatie heeft drie delen:<br>1. Begin: groet en noem het onderwerp. [[Today I\'m going to talk about…]]<br>2. Midden: een paar punten. [[First, … Then, … Finally, …]]<br>3. Slot: [[Thank you for listening. Are there any questions?]]'},[
   'Hoe begin je je presentatie?|@Good morning, everyone. Today I\'m going to talk about my hobby.|@Thank you for listening. Are there any questions about my hobby?§Dat zeg je aan het eind.|@Any questions? Please put up your hand if you have one.§Dat vraag je aan het eind.|@Finally, I want to say something about my hobby.§Finally gebruik je voor het laatste punt.',
   'Hoe sluit je je presentatie af?|@Thank you for listening. Are there any questions?|@Hello, my name is Tim and I\'m in class 6B at this school.§Dat zeg je aan het begin.|@First, I will tell you about my dog.§Daarmee begin je een nieuw punt.|@Today I\'m going to talk about dogs and why they are great pets.§Daarmee begin je.',
   'Je wilt je tweede punt aankondigen. Wat zeg je?|@Secondly, I\'d like to tell you about…|@In conclusion, dogs are great pets.§Daarmee begin je de afsluiting.|@Goodbye, everyone! See you!§Dan stop je ineens.|@Good morning, everyone.§Daarmee begin je.',
@@ -3918,7 +3943,7 @@ SBE({id:'G8.saboteur',niv:8,dom:'G',sub:'schrijven',naam:'Vind de fout in de tek
   'Uit een berichtje:|Hi Lisa! # We {was→were} at the beach all day. # The water was cold. # But it was fun!|Bij we: were.',
   'Uit een recensie:|The film was great. # The actors played {good→well}. # The music was exciting. # I can really recommend it.|Hoe speelden ze? Bijwoord: well.']);
 V3E({id:'G8.schrijven',niv:8,dom:'G',sub:'schrijven',naam:'Een berichtje of korte recensie schrijven',
-  uitleg:'Een korte recensie of reactie: zeg wat het is, geef je mening ([[I think…, In my opinion…]]), onderbouw die met een reden of voorbeeld ([[because, for example]]) en sluit af met een advies ([[I would recommend it to…]]).'},[
+  uitleg:'Een korte recensie of reactie bouw je zo op:<br>1. Zeg wat het is.<br>2. Geef je mening: [[I think…, In my opinion…]]<br>3. Geef een reden of voorbeeld: [[because, for example]]<br>4. Sluit af met een advies: [[I would recommend it to…]]'},[
   'Je schrijft een korte recensie van een film voor de schoolwebsite.|I watched "The Lost City" last weekend. In my opinion, it is one of the best adventure films of the year. The story is exciting and the actors are really funny. I would recommend it to everyone over twelve.|I watched "The Lost City" last weekend. It is about a writer who is kidnapped and taken to a jungle island. There she meets a man, and together they look for a lost city in the jungle. In the end they find it.§Je vertelt alleen het verhaal na: je geeft geen mening en geen advies.|Film good funny exciting watch!§Dit zijn geen hele zinnen.|Zeg om welke film het gaat.;Geef je mening met een reden.;Sluit af met een advies.',
   'Je reageert op een forum op de vraag: [[What is the best way to learn English?]]|I think the best way is to watch series in English with English subtitles. You hear how people really talk, and you learn new words without noticing. It also helps to talk to people online.|Watching series is a good way to learn English. My brother watches a lot of series in English. His favourite series is about teenagers in America, and he watches it every day.§Je noemt een manier, maar je legt niet uit waarom die helpt.|The best way to learn English is English. English is a language, and lots of people in the world speak it.§Je beantwoordt de vraag niet.|Geef een duidelijk antwoord.;Leg uit waarom (because, so).;Geef nog een tip of voorbeeld.',
   'Je schrijft een berichtje aan je docent dat je morgen niet op school bent.|Dear Ms Lewis, I am sorry, but I can\'t come to school tomorrow because I have a hospital appointment. Could you please tell me what homework I need to do? Kind regards, Milan|Hi Ms Lewis, I can\'t come to school tomorrow because I\'ve got a hospital appointment. What\'s the homework? Just text me or WhatsApp me, OK? Thanks a lot, see you on Friday! Cheers, Milan§Je geeft wel een reden, maar Hi, What\'s en Cheers zijn te informeel voor een docent.|Dear Ms Lewis, tomorrow is a school day and I have maths and English. Could you please tell me the homework? Kind regards, Milan§Je vertelt niet dat je er niet bent en waarom.|Zeg wat er aan de hand is en waarom.;Vraag wat je moet doen.;Schrijf beleefd (Dear…, Kind regards).',
@@ -4236,19 +4261,19 @@ zegEN({id:'M9.reageren',niv:9,dom:'M',sub:'reageren',naam:'Een gesprek gaande ho
   'Je wilt dat de ander iets nader uitlegt.|What exactly do you mean by "soon"? / Could you explain that a bit more?|Soon is a word I really like.§Je vraagt niets.|I don\'t think so. It\'s too late.§Dat is een mening, geen vraag om uitleg.|OK, thanks, I understand everything now.§Je wilde juist meer uitleg.',
   'Je wilt iemand aanmoedigen die zenuwachtig is voor een presentatie.|Don\'t worry, you\'ll be great! You\'ve practised so much. / You can do it! Just take a deep breath.|You look nervous. I think you\'ll probably fail.§Dat is niet bemoedigend.|Presentations are really scary. I hate them.§Je maakt het erger.|Good luck, I\'m going home now.§Je moedigt nauwelijks aan.']);
 PE({id:'M9.cultuur',niv:9,dom:'M',sub:'cultuur',naam:'Het Verenigd Koninkrijk, Ierland en Australië',opdracht:'Wat weet je over Engelstalige landen?',
-  uitleg:'Het Verenigd Koninkrijk bestaat uit Engeland, Schotland, Wales en Noord-Ierland. Ierland is een apart land met de euro. Australië en Nieuw-Zeeland horen bij het [[Commonwealth]], een samenwerkingsverband van landen die vroeger bij het Britse Rijk hoorden.'},[
+  uitleg:'Het Verenigd Koninkrijk bestaat uit Engeland, Schotland, Wales en Noord-Ierland. Ierland is een apart land met de euro. Australië en Nieuw-Zeeland horen bij het [[Commonwealth]], een samenwerkingsverband van 56 landen. De meeste hoorden vroeger bij het Britse Rijk.'},[
   'Welke landen vormen samen het Verenigd Koninkrijk?|Engeland, Schotland, Wales en Noord-Ierland|Engeland, Schotland, Wales en de Republiek Ierland§Ierland (de republiek) is een apart land. Noord-Ierland hoort er wel bij.|Engeland, Wales en Ierland§Schotland hoort er ook bij, en Ierland (de republiek) is een apart land.|Engeland, Schotland, Ierland en Nieuw-Zeeland§Ierland en Australië zijn aparte landen.',
   'Wat is de hoofdstad van Schotland?|Edinburgh|Glasgow§Glasgow is de grootste stad, niet de hoofdstad.|Dublin§Dublin is de hoofdstad van Ierland.|Cardiff§Cardiff is de hoofdstad van Wales.',
   'Met welk geld betaal je in Ierland?|de euro|het pond§Het pond gebruik je in het Verenigd Koninkrijk, ook in Noord-Ierland.|de dollar§De dollar gebruiken ze onder meer in Amerika en Australië.|de Ierse kroon§Ierland heeft geen kroon. Vroeger was het het Ierse pond, nu de euro.',
-  'Wat is het [[Commonwealth]]?|een samenwerking van landen die vroeger bij het Britse Rijk hoorden|een Engelse voetbalclub met spelers uit veel verschillende landen§Het is geen voetbalclub, maar een samenwerking van landen.|het Britse parlement in Londen§Het parlement heet Parliament en zit in Westminster.|een grote bank in Londen waar alle Britse landen sparen§Het is geen bank, maar een samenwerking van landen.',
+  'Wat is het [[Commonwealth]]?|een samenwerking van landen, vooral landen die vroeger bij het Britse Rijk hoorden|een Engelse voetbalclub met spelers uit veel verschillende landen§Het is geen voetbalclub, maar een samenwerking van landen.|het Britse parlement in Londen§Het parlement heet Parliament en zit in Westminster.|een grote bank in Londen waar alle Britse landen sparen§Het is geen bank, maar een samenwerking van landen.',
   'Wat is bijzonder aan de seizoenen in Australië?|Het is zomer als het bij ons winter is.|Het is er het hele jaar door winter.§Australië heeft gewoon vier seizoenen.|Er zijn helemaal geen seizoenen.§Australië heeft vier seizoenen, alleen omgekeerd.|Ze hebben acht seizoenen per jaar.§Australië heeft vier seizoenen, alleen omgekeerd.',
   'Welke taal spreken veel mensen in Wales naast Engels?|Welsh|Gaelic§Gaelic spreekt men vooral in Schotland en Ierland.|Frans§Frans spreken ze in Frankrijk.|Schots§Schots (Scots) spreekt men in Schotland, niet in Wales.',
   'Wat is de hoofdstad van Wales?|Cardiff|Swansea§Swansea is een grote stad in Wales, maar niet de hoofdstad.|Edinburgh§Edinburgh is de hoofdstad van Schotland.|Belfast§Belfast is de hoofdstad van Noord-Ierland.',
   'Wat is de hoofdstad van Noord-Ierland?|Belfast|Dublin§Dublin is de hoofdstad van de republiek Ierland.|Cardiff§Cardiff is de hoofdstad van Wales.|Glasgow§Glasgow ligt in Schotland.',
   'Wat is de hoofdstad van Australië?|Canberra|Sydney§Sydney is de grootste stad, maar niet de hoofdstad.|Melbourne§Melbourne was tijdelijk de regeringszetel, maar de hoofdstad is Canberra.|Perth§Perth is een grote stad aan de westkust, niet de hoofdstad.',
   'Aan welke kant van de weg rijden ze in Australië?|links, net als in het Verenigd Koninkrijk|rechts, net als in Nederland, België en de VS§In Australië rijden ze links.|in het midden van de weg§Niemand rijdt in het midden; in Australië rijden ze links.|dat verschilt per staat§In heel Australië rijden ze links.',
-  'Wie is het staatshoofd van Australië?|de Britse koning|de Australische president§Australië heeft geen president. Het staatshoofd is de Britse koning.|de premier van Australië§De premier leidt de regering, maar is geen staatshoofd.|de burgemeester van Canberra§Een burgemeester is geen staatshoofd.',
-  'Wat vieren de Ieren op 17 maart?|St Patrick\'s Day|Bonfire Night§Bonfire Night is op 5 november in Engeland.|Thanksgiving§Thanksgiving vieren ze in de VS en Canada, in november.|Burns Night§Burns Night vieren de Schotten op 25 januari.',
+  'Wie is het staatshoofd van Australië?|koning Charles|de Australische president§Australië heeft geen president. Het staatshoofd is koning Charles, als koning van Australië.|de premier van Australië§De premier leidt de regering, maar is geen staatshoofd.|de burgemeester van Canberra§Een burgemeester is geen staatshoofd.',
+  'Wat vieren de Ieren op 17 maart?|St Patrick\'s Day|Bonfire Night§Bonfire Night is op 5 november in Engeland.|Thanksgiving§Thanksgiving vieren ze in de VS (eind november) en Canada (oktober).|Burns Night§Burns Night vieren de Schotten op 25 januari.',
   'Wat is het nationale symbool van Wales?|een rode draak|een leeuw met een kroon§De leeuw hoort vooral bij Engeland.|een klaverblad§Het klaverblad (shamrock) is een symbool van Ierland.|een distel§De distel is een symbool van Schotland.',
   'Wat is een [[kilt]]?|een geruite rok die Schotse mannen soms dragen|een Ierse hoed van wol§Een kilt is geen hoed, maar een geruite rok.|een Engels gerecht met vis en patat§Dat is fish and chips.|een Welsh muziekinstrument§Een kilt is kleding, geen instrument.',
   'Welke taal is in Ierland, naast Engels, een officiële taal?|Iers (Irish Gaelic)|Welsh§Welsh spreken ze in Wales.|Schots-Gaelisch (Scottish Gaelic)§Schots-Gaelisch spreken ze in Schotland.|Frans§Frans is geen officiële taal in Ierland.',
@@ -4288,7 +4313,7 @@ woordenEN(10,'wetenschap','Gezondheid en wetenschap',[
   'common|veelvoorkomend, gewoon|Colds are very ~ in winter.|🔁|usual|rare','rare|zeldzaam|This is a very ~ disease.|💎|unusual|common','risk|risico|Exercise reduces the ~ of heart disease.|⚠️|danger|','benefit|voordeel|Sport has many ~s.|➕|advantage|disadvantage',
   'cure|genezen, geneesmiddel|There is no ~ for a cold.|💊|remedy|','accurate|nauwkeurig|The test is very ~.|🎯|precise|inaccurate','harmless|onschadelijk|Most spiders are ~.|🕷️|safe|harmful','increase|toename, toenemen|There is an ~ in allergies.|📈|rise|decrease']);
 PG({id:'W10.collocaties',niv:10,dom:'W',sub:'collocaties',naam:'Vaste combinaties en phrasal verbs',opdracht:'Welk woord maakt de combinatie af?',
-  uitleg:'Engels heeft veel vaste combinaties ([[make a decision, take a risk, pay a visit]]) en phrasal verbs, werkwoorden met een voorzetsel die samen een nieuwe betekenis hebben: [[give up]] (opgeven, stoppen met), [[look after]] (zorgen voor), [[find out]] (ontdekken), [[put off]] (uitstellen), [[turn down]] (afwijzen, zachter zetten).'},[
+  uitleg:'Engels heeft veel vaste combinaties: [[make a decision, take a risk, pay a visit]]. Ook zijn er phrasal verbs: een werkwoord met een voorzetsel, samen met een nieuwe betekenis.<br>• [[give up]]: opgeven, stoppen met<br>• [[look after]]: zorgen voor<br>• [[find out]]: ontdekken<br>• [[put off]]: uitstellen<br>• [[turn down]]: afwijzen, zachter zetten'},[
   '@I have to ___ a decision before Friday.|make|do§Een besluit nemen: make a decision.|take§Vaste combinatie: make a decision.',
   '@My grandfather ___ up smoking ten years ago.|gave|put§Stoppen met: give up.|looked§Look up = opzoeken.',
   '@Can you look ___ my cat while I\'m on holiday?|after|for§Look for = zoeken. Zorgen voor = look after.|up§Look up = opzoeken.',
@@ -4461,7 +4486,7 @@ SBE({id:'G10.saboteur',niv:10,dom:'G',sub:'schrijven',naam:'Verbeter de tekst',t
   'Uit een brief:|Dear Sir or Madam, I am writing about the bike I bought from your shop. # After two weeks, the brakes {stop→stopped} working. # I took it back, but nothing was done. # I would like a refund.|Het gebeurde in het verleden: stopped.',
   'Uit een verslag:|The school trip to Berlin was a great success. # We {have visited→visited} the Reichstag on the second day. # In the evening we went bowling. # Everyone wants to go again next year.|Een afgesloten moment in het verleden: visited.']);
 V3E({id:'G10.schrijven',niv:10,dom:'G',sub:'schrijven',naam:'Je mening onderbouwen in een korte tekst',
-  uitleg:'Een korte opiniërende tekst: noem je standpunt ([[I believe…, In my opinion…]]), geef minstens twee argumenten met signaalwoorden ([[firstly, moreover, for example]]), noem eventueel een tegenargument ([[Some people say…, however…]]) en sluit af met een conclusie ([[All in all…]]).'},[
+  uitleg:'Een korte opiniërende tekst bouw je zo op:<br>1. Noem je standpunt: [[I believe…, In my opinion…]]<br>2. Geef minstens twee argumenten met signaalwoorden: [[firstly, moreover, for example]]<br>3. Noem eventueel een tegenargument: [[Some people say…, however…]]<br>4. Sluit af met een conclusie: [[All in all…]]'},[
   'Schrijf voor de schoolkrant je mening over: [[Should students wear school uniforms?]]|In my opinion, students should not have to wear school uniforms. Firstly, clothes are a way to express who you are. Moreover, uniforms are expensive for parents. Some people say uniforms prevent bullying; however, students will always find other things to judge each other on. All in all, I think the disadvantages are bigger than the advantages.|In my opinion, students should not have to wear school uniforms. Firstly, clothes are a way to express who you are. Moreover, uniforms are expensive for parents, and they are often uncomfortable in hot weather. Some students also think they look old-fashioned. That is why I am strongly against school uniforms at our school.§Goede opbouw, maar je gaat niet in op een tegenargument (bijvoorbeeld dat uniformen pesten tegengaan).|Uniforms are clothes that students wear at school. Many schools in England and Australia have uniforms, often with a tie and a jumper in the school colours. In the Netherlands, most schools do not have them.§Dit is informatie, geen mening.|Noem je standpunt duidelijk.;Geef minstens twee argumenten met signaalwoorden.;Sluit af met een conclusie.',
   'Reageer op een forum: [[Is it a good idea to have a part-time job while you are at school?]]|I think a part-time job is a good idea, as long as it doesn\'t take too much time. You earn your own money and you learn to be responsible. For example, I work at a supermarket on Saturdays and I have learned to deal with customers. However, school should always come first.|I think a part-time job is a good idea. You earn your own money. You learn to be responsible. You meet new people at work. It is also fun. I work at a supermarket on Saturdays. I help customers there. My friends also have jobs. School is important too. So it is good.§Je noemt argumenten, maar in losse zinnetjes zonder signaalwoorden die ze verbinden, en je weegt niets af.|A part-time job is a job that you do for a few hours a week, for example in a shop or a restaurant. There are many different jobs for students, and some of them are on Saturdays.§Je geeft geen mening.|Geef een duidelijke mening.;Onderbouw met argumenten of een voorbeeld.;Laat zien dat je ook aan de andere kant denkt.',
   'Schrijf een korte klachtmail aan een treinmaatschappij over een trein die twee uur vertraging had.|Dear Sir or Madam, I am writing to complain about the 9.15 train from Leeds to London on 12 May. It was two hours late, and as a result I missed an important job interview. No information was given during the delay. I would like a full refund of my ticket. Yours faithfully, Sem Jansen|Dear Sir or Madam, I am writing to complain about one of your trains last month. It was very, very late and I was really annoyed, because I had to wait on the cold platform for a long time and nobody told us anything. My whole day was ruined. I would like a refund. Yours faithfully, Sem Jansen§Beleefd, maar zonder gegevens: welke trein, welke datum, hoeveel vertraging en wat was het gevolg?|Dear Sir or Madam, I took the train from Leeds to London on 12 May. The seats were comfortable and there was a nice view of the countryside. Yours faithfully, Sem Jansen§Je klaagt niet en zegt niet wat je wilt.|Noem precies wat er gebeurde (trein, datum).;Leg het gevolg uit.;Zeg wat je wilt en blijf formeel.',
@@ -4529,7 +4554,7 @@ PE({id:'M10.cultuur',niv:10,dom:'M',sub:'cultuur',naam:'Britse en Amerikaanse in
   'Hoe lang mag een Amerikaanse president maximaal regeren?|twee termijnen van vier jaar|één termijn van tien jaar§Een termijn duurt vier jaar en een president mag maximaal twee keer.|zo lang als hij wil§Sinds 1951 geldt een maximum van twee termijnen.|drie termijnen van vijf jaar§Een termijn duurt vier jaar, maximaal twee keer.',
   'Wat is de [[BBC]] anders dan veel Amerikaanse zenders?|Ze wordt vooral betaald via een kijk- en luistergeld (licence fee), niet via reclame.|Ze zendt alleen uit in Amerika.§De BBC is Brits.|Ze is eigendom van de Amerikaanse president.§De BBC is een Britse publieke omroep.|Ze zendt alleen sport en films uit.§De BBC maakt ook nieuws, documentaires en veel meer.']);
 PE({id:'M10.presenteren',niv:10,dom:'M',sub:'presenteren',naam:'Een betoog of pitch houden',opdracht:'Welke zin werkt het best?',
-  uitleg:'Een sterke pitch of betoog begint met iets wat de aandacht trekt (een vraag, een opvallend feit), noemt duidelijk je standpunt, geeft argumenten met bewijs en eindigt met een oproep ([[So let\'s…, I urge you to…]]).'},[
+  uitleg:'Een sterke pitch of betoog:<br>1. Begin met iets wat de aandacht trekt, zoals een vraag of een opvallend feit.<br>2. Noem duidelijk je standpunt.<br>3. Geef argumenten met bewijs.<br>4. Eindig met een oproep: [[So let\'s…, I urge you to…]]'},[
   'Welke opening trekt de aandacht het best?|@Did you know that every year eight million tonnes of plastic end up in the ocean?|@Hello everybody, my name is Sam and today my talk is going to be about plastic in the sea.§Duidelijk, maar niet pakkend.|@Plastic is a material that is used for many different things.§Dat is saai en voor de hand liggend.|@OK, I am going to start my talk now, so please listen to me.§Dat zegt niets over je onderwerp.',
   'Welke zin is een goede afsluitende oproep?|@So next time you go shopping, bring your own bag.|@Thank you for listening, that\'s all I wanted to say.§Dat is een bedankje, geen oproep.|@Plastic was invented more than a hundred years ago.§Dat is een feit, geen oproep.|@Some people like plastic bags, and that\'s fine too.§Dat zwakt je betoog af.',
   'Welke zin onderbouwt je argument het best?|@According to a recent study, 90% of seabirds have plastic in their stomachs.|@I think it\'s really bad, and I\'m sure you agree with me.§Dat is een mening zonder bewijs.|@Everybody knows that plastic is bad for animals and the sea.§\'Iedereen weet het\' is geen bewijs.|@My best friend once said that plastic in the sea is really terrible for fish.§Wat een vriend zegt, is geen sterk bewijs.',
@@ -4565,7 +4590,7 @@ woordenEN(11,'maatschappij','Maatschappij en politiek',[
   'refugee|vluchteling|The ~ had to leave her country because of the war.|',
   'unemployment|werkloosheid|~ is rising, so many people are looking for a job.|']);
 PG({id:'W11.idioom',optEN:false,niv:11,dom:'W',sub:'collocaties',naam:'Uitdrukkingen en idioom',opdracht:'Wat betekent de uitdrukking?',
-  uitleg:'Idiomatische uitdrukkingen kun je niet woord voor woord vertalen. Gebruik de context: wat zou de spreker hier bedoelen? Bekende: [[a piece of cake]] (een fluitje van een cent), [[break the ice]] (het ijs breken), [[under the weather]] (niet lekker), [[once in a blue moon]] (zelden), [[hit the nail on the head]] (de spijker op de kop slaan).'},[
+  uitleg:'Idiomatische uitdrukkingen kun je niet woord voor woord vertalen. Gebruik de context: wat zou de spreker hier bedoelen? Bekende uitdrukkingen:<br>• [[a piece of cake]]: een fluitje van een cent<br>• [[break the ice]]: het ijs breken<br>• [[under the weather]]: niet lekker<br>• [[once in a blue moon]]: zelden<br>• [[hit the nail on the head]]: de spijker op de kop slaan'},[
   '@The exam was <b>a piece of cake</b>.|heel makkelijk|heel lekker§Het gaat niet over eten: a piece of cake = heel makkelijk.|een beetje moeilijk|heel kort',
   '@I\'m feeling a bit <b>under the weather</b> today.|niet lekker, een beetje ziek|somber door het slechte weer§Het gaat niet over het weer: je voelt je niet lekker.|erg moe|erg vrolijk',
   '@We only go to the cinema <b>once in a blue moon</b>.|zelden|één keer per maand|bij volle maan§Het gaat niet over de maan: het betekent zelden.|heel vaak, bijna elke dag',
@@ -4846,7 +4871,7 @@ woordenEN(12,'idioom','Phrasal verbs en idioom op C1-niveau',[
   'call off|afgelasten|They had to ~ the match because of snow.|📵|cancel|','back up|ondersteunen, onderbouwen|Can you ~ that claim with data?|📚|support|contradict','phase out|geleidelijk afschaffen|The country will ~ coal power by 2030.|🌅|discontinue|introduce','give in|toegeven, zwichten|The government refused to ~.|🏳️|yield|resist',
   'cut back on|bezuinigen op, minderen met|We need to ~ spending.|✂️|reduce|increase','stem from|voortkomen uit|Many health problems ~ poverty.|🌱|arise from|']);
 PG({id:'W12.register',niv:12,dom:'W',sub:'collocaties',naam:'Register: formeel of informeel',opdracht:'Welke formulering past het best in een formele tekst?',
-  uitleg:'In formele teksten (essay, sollicitatie, rapport) gebruik je geen afkortingen of spreektaal en kies je vaak woorden van Latijnse oorsprong: [[get → obtain]], [[ask for → request]], [[find out → discover]], [[a lot of → a great deal of / numerous]], [[help → assist]], [[need → require]].'},[
+  uitleg:'In formele teksten (essay, sollicitatie, rapport) gebruik je geen afkortingen of spreektaal. Je kiest vaak woorden van Latijnse oorsprong:<br>• [[get → obtain]]<br>• [[ask for → request]]<br>• [[find out → discover]]<br>• [[a lot of → a great deal of / numerous]]<br>• [[help → assist]]<br>• [[need → require]]'},[
   'Informeel: [[We need more money.]] Formeel:|@Additional funding is required.|@We gotta get more cash.§Spreektaal.|@We need loads more money for this.§Informeel.|@Money, please!§Dat is geen zin voor een rapport.',
   'Informeel: [[They found out that…]] Formeel:|@They discovered that…|@They figured out that…§Spreektaal.|@They got that…§Informeel en onduidelijk.|@They kinda found out that…§Spreektaal.',
   'Informeel: [[Lots of people think…]] Formeel:|@A considerable number of people believe…|@Loads of folks out there reckon that…§Spreektaal.|@Lots and lots of people think…§Informeel.|@Everybody and their dog thinks…§Spreektaal en overdreven.',
@@ -4993,7 +5018,7 @@ PG({id:'G12.hedging',niv:12,dom:'G',sub:'schrijven',naam:'Voorzichtig formuleren
   'Je wilt een interpretatie als mogelijkheid presenteren.|@The poem could be read as a criticism of modern city life.|@The poem is obviously and only about the problems of modern city life.§Te stellig: een gedicht kan meer betekenissen hebben.|@I guess the poem is maybe about cities or something.§Te informeel en vaag.|@Everyone agrees that the poem attacks modern city life.§Te absoluut.',
   'Je wilt aangeven dat een bron het niet helemaal met je eens is.|@Smith (2019), however, offers a somewhat different interpretation.|@Smith (2019), however, is completely wrong about this whole topic.§Te stellig en niet academisch.|@Smith (2019) kind of sees it differently, though.§Te informeel.|@Smith (2019) disagrees, but that is not important at all.§Je wuift de bron weg in plaats van haar te bespreken.']);
 PG({id:'G12.precisie',niv:12,dom:'G',sub:'werkwoorden',naam:'Lastige grammatica op C1-niveau',opdracht:'Welke vorm is correct?',
-  uitleg:'Lastige punten op C1-niveau: [[It\'s time we left]] (past na it\'s time), [[I\'d rather you didn\'t]] (past na would rather + ander onderwerp), [[I suggest that he be / he should be]] (subjunctief), [[should have done]] (spijt of kritiek over het verleden), [[must have been]] (vrijwel zeker over het verleden), [[needn\'t have done]] (het was niet nodig, maar je deed het wel).'},[
+  uitleg:'Lastige punten op C1-niveau:<br>• [[It\'s time we left]]: past na it\'s time.<br>• [[I\'d rather you didn\'t]]: past na would rather + ander onderwerp.<br>• [[I suggest that he be / he should be]]: subjunctief.<br>• [[should have done]]: spijt of kritiek over het verleden.<br>• [[must have been]]: vrijwel zeker over het verleden.<br>• [[needn\'t have done]]: het was niet nodig, maar je deed het wel.'},[
   '@It\'s high time we ___ home.|went|go§Na it\'s (high) time + onderwerp: past simple.|will go§Na it\'s time geen will.',
   '@I\'d rather you ___ smoke in here.|didn\'t|don\'t§Na would rather + ander onderwerp: past simple.|won\'t§Na would rather geen will.',
   '@The doctor recommended that she ___ more rest.|take|takes§Na recommend that: subjunctief (take, zonder -s).|took§Na recommend that: subjunctief.',
@@ -5601,7 +5626,7 @@ woordenEN(8,'geld','Geld en zakgeld',[
   'bargain|koopje|Only five pounds? What a ~!|🤑','discount|korting|Students get a 10% ~.|🏷️','refund|je geld terug|The shoes were broken, so I asked for a ~.|↩️','budget|budget|We have a ~ of 50 euros for the party.|📊',
   'wallet|portemonnee|I lost my ~ on the bus.|👛|purse|','coin|munt|I found a two-euro ~.|<i class="ik ik-munt"></i>||note','owe|schuldig zijn|You still ~ me five euros!|🧾','worth|waard|This old coin is ~ a lot of money.|💎',
   'rich|rijk|He became ~ after he sold his company.|💰|wealthy|poor',
-  'poor|arm|Many families in the city are ~.|🏚️||rich',
+  'poor|arm (niet rijk)|Many families in the city are ~.|🏚️||rich',
   'income|inkomen|My sister has a small ~ from her weekend job.|📈|earnings|expenses',
   'pay back|terugbetalen|Can you ~ the ten euros tomorrow?|🔁|repay|',
   'worthless|waardeloos|This old coin is ~.|🗑️||valuable',
@@ -5740,7 +5765,7 @@ TEKSTE(8,{titel:'The last match',fictie:true,tekst:['Two minutes to go, and the 
 // verwarde woordparen, spelling), aangevuld met bekende overdracht uit het Nederlands (woordvolgorde, do-vragen, -ing).
 // Elke foute keuze heeft eigen uitleg: welke Nederlandse gewoonte erachter zit en hoe het in het Engels moet.
 PE({id:'G6.nl-vragen',niv:6,dom:'G',sub:'zinsbouw',naam:'Engels voor Nederlanders: vragen en ontkennen met do',optEN:true,opdracht:'Welke zin is goed Engels?',
-  uitleg:'In het Nederlands zet je het werkwoord vooraan: "Speel jij voetbal?" In het Engels heb je bij de meeste werkwoorden do of does nodig: [[Do you play football?]] Ontkennen gaat ook met do: [[I don\'t like fish.]] Alleen bij be, can, have got en must hoeft het niet.'},[
+  uitleg:'In het Nederlands zet je het werkwoord vooraan: "Speel jij voetbal?" In het Engels heb je meestal do of does nodig: [[Do you play football?]] Ontkennen gaat ook met do: [[I don\'t like fish.]] Bij be, can, have got en must hoeft het niet.'},[
   'Welke vraag is goed?|Do you like pizza?|Like you pizza?§Zo zeg je het in het Nederlands (Vind jij…). In het Engels begint de vraag met Do.|You like pizza?§Zonder Do is het geen nette vraag. Zet Do vooraan.',
   'Welke vraag is goed?|Does she live in Leeds?|Lives she in Leeds?§Werkwoord vooraan is Nederlands. Engels: Does she live…?|Does she lives in Leeds?§Na does staat het werkwoord zonder -s: live.',
   'Welke zin is goed?|I don\'t like fish.|I like not fish.§Not achter het werkwoord is Nederlands (Ik lust geen…). In het Engels: don\'t + werkwoord.|I not like fish and chips.§Je hebt don\'t nodig: I don\'t like fish.',
@@ -5787,7 +5812,7 @@ POE({id:'G7.nl-voorzetsels',niv:7,dom:'G',sub:'woordsoorten',naam:'Engels voor N
   '@Thanks ___ your help!|for|of§Bedankt voor is in het Engels thanks for.|to§Thanks to betekent dankzij. Bedankt voor: thanks for.'
 ]);
 POE({id:'W8.nl-verwarwoorden',niv:8,dom:'W',sub:'valkuilen',naam:'Engels voor Nederlanders: woorden die je snel verwart',optEN:true,opdracht:'Welk woord past?',
-  uitleg:'Deze woordparen gaan bij Nederlandse leerlingen het vaakst mis: live (wonen, leven) en life (het leven), to en too (ook, te), then (dan, toen) en than (dan bij vergelijken), lend (uitlenen) en borrow (lenen van), make en do, say en tell, learn en teach.'},[
+  uitleg:'Deze woordparen gaan bij Nederlandse leerlingen het vaakst mis:<br>• [[live]] (wonen, leven) en [[life]] (het leven)<br>• [[to]] en [[too]] (ook, te)<br>• [[then]] (dan, toen) en [[than]] (dan bij vergelijken)<br>• [[lend]] (uitlenen) en [[borrow]] (lenen van)<br>• [[make]] en [[do]], [[say]] en [[tell]], [[learn]] en [[teach]]'},[
   '@I want to ___ in a big city one day.|live|life§Life is een zelfstandig naamwoord (het leven). Na to komt een werkwoord: live.|lives§Na to komt het werkwoord zonder -s: live.',
   '@She has had an amazing ___.|life|live§Live is een werkwoord (wonen, leven). Het leven is life.|living§Living kan ook, maar bij an amazing hoort het zelfstandig naamwoord life.',
   '@This tea is ___ hot. I can\'t drink it.|too|to§To is naar of te (voor een werkwoord). Te heet is too hot.|two§Two is het getal 2.',
@@ -6121,7 +6146,7 @@ const WT_THEMAS = [
  'empty|leeg|My glass is ~.','heavy|zwaar|This bag is ~.','strong|sterk|My brother is very ~.','quiet|stil, rustig|Be ~ in the library.',
  'loud|hard (geluid), luid|The music is too ~.','dark|donker|It is ~ at night.','right|goed, juist|That\'s the ~ answer.','wrong|fout|Sorry, that\'s ~.',
  'nice|leuk, aardig|She is very ~.','funny|grappig|That\'s a ~ joke.','kind|aardig, lief|It was ~ of you to help.','hungry|hongerig|I\'m ~. Let\'s eat!',
- 'thirsty|dorstig|I\'m ~. Can I have a drink?','rich|rijk|He is ~. He has a big house.','poor|arm|They are ~ and have no money.','cheap|goedkoop|This T-shirt is ~.']},
+ 'thirsty|dorstig|I\'m ~. Can I have a drink?','rich|rijk|He is ~. He has a big house.','poor|arm (niet rijk)|They are ~ and have no money.','cheap|goedkoop|This T-shirt is ~.']},
 {id:'waar',niv:4,band:'A1',naam:'Kleine woorden: waar?',w:[
  'in|in|The cat is ~ the box.','on|op|The book is ~ the table.','under|onder|The dog is ~ the bed.','behind|achter|The ball is ~ the tree.',
  'in front of|voor (de plek)|The bus stops ~ the school.','next to|naast|I sit ~ my friend.','between|tussen|The shop is ~ the bank and the café.','near|dichtbij|I live ~ the park.',
@@ -8266,7 +8291,7 @@ PE({id:'W2.leenwoorden',niv:2,dom:'W',sub:'valkuilen',naam:'Woorden die Nederlan
   'Ava uit Londen doucht bij je. Welk woord kent ze al?|shampoo|zeep§Zeep is in het Engels [[soap]].|kam§Een kam is in het Engels [[a comb]].|spiegel§Een spiegel is in het Engels [[a mirror]].'
 ]);
 PG({id:'W4.talen',niv:4,dom:'W',sub:'valkuilen',naam:'Eén woord in vier talen',kd:['EN-PO-34A'],
-  opdracht:'Hier staat één woord in vier talen. Welk woord is Engels?',
+  opdracht:'Hier staat één woord in vier talen.',
   uitleg:'Engels, Nederlands en Duits zijn familie. Daarom lijken [[house]], huis en Haus op elkaar. Frans en Spaans zijn een andere familie. Huis is in het Frans maison en in het Spaans casa.'},[
   'Welk woord is Engels? Het betekent <b>hond</b>.|dog|Hund§Hund is Duits. In het Engels is het [[dog]].|chien§Chien is Frans. In het Engels is het [[dog]].|perro§Perro is Spaans. In het Engels is het [[dog]].',
   'Welk woord is Engels? Het betekent <b>zon</b>.|sun|Sonne§Sonne is Duits. In het Engels is het [[sun]].|soleil§Soleil is Frans. In het Engels is het [[sun]].|sol§Sol is Spaans. In het Engels is het [[sun]].',
@@ -11789,7 +11814,17 @@ const WOORD_EXTRA=[
   ['lesson','les',['class']],
   ['mess','rommel',['rubbish','junk']],
   ['scared','bang',['afraid','frightened']],
-  ['afraid','bang',['scared','frightened']]
+  ['afraid','bang',['scared','frightened']],
+  // ronde 28-12: gangbare synoniemen
+  ['customer','klant',['client']],
+  ['cancel','afzeggen',['call off']],
+  ['cancel','annuleren',['call off']],
+  ['angry','boos',['mad','cross']],
+  ['exam','examen',['examination']],
+  ['stairs','trap',['staircase']],
+  ['device','apparaat',['appliance','machine','gadget']],
+  ['quick','snel',['fast']],
+  ['fast','snel',['quick']]
 ];
 // met a/an verandert de betekenis (a few, a little, a cold): nooit een lidwoord erbij of eraf
 const WT_GEEN_LIDWOORD=new Set(['few','little','cold','lot','bit','couple','while','number','dozen','hundred','thousand','million']);
@@ -11799,7 +11834,9 @@ const WT_SYN={scared:['afraid','frightened'],afraid:['scared','frightened'],frig
   mistake:['error'],error:['mistake'],begin:['start'],start:['begin'],
   movie:['film'],film:['movie'],autumn:['fall'],holiday:['vacation'],rubbish:['garbage','trash'],flat:['apartment'],
   lorry:['truck'],underground:['subway'],pavement:['sidewalk'],biscuit:['cookie'],sweets:['candy'],mobile:['cell phone'],
-  shop:['store'],queue:['line'],petrol:['gas'],trousers:['pants'],nappy:['diaper'],tap:['faucet']};
+  shop:['store'],queue:['line'],petrol:['gas'],trousers:['pants'],nappy:['diaper'],tap:['faucet'],
+  // ronde 28-12: dezelfde synoniemen als bij "Zeg het in het Engels" (W*.vertalen)
+  happy:['glad'],angry:['cross','mad'],ill:['sick'],customer:['client'],exam:['examination'],stairs:['staircase']};
 function woordExtra(w,bet){
   const k=String(w||'').toLowerCase(), b=String(bet||'').toLowerCase();
   return WOORD_EXTRA.filter(x=>x[0]===k&&b.includes(x[1])).flatMap(x=>x[2]);
@@ -12035,6 +12072,33 @@ function woordVormen(x){
     if(na&&!(/[^s]s$/.test(na)&&na.length>3)&&!/^(is|are|was|were|has|have|had|of|in|on|at|for|with|to|and|or|but|from|that|will|can|could|should|would|must|by|into|under|over|near|after|before|today|now|every|again|too|here|there|takes|makes|comes|goes|gives|looks|needs|helps|starts|said|says)$/i.test(na)) return false;
     if(LIDW.test(voor)&&!geenLidw.test(voor)||TELW.test(voor)) return true;
     return LIDW.test(voor2)&&!geenLidw.test(voor2)&&!/^(is|are|was|were|very|so|too|look|looks|feel|feels|be)$/i.test(voor) }
+  // ronde 28-12: als de zin geen uitsluitsel geeft, kijk ook naar de Nederlandse betekenis (hoesten = werkwoord, tandarts =
+  // zelfstandig naamwoord), maar nooit tegen de zin in: een lidwoord of getal ervoor, of is/very/too ervoor (bijvoeglijk).
+  function context(e){ const zin=String(e.zin||''); const i=zin.indexOf('~'); if(i<0) return null;
+    const achter=(zin.slice(i+1).match(/^[a-z]+/i)||[''])[0];
+    const vw=zin.slice(0,i).trim().split(/\s+/).map(x=>x.replace(/[^a-z'0-9]/gi,'')).filter(Boolean);
+    let voor=vw.pop()||'', voor2=vw.pop()||''; if((/ly$/i.test(voor)||BIJW.test(voor))&&voor2){ voor=voor2; voor2=vw.pop()||'' }
+    const na=(zin.slice(i+1+achter.length).match(/^\s+([a-z']+)/i)||['',''])[1];
+    const bnw=/^(is|are|was|were|be|been|am|'m|very|so|too|quite|look|looks|looked|feel|feels|felt|seem|seems|get|gets|got|became|become|stay|keep|really|pretty)$/i.test(voor)&&!achter&&!/^there$/i.test(voor2);
+    const w=String(e.w||'').toLowerCase(), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase(), bnwWoord=NL_BNW.test(bet)||EN_BNW.test(w);
+    // a ~ lunch: er volgt nog een zelfstandig naamwoord, dus ~ is bijvoeglijk; is long and ~: ook bijvoeglijk
+    const naZn=!!na&&!(/[^s]s$/.test(na)&&na.length>3)&&!/^(is|are|was|were|has|have|had|of|in|on|at|for|with|to|and|or|but|from|that|will|can|could|should|would|must|by|into|under|over|near|after|before|today|now|every|again|too|here|there|takes|makes|comes|goes|gives|looks|needs|helps|starts|said|says|the|a|an|my|your|this|is)$/i.test(na);
+    const enBnw=voor.toLowerCase()==='and'&&vw.concat([voor2]).some(x=>/^(is|are|was|were)$/i.test(x));
+    const zn=!naZn&&(LIDW.test(voor)&&!/^(very|so|too|more|most|of)$/i.test(voor)||TELW.test(voor)||/^e?s$/i.test(achter)||NA_ZN.test(na)&&!voor);
+    return {bnw:bnw||enBnw||naZn&&!achter&&bnwWoord,zn:zn||naZn&&!bnwWoord&&LIDW.test(voor),achter} }
+  const NL_BNW=/(ig|lijk|isch|baar|zaam|loos|end|ief|eel|aal)$/, EN_BNW=/(ful|ous|ive|ic|able|ible|ish|less|ed|ing|al)$/;
+  function nlWerkwoord(e){ const c=context(e); if(!c||c.bnw||c.zn||c.achter) return false;
+    const w=String(e.w||'').toLowerCase(), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+    return !/s$/.test(w)&&/^[a-zë]+en$/.test(bet)&&!/(tion|sion|ment|ness|ity|er|or|ist|ure|ance|ence|ship|hood|dom)$/.test(w)&&!EN_BNW.test(w) }
+  // geen meervoud: richting, rangtelwoord en woorden die je niet telt
+  const GEEN_MV=/^(left|right|far|second|third|first|money|homework|advice|furniture|luggage|rubbish|research|evidence|weather|information|music|news|traffic|equipment|knowledge|accommodation|health|sleep|heat|thunder|lightning|snow|rain|fur|hair|welfare|unemployment|pollution|tolerance|surveillance|legislation|summer|autumn|winter|spring|science|maths|history|geography|football|live|change|today|tomorrow|yesterday|enter|raw|busy|strong|rural|quick|huge|fresh|clean|brave|dark|straight|cheap|easy|hard|fast|slow|tall|short|long|old|new|young|ancient|temporary|reliable|paid|experienced|significant|profound|plausible|substantial|popular|rich|poor|kind|sweet|tight|safe|cold|warm|hot|big|small|nice|good|bad|great|sad|happy|angry|patient|proud|calm|wild|wet|dry|full|empty)$/;
+  globalThis.WOORD_GEEN_MV=GEEN_MV;
+  function nlZelfstNw(e){ const w=String(e.w||'').toLowerCase(), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+    if(GEEN_MV.test(w)) return false;
+    const c=context(e); if(!c||c.bnw) return false; if(c.zn&&!EN_BNW.test(w)&&!NL_BNW.test(bet)) return true;
+    if(!bet||/\s/.test(bet)&&!/^(de|het|een) [a-zë]+$/.test(bet)) return false;
+    return !NL_BNW.test(bet)&&!/en$/.test(bet)&&!EN_BNW.test(w)&&!/y$/.test(w) }
+  globalThis.WOORD_NL_WW=nlWerkwoord; globalThis.WOORD_NL_ZN=nlZelfstNw;
   function meervoud(w){ if(MEERV_IRR[w]) return MEERV_IRR[w]; if(/(s|sh|ch|x|z)$/.test(w)) return w+'es'; if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+'ies'; return w+'s' }
   function enkelvoud(w){ if(ENKV_IRR[w]) return ENKV_IRR[w];
     if(/(ous|ss|us|is|news|mas|maths|stairs|physics)$/.test(w)) return ''; if(/ies$/.test(w)) return w.slice(0,-3)+'y'; if(/(ss|sh|ch|x|z)es$/.test(w)) return w.slice(0,-2);
@@ -12044,12 +12108,13 @@ function woordVormen(x){
     // een woord op -ing in de lijst (swimming = zwemmen, als sport) is zelf het zelfstandig naamwoord: geen andere vormen
     if(/ing$/.test(w)&&w.length>5) return [];
     const uit=[];
-    if(isWerkwoord(e)){ const r1=/^[^aeiou]*[aeiou]r$/.test(w);
+    const ww=isWerkwoord(e)||!isZelfstNw(e)&&nlWerkwoord(e);
+    if(ww){ const r1=/^[^aeiou]*[aeiou]r$/.test(w);
       // stir, star: één lettergreep op klinker + r krijgt een dubbele r (stirred, stirring)
       uit.push(maakS(w),r1?w+'ring':maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(r1?w+'red':maakEd(w)) }
     else { const m=meervoud(w), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
       // enkelvoud alleen als ook de Nederlandse betekenis meervoud is (shoes = schoenen; niet glasses = bril, news = nieuws)
-      if(/s$/.test(w)){ const k=/(en|'s|ers|els|jes)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else if(isZelfstNw(e)) uit.push(m) }
+      if(/s$/.test(w)){ const k=/(en|'s|ers|els|jes)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else if(!GEEN_MV.test(w)&&(isZelfstNw(e)||nlZelfstNw(e))) uit.push(m) }
     return [...new Set(uit)].filter(x=>x&&x!==w) }
   globalThis.WOORD_ANDERE_VORMEN=andereVormen; globalThis.WOORD_IS_WERKWOORD=isWerkwoord;
   const VORM_ANDERS='Schrijf het woord zoals in de woordenlijst. Dus zonder -s, -ing of -ed. Twijfel je over de spelling? Zeg het woord zacht. Schrijf het dan stukje voor stukje.';
@@ -12181,6 +12246,219 @@ function woordVormen(x){
     vormLabel=function(it){ if(it&&it.vorm==='tik'&&/^G\d+\.foutwoord$/.test(it.ld||'')) return 'Tik aan wat niet klopt'; return _vl.apply(this,arguments) } }
   LDS.filter(l=>/^G\d+\.foutwoord$/.test(l.id)).forEach(ld=>{ const oud=ld.anders;
     ld.anders=v=>{ const r=v&&v.woorden&&v.goed?regel(v):''; return r?enM(r):(oud?oud(v):ld.uitleg) } });
+})();
+
+// ===== Kwaliteitsronde 28-12 (scan, speelronde en panel van Onderwijskwaliteit; akkoord Sander 28-12 08:12) =====
+// De 80%-regel en de niveautoets blijven zoals ze zijn (Sander koos geen optie C).
+(function(){
+  if(typeof LDS==='undefined') return;
+  const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/\[\[|\]\]/g,'').replace(/\s+/g,' ').trim();
+  const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+  const amV=w=>typeof amENVarianten==='function'?amENVarianten(w):[];
+  if(typeof AM_LOS!=='undefined'){ AM_LOS.maths='math' }
+
+  // 1. Dictee (spelling): een hoofdletter vooraan is goed als het woord zelf geen hoofdletter heeft
+  //    (Listen aan het begin van de zin). Een woord met een hoofdletter (Wednesday) blijft streng.
+  //    De Amerikaanse spelling telt ook goed; de tip noemt die al (favourite, Amerikaans: favorite).
+  LDS.filter(l=>l.dom==='G'&&l.sub==='spelling'&&l.lijst).forEach(ld=>{ const oud=ld.alt;
+    ld.alt=v=>{ const w=String(v&&v.w||''), r=(oud?oud(v):[])||[], extra=[];
+      if(w&&!/[A-Z]/.test(w)){ extra.push(cap(w)); amV(w).forEach(a=>{ extra.push(a,cap(a)) }) }
+      return [...new Set(r.concat(extra))].filter(x=>x!==w) } });
+
+  // 2. Amerikaanse spelling: overal dezelfde regel bij luisteren en woordenschat (kilometers, center, canceled, math).
+  //    Niet bij de leerdoelen die juist het verschil oefenen.
+  const AM_NIET=/^(W6\.britsamerikaans|W7\.spelling|G\d+\.spelling)/;
+  LDS.filter(l=>(l.dom==='K'||l.dom==='W')&&typeof l.antw==='function'&&!AM_NIET.test(l.id)&&!/\.vertalen$/.test(l.id)).forEach(ld=>{ const oud=ld.alt;
+    ld.alt=v=>{ const r=(oud?oud(v):[])||[]; let a=''; try{ a=String(ld.antw(v)||'') }catch(e){}
+      const extra=a&&/^[a-z' -]+$/i.test(a)?amV(a):[]; return extra.length?[...new Set(r.concat(extra))]:r } });
+
+  // 3. Groep 3-4: na een fout bij een luistervraag niet drie keer dezelfde zin
+  //    ("Luister nog een keer. Het betekent: X" + "Het goede antwoord is X" + "Het betekent: X").
+  LDS.filter(l=>l.niv<=2&&typeof l.opties==='function').forEach(ld=>{
+    const oudO=ld.opties, oudG=ld.goedUitleg;
+    ld.opties=v=>{ const o=oudO(v); const g=o.find(x=>x&&x[1]); const juist=kaal(g&&g[0]).replace(/[.!?]+$/,'').toLowerCase();
+      return o.map(x=>{ if(!x||x[1]||!juist) return x; const fb=kaal(x[2]);
+        return /^luister nog een keer\./i.test(fb)&&fb.toLowerCase().includes(juist)?[x[0],x[1],'Luister nog een keer.',x[3]]:x }) };
+    if(oudG) ld.goedUitleg=v=>{ const t=oudG(v); const k=kaal(t).toLowerCase();
+      // "Het betekent: X" of "Goed: X" herhaalt alleen het goede antwoord
+      return /^(het betekent|het woord betekent|goed|het zinnetje ging over):/.test(k)&&k.split(' ').length<=10?'':t };
+  });
+
+  // 4. Hele goede zin getypt bij een zin met ___: dat is ook goed ("Where did you go on holiday?")
+  function zinMetGat(vraag){ const delen=String(vraag||'').split(/<br\s*\/?>|\n/).map(kaal).filter(x=>x.includes('___'));
+    if(delen.length!==1) return ''; let z=delen[0].split(/ [–-] /).find(x=>x.includes('___'))||'';
+    if((z.match(/___/g)||[]).length!==1) return '';
+    z=z.replace(/\s*Kies uit:.*$/i,'').replace(/^[^A-Za-z_]*(?=[A-Za-z_])/,'');
+    return z.trim() }
+  LDS.forEach(ld=>{ if(typeof ld.antw!=='function'||typeof ld.vraag!=='function'||ld.dom==='G'&&ld.sub==='spelling') return; const oud=ld.alt;
+    ld.alt=v=>{ const r=(oud?oud(v):[])||[]; let z='', a='';
+      try{ z=zinMetGat(ld.vraag(v)); a=String(ld.antw(v)||'') }catch(e){}
+      if(!z||!a||/[()]/.test(a)) return r;
+      // een werkwoord tussen haakjes na het gat hoort niet in de zin: He ___ (do) his homework
+      const zin=z.replace(/___\s*\([^)]*\)/,'___');
+      const vol=zin.replace('___',a), vol2=/^___/.test(zin)?vol.charAt(0).toUpperCase()+vol.slice(1):vol;
+      return [...new Set(r.concat([vol2]))] } });
+  globalThis.ZIN_MET_GAT=zinMetGat;
+
+  // 6. Woordenschat: "to" alleen bij een werkwoord, a/an alleen bij een zelfstandig naamwoord en dan het goede lidwoord
+  //    ("to guest", "an timetable" en "a excited" tellen niet meer goed)
+  const anKlank=w=>/^(hour|honest|honour|heir)/i.test(w)||/^[aeiou]/i.test(w)&&!/^(uni|use|usu|eu|one|once|ewe)/i.test(w);
+  LDS.filter(l=>l.dom==='W'&&/\.vertalen$/.test(l.id)&&typeof l.alt==='function').forEach(ld=>{ const oud=ld.alt;
+    ld.alt=v=>{ const r=(oud(v)||[]), e=v&&v.e||{};
+      let ww=false; try{ ww=typeof WOORD_IS_WERKWOORD==='function'&&(WOORD_IS_WERKWOORD(e)||WOORD_NL_WW(e)) }catch(x){}
+      const w0=String(e.w||'').toLowerCase();
+      // bijvoeglijk naamwoord: sterke Engelse uitgang, of een zwakke uitgang (-ed, -ing, -ish, -ic) met een Nederlandse
+      // betekenis die er ook zo uitziet; swing = schommel, wing = vleugel en fish = vis blijven zo zelfstandig naamwoord
+      const bet0=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+      const nlBnw=/(ig|lijk|isch|baar|loos|zaam|ief|eus|end|d|t|en|lands)$/.test(bet0)&&!/\d/.test(String(e.bet||''))||/^(saai|moe|bang|gul|duur|druk|ruim|vol)$/.test(bet0);
+      let bnw=(/(ful|ous|ive|able|ible|less)$/.test(w0)&&!/(table|cable)$/.test(w0)||/(ed|ic|ish|ing)$/.test(w0)&&nlBnw)&&!/(thing|ring|ceiling|building|meeting|evening|morning|painting|wedding)$/.test(w0)&&!/(music|traffic|topic|clinic|picnic|republic|public|attic)$/.test(w0);
+      try{ if(typeof WOORD_GEEN_MV!=='undefined'&&WOORD_GEEN_MV.test(w0)&&!/^(today|tomorrow|money|homework|advice|furniture|luggage|rubbish|research|evidence|weather|information|music|news|traffic|left|right|science|maths|history|geography|football|summer|autumn|winter|spring|sleep|heat|thunder|lightning|snow|rain|fur|hair|health|knowledge|equipment|accommodation|change|live|enter|second|third|first|welfare|unemployment|pollution|tolerance|surveillance|legislation)$/.test(w0)) bnw=true }catch(x){}
+      return r.filter(x=>{ const m=String(x).match(/^(to|a|an|the) (.+)$/i); if(!m) return true;
+        // staat het woord zelf al met to of een lidwoord in de lijst, dan laten we het staan
+        if(new RegExp('^'+m[1]+' ','i').test(String(e.w||''))) return true;
+        if(m[1].toLowerCase()==='to') return ww;
+        if(ww||bnw) return false;
+        if(m[1].toLowerCase()==='the') return true;
+        return (m[1].toLowerCase()==='an')===anKlank(m[2]) }) } });
+
+  // 5. Andere uitleg moet echt anders zijn dan de regel boven de vraag: nog een uitgewerkt voorbeeld van hetzelfde leerdoel
+  const woorden=s=>new Set(kaal(s).toLowerCase().split(/[^a-zà-ÿ']+/).filter(w=>w.length>2));
+  function lijktOp(a,b){ const A=woorden(a), B=woorden(b); if(!A.size||!B.size) return false; let n=0; A.forEach(w=>{ if(B.has(w)) n++ });
+    return n/Math.min(A.size,B.size)>=0.6 }
+  function voorbeeld(ld,v){
+    let seed=0; const s=JSON.stringify(v||{}); for(let i=0;i<s.length;i++) seed=(seed*31+s.charCodeAt(i))>>>0;
+    for(let p=1;p<=6;p++){ let it=null; try{ it=maakItem(ld.id,{seed:seed+p,trede:3,vorm:'mc'}) }catch(e){} if(!it||!it.v) continue;
+      if(JSON.stringify(it.v)===s) continue;
+      const g=(it.opties||[]).find(o=>o.goed); let ant=g?g.t:''; try{ if(!ant&&ld.antw) ant=ld.antw(it.v) }catch(e){}
+      let q=String(it.vraag||'').split(/<br\s*\/?>/).map(x=>x.trim()).filter(Boolean);
+      // de opdrachtregel ("Kies het goede woord.") laten we weg: alleen de zin of het woord zelf
+      if(q.length>1) q=q.filter(x=>!/^(🎧|💡)/.test(kaal(x))&&!/[?]$/.test(kaal(x))||/___/.test(x));
+      let zin=q.find(x=>x.includes('___')||x.includes('gat'))||q[q.length-1]||'';
+      // luistervraag: laat zien wat je hoorde
+      if(it.dictee&&(!kaal(zin)||/^🎧/.test(kaal(zin))||/^luister/i.test(kaal(zin)))) zin=typeof E==='function'?E(esc(String(it.dictee))):esc(String(it.dictee));
+      if(!kaal(ant)) continue;
+      if(!kaal(zin)) return 'Nog een voorbeeld: <b>'+ant+'</b>';
+      // alleen een opdracht (Kies a of an. Welke is goed?): dan alleen het goede antwoord
+      if(q.every(x=>kaal(x)===kaal(ld.opdracht)||/goed\?$/i.test(kaal(x))||/^(kies|welke|tik)\b/i.test(kaal(x)))) zin='';
+      const gat='<span class="gat"></span>';
+      zin=zin.includes(gat)?zin.replace(gat,'<b>'+ant+'</b>'):zin.includes('___')?zin.replace('___','<b>'+ant+'</b>'):zin+'<br>→ <b>'+ant+'</b>';
+      if(kaal(zin).split(' ').length>40) continue;
+      let gu=''; try{ gu=ld.goedUitleg?ld.goedUitleg(it.v)||'':'' }catch(e){}
+      if(gu&&(lijktOp(gu,ld.uitleg)||kaal(gu).split(' ').length>20)) gu='';
+      return 'Nog een voorbeeld:<br>'+zin+(gu?'<br>'+gu:'') }
+    return null }
+  // a/an: de regel staat al boven de vraag; de andere uitleg gaat over de klank
+  if(LD['G3.aan']) LD['G3.aan'].anders=()=>enM('Luister naar de klank, niet naar de letter. [[an hour]]: de h hoor je niet. [[a uniform]]: je hoort eerst "joe".');
+  LDS.forEach(ld=>{ if(ld.dom==='K'&&!ld.antw||ld.id==='G3.aan') return; const oud=ld.anders;
+    if(oud){
+      // eigen andere uitleg die bijna gelijk is aan de regel: vervangen door een voorbeeld
+      ld.anders=v=>{ const a=oud(v); const t=a==null?'':typeof a==='string'?a:a.tekst; if(t&&!lijktOp(t,ld.uitleg)) return a; return voorbeeld(ld,v)||a };
+      return }
+    ld.anders=v=>voorbeeld(ld,v)||ld.uitleg });
+})();
+
+// ===== Kwaliteitsronde 28-12, panel punt 3: cultuur via Engelse input =====
+// Elk cultuurleerdoel (niveau 3-12) krijgt een korte Engelse bron: een ansichtkaart, menu, bord, brief of citaat.
+// Bij die bron horen drie vragen over wat er staat en één vergelijkvraag met Nederland (kerndoel taal en cultuur:
+// vergelijken en reflecteren). Elke vraag toont de bron opnieuw, zodat de vragen los van elkaar te maken zijn.
+// Dit bestand staat na de koppelbouwers: een bron hoort niet in een koppelset (dan staat de hele bron in elk paar).
+// Een bronvraag is daarom altijd een meerkeuzevraag.
+(function(){
+  const bron=(id,regels)=>{ const ld=LD[id]; if(!ld||!ld.pool) return; regels.forEach(r=>{ const q=parseMC(r); q.bron=1; ld.pool.push(q) }) };
+
+  // ---------- niveau 3: ansichtkaart uit Londen ----------
+  const k3='Sam stuurt een kaart: [[Hello from London! The buses are red. Cars drive on the left. Love, Sam]]<br>';
+  bron('M3.cultuur',[
+    k3+'Uit welke stad schrijft Sam?|uit Londen|uit Amsterdam§Sam schrijft: Hello from London.|uit Parijs§Er staat London: Londen.|uit New York§Er staat London: Londen.|uitleg:Hello from London betekent: hallo uit Londen.',
+    k3+'Welke kleur hebben de bussen?|rood|blauw§Er staat: the buses are red. Red is rood.|geel§Er staat: the buses are red. Red is rood.|groen§Er staat: the buses are red. Red is rood.|uitleg:The buses are red: de bussen zijn rood.',
+    k3+'Aan welke kant rijden de auto\'s in Londen?|links|rechts§Er staat: on the left. Left is links.|in het midden§Er staat: on the left. Left is links.|op de stoep§Er staat: on the left. Left is links.|uitleg:On the left betekent: links.',
+    k3+'In Londen rijden auto\'s links. Hoe is dat in Nederland?|Hier rijden ze rechts.|Hier rijden ze ook links.§In Nederland rijden auto\'s rechts.|Hier rijden ze in het midden.§In Nederland rijden auto\'s rechts.|Hier rijden geen auto\'s.§In Nederland rijden auto\'s rechts.|uitleg:In Nederland rijden auto\'s rechts. In het Verenigd Koninkrijk rijden ze links.'
+  ]);
+
+  // ---------- niveau 4: menu van een fish-and-chipswinkel ----------
+  const k4='Op het menu staat: [[Fish and chips £6. Chips £2. Peas £1. Tea £1.50.]]<br>';
+  bron('M4.cultuur',[
+    k4+'Wat kost [[fish and chips]]?|6 pond|2 pond§2 pond kosten alleen de chips.|1 pond§1 pond kosten de erwten (peas).|15 pond§Er staat £6: 6 pond.|uitleg:Het teken £ betekent pond. Fish and chips kost £6.',
+    k4+'Wat zijn [[peas]]?|erwten|patat§Patat heet hier chips.|vis§Vis heet fish.|thee§Thee heet tea.|uitleg:Peas zijn erwten. In Engeland eet je ze vaak bij fish and chips.',
+    k4+'Wat kost een kopje thee?|1 pond 50|1 pond§1 pond kosten de erwten.|2 pond§2 pond kosten de chips.|6 pond§6 pond kost fish and chips.|uitleg:Tea £1.50: thee kost 1 pond en 50 pence.',
+    k4+'In Engeland betaal je met ponden (£). Waarmee betaal je in Nederland?|met euro\'s|ook met ponden§Het pond is het geld van het Verenigd Koninkrijk.|met dollars§De dollar is onder andere het geld van de VS.|met guldens§De gulden is in 2002 vervangen door de euro.|uitleg:In Nederland betaal je met euro\'s (€). In het Verenigd Koninkrijk met ponden (£).'
+  ]);
+
+  // ---------- niveau 5: bord bij de bakker op Pancake Day ----------
+  const k5='Bij de bakker staat: [[Pancake Day is on Tuesday! Pancakes with lemon and sugar. Pancake race in the park at 12 o\'clock.]]<br>';
+  bron('M5.cultuur',[
+    k5+'Op welke dag is Pancake Day?|op dinsdag|op zondag§Er staat: on Tuesday. Tuesday is dinsdag.|op donderdag§Thursday is donderdag. Er staat Tuesday: dinsdag.|op zaterdag§Er staat: on Tuesday. Tuesday is dinsdag.|uitleg:Tuesday is dinsdag. Pancake Day valt altijd op een dinsdag in februari of maart.',
+    k5+'Wat doen de mensen op de pannenkoeken?|citroen en suiker|stroop en poedersuiker§Op het bord staat: lemon and sugar.|kaas en spek§Op het bord staat: lemon and sugar.|appel en kaneel§Op het bord staat: lemon and sugar.|uitleg:Lemon and sugar: citroen en suiker. Zo eten veel Britten hun pannenkoek.',
+    k5+'Wat gebeurt er om 12 uur in het park?|een pannenkoekenrace|een picknick met pannenkoeken§Er staat: pancake race. Race betekent wedstrijd.|een bakwedstrijd voor koks§Er staat: pancake race. Je rent met een pannenkoek in een pan.|een optocht met muziek§Er staat: pancake race. Race betekent wedstrijd.|uitleg:Bij een pancake race ren je met een pan. Onderweg gooi je de pannenkoek omhoog.',
+    k5+'Na Pancake Day begint de vastentijd. Welk Nederlands feest eindigt op dezelfde dinsdag?|carnaval|Koningsdag§Koningsdag is meestal op 27 april.|Sinterklaas§Sinterklaas vieren we op 5 december.|Pasen§Pasen komt juist aan het eind van de vastentijd.|uitleg:Carnaval eindigt op de dinsdag voor de vastentijd. Dat is dezelfde dag als Pancake Day.'
+  ]);
+
+  // ---------- niveau 6: een Brits en een Amerikaans berichtje ----------
+  const k6='Twee berichtjes over hetzelfde plan:<br>Amy (Londen): [[Let\'s meet at the underground. Then we go to the cinema.]]<br>Jake (New York): [[Let\'s meet at the subway. Then we go to the movie theater.]]<br>';
+  bron('M6.cultuur',[
+    k6+'Waar gaan Amy en Jake na het afspreken heen?|naar de bioscoop|naar het theater§Movie theater is Amerikaans voor bioscoop.|naar het station§Daar spreken ze eerst af.|naar een concert§Cinema en movie theater betekenen allebei bioscoop.|uitleg:Cinema (Brits) en movie theater (Amerikaans) betekenen allebei: bioscoop.',
+    k6+'Welk Amerikaans woord gebruikt Jake voor [[underground]]?|subway|station§Station staat niet in de berichtjes.|movie theater§Movie theater is de bioscoop.|cinema§Cinema is het Britse woord voor bioscoop.|uitleg:De metro heet in Londen the underground en in New York the subway.',
+    k6+'Welk woord voor bioscoop is Brits-Engels?|cinema|movie theater§Movie theater zegt Jake. Dat is Amerikaans-Engels.|subway§Subway is Amerikaans voor metro.|underground§Underground is Brits, maar betekent metro.|uitleg:Amy uit Londen zegt cinema. Dat is Brits-Engels.',
+    k6+'Brits- en Amerikaans-Engels hebben soms een ander woord voor hetzelfde. Waar heeft het Nederlands ook soms een ander woord voor hetzelfde?|in Nederland en Vlaanderen|alleen in het Fries§Fries is een eigen taal, geen variant van het Nederlands.|nergens, het Nederlands is overal gelijk§In Vlaanderen zeggen ze soms iets anders, zoals gsm voor mobiel.|alleen in oude boeken§Ook nu verschillen woorden tussen Nederland en Vlaanderen.|uitleg:In Vlaanderen zeggen ze bijvoorbeeld gsm en in Nederland mobiel. Zo is het ook met Brits- en Amerikaans-Engels.'
+  ]);
+
+  // ---------- niveau 7: brief van een Britse school ----------
+  const k7='Een brief van een school in Engeland: [[Dear parents, from Monday all pupils must wear their school uniform: a blue jumper, a white shirt and a school tie. Lunch is in the dining hall at 12.30. Mrs Hill, Head Teacher]]<br>';
+  bron('M7.cultuur',[
+    k7+'Wat moeten de leerlingen vanaf maandag dragen?|hun schooluniform|hun gymkleding§Er staat: school uniform.|een blauwe jas en een pet§Er staat: a blue jumper, een blauwe trui.|hun eigen kleren§Ze moeten juist hun uniform dragen.|uitleg:School uniform betekent schooluniform. Een jumper is een trui.',
+    k7+'Waar eten de leerlingen hun lunch?|in de eetzaal|in hun eigen klaslokaal§Er staat: in the dining hall.|thuis bij hun ouders§Er staat: in the dining hall.|op het schoolplein§Er staat: in the dining hall.|uitleg:Dining hall betekent eetzaal. Op veel Britse scholen eten leerlingen daar samen.',
+    k7+'Wie heeft deze brief geschreven?|de directeur van de school|de mentor van de klas§Head Teacher is de directeur.|een van de ouders§Mrs Hill schrijft juist aan de ouders.|een leerling§Mrs Hill is de Head Teacher: de directeur.|uitleg:Head Teacher is in Engeland de directeur van de school.',
+    k7+'In Engeland dragen de meeste leerlingen een schooluniform. Hoe is dat op de meeste Nederlandse scholen?|Daar is geen schooluniform.|Daar is ook een uniform verplicht.§Op de meeste Nederlandse scholen draag je je eigen kleren.|Daar draag je alleen op vrijdag een uniform.§Op de meeste Nederlandse scholen is er geen uniform.|Daar moeten alleen leraren een uniform dragen.§Ook leraren dragen in Nederland gewone kleren.|uitleg:Op de meeste Nederlandse scholen draag je je eigen kleren. In Engeland is een schooluniform heel gewoon.'
+  ]);
+
+  // ---------- niveau 8: bord in Yellowstone ----------
+  const k8='Op een bord in de Verenigde Staten staat: [[Welcome to Yellowstone, America\'s first national park (1872). Stay at least 25 yards away from bison. Do not feed the animals.]]<br>';
+  bron('M8.cultuur',[
+    k8+'Hoe ver moet je minstens van een bizon blijven?|25 yards|250 yards§Er staat at least 25 yards: minstens 25 yards.|1872 yards§1872 is het jaar waarin het park begon.|25 feet§Er staat yards, niet feet. 25 feet is maar ongeveer 8 meter.|uitleg:At least 25 yards: minstens 25 yards, dat is ongeveer 23 meter.',
+    k8+'Wat mag je volgens het bord niet doen?|de dieren eten geven|foto\'s maken van de dieren§Er staat: do not feed the animals.|in het park wandelen§Er staat: do not feed the animals.|het park binnengaan§Je bent juist welkom: welcome to Yellowstone.|uitleg:Do not feed the animals: geef de dieren geen eten.',
+    k8+'Wat is bijzonder aan Yellowstone?|het is het eerste nationale park|het is het grootste dierenpark§Er staat: America\'s first national park.|het is de oudste stad van de VS§Yellowstone is een natuurpark, geen stad.|het is pas net geopend§Het park bestaat al sinds 1872.|uitleg:Yellowstone werd in 1872 het eerste nationale park van de VS en van de wereld.',
+    k8+'In de VS meten ze afstanden vaak in yards en miles. Wat gebruiken we in Nederland?|meters en kilometers|ook yards en miles§In Nederland meten we in meters en kilometers.|voeten en duimen§Die oude maten gebruiken we niet meer.|alleen kilometers§Korte afstanden meten we in meters.|uitleg:Nederland gebruikt meters en kilometers. In de VS zie je yards, feet en miles.'
+  ]);
+
+  // ---------- niveau 9: bord op een Australisch strand ----------
+  const k9='Op een strand in Australië staat in december: [[Christmas at the beach? Swim between the red and yellow flags. Slip, slop, slap: put on a shirt, sunscreen and a hat.]]<br>';
+  bron('M9.cultuur',[
+    k9+'Waar mag je volgens het bord zwemmen?|tussen de rode en gele vlaggen|bij de rode vlag alleen§Er staat: between the red and yellow flags.|achter de gele vlaggen, ver weg§Je zwemt tussen de vlaggen. Daar letten strandwachten op.|overal, het hele strand§Er staat: swim between the flags.|uitleg:Tussen de rode en gele vlaggen letten strandwachten op de zwemmers.',
+    k9+'Wat moet je bij [[slap]] doen?|een hoed opzetten|een shirt aantrekken§Dat hoort bij slip.|zonnebrand smeren§Dat hoort bij slop.|in de schaduw gaan zitten§Er staat: slip, slop, slap: shirt, sunscreen, hat.|uitleg:Slip, slop, slap: shirt aan, zonnebrand op, hoed op. De derde stap is de hoed.',
+    k9+'Waarom moet je [[slip, slop, slap]] doen?|als bescherming tegen de sterke zon|om sneller te kunnen zwemmen§Shirt, zonnebrand en hoed helpen niet bij het zwemmen.|als reclame voor een winkel in hoeden§Het bord geeft veiligheidsregels.|omdat het daar in december erg koud is§In december is het in Australië juist zomer.|uitleg:Shirt, zonnebrand en hoed beschermen je huid tegen de sterke Australische zon.',
+    k9+'In Australië valt kerst in de zomer. Welk seizoen is het met kerst in Nederland?|winter|zomer§Nederland ligt op het noordelijk halfrond. Daar is het met kerst winter.|lente§De lente begint pas in maart.|herfst§De herfst eindigt rond 21 december. Met kerst is het winter.|uitleg:Australië ligt op het zuidelijk halfrond. Daar is het zomer als het in Nederland winter is.'
+  ]);
+
+  // ---------- niveau 10: brief over de Britse TV Licence ----------
+  const k10='In een brief in het Verenigd Koninkrijk staat: [[You need a TV Licence to watch live TV on any channel or to use BBC iPlayer. The licence fee pays for the BBC.]]<br>';
+  bron('M10.cultuur',[
+    k10+'Wanneer heb je volgens de brief een TV Licence nodig?|als je live tv kijkt of BBC iPlayer gebruikt|alleen als je een nieuwe televisie koopt§Er staat: to watch live TV or to use BBC iPlayer.|alleen als je naar de BBC kijkt§Er staat: live TV on any channel, dus op elke zender.|als je een film in de bioscoop ziet§De brief gaat over tv kijken thuis.|uitleg:Live TV on any channel: live tv op elke zender. Ook voor BBC iPlayer heb je de licence nodig.',
+    k10+'Waar gaat het geld van de [[licence fee]] naartoe?|naar de BBC|naar alle tv-zenders samen§Er staat: the licence fee pays for the BBC.|naar de koning§Er staat: the licence fee pays for the BBC.|naar de makers van televisies§Er staat: the licence fee pays for the BBC.|uitleg:The licence fee pays for the BBC: met dat geld wordt de BBC betaald.',
+    k10+'Wat is [[BBC iPlayer]] waarschijnlijk?|een dienst om BBC-programma\'s online te kijken|een radiozender van de BBC§Bij iPlayer gaat het om tv kijken, zoals bij live TV.|een tijdschrift van de BBC§In de brief gaat het om kijken.|een spelcomputer§De brief gaat over tv en de BBC.|uitleg:BBC iPlayer is de online dienst van de BBC. Je kijkt er programma\'s op je telefoon, tablet of computer.',
+    k10+'De BBC wordt betaald met de licence fee. Hoe wordt de Nederlandse publieke omroep (NPO) vooral betaald?|met geld van de overheid|met een kijkgeld per huishouden§Het kijk- en luistergeld is in 2000 afgeschaft.|alleen met reclame§De NPO heeft wel reclame, maar krijgt vooral geld van de overheid.|met abonnementen per zender§Voor de NPO-zenders betaal je geen abonnement.|uitleg:Sinds 2000 betaalt de overheid de publieke omroep uit belastinggeld. Daarvoor was er kijk- en luistergeld, net als de Britse licence fee.'
+  ]);
+
+  // ---------- niveau 11: blauw bord aan een huis in Londen ----------
+  const k11='Op een blauw bord aan een huis in Londen staat: [[Emmeline Pankhurst 1858-1928, Pioneer of Women\'s Suffrage, lived here.]]<br>';
+  bron('M11.cultuur',[
+    k11+'Wat vertelt dit bord?|dat Pankhurst in dit huis woonde|dat Pankhurst hier een school begon voor meisjes§Er staat: lived here, woonde hier.|dat dit huis in 1858 is gebouwd§1858 is het jaar waarin Pankhurst werd geboren.|dat hier nu een museum over vrouwenrechten is§Er staat alleen: lived here.|uitleg:Blauwe borden in Londen laten zien waar een bekend persoon heeft gewoond.',
+    k11+'Waarvoor zette Emmeline Pankhurst zich in?|voor kiesrecht voor vrouwen|voor betere scholen voor kinderen§Er staat: Women\'s Suffrage. Suffrage is kiesrecht.|voor de bouw van nieuwe huizen§Er staat: Women\'s Suffrage. Suffrage is kiesrecht.|voor de rechten van arbeiders in fabrieken§Er staat: Women\'s Suffrage, kiesrecht voor vrouwen.|uitleg:A pioneer of Women\'s Suffrage: een voorvechter van kiesrecht voor vrouwen.',
+    k11+'In welk jaar overleed Emmeline Pankhurst?|1928|1858§In 1858 werd ze geboren.|1918§Het bord noemt 1858-1928. Ze overleed in 1928.|1945§Het bord noemt 1858-1928. Ze overleed in 1928.|uitleg:1858-1928: ze werd geboren in 1858 en overleed in 1928. Dat jaar kregen alle Britse vrouwen hetzelfde kiesrecht als mannen.',
+    k11+'In 1928 kregen alle Britse vrouwen hetzelfde kiesrecht als mannen. Wanneer kregen vrouwen in Nederland kiesrecht?|in 1919|in 1848§In 1848 kwam er een nieuwe grondwet, nog zonder kiesrecht voor vrouwen.|in 1945§Vrouwen stemden in Nederland al voor de Tweede Wereldoorlog.|in 1971§In 1971 mochten vrouwen in Nederland al ruim vijftig jaar stemmen.|uitleg:In Nederland kregen vrouwen in 1919 kiesrecht. Dat was eerder dan het gelijke kiesrecht in het Verenigd Koninkrijk (1928).'
+  ]);
+
+  // ---------- niveau 12: citaat van Shakespeare ----------
+  const k12='Uit een toneelstuk van Shakespeare (rond 1600): [[All the world\'s a stage, and all the men and women merely players.]]<br>';
+  bron('M12.cultuur',[
+    k12+'Waarmee vergelijkt de schrijver de wereld?|met een toneel|met een sportveld§Players zijn hier toneelspelers, geen sporters.|met een groot huis§Er staat: the world\'s a stage.|met een feest§Er staat: the world\'s a stage. Stage is toneel.|uitleg:All the world\'s a stage: de hele wereld is een toneel.',
+    k12+'Wat zijn de mensen volgens dit citaat?|toneelspelers|toeschouwers§Er staat: merely players. Players zijn spelers.|schrijvers§Er staat: merely players. Players zijn spelers.|koningen§Er staat: merely players. Players zijn spelers.|uitleg:Merely players: slechts spelers. Iedereen speelt een rol in het leven.',
+    k12+'Welk stijlmiddel gebruikt de schrijver hier?|een metafoor|een vraag aan de lezer§Er staat een bewering, geen vraag.|een opsomming van feiten§De wereld wordt hier vergeleken met een toneel.|een overdrijving van een getal§Er staat geen getal in het citaat.|uitleg:De wereld wordt een toneel genoemd, zonder het woord zoals. Dat is een metafoor.',
+    k12+'Welke Nederlandse schrijver werkte in dezelfde tijd als Shakespeare?|Joost van den Vondel|Multatuli§Multatuli schreef in de 19e eeuw (Max Havelaar, 1860).|Annie M.G. Schmidt§Annie M.G. Schmidt schreef in de 20e eeuw.|Gerard Reve§Gerard Reve schreef in de 20e eeuw.|uitleg:Shakespeare leefde van 1564 tot 1616. Vondel (1587-1679) schreef in de Gouden Eeuw toneelstukken, zoals Gijsbrecht van Aemstel.'
+  ]);
+  const _maakItemBron=maakItem;
+  maakItem=function(id,opt){ const it=_maakItemBron(id,opt);
+    if(it&&it.v&&it.v.bron&&it.vorm!=='mc'&&!(opt&&opt.vorm)) return _maakItemBron(id,Object.assign({},opt,{vorm:'mc'}));
+    return it };
 })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
@@ -12602,10 +12880,14 @@ uitslag(p){ return p.html },
 // Oefensessies, instaptoets en niveautoets (één quizscherm)
 // ===================================================================
 let SES=null;
+// Over de rondegrens (melding Engels 28-12): na "Nog een ronde" of na de instaptoets tellen de laatste vormen en de tweelingvragen door.
+function vorigeVormen(){ if(typeof SES==='undefined'||!SES) return []; if(SES.vormen&&SES.soort==='oefen') return SES.vormen;
+  if(SES.soort==='instap'&&SES.log) return SES.log.map(x=>x.it&&x.it.vorm).filter(Boolean); return [] }
+function vorigeTw(){ return (typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&SES.tw)?SES.tw.slice(-RONDE_TW):[] }
 function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vorige ronde (Slimme Start: nooit 3x meerkeuze over de rondegrens)
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
   const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
-  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||[]).slice(-2),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
+  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||vorigeVormen()).slice(-2),tw:vorigeTw(),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
 function volgendeItem(){
@@ -12637,7 +12919,7 @@ function quizHtml(){
   const herst = i => !!(SES.herst&&SES.herst.includes(i));   // gestreept groen: fout, daarna de spiegelvraag goed (strepen, dus ook zonder kleur te zien)
   const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':herst(i)?'h':'f'):i===SES.i?'nu':''}"${i<SES.res.length?` title="${SES.res[i]?'goed':herst(i)?'hersteld':'nog fout'}"`:''}></i>`).join('')}</div>`
     + (SES.soort==='oefen'&&SES.res.some(x=>!x)?`<div class="voortgang-uitleg" aria-hidden="true"><span><i class="g"></i>goed</span><span><i class="h"></i>hersteld</span><span><i class="f"></i>nog fout</span></div>`:'');
-  const label = it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':vormLabel(it);
+  const label = it.vooruit&&it.bron!=='spiegel'?'Vooruit · alvast een stapje verder':it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':vormLabel(it);
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const tk = regelkaartKnop(it);
   const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
@@ -12706,6 +12988,7 @@ function indienen(zeker){
   Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker; if(Q.hint.vorm) res.woordvorm=true }   // woordvorm: betekenis was al goed
   if(Q.hint&&Q.hint.vorm&&!res.goed&&res.mis==='woordvorm'){ res.zeker=null; res.vormWeer=true }   // weer een woordvorm: het woord kent het kind, dus geen zekere fout; de vorm komt nog één keer terug (melding Engels 28-12, keuring 16)
+  if(Q.it&&Q.it.vooruit&&!res.goed) res.zeker=null;   // Vooruit: stof van het volgende niveau, een fout is nooit een zekere fout (keuring 16)
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
   if(!res.goed&&!Q.hint&&(hintMogelijk(it)||bijnaVorm(it,res))){ if(bijnaVorm(it,res)) res.zeker=null; return toonHint(it,res) }   // andere woordvorm: telt niet als zekere fout
   // verbetervraag: na een tweede foute verbetering kiest het kind uit drie verbeteringen (de eerste poging telt; 27-12)
@@ -12770,17 +13053,17 @@ function toonFeedback(it,res){
     fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${Q.spelHint?`<p>${Q.spelHint}</p>`:''}${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
-    const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
+    const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">${kortZin()?'Je was zeker, maar het was fout. Deze komt vaker terug.':'Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.'}</p>`:'';
     fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>${LD[it.ld].foutZoek?'Dit klopt niet: ':'Het goede antwoord is '}<b>${esc(res.juist)}</b>${/[.!?]$/.test(res.juist)?'':'.'}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       ${andersHtml(it)||uitwerkingHtml(it)?`<div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`:''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
-    let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
+    let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)); if(x&&it.vooruit) x.vooruit=true }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1' && !!sp && !(sp.vorm==='mc'&&tweeKeerMc());
     if(!spiegel&&sp&&SES&&SES.soort==='oefen') SES.spiegelLater=it;   // zou het de derde meerkeuzevraag op rij worden: na de volgende vraag met een andere vorm alsnog aanbieden
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
-    if(it.bron==='spiegel'){   // frustratie-noodrem: niet nog een keer dezelfde stap, eerst weer succes
+    if(it.bron==='spiegel'&&!it.vooruit){   // Vooruit is stof van het volgende niveau: geen noodrem (keuring 16). frustratie-noodrem: niet nog een keer dezelfde stap, eerst weer succes
       const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld;
-      fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`) }
+      fb.insertAdjacentHTML('beforeend',(kortZin()?`<p class="noodrem">Deze is nog lastig. Dat is normaal. ${f&&f.geparkeerd?'Over 2 dagen komt hij terug.':'Je oefent hem later nog eens.'} Nu eerst iets wat je al kunt.</p>`:`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} Nu eerst iets wat je al goed kunt.</p>`)) }
   }
   // uitgestelde spiegelvraag: na een vraag met een andere vorm alsnog aanbieden (keuring 16)
   if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
@@ -12807,6 +13090,8 @@ function eindeSessie(){
     ${SES.alGehad?'<p class="zacht">Je hebt alle vragen van dit onderdeel gehad. Kies een ander onderdeel of oefen later nog eens.</p>':''}
     ${rijen?`<div style="text-align:left;margin:18px 0">${rijen}</div>`:''}
     ${ditKunJeNuHtml()}
+    ${(()=>{ const t=new Date(); t.setHours(0,0,0,0); const h=Object.values(S.fb||{}).filter(f=>f.opgelost&&f.opgelostOp>=+t).length; return h?`<p class="zacht">🌱 Vandaag ${h===1?'1 fout':h+' fouten'} hersteld.</p>`:'' })()}
+    ${S.plaatsVoorstel===S.niv+1&&S.niv<nivMax()?`<div class="kaart melden"><b>Dit gaat heel goed!</b> Je had bijna alles goed. Wil je naar Niveau ${S.niv+1}?<div class="voet" style="justify-content:center"><button class="knop zacht" onclick="plaatsNee()">Nee, hier blijven</button><button class="knop" onclick="plaatsOmhoog()">Ja, naar Niveau ${S.niv+1}</button></div></div>`:''}
     ${open?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
     <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde</button>`}</div></div></div>`});
 }
@@ -12888,6 +13173,9 @@ function twijfelUitleg(it){ if(it.vorm==='faded1'||it.vorm==='v3'||S.twijfelUitl
   return '<p class="zacht klein nietlezen nietvoorlezen twijfeluitleg" style="margin-top:12px">Weet je het niet zeker? Kies dan <b>? Twijfel</b>.</p>' }
 // alleen bij de eerste 3 vragen van een ronde, anders wordt het voorlezen lang en saai (keuring 16)
 function twijfelVoorlees(){ return document.querySelector('.gokknop:not([disabled])')&&typeof SES!=='undefined'&&SES&&(SES.i||0)<3?' Weet je het niet zeker? Kies dan Twijfel.':'' }
+// Invulvak in beeld houden als het schermtoetsenbord opent (melding Engels 28-12)
+document.addEventListener('focusin',e=>{ const t=e.target; if(!t||!t.matches||!t.matches('#qbody input, #qbody textarea')) return;
+  setTimeout(()=>{ try{ t.scrollIntoView({block:'center',behavior:'smooth'}) }catch(x){} },350) });
 
 // ===== Thuis met ouderaccount (ouderabonnement) =====
 // De ouder maakt op op-niveau.nl (account) een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
@@ -13469,7 +13757,7 @@ function herhaalInfo(it,res){
   if(it.bron==='herhaal'&&f.opgelost&&f.na&&Date.now()-(f.opgelostOp||0)<6e4) return `<p class="hinfo">🎉 Opgelost uit je foutenbank. Je was eerst zeker, maar het was fout. Over een week komt hij nog één keer.</p>`;
   if(it.bron==='herhaal'&&f.opgelost) return `<p class="hinfo">🎉 Opgelost uit je foutenbank. ${ldS(it.ld).hd?`Hij komt ${wanneerTekst(ldS(it.ld).hd)} nog terug als herhaalmoment.`:''}</p>`;
   if(!f.opgelost&&!res.goed&&f.geparkeerd&&it.bron==='spiegel') return '';   // de noodremtekst staat al in de feedback
-  if(!f.opgelost&&!res.goed) return `<p class="hinfo">📅 Deze komt terug in je foutenbank: nog in deze of de volgende ronde, daarna na 1 en 3 dagen.</p>`;
+  if(!f.opgelost&&!res.goed) return kortZin()?`<p class="hinfo">📅 Deze vraag komt later nog eens terug.</p>`:`<p class="hinfo">📅 Deze komt terug in je foutenbank: nog in deze of de volgende ronde, daarna na 1 en 3 dagen.</p>`;
   if(it.bron==='herhaal'&&res.goed) return `<p class="hinfo">📅 ${f.rij}/${f.nodig} keer goed. Volgende keer: ${wanneerTekst(f.dueT)}.</p>`;
   return '';
 }
@@ -13515,11 +13803,14 @@ const oefendagen = () => Object.values(S.dag||{}).filter(s=>s>=OEFENDAG_SEC).len
 function opWeg(n=S.niv){ if(!n) return 0; const l=DOMEINEN.map(d=>domB(n,d.id)); return Math.round(l.reduce((a,b)=>a+b,0)/l.length) }
 const toetsDomeinen = n => typeof domsVan==='function'?domsVan(n):DOMEINEN;   // Engels: niet elk domein op elk niveau
 const klaarVoorToets = (n=S.niv) => !!n && toetsDomeinen(n).every(d=>domB(n,d.id)>=DREMPEL);
-// "Klaar voor de toets. Nog 4 onderdelen." (Sander 27-12): hoeveel domeinen staan nog onder de drempel
+// "Dit beheers je goed. Nog 4 onderdelen tot de toets." (Sander 28-12): hoeveel domeinen staan nog onder de drempel
 const nogOnderdelen = (n=S.niv) => toetsDomeinen(n).filter(d=>domB(n,d.id)<DREMPEL).length;
 // keuring 16: zet de leerkracht de toets op slot, dan zegt het dashboard dat ook (zoals toetsOpen)
 const toetsOpSlot = () => !!(S.klasinst&&S.klasinst.toetsVrij===false);
-const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(toetsOpSlot()) return !k?'Klaar. Je juf of meester zet de toets open.':`Klaar. Nog ${k===1?'1 onderdeel':k+' onderdelen'}, dan zet je juf of meester de toets open.`; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
+const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n), jong=typeof instapJong==='function'&&instapJong(S.klas), kop=jong?'Dit gaat goed!':'Dit beheers je goed.', nog=k===1?'1 onderdeel':k+' onderdelen';   // Sander 28-12: groep 3-4 "Dit gaat goed!", vanaf groep 5 "Dit beheers je goed."
+  if(toetsOpSlot()) return k?(jong?`${kop} Nog ${nog}. Daarna opent je juf of meester de toets.`:`${kop} Nog ${nog}, dan zet je juf of meester de toets open.`):`${kop} Je juf of meester zet de toets open.`;   // groep 3-4: zinnen van hooguit 8 woorden (keuring 16)
+  if(k) return `${kop} Nog ${nog} tot de toets.`;
+  return (typeof klaarVoorToets!=='function'||klaarVoorToets(n))?`${kop} Je kunt de toets maken.`:kop };
 // Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
 function groeiWeek(){
   const w=weekId(), p=opWeg();
@@ -13656,11 +13947,13 @@ function startInstap(){
 }
 const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
 function instapNiveau(log){
+  // Leerroute 28-12 (keuring 16, Levitt 1971): het niveau waar de trap op uitkomt (gemiddelde van de laatste 6 vragen),
+  // maar nooit boven een niveau waar de helft of meer fout was (minstens 2 vragen op dat niveau).
   const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=instapPunt(x) });
-  const ok=Object.keys(st).map(Number).filter(n=>st[n][1]>=3&&st[n][0]/st[n][1]>=.6);
-  if(ok.length) return Math.max(...ok);
-  // geen niveau met genoeg bewijs: het laagste niveau van de laatste 6 vragen (daar kwam de trap op uit)
-  return Math.max(nivMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
+  const laatste=log.slice(-6); let niv=Math.round(laatste.reduce((a,x)=>a+x.niv,0)/Math.max(1,laatste.length));
+  const slecht=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]<=.5);
+  if(slecht.length) niv=Math.min(niv,Math.min(...slecht));
+  return Math.max(nivMin(),niv);
 }
 // Profiel per domein: op welk niveau zit de leerling in dit domein ongeveer? Hoogste niveau waarop dit domein
 // een (zeker) goed antwoord had, maar nooit hoger dan het plaatsingsniveau; een fout op of onder het plaatsingsniveau
@@ -13701,6 +13994,7 @@ function instapKlaar(niv){
   SES.log.forEach(x=>{ const s=ldS(x.ld); if(x.goed&&s.tr===0) S.ld[x.ld]=Object.assign({},s,{b:Math.max(s.b,x.zeker===false?20:35),n:1,tr:x.zeker===false?2:3,l:Date.now(),u:Date.now()}) });
   const vorige=S.niv;
   S.niv=(S.gezin||S.pilot)&&vorige>niv?vorige:niv; S.max=Math.max(S.max||0,niv);   /* met een account zakt het niveau nooit door een instaptoets (keuring 16, IP-5) */ S.rec=[]; S.recNiv=niv;
+  S.plaatsCheck={niv:S.niv,n:0,g:0}; delete S.plaatsVoorstel;   // plaatsingscontrole in de eerste 20 opgaven (leerroute 28-12)
   S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
   domsVan(niv).forEach(d=>werkDomBij(niv,d.id));
   const perNiv={}; SES.log.forEach(x=>{ perNiv[x.niv]=perNiv[x.niv]||[0,0]; perNiv[x.niv][1]++; if(x.goed) perNiv[x.niv][0]++ });
@@ -15218,10 +15512,12 @@ function wtTyp(weetNiet){
   const k=WT.rij[WT.i], el=document.getElementById('wtIn'); if(!el||k.af) return;
   const a=wtNorm(el.value); if(!a&&!weetNiet){ el.focus(); return }
   const goed=!weetNiet&&wtIsGoed(k.e,a), ander=goed&&wtZonderThe(a).replace(/^(a|an) /,'')!==wtZonderThe(k.e.w).replace(/^(a|an) /,'');
-  // dyslexiemodus of één letter verschil bij een lang woord: bijna goed, telt als goed maar laat de spelling zien
+  // één letter verschil bij een lang woord: bijna. Net als bij "Zeg het in het Engels" telt dat alleen in de
+  // dyslexiemodus als goed (ronde 28-12); anders fout, met de goede spelling erbij.
   const bijna=!goed&&!weetNiet&&a.length>=5&&typeof levenshtein==='function'&&levenshtein(a,wtNorm(k.e.w))===1;
-  wtVerwerk(goed||bijna, bijna?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:ander?'✓ Goed! Op deze kaart staat:':'');
-  el.disabled=true; el.classList.add(goed||bijna?'goed':'fout');
+  const steun=bijna&&typeof leesSteun==='function'&&leesSteun();
+  wtVerwerk(goed||steun, steun?`Bijna! Let op de spelling: <b lang="en">${esc(k.e.w)}</b>.`:bijna?`Je zit er dichtbij. Kijk letter voor letter: <b lang="en">${esc(k.e.w)}</b>.`:ander?'✓ Goed! Op deze kaart staat:':'');
+  el.disabled=true; el.classList.add(goed||steun?'goed':'fout');
 }
 function wtAntwoord(i){
   const k=WT.rij[WT.i]; if(k.af) return;
@@ -16568,7 +16864,7 @@ const VP = {
   intro: 'Engels op Niveau groeit met uw kind mee, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het luisteren, woordenschat, lezen, grammatica en spreken op het eigen niveau: uitdagend, maar niet te moeilijk. De uitleg let speciaal op waar Nederlandse kinderen over struikelen, zoals valse vrienden en de Nederlandse woordvolgorde.',
   usp: ['Groeit mee', 'Leren van fouten', 'Blijvend onthouden', 'Alles wordt voorgelezen'],
   onderdelen: [
-    ['Luisteren en spreken', 'Alle Engelse zinnen worden voorgelezen met een Britse stem. Thuis kan uw kind ook hardop nazeggen met de microfoon.'],
+    ['Luisteren en spreken', 'Alle Engelse zinnen worden voorgelezen met een Britse stem. In de luistertoetsen hoort uw kind ook Amerikaans-, Australisch- en Indiaas-Engels. Thuis kan uw kind ook hardop nazeggen met de microfoon.'],
     ['Woordenschat', 'Veelgebruikte woorden in een zin, met uitspraak. Tot en met groep 6 herkent uw kind de woorden; zelf Engels typen komt vanaf groep 7.'],
     ['Lezen', 'Engelse teksten op het eigen niveau, van een kaartje tot een examentekst, met vragen erbij. Vanaf groep 5.'],
     ['Grammatica en schrijven', 'Zinsbouw en werkwoordstijden met de regel in het Nederlands erbij, en korte teksten schrijven. Vanaf groep 5 door te kiezen en te slepen, vanaf groep 7 ook zelf schrijven.']

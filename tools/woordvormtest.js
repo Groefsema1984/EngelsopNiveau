@@ -46,6 +46,11 @@ const r=vm.runInContext(`(function(){
    [{w:'second',bet:'tweede',zin:'She came ~ in the race.'},'seconds'],[{w:'rich',bet:'rijk',zin:'He is a ~ man.'},'riches']]
     .forEach(([e,x])=>{ if(V(e).includes(x)) fout.push(x+' bij '+e.w+' ('+e.zin+') is een ander woord') });
   [['house','houses'],['dog','dogs']].forEach(([w,x])=>echt(w,e=>{ if(!V(e).includes(x)) fout.push(x+' ontbreekt bij '+w+' ('+e.zin+')') }));
+  // ronde 28-12: meer zelfstandige naamwoorden krijgen het meervoud als woordvorm; niet-telbare woorden niet
+  [['dentist','dentists'],['crime','crimes'],['danger','dangers'],['interview','interviews'],['referee','referees'],['concern','concerns'],['customer','customers']]
+    .forEach(([w,x])=>echt(w,e=>{ if(!V(e).includes(x)) fout.push(x+' ontbreekt bij '+w+' ('+e.zin+')') }));
+  [['money','moneys'],['advice','advices'],['homework','homeworks'],['quick','quicks'],['huge','huges'],['right','rights'],['left','lefts']]
+    .forEach(([w,x])=>echt(w,e=>{ if(V(e).includes(x)) fout.push(x+' bij '+w+' ('+e.zin+') hoort er niet bij') }));
   echt('marbles',e=>{ if(!V(e).includes('marble')) fout.push('marble ontbreekt bij marbles') });
   echt('swimming',(e,ld,v)=>{ if(!(ld.alt?ld.alt(v):[]).some(x=>/^swim$/i.test(x))) fout.push('swim bij swimming (zwemmen) is niet goed') });
   // meervoud in de lijst met een Nederlands meervoud: het enkelvoud is een woordvorm (earrings: earring)
