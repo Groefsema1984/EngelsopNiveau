@@ -283,7 +283,7 @@ function TEKSTEN_EN_tel(niv){ return TEKSTEN_EN.filter(x=>x.niv===niv).length }
 function TEKSTE(niv,t){ t.niv=niv; t.id='e'+niv+'.'+(TEKSTEN_EN_tel(niv)+1); TEKSTEN_EN.push(t); if(typeof TEKSTEN!=='undefined') TEKSTEN.push(t); return t }
 function tekstHtmlEN(t,nummer){ return `<div lang="en"><h4>${esc(t.titel)}</h4>${t.tekst.map((a,i)=>`<p>${nummer&&t.tekst.length>2?`<span class="nr">${i+1}</span>`:''}${a}</p>`).join('')}</div>${t.bron?`<p class="zacht klein">${esc(t.bron)}</p>`:''}` }
 // Engelse examenvraag ('EN:' vooraan): vraag en keuzes Engels tonen en met de Engelse stem lezen, zonder 'EN:' in beeld
-const enVraag=q=>{ if(!/^EN:/.test(q.vraag)) return q; q.vraag='[['+q.vraag.slice(3).replace(/\[\[|\]\]/g,'').trim()+']]'; q.goed='@'+q.goed; q.fout=q.fout.map(f=>{ f=f.slice(); f[0]='@'+f[0]; return f }); return q };
+const enVraag=q=>{ if(!/^EN:/.test(q.vraag)) return q; q.vraag='[['+q.vraag.slice(3).replace(/\[\[|\]\]/g,'').trim()+']]'; const at=x=>/^@/.test(x)?x:'@'+x; q.goed=at(q.goed); q.fout=q.fout.map(f=>{ f=f.slice(); f[0]=at(f[0]); return f }); return q };
 function leesLeerdoelenEN(){
   const soorten=['woordlezen','letterlijk','afleiden','hoofdzaak','verbanden','kritisch','fictie'];
   for(let niv=1;niv<=12;niv++){

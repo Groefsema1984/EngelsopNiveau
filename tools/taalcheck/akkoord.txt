@@ -404,6 +404,7 @@ NL_MULTITOKEN_SPELLING_TWO | town hall | town hall past hier niet. Het goede woo
 NL_MULTITOKEN_SPELLING_TWO | watch a | Je vriend zegt: Let's watch a film. Jij wilt liever voetballen. Wat zeg je?
 NL_MULTITOKEN_SPELLING_TWO | watch a | We watch a film last night.
 NL_MULTITOKEN_SPELLING_TWO | where I | Tweede voorwaardelijke zin: If + past simple, + would + hele werkwoord. Indirecte rede: She told me that she was tired. Een ingesloten vraag heeft de gewone woo
+NL_SIMPLE_REPLACE_ALL_IN | All in | 4. Sluit af met een conclusie: All in all…
 NL_SIMPLE_REPLACE_ALL_IN | All in | Een korte opiniërende tekst: noem je standpunt (I believe…, In my opinion…), geef minstens twee argumenten met signaalwoorden (firstly, moreover, for example), 
 NL_SIMPLE_REPLACE_ALL_OVER | all over | De lijdende vorm gebruik je als het belangrijker is wat er gebeurt dan wie het doet: be + voltooid deelwoord. English is spoken all over the world. The bridge w
 NL_SIMPLE_REPLACE_ALL_OVER | all over | • all over
@@ -429,6 +430,7 @@ NL_SIMPLE_REPLACE_ITS | its | its = zijn of haar (van een ding of dier)
 NL_SIMPLE_REPLACE_ITS | its | my (mijn), your (jouw / jullie), his (zijn, van een jongen of man), her (haar, van een meisje of vrouw), its (van een ding of dier), our (ons / onze), their (hu
 NL_SIMPLE_REPLACE_JE_NIET | je NIET | Wanneer mag je NIET met een opblaasbeest zwemmen?
 NL_SIMPLE_REPLACE_MUST_HAVE | must have | Het gaat om het verleden: must have.
+NL_SIMPLE_REPLACE_MUST_HAVE | must have | • must have been: vrijwel zeker over het verleden.
 NL_SIMPLE_REPLACE_NIET_TE | NIET te | Wat hoef je NIET te hebben?
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
 NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel of lo
