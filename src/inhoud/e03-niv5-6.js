@@ -333,7 +333,7 @@ TEKSTE(6,{titel:'A blog: my first week at secondary school',tekst:['Hi everyone!
 
 // ---------- Niveau 6: grammatica en schrijven ----------
 PGO({id:'G6.past',niv:6,dom:'G',sub:'werkwoorden',naam:'Past simple: regelmatig en onregelmatig',opdracht:'Kies of schrijf de verleden tijd (past simple).',
-  uitleg:'Past simple gebruik je voor iets wat in het verleden gebeurde en klaar is ([[yesterday, last week, ago, in 2020]]). Regelmatige werkwoorden: <b>-ed</b> ([[play → played, stop → stopped, study → studied]]). Onregelmatige moet je leren: [[go → went, see → saw, have → had, buy → bought, eat → ate]].'},[
+  uitleg:'Past simple gebruik je voor iets wat in het verleden gebeurde en klaar is ([[yesterday, last week, ago, in 2020]]). Regelmatige werkwoorden: <b>-ed</b> ([[walk → walked, plan → planned, carry → carried]]). Onregelmatige moet je leren: [[come → came, take → took, sit → sat, drink → drank, make → made]].'},[
   '@Yesterday I ___ (play) football with my friends.|played|play§Yesterday: verleden tijd.|playd§Regelmatig: -ed.',
   '@Last summer we ___ (go) to Italy.|went|goed§go is onregelmatig: went.|go§Last summer: verleden tijd.',
   '@She ___ (see) a whale last week.|saw|seed§see is onregelmatig: saw.|seen§seen is het voltooid deelwoord (have seen).',

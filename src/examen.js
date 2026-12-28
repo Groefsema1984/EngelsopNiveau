@@ -128,7 +128,7 @@ function exVraagHtml(ti,qi){
   if(v.items||v.antw) return exVraagHtml2(ti,qi,v,k,a,na);
   const gekozen=a!=null?v.opts[a]:null, en=v.en?' lang="en"':'';
   return `<li class="ltvraag${na&&gekozen?(gekozen.goed?' goed':' fout'):''}" id="exq-${k}"><button type="button" class="exlees nietvoorlezen" aria-label="Lees deze vraag voor" onclick="exLees('exq-${k}')">🔊</button><p${en}>${esc(v.vraag).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</p>
-   <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${'ABCD'[pos]}</span><span${en}>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
+   <div class="opties">${v.volg.map((i,pos)=>{ const o=v.opts[i]; const cls=na?(o.goed?' goed':(a===i?' fout':'')):(a===i?' kies':''); return `<button type="button" class="optie${cls}" ${na?'disabled':''} onclick="exKies(${ti},${qi},${i})"><span class="l">${keuzeLabels(v.vraag,v.volg.map(n=>v.opts[n]))[pos]}</span><span${en}>${esc(o.t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>')}</span></button>` }).join('')}</div>
    ${na&&gekozen?`<div class="fb ${gekozen.goed?'goed':'fout'}">${gekozen.goed?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gekozen.fb)} Het goede antwoord: <b>${esc(v.opts[0].t.replace(/[.?!]$/,''))}</b>.`} <small>${esc(EX_SOORT[v.s]||'')}</small></div>`:''}</li>`;
 }
 const exMd=t=>esc(t).replace(/\[\[(.+?)\]\]/g,'<i lang="en">$1</i>');
@@ -229,7 +229,7 @@ SCHERMEN.exTaalQ=function(){
   const q=ET.rij[ET.i], na=ET.keus!=null, gek=na?q.opts[ET.keus]:null;
   return `<div class="wrap smal"><div class="top"><button class="terug" onclick="ET=null;go('exTaal')">← Stoppen</button><h1>Examentaal · ${ET.i+1} van ${ET.rij.length}</h1></div>
    <div class="kaart"><p>${q.soort==='toon'?'Welke toon heeft dit fragment?':'Wat doet de schrijver in dit fragment?'}</p><blockquote class="etfrag" lang="en">${esc(q.frag)}</blockquote>
-   <div class="opties">${q.opts.map((o,j)=>`<button type="button" class="optie${na?(o===q.doel?' goed':(j===ET.keus?' fout':'')):''}" ${na?'disabled':''} onclick="etKies(${j})"><span class="l">${'ABCD'[j]}</span><span>${esc(o.w)}</span></button>`).join('')}</div>
+   <div class="opties">${q.opts.map((o,j)=>`<button type="button" class="optie${na?(o===q.doel?' goed':(j===ET.keus?' fout':'')):''}" ${na?'disabled':''} onclick="etKies(${j})"><span class="l">${keuzeLabels(q.vraag,q.opts)[j]}</span><span>${esc(o.w)}</span></button>`).join('')}</div>
    ${na?`<div class="fb ${gek===q.doel?'goed':'fout'}">${gek===q.doel?'<b>Goed.</b>':`<b>Niet goed.</b> ${esc(gek.w)} betekent: ${esc(gek.u)}. Dat doet dit fragment niet.`} <b>${esc(q.doel.w)}</b> = ${esc(q.doel.u)}.${q.doel.hint?` Je herkent het aan woorden als <i lang="en">${esc(q.doel.hint)}</i>.`:''}</div>
    <div class="voet"><button class="knop" onclick="etVerder()">${ET.i+1<ET.rij.length?'Volgende':'Klaar'}</button></div>`:''}</div></div>`;
 };
