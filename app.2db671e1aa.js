@@ -424,7 +424,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'acf8f623ff';
+const BOUW = '2db671e1aa';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1569,7 +1569,9 @@ function plaatjesVraag(ctx,niv,recent,inScope){
   // (N&T: soms maar 1-2 schema's per leerdoel). Groep 'o' krijgt meteen de vraag zonder plaatje. Geen nieuw plaatje te vinden: niet sturen.
   for(const l of kand.sort(()=>Math.random()-0.5)){
     const x=ldS(l.id), opt={trede:x.tr||3,vorm:'mc',bron:x.tr===0?'nieuw':'oefen'};
-    if(zonder(l)){ const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
+    if(zonder(l)){   // groep 'o': alleen sturen als groep 'n' hier ook een nieuw plaatje zou krijgen (keuring 16), zodat beide groepen even vaak gestuurd worden
+      const pg=proefGroep; let kan=false; try{ proefGroep=()=>'n'; for(let p=0;p<8&&!kan;p++) kan=!!nieuwFig(maakItem(l.id,opt)) } finally{ proefGroep=pg }
+      if(!kan) continue; const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
     for(let p=0;p<8;p++){ const it=maakItem(l.id,opt); if(nieuwFig(it)){ it.plaatjesBeurt=true; return it } }
   }
   return null;
