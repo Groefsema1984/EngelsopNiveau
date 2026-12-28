@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f1e111d525';
+const BOUW = '13eedad3df';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -15969,7 +15969,7 @@ let SCHR=null;
 function schrijfStart(id){
   const o=SCHRIJFOPDRACHTEN.find(x=>x.id===id); if(!o) return;
   let concept=''; try{ concept=localStorage.getItem(SCHRIJF_CONCEPT+id)||'' }catch(e){}
-  SCHR={o,tekst:concept,fase:'schrijf',na:null,vink:{},start:Date.now()};
+  SCHR={o,tekst:concept,fase:'schrijf',na:null,vink:{},plan:[],start:Date.now()};
   go('schrijfOpdracht');
 }
 function schrijfTyp(el){
@@ -15985,6 +15985,11 @@ function schrijfKlaar(){
   SCHR.na=schrijfNakijken(SCHR.o,SCHR.tekst); SCHR.fase='na'; go('schrijfOpdracht');
 }
 function schrijfVerder(){ if(!SCHR) return; SCHR.fase='schrijf'; go('schrijfOpdracht') }
+function schrijfPlan(i,w){ if(!SCHR) return; if(!SCHR.plan) SCHR.plan=[]; SCHR.plan[i]=w }
+// na "Tekst verbeteren": de check van de app van de vorige keer, zodat je weet wat je nog kunt verbeteren
+function schrijfVorigeCheck(){ const na=SCHR&&SCHR.na; if(!na) return '';
+  const open=na.punten.filter(p=>!p.ok).map(p=>`<li>Staat dit erin? ${esc(p.t)}</li>`).concat(na.fouten.map(f=>`<li>${f.uitleg} <small lang="en">Bij: “${esc(f.voorbeeld)}”</small></li>`));
+  return `<div class="kaart schrvorig" style="margin-top:12px"><b>Check van de app</b> <span class="zacht klein">(vorige keer)</span>${open.length?`<ul class="klein">${open.join('')}</ul>`:'<p class="klein">De app zag geen punten om te verbeteren. Kijk zelf na met de checklist.</p>'}</div>` }
 function schrijfVink(j){ if(SCHR) SCHR.vink[j]=!SCHR.vink[j] }
 function schrijfOpslaan(){
   if(!SCHR) return; const o=SCHR.o, na=SCHR.na, [a,b]=o.woorden;
@@ -16003,16 +16008,21 @@ SCHERMEN.schrijfOpdracht=function(){
   if(!SCHR) return SCHERMEN.schrijven();
   const o=SCHR.o, kop=`<div class="top"><button class="terug" onclick="SCHR=null;go('schrijven')">← Schrijven</button><h1>${o.beeld} ${esc(o.titel)}</h1></div>`;
   const opdr=`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">${esc(o.soort)} · ${esc(o.ref)}</span><p>${esc(o.situatie)}</p>${schrijfBericht(o)}${schrijfPlaatjes(o)}<p><b>${esc(o.opdracht)}</b></p>
-    <span class="eyebrow">Hierover schrijf je</span><ul class="klein">${o.punten.map(p=>`<li>${esc(p[0])}</li>`).join('')}</ul></div>`;
+    <div class="schrmoet"><b>Dit moet in je tekst:</b><ol class="klein">${o.punten.map(p=>`<li>${esc(p[0])}</li>`).join('')}</ol></div></div>`;
   if(SCHR.fase==='schrijf'){
     const n=schrijfWoorden(SCHR.tekst), [a,b]=o.woorden;
     return `<div class="wrap smal">${kop}${opdr}
-     <div class="kaart" style="margin-top:12px"><label class="label" for="schrTekst">Jouw tekst</label>
+     ${schrijfVorigeCheck()}
+     <div class="kaart" style="margin-top:12px">
+      ${o.model?`<details class="ltdetails"><summary>Bekijk een voorbeeldtekst. Je mag hem als hulp gebruiken.</summary><div class="schrlees" lang="en">${esc(o.model).replace(/\n/g,'<br>')}</div><p class="zacht klein">Schrijf daarna je eigen tekst. Hij mag anders zijn.</p></details>`:''}
+      <p><b>Stap 1 · Plan.</b> Schrijf bij elk onderdeel een paar steekwoorden. Dan heb je de opbouw al. Mag ook leeg.</p>
+      ${o.punten.map((p,i)=>`<label class="label klein" for="schrPlan${i}">${i+1}. ${esc(p[0])}</label><input id="schrPlan${i}" class="schrplan" type="text" autocomplete="off" spellcheck="false" value="${esc((SCHR.plan||[])[i]||'')}" oninput="schrijfPlan(${i},this.value)">`).join('')}
+      <p style="margin-top:12px"><b>Stap 2 · Schrijf.</b> Typ nu je eigen Engelse tekst. Schrijf de onderdelen in de volgorde van je plan.</p><label class="label" for="schrTekst">Jouw tekst</label>
       <textarea id="schrTekst" class="schrtekst" lang="en" spellcheck="false" autocapitalize="sentences" rows="${o.woorden[1]>120?16:10}" oninput="schrijfTyp(this)" placeholder="Schrijf hier je tekst in het Engels…">${esc(SCHR.tekst)}</textarea>
       <div class="schrteller ${n<a?'te-kort':n>b?'te-lang':'goed'}" id="schrTeller">${n} woorden (${a}-${b})</div>
       <details class="ltdetails"><summary>Handige zinnen</summary><div class="schrhulp">${o.zinnen.map(z=>`<button type="button" class="chip" lang="en" onclick="schrijfHulp(this.textContent)">${esc(z)}</button>`).join('')}</div></details>
       <div class="voet" style="justify-content:flex-start;flex-wrap:wrap"><button class="knop" onclick="schrijfKlaar()">Klaar, nakijken</button>${SCHR.tekst?`<button class="knop zacht klein" onclick="schrijfWis()">Opnieuw beginnen</button>`:''}</div>
-      <p class="zacht klein">De spellingcontrole staat uit: zo leer je het zelf. Je tekst blijft alleen op dit apparaat.</p></div></div>`;
+      <p class="zacht klein">De spellingcontrole staat uit: zo leer je het zelf. Je plan en je tekst blijven alleen op dit apparaat.</p></div></div>`;
   }
   const na=SCHR.na, [a,b]=o.woorden;
   const wz=na.n<a?`Je tekst is te kort: ${na.n} woorden, minstens ${a}. Bij een toets kost dat punten.`:na.n>b?`Je tekst is te lang: ${na.n} woorden, hoogstens ${b}. Schrap wat er niet echt toe doet.`:`Goede lengte: ${na.n} woorden.`;
