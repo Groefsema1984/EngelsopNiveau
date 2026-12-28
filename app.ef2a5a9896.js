@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'cf6514b04c';
+const BOUW = 'ef2a5a9896';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -15968,8 +15968,19 @@ function schrijfNakijken(o,tekst){
   SCHRIJF_VALKUILEN.forEach(([re,uitleg,formeel])=>{ if(formeel&&!o.formeel) return; const m=tekst.match(re); if(m) fouten.push({uitleg,voorbeeld:m[0].trim()}) });
   const kleineStart=schrijfZinnen(tekst).filter(z=>/^[a-z]/.test(z)&&!/^(e\.g|i\.e)/.test(z));
   if(kleineStart.length) fouten.push({uitleg:'Begin elke zin met een <b>hoofdletter</b>.',voorbeeld:kleineStart[0].slice(0,30)});
+  const lijk=schrijfLijktOpModel(o,tekst); if(lijk) fouten.push({uitleg:'Je tekst lijkt veel op het voorbeeld. Schrijf het in je <b>eigen woorden</b>.',voorbeeld:lijk});
   return {n,punten,fouten};
 }
+// overgeschreven? Meer dan 40% van de reeksen van vier woorden staat ook in de voorbeeldtekst (advies keuring 16, 28-12).
+// Geeft een stukje dat gelijk is, of '' als de tekst genoeg eigen woorden heeft.
+function schrijfLijktOpModel(o,tekst){ if(!o||!o.model) return '';
+  const w=x=>String(x||'').toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+  const t=w(tekst), m=w(o.model); if(t.length<12) return '';
+  const reeks=a=>{ const r=[]; for(let i=0;i+4<=a.length;i++) r.push(a.slice(i,i+4).join(' ')); return r };
+  // reeksen uit de handige zinnen en de opdracht zelf tellen niet: die mag je juist gebruiken
+  const mag=new Set(reeks(w([].concat(o.zinnen||[]).join(' . ')+' . '+(o.bericht||'')+' . '+(o.opdracht||''))));
+  const mr=new Set(reeks(m).filter(x=>!mag.has(x))), tr=reeks(t); const zelfde=tr.filter(x=>mr.has(x));
+  return zelfde.length>0.4*tr.length?zelfde[0]+' …':'' }
 // ----- vier beoordelingscriteria, zoals de schrijfschaal van de Cambridge-examens (Content, Communicative Achievement, Organisation, Language) -----
 // Dit is een zelfbeoordeling met een tip van de app, geen officieel cijfer. De leerling kiest per criterium: nog niet (0), deels (1) of goed (2).
 const SCHRIJF_VERBINDERS=/\b(and|but|because|so|then|after that|first|finally|also|however|although|while|when|if|or|for example|in addition|on the other hand|therefore|moreover|as a result|in my opinion|to sum up)\b/gi;
@@ -15986,7 +15997,7 @@ function schrijfCriteriumTip(k,o,tekst,na){
   if(k==='toon'){ const f=na.fouten.filter(x=>/formele tekst/.test(x.uitleg)).length; return o.formeel?(f?'Vervang spreektaal en afkortingen: Dear in plaats van Hi, do not in plaats van don\'t.':'Je toon is netjes. Kijk of je begin en slot ook formeel zijn.'):'Schrijf vriendelijk, alsof je het tegen de lezer zegt. Een vraag aan de lezer maakt het levendig.' }
   if(k==='opbouw'){ const al=(/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split(/\n/)).filter(x=>x.trim()).length, vb=new Set((t.match(SCHRIJF_VERBINDERS)||[]).map(x=>x.toLowerCase())).size;
     return al<2&&schrijfWoorden(t)>60?'Verdeel je tekst in alinea\'s: een begin, een midden en een slot.':vb<3?'Gebruik meer verbindingswoorden, zoals because, so of however.':'Kijk of elke alinea over één ding gaat.' }
-  if(k==='taal'){ const f=na.fouten.length, w=(t.toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size;
+  if(k==='taal'){ const f=na.fouten.filter(x=>!/eigen woorden/.test(x.uitleg)).length, w=(t.toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size;
     return f?'Verbeter eerst de fouten die hierboven bij Let op staan.':w.length>30&&v/w.length<.5?'Je gebruikt vaak dezelfde woorden. Zoek voor een paar woorden een ander woord.':'Maak één zin langer met because, when of although.' }
   return '';
 }
