@@ -28,7 +28,7 @@ en iPhone, Google in Chrome (ook op Chromebooks), Microsoft in Edge. Bespreek da
 
 ## Voor leerlingen
 1. Open de app (tip: zet hem op het beginscherm). Log in met de inschrijfcode van de school of het account dat u heeft klaargezet.
-2. Maak de **instaptoets** (past zich aan). Daarna oefen je met **Verder oefenen**; bij elk antwoord kies je **Zeker** of **Gok**.
+2. Maak de **instaptoets** (past zich aan). Daarna oefen je met **Verder oefenen**; bij elk antwoord kies je **Zeker** of **Twijfel**.
 3. Staan alle domeinen van je niveau op 80%, dan gaat de **niveautoets** voor het volgende niveau open.
 4. **Woordflits (2 minuten):** snel woorden en werkwoordsvormen herkennen. Goed als start van de les.
 5. **Oefentoetsen:** eind basisschool (A1) en examentraining vmbo, mavo, havo en vwo.
