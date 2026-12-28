@@ -80,7 +80,7 @@ const ERK_DOEL = {
 // welk niveau van de app hoort bij een ERK-niveau (voor de meter): + telt als halverwege naar het volgende niveau
 const ERK_NIV = {'pre-A1':2,'A1−':4,'A1':6,'A1+':7,'A2−':8,'A2':9,'A2+':9.5,'B1':10,'B1+':10.5,'B2':11,'B2+':11.5,'C1':12};
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
-const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
+const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de toets" is
 const MEDAILLES = [{n:'brons',e:'🥉',min:50},{n:'zilver',e:'🥈',min:80},{n:'goud',e:'🥇',min:95}];
 
 // ---------- hulpfuncties ----------

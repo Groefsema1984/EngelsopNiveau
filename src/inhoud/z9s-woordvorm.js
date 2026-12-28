@@ -48,6 +48,18 @@
     if(/[a-z]{2,}s$/i.test(voor)&&!/^(it|he|she|this|that|who|what)$/i.test(voor2)&&!/^(is|was|has|this|its|his|us|yes|bus|always|sometimes|less|class|grass|glass)$/i.test(voor)&&!/ss$/i.test(voor)&&na&&!NA_ZN.test(na)) return true;
     // opdracht: de zin begint ermee en er volgt een lidwoord of voornaamwoord, of de zin eindigt op !
     return !voor&&(NA_OPDR.test(na)||/!\s*$/.test(zin)) }
+  // keuring 28-12 r2: een meervoud alleen bij een zelfstandig naamwoord (the ~, a big ~, two ~), niet bij sweet, kind, tight
+  const TELW=/^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|many|some|any|no|every|each|first|last|new|old|big|small|little|good|best|favourite|own)$/i;
+  function isZelfstNw(e){ const w=String(e.w||''); if(/^[A-Z]/.test(w)) return false;
+    const zin=String(e.zin||''); const i=zin.indexOf('~'); if(i<0) return false;
+    const vw=zin.slice(0,i).trim().split(/\s+/).map(x=>x.replace(/[^a-z'0-9]/gi,'')).filter(Boolean), voor=vw.pop()||'', voor2=vw.pop()||'';
+    const geenLidw=/^(very|so|too|more|most|of)$/i;
+    if(/^[a-z]/.test(zin.slice(i+1))) return true;
+    // a ~ man: er volgt nog een zelfstandig naamwoord, dus ~ is een bijvoeglijk naamwoord
+    const na=(zin.slice(i+1).match(/^\s+([a-z']+)/i)||['',''])[1];
+    if(na&&!(/[^s]s$/.test(na)&&na.length>3)&&!/^(is|are|was|were|has|have|had|of|in|on|at|for|with|to|and|or|but|from|that|will|can|could|should|would|must|by|into|under|over|near|after|before|today|now|every|again|too|here|there|takes|makes|comes|goes|gives|looks|needs|helps|starts|said|says)$/i.test(na)) return false;
+    if(LIDW.test(voor)&&!geenLidw.test(voor)||TELW.test(voor)) return true;
+    return LIDW.test(voor2)&&!geenLidw.test(voor2)&&!/^(is|are|was|were|very|so|too|look|looks|feel|feels|be)$/i.test(voor) }
   function meervoud(w){ if(MEERV_IRR[w]) return MEERV_IRR[w]; if(/(s|sh|ch|x|z)$/.test(w)) return w+'es'; if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+'ies'; return w+'s' }
   function enkelvoud(w){ if(ENKV_IRR[w]) return ENKV_IRR[w];
     if(/(ous|ss|us|is|news|mas|maths|stairs|physics)$/.test(w)) return ''; if(/ies$/.test(w)) return w.slice(0,-3)+'y'; if(/(ss|sh|ch|x|z)es$/.test(w)) return w.slice(0,-2);
@@ -62,14 +74,14 @@
       uit.push(maakS(w),r1?w+'ring':maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(r1?w+'red':maakEd(w)) }
     else { const m=meervoud(w), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
       // enkelvoud alleen als ook de Nederlandse betekenis meervoud is (shoes = schoenen; niet glasses = bril, news = nieuws)
-      if(/s$/.test(w)){ const k=/(en|'s)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else uit.push(m) }
+      if(/s$/.test(w)){ const k=/(en|'s|ers|els|jes)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else if(isZelfstNw(e)) uit.push(m) }
     return [...new Set(uit)].filter(x=>x&&x!==w) }
   globalThis.WOORD_ANDERE_VORMEN=andereVormen; globalThis.WOORD_IS_WERKWOORD=isWerkwoord;
   const VORM_ANDERS='Schrijf het woord zoals in de woordenlijst. Dus zonder -s, -ing of -ed. Twijfel je over de spelling? Zeg het woord zacht. Schrijf het dan stukje voor stukje.';
   LDS.filter(l=>l.dom==='W'&&/\.vertalen$/.test(l.id)).forEach(ld=>{
     const oudF=ld.fouten, oudA=ld.anders, oudAlt=ld.alt; let bezig=false;
-    // keuring 28-12: zwemmen = swimming (de sport) is ook goed
-    ld.alt=v=>{ const r=(oudAlt?oudAlt(v):[])||[], w=String(v&&v.e&&v.e.w||'').toLowerCase(); return w==='swim'?r.concat(['swimming']):r };
+    // keuring 28-12: zwemmen = swim of swimming (de sport), allebei goed
+    ld.alt=v=>{ const r=(oudAlt?oudAlt(v):[])||[], w=String(v&&v.e&&v.e.w||'').toLowerCase(); return w==='swim'?r.concat(['swimming']):w==='swimming'?r.concat(['swim']):r };
     ld.fouten=v=>{ const f=oudF?oudF(v)||[]:[], e=v&&v.e||{}, w=String(e.w||'');
       if(bezig) return f;
       bezig=true; let alt=[]; try{ alt=ld.alt?ld.alt(v)||[]:[] } finally { bezig=false }

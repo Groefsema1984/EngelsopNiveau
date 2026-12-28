@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f4f7c983c9';
+const BOUW = '7c3b5a8957';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -486,7 +486,7 @@ const ERK_DOEL = {
 // welk niveau van de app hoort bij een ERK-niveau (voor de meter): + telt als halverwege naar het volgende niveau
 const ERK_NIV = {'pre-A1':2,'A1−':4,'A1':6,'A1+':7,'A2−':8,'A2':9,'A2+':9.5,'B1':10,'B1+':10.5,'B2':11,'B2+':11.5,'C1':12};
 const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
-const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
+const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de toets" is
 const MEDAILLES = [{n:'brons',e:'🥉',min:50},{n:'zilver',e:'🥈',min:80},{n:'goud',e:'🥇',min:95}];
 
 // ---------- hulpfuncties ----------
@@ -1603,7 +1603,7 @@ const BADGES = [
   {id:'zf5',e:'💡',naam:'Denkfout gevonden',uit:'5 fouten opgelost waarbij je eerst zeker was',test:()=>Object.values(S.fb||{}).filter(f=>f.opgelost&&f.zf).length>=5},
   {id:'sab',e:'🕵️',naam:'Saboteur-jager',uit:'10 Saboteurs ontmaskerd (fout in een tekst gevonden en verbeterd)',test:()=>(S.sabGoed||0)>=10},
   {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
-  {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle domeinen op zilver',test:()=>S.niv&&domsVan(S.niv).every(d=>domB(S.niv,d.id)>=80)},
+  {id:'zilver4',e:'🎯',naam:'Klaar voor de toets',uit:'Alle domeinen op zilver',test:()=>S.niv&&domsVan(S.niv).every(d=>domB(S.niv,d.id)>=80)},
   {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een niveautoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
   {id:'a1',e:'🇬🇧',naam:'ERK A1 (eind basisschool)',uit:'Niveautoets van Niveau 6 gehaald',test:()=>!!S.diplomas[6]},
   {id:'a2',e:'🏅',naam:'ERK A2',uit:'Niveautoets van Niveau 9 gehaald',test:()=>!!S.diplomas[9]},
@@ -12023,6 +12023,18 @@ function woordVormen(x){
     if(/[a-z]{2,}s$/i.test(voor)&&!/^(it|he|she|this|that|who|what)$/i.test(voor2)&&!/^(is|was|has|this|its|his|us|yes|bus|always|sometimes|less|class|grass|glass)$/i.test(voor)&&!/ss$/i.test(voor)&&na&&!NA_ZN.test(na)) return true;
     // opdracht: de zin begint ermee en er volgt een lidwoord of voornaamwoord, of de zin eindigt op !
     return !voor&&(NA_OPDR.test(na)||/!\s*$/.test(zin)) }
+  // keuring 28-12 r2: een meervoud alleen bij een zelfstandig naamwoord (the ~, a big ~, two ~), niet bij sweet, kind, tight
+  const TELW=/^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|many|some|any|no|every|each|first|last|new|old|big|small|little|good|best|favourite|own)$/i;
+  function isZelfstNw(e){ const w=String(e.w||''); if(/^[A-Z]/.test(w)) return false;
+    const zin=String(e.zin||''); const i=zin.indexOf('~'); if(i<0) return false;
+    const vw=zin.slice(0,i).trim().split(/\s+/).map(x=>x.replace(/[^a-z'0-9]/gi,'')).filter(Boolean), voor=vw.pop()||'', voor2=vw.pop()||'';
+    const geenLidw=/^(very|so|too|more|most|of)$/i;
+    if(/^[a-z]/.test(zin.slice(i+1))) return true;
+    // a ~ man: er volgt nog een zelfstandig naamwoord, dus ~ is een bijvoeglijk naamwoord
+    const na=(zin.slice(i+1).match(/^\s+([a-z']+)/i)||['',''])[1];
+    if(na&&!(/[^s]s$/.test(na)&&na.length>3)&&!/^(is|are|was|were|has|have|had|of|in|on|at|for|with|to|and|or|but|from|that|will|can|could|should|would|must|by|into|under|over|near|after|before|today|now|every|again|too|here|there|takes|makes|comes|goes|gives|looks|needs|helps|starts|said|says)$/i.test(na)) return false;
+    if(LIDW.test(voor)&&!geenLidw.test(voor)||TELW.test(voor)) return true;
+    return LIDW.test(voor2)&&!geenLidw.test(voor2)&&!/^(is|are|was|were|very|so|too|look|looks|feel|feels|be)$/i.test(voor) }
   function meervoud(w){ if(MEERV_IRR[w]) return MEERV_IRR[w]; if(/(s|sh|ch|x|z)$/.test(w)) return w+'es'; if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+'ies'; return w+'s' }
   function enkelvoud(w){ if(ENKV_IRR[w]) return ENKV_IRR[w];
     if(/(ous|ss|us|is|news|mas|maths|stairs|physics)$/.test(w)) return ''; if(/ies$/.test(w)) return w.slice(0,-3)+'y'; if(/(ss|sh|ch|x|z)es$/.test(w)) return w.slice(0,-2);
@@ -12037,14 +12049,14 @@ function woordVormen(x){
       uit.push(maakS(w),r1?w+'ring':maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(r1?w+'red':maakEd(w)) }
     else { const m=meervoud(w), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
       // enkelvoud alleen als ook de Nederlandse betekenis meervoud is (shoes = schoenen; niet glasses = bril, news = nieuws)
-      if(/s$/.test(w)){ const k=/(en|'s)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else uit.push(m) }
+      if(/s$/.test(w)){ const k=/(en|'s|ers|els|jes)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else if(isZelfstNw(e)) uit.push(m) }
     return [...new Set(uit)].filter(x=>x&&x!==w) }
   globalThis.WOORD_ANDERE_VORMEN=andereVormen; globalThis.WOORD_IS_WERKWOORD=isWerkwoord;
   const VORM_ANDERS='Schrijf het woord zoals in de woordenlijst. Dus zonder -s, -ing of -ed. Twijfel je over de spelling? Zeg het woord zacht. Schrijf het dan stukje voor stukje.';
   LDS.filter(l=>l.dom==='W'&&/\.vertalen$/.test(l.id)).forEach(ld=>{
     const oudF=ld.fouten, oudA=ld.anders, oudAlt=ld.alt; let bezig=false;
-    // keuring 28-12: zwemmen = swimming (de sport) is ook goed
-    ld.alt=v=>{ const r=(oudAlt?oudAlt(v):[])||[], w=String(v&&v.e&&v.e.w||'').toLowerCase(); return w==='swim'?r.concat(['swimming']):r };
+    // keuring 28-12: zwemmen = swim of swimming (de sport), allebei goed
+    ld.alt=v=>{ const r=(oudAlt?oudAlt(v):[])||[], w=String(v&&v.e&&v.e.w||'').toLowerCase(); return w==='swim'?r.concat(['swimming']):w==='swimming'?r.concat(['swim']):r };
     ld.fouten=v=>{ const f=oudF?oudF(v)||[]:[], e=v&&v.e||{}, w=String(e.w||'');
       if(bezig) return f;
       bezig=true; let alt=[]; try{ alt=ld.alt?ld.alt(v)||[]:[] } finally { bezig=false }
@@ -12494,11 +12506,12 @@ home(){
   const domKaart=d=>{ const b=domB(n,d.id), st=domStatus(n,d.id), med=medaille(b), ap=aandachtspunten(n,d.id);
     return `<div class="domkaart" style="--k:${d.k}"><div class="dkkop"><h3>${esc(d.naam)} <span>${b}%</span></h3>${med?`<span class="med" title="${med.n}">${med.e}</span>`:''}</div>
       <div class="dkbody">${donutSvg(b,d.k)}<div><small class="ap">Aandachtspunten</small>${ap.length?`<ul class="aplijst">${ap.map(x=>`<li><button onclick="startOefen({modus:'sub',dom:'${d.id}',sub:'${x.s.id}'})">${esc(x.s.naam)}</button></li>`).join('')}</ul>`:`<p class="zacht klein">${st==='beheerst'?'Dit domein is beheerst.':'Geen: alles staat op zilver.'}</p>`}
-      ${st==='check'?'<span class="status check">Klaar voor de check</span>':st==='herkansing'?'<span class="status herk">Terug naar oefenen</span>':''}</div></div>
+      ${st==='check'?`<span class="status check">${klaarTekst(n)}</span>`:st==='herkansing'?'<span class="status herk">Terug naar oefenen</span>':''}</div></div>
       <div class="dkvoet"><button class="knop klein" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="go('domein',{dom:'${d.id}'})">Bekijk je voortgang</button><button class="knop zacht klein" onclick="startOefen({modus:'domein',dom:'${d.id}'})">Oefen</button></div></div>` };
   const toets = S.diplomas[n] ? `<p>Je hebt de niveautoets van Niveau ${n} gehaald. 🎓</p>` :
-    toetsOpen(n) ? `<p>Alle domeinen staan op 80% of hoger. Je mag de niveautoets van Niveau ${n} maken.</p><button class="knop vol" onclick="go('toetsIntro',{niv:${n}})">Start de niveautoets</button>` :
-    `<p class="zacht klein">De niveautoets van Niveau ${n} gaat open als alle domeinen op 80% staan.</p>${domsVan(n).map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
+    (klaarVoorToets(n)&&toetsOpSlot()) ? `<p>Alle onderdelen staan op 80% of hoger.</p>` :
+    toetsOpen(n) ? `<p>Alle onderdelen staan op 80% of hoger. Je mag de niveautoets van Niveau ${n} maken.</p><button class="knop vol" onclick="go('toetsIntro',{niv:${n}})">Start de niveautoets</button>` :
+    `<p class="zacht klein">De niveautoets van Niveau ${n} gaat open als alle onderdelen op 80% staan.${toetsOpSlot()?' Daarna zet je juf of meester hem open.':''}</p>${domsVan(n).map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
   return `<section class="foto niveaukop" style="${foto('start',1800)}"><div class="in">
      <div><span class="eyebrow">Niveau ${n} · ${esc(N.ref)}</span><h1>Hallo ${esc(S.naam.trim().split(/\s+/)[0])}!</h1><p><b class="niveautitel">${esc(N.titel)}</b><br>${esc(N.sub)}</p>
      <div class="ladder">${NIVEAUS.map(x=>`<span class="${x.n<n||S.diplomas[x.n]?'af':x.n===n?'nu':''}" title="Niveau ${x.n}">${S.diplomas[x.n]?'✓':x.n}</span>`).join('')}</div></div>
@@ -12514,7 +12527,7 @@ home(){
     </aside>
     <div class="domgrid">${domsVan(n).map(domKaart).join('')}</div>
     <aside class="rechterkol">
-      ${weekKaart()}
+      ${weekKaart(`<h4 class="groeitoetskop">Jouw niveautoets</h4>${toets}`)}
       <div class="kaart"><h3 class="kaartkop">Verder werken</h3>
         <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
         <button class="verder" onclick="startFit()"><b>Woordflits · 2 minuten</b><small>Engelse woorden en vormen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
@@ -12528,7 +12541,6 @@ home(){
       </div>
       ${erkKaart()}
       ${planningKaart()}
-      <div class="kaart"><h3 class="kaartkop">Jouw niveautoets</h3>${toets}</div>
       <div class="kaart"><h3 class="kaartkop">Foutenbank</h3><p class="klein" style="margin:0 0 10px">${open?`${open} onderdelen staan nog open${zf?`, waarvan ${zf} "Zeker én fout"`:''}.`:'Je foutenbank is leeg. Netjes!'}</p><button class="knop zacht klein vol" onclick="go('fouten')">Bekijk foutenbank</button></div>
       <div class="kaart"><h3 class="kaartkop">Badges</h3><div class="badges">${BADGES.filter(b=>!b.oud||S.badges.includes(b.id)).map(b=>`<span class="${S.badges.includes(b.id)?'':'nee'}" title="${esc(b.naam+': '+b.uit)}">${b.e}</span>`).join('')}</div></div>
     </aside></div></div>${VOET()}`;
@@ -13493,7 +13505,13 @@ const oefendag = d => ((S.dag||{})[dagSleutel(d)]||0)>=OEFENDAG_SEC;
 const oefendagen = () => Object.values(S.dag||{}).filter(s=>s>=OEFENDAG_SEC).length;
 // Progressiemeter: hoe ver je op weg bent in je niveau (gemiddelde van de domeinen, zelfde getal als op het startscherm).
 function opWeg(n=S.niv){ if(!n) return 0; const l=DOMEINEN.map(d=>domB(n,d.id)); return Math.round(l.reduce((a,b)=>a+b,0)/l.length) }
-const klaarVoorToets = (n=S.niv) => !!n && DOMEINEN.every(d=>domB(n,d.id)>=DREMPEL);
+const toetsDomeinen = n => typeof domsVan==='function'?domsVan(n):DOMEINEN;   // Engels: niet elk domein op elk niveau
+const klaarVoorToets = (n=S.niv) => !!n && toetsDomeinen(n).every(d=>domB(n,d.id)>=DREMPEL);
+// "Klaar voor de toets. Nog 4 onderdelen." (Sander 27-12): hoeveel domeinen staan nog onder de drempel
+const nogOnderdelen = (n=S.niv) => toetsDomeinen(n).filter(d=>domB(n,d.id)<DREMPEL).length;
+// keuring 16: zet de leerkracht de toets op slot, dan zegt het dashboard dat ook (zoals toetsOpen)
+const toetsOpSlot = () => !!(S.klasinst&&S.klasinst.toetsVrij===false);
+const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(toetsOpSlot()) return !k?'Klaar. Je juf of meester zet de toets open.':`Klaar. Nog ${k===1?'1 onderdeel':k+' onderdelen'}, dan zet je juf of meester de toets open.`; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
 // Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
 function groeiWeek(){
   const w=weekId(), p=opWeg();
@@ -13502,11 +13520,12 @@ function groeiWeek(){
 }
 function groeiTekst(n,p,g){
   if(S.diplomas&&S.diplomas[n]&&n>=12) return 'Je hebt het hoogste niveau gehaald. Knap gedaan!';
+  if(klaarVoorToets(n)&&toetsOpSlot()) return `<b>Je bent klaar voor de toets van ${nivTekst(n)}.</b> Je juf of meester zet de toets open.`;
   if(klaarVoorToets(n)) return `<b>Klaar voor de toets van ${nivTekst(n)}.</b> Haal je hem, dan ga je naar ${nivTekst(n+1)}.`;
   if(g>0) return `Deze week ben je <b>${g}% verder</b> gekomen.`;
   return 'Elke ronde brengt je een stukje verder.';
 }
-function weekKaart(){
+function weekKaart(toets=''){   // toets: het blok van de niveautoets, bovenaan bij Jouw groei (Sander 27-12)
   const n=S.niv, p=opWeg(n), g=groeiWeek(), od=oefendagen(), top=n>=12;
   const ma=new Date(); ma.setDate(ma.getDate()-((ma.getDay()+6)%7));
   const dagen=['ma','di','wo','do','vr','za','zo'].map((t,i)=>{ const d=new Date(ma); d.setDate(ma.getDate()+i); const vandaagIs=dagSleutel(d)===dagSleutel(new Date());
@@ -13515,6 +13534,7 @@ function weekKaart(){
     <p class="klein" style="margin:0 0 6px">${top?hoofdletter(nivTekst(n)):`Op weg naar <b>${nivTekst(n+1)}</b>`}</p>
     <div class="groeimeter">${balk(p,klaarVoorToets(n)?'var(--goed)':'')}<b>${p}%</b></div>
     <p class="klein" style="margin:8px 0 0">${groeiTekst(n,p,g)}</p>
+    ${toets?`<div class="groeitoets">${toets}</div>`:''}
     <div class="wdagen">${dagen}</div>
     <p class="klein" style="margin:10px 0 0">${od?`Je hebt al <b>${od} oefendag${od===1?'':'en'}</b>.`:'Oefen 5 minuten en je eerste oefendag staat erop.'} Elke dag dat je 5 minuten oefent, telt erbij.</p></div>`;
 }
@@ -16515,7 +16535,7 @@ SCHERMEN.films=function(){
     return f?h.replace('</div><p class="eyebrow">Nu jij!</p>',f+'</div><p class="eyebrow">Nu jij!</p>'):h };
   const _home=SCHERMEN.home;
   SCHERMEN.home=function(...a){ const h=_home.apply(this,a); const k=`<div id="filmKaart">${filmKaartHtml()}</div>`;
-    const plek=h.indexOf('<div class="kaart"><h3 class="kaartkop">Jouw niveautoets');
+    const plek=h.indexOf('<div class="kaart"><h3 class="kaartkop">Foutenbank');
     return plek>0?h.slice(0,plek)+k+h.slice(plek):h };
   const _quiz=quizHtml;
   quizHtml=function(...a){ const h=_quiz.apply(this,a);

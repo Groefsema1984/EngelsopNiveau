@@ -38,6 +38,16 @@ const r=vm.runInContext(`(function(){
     .forEach(w=>echt(w,e=>{ const vs=V(e);
       if(WOORD_IS_WERKWOORD(e)||vs.some(x=>/ed$/.test(x)||x===w+'ing')) fout.push('geen werkwoord: '+w+' ('+e.zin+')');
       else if(/^(famous|nervous|dangerous|delicious|christmas|glasses|news|maths)$/i.test(w)&&vs.length) fout.push('geen enkelvoud bij '+w+' ('+e.bet+'): '+vs.join('/')) }));
+  // r2: geen meervoud bij een bijvoeglijk naamwoord (sweets bij zoet), wel bij een zelfstandig naamwoord
+  // echte items (alleen als de betekenis een bijvoeglijk naamwoord is) en vaste gevallen
+  [['sweet','sweets','zoet'],['kind','kinds','aardig'],['tight','tights','strak'],['rich','riches','rijk'],['right','rights','rechts'],['second','seconds','tweede'],['safe','safes','veilig'],['patient','patients','geduldig'],['cold','colds','koud'],['Easter','Easters',''],['Easter','easters','']]
+    .forEach(([w,x,bnw])=>echt(w,e=>{ if((!bnw||String(e.bet).startsWith(bnw))&&V(e).includes(x)) fout.push(x+' bij '+w+' ('+e.zin+') is een ander woord') }));
+  [[{w:'patient',bet:'geduldig',zin:'Be ~ with your little sister.'},'patients'],[{w:'cold',bet:'koud',zin:'It is very ~ today.'},'colds'],[{w:'safe',bet:'veilig',zin:'I feel ~ at home.'},'safes'],
+   [{w:'second',bet:'tweede',zin:'She came ~ in the race.'},'seconds'],[{w:'rich',bet:'rijk',zin:'He is a ~ man.'},'riches']]
+    .forEach(([e,x])=>{ if(V(e).includes(x)) fout.push(x+' bij '+e.w+' ('+e.zin+') is een ander woord') });
+  [['house','houses'],['dog','dogs']].forEach(([w,x])=>echt(w,e=>{ if(!V(e).includes(x)) fout.push(x+' ontbreekt bij '+w+' ('+e.zin+')') }));
+  echt('marbles',e=>{ if(!V(e).includes('marble')) fout.push('marble ontbreekt bij marbles') });
+  echt('swimming',(e,ld,v)=>{ if(!(ld.alt?ld.alt(v):[]).some(x=>/^swim$/i.test(x))) fout.push('swim bij swimming (zwemmen) is niet goed') });
   // meervoud in de lijst met een Nederlands meervoud: het enkelvoud is een woordvorm (earrings: earring)
   [['earrings','earring'],['degrees','degree'],['skills','skill'],['trainers','trainer']].forEach(([w,k])=>echt(w,e=>{ if(!V(e).includes(k)) fout.push(k+' ontbreekt bij '+w) }));
   ['win','swim','draw','pay','wear','spend','catch','climb','protect','argue','relax'].forEach(w=>echt(w,e=>{ if(!WOORD_IS_WERKWOORD(e)) fout.push('wel werkwoord: '+w+' ('+e.zin+')') }));
