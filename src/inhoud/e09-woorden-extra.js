@@ -100,7 +100,7 @@ woordenEN(8,'geld','Geld en zakgeld',[
   'bargain|koopje|Only five pounds? What a ~!|🤑','discount|korting|Students get a 10% ~.|🏷️','refund|je geld terug|The shoes were broken, so I asked for a ~.|↩️','budget|budget|We have a ~ of 50 euros for the party.|📊',
   'wallet|portemonnee|I lost my ~ on the bus.|👛|purse|','coin|munt|I found a two-euro ~.|<i class="ik ik-munt"></i>||note','owe|schuldig zijn|You still ~ me five euros!|🧾','worth|waard|This old coin is ~ a lot of money.|💎',
   'rich|rijk|He became ~ after he sold his company.|💰|wealthy|poor',
-  'poor|arm|Many families in the city are ~.|🏚️||rich',
+  'poor|arm (niet rijk)|Many families in the city are ~.|🏚️||rich',
   'income|inkomen|My sister has a small ~ from her weekend job.|📈|earnings|expenses',
   'pay back|terugbetalen|Can you ~ the ten euros tomorrow?|🔁|repay|',
   'worthless|waardeloos|This old coin is ~.|🗑️||valuable',

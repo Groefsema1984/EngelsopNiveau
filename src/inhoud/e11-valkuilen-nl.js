@@ -3,7 +3,7 @@
 // verwarde woordparen, spelling), aangevuld met bekende overdracht uit het Nederlands (woordvolgorde, do-vragen, -ing).
 // Elke foute keuze heeft eigen uitleg: welke Nederlandse gewoonte erachter zit en hoe het in het Engels moet.
 PE({id:'G6.nl-vragen',niv:6,dom:'G',sub:'zinsbouw',naam:'Engels voor Nederlanders: vragen en ontkennen met do',optEN:true,opdracht:'Welke zin is goed Engels?',
-  uitleg:'In het Nederlands zet je het werkwoord vooraan: "Speel jij voetbal?" In het Engels heb je bij de meeste werkwoorden do of does nodig: [[Do you play football?]] Ontkennen gaat ook met do: [[I don\'t like fish.]] Alleen bij be, can, have got en must hoeft het niet.'},[
+  uitleg:'In het Nederlands zet je het werkwoord vooraan: "Speel jij voetbal?" In het Engels heb je meestal do of does nodig: [[Do you play football?]] Ontkennen gaat ook met do: [[I don\'t like fish.]] Bij be, can, have got en must hoeft het niet.'},[
   'Welke vraag is goed?|Do you like pizza?|Like you pizza?§Zo zeg je het in het Nederlands (Vind jij…). In het Engels begint de vraag met Do.|You like pizza?§Zonder Do is het geen nette vraag. Zet Do vooraan.',
   'Welke vraag is goed?|Does she live in Leeds?|Lives she in Leeds?§Werkwoord vooraan is Nederlands. Engels: Does she live…?|Does she lives in Leeds?§Na does staat het werkwoord zonder -s: live.',
   'Welke zin is goed?|I don\'t like fish.|I like not fish.§Not achter het werkwoord is Nederlands (Ik lust geen…). In het Engels: don\'t + werkwoord.|I not like fish and chips.§Je hebt don\'t nodig: I don\'t like fish.',
@@ -50,7 +50,7 @@ POE({id:'G7.nl-voorzetsels',niv:7,dom:'G',sub:'woordsoorten',naam:'Engels voor N
   '@Thanks ___ your help!|for|of§Bedankt voor is in het Engels thanks for.|to§Thanks to betekent dankzij. Bedankt voor: thanks for.'
 ]);
 POE({id:'W8.nl-verwarwoorden',niv:8,dom:'W',sub:'valkuilen',naam:'Engels voor Nederlanders: woorden die je snel verwart',optEN:true,opdracht:'Welk woord past?',
-  uitleg:'Deze woordparen gaan bij Nederlandse leerlingen het vaakst mis: live (wonen, leven) en life (het leven), to en too (ook, te), then (dan, toen) en than (dan bij vergelijken), lend (uitlenen) en borrow (lenen van), make en do, say en tell, learn en teach.'},[
+  uitleg:'Deze woordparen gaan bij Nederlandse leerlingen het vaakst mis:<br>• [[live]] (wonen, leven) en [[life]] (het leven)<br>• [[to]] en [[too]] (ook, te)<br>• [[then]] (dan, toen) en [[than]] (dan bij vergelijken)<br>• [[lend]] (uitlenen) en [[borrow]] (lenen van)<br>• [[make]] en [[do]], [[say]] en [[tell]], [[learn]] en [[teach]]'},[
   '@I want to ___ in a big city one day.|live|life§Life is een zelfstandig naamwoord (het leven). Na to komt een werkwoord: live.|lives§Na to komt het werkwoord zonder -s: live.',
   '@She has had an amazing ___.|life|live§Live is een werkwoord (wonen, leven). Het leven is life.|living§Living kan ook, maar bij an amazing hoort het zelfstandig naamwoord life.',
   '@This tea is ___ hot. I can\'t drink it.|too|to§To is naar of te (voor een werkwoord). Te heet is too hot.|two§Two is het getal 2.',

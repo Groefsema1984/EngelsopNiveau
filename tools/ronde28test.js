@@ -1,0 +1,49 @@
+// Kwaliteitsronde 28-12 Engels (scan, speelronde en panel van Onderwijskwaliteit): dictee met hoofdletter vooraan,
+// Amerikaanse spelling bij luisteren, groep 3-4 zonder drie keer dezelfde zin, hele goede zin telt goed, Andere uitleg
+// is niet de regel, geen @ in keuzes, synoniemen en lidwoorden bij woordenschat. Draai na het bouwen: node tools/ronde28test.js
+const fs=require('fs'),vm=require('vm'),pad=require('path').join(__dirname,'..');
+const html=fs.readFileSync(pad+'/index.html','utf8'); const app=html.match(/app\.[0-9a-f]+\.js/)[0];
+const leeg={classList:{add(){},remove(){},contains(){return false}},style:{},setAttribute(){},appendChild(){}};
+const ctx={console,Math,Date,JSON,setTimeout:()=>{},setInterval:()=>{},clearTimeout:()=>{},
+  window:{addEventListener(){}},navigator:{},location:{search:'',hash:'',href:''},history:{replaceState(){}},
+  localStorage:{getItem(){return null},setItem(){},removeItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),
+  document:{addEventListener(){},querySelector(){return null},querySelectorAll(){return []},getElementById(){return null},
+    createElement(){return leeg},body:leeg,documentElement:leeg,visibilityState:'visible'}};
+ctx.globalThis=ctx; vm.createContext(ctx);
+try{ vm.runInContext(fs.readFileSync(pad+'/'+app,'utf8'),ctx) }catch(e){}
+const r=vm.runInContext(`(function(){
+  const fout=[]; const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/\[\[|\]\]/g,'').replace(/\s+/g,' ').trim();
+  const nk=(ld,it,x)=>[it.antw].concat(ld.alt?ld.alt(it.v)||[]:[]).some(g=>tekstGelijk(x,g,ld));
+  // 1. dictee: hoofdletter vooraan goed, Wednesday blijft streng, Amerikaanse spelling goed
+  const sp=LD['G5.lastig']; let zagListen=false;
+  for(let s=1;s<200;s++){ const it=maakItem('G5.lastig',{seed:s,trede:3,vorm:'open'}); if(!it||!it.v) continue; const w=it.v.w;
+    if(!/[A-Z]/.test(w)&&!nk(sp,it,w.charAt(0).toUpperCase()+w.slice(1))) fout.push('G5.lastig: '+w+' met hoofdletter telt fout');
+    if(w==='listen') zagListen=true; if(w==='favourite'&&!nk(sp,it,'favorite')) fout.push('G5.lastig: favorite telt fout') }
+  const sp4=LD['G4.getallen']; if(sp4) for(let s=1;s<200;s++){ const it=maakItem('G4.getallen',{seed:s,trede:3,vorm:'open'}); if(it&&it.v&&it.v.w==='Wednesday'&&nk(sp4,it,'wednesday')){ fout.push('wednesday zonder hoofdletter telt goed'); break } }
+  // 2. Amerikaanse spelling bij luisteren
+  for(const id of ['K8.informatie','K10.informatie']){ const ld=LD[id]; if(!ld) continue;
+    for(let s=1;s<200;s++){ let it; try{ it=maakItem(id,{seed:s,trede:3,vorm:'open'}) }catch(e){ continue } if(!it||it.vorm!=='open') continue; const a=String(it.antw);
+      const am=amENVarianten(a); if(am.length&&!nk(ld,it,am[0])) fout.push(id+': '+am[0]+' telt fout') } }
+  // 3. groep 3-4: na een fout niet drie keer dezelfde zin
+  for(const ld of LDS.filter(l=>l.niv<=2&&typeof l.opties==='function')) for(let s=1;s<15;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'mc'}) }catch(e){ continue } if(!it||!it.opties) continue;
+    const g=it.opties.find(o=>o.goed); const j=kaal(g&&g.t).replace(/[.!?]+$/,'').toLowerCase(); if(!j) continue; const gu=ld.goedUitleg?kaal(ld.goedUitleg(it.v)).toLowerCase():'';
+    it.opties.filter(o=>!o.goed).forEach(o=>{ if(kaal(o.fb).toLowerCase().includes(j)&&gu.includes(j)) fout.push(ld.id+': goede antwoord drie keer na een fout') }) }
+  // 4. hele goede zin telt goed
+  { const ld=LD['G7.vraagwoorden']; for(let s=1;s<60;s++){ const it=maakItem('G7.vraagwoorden',{seed:s,trede:3,vorm:'open'}); if(!it||it.vorm!=='open') continue; const z=ZIN_MET_GAT(it.vraag); if(!z) continue;
+      const vol=z.replace('___',it.antw); if(!nk(ld,it,vol)) fout.push('G7.vraagwoorden: hele zin "'+vol+'" telt fout'); if(nk(ld,it,z.replace('___','Zzz'))) fout.push('verkeerde hele zin telt goed'); break } }
+  // 5. Andere uitleg is niet de regel boven de vraag
+  let zelfde=0, n=0; for(const ld of LDS){ let it; try{ it=maakItem(ld.id,{seed:7,trede:3}) }catch(e){ continue } if(!it||!ld.anders) continue; n++;
+    const a=ld.anders(it.v); const t=a==null?'':typeof a==='string'?a:a.tekst; if(kaal(t)===kaal(ld.uitleg)) zelfde++ }
+  if(zelfde>n*0.1) fout.push('Andere uitleg gelijk aan de regel bij '+zelfde+' van '+n+' leerdoelen');
+  // 6. geen @ voor een keuze, W4.talen niet twee keer dezelfde vraag
+  for(const id of ['L10.verbanden','L11.kritisch','L12.verbanden','L12.kritisch']) for(let s=1;s<40;s++){ let it; try{ it=maakItem(id,{seed:s,trede:3,vorm:'mc'}) }catch(e){ continue } if(it&&(it.opties||[]).some(o=>/^@/.test(kaal(o.t)))){ fout.push(id+': @ in een keuze'); break } }
+  { const it=maakItem('W4.talen',{seed:3,trede:3,vorm:'mc'}); if((kaal(it.vraag).match(/Welk woord is Engels\\?/g)||[]).length>1) fout.push('W4.talen: vraag twee keer') }
+  // 7. woordenschat: arm, synoniemen, to/a/an
+  const W=(w)=>{ for(const ld of LDS.filter(l=>/\\.vertalen$/.test(l.id))) for(let s=1;s<150;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'open'}) }catch(e){ continue } if(it&&it.v&&it.v.e&&it.v.e.w===w) return {ld,it} } return null };
+  [['customer','client'],['angry','mad'],['exam','examination'],['stairs','staircase'],['device','appliance']].forEach(([w,x])=>{ const r=W(w); if(r&&!nk(r.ld,r.it,x)) fout.push(x+' bij '+w+' telt fout') });
+  [['swing','a swing'],['swing','the swing'],['wing','a wing'],['wing','the wing'],['fish','a fish']].forEach(([w,x])=>{ const r=W(w); if(r&&!nk(r.ld,r.it,x)) fout.push(x+' telt fout') });
+  [['timetable','to timetable'],['timetable','an timetable'],['guest','to guest'],['excited','a excited']].forEach(([w,x])=>{ const r=W(w); if(r&&nk(r.ld,r.it,x)) fout.push(x+' telt goed') });
+  { const r=W('poor'); if(r&&!/niet rijk/.test(kaal(r.it.vraag))) fout.push('arm zonder (niet rijk)') }
+  return {fout,n,zelfde} })()`,ctx);
+if(r.fout.length){ console.log('FOUT ronde 28-12 ('+r.fout.length+'):\n'+r.fout.slice(0,30).join('\n')); process.exit(1) }
+console.log('OK ronde 28-12: dictee-hoofdletter, Amerikaanse spelling, groep 3-4 zonder dubbele zin, hele zin goed, Andere uitleg anders ('+r.zelfde+' van '+r.n+' nog gelijk), geen @, synoniemen en lidwoorden.');
