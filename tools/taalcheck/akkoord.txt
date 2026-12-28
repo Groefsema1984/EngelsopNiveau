@@ -438,7 +438,9 @@ NL_SIMPLE_REPLACE_PUSH_UP | push up | Dat zegt Emma niet. Emma zegt: but too man
 NL_SIMPLE_REPLACE_PUSH_UP | push up | Over dit onderwerp ging het niet. Emma zegt: but too many tourists push up house prices.
 NL_SIMPLE_REPLACE_RADIO_INTERVIEW | radio interview | A radio interview
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
+NL_SIMPLE_REPLACE_SAT | sat | Past simple gebruik je voor iets wat in het verleden gebeurde en klaar is (yesterday, last week, ago, in 2020). Regelmatige werkwoorden: -ed (walk → walked, pla
 NL_SIMPLE_REPLACE_SET_UP | set up | repair betekent: repareren. set up past daar niet bij.
+NL_SIMPLE_REPLACE_SIT | sit | Past simple gebruik je voor iets wat in het verleden gebeurde en klaar is (yesterday, last week, ago, in 2020). Regelmatige werkwoorden: -ed (walk → walked, pla
 NL_SIMPLE_REPLACE_SIT | sit | Present continuous gebruik je voor iets wat nu, op dit moment, bezig is (now, at the moment, look!, listen!). Vorm: am / is / are + werkwoord + -ing: She is rea
 NL_SIMPLE_REPLACE_SIT | sit | knit rijmt op sit.
 NL_SIMPLE_REPLACE_TAX | tax | De prijzen stegen nauwelijks: the tax hardly raised prices.

@@ -97,7 +97,7 @@ SCHERMEN.wtKaart=function(){
     <p class="zacht klein">Zeg het woord hardop na. Bedenk er een eigen zinnetje bij.</p>
     <div class="voet"><button class="knop" id="wtVerder" onclick="wtIntroKlaar()">Ik heb het bekeken</button></div></div></div>`;
   if(!k.soort){ k.soort=wtSoort(k); k.f=k.soort==='kies'?wtAfleiders(e,'w'):wtAfleiders(e,'bet'); k.volg=shuffle([0,1,2,3].slice(0,k.f.length+1)) }
-  const opties=(goed,f,en)=>`<div class="opties">${k.volg.map((i,pos)=>{ const t=i===0?goed:f[i-1]; return `<button type="button" class="optie" onclick="wtAntwoord(${i})"><span class="l">${'ABCD'[pos]}</span><span${en?' lang="en"':''}>${esc(t)}</span></button>` }).join('')}</div>`;
+  const opties=(goed,f,en)=>`<div class="opties">${k.volg.map((i,pos)=>{ const t=i===0?goed:f[i-1]; return `<button type="button" class="optie" onclick="wtAntwoord(${i})"><span class="l">${keuzeLabels('',k.volg.map(n=>n===0?goed:f[n-1]))[pos]}</span><span${en?' lang="en"':''}>${esc(t)}</span></button>` }).join('')}</div>`;
   let body='';
   if(k.soort==='betekenis') body=`<p class="wtvraag">Wat betekent dit woord?</p><p class="wtwoord" lang="en">${esc(e.w)} <button type="button" class="knop zacht klein" onclick="wtSpreek()" aria-label="Luister">🔊</button></p>${e.zin?`<p class="wtzin" lang="en">${wtZin(e)}</p>`:''}${opties(e.bet,k.f)}`;
   else if(k.soort==='hoor') body=`<p class="wtvraag">🎧 Luister. Wat betekent het woord dat je hoort?</p><p><button type="button" class="knop" onclick="wtSpreek()">🔊 Luister</button></p>${opties(e.bet,k.f)}`;
