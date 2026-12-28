@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '81380185b8';
+const BOUW = '64c128ad1c';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -1650,6 +1650,10 @@ function tweelingSleutels(it){ if(!it) return [];
   if(vr&&antw&&!['koppel','volgorde','tik','sab'].includes(it.vorm)) uit.push(schoon(it.tekst).slice(0,80)+'|'+vr+'|'+antw);   // bij koppel, volgorde, tik en sab zegt de opdrachtzin alleen niet genoeg
   if(it.vorm==='tik'&&it.tik&&vr){ const w=(it.tik.woorden||[]).map(String), g=[].concat(it.tik.goed==null?[]:it.tik.goed);   // zelfde tikvraag = zelfde opdracht, zelfde woorden en dezelfde goede woorden (24-12). Op de woorden zelf en niet op hun plek: een geschudde luistervraag blijft dezelfde, twee zinnen met de goede op plek 0 zijn verschillend
     uit.push('tik|'+vr+'|'+w.slice().sort().join(' ')+'|'+g.map(i=>w[i]==null?String(i):w[i]).sort().join(' ')) }
+  // koppel en volgorde (melding Sander 28-12: dezelfde koppel- of volgordevraag kwam twee of drie keer in één toets): wat het kind ziet,
+  // los van de volgorde waarin het op het scherm staat
+  if(it.vorm==='koppel'&&Array.isArray(it.paren)) uit.push('koppel|'+it.paren.map(x=>schoon(Array.isArray(x)?x.join(' = '):JSON.stringify(x))).sort().join('|'));
+  if(it.vorm==='volgorde'&&Array.isArray(it.stappen)) uit.push('volg|'+vr+'|'+it.stappen.map(x=>schoon(Array.isArray(x)?x[0]:x)).sort().join('|'));
   // zelfde vraagtekst en zelfde goede antwoord in hetzelfde leerdoel = zelfde vraag, welke vorm of keuzes er ook bij staan
   const nrm=t=>(t!=null&&typeof t==='object'?JSON.stringify(t):String(t==null?'':t)).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
   const q=it.sab?nrm('sab '+(it.sab.intro||'')+' '+(it.sab.fw||'')):nrm(it.vraag||it.v), gd=nrm(it.antw!=null?it.antw:(it.opties||[]).filter(o=>o.goed).map(o=>o.t).join(' '));
@@ -13935,6 +13939,8 @@ function instapVraag(){
   for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<25;poging++){ const x=poging<15?LD[it.ld]:l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,vorm:it.vorm,bron:'instap'}); if(n.vorm===it.vorm) it=n }catch(e){} }
   // klein leerdoel (bijv. groep 3 met maar een paar plaatjes): dan een ander leerdoel van dit domein, ook in een andere vorm (maar geen derde meerkeuze)
   for(let poging=0;sleutel(it).some(k=>gehad.includes(k))&&poging<40;poging++){ const x=l[Math.floor(Math.random()*l.length)]; try{ const n=maakItem(x.id,{trede:3,bron:'instap'}); const mc3=n.vorm==='mc'&&(SES.vormen||[]).slice(-2).length===2&&(SES.vormen||[]).slice(-2).every(v=>v==='mc'); if(['open','mc'].includes(n.vorm)&&!mc3&&!sleutel(n).some(k=>gehad.includes(k))) it=n }catch(e){} }
+  // nog steeds een herhaling (kleine leerdoelen bij groep 3, melding Sander 28-12): een vraag uit een ander domein van dit niveau
+  if(sleutel(it).some(k=>gehad.includes(k))){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id)))]); for(let poging=0;poging<60&&sleutel(it).some(k=>gehad.includes(k));poging++){ const x=alle[poging%alle.length]; try{ const mc2=vormen.slice(-2).length===2&&vormen.slice(-2).every(v=>v==='mc'); const n=mc2?maakNietMc(x,'instap'):maakItem(x.id,{trede:3,bron:'instap'}); if(n&&(typeof TOETS_VORMEN!=='undefined'?TOETS_VORMEN:['open','mc']).concat(mc2?[n.vorm]:[]).includes(n.vorm)&&!(mc2&&n.vorm==='mc')&&!sleutel(n).some(k=>gehad.includes(k))){ it=n; SES.gebruikt.push(x.id) } }catch(e){} } }
   gehad.push(...sleutel(it)); vormen.push(it.vorm);
   SES.blok=[it]; SES.bi=0;
 }
