@@ -44,6 +44,11 @@ const r=vm.runInContext(`(function(){
   [['swing','a swing'],['swing','the swing'],['wing','a wing'],['wing','the wing'],['fish','a fish']].forEach(([w,x])=>{ const r=W(w); if(r&&!nk(r.ld,r.it,x)) fout.push(x+' telt fout') });
   [['timetable','to timetable'],['timetable','an timetable'],['guest','to guest'],['excited','a excited']].forEach(([w,x])=>{ const r=W(w); if(r&&nk(r.ld,r.it,x)) fout.push(x+' telt goed') });
   { const r=W('poor'); if(r&&!/niet rijk/.test(kaal(r.it.vraag))) fout.push('arm zonder (niet rijk)') }
+  // 8. cultuur via Engelse bron: per niveau 3-12 vier bronvragen, altijd meerkeuze, nooit een bron in een koppelset
+  for(let n=3;n<=12;n++){ const ld=LD['M'+n+'.cultuur']; if(!ld){ fout.push('M'+n+'.cultuur ontbreekt'); continue }
+    const nb=ld.pool.filter(q=>q.bron).length; if(nb<4) fout.push(ld.id+': '+nb+' bronvragen');
+    for(let s=1;s<120;s++){ const it=maakItem(ld.id,{seed:s,trede:3}); if(it.v&&it.v.bron&&it.vorm!=='mc'){ fout.push(ld.id+': bronvraag als '+it.vorm); break }
+      if(it.vorm==='koppel'&&it.paren.some(p=>/<br>/.test(p[0]))){ fout.push(ld.id+': bron in een koppelset'); break } } }
   return {fout,n,zelfde} })()`,ctx);
 if(r.fout.length){ console.log('FOUT ronde 28-12 ('+r.fout.length+'):\n'+r.fout.slice(0,30).join('\n')); process.exit(1) }
 console.log('OK ronde 28-12: dictee-hoofdletter, Amerikaanse spelling, groep 3-4 zonder dubbele zin, hele zin goed, Andere uitleg anders ('+r.zelfde+' van '+r.n+' nog gelijk), geen @, synoniemen en lidwoorden.');
