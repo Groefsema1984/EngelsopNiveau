@@ -95,9 +95,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await c3.close(); delete props.MASTER_CODE;
   // Engels: luisteren (voorgelezen, tekst niet in beeld), lezen (Engelse tekst met lang="en") en spreken (zegScore)
   ok(await p.evaluate(()=>LDS.filter(l=>l.dom==='K').length>=30&&[1,2,3,4,5,6,7,8,9,10,11,12].every(n=>ldsVan(n,'K').length>=3)),'luisteren: op elk niveau minstens 3 leerdoelen');
-  await p.evaluate(()=>{ window._gesproken=[]; spreek=t=>window._gesproken.push(t); startOefen({modus:'ld',ld:'K6.verhaal',niv:6}) }); await p.waitForTimeout(700);
+  await p.evaluate(()=>{ window._gesproken=[]; spreek=t=>window._gesproken.push(t); /* geen vorige ronde: anders kan de motor eerst een tussenvraag van een ander leerdoel geven (nooit 3x meerkeuze, leerroute 28-12) */ SES=null; startOefen({modus:'ld',ld:'K6.verhaal',niv:6}) }); await p.waitForTimeout(700);
   ok(await p.evaluate(()=>!!document.querySelector('.dicteeknop')&&!document.querySelector('#qbody .leestekst')&&window._gesproken.length===1&&window._gesproken[0].length>100),'luisteren: fragment wordt voorgelezen, tekst niet in beeld');
-  await p.evaluate(()=>{ startOefen({modus:'ld',ld:'L9.letterlijk',niv:9}) }); await p.waitForTimeout(400);
+  await p.evaluate(()=>{ SES=null; startOefen({modus:'ld',ld:'L9.letterlijk',niv:9}) }); await p.waitForTimeout(400);
   ok(await p.evaluate(()=>!!document.querySelector('#qbody .leestekst [lang="en"]')),'lezen: Engelse tekst staat in beeld met lang="en"');
   ok(await p.evaluate(()=>zegScore("I'm fine, thanks","I am fine thanks")===1&&zegScore('I like cats','I like dogs')<ZEG_GRENS&&ldsVan(1,'L').length===0&&ldsVan(1,'G').length===0),'spreken: herkende zin wordt goed vergeleken; niveau 1 heeft geen lezen of schrijven');
   ok(await p.evaluate(()=>{ const k={id:S.id,gezin:S.gezin,inst:S.klasinst}; S.id='X1'; S.gezin=null; S.klasinst={}; const uit=micToegestaan(); S.klasinst={microfoon:true}; const aan=micToegestaan(); S.id=k.id; S.gezin=k.gezin; S.klasinst=k.inst; return uit===false&&aan===true }),'microfoon: op school uit tot de school hem aanzet');
