@@ -64,7 +64,7 @@ function schrijfCriteriumTip(k,o,tekst,na){
   if(k==='toon'){ const f=na.fouten.filter(x=>/formele tekst/.test(x.uitleg)).length; return o.formeel?(f?'Vervang spreektaal en afkortingen: Dear in plaats van Hi, do not in plaats van don\'t.':'Je toon is netjes. Kijk of je begin en slot ook formeel zijn.'):'Schrijf vriendelijk, alsof je het tegen de lezer zegt. Een vraag aan de lezer maakt het levendig.' }
   if(k==='opbouw'){ const al=(/\n\s*\n/.test(t)?t.split(/\n\s*\n/):t.split(/\n/)).filter(x=>x.trim()).length, vb=new Set((t.match(SCHRIJF_VERBINDERS)||[]).map(x=>x.toLowerCase())).size;
     return al<2&&schrijfWoorden(t)>60?'Verdeel je tekst in alinea\'s: een begin, een midden en een slot.':vb<3?'Gebruik meer verbindingswoorden, zoals because, so of however.':'Kijk of elke alinea over één ding gaat.' }
-  if(k==='taal'){ const f=na.fouten.length, w=(t.toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size;
+  if(k==='taal'){ const f=na.fouten.filter(x=>!/eigen woorden/.test(x.uitleg)).length, w=(t.toLowerCase().match(/[a-z']+/g)||[]), v=new Set(w).size;
     return f?'Verbeter eerst de fouten die hierboven bij Let op staan.':w.length>30&&v/w.length<.5?'Je gebruikt vaak dezelfde woorden. Zoek voor een paar woorden een ander woord.':'Maak één zin langer met because, when of although.' }
   return '';
 }
