@@ -14,7 +14,7 @@ const VP = {
   intro: 'Engels op Niveau groeit met uw kind mee, van de eerste Engelse woordjes in groep 3 tot het eindexamen vwo. Een korte instaptoets laat zien waar uw kind staat. Daarna oefent het luisteren, woordenschat, lezen, grammatica en spreken op het eigen niveau: uitdagend, maar niet te moeilijk. De uitleg let speciaal op waar Nederlandse kinderen over struikelen, zoals valse vrienden en de Nederlandse woordvolgorde.',
   usp: ['Groeit mee', 'Leren van fouten', 'Blijvend onthouden', 'Alles wordt voorgelezen'],
   onderdelen: [
-    ['Luisteren en spreken', 'Alle Engelse zinnen worden voorgelezen met een Britse stem. Thuis kan uw kind ook hardop nazeggen met de microfoon.'],
+    ['Luisteren en spreken', 'Alle Engelse zinnen worden voorgelezen met een Britse stem. In de luistertoetsen hoort uw kind ook Amerikaans-, Australisch- en Indiaas-Engels. Thuis kan uw kind ook hardop nazeggen met de microfoon.'],
     ['Woordenschat', 'Veelgebruikte woorden in een zin, met uitspraak. Tot en met groep 6 herkent uw kind de woorden; zelf Engels typen komt vanaf groep 7.'],
     ['Lezen', 'Engelse teksten op het eigen niveau, van een kaartje tot een examentekst, met vragen erbij. Vanaf groep 5.'],
     ['Grammatica en schrijven', 'Zinsbouw en werkwoordstijden met de regel in het Nederlands erbij, en korte teksten schrijven. Vanaf groep 5 door te kiezen en te slepen, vanaf groep 7 ook zelf schrijven.']

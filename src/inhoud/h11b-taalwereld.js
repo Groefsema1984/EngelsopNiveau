@@ -22,7 +22,7 @@ PE({id:'W2.leenwoorden',niv:2,dom:'W',sub:'valkuilen',naam:'Woorden die Nederlan
   'Ava uit Londen doucht bij je. Welk woord kent ze al?|shampoo|zeep§Zeep is in het Engels [[soap]].|kam§Een kam is in het Engels [[a comb]].|spiegel§Een spiegel is in het Engels [[a mirror]].'
 ]);
 PG({id:'W4.talen',niv:4,dom:'W',sub:'valkuilen',naam:'Eén woord in vier talen',kd:['EN-PO-34A'],
-  opdracht:'Hier staat één woord in vier talen. Welk woord is Engels?',
+  opdracht:'Hier staat één woord in vier talen.',
   uitleg:'Engels, Nederlands en Duits zijn familie. Daarom lijken [[house]], huis en Haus op elkaar. Frans en Spaans zijn een andere familie. Huis is in het Frans maison en in het Spaans casa.'},[
   'Welk woord is Engels? Het betekent <b>hond</b>.|dog|Hund§Hund is Duits. In het Engels is het [[dog]].|chien§Chien is Frans. In het Engels is het [[dog]].|perro§Perro is Spaans. In het Engels is het [[dog]].',
   'Welk woord is Engels? Het betekent <b>zon</b>.|sun|Sonne§Sonne is Duits. In het Engels is het [[sun]].|soleil§Soleil is Frans. In het Engels is het [[sun]].|sol§Sol is Spaans. In het Engels is het [[sun]].',
