@@ -56,6 +56,10 @@ const r=vm.runInContext(`(function(){
     if(!/als hulp gebruiken/.test(h)) fout.push(o.id+': geen voorbeeld als hulp');
     SCHR.na={n:3,punten:[{t:o.punten[0][0],ok:false}],fouten:[]}; if(!/Check van de app/.test(SCHERMEN.schrijfOpdracht())) fout.push(o.id+': geen check van de vorige keer') }
   SCHR=null;
+  // 10. overgeschreven voorbeeld krijgt een melding, een eigen tekst niet
+  { const o=SCHRIJFOPDRACHTEN.find(x=>x.model&&schrijfWoorden(x.model)>=30);
+    if(!schrijfNakijken(o,o.model).fouten.some(f=>/eigen woorden/.test(f.uitleg))) fout.push('overgeschreven voorbeeld zonder melding');
+    if(schrijfNakijken(o,'Hi Jamie, my weekend was great. On Saturday I played football with my brother in the park and we won. On Sunday I visited my grandma. It was fun.').fouten.some(f=>/eigen woorden/.test(f.uitleg))) fout.push('eigen tekst krijgt melding overschrijven') }
   return {fout,n,zelfde} })()`,ctx);
 if(r.fout.length){ console.log('FOUT ronde 28-12 ('+r.fout.length+'):\n'+r.fout.slice(0,30).join('\n')); process.exit(1) }
 console.log('OK ronde 28-12: dictee-hoofdletter, Amerikaanse spelling, groep 3-4 zonder dubbele zin, hele zin goed, Andere uitleg anders ('+r.zelfde+' van '+r.n+' nog gelijk), geen @, synoniemen en lidwoorden.');
