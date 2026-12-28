@@ -131,10 +131,11 @@ function gegevenOpschonen(st) {
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
-  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen';
+  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen' && it.vorm!=='schema';   // het schema is een steunvraag (keuring 16)
   // 1. beheersing
   let w;
   if(it.bron==='spiegel') w=res.goed?GEWICHT.spg:GEWICHT.spf;
+  else if(it.vorm==='schema') w=res.goed?GEWICHT.t2g:GEWICHT.t2f;   // het schema is een steunvraag: weegt als trede 2, niet als zelfstandige open vraag (keuring 16)
   else if(it.trede===1) w=res.goed?GEWICHT.t1g:GEWICHT.t1f;
   else if(it.trede===2) w=res.goed?GEWICHT.t2g:GEWICHT.t2f;
   else if(res.metHint) w=res.goed?GEWICHT.hint:GEWICHT.t3gf;
@@ -150,9 +151,10 @@ function verwerk(it,res){
   if(ld.auto&&res.goed&&!res.metHint&&it.trede===3&&Q&&Q.t0){ const sec=Math.min(60,(Date.now()-Q.t0)/1000); x.tempo=x.tempo?rondaf(.7*x.tempo+.3*sec,1):rondaf(sec,1); x.snel=(x.snel||0)+(sec<=AUTO_SEC?1:0) }
   if(zelfstandig||it.bron==='spiegel') x.n++;
   // itemanalyse: eerste zelfstandige pogingen (geen herhaling/spiegel) → p-waarde per leerdoel voor de docent
-  if(it.trede===3&&!['spiegel','herhaal','instap','onderhoud','succes'].includes(it.bron)){ x.p3=(x.p3||0)+1; if(res.goed) x.g3=(x.g3||0)+1; else if(res.zeker===true) x.zf3=(x.zf3||0)+1 }
+  if(it.trede===3&&it.vorm!=='schema'&&!['spiegel','herhaal','instap','onderhoud','succes'].includes(it.bron)){ x.p3=(x.p3||0)+1; if(res.goed) x.g3=(x.g3||0)+1; else if(res.zeker===true) x.zf3=(x.zf3||0)+1 }
   // 2. treden (faded examples)
   if(it.bron==='spiegel'){ if(!res.goed) x.tr=Math.min(x.tr||3,2) }
+  else if(it.vorm==='schema'){ if(x.tr===0) x.tr=res.goed?2:1 }   // het schema is een steunvraag: een nieuw leerdoel gaat hooguit naar trede 2 (keuring 16 r3)
   else if(x.tr===0&&it.trede!==1){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
   // groep 3-4 (niveau 1-2): twee voorbeeldbeurten (trede 1) voordat het kind zelf ophaalt (rapport 22-12 punt 4.2, Káldi e.a. 2025)
   else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)){ x.t1r=1 } else { x.tr=2; delete x.t1r } }

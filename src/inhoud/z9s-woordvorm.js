@@ -14,7 +14,8 @@
     ride:['rode','ridden'],speak:['spoke','spoken'],choose:['chose','chosen'],forget:['forgot','forgotten'],hide:['hid','hidden'],bite:['bit','bitten'],
     shake:['shook','shaken'],steal:['stole','stolen'],grow:['grew','grown'],blow:['blew','blown'],fly:['flew','flown'],wake:['woke','woken'],
     understand:['understood','understood'],hold:['held','held'],feed:['fed','fed'],lead:['led','led'],forgive:['forgave','forgiven'],
-    cost:['cost','cost'],cut:['cut','cut'],hit:['hit','hit'],hurt:['hurt','hurt'],put:['put','put'],shut:['shut','shut'],let:['let','let']};
+    cost:['cost','cost'],draw:['drew','drawn'],pay:['paid','paid'],wear:['wore','worn'],spend:['spent','spent'],buy:['bought','bought'],
+    lay:['laid','laid'],stand:['stood','stood'],sit:['sat','sat'],lose:['lost','lost'],sell:['sold','sold'],cut:['cut','cut'],hit:['hit','hit'],hurt:['hurt','hurt'],put:['put','put'],shut:['shut','shut'],let:['let','let']};
   Object.keys(MEER_IRR).forEach(k=>{ if(!IRR[k]) IRR[k]=MEER_IRR[k] });
   const MEERV_IRR={foot:'feet',tooth:'teeth',child:'children',man:'men',woman:'women',mouse:'mice',person:'people',goose:'geese',
     knife:'knives',leaf:'leaves',wife:'wives',life:'lives',shelf:'shelves',wolf:'wolves',half:'halves'};
@@ -22,25 +23,53 @@
   const LIDW=/^(the|a|an|my|your|his|her|its|our|their|this|that|these|those|some|any|every|no|of|very|so|too|more|most)$/i;
   // werkwoord: onregelmatig, of de Nederlandse betekenis is een hele werkwoordsvorm (op -en) en in de zin staat
   // geen lidwoord of bezittelijk woord vóór het woord (the ~ = een zelfstandig naamwoord, zoals kitchen = keuken)
-  function isWerkwoord(e){ const w=String(e.w||'').toLowerCase(); if(IRR[w]) return true;
-    const bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase(); if(!/^[a-zë]+en$/.test(bet)) return false;
-    const zin=String(e.zin||''); const i=zin.indexOf('~'); if(i<0) return false;
-    const voor=zin.slice(0,i).trim().split(/\s+/).pop()||''; return !LIDW.test(voor.replace(/[^a-z']/gi,'')) }
+  // keuring 28-12 r2: de woordsoort volgt uit de Engelse zin, niet uit de Nederlandse uitgang (inkomen, examens).
+  // Werkwoord alleen als er een onderwerp, to of een hulpwerkwoord vóór staat, of als de zin ermee begint als opdracht.
+  const WW_VOOR=/^(to|can|can't|cannot|will|won't|must|should|could|would|let's|don't|didn't|do|please|not)$/i, BIJW=/^(never|always|often|usually|sometimes|now|also|just|still|really)$/i;
+  const ONDW=/^(i|you|we|they)$/i, NA_ZN=/^(is|are|was|were|has|have|of|'s)$/i, NA_OPDR=/^(the|a|an|my|your|it|me|him|her|us|them|this|that|some)$/i;
+  function isWerkwoord(e){ const zin=String(e.zin||''); const i=zin.indexOf('~'); if(i<0) return false;
+    const achter=(zin.slice(i+1).match(/^[a-z]+/i)||[''])[0];
+    const vw=zin.slice(0,i).trim().split(/\s+/).map(x=>x.replace(/[^a-z']/gi,'')).filter(Boolean);
+    let voor=vw.pop()||'', voor2=vw.pop()||'';
+    // een bijwoord ertussen (We always ~, will slowly ~): kijk naar het woord daarvoor
+    if((/ly$/i.test(voor)||BIJW.test(voor))&&voor2){ voor=voor2; voor2=vw.pop()||'' }
+    const na=(zin.slice(i+1+achter.length).trim().split(/\s+/)[0]||'').replace(/[^a-z']/gi,'');
+    if(/^(ed|ing|d|led|ped|ted)$/i.test(achter)) return true;
+    // ~s: werkwoord na he/she/it of een zelfstandig naamwoord (She ~s, The author ~s), meervoud na een lidwoord of getal (four ~s)
+    if(/^e?s$/i.test(achter)) return /^(he|she|it)$/i.test(voor)||(!!na&&!NA_ZN.test(na)&&LIDW.test(voor2)&&!/^(\d+|thousand|hundred|right|final)$/i.test(voor)&&!LIDW.test(voor));
+    if(achter) return false;
+    if(LIDW.test(voor)||NA_ZN.test(na)) return false;
+    if(WW_VOOR.test(voor)) return true;
+    // na I/you/we/they: als er nog iets volgt, of als het onderwerp vooraan staat (We always ~!; niet: gives you ~)
+    if(ONDW.test(voor)) return !!na||!voor2;
+    // make me ~, help me ~, let me ~
+    if(/^(me|you|us|them|him|her)$/i.test(voor)&&/^(make|makes|help|helps|let|lets)$/i.test(voor2)) return true;
+    // meervoudig onderwerp: Cats ~ trees, Laws ~ wild animals, Vaccines ~ disease
+    if(/[a-z]{2,}s$/i.test(voor)&&!/^(it|he|she|this|that|who|what)$/i.test(voor2)&&!/^(is|was|has|this|its|his|us|yes|bus|always|sometimes|less|class|grass|glass)$/i.test(voor)&&!/ss$/i.test(voor)&&na&&!NA_ZN.test(na)) return true;
+    // opdracht: de zin begint ermee en er volgt een lidwoord of voornaamwoord, of de zin eindigt op !
+    return !voor&&(NA_OPDR.test(na)||/!\s*$/.test(zin)) }
   function meervoud(w){ if(MEERV_IRR[w]) return MEERV_IRR[w]; if(/(s|sh|ch|x|z)$/.test(w)) return w+'es'; if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+'ies'; return w+'s' }
-  function enkelvoud(w){ if(ENKV_IRR[w]) return ENKV_IRR[w]; if(/ies$/.test(w)) return w.slice(0,-3)+'y'; if(/(ss|sh|ch|x|z)es$/.test(w)) return w.slice(0,-2);
+  function enkelvoud(w){ if(ENKV_IRR[w]) return ENKV_IRR[w];
+    if(/(ous|ss|us|is|news|mas|maths|stairs|physics)$/.test(w)) return ''; if(/ies$/.test(w)) return w.slice(0,-3)+'y'; if(/(ss|sh|ch|x|z)es$/.test(w)) return w.slice(0,-2);
     if(/s$/.test(w)&&!/ss$/.test(w)) return w.slice(0,-1); return '' }
   function andereVormen(e){ const w=String(e.w||'').trim().toLowerCase();
     if(!/^[a-z]+$/.test(w)||w.length<2) return [];
     // een woord op -ing in de lijst (swimming = zwemmen, als sport) is zelf het zelfstandig naamwoord: geen andere vormen
     if(/ing$/.test(w)&&w.length>5) return [];
     const uit=[];
-    if(isWerkwoord(e)){ uit.push(maakS(w),maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(maakEd(w)) }
-    else { const m=meervoud(w), k=enkelvoud(w); if(/s$/.test(w)){ if(k) uit.push(k) } else uit.push(m) }
+    if(isWerkwoord(e)){ const r1=/^[^aeiou]*[aeiou]r$/.test(w);
+      // stir, star: één lettergreep op klinker + r krijgt een dubbele r (stirred, stirring)
+      uit.push(maakS(w),r1?w+'ring':maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(r1?w+'red':maakEd(w)) }
+    else { const m=meervoud(w), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+      // enkelvoud alleen als ook de Nederlandse betekenis meervoud is (shoes = schoenen; niet glasses = bril, news = nieuws)
+      if(/s$/.test(w)){ const k=/(en|'s)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else uit.push(m) }
     return [...new Set(uit)].filter(x=>x&&x!==w) }
   globalThis.WOORD_ANDERE_VORMEN=andereVormen; globalThis.WOORD_IS_WERKWOORD=isWerkwoord;
   const VORM_ANDERS='Schrijf het woord zoals in de woordenlijst. Dus zonder -s, -ing of -ed. Twijfel je over de spelling? Zeg het woord zacht. Schrijf het dan stukje voor stukje.';
   LDS.filter(l=>l.dom==='W'&&/\.vertalen$/.test(l.id)).forEach(ld=>{
-    const oudF=ld.fouten, oudA=ld.anders; let bezig=false;
+    const oudF=ld.fouten, oudA=ld.anders, oudAlt=ld.alt; let bezig=false;
+    // keuring 28-12: zwemmen = swimming (de sport) is ook goed
+    ld.alt=v=>{ const r=(oudAlt?oudAlt(v):[])||[], w=String(v&&v.e&&v.e.w||'').toLowerCase(); return w==='swim'?r.concat(['swimming']):r };
     ld.fouten=v=>{ const f=oudF?oudF(v)||[]:[], e=v&&v.e||{}, w=String(e.w||'');
       if(bezig) return f;
       bezig=true; let alt=[]; try{ alt=ld.alt?ld.alt(v)||[]:[] } finally { bezig=false }

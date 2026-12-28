@@ -412,7 +412,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b1bae11284';
+const BOUW = 'f4f7c983c9';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -853,6 +853,8 @@ function winkelKnoppen() {
 //   v3(v)      → {vraag, goed, bijna, fout, kijkwijzer:[...]}   drie antwoorden vergelijken (schrijven)
 //   tekst(v)   → leestekst (html) die boven de vraag staat
 //   dictee(v)  → woord of zin die de app voorleest (dictee); de leerling schrijft het op
+//   schema(v)  → [{vraag, opties:[[tekst, goed, uitleg bij fout]], vast}]  (vast: opties niet husselen)   beslisschema: eerst de stappen aantikken, dan zelf het
+//                antwoord schrijven (werkwoordspelling: tijd, onderwerp, stam, regel). Alleen bij oefenen, niet in toetsen.
 const LD = {}; const LDS = [];
 function L(def){
   def.rm = false;
@@ -880,6 +882,7 @@ function vormen(ld){
   if(ld.antw) v.push('open','open');
   if(ld.sab) v.push('sab'); if(ld.volg) v.push('volgorde'); if(ld.tik) v.push('tik','tik');
   if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
+  if(ld.schema&&ld.antw) v.push('schema');   // keuring 16: hooguit één op de vijf, en alleen zolang het leerdoel nog niet beheerst is (zie maakItem)
   let u=geenTypen(ld)?v.filter(x=>x!=='open'):v;
   // De Saboteur (foute zin zoeken en verbeteren) pas vanaf de brugklas en niet in de dyslexiemodus, als er een andere vorm is
   if((ld.niv<7||(typeof leesSteun==='function'&&leesSteun()))&&u.some(x=>x!=='sab')) u=u.filter(x=>x!=='sab');
@@ -938,10 +941,15 @@ function maakItem(ldId,opt={}){
     const blok=k=>typeof sjGeblokkeerd==='function'&&sjGeblokkeerd(ldId+'|'+k);
     if(trede===1&&ld.stappen&&!blok('faded1')) vorm='faded1';
     else if(trede<=2&&ld.stappen&&heeftInvulstap(ld,v)&&!blok('faded2')) vorm='faded2';
+    else if(ld.schema&&ld.antw&&opt.bron==='nieuw'&&!blok('schema')) vorm='schema';   // nieuw leerdoel: eerst met het beslisschema
     else if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.opties&&!blok('mc')) vorm='mc';   // jonge leerlingen: eerst tikken, later typen
-    else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
+    else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs);
+      if(['onderhoud','herhaal'].includes(opt.bron)||(typeof S!=='undefined'&&S&&S.ld&&ldS(ldId).b>=DREMPEL)) vs=(f=>f.length?f:vs)(vs.filter(x=>x!=='schema'));   // het schema bouwt af: niet bij onderhoud of als het leerdoel beheerst is (keuring 16)
+      vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
+  // het beslisschema hoort bij oefenen; in een toets of instaptoets wordt het een open vraag
+  if(vorm==='schema'&&(!ld.schema||!ld.antw||!['oefen','nieuw','onderhoud','herhaal','spiegel'].includes(opt.bron||'oefen'))) vorm=ld.antw?'open':'mc';
   if(geenTypen(ld)&&(vorm==='open'||vorm==='faded2')) vorm='mc';   // groep 3-6: niet typen
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
   if(ld.proef&&typeof proefGroep==='function'){ const a=proefGroep(ldId,ld.proef); if(a){ it.proef={[ld.proef]:a}; it.pi=v&&v.proefItem&&vorm!=='volgorde'&&vorm!=='koppel'?1:0 } }   /* werkvormen meten; bij volgorde of koppel geen plaatje */
@@ -971,13 +979,16 @@ function maakItem(ldId,opt={}){
   if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
+  if(vorm==='schema'){ const sc=ld.schema(v); if(!sc||!sc.length) it.vorm=ld.antw?'open':'mc'; }   // geen schema voor deze opgave: gewone vraag
+  if(it.vorm==='schema') it.schema=ld.schema(v).map(x=>{ const o=x.opties.map(o=>({t:o[0],goed:!!o[1],fb:o[2]||''})); return {vraag:x.vraag,opties:x.vast?o:it.r.shuffle(o)} });
   return it;
 }
 function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>typeof s[1]==='string'&&s[1]!=='') }catch(e){ return false } }
-const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
+// spiegelvraag na een fout: met het beslisschema als het leerdoel er een heeft (stap voor stap de regel nog eens doorlopen)
+const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].schema&&LD[it.ld].antw&&bron==='spiegel'?'schema':LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
 
 // ---------- tonen ----------
-const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan'};
+const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan',schema:'Stap voor stap met het schema'};
 /* Kopje boven de vraag. Bij een tikvraag volgt het kopje de keuzes: hele zinnen geven 'zinnen', losse woorden 'woorden', woordgroepen 'antwoorden' (keuring 16, 25-12). */
 function tikLosseWoorden(t){ return ((t&&t.woorden)||[]).every(x=>!/\s/.test(String(x).replace(/<[^>]+>/g,' ').trim())) }   /* woordgroepen ('je schoolfoto') geven 'antwoorden' */
 /* een keuze is een zin als hij met een hoofdletter begint en op een leesteken eindigt (keuring 16): 'op je telefoon kijken' is geen zin */
@@ -1036,6 +1047,9 @@ function itemHtml(it){
     case 'koppel':
       h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">${koppelUitleg(koppelKoppen(it))}</p><div class="koppelgrid"><div><div class="kopkop">${koppelKoppen(it)[0]}</div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div><div class="kopkop">${koppelKoppen(it)[1]}</div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
       break;
+    case 'schema':
+      h=vraag+`<div class="wwschema"><p class="zacht klein">Werk het schema stap voor stap af. Tik bij elke stap het goede antwoord aan.</p>${it.schema.map((x,s)=>`<div class="wwstap" data-s="${s}" ${s?'hidden':''}><p class="label"><span class="nr">${s+1}</span> ${x.vraag}</p><div class="opties">${x.opties.map((o,i)=>`<button type="button" class="optie sopt" data-i="${i}" onclick="tikSchema(${s},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div><p class="wwfb klein" hidden></p></div>`).join('')}<div class="wwstap" id="wwslot" hidden><p class="label"><span class="nr">${it.schema.length+1}</span> Schrijf nu het woord op.</p>${invoerVak('antw')}</div></div>`;
+      break;
     case 'v3':
       h=`${tekstBlok(it)}<div class="vraag">${it.v3.vraag}</div><label class="label">Stap 1 · Schrijf eerst zelf je antwoord</label><textarea id="eigen" rows="3" placeholder="Mijn antwoord…" autocapitalize="sentences"></textarea><div id="v3deel2" hidden></div>`;
       break;
@@ -1070,6 +1084,13 @@ function kiesOptie(i){ if(Q.klaar) return; Q.keuze=i; $$('.optie').forEach(b=>b.
 function kiesSab(i){ if(Q.klaar) return; Q.sabStap=i; $$('.sabstap').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); const v=$('#sabverb'); v.hidden=false; setTimeout(()=>$('#antw').focus(),50) }
 function tikVolg(i){ if(Q.klaar) return; Q.volg=Q.volg||[]; if(Q.volg.includes(i)) return; Q.volg.push(i); $(`.vstap[data-i="${i}"]`).disabled=true; $('#volgDoel').insertAdjacentHTML('beforeend',`<li>${Q.it.stappen[i][0]}</li>`) }
 function wisVolg(){ if(Q.klaar) return; Q.volg=[]; $$('.vstap').forEach(b=>b.disabled=false); $('#volgDoel').innerHTML='' }
+// beslisschema: per stap één keer tikken. Fout? Dan zie je meteen wat goed is en ga je verder.
+function tikSchema(s,i){ if(Q.klaar) return; Q.sch=Q.sch||[]; if(Q.sch[s]!=null||Q.sch.length!==s) return; Q.sch[s]=i;
+  const x=Q.it.schema[s], stap=$(`.wwstap[data-s="${s}"]`), o=x.opties[i];
+  stap.querySelectorAll('.sopt').forEach(b=>{ const k=+b.dataset.i; if(x.opties[k].goed) b.classList.add('goed'); else if(k===i) b.classList.add('fout'); else b.style.display='none'; b.disabled=true });   // klaar: alleen het goede (en je eigen foute) antwoord blijft staan, zo blijft het schema kort op een telefoon (keuring 16)
+  const fb=stap.querySelector('.wwfb'); if(!o.goed){ fb.innerHTML=`<b>Kijk goed:</b> ${o.fb||'het goede antwoord is groen.'}`; fb.hidden=false }
+  const volgende=s+1<Q.it.schema.length?$(`.wwstap[data-s="${s+1}"]`):$('#wwslot'); if(volgende){ volgende.hidden=false; if(volgende.id==='wwslot'){ const a=$('#antw'); if(a) setTimeout(()=>a.focus(),50) } }
+}
 function tikWoord(i){ if(Q.klaar) return; Q.tik=Q.tik||[]; const j=Q.tik.indexOf(i);
   if(j>=0) Q.tik.splice(j,1); else { if(Q.tik.length>=Q.it.tik.goed.length) Q.tik.shift(); Q.tik.push(i) }
   $$('.tikwoord').forEach(b=>b.classList.toggle('kies',Q.tik.includes(+b.dataset.i))) }
@@ -1124,6 +1145,7 @@ function heeftAntwoord(){
     case 'tik': return (Q.tik||[]).length===it.tik.goed.length;
     case 'koppel': return Object.keys(Q.paar||{}).length===it.paren.length;
     case 'v3': return true;
+    case 'schema': return (Q.sch||[]).length===it.schema.length&&$('#antw').value.trim()!=='';
   }
   return true;
 }
@@ -1133,7 +1155,7 @@ const zelfde = (a,b) => a===b;
 function nakijk(){
   const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
   switch(it.vorm){
-    case 'open': {
+    case 'open': case 'schema': {
       gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
       goed=tekstGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
@@ -1368,10 +1390,11 @@ function gegevenOpschonen(st) {
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
-  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen';
+  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen' && it.vorm!=='schema';   // het schema is een steunvraag (keuring 16)
   // 1. beheersing
   let w;
   if(it.bron==='spiegel') w=res.goed?GEWICHT.spg:GEWICHT.spf;
+  else if(it.vorm==='schema') w=res.goed?GEWICHT.t2g:GEWICHT.t2f;   // het schema is een steunvraag: weegt als trede 2, niet als zelfstandige open vraag (keuring 16)
   else if(it.trede===1) w=res.goed?GEWICHT.t1g:GEWICHT.t1f;
   else if(it.trede===2) w=res.goed?GEWICHT.t2g:GEWICHT.t2f;
   else if(res.metHint) w=res.goed?GEWICHT.hint:GEWICHT.t3gf;
@@ -1387,9 +1410,10 @@ function verwerk(it,res){
   if(ld.auto&&res.goed&&!res.metHint&&it.trede===3&&Q&&Q.t0){ const sec=Math.min(60,(Date.now()-Q.t0)/1000); x.tempo=x.tempo?rondaf(.7*x.tempo+.3*sec,1):rondaf(sec,1); x.snel=(x.snel||0)+(sec<=AUTO_SEC?1:0) }
   if(zelfstandig||it.bron==='spiegel') x.n++;
   // itemanalyse: eerste zelfstandige pogingen (geen herhaling/spiegel) → p-waarde per leerdoel voor de docent
-  if(it.trede===3&&!['spiegel','herhaal','instap','onderhoud','succes'].includes(it.bron)){ x.p3=(x.p3||0)+1; if(res.goed) x.g3=(x.g3||0)+1; else if(res.zeker===true) x.zf3=(x.zf3||0)+1 }
+  if(it.trede===3&&it.vorm!=='schema'&&!['spiegel','herhaal','instap','onderhoud','succes'].includes(it.bron)){ x.p3=(x.p3||0)+1; if(res.goed) x.g3=(x.g3||0)+1; else if(res.zeker===true) x.zf3=(x.zf3||0)+1 }
   // 2. treden (faded examples)
   if(it.bron==='spiegel'){ if(!res.goed) x.tr=Math.min(x.tr||3,2) }
+  else if(it.vorm==='schema'){ if(x.tr===0) x.tr=res.goed?2:1 }   // het schema is een steunvraag: een nieuw leerdoel gaat hooguit naar trede 2 (keuring 16 r3)
   else if(x.tr===0&&it.trede!==1){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
   // groep 3-4 (niveau 1-2): twee voorbeeldbeurten (trede 1) voordat het kind zelf ophaalt (rapport 22-12 punt 4.2, Káldi e.a. 2025)
   else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)){ x.t1r=1 } else { x.tr=2; delete x.t1r } }
@@ -4452,7 +4476,7 @@ V3E({id:'G10.schrijven',niv:10,dom:'G',sub:'schrijven',naam:'Je mening onderbouw
   'Schrijf een korte e-mail aan de gemeente: je wilt een skatebaan in je wijk.|Dear Sir or Madam, I am writing to suggest building a skate park in the Westwijk area. At the moment, young people have nowhere to skate safely, so they often use the car park near the shopping centre. A skate park would keep them off the streets and give them a place to meet. I hope you will consider this proposal. Yours faithfully, Bram Koster|Dear Sir or Madam, I\'m writing because we really, really want a skate park, because there\'s honestly nothing to do for us at all. Right now we skate in the car park, but people get angry and the security guard always sends us away. It would be totally awesome if you could build one soon! Thanks a lot, Bram§Je argumenten zijn goed, maar je noemt de wijk niet en de toon (I\'m, awesome, Thanks a lot) is te informeel.|Dear Sir or Madam, skateboarding was invented in California in the 1950s. Since 2021 it has also been an Olympic sport, and many young people in the Netherlands now skate in their free time. Yours faithfully, Bram Koster§Je doet geen voorstel aan de gemeente.|Zeg wat je voorstelt en waar.;Geef argumenten.;Sluit beleefd en formeel af.',
   'Schrijf voor de schoolkrant je mening over: [[Should there be more vegetarian food in the school canteen?]]|I believe our canteen should offer more vegetarian options. Firstly, more and more students eat little or no meat, and at the moment they can often only choose a cheese sandwich. Secondly, producing meat causes more greenhouse gases than producing vegetables. Some students may complain; however, nobody is asking the canteen to stop selling meat altogether.|I believe our canteen should offer more vegetarian options. Firstly, more and more students eat little or no meat, and at the moment they can often only choose a cheese sandwich. Secondly, vegetarian food is delicious and very healthy. My sister is a vegetarian and she cooks amazing meals at home every single week, for example curry with rice and lots of vegetables.§Goede start, maar het tweede argument is een persoonlijk verhaal en je noemt geen tegenargument.|The school canteen is open every day from ten o\'clock until two. It sells sandwiches, soup, fruit and drinks, and on Fridays there is often pizza. You can pay with a bank card or your phone. There are about two hundred seats, and at lunchtime it is usually very busy, especially when it rains.§Je geeft geen mening.|Noem je standpunt duidelijk.;Geef argumenten met signaalwoorden.;Weerleg een tegenargument.',
   'Reageer op een forum: [[Should young people be allowed to vote at sixteen?]]|I think sixteen-year-olds should be allowed to vote. Decisions about education, climate and housing affect young people for the rest of their lives, so they should have a say. Moreover, if you start voting early, you are more likely to keep voting later. Critics argue that teenagers do not know enough about politics; however, many adults do not either.|I think sixteen-year-olds should be allowed to vote, because young people are much smarter than old people think. Adults always say that we don\'t know anything about politics, but that is really not true. We know a lot about the climate and about social media. So we should vote, and that is just how it is.§Je geeft een mening, maar de argumenten zijn zwak en te stellig, en je gaat niet echt in op de andere kant.|In the Netherlands, you can vote in national elections from the age of eighteen. Elections for the House of Representatives normally take place every four years, and people vote at a polling station.§Je geeft geen mening.|Geef een duidelijke mening.;Onderbouw met sterke argumenten.;Weerleg een tegenargument.',
-  'Schrijf een korte klachtmail aan een webwinkel: je koptelefoon is na een maand kapot.|Dear Sir or Madam, on 4 September I bought a pair of wireless headphones from your website (order number 55120). After only one month, the left speaker has stopped working. As the headphones are still under guarantee, I would like you to repair or replace them. I look forward to your reply. Kind regards, Mees Peters|Dear Sir or Madam, I bought some headphones from your website a while ago and now they\'re broken already. I\'m really disappointed. They were my favourite headphones and I used them every day. I think that\'s really bad quality, to be honest, because I paid a lot of money for them. Please send me new ones as soon as you can. Thanks, Mees§Je noemt het probleem, maar geen datum, bestelnummer of welk deel kapot is, en de toon is te informeel.|Dear Sir or Madam, on 4 September I bought a pair of wireless headphones from your website. They are black and they fit very well. The sound is clear and the battery lasts for a long time. Kind regards, Mees Peters§Je klaagt niet: je noemt het defect niet.|Noem datum en bestelnummer.;Beschrijf het defect.;Zeg wat je wilt en verwijs naar de garantie.']);
+  'Schrijf een korte klachtmail aan een webwinkel: je koptelefoon is na een maand kapot.|Dear Sir or Madam, on 4 September I bought a pair of wireless headphones from your website (order number 5512). After only one month, the left speaker has stopped working. As the headphones are still under guarantee, I would like you to repair or replace them. I look forward to your reply. Kind regards, Mees Peters|Dear Sir or Madam, I bought some headphones from your website a while ago and now they\'re broken already. I\'m really disappointed. They were my favourite headphones and I used them every day. I think that\'s really bad quality, to be honest, because I paid a lot of money for them. Please send me new ones as soon as you can. Thanks, Mees§Je noemt het probleem, maar geen datum, bestelnummer of welk deel kapot is, en de toon is te informeel.|Dear Sir or Madam, on 4 September I bought a pair of wireless headphones from your website. They are black and they fit very well. The sound is clear and the battery lasts for a long time. Kind regards, Mees Peters§Je klaagt niet: je noemt het defect niet.|Noem datum en bestelnummer.;Beschrijf het defect.;Zeg wat je wilt en verwijs naar de garantie.']);
 
 // ---------- Niveau 10: spreken ----------
 zegEN({id:'M10.situaties',niv:10,dom:'M',sub:'situaties',naam:'Een sollicitatiegesprek',opdracht:'Wat zeg je?'},[
@@ -11965,7 +11989,8 @@ function woordVormen(x){
     ride:['rode','ridden'],speak:['spoke','spoken'],choose:['chose','chosen'],forget:['forgot','forgotten'],hide:['hid','hidden'],bite:['bit','bitten'],
     shake:['shook','shaken'],steal:['stole','stolen'],grow:['grew','grown'],blow:['blew','blown'],fly:['flew','flown'],wake:['woke','woken'],
     understand:['understood','understood'],hold:['held','held'],feed:['fed','fed'],lead:['led','led'],forgive:['forgave','forgiven'],
-    cost:['cost','cost'],cut:['cut','cut'],hit:['hit','hit'],hurt:['hurt','hurt'],put:['put','put'],shut:['shut','shut'],let:['let','let']};
+    cost:['cost','cost'],draw:['drew','drawn'],pay:['paid','paid'],wear:['wore','worn'],spend:['spent','spent'],buy:['bought','bought'],
+    lay:['laid','laid'],stand:['stood','stood'],sit:['sat','sat'],lose:['lost','lost'],sell:['sold','sold'],cut:['cut','cut'],hit:['hit','hit'],hurt:['hurt','hurt'],put:['put','put'],shut:['shut','shut'],let:['let','let']};
   Object.keys(MEER_IRR).forEach(k=>{ if(!IRR[k]) IRR[k]=MEER_IRR[k] });
   const MEERV_IRR={foot:'feet',tooth:'teeth',child:'children',man:'men',woman:'women',mouse:'mice',person:'people',goose:'geese',
     knife:'knives',leaf:'leaves',wife:'wives',life:'lives',shelf:'shelves',wolf:'wolves',half:'halves'};
@@ -11973,25 +11998,53 @@ function woordVormen(x){
   const LIDW=/^(the|a|an|my|your|his|her|its|our|their|this|that|these|those|some|any|every|no|of|very|so|too|more|most)$/i;
   // werkwoord: onregelmatig, of de Nederlandse betekenis is een hele werkwoordsvorm (op -en) en in de zin staat
   // geen lidwoord of bezittelijk woord vóór het woord (the ~ = een zelfstandig naamwoord, zoals kitchen = keuken)
-  function isWerkwoord(e){ const w=String(e.w||'').toLowerCase(); if(IRR[w]) return true;
-    const bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase(); if(!/^[a-zë]+en$/.test(bet)) return false;
-    const zin=String(e.zin||''); const i=zin.indexOf('~'); if(i<0) return false;
-    const voor=zin.slice(0,i).trim().split(/\s+/).pop()||''; return !LIDW.test(voor.replace(/[^a-z']/gi,'')) }
+  // keuring 28-12 r2: de woordsoort volgt uit de Engelse zin, niet uit de Nederlandse uitgang (inkomen, examens).
+  // Werkwoord alleen als er een onderwerp, to of een hulpwerkwoord vóór staat, of als de zin ermee begint als opdracht.
+  const WW_VOOR=/^(to|can|can't|cannot|will|won't|must|should|could|would|let's|don't|didn't|do|please|not)$/i, BIJW=/^(never|always|often|usually|sometimes|now|also|just|still|really)$/i;
+  const ONDW=/^(i|you|we|they)$/i, NA_ZN=/^(is|are|was|were|has|have|of|'s)$/i, NA_OPDR=/^(the|a|an|my|your|it|me|him|her|us|them|this|that|some)$/i;
+  function isWerkwoord(e){ const zin=String(e.zin||''); const i=zin.indexOf('~'); if(i<0) return false;
+    const achter=(zin.slice(i+1).match(/^[a-z]+/i)||[''])[0];
+    const vw=zin.slice(0,i).trim().split(/\s+/).map(x=>x.replace(/[^a-z']/gi,'')).filter(Boolean);
+    let voor=vw.pop()||'', voor2=vw.pop()||'';
+    // een bijwoord ertussen (We always ~, will slowly ~): kijk naar het woord daarvoor
+    if((/ly$/i.test(voor)||BIJW.test(voor))&&voor2){ voor=voor2; voor2=vw.pop()||'' }
+    const na=(zin.slice(i+1+achter.length).trim().split(/\s+/)[0]||'').replace(/[^a-z']/gi,'');
+    if(/^(ed|ing|d|led|ped|ted)$/i.test(achter)) return true;
+    // ~s: werkwoord na he/she/it of een zelfstandig naamwoord (She ~s, The author ~s), meervoud na een lidwoord of getal (four ~s)
+    if(/^e?s$/i.test(achter)) return /^(he|she|it)$/i.test(voor)||(!!na&&!NA_ZN.test(na)&&LIDW.test(voor2)&&!/^(\d+|thousand|hundred|right|final)$/i.test(voor)&&!LIDW.test(voor));
+    if(achter) return false;
+    if(LIDW.test(voor)||NA_ZN.test(na)) return false;
+    if(WW_VOOR.test(voor)) return true;
+    // na I/you/we/they: als er nog iets volgt, of als het onderwerp vooraan staat (We always ~!; niet: gives you ~)
+    if(ONDW.test(voor)) return !!na||!voor2;
+    // make me ~, help me ~, let me ~
+    if(/^(me|you|us|them|him|her)$/i.test(voor)&&/^(make|makes|help|helps|let|lets)$/i.test(voor2)) return true;
+    // meervoudig onderwerp: Cats ~ trees, Laws ~ wild animals, Vaccines ~ disease
+    if(/[a-z]{2,}s$/i.test(voor)&&!/^(it|he|she|this|that|who|what)$/i.test(voor2)&&!/^(is|was|has|this|its|his|us|yes|bus|always|sometimes|less|class|grass|glass)$/i.test(voor)&&!/ss$/i.test(voor)&&na&&!NA_ZN.test(na)) return true;
+    // opdracht: de zin begint ermee en er volgt een lidwoord of voornaamwoord, of de zin eindigt op !
+    return !voor&&(NA_OPDR.test(na)||/!\s*$/.test(zin)) }
   function meervoud(w){ if(MEERV_IRR[w]) return MEERV_IRR[w]; if(/(s|sh|ch|x|z)$/.test(w)) return w+'es'; if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+'ies'; return w+'s' }
-  function enkelvoud(w){ if(ENKV_IRR[w]) return ENKV_IRR[w]; if(/ies$/.test(w)) return w.slice(0,-3)+'y'; if(/(ss|sh|ch|x|z)es$/.test(w)) return w.slice(0,-2);
+  function enkelvoud(w){ if(ENKV_IRR[w]) return ENKV_IRR[w];
+    if(/(ous|ss|us|is|news|mas|maths|stairs|physics)$/.test(w)) return ''; if(/ies$/.test(w)) return w.slice(0,-3)+'y'; if(/(ss|sh|ch|x|z)es$/.test(w)) return w.slice(0,-2);
     if(/s$/.test(w)&&!/ss$/.test(w)) return w.slice(0,-1); return '' }
   function andereVormen(e){ const w=String(e.w||'').trim().toLowerCase();
     if(!/^[a-z]+$/.test(w)||w.length<2) return [];
     // een woord op -ing in de lijst (swimming = zwemmen, als sport) is zelf het zelfstandig naamwoord: geen andere vormen
     if(/ing$/.test(w)&&w.length>5) return [];
     const uit=[];
-    if(isWerkwoord(e)){ uit.push(maakS(w),maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(maakEd(w)) }
-    else { const m=meervoud(w), k=enkelvoud(w); if(/s$/.test(w)){ if(k) uit.push(k) } else uit.push(m) }
+    if(isWerkwoord(e)){ const r1=/^[^aeiou]*[aeiou]r$/.test(w);
+      // stir, star: één lettergreep op klinker + r krijgt een dubbele r (stirred, stirring)
+      uit.push(maakS(w),r1?w+'ring':maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(r1?w+'red':maakEd(w)) }
+    else { const m=meervoud(w), bet=String(e.bet||'').split(/[,;(]/)[0].trim().toLowerCase();
+      // enkelvoud alleen als ook de Nederlandse betekenis meervoud is (shoes = schoenen; niet glasses = bril, news = nieuws)
+      if(/s$/.test(w)){ const k=/(en|'s)$/.test(bet)?enkelvoud(w):''; if(k) uit.push(k) } else uit.push(m) }
     return [...new Set(uit)].filter(x=>x&&x!==w) }
   globalThis.WOORD_ANDERE_VORMEN=andereVormen; globalThis.WOORD_IS_WERKWOORD=isWerkwoord;
   const VORM_ANDERS='Schrijf het woord zoals in de woordenlijst. Dus zonder -s, -ing of -ed. Twijfel je over de spelling? Zeg het woord zacht. Schrijf het dan stukje voor stukje.';
   LDS.filter(l=>l.dom==='W'&&/\.vertalen$/.test(l.id)).forEach(ld=>{
-    const oudF=ld.fouten, oudA=ld.anders; let bezig=false;
+    const oudF=ld.fouten, oudA=ld.anders, oudAlt=ld.alt; let bezig=false;
+    // keuring 28-12: zwemmen = swimming (de sport) is ook goed
+    ld.alt=v=>{ const r=(oudAlt?oudAlt(v):[])||[], w=String(v&&v.e&&v.e.w||'').toLowerCase(); return w==='swim'?r.concat(['swimming']):r };
     ld.fouten=v=>{ const f=oudF?oudF(v)||[]:[], e=v&&v.e||{}, w=String(e.w||'');
       if(bezig) return f;
       bezig=true; let alt=[]; try{ alt=ld.alt?ld.alt(v)||[]:[] } finally { bezig=false }
@@ -12665,7 +12718,7 @@ function indienenRest(it,res){
 // poging. Stap 2 (weer fout): de gewone feedback met model en uitwerking. Goed na een hint telt als invulsom en de
 // opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
 function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen'&&Q&&Q.sabStapGoed&&it.bron!=='spiegel');   // verbetervraag: goede zin gekozen, verbetering nog niet goed: nog één poging (27-12)
-  const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+  const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&(it.vorm==='open'||it.vorm==='schema')&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
 // Bijna goed: het goede woord in een andere vorm (fouten-regel met tag 'woordvorm', bijv. Engels winning/win). Nog één poging,
 // zonder 'bekende denkfout' en niet als zekere fout (melding Engels 27-12).
 function bijnaVorm(it,res){ return !!(res&&res.mis==='woordvorm'&&res.fb&&SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.bron!=='spiegel') }
@@ -14012,7 +14065,8 @@ function voorleesStukken(el,dom){
   const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen,button.knop,[onclick^="wisVolg"]').forEach(x=>x.remove());
   if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
-  kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));   // een nieuwe regel is een pauze (checkronde 17-12: '• is Wat komt eerst?')
+  kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));
+  kloon.querySelectorAll('.wwschema').forEach(sc=>{ const w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())) n.nodeValue=n.nodeValue.replace(/\s\+\s/g,' plus ') });   // schema: 'medeklinker + y' leest als 'medeklinker plus y'   // een nieuwe regel is een pauze (checkronde 17-12: '• is Wat komt eerst?')
   kloon.querySelectorAll('.gat').forEach(g=>{ const n=g.nextSibling; g.textContent=(!n||(n.nodeType===3&&!n.nodeValue.trim()))?'… .':'…'; if(n&&n.nodeType===3) n.nodeValue=n.nodeValue.replace(/^[a-z]{1,3}\b/,'') });   // uitgang achter de open plek ('e… s') niet los voorlezen   // beginletter als hint niet voorlezen ("Don't t…")
   kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });   // zinnummer los van de zin: "1. Hi Lisa" (voorleesstandaard regel 4)
   // een rij losse Engelse woorden (geen zin: geen hoofdletter vooraan, geen punt aan het eind) krijgt ook pauzes ('cat. ant. insect.')

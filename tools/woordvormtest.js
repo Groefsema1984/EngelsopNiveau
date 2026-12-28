@@ -31,6 +31,19 @@ const r=vm.runInContext(`(function(){
     [{w:'catch',bet:'vangen',zin:'Can you ~ it?'},['caught']],[{w:'foot',bet:'voet',zin:'My ~ hurts.'},['feet']],[{w:'shoes',bet:'schoenen',zin:'My ~ are new.'},['shoe']],
     [{w:'tooth',bet:'tand',zin:'I lost a ~.'},['teeth']],[{w:'house',bet:'huis',zin:'I live in a big ~.'},['houses']]];
   pos.forEach(([e,wel])=>{ const vs=V(e); wel.forEach(x=>{ if(!vs.includes(x)) fout.push('vorm '+x+' bij '+e.w+' ontbreekt') }) });
+  // keuring 28-12 r2: echte lijstitems. Woordsoort uit de Engelse zin, geen spelfouten als "het woord klopt"
+  const ECHT={}; for(const ld of lds) for(let s=1;s<80;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'open'}) }catch(e){ continue } const e=it&&it.v&&it.v.e; if(e&&!ECHT[e.w]) ECHT[e.w]={e,ld,v:it.v} }
+  const echt=(w,f)=>{ if(!ECHT[w]) return; f(ECHT[w].e,ECHT[w].ld,ECHT[w].v) };
+  ['earring','earrings','degree','degrees','skill','skills','ingredient','ingredients','trainer','trainers','freckle','freckles','maths','exam','leg','lorry','Easter','income','break','famous','nervous','dangerous','delicious','Christmas','glasses','news','kitchen','pupil','energy','crime','scientist','cheerful','messy','cloudy','straight','courage','follower','qualification']
+    .forEach(w=>echt(w,e=>{ const vs=V(e);
+      if(WOORD_IS_WERKWOORD(e)||vs.some(x=>/ed$/.test(x)||x===w+'ing')) fout.push('geen werkwoord: '+w+' ('+e.zin+')');
+      else if(/^(famous|nervous|dangerous|delicious|christmas|glasses|news|maths)$/i.test(w)&&vs.length) fout.push('geen enkelvoud bij '+w+' ('+e.bet+'): '+vs.join('/')) }));
+  // meervoud in de lijst met een Nederlands meervoud: het enkelvoud is een woordvorm (earrings: earring)
+  [['earrings','earring'],['degrees','degree'],['skills','skill'],['trainers','trainer']].forEach(([w,k])=>echt(w,e=>{ if(!V(e).includes(k)) fout.push(k+' ontbreekt bij '+w) }));
+  ['win','swim','draw','pay','wear','spend','catch','climb','protect','argue','relax'].forEach(w=>echt(w,e=>{ if(!WOORD_IS_WERKWOORD(e)) fout.push('wel werkwoord: '+w+' ('+e.zin+')') }));
+  [['draw','drawed'],['pay','payed'],['wear','weared'],['spend','spended'],['stir','stired']].forEach(([w,x])=>{ if(V({w,bet:'',zin:'I ~ it.'}).includes(x)) fout.push(x+' is een spelfout, geen woordvorm') });
+  [['draw','drew'],['pay','paid'],['wear','worn'],['spend','spent'],['stir','stirred']].forEach(([w,x])=>{ if(!V({w,bet:'',zin:'I ~ it.'}).includes(x)) fout.push(x+' ontbreekt bij '+w) });
+  echt('swim',(e,ld,v)=>{ if(!(ld.alt?ld.alt(v):[]).some(x=>/^swimming$/i.test(x))) fout.push('swimming bij zwemmen is niet goed') });
   // Andere uitleg over de vorm alleen direct na een woordvorm
   { const ld=lds[0]; Q={woordvormFout:false}; if(/zonder -s, -ing of -ed/.test(kaal(ld.anders({})))) fout.push('vorm-uitleg ook zonder woordvorm');
     Q={woordvormFout:true}; if(!/zonder -s, -ing of -ed/.test(kaal(ld.anders({})))) fout.push('geen vorm-uitleg na een woordvorm'); Q=null }
