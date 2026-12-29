@@ -132,6 +132,7 @@ jobs:
           node tools/spreekprivacytest.js
           node tools/hardoptest.js
           node tools/filmtest.js
+          POORT=8765 node tools/kijkvraagtest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js
