@@ -60,6 +60,11 @@ const r=vm.runInContext(`(function(){
   { const o=SCHRIJFOPDRACHTEN.find(x=>x.model&&schrijfWoorden(x.model)>=30);
     if(!schrijfNakijken(o,o.model).fouten.some(f=>/eigen woorden/.test(f.uitleg))) fout.push('overgeschreven voorbeeld zonder melding');
     if(schrijfNakijken(o,'Hi Jamie, my weekend was great. On Saturday I played football with my brother in the park and we won. On Sunday I visited my grandma. It was fun.').fouten.some(f=>/eigen woorden/.test(f.uitleg))) fout.push('eigen tekst krijgt melding overschrijven') }
+  // 11. meldingenrapport 30-12: bij luisteren en tikken is een foute keuze nooit iets wat volgt uit wat je hoort (sneeuw en koud)
+  { const SM=[[/sneeuw/i,/koud/i],[/regen/i,/bewolkt/i],[/zonnig/i,/warm/i]];
+    for(const ld of LDS.filter(l=>l.tik&&l.niv<=4&&l.dom==='K')) for(let s=1;s<150;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'tik'}) }catch(e){ continue } if(!it||!it.tik) continue;
+      const t=it.tik, g=t.goed.map(i=>t.woorden[i]), f=t.woorden.filter((w,i)=>!t.goed.includes(i));
+      if(g.some(x=>f.some(y=>SM.some(([a,b])=>a.test(x)&&b.test(y)||b.test(x)&&a.test(y))))){ fout.push(ld.id+': '+g.join(' + ')+' met '+f.join(', ')); break } } }
   return {fout,n,zelfde} })()`,ctx);
 if(r.fout.length){ console.log('FOUT ronde 28-12 ('+r.fout.length+'):\n'+r.fout.slice(0,30).join('\n')); process.exit(1) }
 console.log('OK ronde 28-12: dictee-hoofdletter, Amerikaanse spelling, groep 3-4 zonder dubbele zin, hele zin goed, Andere uitleg anders ('+r.zelfde+' van '+r.n+' nog gelijk), geen @, synoniemen en lidwoorden.');

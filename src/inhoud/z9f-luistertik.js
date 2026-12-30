@@ -9,9 +9,11 @@
   const hash=s=>{ let h=7; for(const c of String(s)) h=(Math.imul(h,31)+c.charCodeAt(0))>>>0; return h };
   const kaal=s=>String(s==null?'':s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
   const VRAAG={W:'Je hoort twee Engelse zinnen. Tik de twee plaatjes aan die erbij horen.',
-    K:'Je hoort twee Engelse zinnen. Tik aan wat je hoort.',M:'Je hoort twee Engelse zinnen. Tik aan wat ze betekenen.'};
+    K:'Je hoort twee Engelse zinnen. Tik de twee dingen aan die je hoort.',M:'Je hoort twee Engelse zinnen. Tik aan wat ze betekenen.'};
   const knop='<br><button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 Luister nog een keer</button>';
   let n=0;
+  // plaatjes die samen kunnen horen: wie het ene hoort, kan het andere ook goed vinden
+  const SAMEN_TIK=[[/sneeuw/i,/koud/i],[/regen/i,/bewolkt/i],[/sneeuw/i,/bewolkt/i],[/zonnig/i,/warm/i],[/waait|wind/i,/koud/i]];
   // herkeuring 17-12: berichten en gesprekken (K3/K4) noemen meer dingen in één zin (tijd, spullen, plek). Een foute keuze mag
   // daarom niet uit een zin komen die een opvallend woord deelt met wat je hoort (six, swimsuit, grapes): dat zou je ook horen.
   const GETALW=/^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
@@ -51,7 +53,10 @@
       const ENKEL={ogen:'oog',oren:'oor',benen:'been',handen:'hand',voeten:'voet',vingers:'vinger',tanden:'tand'};
       const woord=p=>{ const w=p.lab.replace(/^[^a-zà-ÿ0-9]+/i,'').toLowerCase()||p.lab; return ENKEL[w]||w };
       const zelfdeTeken=p=>(teken(p)&&twee.some(t=>teken(t)===teken(p)))||twee.some(t=>woord(t)===woord(p));
-      const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)).slice(0,4)); const goed=[0,1];
+      // meldingenrapport 30-12 (K3.woorden): sterke leerlingen tikten bij "it is snowing" ook "heel koud" aan, want sneeuw is koud.
+      // Een plaatje dat volgt uit wat je hoort, is daarom nooit een foute keuze.
+      const volgtUit=p=>twee.some(t=>SAMEN_TIK.some(([a,b])=>(a.test(t.lab)&&b.test(p.lab))||(b.test(t.lab)&&a.test(p.lab))));
+      const k=twee.concat(alle.slice(2).filter(p=>!komtVoor(p)&&!zelfdeTeken(p)&&!volgtUit(p)).slice(0,4)); const goed=[0,1];
       const volg=r.shuffle(k.map((x,i)=>i));
       return {vraag:'<span class="eigenhint"></span>🎧 '+opdracht+knop,woorden:volg.map(i=>k[i].lab),goed:volg.map((i,j)=>goed.includes(i)?j:-1).filter(j=>j>=0),
         audio,uitleg,tag:''} };
