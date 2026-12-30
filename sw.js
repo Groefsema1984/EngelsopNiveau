@@ -5,7 +5,7 @@
 // bestand komt altijd direct uit de cache (snel starten op een oude Chromebook, ook met slecht wifi).
 // Zonder internet wordt altijd de laatst bewaarde versie gebruikt. Verzenden naar de server (POST) gaat er nooit doorheen.
 const APP = 'eon-app-v4', EXTRA = 'eon-extra-v1';
-const KERN = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-192.png', './icon-maskable-512.png', './huisstijl/op-niveau.css', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-engels-licht.svg'];
+const KERN = ['./', './index.html', './actie.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-192.png', './icon-maskable-512.png', './huisstijl/op-niveau.css', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-engels-licht.svg'];
 const WACHT_MS = 2000;
 const APPJS = /\/app\.[0-9a-f]{10}\.js$/;
 
