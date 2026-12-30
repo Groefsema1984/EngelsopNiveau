@@ -13,7 +13,8 @@
   const knop='<br><button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 Luister nog een keer</button>';
   let n=0;
   // plaatjes die samen kunnen horen: wie het ene hoort, kan het andere ook goed vinden
-  const SAMEN_TIK=[[/sneeuw/i,/koud/i],[/regen/i,/bewolkt/i],[/sneeuw/i,/bewolkt/i],[/zonnig/i,/warm/i],[/waait|wind/i,/koud/i]];
+  const SAMEN_TIK=[[/sneeuw/i,/koud/i],[/regen/i,/bewolkt/i],[/sneeuw/i,/bewolkt/i],[/zon/i,/warm/i],[/waait|wind/i,/koud/i],[/winter/i,/koud/i],[/zomer/i,/warm/i],[/ijs\b|ijzel|bevroren/i,/koud/i],[/onweer|bliksem/i,/regen/i]];
+  globalThis.SAMEN_TIK=SAMEN_TIK;
   // herkeuring 17-12: berichten en gesprekken (K3/K4) noemen meer dingen in één zin (tijd, spullen, plek). Een foute keuze mag
   // daarom niet uit een zin komen die een opvallend woord deelt met wat je hoort (six, swimsuit, grapes): dat zou je ook horen.
   const GETALW=/^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;

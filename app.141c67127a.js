@@ -424,7 +424,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f6396e09d2';
+const BOUW = '141c67127a';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -11192,7 +11192,8 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
   const knop='<br><button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 Luister nog een keer</button>';
   let n=0;
   // plaatjes die samen kunnen horen: wie het ene hoort, kan het andere ook goed vinden
-  const SAMEN_TIK=[[/sneeuw/i,/koud/i],[/regen/i,/bewolkt/i],[/sneeuw/i,/bewolkt/i],[/zonnig/i,/warm/i],[/waait|wind/i,/koud/i]];
+  const SAMEN_TIK=[[/sneeuw/i,/koud/i],[/regen/i,/bewolkt/i],[/sneeuw/i,/bewolkt/i],[/zon/i,/warm/i],[/waait|wind/i,/koud/i],[/winter/i,/koud/i],[/zomer/i,/warm/i],[/ijs\b|ijzel|bevroren/i,/koud/i],[/onweer|bliksem/i,/regen/i]];
+  globalThis.SAMEN_TIK=SAMEN_TIK;
   // herkeuring 17-12: berichten en gesprekken (K3/K4) noemen meer dingen in één zin (tijd, spullen, plek). Een foute keuze mag
   // daarom niet uit een zin komen die een opvallend woord deelt met wat je hoort (six, swimsuit, grapes): dat zou je ook horen.
   const GETALW=/^(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
