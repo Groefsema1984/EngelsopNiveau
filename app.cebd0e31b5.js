@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9291eb5f67';
+const BOUW = 'cebd0e31b5';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -3110,7 +3110,7 @@ luisterZinnen(5,'informatie','Omroepberichten',[
   'Flight BA 204 to Amsterdam is delayed.|?Wat is er met de vlucht naar Amsterdam?|De vlucht naar Amsterdam heeft vertraging.|De vlucht naar Amsterdam is geannuleerd.|De vlucht vertrekt nu.|De vlucht komt uit Amsterdam.',
   'Tickets cost six pounds for children and ten pounds for adults.|?Wat kosten de kaartjes?|kinderen £6, volwassenen £10|kinderen £10, volwassenen maar £6|iedereen £6|kinderen £16',
   'The swimming pool opens at seven in the morning.|?Hoe laat gaat het zwembad open?|om 7 uur \'s ochtends|om 7 uur \'s avonds|om 11 uur \'s ochtends|om 17 uur \'s middags',
-  'Please do not leave your bags alone.|?Wat wordt er gevraagd?|Laat je tassen niet alleen staan.|Neem geen tassen mee naar binnen.|Zet je tas hier bij de deur neer.|Je tas is gevonden bij de balie.',
+  'Please do not leave your bags unattended.|?Wat wordt er gevraagd?|Laat je tassen niet onbeheerd staan.|Neem geen tassen mee naar binnen.|Zet je tas hier bij de deur neer.|Je tas is gevonden bij de balie.',
   'The shop closes in fifteen minutes.|?Wanneer gaat de winkel dicht?|De winkel gaat over een kwartier dicht.|De winkel gaat over 50 minuten dicht.|De winkel is 15 minuten open.|De winkel gaat over een kwartier open.',
   'The library is open until eight o\'clock tonight.|?Tot hoe laat is de bibliotheek open?|tot 8 uur vanavond|tot 18 uur vanavond|tot 8 uur vanochtend|tot 4 uur vanmiddag',
   'The bus to the city centre leaves every ten minutes.|?Hoe vaak gaat de bus naar het centrum?|elke 10 minuten|elke 2 minuten|elk uur|elke 20 minuten',
@@ -3422,7 +3422,7 @@ PGO({id:'G6.past',niv:6,dom:'G',sub:'werkwoorden',naam:'Past simple: regelmatig 
 PG({id:'G6.waswere',niv:6,dom:'G',sub:'werkwoorden',naam:'was en were, did en didn\'t',opdracht:'Kies het goede woord.',
   uitleg:'Verleden tijd van to be: [[I / he / she / it was]], [[you / we / they were]]. Vragen en ontkenningen met een gewoon werkwoord: [[Did you…? I didn\'t…]] + het hele werkwoord (zonder -ed): [[Did you see it? I didn\'t go.]]'},[
   '@I ___ at home yesterday.|was|were§Bij I hoort was.|am§Yesterday: verleden tijd.',
-  '@We ___ very tired after the trip.|were|was§Bij we hoort were.|are§After the trip: verleden tijd.',
+  '@We ___ very tired after the trip yesterday.|were|was§Bij we hoort were.|are§Yesterday: verleden tijd.',
   '@___ you go to school yesterday?|Did|Do§Yesterday: verleden tijd, dus Did.|Were§Bij go (gewoon werkwoord) gebruik je Did.',
   '@She didn\'t ___ the film.|like|liked§Na didn\'t komt het hele werkwoord, zonder -ed.|likes§Na didn\'t komt het hele werkwoord.',
   '@The film ___ really funny.|was|were§The film is één ding: was.|did§Bij to be (grappig zijn) is het was.',
@@ -3460,7 +3460,7 @@ PG({id:'G6.vaak',niv:6,dom:'G',sub:'zinsbouw',naam:'always, often, never: waar i
   'Welke zin is goed?|@My dad usually cooks on Sundays.|@My dad cooks usually on Sundays.§usually staat vóór het werkwoord.|@Usually cook my dad on Sundays.§Na usually komt eerst wie het doet: my dad usually cooks.',
   'Welke zin is goed?|@I am always hungry after school.|@I always am hungry after school.§Bij am staat always erachter.|@I am hungry always after school.§always staat direct achter am.',
   'Welke zin is goed?|@We never go to school on Sundays.|@We go never to school on Sundays.§never staat vóór het werkwoord.|@We don\'t never go to school on Sundays.§Dubbele ontkenning: never alleen is genoeg.',
-  'Welke zin is goed?|@She often reads in bed.|@She reads often in bed.§often staat vóór het werkwoord.|@She often read in bed.§Bij she: reads.',
+  'Welke zin is goed?|@She often reads in bed.|@She reads often in bed.§often staat vóór het werkwoord.|@She often reading in bed.§Zonder is kan -ing niet. Bij she: reads.',
   'Welke zin is goed?|@The bus is sometimes late.|@The bus sometimes is late.§Bij is staat sometimes erachter.|@The bus is late sometimes always.§Sometimes en always samen kan niet.',
   'Welke zin is goed?|@They always eat breakfast together.|@They eat always breakfast together.§always staat vóór het werkwoord.|@Always they eats breakfast together.§Bij they: eat, zonder -s.',
   'Welke zin is goed?|@He is usually very tired on Fridays.|@He usually is very tired on Fridays.§Bij is staat usually erachter.|@He is very tired usually on Fridays.§usually staat direct achter is.',
@@ -3479,7 +3479,7 @@ PG({id:'G6.voornaamwoorden',niv:6,dom:'G',sub:'woordsoorten',naam:'me, him, her,
   '@Where are my keys? I can\'t find ___.|them|they§Na find gebruik je them.|it§Keys = meer dan één. Dus: them.',
   '@This present is for Anna. Give it to ___.|her|she§Na to gebruik je her.|him§Anna is een meisje: her.',
   '@Our teacher always helps ___.|us|we§Na helps gebruik je us.|our§our staat voor een zelfstandig naamwoord.',
-  '@___ and my sister went to the cinema.|I|Me§Als onderwerp (wie gingen?) gebruik je I.|My§Wie gingen? I.',
+  '@My sister and ___ went to the cinema.|I|me§Als onderwerp (wie gingen?) gebruik je I.|my§Wie gingen? I.',
   '@My grandma lives far away. We visit ___ in the summer.|her|she§Na visit gebruik je her.|him§Grandma is een vrouw: her.',
   '@Look at those birds! Can you see ___?|them|they§Na see gebruik je them.|it§Birds = meer dan één. Dus: them.',
   '@___ went to the beach with our friends.|We|Us§Als onderwerp (wie gingen?) gebruik je We.|Our§Wie gingen? We.',
@@ -3834,7 +3834,7 @@ woordenEN(8,'werk','Werk en bijbaantjes',[
   'paid|betaald|Is it a ~ job?|💶||unpaid',
   'hard-working|hardwerkend|She is very ~ and never late.|💪|diligent|lazy']);
 woordenEN(8,'lijf','Gezond leven',[
-  'exercise|bewegen, sporten|You should ~ for an hour a day.|🏃','diet|voeding, eetpatroon|A healthy ~ includes fruit and vegetables.|🥗','sleep|slaap, slapen|Teenagers need nine hours of ~.|😴','stress|stress|Exams can cause a lot of ~.|😫',
+  'exercise|bewegen, sporten|You should ~ for an hour a day.|🏃','diet|eetpatroon, dieet|A healthy ~ includes fruit and vegetables.|🥗','sleep|slaap, slapen|Teenagers need nine hours of ~.|😴','stress|stress|Exams can cause a lot of ~.|😫',
   'habit|gewoonte|Biting your nails is a bad ~.|🔁','avoid|vermijden|Try to ~ sugary drinks.|🚫','energy|energie|Breakfast gives you ~.|⚡','weight|gewicht|He wants to lose ~.|⚖️',
   'tired|moe|I\'m always ~ on Monday morning.|😩|exhausted|energetic','relax|ontspannen|Listening to music helps me ~.|🧘|chill out|','advice|advies|Can you give me some ~?|💡|tip|','improve|verbeteren|Sport can ~ your mood.|📈|get better|worsen',
   'active|actief|My grandpa is still very ~. He cycles every day.|🏃|energetic|inactive',
@@ -4361,7 +4361,7 @@ woordenEN(10,'samenleving','Samenleving en nieuws',[
   'decrease|afnemen, verminderen|The number of smokers has ~d.|📉|decline|increase','opinion|mening|In my ~, the law is unfair.|💭|view|','issue|kwestie, probleem|Climate change is an important ~.|❗|problem|','reliable|betrouwbaar|Is this news source ~?|✅|trustworthy|unreliable',
   'accuse|beschuldigen|He was ~d of theft.|👉|blame|defend','legal|legaal, wettelijk|Is it ~ to cycle on the pavement?|✔️|lawful|illegal','victim|slachtoffer|The ~ was taken to hospital.|🤕||offender','rural|landelijk, op het platteland|Many ~ areas have no bus.|🌾||urban']);
 woordenEN(10,'studie','Studie en loopbaan',[
-  'career|carrière, loopbaan|She wants a ~ in medicine.|📈','degree|(universitaire) graad, diploma|He has a ~ in law.|🎓|qualification|','qualification|kwalificatie, diploma|You need the right ~s for this job.|📜|certificate|','apprenticeship|leerwerktraject, leerlingplaats|He started an ~ as an electrician.|🔧',
+  'career|carrière, loopbaan|She wants a ~ in medicine.|📈','degree|universitaire graad|He has a ~ in law.|🎓|qualification|','qualification|kwalificatie, diploma|You need the right ~s for this job.|📜|certificate|','apprenticeship|leerwerktraject, leerlingplaats|He started an ~ as an electrician.|🔧',
   'employer|werkgever|My ~ pays for my training.|🏢||employee','employee|werknemer|The company has 200 ~s.|👷||employer','responsible|verantwoordelijk|Who is ~ for this project?|🙋|in charge|','achieve|bereiken, behalen|She ~d her goal.|🏆|accomplish|fail',
   'ambitious|ambitieus|He is very ~ and works hard.|🚀|driven|lazy','skill|vaardigheid|Communication is an important ~.|🛠️|ability|','deadline|deadline, uiterste datum|The ~ is next Friday.|📅','improve|verbeteren|I want to ~ my English.|📈|enhance|worsen',
   'experienced|ervaren (met veel ervaring)|We need an ~ teacher.|👩‍🏫|skilled|inexperienced','hire|aannemen (personeel), huren|The shop ~d two new staff.|🤝|employ|fire','salary|salaris|Her ~ is paid monthly.|💶|wage|','temporary|tijdelijk|It is only a ~ job.|⏳|short-term|permanent']);
@@ -4438,13 +4438,13 @@ luisterZinnen(10,'informatie','Informatie uit een college of rondleiding',[
   'Applicants must be at least sixteen and have a valid passport.|Minstens 16 jaar en een geldig paspoort|Hooguit 16 jaar en een geldig paspoort§At least betekent minstens.|Minstens 18 jaar en een geldig rijbewijs§Het is 16 jaar en een paspoort.|Minstens 16 jaar, paspoort niet nodig§Een paspoort is wel nodig.'],{opdracht:'🎧 Luister. Welke informatie klopt?'});
 
 // ---------- Niveau 10: lezen (examenstijl vmbo kader en mavo) ----------
-TEKSTE(10,{titel:'The four-day school week',tekst:['In some parts of the United States, students only go to school four days a week. More than 1,600 schools, mostly in rural areas, have made the switch. On those four days the school day is longer, so the total number of hours stays almost the same.','The main reason is money. Schools save on transport, heating and cleaning. They also say it is easier to find teachers, because many teachers like having a long weekend.','But is it good for students? The results are mixed. Some studies show that test scores drop slightly, especially in maths. Other research found that students are absent less often. Parents are divided too: some love the extra family time, while others struggle to find childcare on the fifth day.','Experts say the four-day week is not a magic solution. "It can work," says researcher Emily Morton, "but only if schools think carefully about what students do on that fifth day."'],vragen:[
+TEKSTE(10,{titel:'The four-day school week',tekst:['In some parts of the United States, students only go to school four days a week. More than 1,600 schools, mostly in rural areas, have made the switch. On those four days the school day is longer, so the total number of hours stays almost the same.','The main reason is money. Schools save on transport, heating and cleaning. They also say it is easier to find teachers, because many teachers like having a long weekend.','But is it good for students? The results are mixed. Some studies show that test scores drop slightly, especially in maths. Other research found that students are absent less often. Parents are divided too: some love the extra family time, while others struggle to find childcare on the fifth day.','Experts say the four-day week is not a magic solution. "It can work," says one researcher, "but only if schools think carefully about what students do on that fifth day."'],vragen:[
   ['letterlijk','Waarom blijft het aantal schooluren ongeveer gelijk?','De schooldagen zijn langer.','Leerlingen krijgen meer huiswerk.','Er zijn minder vakanties.','Leerlingen gaan op zaterdag naar school.'],
   ['letterlijk','Wat is de belangrijkste reden voor de vierdaagse schoolweek?','Scholen besparen geld.','Leerlingen halen hogere cijfers.','Ouders willen het.','Er zijn te weinig leerlingen.'],
   ['verbanden','Wat is de functie van alinea 3?','Het geeft voor- en nadelen voor leerlingen en ouders.','Het noemt alleen de voordelen voor leerlingen.§Er staan ook nadelen: test scores drop en ouders vinden geen opvang.','Het legt uit hoe een schooldag eruitziet.§De schooldag wordt in alinea 1 beschreven.','Het geeft de conclusie van de schrijver.§De conclusie staat in alinea 4: not a magic solution.'],
   ['verbanden','[[some love the extra family time, while others struggle to find childcare]] Wat drukt [[while]] hier uit?','een tegenstelling','een tijd (terwijl tegelijk)§While kan wel terwijl in tijd betekenen, maar hier worden twee groepen ouders tegenover elkaar gezet.','een oorzaak§Een oorzaak herken je aan because.','een voorwaarde§Een voorwaarde herken je aan if of only if.'],
   ['hoofdzaak','Welke uitspraak past het best bij de tekst als geheel?','De vierdaagse schoolweek heeft voor- en nadelen en vraagt een goede invulling.','De vierdaagse schoolweek is een groot succes voor iedereen op school, zonder enig nadeel.§Te positief: de resultaten zijn mixed.','De vierdaagse schoolweek is slecht voor alle leerlingen, omdat ze dan minder leren dan vroeger.§Te negatief: sommige leerlingen zijn juist minder vaak afwezig.','Alleen de leraren profiteren echt van de vierdaagse schoolweek, de leerlingen en ouders niet.§Leerlingen en ouders hebben ook voordelen, en scholen besparen geld.'],
-  ['afleiden','Wat bedoelt Emily Morton met [[not a magic solution]]?','Het lost niet vanzelf alle problemen op.','Het is een slecht idee voor de meeste bedrijven.','Het werkt alleen op het platteland en in kleine dorpen.','Het is te duur.']]});
+  ['afleiden','Wat bedoelen de experts met [[not a magic solution]]?','Het lost niet vanzelf alle problemen op.','Het is een slecht idee voor de meeste bedrijven.','Het werkt alleen op het platteland en in kleine dorpen.','Het is te duur.']]});
 TEKSTE(10,{titel:'Review: The Last Lighthouse',tekst:['★★★★☆ It is not often that a debut novel keeps me awake until three in the morning, but The Last Lighthouse by Megan Ross did exactly that.','The story follows sixteen-year-old Kit, who moves with her father to a remote Scottish island after her mother\'s death. When strange lights appear on the abandoned lighthouse, Kit decides to investigate, despite warnings from the islanders.','Ross describes the wild island beautifully, and Kit is a character you instantly care about. My only criticism is the ending, which feels rushed after such a slow, atmospheric build-up. Even so, this is a gripping read that I would recommend to anyone over fourteen who enjoys mystery.'],vragen:[
   ['letterlijk','Waarom verhuist Kit naar het eiland?','Haar moeder is overleden en ze gaat met haar vader mee.','Haar vader gaat in de vuurtoren op het eiland werken.','Ze wil de vreemde lichtjes boven de zee onderzoeken.','Ze gaat daar naar een nieuwe school.'],
   ['afleiden','Wat zegt de eerste zin over het boek?','De recensent vond het zo spannend dat hij doorlas tot diep in de nacht.','Het boek is veel te lang en heeft veel te veel hoofdstukken.','De recensent viel al na een paar bladzijden van het boek in slaap op de bank.','Het boek is saai en voorspelbaar.'],
@@ -4580,7 +4580,7 @@ zegEN({id:'M10.situaties',niv:10,dom:'M',sub:'situaties',naam:'Een sollicitatieg
   'De interviewer vraagt of je in het weekend kunt werken.|Yes, I\'m available on Saturdays, and on Sundays if needed. / Yes, weekends are fine for me.|Yes, I work on weekdays after school.§Je antwoordt over doordeweeks, niet het weekend.|Weekends? No way, that\'s my free time and I want to relax!§Dat is te informeel en bot.|I don\'t know what a weekend is in English.§Weekend is in het Engels hetzelfde woord.']);
 zegEN({id:'M10.reageren',niv:10,dom:'M',sub:'reageren',naam:'Argumenteren en overtuigen',opdracht:'Wat zeg je?'},[
   'Je wilt een tegenargument geven.|I see your point, but on the other hand, it is very expensive. / That\'s true, but have you considered the costs?|You are completely wrong, and everybody in this room knows it.§Dat is niet overtuigend en onbeleefd.|I agree with everything you said. It\'s a great plan.§Dat is geen tegenargument.|Whatever. I don\'t really care what we decide anyway.§Dat is onbeleefd en geen argument.',
-  'Je wilt een voorbeeld geven om je argument te ondersteunen.|For example, in Denmark most people cycle to work. / Take Denmark, for instance: most people cycle there.|In conclusion, cycling is better than driving a car.§Dat is een conclusie, geen voorbeeld.|Firstly, I would like to talk about bicycles today.§Dat is een inleiding, geen voorbeeld.|I think so too, and I really agree with you on that.§Je geeft geen voorbeeld.',
+  'Je wilt een voorbeeld geven om je argument te ondersteunen.|For example, in Copenhagen many people cycle to work. / Take Copenhagen, for instance: many people cycle there.|In conclusion, cycling is better than driving a car.§Dat is een conclusie, geen voorbeeld.|Firstly, I would like to talk about bicycles today.§Dat is een inleiding, geen voorbeeld.|I think so too, and I really agree with you on that.§Je geeft geen voorbeeld.',
   'Je wilt iemand overtuigen om mee te doen aan een sponsorloop.|You should join us! It\'s fun, it keeps you fit and it raises money for a good cause. / Why don\'t you join? It\'s for a great cause.|You must come with us, or I\'ll be really angry with you.§Dat is dreigen, niet overtuigen.|Running is a bit boring, I know, but you could come anyway if you feel like it.§Je maakt het zelf minder aantrekkelijk: dat overtuigt niet.|I ran last year and I came last, so it\'s not really for winners.§Dat overtuigt niet.',
   'Je wilt het gesprek samenvatten.|So, to sum up, we agree that we need more bike lanes. / So what we\'re saying is that we need more bike lanes.|And another thing: what about the buses in the city centre?§Dan begin je een nieuw punt in plaats van samen te vatten.|For example, in my street there are a lot of bikes.§Dat is een voorbeeld, geen samenvatting.|I don\'t want to talk about bike lanes any more, sorry.§Dat is onbeleefd en geen samenvatting.',
   'Je wilt je standpunt duidelijk maken.|In my opinion, schools should start later in the morning. / I strongly believe that school should start at nine.|I don\'t know what I think about it, really.§Je geeft geen standpunt.|Schools start at half past eight in the Netherlands.§Dat is een feit, geen standpunt.|What do you think about schools starting later?§Je stelt een vraag in plaats van je standpunt te geven.',
@@ -5084,7 +5084,7 @@ PG({id:'G12.precisie',niv:12,dom:'G',sub:'werkwoorden',naam:'Lastige grammatica 
   '@The streets are wet. It ___ rained last night.|must have|should have§Should have = had moeten. Vrijwel zeker = must have.|must§Het gaat om het verleden: must have.',
   '@You ___ bought milk; we already had some.|needn\'t have|mustn\'t have§Mustn\'t = mag niet. Het was niet nodig: needn\'t have.|didn\'t need§Je kocht het wél: needn\'t have bought.',
   '@You ___ have bought milk; there\'s plenty in the fridge.|needn\'t|mustn\'t§Het was niet nodig, maar je deed het wel: needn\'t have.|shouldn\'t to§Shouldn\'t to is geen goed Engels.',
-  '@The teacher insisted that every student ___ the form.|sign|signs§Na insist that: subjunctief (sign, zonder -s).|will sign§Na insist that geen will.',
+  '@The teacher insisted that every student ___ the form.|sign|signing§Na insist that komt een hele zin met een werkwoordsvorm: sign.|will sign§Na insist that geen will.',
   '@She ___ have left already; her coat is gone.|must|should§Vrijwel zeker over het verleden: must have.|needn\'t§Needn\'t have = het was niet nodig.',
   '@I\'d rather ___ at home tonight.|stay|to stay§Na would rather (zelfde onderwerp): werkwoord zonder to.|staying§Na would rather geen -ing.',
   '@It\'s about time the council ___ something about the potholes.|did|does§Na it\'s (about) time + onderwerp: past simple.|will do§Na it\'s time geen will.',
@@ -5730,7 +5730,7 @@ TEKSTE(4,{titel:'A rainy Saturday',tekst:['On Saturday it was raining all day, s
   ['afleiden','Wie zat er ook in de hut?','de kat','mama','een vriendje','de hond'],
   ['hoofdzaak','Waar gaat dit verhaal vooral over?','hoe een saaie regendag toch leuk werd','hoe je zelf lekkere warme chocolademelk maakt§De chocolademelk is een detail aan het eind.','een ruzie tussen broer en zus§Finn en Zoe maken samen een hut. Er is geen ruzie.','een dag in het park met de hele familie§Het regent, dus ze blijven juist binnen.'],
   ['verbanden','[[It was raining all day, so they could not play outside.]] Wat laat [[so]] zien?','een gevolg: daardoor konden ze niet naar buiten','een tegenstelling met de regen buiten§Een tegenstelling herken je aan but.','een tijd: daarna gingen ze binnen spelletjes doen§Een tijd herken je aan then of when.','een vraag§So stelt geen vraag, maar zegt wat er daardoor gebeurt.']]});
-TEKSTE(4,{titel:'Lost: a grey cat!',tekst:['LOST! Our cat Smokey has been missing since Monday. He is grey with white paws and he has a red collar. Smokey is very friendly but a bit shy. He likes fish and he often sleeps in sheds and garages. Have you seen him? Please call Jess on 07781 553 210. Thank you!'],vragen:[
+TEKSTE(4,{titel:'Lost: a grey cat!',tekst:['LOST! Our cat Smokey has been missing since Monday. He is grey with white paws and he has a red collar. Smokey is very friendly but a bit shy. He likes fish and he often sleeps in sheds and garages. Have you seen him? Please call Jess on 07700 900 210. Thank you!'],vragen:[
   ['letterlijk','Sinds wanneer is Smokey weg?','sinds maandag','sinds gisteren','sinds een week','sinds zondag'],
   ['letterlijk','Hoe ziet Smokey eruit?','grijs met witte pootjes en een rode halsband','helemaal wit met grijze pootjes en een rode halsband','helemaal zwart met witte pootjes en een blauwe halsband','grijs met een blauwe halsband'],
   ['afleiden','Waar kun je het best zoeken naar Smokey?','in schuurtjes en garages','in de supermarkt op de hoek','in de dierentuin bij de leeuwen','in het water van de vijver'],
@@ -8724,8 +8724,8 @@ PE({id:'M10.lingua',niv:10,dom:'M',sub:'cultuur',naam:'Engels als gemeenschappel
   // ---------- niveau 5 ----------
   { const eten=[["sandwich","sandwiches","broodjes"],["muffin","muffins","muffins"],["pancake","pancakes","pannenkoeken"],["biscuit","biscuits","koekjes"],["apple","apples","appels"]], drink=[["an orange juice","een sinaasappelsap"],["a lemonade","een limonade"],["a hot chocolate","een warme chocolademelk"]];
     zegEN({id:"M5.bestellen",niv:5,dom:"M",sub:"situaties",naam:"Spreektaak: beleefd bestellen",opdracht:"Wat zeg je?"},maak(16,(r,i)=>{ const e=r.pick(eten), d=r.pick(drink), n=r.int(2,4), n2=r.pick([2,3,4].filter(x=>x!==n));
-      const vr=x=>V(`Can I have ${x}, please?`,`Could I have ${x}, please?`,`Can I have ${x}?`);
-      return regel(`Je wilt ${NUM[n]} ${e[2]} en ${d[1]}. Wat zeg je?`,vr(`${NUM_EN[n]} ${e[1]} and ${d[0]}`),[[V(`Give me ${NUM_EN[n]} ${e[1]} and ${d[0]}.`,`Give me ${NUM_EN[n]} ${e[1]} and ${d[0]} now.`),"Zo klinkt het als een bevel, en dat is onbeleefd. Vraag het: [[Can I have…, please?]]"],[vr(`${NUM_EN[n]} ${e[0]} and ${d[0]}`),`Bij meer dan één komt er -s achter: [[${e[1]}]].`],[vr(`${NUM_EN[n2]} ${e[1]} and ${d[0]}`),`[[${NUM_EN[n2]}]] is ${NUM[n2]}. Je wilt er ${NUM[n]}.`]]) }).concat(["uitleg:Beleefd bestellen: [[Can I have…, please?]] Bij meer dan één zet je -s achter het woord: [[two muffins]]."]));
+      const vr=x=>V(`Can I have ${x}, please?`,`Could I have ${x}, please?`);
+      return regel(`Je wilt ${NUM[n]} ${e[2]} en ${d[1]}. Wat zeg je?`,vr(`${NUM_EN[n]} ${e[1]} and ${d[0]}`),[[V(`Give me ${NUM_EN[n]} ${e[1]} and ${d[0]}.`,`Give me ${NUM_EN[n]} ${e[1]} and ${d[0]} now.`,`Give me ${NUM_EN[n]} ${e[1]} and ${d[0]} right now.`,`I want ${NUM_EN[n]} ${e[1]} and ${d[0]} right now.`),"Zo klinkt het als een bevel, en dat is onbeleefd. Vraag het: [[Can I have…, please?]]"],[`Could I have ${NUM_EN[n]} ${e[0]} and ${d[0]}, please?`,`Bij meer dan één komt er -s achter: [[${e[1]}]].`],[vr(`${NUM_EN[n2]} ${e[1]} and ${d[0]}`),`[[${NUM_EN[n2]}]] is ${NUM[n2]}. Je wilt er ${NUM[n]}.`]]) }).concat(["uitleg:Beleefd bestellen: [[Can I have…, please?]] Bij meer dan één zet je -s achter het woord: [[two muffins]]."]));
     const begin=[["Go straight on","ga rechtdoor"],["Go past the church","ga voorbij de kerk"],["Cross the bridge","ga over de brug"],["Go to the end of the road","ga naar het eind van de weg"]];
     const dan=[["turn left","sla linksaf","turn right"],["turn right","sla rechtsaf","turn left"],["take the first street on the left","neem de eerste straat links","take the first street on the right"],["take the second street on the right","neem de tweede straat rechts","take the second street on the left"]];
     zegEN({id:"M5.weg",niv:5,dom:"M",sub:"situaties",naam:"Spreektaak: de weg wijzen",opdracht:"Wat zeg je?"},maak(16,(r,i)=>{ const b=begin[i%4], d=dan[Math.floor(i/4)%4], b2=r.pick(begin.filter(x=>x!==b));
@@ -10753,7 +10753,7 @@ TEKSTE(12,{titel:'The quiet pleasure of rereading',bron:'Eigen tekst (column).',
     hoover:['vacuum'], 'tidy up':['tidy','clean up'], 'do the dishes':['wash up','do the washing-up'], jumper:['sweater','pullover'],
     trainers:['sneakers'], pavement:['sidewalk'], crossroads:['crossing','junction','intersection'], 'town hall':['city hall'], harbour:['port'],
     'pocket money':['allowance'], wallet:['purse'], queue:['line'], present:['gift'], biscuit:['cookie'], 'skipping rope':['jump rope'],
-    sandpit:['sandbox'], 'teddy bear':['teddy'], 'go shopping':['shop'], cook:['chef'], 'stomach ache':['stomachache','tummy ache'],
+    sandpit:['sandbox'], 'teddy bear':['teddy'], 'go shopping':['shop'], cook:['chef'], 'stomach ache':['stomachache','tummy ache','stomach-ache','bellyache'],
     ill:['sick'], test:['exam'], mark:['grade'], pupil:['student'], canteen:['cafeteria'], 'bus stop':['bus station'],
     // checkronde 17-12: ook deze vertalingen zijn goed
     worried:['anxious'], noisy:['loud'], fever:['temperature','a fever','a temperature'], persuade:['convince'], suggest:['propose'], coach:['trainer'], harbour:['port'], 'tidy up':['tidy'], present:['gift'] };
@@ -12524,6 +12524,37 @@ function woordVormen(x){
     if(it&&it.v&&it.v.bron&&it.vorm!=='mc'&&!(opt&&opt.vorm)) return _maakItemBron(id,Object.assign({},opt,{vorm:'mc'}));
     return it };
 })();
+
+// ===== Kwaliteitscontrole 1-1-2027: goede antwoorden die fout telden =====
+// Bij typen in de werkwoord-leerdoelen telt de volle vorm net zo goed als de korte (had not said = hadn't said),
+// en andersom (would've, 's working). G5.ontkennen en G4.can vragen bewust de korte vorm. Bij de voorwaardelijke
+// zinnen tellen could en might ook goed, tenzij een foute keuze zelf could of might is.
+(function(){
+  const kaal=s=>String(s==null?'':s).replace(/^@/,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const NT={"won't":'will not',"can't":'cannot',"shan't":'shall not'};
+  const KORT={is:"'s",has:"'s",are:"'re",am:"'m",have:"'ve",would:"'d",had:"'d",will:"'ll"};
+  function vormen(g,v){ const uit=new Set(); const zet=t=>{ if(t&&t!==g) uit.add(t) };
+    // korte vorm -> volle vorm
+    zet(g.replace(/\b(\w+)n't\b/gi,(m,w)=>{ const l=m.toLowerCase(); if(NT[l]) return NT[l]; return w+' not' }));
+    if(/\bcan't\b/i.test(g)) zet(g.replace(/\bcan't\b/gi,'can not'));
+    zet(g.replace(/(^|\s)'ve\b/,'$1have').replace(/^'ve/,'have'));
+    // volle vorm -> korte vorm (alleen vooraan, direct na het onderwerp dat in de zin staat)
+    const m=g.match(/^(is|has|are|am|have|would|had|will)\s+(.+)$/i); if(m&&/\b(I|you|he|she|it|we|they|[A-Z][a-z]+)\s+___/.test(String(v.vraag||''))) zet(KORT[m[1].toLowerCase()]+' '+m[2]);
+    zet(g.replace(/\bwould have\b/i,"would've"));
+    return [...uit] }
+  const fouten=v=>(Array.isArray(v.fout)?v.fout:[]).map(f=>kaal(Array.isArray(f)?f[0]:f).toLowerCase());
+  for(const ld of LDS){ if(!/^G\d/.test(ld.id)||/^G5\.ontkennen$|^G4\.can$/.test(ld.id)) continue;
+    const oud=ld.alt; ld.alt=function(v){ const r=(oud?oud.call(this,v):[])||[]; if(!v||typeof v.goed!=='string'||!/___/.test(String(v.vraag||''))) return r; const g=kaal(v.goed); if(!g) return r;
+      const fs=fouten(v), extra=vormen(g,v);
+      if(/^G1[01]\.(conditionals|third)$/.test(ld.id)&&/\bwould\b/i.test(g)&&!fs.some(f=>/\b(could|might)\b/.test(f))) ['could','might'].forEach(w=>extra.push(g.replace(/\bwould\b/i,w)));
+      extra.forEach(x=>{ if(!fs.includes(x.toLowerCase())&&!r.includes(x)) r.push(x) }); return r } }
+})();
+// woordenschat: volledige of andere goede vorm van het woord (kwaliteitscontrole 1-1-2027)
+if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(['maths','wiskunde',['mathematics']],['mitigate','verzachten',['minimise','minimize']]) }
+// ook bij "vul het woord aan" (context): dezelfde extra goede woorden
+(function(){ if(typeof LDS==='undefined'||typeof woordExtra!=='function') return;
+  LDS.filter(l=>l.dom==='W'&&/\.context$/.test(l.id)&&typeof l.alt==='function').forEach(ld=>{ const oud=ld.alt;
+    ld.alt=v=>{ const e=v&&v.e||{}; return [...new Set((oud(v)||[]).concat(woordExtra(e.w,e.bet)))] } }) })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de

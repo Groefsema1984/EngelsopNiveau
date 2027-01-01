@@ -257,7 +257,7 @@ woordenEN(8,'werk','Werk en bijbaantjes',[
   'paid|betaald|Is it a ~ job?|💶||unpaid',
   'hard-working|hardwerkend|She is very ~ and never late.|💪|diligent|lazy']);
 woordenEN(8,'lijf','Gezond leven',[
-  'exercise|bewegen, sporten|You should ~ for an hour a day.|🏃','diet|voeding, eetpatroon|A healthy ~ includes fruit and vegetables.|🥗','sleep|slaap, slapen|Teenagers need nine hours of ~.|😴','stress|stress|Exams can cause a lot of ~.|😫',
+  'exercise|bewegen, sporten|You should ~ for an hour a day.|🏃','diet|eetpatroon, dieet|A healthy ~ includes fruit and vegetables.|🥗','sleep|slaap, slapen|Teenagers need nine hours of ~.|😴','stress|stress|Exams can cause a lot of ~.|😫',
   'habit|gewoonte|Biting your nails is a bad ~.|🔁','avoid|vermijden|Try to ~ sugary drinks.|🚫','energy|energie|Breakfast gives you ~.|⚡','weight|gewicht|He wants to lose ~.|⚖️',
   'tired|moe|I\'m always ~ on Monday morning.|😩|exhausted|energetic','relax|ontspannen|Listening to music helps me ~.|🧘|chill out|','advice|advies|Can you give me some ~?|💡|tip|','improve|verbeteren|Sport can ~ your mood.|📈|get better|worsen',
   'active|actief|My grandpa is still very ~. He cycles every day.|🏃|energetic|inactive',
