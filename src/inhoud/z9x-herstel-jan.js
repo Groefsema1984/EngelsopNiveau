@@ -79,3 +79,6 @@ const VERWISSEL_EN={
     Object.defineProperty(ld,'uitleg',{configurable:true,enumerable:true,
       get(){ let it=null; try{ it=typeof Q!=='undefined'&&Q?Q.it:null }catch(e){} return it&&it.ld===ld.id&&VORM_UITLEG[it.vorm]||basis },
       set(x){ /* vaste tekst: niet overschrijven */ }}) }) })();
+// geen foto's van images.unsplash.com meer in de paginakoppen: geen verzoek naar buiten, en de CSP staat Unsplash niet meer toe
+// (kwaliteitscontrole 1-1-2027, keuring 16). De koppen houden hun eigen achtergrondkleur.
+(function(){ try{ if(typeof FOTO==='object'&&FOTO) Object.keys(FOTO).forEach(k=>{ delete FOTO[k] }) }catch(e){} })();

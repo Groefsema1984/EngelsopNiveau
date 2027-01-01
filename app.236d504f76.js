@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '9ac0330d8e';
+const BOUW = '236d504f76';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -12634,6 +12634,9 @@ const VERWISSEL_EN={
     Object.defineProperty(ld,'uitleg',{configurable:true,enumerable:true,
       get(){ let it=null; try{ it=typeof Q!=='undefined'&&Q?Q.it:null }catch(e){} return it&&it.ld===ld.id&&VORM_UITLEG[it.vorm]||basis },
       set(x){ /* vaste tekst: niet overschrijven */ }}) }) })();
+// geen foto's van images.unsplash.com meer in de paginakoppen: geen verzoek naar buiten, en de CSP staat Unsplash niet meer toe
+// (kwaliteitscontrole 1-1-2027, keuring 16). De koppen houden hun eigen achtergrondkleur.
+(function(){ try{ if(typeof FOTO==='object'&&FOTO) Object.keys(FOTO).forEach(k=>{ delete FOTO[k] }) }catch(e){} })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de
