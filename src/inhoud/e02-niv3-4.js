@@ -86,7 +86,7 @@ TEKSTE(3,{titel:'My school day',tekst:['Hi! I am Noah. I go to school by bike. S
   ['letterlijk','Hoe gaat Noah naar school?','met de fiets','lopend','met de bus','met de auto'],
   ['letterlijk','Wat eet Noah als lunch?','een boterham en een appel','een stuk pizza en een peer','een banaan en een koekje','soep met brood'],
   ['letterlijk','Hoe laat begint school?','half negen','acht uur','negen uur','half acht'],
-  ['afleiden','Wat doet Noah graag?','sporten met vrienden','tekenen met zijn zus','lezen in de tuin','gamen op de computer'],
+  ['afleiden','Wat doet Noah na school?','sporten met vrienden','tekenen met zijn zus','lezen in de tuin','gamen op de computer'],
   ['afleiden','Om [[twelve o\'clock]] is het…','middag (lunchtijd)','ochtend (ontbijttijd)','avond (etenstijd)','nacht (slaaptijd)']]});
 TEKSTE(3,{titel:'A postcard',tekst:['Dear Grandma, We are in London! The weather is good. It is sunny and warm. Today we saw a big red bus. Tomorrow we go to the zoo. Love, Tim'],vragen:[
   ['letterlijk','Waar is Tim?','in Londen','in Parijs','thuis','in de dierentuin'],

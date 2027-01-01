@@ -14,15 +14,23 @@ if (!SLEUTEL) { console.error('GOOGLE_TTS_KEY ontbreekt'); process.exit(1); }
 const zinnen = JSON.parse(fs.readFileSync(path.join(HIER, TAAL === 'nl' ? 'zinnen-nl.json' : 'zinnen.json'), 'utf8'));
 fs.mkdirSync(MAP, { recursive: true });
 const bestand = k => path.join(MAP, k + '.mp3');
-const nieuw = zinnen.filter(z => !fs.existsSync(bestand(z.k))).slice(0, MAX);
+// zinnen waarvoor de stem alleen stilte gaf: niet steeds opnieuw proberen
+const STIL_BESTAND = path.join(HIER, TAAL === 'nl' ? 'stil-nl.json' : 'stil.json'), STIL_BYTES = 1100;
+const stilOud = fs.existsSync(STIL_BESTAND) ? JSON.parse(fs.readFileSync(STIL_BESTAND, 'utf8')) : [], stil = [];
+const nieuw = zinnen.filter(z => !fs.existsSync(bestand(z.k)) && !stilOud.includes(z.k)).slice(0, MAX);
 let tekens = 0, fout = 0, metTempo = true;
 async function neemOp(z) {
   const body = { input: { text: z.t }, voice: { languageCode: TAAL === 'nl' ? 'nl-NL' : 'en-GB', name: STEM }, audioConfig: { audioEncoding: 'MP3', sampleRateHertz: 24000 } };
   if (metTempo) body.audioConfig.speakingRate = tempo(z.niv);
   for (let poging = 1; poging <= 5; poging++) {
-    const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': SLEUTEL }, body: JSON.stringify(body) });
+    const r = await fetch('https://texttospeech.googleapis.com/v1/text:synthesize', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': SLEUTEL }, body: JSON.stringify(Object.assign({}, body, { _anders: undefined })) });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && j.audioContent) { fs.writeFileSync(bestand(z.k), Buffer.from(j.audioContent, 'base64')); tekens += z.t.length; return true; }
+    if (r.ok && j.audioContent) { const buf = Buffer.from(j.audioContent, 'base64');
+      // kwaliteitscontrole 1-1-2027: bij één kort woord ("pet", "you.") geeft de stem soms alleen stilte terug (0,24 s).
+      // Dan één keer opnieuw met een ander leesteken; blijft het stil, dan geen opname (de app leest het dan zelf voor).
+      if (buf.length < STIL_BYTES) { if (!body._anders) { body._anders = 1; body.input.text = /[.?!,]$/.test(z.t) ? z.t.replace(/[.?!,]+$/, '') : z.t + '.'; poging--; continue; }
+        stil.push(z.k); console.log(`✗ "${z.t}": alleen stilte, geen opname`); return false; }
+      fs.writeFileSync(bestand(z.k), buf); tekens += z.t.length; return true; }
     const m = (j.error && j.error.message) || r.status;
     if (r.status === 400 && /speaking.?rate/i.test(String(m)) && metTempo) { console.log('Deze stem kent geen tempo-instelling: zonder tempo verder.'); metTempo = false; delete body.audioConfig.speakingRate; continue; }
     if (r.status === 429 || r.status >= 500) { if (poging === 5) console.log(`✗ "${z.t}": ${m} (te druk, volgende keer opnieuw)`); await new Promise(x => setTimeout(x, 5000 * poging)); continue; }
@@ -36,6 +44,7 @@ await Promise.all(Array.from({ length: 4 }, async () => { while (rij.length) { a
 const nodig = new Set(zinnen.map(z => z.k)); let weg = 0;
 for (const f of fs.readdirSync(MAP)) { const k = f.replace(/\.mp3$/, ''); if (f.endsWith('.mp3') && !nodig.has(k)) { fs.unlinkSync(path.join(MAP, f)); weg++; } }
 const k = zinnen.filter(z => fs.existsSync(bestand(z.k))).map(z => z.k);
+fs.writeFileSync(STIL_BESTAND, JSON.stringify([...new Set(stilOud.concat(stil))].filter(x => nodig.has(x)).sort()) + '\n');
 fs.writeFileSync(path.join(MAP, 'index.json'), JSON.stringify({ stem: STEM, k }) + '\n');
 console.log(`${nieuw.length - fout} nieuw opgenomen (${tekens} tekens), ${fout} mislukt, ${weg} oude weg, ${k.length} van ${zinnen.length} zinnen hebben een opname`);
-if (fout > nieuw.length / 10) process.exit(1);
+if (fout - stil.length > nieuw.length / 10) process.exit(1);
