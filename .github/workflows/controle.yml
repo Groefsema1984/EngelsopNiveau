@@ -86,8 +86,11 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
           node tools/instapplektest.js
+          POORT=8765 node tools/antwoord11test.js
           POORT=8765 node tools/herstel11test.js
           POORT=8765 node tools/hervattest.js
+          POORT=8765 node tools/vrijtekstest.js
+          POORT=8765 node tools/stemreservetest.js
           node tools/voorleestest.js http://127.0.0.1:8765/index.html 6
           kill %1
       - name: Dashboard niveautoets
@@ -149,6 +152,7 @@ jobs:
           node tools/woordenschattest.js
           node tools/gesprektest.js
           node tools/schrijftest.js
+          node tools/luisteroverslaantest.js
           node tools/leesboekjestest.js
           node tools/klassikaaltest.js
           node tools/examentest.js

@@ -21,7 +21,7 @@ woordenEN(1,'getallen','Getallen tot twaalf',[
   'nine|negen (9)|~ red apples.|9️⃣','ten|tien (10)|Count to ~!|🔟',
   'zero|nul (0)|The score is two-~.|0️⃣',
   'eleven|elf (11)|~ players in a team.|⚽',
-  'twelve|twaalf (12)|~ eggs in a box.|🥚']);
+  'twelve|twaalf (12)|~ eggs in a box.|12']);
 
 // ---------- Niveau 1: luisteren ----------
 luisterZinnen(1,'opdrachten','Opdrachten in de klas',[

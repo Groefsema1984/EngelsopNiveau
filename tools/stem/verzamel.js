@@ -4,7 +4,7 @@
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/stem/verzamel.js
 // Uitvoer: tools/stem/zinnen.json  [{k: sleutel, t: zin, niv: laagste niveau waarop de zin voorkomt}]
 const {chromium}=require('playwright'); const fs=require('fs'), path=require('path');
-const URL='http://127.0.0.1:8765/index.html', MAX=Number(process.env.MAX||300), RUST=Number(process.env.RUST||40);
+const URL='http://127.0.0.1:8765/index.html', MAX=Number(process.env.MAX||600), RUST=Number(process.env.RUST||150);
 (async()=>{
   const b=await chromium.launch(); const c=await b.newContext();
   await c.addInitScript(()=>{ window.EON_ENDPOINT=''; localStorage.setItem('engniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'groep 6',niv:4,max:4,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now(),mic:true})); });

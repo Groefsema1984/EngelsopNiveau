@@ -97,6 +97,8 @@
     if(/ing$/.test(w)&&w.length>5) return [];
     const uit=[];
     const ww=isWerkwoord(e)||!isZelfstNw(e)&&nlWerkwoord(e);
+    // kwaliteitscontrole 1-1-2027: staat er ook een Nederlands werkwoord in de betekenis (hoesten, hoest; afname, afnemen), dan is -ing ook dezelfde woordvorm
+    if(!ww&&String(e.bet||'').split(/[,;]/).slice(1).some(x=>/^[a-zë]{3,}en$/.test(x.trim().toLowerCase()))) uit.push(/^[^aeiou]*[aeiou]r$/.test(w)?w+'ring':maakIng(w));
     if(ww){ const r1=/^[^aeiou]*[aeiou]r$/.test(w);
       // stir, star: één lettergreep op klinker + r krijgt een dubbele r (stirred, stirring)
       uit.push(maakS(w),r1?w+'ring':maakIng(w)); if(IRR[w]) IRR[w].forEach(x=>String(x).split(' / ').forEach(y=>uit.push(y))); else uit.push(r1?w+'red':maakEd(w)) }
