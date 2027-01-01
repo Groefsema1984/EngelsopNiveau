@@ -88,6 +88,7 @@ jobs:
           node tools/instapplektest.js
           POORT=8765 node tools/antwoord11test.js
           POORT=8765 node tools/herstel11test.js
+          POORT=8765 node tools/hervattest.js
           POORT=8765 node tools/vrijtekstest.js
           POORT=8765 node tools/stemreservetest.js
           node tools/voorleestest.js http://127.0.0.1:8765/index.html 6
