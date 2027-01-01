@@ -71,8 +71,12 @@ const r=vm.runInContext(`(function(){
     if(d&&/[<>]/.test(JSON.stringify(d))) fout.push('schoollijst: HTML niet weggehaald');
     if(slDecodeer('xx!!')!==null) fout.push('schoollijst: kapotte link geeft geen null');
     if(slLeesRegels('apple = appel\\nbread\\tbrood\\ncheese - kaas\\nzomaar\\nsoup: soep').length!==4) fout.push('schoollijst: regels lezen gaat mis');
-    [['cook','to cook'],['To cook','to cook'],['chips','crisps / chips'],['Apple.','apple']].forEach(([a,e])=>{ if(!slIsGoed(a,e)) fout.push('schoollijst: '+a+' telt fout') });
+    [['cook','to cook'],['To cook','to cook'],['chips','crisps / chips'],['Apple.','apple'],['cafe','café'],["I'm fine, thanks","I'm fine, thanks"]].forEach(([a,e])=>{ if(!slIsGoed(a,e)) fout.push('schoollijst: '+a+' telt fout') });
     [['aple','apple'],['cheese','chees'],['bread','brood']].forEach(([a,e],i)=>{ if(i<2?!slBijna(a,e):slBijna(a,e)) fout.push('schoollijst: bijna '+a) });
+    { const L={w:[['big','groot'],['large','groot'],['small','klein']]}; if(slZelfdeNl(L,'groot').length!==2) fout.push('schoollijst: large bij groot telt fout') }
+    for(let n=1;n<=60;n++){ const w=Array.from({length:n},(x,i)=>['e'+i,'n'+i]), r=slOverhoorRij(w); let op=0, gek=new Set();
+      if(r.length!==2*n) fout.push('schoollijst: rij van '+n+' niet compleet');
+      for(const q of r){ op=q.s==='kies'?op+1:0; if(op>2){ fout.push('schoollijst: 3 keer kiezen op rij bij '+n); break } if(q.s==='kies') gek.add(q.w[0]); else if(!gek.has(q.w[0])){ fout.push('schoollijst: typen voor kiezen bij '+n); break } } }
     const S0=S; S=null; try{ localStorage.setItem('engniveau-schoollijsten',JSON.stringify([Object.assign({id:'t1'},d)])); const h=SCHERMEN.schoollijst({});
       if(!/Leren/.test(h)||!/Overhoren/.test(h)) fout.push('schoollijst: scherm zonder account mist knoppen');
       if(!/slMaakLink/.test(SCHERMEN.slMaken())) fout.push('schoollijst: maakscherm mist knop') }catch(e){ fout.push('schoollijst: '+e.message) } S=S0 }

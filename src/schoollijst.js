@@ -54,13 +54,19 @@ function slWeg(id){ slBewaar(slLijsten().filter(l=>l.id!==id)); go('schoollijst'
 
 // oefenen: leren = kaartje (Engels, tik voor Nederlands); overhoren = eerst kiezen wat het betekent, daarna het Engelse woord typen
 let SL=null;
+// overhoren: nooit meer dan 2 keer kiezen achter elkaar, en een woord wordt pas getypt nadat het gekozen is
+function slOverhoorRij(w){ const rij=[], wacht=[]; let i=0, kies=0;
+  while(i<w.length||wacht.length){ if(i<w.length&&(kies<2||!wacht.length)){ rij.push({w:w[i],s:'kies'}); wacht.push(w[i]); i++; kies++ }
+    else { rij.push({w:wacht.shift(),s:'typ'}); kies=0 } }
+  return rij }
 function slStart(id,soort){ const l=slLijsten().find(x=>x.id===id); if(!l) return go('schoollijst');
   try{ ontgrendelAudio() }catch(e){}
-  const rij=[]; shuffle(l.w).forEach(w=>rij.push({w,s:soort==='leer'?'kaart':'kies'}));
-  if(soort!=='leer') shuffle(l.w).forEach(w=>rij.push({w,s:'typ'}));
+  const rij=soort==='leer'?shuffle(l.w).map(w=>({w,s:'kaart'})):slOverhoorRij(shuffle(l.w));
   SL={l,soort,rij,i:0,goed:0,fout:0,mis:new Set(),open:false}; go('slOefen') }
-const slNorm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,;]+$/,'').replace(/\s+/g,' ').trim();
-const slVarianten=s=>String(s).split(/\s*[\/,;]\s*/).map(slNorm).filter(Boolean);
+const slNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,;]+$/,'').replace(/\s+/g,' ').trim();
+const slVarianten=s=>String(s).split(/\s*\/\s*/).map(slNorm).filter(Boolean);
+// alle Engelse woorden uit de lijst met dezelfde Nederlandse betekenis tellen goed (big en large bij groot)
+const slZelfdeNl=(l,nl)=>l.w.filter(x=>slNorm(x[1])===slNorm(nl)).map(x=>x[0]);
 function slIsGoed(a,en){ const x=slNorm(a), z=y=>y.replace(/^(to|the|a|an) /,''); return slVarianten(en).some(v=>v===x||z(v)===z(x)) }
 function slBijna(a,en){ const x=slNorm(a); return slVarianten(en).some(v=>{ if(Math.abs(v.length-x.length)>1||v.length<4) return false; let d=0,i=0,j=0; while(i<v.length&&j<x.length){ if(v[i]===x[j]){i++;j++} else { d++; if(v.length>x.length) i++; else if(x.length>v.length) j++; else {i++;j++} } } return d+(v.length-i)+(x.length-j)===1 }) }
 SCHERMEN.slOefen=function(){
@@ -70,7 +76,7 @@ SCHERMEN.slOefen=function(){
   const luister=`<button type="button" class="knop zacht klein" onclick="slSpreek()" aria-label="Luister">🔊</button>`;
   if(k.s==='kaart') return kop+`<p class="wtwoord" lang="en">${esc(en)} ${luister}</p>${SL.open?`<p class="wtbet">${esc(nl)}</p>`:'<p class="zacht">Weet je wat het betekent? Zeg het hardop. Tik daarna op Laat zien.</p>'}
     <div class="voet">${SL.open?`<button class="knop" onclick="slVolgende()">Volgende</button>`:`<button class="knop" onclick="SL.open=true;go('slOefen')">Laat zien</button>`}</div></div></div>`;
-  if(k.s==='kies'){ if(!k.opt){ const andere=shuffle(SL.l.w.filter(x=>x[1]!==nl)).slice(0,3).map(x=>x[1]); k.opt=shuffle([nl].concat(andere)) }
+  if(k.s==='kies'){ if(!k.opt){ const gezien=new Set([slNorm(nl)]), andere=[]; shuffle(SL.l.w).forEach(x=>{ const n=slNorm(x[1]); if(!gezien.has(n)&&andere.length<3){ gezien.add(n); andere.push(x[1]) } }); k.opt=shuffle([nl].concat(andere)) }
     return kop+`<p class="wtvraag">Wat betekent dit woord?</p><p class="wtwoord" lang="en">${esc(en)} ${luister}</p>
       <div class="opties">${k.opt.map((t,i)=>`<button type="button" class="optie" onclick="slKies(${i})"><span>${esc(t)}</span></button>`).join('')}</div><div id="slFb"></div></div></div>` }
   return kop+`<p class="wtvraag">Typ het Engelse woord voor <b>${esc(nl)}</b>.</p>
@@ -82,10 +88,11 @@ function slFb(goed,tekst){ const k=SL.rij[SL.i]; if(goed) SL.goed++; else { SL.f
   $$('#app .optie,#slIn').forEach(x=>x.disabled=true); $$('#app .voet .knop').forEach(x=>x.remove());
   const el=$('#slFb'); if(el) el.innerHTML=`<div class="fb ${goed?'goed':'fout'}" role="status"><p>${tekst}</p><div class="voet"><button class="knop" id="slVerder" onclick="slVolgende()">Volgende</button></div></div>`;
   try{ const v=$('#slVerder'); if(v) v.focus() }catch(e){} }
-function slKies(i){ const k=SL.rij[SL.i], g=k.opt[i]===k.w[1]; slFb(g,g?'Goed! <span lang="en">'+esc(k.w[0])+'</span> is '+esc(k.w[1])+'.':'Niet goed. <span lang="en">'+esc(k.w[0])+'</span> is <b>'+esc(k.w[1])+'</b>. Dit woord komt straks terug.') }
+function slKies(i){ const k=SL.rij[SL.i], g=slNorm(k.opt[i])===slNorm(k.w[1]); slFb(g,g?'Goed! <span lang="en">'+esc(k.w[0])+'</span> is '+esc(k.w[1])+'.':'Niet goed. <span lang="en">'+esc(k.w[0])+'</span> is <b>'+esc(k.w[1])+'</b>. Dit woord komt straks terug.') }
 function slTyp(weetNiet){ const k=SL.rij[SL.i], a=weetNiet?'':(($('#slIn')||{}).value||''); if(!weetNiet&&!slNorm(a)) return;
-  const steun=typeof leesSteun==='function'&&leesSteun(), g=!weetNiet&&(slIsGoed(a,k.w[0])||(steun&&slBijna(a,k.w[0])));
-  const bijna=!g&&!weetNiet&&slBijna(a,k.w[0]);
+  const goedeWoorden=slZelfdeNl(SL.l,k.w[1]).join(' / ')||k.w[0];
+  const steun=typeof leesSteun==='function'&&leesSteun(), g=!weetNiet&&(slIsGoed(a,goedeWoorden)||(steun&&slBijna(a,goedeWoorden)));
+  const bijna=!g&&!weetNiet&&slBijna(a,goedeWoorden);
   slFb(g,g?'Goed! '+esc(k.w[1])+' is <b lang="en">'+esc(k.w[0])+'</b>.':(bijna?'Je zit er dichtbij. Kijk letter voor letter: ':'Het goede woord is ')+'<b lang="en">'+esc(k.w[0])+'</b>. Dit woord komt straks terug.');
   if(g) slSpreek() }
 function slVolgende(){ if(!SL) return; SL.open=false; if(SL.i<SL.rij.length-1){ SL.i++; go('slOefen') } else go('slKlaar') }
