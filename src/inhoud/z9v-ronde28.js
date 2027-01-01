@@ -76,20 +76,31 @@
   function lijktOp(a,b){ const A=woorden(a), B=woorden(b); if(!A.size||!B.size) return false; let n=0; A.forEach(w=>{ if(B.has(w)) n++ });
     return n/Math.min(A.size,B.size)>=0.6 }
   function voorbeeld(ld,v){
+    // leesvragen gaan over een tekst die het kind niet ziet: geen los voorbeeld
+    if(ld.dom==='L') return /citeren/.test(ld.id)?'Zoek eerst in de tekst de zin met het antwoord. Lees hem nog een keer. Neem dan precies de eerste twee woorden van die zin over.'
+      :'Zoek in de tekst de zin waar de vraag over gaat. Lees die zin en de zinnen ervoor en erna nog een keer. Welk antwoord zegt hetzelfde, maar in andere woorden?';
     let seed=0; const s=JSON.stringify(v||{}); for(let i=0;i<s.length;i++) seed=(seed*31+s.charCodeAt(i))>>>0;
     for(let p=1;p<=6;p++){ let it=null; try{ it=maakItem(ld.id,{seed:seed+p,trede:3,vorm:'mc'}) }catch(e){} if(!it||!it.v) continue;
       if(JSON.stringify(it.v)===s) continue;
       const g=(it.opties||[]).find(o=>o.goed); let ant=g?g.t:''; try{ if(!ant&&ld.antw) ant=ld.antw(it.v) }catch(e){}
-      let q=String(it.vraag||'').split(/<br\s*\/?>/).map(x=>x.trim()).filter(Boolean);
+      // zinsbouw (delen in volgorde): laat de hele goede zin zien
+      if(Array.isArray(it.v.delen)&&it.v.delen.length>1){ let z=it.v.delen.join(' '); if(!/[.?!]$/.test(z)) z+='.';
+        return 'Nog een voorbeeld:<br><b>'+(typeof E==='function'?E(esc(z)):esc(z))+'</b>' }
+      let q=String(it.vraag||'').split(/<br\s*\/?>/).map(x=>x.trim()).filter(Boolean); const q0=q.slice();
       // de opdrachtregel ("Kies het goede woord.") laten we weg: alleen de zin of het woord zelf
       if(q.length>1) q=q.filter(x=>!/^(🎧|💡)/.test(kaal(x))&&!/[?]$/.test(kaal(x))||/___/.test(x));
       let zin=q.find(x=>x.includes('___')||x.includes('gat'))||q[q.length-1]||'';
       // luistervraag: laat zien wat je hoorde
       if(it.dictee&&(!kaal(zin)||/^🎧/.test(kaal(zin))||/^luister/i.test(kaal(zin)))) zin=typeof E==='function'?E(esc(String(it.dictee))):esc(String(it.dictee));
       if(!kaal(ant)) continue;
-      if(!kaal(zin)) return 'Nog een voorbeeld: <b>'+ant+'</b>';
       // alleen een opdracht (Kies a of an. Welke is goed?): dan alleen het goede antwoord
       if(q.every(x=>kaal(x)===kaal(ld.opdracht)||/goed\?$/i.test(kaal(x))||/^(kies|welke|tik)\b/i.test(kaal(x)))) zin='';
+      // luistervraag zonder zin in de vraag: de zin die je hoorde (Where do you live? → Je zegt waar je woont.)
+      if((!kaal(zin)||/^🎧/.test(kaal(zin)))&&it.v.zin&&typeof it.v.zin==='string') zin=typeof E==='function'?E(esc(it.v.zin)):esc(it.v.zin);
+      // kennisvraag: de vraag zelf hoort erbij (Wat is een kilt? → een geruite rok)
+      if(!kaal(zin)||/^🎧/.test(kaal(zin))){ const vr=q0.filter(x=>/[?]$/.test(kaal(x))&&!/^(🎧|💡)/.test(kaal(x))&&kaal(x)!==kaal(ld.opdracht)&&!/goed\?$/i.test(kaal(x))&&!/^(kies|welke|tik)\b/i.test(kaal(x))).pop(); zin=vr||'' }
+      // zonder zin of vraag is alleen een heel goed zinnetje een voorbeeld (The sun is hot.); een los antwoord (New York) zegt niets
+      if(!kaal(zin)){ const k=kaal(ant); if(k.split(' ').length>=3&&/[.?!]$/.test(k)||/^(a|an|one) /i.test(k)&&/,/.test(k)) return 'Nog een voorbeeld: <b>'+String(ant).replace(/^((?:<[^>]+>)*)([a-z])/,(m,p,c)=>p+c.toUpperCase())+'</b>'; continue }
       const gat='<span class="gat"></span>';
       zin=zin.includes(gat)?zin.replace(gat,'<b>'+ant+'</b>'):zin.includes('___')?zin.replace('___','<b>'+ant+'</b>'):zin+'<br>→ <b>'+ant+'</b>';
       if(kaal(zin).split(' ').length>40) continue;

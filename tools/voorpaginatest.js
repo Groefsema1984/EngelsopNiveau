@@ -5,7 +5,7 @@ const URL='http://127.0.0.1:8765/';
 let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten++ };
 (async()=>{
   const b=await chromium.launch(); const errs=[];
-  const c=await b.newContext({viewport:{width:1280,height:800}}); await c.addInitScript(()=>{ window.EON_ENDPOINT='https://script.google.com/macros/s/TEST/exec' }); await c.route(/unsplash|script\.google\.com|supabase/,r=>r.abort());
+  const c=await b.newContext({viewport:{width:1280,height:800}}); await c.addInitScript(()=>{ window.EON_ENDPOINT='https://op-niveau.nl/__contacttest' }); await c.route(/unsplash|script\.google\.com|supabase/,r=>r.abort());
   const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(600);
   const t=await p.locator('#app').innerText();

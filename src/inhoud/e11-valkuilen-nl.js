@@ -52,7 +52,7 @@ POE({id:'G7.nl-voorzetsels',niv:7,dom:'G',sub:'woordsoorten',naam:'Engels voor N
 POE({id:'W8.nl-verwarwoorden',niv:8,dom:'W',sub:'valkuilen',naam:'Engels voor Nederlanders: woorden die je snel verwart',optEN:true,opdracht:'Welk woord past?',
   uitleg:'Deze woordparen gaan bij Nederlandse leerlingen het vaakst mis:<br>• [[live]] (wonen, leven) en [[life]] (het leven)<br>• [[to]] en [[too]] (ook, te)<br>• [[then]] (dan, toen) en [[than]] (dan bij vergelijken)<br>• [[lend]] (uitlenen) en [[borrow]] (lenen van)<br>• [[make]] en [[do]], [[say]] en [[tell]], [[learn]] en [[teach]]'},[
   '@I want to ___ in a big city one day.|live|life§Life is een zelfstandig naamwoord (het leven). Na to komt een werkwoord: live.|lives§Na to komt het werkwoord zonder -s: live.',
-  '@She has had an amazing ___.|life|live§Live is een werkwoord (wonen, leven). Het leven is life.|living§Living kan ook, maar bij an amazing hoort het zelfstandig naamwoord life.',
+  '@She has had an amazing ___.|life|live§Live is een werkwoord (wonen, leven). Het leven is life.|living§Living betekent je inkomen ([[earn a living]]) of levend. Het leven dat je leidt, is life.',
   '@This tea is ___ hot. I can\'t drink it.|too|to§To is naar of te (voor een werkwoord). Te heet is too hot.|two§Two is het getal 2.',
   '@I like pizza, and my sister likes it ___.|too|to§To is naar. Ook is too.|two§Two is het getal 2.',
   '@My brother is taller ___ me.|than|then§Then is dan in de betekenis van daarna of toen. Bij vergelijken gebruik je than.|as§As gebruik je in as tall as. Na een vergrotende trap (bigger, taller) gebruik je than.',

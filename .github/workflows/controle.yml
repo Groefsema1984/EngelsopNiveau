@@ -147,6 +147,7 @@ jobs:
           node tools/woordenschattest.js
           node tools/gesprektest.js
           node tools/schrijftest.js
+          node tools/luisteroverslaantest.js
           node tools/leesboekjestest.js
           node tools/klassikaaltest.js
           node tools/examentest.js
