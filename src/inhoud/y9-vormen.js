@@ -83,7 +83,7 @@
     hoover:['vacuum'], 'tidy up':['tidy','clean up'], 'do the dishes':['wash up','do the washing-up'], jumper:['sweater','pullover'],
     trainers:['sneakers'], pavement:['sidewalk'], crossroads:['crossing','junction','intersection'], 'town hall':['city hall'], harbour:['port'],
     'pocket money':['allowance'], wallet:['purse'], queue:['line'], present:['gift'], biscuit:['cookie'], 'skipping rope':['jump rope'],
-    sandpit:['sandbox'], 'teddy bear':['teddy'], 'go shopping':['shop'], cook:['chef'], 'stomach ache':['stomachache','tummy ache'],
+    sandpit:['sandbox'], 'teddy bear':['teddy'], 'go shopping':['shop'], cook:['chef'], 'stomach ache':['stomachache','tummy ache','stomach-ache','bellyache'],
     ill:['sick'], test:['exam'], mark:['grade'], pupil:['student'], canteen:['cafeteria'], 'bus stop':['bus station'],
     // checkronde 17-12: ook deze vertalingen zijn goed
     worried:['anxious'], noisy:['loud'], fever:['temperature','a fever','a temperature'], persuade:['convince'], suggest:['propose'], coach:['trainer'], harbour:['port'], 'tidy up':['tidy'], present:['gift'] };
