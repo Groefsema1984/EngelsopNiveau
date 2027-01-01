@@ -83,7 +83,7 @@ SCHERMEN.slOefen=function(){
     <div class="reken"><input type="text" id="slIn" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Het Engelse woord" placeholder="${esc(en[0])}…" onkeydown="if(event.key==='Enter'){event.preventDefault();slTyp()}"></div>
     <div class="voet"><button class="knop zacht" onclick="slTyp(true)">Weet ik niet</button><button class="knop" onclick="slTyp()">Controleer</button></div><div id="slFb"></div></div></div>`;
 };
-function slSpreek(){ try{ spreek(SL.rij[SL.i].w[0]) }catch(e){} }
+function slSpreek(){ try{ spreekVluchtig(SL.rij[SL.i].w[0]) }catch(e){} }   // eigen woordjes van school: niet bewaren (thread 19)
 function slFb(goed,tekst){ const k=SL.rij[SL.i]; if(goed) SL.goed++; else { SL.fout++; SL.mis.add(k.w[0]); SL.rij.push({w:k.w,s:k.s==='kies'?'typ':k.s}) }
   $$('#app .optie,#slIn').forEach(x=>x.disabled=true); $$('#app .voet .knop').forEach(x=>x.remove());
   const el=$('#slFb'); if(el) el.innerHTML=`<div class="fb ${goed?'goed':'fout'}" role="status"><p>${tekst}</p><div class="voet"><button class="knop" id="slVerder" onclick="slVolgende()">Volgende</button></div></div>`;
@@ -121,7 +121,9 @@ function slKopieer(){ const v=$('#slLinkVeld'); if(!v) return; try{ navigator.cl
 if(SCHERMEN.woorden){ const _slW=SCHERMEN.woorden; SCHERMEN.woorden=function(p){ const h=_slW(p), n=slLijsten().length;
   return h.replace('<div class="top"><h1>Woorden leren</h1></div>','<div class="top"><h1>Woorden leren</h1></div><div class="kaart slkaart"><h3 class="kaartkop">Woordjes van school</h3><p class="klein">'+(n?'Je hebt '+n+' '+(n===1?'lijst':'lijsten')+' van school.':'Heb je een link met woordjes van school gekregen? Open hem, of plak hem hier.')+'</p><div class="voet" style="justify-content:flex-start"><button class="knop'+(n?'':' zacht')+'" onclick="go(\'schoollijst\')">'+(n?'Oefen de woordjes van school':'Woordjes van school')+'</button></div></div>') } }
 if(SCHERMEN.welkom){ const _slWk=SCHERMEN.welkom; SCHERMEN.welkom=function(p){ const h=_slWk(p);
-  if(!slLijsten().length) return h+'<p class="zacht klein" style="text-align:center;margin:10px 0 24px"><a href="#" onclick="go(\'schoollijst\');return false">Woordjes van school? Zet ze hier klaar.</a></p>';
+  if(!slLijsten().length){ const l='<p class="zacht klein" style="text-align:center;margin:10px 0 24px"><a href="#" onclick="go(\'schoollijst\');return false">Woordjes van school? Zet ze hier klaar.</a></p>';
+    // op de pagina zelf, boven de voet (kwaliteitscontrole 1-1-2027)
+    const i=h.lastIndexOf('<footer'); return i>=0?h.slice(0,i)+l+h.slice(i):h+l }
   return '<div class="wrap smal"><div class="kaart slkaart" style="margin:12px 0"><h3 class="kaartkop">Woordjes van school</h3><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go(\'schoollijst\')">Oefen de woordjes van school</button></div></div></div>'+h } }
 // leerkracht: knop op het docentendashboard naar het maakscherm
 if(SCHERMEN.docent){ const _slD=SCHERMEN.docent; SCHERMEN.docent=function(p){ const h=_slD(p); return h.replace('onclick="docAnalyse()">Analyse van de vragen</button>','onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="go(\'slMaken\')">Woordjeslijst maken</button>') } }

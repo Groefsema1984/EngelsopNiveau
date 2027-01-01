@@ -50,11 +50,13 @@ function POE(def,regels){ const ld=PO(Object.assign({},def,{vraag:v=>opdrEN(def,
 // en vanaf niveau 6 synoniemen en tegenstellingen.
 function parseWoordEN(x){ const [w,bet,zin,pic,syn,teg]=x.split('|').map(y=>(y||'').trim()); return {w,bet,zin,pic,syn,teg} }
 // alle synoniemparen uit alle woordlijsten: een synoniem uit een ander thema is ook geen foute keuze (rubbish ≈ waste)
-const SYN_EN={}; const synEN=(a,b)=>{ (SYN_EN[a]=SYN_EN[a]||new Set()).add(b); (SYN_EN[b]=SYN_EN[b]||new Set()).add(a) };
+const SYN_EN={}; const synEN=(a,b)=>{ RELBUREN_C.clear(); (SYN_EN[a]=SYN_EN[a]||new Set()).add(b); (SYN_EN[b]=SYN_EN[b]||new Set()).add(a) };
+// snelle start (kwaliteitscontrole 1-1-2027): relBuren wordt bij het opstarten tienduizenden keren gevraagd; onthoud de uitkomst
+const RELBUREN_C=new Map();
 const synVan=w=>SYN_EN[w]||new Set();
 // herkeuring 17-12: alle tegenstellingen uit alle lijsten, en woorden die bij een relatievraag nooit een foute keuze mogen zijn
 // (angry ↔ happy is voor een kind net zo goed een tegenstelling als angry ↔ calm; upset betekent ook boos)
-const TEG_EN={}; const tegEN=(a,b)=>{ (TEG_EN[a]=TEG_EN[a]||new Set()).add(b); (TEG_EN[b]=TEG_EN[b]||new Set()).add(a) };
+const TEG_EN={}; const tegEN=(a,b)=>{ RELBUREN_C.clear(); (TEG_EN[a]=TEG_EN[a]||new Set()).add(b); (TEG_EN[b]=TEG_EN[b]||new Set()).add(a) };
 const NIET_AFL_EN={angry:['happy','glad','pleased','cheerful','upset','mad','annoyed','furious','cross'],cross:['angry','upset','mad','annoyed','furious','happy','glad','pleased'],
   calm:['relaxed','quiet','peaceful','nervous','worried','stressed'],happy:['glad','pleased','cheerful','sad','unhappy','upset','angry','thrilled'],sad:['unhappy','upset','happy','glad','cheerful','thrilled','excited'],
   clean:['messy','untidy','tidy','mess','order'],dirty:['tidy','neat'],crowded:['quiet','cramped','busy','packed','spacious','roomy'],casual:['smart'],smart:['casual','fashionable','stylish','elegant','formal'],
@@ -65,10 +67,14 @@ const NIET_AFL_EN={angry:['happy','glad','pleased','cheerful','upset','mad','ann
   shout:['mumble','mutter'],whisper:['mumble','mutter'],mumble:['whisper'],mutter:['whisper'],strong:['tired','exhausted'],
   funny:['boring','dull'],boring:['brilliant','interesting','funny'],abroad:['domestic'],reject:['support','back'],stressed:['chill out','calm','relax'],
   'pay back':['refund'],hoover:['clean'],'set out':['explain'],busy:['hard-working']};
-const relBuren=w=>{ const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y);
+const relBuren=w=>{ if(RELBUREN_C.has(w)) return RELBUREN_C.get(w); const s=new Set([...synVan(w),...(TEG_EN[w]||[]),...(NIET_AFL_EN[w]||[])]); for(const t of (TEG_EN[w]||[])) for(const y of synVan(t)) s.add(y);
   // ook de tegenstellingen van synoniemen (crowded ≈ busy ↔ quiet) en de afleider-lijst van synoniemen
   for(const y of synVan(w)){ for(const t of (TEG_EN[y]||[])) s.add(t); for(const t of (NIET_AFL_EN[y]||[])) s.add(t) }
-  return s };
+  RELBUREN_C.set(w,s); return s };
+// woordsoort uit de Engelse uitgang (alleen als die duidelijk is): zn = zelfstandig naamwoord, bn = bijvoeglijk naamwoord
+const soortEN=w=>{ w=String(w||'').toLowerCase(); if(/\s/.test(w)||w.length<6) return '';
+  if(/(tion|sion|ment|ness|ship|hood|ance|ence|ity|ism|ist)$/.test(w)) return 'zn';
+  if(/(ful|ous|ive|less|able|ible|ical|ary|ent|ant)$/.test(w)) return 'bn'; return '' };
 const WT_BESTAAND=[];   // alle woordlijsten van de leerdoelen, ook voor de woordtrainer (woordtrainer.js)
 function woordenEN(niv,thema,naam,regels){
   const lijst=regels.map(parseWoordEN); const id=`W${niv}.${thema}`; WT_BESTAAND.push({niv,thema,naam,lijst});
@@ -125,7 +131,7 @@ function woordenEN(niv,thema,naam,regels){
     koppel:(v,r)=>({vraag:'Koppel elk Engels woord aan de betekenis.',paren:r.shuffle(leer).slice(0,4).map(x=>[E(esc(x.w)),esc(x.bet)])}),
     goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   L({id:id+'.vertalen',niv,dom:'W',sub:'vertalen',naam:`${naam}: zeg het in het Engels`,flits:true,
-    uitleg:'Bedenk eerst hoe je het woord uitspreekt. Schrijf het dan letter voor letter op. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld.',
+    uitleg:'Bedenk eerst hoe je het woord uitspreekt. Engelse woorden schrijf je vaak anders dan je ze hoort. Leer het woordbeeld: kijk goed hoe het woord eruitziet.',
     gen:r=>{ const e=r.pick(leer); return {e,f:anderen(r,e,'w')} },
     // keuring 27-12: geen plaatje achter het Nederlandse woord; het woord staat er al en het plaatje misleidde soms (⏸️ bij schoolpauze)
     vraag:v=>`Wat is <b>${esc(v.e.bet)}</b> in het Engels?`,
@@ -136,7 +142,7 @@ function woordenEN(niv,thema,naam,regels){
     goedUitleg:v=>v.e.zin?E(esc(vulZinEN(v.e.zin,v.e.w))):''});
   const metZin=lijst.filter(x=>x.zin&&x.zin.includes('~'));
   if(niv>=4&&metZin.length>=4) L({id:id+'.context',niv,dom:'W',sub:'context',naam:`${naam}: het goede woord in de zin`,
-    uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De eerste letter en de Nederlandse betekenis staan er al.',
+    uitleg:'Lees de hele Engelse zin. Waar gaat hij over? Welk woord past daar? De Nederlandse betekenis helpt je.',
     // checkronde 17-12: foute keuzes bij voorkeur met dezelfde beginletter, anders is de eerste letter al het antwoord
     gen:r=>{ const e=r.pick(metZin); const k=x=>x[0].toLowerCase(); const f=anderen(r,e,'w',lijst.length); return {e,f:f.filter(x=>k(x)===k(e.w)).concat(f.filter(x=>k(x)!==k(e.w))).slice(0,3)} },
     // de Nederlandse betekenis erbij: anders passen vaak meer woorden (I a… with you: agree, am, …)
@@ -151,8 +157,14 @@ function woordenEN(niv,thema,naam,regels){
     uitleg:'Een synoniem betekent (bijna) hetzelfde, een tegenstelling het omgekeerde. Zet het woord in een zin. Klopt de zin nog, of zegt hij nu het omgekeerde?',
     // checkronde 17-12: ook bij tegenstellingen geen synoniem van het goede woord als foute keuze (leave/depart, calm/relaxed)
     gen:r=>{ const e=r.pick(rel); const soort=e.syn&&(!e.teg||r.ja())?'syn':'teg'; const pool=lijst.filter(x=>x!==e&&!deeltBet(x,e)).flatMap(x=>[x.w,x.syn,x.teg]).filter(x=>x&&x!==e[soort]&&x!==e.w&&x!==e.syn&&x!==e.teg&&!synVan(e.w).has(x)&&!synVan(e[soort]).has(x)&&!relBuren(e.w).has(x)&&!relBuren(e[soort]).has(x)&&!relBuren(x).has(e.w)&&!relBuren(x).has(e[soort]));
-      const g=e[soort], sch=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
-      return {e,soort,f:sch.filter(x=>x.length>=g.length*.8).concat(sch.filter(x=>x.length<g.length*.8)).slice(0,3)} },
+      const g=e[soort], sch0=r.shuffle([...new Set(pool)]);   // eerst foute keuzes die ongeveer even lang zijn (lengte-cue, kwaliteitsronde 14-12)
+      // kwaliteitscontrole 1-1-2027: eerst foute keuzes van dezelfde woordsoort (zelfstandig naamwoord bij qualification), zodat de vorm niets verraadt
+      const ws=soortEN(e.w), rang=x=>{ const k=soortEN(x); return !ws||k===ws?0:k?2:1 };
+      const f=sch0.filter(x=>x.length>=g.length*.8).concat(sch0.filter(x=>x.length<g.length*.8)).slice(0,3);
+      // alleen als het goede antwoord de enige van zijn soort is: één foute keuze van dezelfde soort en ongeveer dezelfde lengte erin
+      if(ws&&!f.some(x=>soortEN(x)===ws)&&f.filter(x=>rang(x)===2).length>=2){ const k=sch0.find(x=>!f.includes(x)&&soortEN(x)===ws&&Math.abs(x.length-g.length)<=3);
+        if(k){ const i=f.findIndex(x=>rang(x)===2&&Math.abs(x.length-k.length)<=3); if(i>=0) f[i]=k; else f[f.findIndex(x=>rang(x)===2)]=k } }
+      return {e,soort,f} },
     vraag:v=>v.soort==='syn'?`Welk woord betekent ongeveer hetzelfde als ${E('<b>'+esc(v.e.w)+'</b>')}?`:`Wat is het tegenovergestelde van ${E('<b>'+esc(v.e.w)+'</b>')}?`,
     opties:v=>[[E(esc(v.e[v.soort])),true]].concat(v.f.map(x=>[E(esc(x)),false,`${E(esc(v.e.w))} betekent: ${esc(v.e.bet)}. ${E(esc(x))} past daar niet bij.`,'woord'])),
     goedUitleg:v=>`${E(esc(v.e.w))} (${esc(v.e.bet)}) ${v.soort==='syn'?'≈':'↔'} ${E(esc(v.e[v.soort]))}`});
