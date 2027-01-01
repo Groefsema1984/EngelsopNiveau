@@ -23,7 +23,7 @@
       extra.forEach(x=>{ if(!fs.includes(x.toLowerCase())&&!r.includes(x)) r.push(x) }); return r } }
 })();
 // woordenschat: volledige of andere goede vorm van het woord (kwaliteitscontrole 1-1-2027)
-if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(['maths','wiskunde',['mathematics']],['mitigate','verzachten',['minimise','minimize']]) }
+if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(['maths','wiskunde',['mathematics']],['mitigate','verzachten',['minimise','minimize']],['degree','graad',['diploma']]) }
 // ook bij "vul het woord aan" (context): dezelfde extra goede woorden
 (function(){ if(typeof LDS==='undefined'||typeof woordExtra!=='function') return;
   LDS.filter(l=>l.dom==='W'&&/\.context$/.test(l.id)&&typeof l.alt==='function').forEach(ld=>{ const oud=ld.alt;

@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'cebd0e31b5';
+const BOUW = '93d9c9960c';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -4361,7 +4361,7 @@ woordenEN(10,'samenleving','Samenleving en nieuws',[
   'decrease|afnemen, verminderen|The number of smokers has ~d.|📉|decline|increase','opinion|mening|In my ~, the law is unfair.|💭|view|','issue|kwestie, probleem|Climate change is an important ~.|❗|problem|','reliable|betrouwbaar|Is this news source ~?|✅|trustworthy|unreliable',
   'accuse|beschuldigen|He was ~d of theft.|👉|blame|defend','legal|legaal, wettelijk|Is it ~ to cycle on the pavement?|✔️|lawful|illegal','victim|slachtoffer|The ~ was taken to hospital.|🤕||offender','rural|landelijk, op het platteland|Many ~ areas have no bus.|🌾||urban']);
 woordenEN(10,'studie','Studie en loopbaan',[
-  'career|carrière, loopbaan|She wants a ~ in medicine.|📈','degree|universitaire graad|He has a ~ in law.|🎓|qualification|','qualification|kwalificatie, diploma|You need the right ~s for this job.|📜|certificate|','apprenticeship|leerwerktraject, leerlingplaats|He started an ~ as an electrician.|🔧',
+  'career|carrière, loopbaan|She wants a ~ in medicine.|📈','degree|graad, titel (hbo of universiteit)|He has a ~ in law.|🎓|qualification|','qualification|kwalificatie, diploma|You need the right ~s for this job.|📜|certificate|','apprenticeship|leerwerktraject, leerlingplaats|He started an ~ as an electrician.|🔧',
   'employer|werkgever|My ~ pays for my training.|🏢||employee','employee|werknemer|The company has 200 ~s.|👷||employer','responsible|verantwoordelijk|Who is ~ for this project?|🙋|in charge|','achieve|bereiken, behalen|She ~d her goal.|🏆|accomplish|fail',
   'ambitious|ambitieus|He is very ~ and works hard.|🚀|driven|lazy','skill|vaardigheid|Communication is an important ~.|🛠️|ability|','deadline|deadline, uiterste datum|The ~ is next Friday.|📅','improve|verbeteren|I want to ~ my English.|📈|enhance|worsen',
   'experienced|ervaren (met veel ervaring)|We need an ~ teacher.|👩‍🏫|skilled|inexperienced','hire|aannemen (personeel), huren|The shop ~d two new staff.|🤝|employ|fire','salary|salaris|Her ~ is paid monthly.|💶|wage|','temporary|tijdelijk|It is only a ~ job.|⏳|short-term|permanent']);
@@ -5084,7 +5084,7 @@ PG({id:'G12.precisie',niv:12,dom:'G',sub:'werkwoorden',naam:'Lastige grammatica 
   '@The streets are wet. It ___ rained last night.|must have|should have§Should have = had moeten. Vrijwel zeker = must have.|must§Het gaat om het verleden: must have.',
   '@You ___ bought milk; we already had some.|needn\'t have|mustn\'t have§Mustn\'t = mag niet. Het was niet nodig: needn\'t have.|didn\'t need§Je kocht het wél: needn\'t have bought.',
   '@You ___ have bought milk; there\'s plenty in the fridge.|needn\'t|mustn\'t§Het was niet nodig, maar je deed het wel: needn\'t have.|shouldn\'t to§Shouldn\'t to is geen goed Engels.',
-  '@The teacher insisted that every student ___ the form.|sign|signing§Na insist that komt een hele zin met een werkwoordsvorm: sign.|will sign§Na insist that geen will.',
+  '@The teacher insisted that every student ___ the form.|sign|signing§Na insist that komt het hele werkwoord zonder -s: sign.|will sign§Na insist that geen will.',
   '@She ___ have left already; her coat is gone.|must|should§Vrijwel zeker over het verleden: must have.|needn\'t§Needn\'t have = het was niet nodig.',
   '@I\'d rather ___ at home tonight.|stay|to stay§Na would rather (zelfde onderwerp): werkwoord zonder to.|staying§Na would rather geen -ing.',
   '@It\'s about time the council ___ something about the potholes.|did|does§Na it\'s (about) time + onderwerp: past simple.|will do§Na it\'s time geen will.',
@@ -12550,7 +12550,7 @@ function woordVormen(x){
       extra.forEach(x=>{ if(!fs.includes(x.toLowerCase())&&!r.includes(x)) r.push(x) }); return r } }
 })();
 // woordenschat: volledige of andere goede vorm van het woord (kwaliteitscontrole 1-1-2027)
-if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(['maths','wiskunde',['mathematics']],['mitigate','verzachten',['minimise','minimize']]) }
+if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(['maths','wiskunde',['mathematics']],['mitigate','verzachten',['minimise','minimize']],['degree','graad',['diploma']]) }
 // ook bij "vul het woord aan" (context): dezelfde extra goede woorden
 (function(){ if(typeof LDS==='undefined'||typeof woordExtra!=='function') return;
   LDS.filter(l=>l.dom==='W'&&/\.context$/.test(l.id)&&typeof l.alt==='function').forEach(ld=>{ const oud=ld.alt;
