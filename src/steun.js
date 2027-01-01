@@ -177,7 +177,8 @@ function zegApparaat(z,taal,r){
 // Vaste regel Sander (12-12): nooit de computerstem. Lukt een zin niet, dan stopt het voorlezen met een korte melding.
 const AOEDE_SRV={url:'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem',vol:false,urls:new Map(),reserve:new Map()};
 function aoedeServer(z,taal,vluchtig){   // vluchtig: tekst die een school of gebruiker zelf invult; de server bewaart dan niets (thread 19, 1-1-2027)
-  const t=String(z).replace(/\s+/g,' ').trim(), k=(vluchtig?'v|':'')+taal+'|'+t;
+  // kwaliteitscontrole 1-1-2027: bij één kort woord met een vraagteken ("is?") geeft de stem stilte terug; zonder vraagteken wel geluid
+  let t=String(z).replace(/\s+/g,' ').trim(); if(/^[^\s]{1,4}\?$/.test(t)) t=t.slice(0,-1); const k=(vluchtig?'v|':'')+taal+'|'+t;
   if(AOEDE_SRV.urls.has(k)) return AOEDE_SRV.urls.get(k);
   if(!t||t.length>300||!/[A-Za-zÀ-ÿ0-9]/.test(t)||typeof fetch!=='function'||!/^https?:/.test(location.protocol)) return Promise.resolve(null);
   const p=new Promise(ok=>{
@@ -217,6 +218,7 @@ function speelStukken(stukken,tempo,balk){
       // geen computerstem: stoppen met een korte melding
       STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(false);
       try{ melding('Voorlezen lukt nu even niet. Probeer het zo nog eens.',4000) }catch(e){}
+      try{ if(typeof stemMislukt==='function') stemMislukt() }catch(e){}
       return;
     }
     if(beurt===OPNAME.beurt){ STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(true) }
