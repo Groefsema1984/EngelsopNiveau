@@ -87,6 +87,7 @@ jobs:
           sleep 1
           node tools/instapplektest.js
           POORT=8765 node tools/vrijtekstest.js
+          POORT=8765 node tools/stemreservetest.js
           node tools/voorleestest.js http://127.0.0.1:8765/index.html 6
           kill %1
       - name: Dashboard niveautoets

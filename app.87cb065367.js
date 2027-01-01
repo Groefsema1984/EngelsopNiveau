@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '0ad58691ea';
+const BOUW = '87cb065367';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -14518,6 +14518,8 @@ function stopVoorlezen(){ try{ if(typeof LBALK!=='undefined'&&LBALK.aan) luister
 const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
 // dictee en luisterfragmenten: altijd Engels, rustig tempo
 function spreek(t,taal='en'){ stopVoorlezen(); ontgrendelAudio(); speelStukken([{taal,t}],Math.min(t.length>120?.9:.85,leesTempo()),true) }
+// zelf ingevulde tekst (Woordjes van school): wel Aoede, maar de server bewaart de opname niet (thread 19, 1-1-2027)
+function spreekVluchtig(t,taal='en'){ stopVoorlezen(); ontgrendelAudio(); speelStukken([{taal,t,vluchtig:true}],Math.min(t.length>120?.9:.85,leesTempo()),true) }
 // ----- luisterbalk: loopt mee met de stem, zodat je ziet hoe lang het fragment nog duurt (Sander 9-12) -----
 // Voortgang = gesproken tekens / alle tekens; binnen een zin met de opname (currentTime/duration) of een schatting bij de apparaatstem.
 const LBALK={aan:false,tot:1,klaar:0,zin:0,frac:0,raf:0,bron:null};
@@ -14593,16 +14595,16 @@ function zegApparaat(z,taal,r){
 // Zin zonder vaste opname: de server van Op Niveau neemt hem één keer op met Aoede (zelfde functie "stem" als de andere vakken).
 // Alleen de zin en de taal gaan mee, niets over het kind. Is de dagrem vol, dan geeft de server opgenomen zinnen nog wel.
 // Vaste regel Sander (12-12): nooit de computerstem. Lukt een zin niet, dan stopt het voorlezen met een korte melding.
-const AOEDE_SRV={url:'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem',vol:false,urls:new Map()};
-function aoedeServer(z,taal){
-  const t=String(z).replace(/\s+/g,' ').trim(), k=taal+'|'+t;
+const AOEDE_SRV={url:'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem',vol:false,urls:new Map(),reserve:new Map()};
+function aoedeServer(z,taal,vluchtig){   // vluchtig: tekst die een school of gebruiker zelf invult; de server bewaart dan niets (thread 19, 1-1-2027)
+  const t=String(z).replace(/\s+/g,' ').trim(), k=(vluchtig?'v|':'')+taal+'|'+t;
   if(AOEDE_SRV.urls.has(k)) return AOEDE_SRV.urls.get(k);
   if(!t||t.length>300||!/[A-Za-zÀ-ÿ0-9]/.test(t)||typeof fetch!=='function'||!/^https?:/.test(location.protocol)) return Promise.resolve(null);
   const p=new Promise(ok=>{
     const stop=typeof AbortController==='function'?new AbortController():null;
     const tijd=setTimeout(()=>{ try{ stop&&stop.abort() }catch(e){} AOEDE_SRV.urls.delete(k); ok(null) },12000);
-    fetch(AOEDE_SRV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t,taal}),signal:stop?stop.signal:undefined})
-      .then(r=>r.json()).then(j=>{ clearTimeout(tijd); if(j&&j.ok&&j.url) return ok(j.url); if(j&&j.fout==='vol') AOEDE_SRV.vol=true; AOEDE_SRV.urls.delete(k); ok(null) })
+    fetch(AOEDE_SRV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(vluchtig?{t,taal,vluchtig:true}:{t,taal}),signal:stop?stop.signal:undefined})
+      .then(r=>r.json()).then(j=>{ clearTimeout(tijd); if(j&&j.ok&&j.audio) return ok(j.audio); if(j&&j.ok&&j.url){ if(j.reserve) AOEDE_SRV.reserve.set(j.url,j.reserve); return ok(j.url) } if(j&&j.fout==='vol') AOEDE_SRV.vol=true; AOEDE_SRV.urls.delete(k); ok(null) })
       .catch(()=>{ clearTimeout(tijd); AOEDE_SRV.urls.delete(k); ok(null) });
   });
   AOEDE_SRV.urls.set(k,p); return p;
@@ -14620,14 +14622,17 @@ function speelStukken(stukken,tempo,balk){
     for(const x of stukken) for(const z of zinnen(x.t)){
       if(beurt!==OPNAME.beurt) return;
       if(balk) luisterZin(z.length,{});
-      if(heeftOpname(z,x.taal)&&await speelOpname(z,x.taal)){ if(balk) luisterZinKlaar(); continue }
+      if(!x.vluchtig&&heeftOpname(z,x.taal)&&await speelOpname(z,x.taal)){ if(balk) luisterZinKlaar(); continue }
       if(beurt!==OPNAME.beurt) return;
-      const url=await aoedeServer(z,x.taal);
+      const url=await aoedeServer(z,x.taal,x.vluchtig);
       if(beurt!==OPNAME.beurt) return;
       if(balk) luisterZin(z.length,{});
       if(url&&await speelOpname(z,x.taal,url)){ if(balk) luisterZinKlaar(); continue }
+      // laadt stem.op-niveau.nl of stem2.op-niveau.nl niet (404, netwerk, CSP)? Dan dezelfde opname van Supabase (keuring 16, 1-1-2027)
+      const res=url&&AOEDE_SRV.reserve.get(url);
+      if(res&&beurt===OPNAME.beurt&&await speelOpname(z,x.taal,res)){ if(balk) luisterZinKlaar(); continue }
       if(beurt!==OPNAME.beurt) return;
-      if(!url&&!AOEDE_SRV.vol){ await new Promise(k=>setTimeout(k,1500)); if(beurt!==OPNAME.beurt) return; const u2=await aoedeServer(z,x.taal); if(beurt!==OPNAME.beurt) return; if(u2&&await speelOpname(z,x.taal,u2)){ if(balk) luisterZinKlaar(); continue } }
+      if(!url&&!AOEDE_SRV.vol){ await new Promise(k=>setTimeout(k,1500)); if(beurt!==OPNAME.beurt) return; const u2=await aoedeServer(z,x.taal,x.vluchtig); if(beurt!==OPNAME.beurt) return; if(u2&&await speelOpname(z,x.taal,u2)){ if(balk) luisterZinKlaar(); continue } }
       if(beurt!==OPNAME.beurt) return;
       // geen computerstem: stoppen met een korte melding
       STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(false);
@@ -17349,7 +17354,7 @@ SCHERMEN.slOefen=function(){
     <div class="reken"><input type="text" id="slIn" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Het Engelse woord" placeholder="${esc(en[0])}…" onkeydown="if(event.key==='Enter'){event.preventDefault();slTyp()}"></div>
     <div class="voet"><button class="knop zacht" onclick="slTyp(true)">Weet ik niet</button><button class="knop" onclick="slTyp()">Controleer</button></div><div id="slFb"></div></div></div>`;
 };
-function slSpreek(){ try{ spreek(SL.rij[SL.i].w[0]) }catch(e){} }
+function slSpreek(){ try{ spreekVluchtig(SL.rij[SL.i].w[0]) }catch(e){} }   // eigen woordjes van school: niet bewaren (thread 19)
 function slFb(goed,tekst){ const k=SL.rij[SL.i]; if(goed) SL.goed++; else { SL.fout++; SL.mis.add(k.w[0]); SL.rij.push({w:k.w,s:k.s==='kies'?'typ':k.s}) }
   $$('#app .optie,#slIn').forEach(x=>x.disabled=true); $$('#app .voet .knop').forEach(x=>x.remove());
   const el=$('#slFb'); if(el) el.innerHTML=`<div class="fb ${goed?'goed':'fout'}" role="status"><p>${tekst}</p><div class="voet"><button class="knop" id="slVerder" onclick="slVolgende()">Volgende</button></div></div>`;
