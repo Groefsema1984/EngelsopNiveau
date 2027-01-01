@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'da5e63d613';
+const BOUW = '9291eb5f67';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -17348,7 +17348,7 @@ SCHERMEN.slOefen=function(){
     <div class="voet"><button class="knop zacht" onclick="slTyp(true)">Weet ik niet</button><button class="knop" onclick="slTyp()">Controleer</button></div><div id="slFb"></div></div></div>`;
 };
 function slSpreek(){ try{ spreek(SL.rij[SL.i].w[0]) }catch(e){} }
-function slFb(goed,tekst){ const k=SL.rij[SL.i]; if(goed) SL.goed++; else { SL.fout++; SL.mis.add(k.w[0]); SL.rij.push({w:k.w,s:k.s}) }
+function slFb(goed,tekst){ const k=SL.rij[SL.i]; if(goed) SL.goed++; else { SL.fout++; SL.mis.add(k.w[0]); SL.rij.push({w:k.w,s:k.s==='kies'?'typ':k.s}) }
   $$('#app .optie,#slIn').forEach(x=>x.disabled=true); $$('#app .voet .knop').forEach(x=>x.remove());
   const el=$('#slFb'); if(el) el.innerHTML=`<div class="fb ${goed?'goed':'fout'}" role="status"><p>${tekst}</p><div class="voet"><button class="knop" id="slVerder" onclick="slVolgende()">Volgende</button></div></div>`;
   try{ const v=$('#slVerder'); if(v) v.focus() }catch(e){} }

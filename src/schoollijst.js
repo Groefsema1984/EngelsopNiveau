@@ -84,7 +84,7 @@ SCHERMEN.slOefen=function(){
     <div class="voet"><button class="knop zacht" onclick="slTyp(true)">Weet ik niet</button><button class="knop" onclick="slTyp()">Controleer</button></div><div id="slFb"></div></div></div>`;
 };
 function slSpreek(){ try{ spreek(SL.rij[SL.i].w[0]) }catch(e){} }
-function slFb(goed,tekst){ const k=SL.rij[SL.i]; if(goed) SL.goed++; else { SL.fout++; SL.mis.add(k.w[0]); SL.rij.push({w:k.w,s:k.s}) }
+function slFb(goed,tekst){ const k=SL.rij[SL.i]; if(goed) SL.goed++; else { SL.fout++; SL.mis.add(k.w[0]); SL.rij.push({w:k.w,s:k.s==='kies'?'typ':k.s}) }
   $$('#app .optie,#slIn').forEach(x=>x.disabled=true); $$('#app .voet .knop').forEach(x=>x.remove());
   const el=$('#slFb'); if(el) el.innerHTML=`<div class="fb ${goed?'goed':'fout'}" role="status"><p>${tekst}</p><div class="voet"><button class="knop" id="slVerder" onclick="slVolgende()">Volgende</button></div></div>`;
   try{ const v=$('#slVerder'); if(v) v.focus() }catch(e){} }
