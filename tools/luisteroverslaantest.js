@@ -3,7 +3,9 @@
 const {chromium}=require('playwright');
 (async()=>{ const b=await chromium.launch(); const fout=[];
   for(const klas of ['groep 6','groep 3']){
-  const c=await b.newContext({viewport:{width:390,height:844}});
+  const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+  // geluid werkt niet: afspelen mislukt altijd (ook als een bestand wel binnenkomt)
+  await c.addInitScript(()=>{ HTMLMediaElement.prototype.play=function(){ return Promise.reject(new Error('geen geluid')) } });
   await c.addInitScript(k=>{ window.EON_ENDPOINT=''; localStorage.setItem('engniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:k,niv:1,max:1,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{}})) },klas);
   await c.route(/\/stem\/|supabase|unsplash|script\.google/,r=>r.abort());
   const p=await c.newPage(); p.on('pageerror',e=>fout.push('paginafout: '+e.message));
