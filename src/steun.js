@@ -56,7 +56,9 @@ function lijktEngels(t){ const s=String(t||'').replace(/\u2019/g,"'"); const en=
 function voorleesStukken(el,dom){
   el=el||document.querySelector('#qbody'); if(!el) return [];
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
-  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen,button.knop,[onclick^="wisVolg"]').forEach(x=>x.remove());
+  const kloon=el.cloneNode(true);
+  kloon.querySelectorAll('.vrij').forEach(x=>x.remove());   // wat het kind zelf typte nooit naar de voorleesstem (openbare opname; thread 19, 1-1-2027)
+  kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen,button.knop,[onclick^="wisVolg"]').forEach(x=>x.remove());
   if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));
@@ -96,6 +98,8 @@ function stopVoorlezen(){ try{ if(typeof LBALK!=='undefined'&&LBALK.aan) luister
 const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
 // dictee en luisterfragmenten: altijd Engels, rustig tempo
 function spreek(t,taal='en'){ stopVoorlezen(); ontgrendelAudio(); speelStukken([{taal,t}],Math.min(t.length>120?.9:.85,leesTempo()),true) }
+// zelf ingevulde tekst (Woordjes van school): wel Aoede, maar de server bewaart de opname niet (thread 19, 1-1-2027)
+function spreekVluchtig(t,taal='en'){ stopVoorlezen(); ontgrendelAudio(); speelStukken([{taal,t,vluchtig:true}],Math.min(t.length>120?.9:.85,leesTempo()),true) }
 // ----- luisterbalk: loopt mee met de stem, zodat je ziet hoe lang het fragment nog duurt (Sander 9-12) -----
 // Voortgang = gesproken tekens / alle tekens; binnen een zin met de opname (currentTime/duration) of een schatting bij de apparaatstem.
 const LBALK={aan:false,tot:1,klaar:0,zin:0,frac:0,raf:0,bron:null};
@@ -171,17 +175,17 @@ function zegApparaat(z,taal,r){
 // Zin zonder vaste opname: de server van Op Niveau neemt hem één keer op met Aoede (zelfde functie "stem" als de andere vakken).
 // Alleen de zin en de taal gaan mee, niets over het kind. Is de dagrem vol, dan geeft de server opgenomen zinnen nog wel.
 // Vaste regel Sander (12-12): nooit de computerstem. Lukt een zin niet, dan stopt het voorlezen met een korte melding.
-const AOEDE_SRV={url:'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem',vol:false,urls:new Map()};
-function aoedeServer(z,taal){
+const AOEDE_SRV={url:'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem',vol:false,urls:new Map(),reserve:new Map()};
+function aoedeServer(z,taal,vluchtig){   // vluchtig: tekst die een school of gebruiker zelf invult; de server bewaart dan niets (thread 19, 1-1-2027)
   // kwaliteitscontrole 1-1-2027: bij één kort woord met een vraagteken ("is?") geeft de stem stilte terug; zonder vraagteken wel geluid
-  let t=String(z).replace(/\s+/g,' ').trim(); if(/^[^\s]{1,4}\?$/.test(t)) t=t.slice(0,-1); const k=taal+'|'+t;
+  let t=String(z).replace(/\s+/g,' ').trim(); if(/^[^\s]{1,4}\?$/.test(t)) t=t.slice(0,-1); const k=(vluchtig?'v|':'')+taal+'|'+t;
   if(AOEDE_SRV.urls.has(k)) return AOEDE_SRV.urls.get(k);
   if(!t||t.length>300||!/[A-Za-zÀ-ÿ0-9]/.test(t)||typeof fetch!=='function'||!/^https?:/.test(location.protocol)) return Promise.resolve(null);
   const p=new Promise(ok=>{
     const stop=typeof AbortController==='function'?new AbortController():null;
     const tijd=setTimeout(()=>{ try{ stop&&stop.abort() }catch(e){} AOEDE_SRV.urls.delete(k); ok(null) },12000);
-    fetch(AOEDE_SRV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t,taal}),signal:stop?stop.signal:undefined})
-      .then(r=>r.json()).then(j=>{ clearTimeout(tijd); if(j&&j.ok&&j.url) return ok(j.url); if(j&&j.fout==='vol') AOEDE_SRV.vol=true; AOEDE_SRV.urls.delete(k); ok(null) })
+    fetch(AOEDE_SRV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(vluchtig?{t,taal,vluchtig:true}:{t,taal,gh:1}),   /* gh:1 = speelt de reserve af als stem(2).op-niveau.nl niet laadt */signal:stop?stop.signal:undefined})
+      .then(r=>r.json()).then(j=>{ clearTimeout(tijd); if(j&&j.ok&&j.audio) return ok(j.audio); if(j&&j.ok&&j.url){ if(j.reserve) AOEDE_SRV.reserve.set(j.url,j.reserve); return ok(j.url) } if(j&&j.fout==='vol') AOEDE_SRV.vol=true; AOEDE_SRV.urls.delete(k); ok(null) })
       .catch(()=>{ clearTimeout(tijd); AOEDE_SRV.urls.delete(k); ok(null) });
   });
   AOEDE_SRV.urls.set(k,p); return p;
@@ -199,14 +203,17 @@ function speelStukken(stukken,tempo,balk){
     for(const x of stukken) for(const z of zinnen(x.t)){
       if(beurt!==OPNAME.beurt) return;
       if(balk) luisterZin(z.length,{});
-      if(heeftOpname(z,x.taal)&&await speelOpname(z,x.taal)){ if(balk) luisterZinKlaar(); continue }
+      if(!x.vluchtig&&heeftOpname(z,x.taal)&&await speelOpname(z,x.taal)){ if(balk) luisterZinKlaar(); continue }
       if(beurt!==OPNAME.beurt) return;
-      const url=await aoedeServer(z,x.taal);
+      const url=await aoedeServer(z,x.taal,x.vluchtig);
       if(beurt!==OPNAME.beurt) return;
       if(balk) luisterZin(z.length,{});
       if(url&&await speelOpname(z,x.taal,url)){ if(balk) luisterZinKlaar(); continue }
+      // laadt stem.op-niveau.nl of stem2.op-niveau.nl niet (404, netwerk, CSP)? Dan dezelfde opname van Supabase (keuring 16, 1-1-2027)
+      const res=url&&AOEDE_SRV.reserve.get(url);
+      if(res&&beurt===OPNAME.beurt&&await speelOpname(z,x.taal,res)){ if(balk) luisterZinKlaar(); continue }
       if(beurt!==OPNAME.beurt) return;
-      if(!url&&!AOEDE_SRV.vol){ await new Promise(k=>setTimeout(k,1500)); if(beurt!==OPNAME.beurt) return; const u2=await aoedeServer(z,x.taal); if(beurt!==OPNAME.beurt) return; if(u2&&await speelOpname(z,x.taal,u2)){ if(balk) luisterZinKlaar(); continue } }
+      if(!url&&!AOEDE_SRV.vol){ await new Promise(k=>setTimeout(k,1500)); if(beurt!==OPNAME.beurt) return; const u2=await aoedeServer(z,x.taal,x.vluchtig); if(beurt!==OPNAME.beurt) return; if(u2&&await speelOpname(z,x.taal,u2)){ if(balk) luisterZinKlaar(); continue } }
       if(beurt!==OPNAME.beurt) return;
       // geen computerstem: stoppen met een korte melding
       STEM.bezig=false; STEM.audio=null; if(balk) luisterStop(false);
