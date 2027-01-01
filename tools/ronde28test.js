@@ -6,7 +6,7 @@ const html=fs.readFileSync(pad+'/index.html','utf8'); const app=html.match(/app\
 const leeg={classList:{add(){},remove(){},contains(){return false}},style:{},setAttribute(){},appendChild(){}};
 const ctx={console,Math,Date,JSON,setTimeout:()=>{},setInterval:()=>{},clearTimeout:()=>{},
   window:{addEventListener(){}},navigator:{},location:{search:'',hash:'',href:''},history:{replaceState(){}},
-  localStorage:{getItem(){return null},setItem(){},removeItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),
+  btoa,atob,localStorage:(()=>{const m={};return {getItem(k){return k in m?m[k]:null},setItem(k,v){m[k]=String(v)},removeItem(k){delete m[k]}}})(),matchMedia:()=>({matches:false,addEventListener(){}}),
   document:{addEventListener(){},querySelector(){return null},querySelectorAll(){return []},getElementById(){return null},
     createElement(){return leeg},body:leeg,documentElement:leeg,visibilityState:'visible'}};
 ctx.globalThis=ctx; vm.createContext(ctx);
@@ -65,6 +65,17 @@ const r=vm.runInContext(`(function(){
     for(const ld of LDS.filter(l=>l.tik&&l.niv<=4&&l.dom==='K')) for(let s=1;s<150;s++){ let it; try{ it=maakItem(ld.id,{seed:s,trede:3,vorm:'tik'}) }catch(e){ continue } if(!it||!it.tik) continue;
       const t=it.tik, g=t.goed.map(i=>t.woorden[i]), f=t.woorden.filter((w,i)=>!t.goed.includes(i));
       if(g.some(x=>f.some(y=>SM.some(([a,b])=>a.test(x)&&b.test(y)||b.test(x)&&a.test(y))))){ fout.push(ld.id+': '+g.join(' + ')+' met '+f.join(', ')); break } } }
+  // 12. woordjes van school via een link: heen en terug coderen (ook é en –), HTML eruit, typen met varianten, schermen zonder account
+  { const l={t:'Unit 4 – Food',w:[['apple','appel'],['to cook','koken'],['café','café'],['<b>x</b>','y'],['crisps / chips','chips']]};
+    const d=slDecodeer(slCodeer(l)); if(!d||d.t!==l.t||d.w.length!==5||d.w[2][0]!=='café') fout.push('schoollijst: coderen gaat mis');
+    if(d&&/[<>]/.test(JSON.stringify(d))) fout.push('schoollijst: HTML niet weggehaald');
+    if(slDecodeer('xx!!')!==null) fout.push('schoollijst: kapotte link geeft geen null');
+    if(slLeesRegels('apple = appel\\nbread\\tbrood\\ncheese - kaas\\nzomaar\\nsoup: soep').length!==4) fout.push('schoollijst: regels lezen gaat mis');
+    [['cook','to cook'],['To cook','to cook'],['chips','crisps / chips'],['Apple.','apple']].forEach(([a,e])=>{ if(!slIsGoed(a,e)) fout.push('schoollijst: '+a+' telt fout') });
+    [['aple','apple'],['cheese','chees'],['bread','brood']].forEach(([a,e],i)=>{ if(i<2?!slBijna(a,e):slBijna(a,e)) fout.push('schoollijst: bijna '+a) });
+    const S0=S; S=null; try{ localStorage.setItem('engniveau-schoollijsten',JSON.stringify([Object.assign({id:'t1'},d)])); const h=SCHERMEN.schoollijst({});
+      if(!/Leren/.test(h)||!/Overhoren/.test(h)) fout.push('schoollijst: scherm zonder account mist knoppen');
+      if(!/slMaakLink/.test(SCHERMEN.slMaken())) fout.push('schoollijst: maakscherm mist knop') }catch(e){ fout.push('schoollijst: '+e.message) } S=S0 }
   return {fout,n,zelfde} })()`,ctx);
 if(r.fout.length){ console.log('FOUT ronde 28-12 ('+r.fout.length+'):\n'+r.fout.slice(0,30).join('\n')); process.exit(1) }
 console.log('OK ronde 28-12: dictee-hoofdletter, Amerikaanse spelling, groep 3-4 zonder dubbele zin, hele zin goed, Andere uitleg anders ('+r.zelfde+' van '+r.n+' nog gelijk), geen @, synoniemen en lidwoorden.');
