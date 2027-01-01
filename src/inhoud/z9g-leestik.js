@@ -30,7 +30,7 @@ const leesZinnenEN=s=>String(s).replace(/<[^>]+>/g,'').replace(/(^|[.!?:]\s+)\d+
     const t=TEKSTEN_EN.find(x=>x.id===v.tid); const woorden=t.tekst.flatMap(leesZinnenEN); if(i>=woorden.length) return null;
     return {vraag:`<span class="leestik"></span><b lang="en">${esc(t.titel)}</b><br>${enM(v.q.vraag)}<br><span class="zacht">Tik in de tekst op de zin waar het antwoord staat.</span>`,
       woorden,goed:[i],en:true,tag:'terugzoeken',
-      uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}. De zin waar dat staat, is nu groen.`} };
+      uitleg:`Zoek terug in de tekst. Het antwoord is: ${esc(kaal(v.q.goed))}${/[.!?]$/.test(kaal(v.q.goed))?'':'.'} De zin waar dat staat, is nu groen.`} };
   const LEEG={vraag:'',woorden:['-'],goed:[0]};
   const ok={};
   for(const ld of LDS){ if(ld.dom!=='L'||ld.niv<3||ld.niv>8||ld.tik||!/^(letterlijk|afleiden)$/.test(ld.sub)) continue;

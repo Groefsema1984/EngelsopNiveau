@@ -15,6 +15,7 @@ AFKO_PUNT | Mr | 1Dear Mr Jones,
 AFKO_PUNT | Mr | De regel staat in alinea 1. In alinea 2 praten Hannah en Mr Brooks.
 AFKO_PUNT | Mr | De schrijver geeft geen eigen mening. Hannah is voor, Mr Brooks twijfelt.
 AFKO_PUNT | Mr | De schrijver laat Mr Evans en Ruby aan het woord en kiest zelf niet.
+AFKO_PUNT | Mr | Een formele e-mail: Dear Sir or Madam (naam onbekend) of Dear Mr / Ms + achternaam. Noem in de eerste zin waarom je schrijft (I am writing to…). Schrijf geen af
 AFKO_PUNT | Mr | Informeel: Hi …, Love / Best wishes. Formeel: Dear Sir or Madam / Dear Mr …, Yours faithfully / Kind regards, geen afkortingen.
 AFKO_PUNT | Mr | Mr Brooks is kritisch, maar niet streng. De tekst gaat over vrije plaatsen.
 AFKO_PUNT | Mr | Mr Hughes is al hoofd gym.
@@ -290,6 +291,7 @@ MORFOLOGIK_RULE_NL_NL | color | culor bestaat niet. Amerikanen laten de u weg: c
 MORFOLOGIK_RULE_NL_NL | colur | colur bestaat niet. Amerikanen laten de u weg: color.
 MORFOLOGIK_RULE_NL_NL | culor | culor bestaat niet. Amerikanen laten de u weg: color.
 MORFOLOGIK_RULE_NL_NL | deelwoordzin | Inversie in een voorwaardelijke zin: Had I known… (= If I had known). Na Little of Under no circumstances vooraan: inversie met een hulpwerkwoord. Be used to + 
+MORFOLOGIK_RULE_NL_NL | defense | Amerikanen schrijven sommige woorden anders dan Britten. -our wordt vaak -or: harbour wordt harbor. -re wordt vaak -er: fibre wordt fiber. En de l wordt minder 
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
 MORFOLOGIK_RULE_NL_NL | downcycling | Alinea 4 noemt een probleem: downcycling.
 MORFOLOGIK_RULE_NL_NL | downcycling | Waarom gebruiken sommige experts het woord downcycling? 💡 Tip: Lees eerst de vraag. Zoek daarna het stukje in de tekst dat erbij hoort.
@@ -447,6 +449,7 @@ NL_SIMPLE_REPLACE_PUSH_UP | push up | Over dit onderwerp ging het niet. Emma zeg
 NL_SIMPLE_REPLACE_RADIO_INTERVIEW | radio interview | A radio interview
 NL_SIMPLE_REPLACE_ROSE | rose | Bij een grafiek of onderzoek gebruik je precieze taal: rose sharply, increased slightly, fell, remained stable, peaked at, doubled, a third of. Noem de bron (Ac
 NL_SIMPLE_REPLACE_SAT | sat | Past simple gebruik je voor iets wat in het verleden gebeurde en klaar is (yesterday, last week, ago, in 2020). Regelmatige werkwoorden: -ed (walk → walked, pla
+NL_SIMPLE_REPLACE_SET_UP | set up | device betekent: apparaat. set up past daar niet bij.
 NL_SIMPLE_REPLACE_SET_UP | set up | repair betekent: repareren. set up past daar niet bij.
 NL_SIMPLE_REPLACE_SIT | sit | Past simple gebruik je voor iets wat in het verleden gebeurde en klaar is (yesterday, last week, ago, in 2020). Regelmatige werkwoorden: -ed (walk → walked, pla
 NL_SIMPLE_REPLACE_SIT | sit | Present continuous gebruik je voor iets wat nu, op dit moment, bezig is (now, at the moment, look!, listen!). Vorm: am / is / are + werkwoord + -ing: She is rea
@@ -580,6 +583,7 @@ SPACE_BETWEEN_NUMBER_AND_WORD | 3This | 3This raises a question the treaty's aut
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics are unconvinced by the comparison. Unlike fish, they point out, lunar resources do not replenish themselves, and the most valuable sites, such as crate
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics, however, argue that most users have no idea how much they are giving away. Privacy statements are often so long and complicated that almost nobody rea
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Critics | 4Critics, however, see a dangerous distraction. Every year, species that could still be saved disappear because their habitats are destroyed. The money spent on
+SPACE_BETWEEN_NUMBER_AND_WORD | 4Experts | 4Experts say the four-day week is not a magic solution. "It can work," says one researcher, "but only if schools think carefully about what students do on that 
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Experts | 4Experts say the four-day week is not a magic solution. "It can work," says researcher Emily Morton, "but only if schools think carefully about what students do
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Opponents | 4Opponents are not persuaded. Sixteen-year-olds, they argue, are not mature enough to make serious political decisions and may be easily influenced by parents, 
 SPACE_BETWEEN_NUMBER_AND_WORD | 4Others | 4Others are more cautious. Some researchers point out that most studies show a connection, not a cause: anxious teenagers may simply use their phones more, rath

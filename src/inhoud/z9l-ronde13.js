@@ -50,7 +50,7 @@
     }
     if(ZONDER.has(id)&&it.vorm==='mc'&&it.opties&&it.v&&it.v.q){
       const m=String(it.v.q.vraag).match(/\[\[(.+?)\]\]/);
-      if(m) it.opties.forEach(o=>{ if(!o.goed&&!o.fb) o.fb=`Lees het nog eens woord voor woord: ${E(esc(m[1]))}. Welk antwoord past daar precies bij?` });
+      if(m) it.opties.forEach(o=>{ if(!o.goed&&!o.fb) o.fb=`Lees het nog eens woord voor woord: ${E(esc(m[1]))}${/[.!?]$/.test(m[1])?'':'.'} Welk antwoord past daar precies bij?` });
     }
     return it };
 })();

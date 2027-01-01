@@ -2,6 +2,8 @@
 
 Loop deze lijst één keer door op een **echte iPad** (liefst de oudste die op school gebruikt wordt) en met een tweede apparaat (telefoon of laptop) als "tweede leerling" of docent. Reken op ongeveer een uur. Noteer bij elk punt dat niet klopt wat je zag, met een schermafbeelding. Stuur die door, dan los ik het op.
 
+Let op: test altijd op https://engelsopniveau.nl/. Op een proeflink via raw.githack.com is er sinds januari 2027 geen geluid en zijn er geen filmpjes. De beveiliging (CSP) staat die proefadressen niet meer toe. Dat is geen fout.
+
 Tip: de server kent alleen nummers. Gebruik een aparte testklas, dan kun je die na afloop in één keer verwijderen.
 
 ## 0. Klaarzetten (5 min)

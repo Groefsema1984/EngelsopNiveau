@@ -80,6 +80,27 @@ const r=vm.runInContext(`(function(){
     const S0=S; S=null; try{ localStorage.setItem('engniveau-schoollijsten',JSON.stringify([Object.assign({id:'t1'},d)])); const h=SCHERMEN.schoollijst({});
       if(!/Leren/.test(h)||!/Overhoren/.test(h)) fout.push('schoollijst: scherm zonder account mist knoppen');
       if(!/slMaakLink/.test(SCHERMEN.slMaken())) fout.push('schoollijst: maakscherm mist knop') }catch(e){ fout.push('schoollijst: '+e.message) } S=S0 }
+  // 13. kwaliteitscontrole 1-1-2027: volle en korte vorm tellen allebei goed, nooit gelijk aan een foute keuze
+  { const zoek=(id,re)=>{ for(let s=1;s<400;s++){ let it; try{ it=maakItem(id,{seed:s,trede:3,vorm:'open'}) }catch(e){ continue } if(it&&it.v&&re.test(it.v.vraag)) return [LD[id],it] } return null };
+    [['G11.third',/not \\/ say/,'had not said'],['G9.perfect',/not \\/ see/,'have not seen'],['G11.third',/miss\\) the train/,'would not have missed'],['G11.third',/pass\\) the exam/,"would've passed"],['G5.continuous',/Dad ___/,"'s working"]].forEach(([id,re,x])=>{ const r=zoek(id,re); if(!r) fout.push(id+': vraag niet gevonden'); else if(!nk(r[0],r[1],x)) fout.push(id+': '+x+' telt fout') });
+    for(const ld of LDS.filter(l=>/^G\d/.test(l.id)&&Array.isArray(l.pool)&&l.alt)) for(const v of ld.pool){ if(!v||!Array.isArray(v.fout)) continue; const fs=v.fout.map(f=>String(Array.isArray(f)?f[0]:f).toLowerCase()); if((ld.alt(v)||[]).some(a=>fs.includes(String(a).toLowerCase()))){ fout.push(ld.id+': goede vorm gelijk aan foute keuze'); break } }
+    const w=W('maths'); if(w&&!nk(w.ld,w.it,'mathematics')) fout.push('mathematics telt fout') }
+  // 14. kwaliteitscontrole 1-1-2027, deel 2
+  { // hele zin bij een luistergat telt goed, een hele zin met een fout woord niet
+    for(const id of ['K5.informatie','K6.gatdictee','K8.gatdictee','G11.indirect']){ const ld=LD[id]; if(!ld) continue; let t=0;
+      for(let s=1;s<40&&t<3;s++){ const it=maakItem(id,{seed:s,vorm:'open'}); if(!it||it.vorm!=='open') continue; const z=ZIN_MET_GAT(it.vraag); if(!z) continue; t++;
+        const d=z.includes('→')?z.split('→').pop().trim():z; const vol=d.replace('___',it.antw), vol2=/^___/.test(d)?vol.charAt(0).toUpperCase()+vol.slice(1):vol;
+        if(!nk(ld,it,vol2)) fout.push(id+': hele zin telt fout: '+vol2); if(nk(ld,it,d.replace('___','banana'))) fout.push(id+': zin met fout woord telt goed') } }
+    // were bij where: eigen uitleg
+    { const ld=LD['G7.vraagwoorden']; for(let s=1;s<80;s++){ const it=maakItem('G7.vraagwoorden',{seed:s,vorm:'open'}); if(it.antw!=='Where') continue;
+        const m=(ld.fouten(it.v)||[]).find(f=>tekstGelijk('were',f[0],ld)); if(!m||!/where/.test(m[1])) fout.push('G7.vraagwoorden: geen eigen uitleg bij were'); break } }
+    // Andere uitleg: geen losse pijl, geen opsomming van losse stukjes
+    for(const ld of LDS){ if(!ld.anders||!ld.gen) continue; let it; try{ it=maakItem(ld.id,{seed:7,trede:3,vorm:'mc'}) }catch(e){ continue } let a; try{ a=ld.anders(it.v) }catch(e){ continue }
+      const k=kaal(a&&a.tekst||a||''); if(/Nog een voorbeeld: ?→|•|Nog een voorbeeld: ?$/.test(k)) fout.push(ld.id+': Andere uitleg zonder zin: '+k.slice(0,60)) }
+    // geen koppelvraag waarbij je alleen een woord terugzoekt
+    ['M10.klagen','M11.vragen','M12.verduidelijking'].forEach(id=>{ if(LD[id]&&LD[id].koppel) fout.push(id+': heeft nog een koppelvraag') });
+    // uitleg bij letters op volgorde noemt geen eerste letter
+    { const id=(LDS.find(l=>l.dom==='W'&&/\.context$/.test(l.id)&&l.jongVolg)||{}).id; if(id){ const it=maakItem(id,{seed:3,vorm:'volgorde'}); Q={it}; if(/eerste letter/.test(LD[id].uitleg)) fout.push(id+': uitleg noemt de eerste letter bij letters op volgorde'); Q=null } } }
   return {fout,n,zelfde} })()`,ctx);
 if(r.fout.length){ console.log('FOUT ronde 28-12 ('+r.fout.length+'):\n'+r.fout.slice(0,30).join('\n')); process.exit(1) }
 console.log('OK ronde 28-12: dictee-hoofdletter, Amerikaanse spelling, groep 3-4 zonder dubbele zin, hele zin goed, Andere uitleg anders ('+r.zelfde+' van '+r.n+' nog gelijk), geen @, synoniemen en lidwoorden.');
