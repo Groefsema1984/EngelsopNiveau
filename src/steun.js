@@ -56,7 +56,9 @@ function lijktEngels(t){ const s=String(t||'').replace(/\u2019/g,"'"); const en=
 function voorleesStukken(el,dom){
   el=el||document.querySelector('#qbody'); if(!el) return [];
   if(dom===undefined) dom=Q&&Q.it?Q.it.dom:'';
-  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen,button.knop,[onclick^="wisVolg"]').forEach(x=>x.remove());
+  const kloon=el.cloneNode(true);
+  kloon.querySelectorAll('.vrij').forEach(x=>x.remove());   // wat het kind zelf typte nooit naar de voorleesstem (openbare opname; thread 19, 1-1-2027)
+  kloon.querySelectorAll('svg,input,select,.dicteeknop,.zegknop,#padTerug,.l,.nietvoorlezen,button.knop,[onclick^="wisVolg"]').forEach(x=>x.remove());
   if(dom==='L') kloon.querySelectorAll('.leestekst,.bewijstekst,.vraag:has(.leestik) + .tikzin').forEach(x=>x.remove());   // zelf lezen is hier de oefening
   kloon.querySelectorAll('[hidden],[aria-hidden="true"],.verborgen,.vraag:has(.leestik,.eigenhint) ~ p.zacht.klein').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith('. '));
