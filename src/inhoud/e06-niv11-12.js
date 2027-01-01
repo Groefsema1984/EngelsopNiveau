@@ -453,7 +453,7 @@ PG({id:'G12.precisie',niv:12,dom:'G',sub:'werkwoorden',naam:'Lastige grammatica 
   '@The streets are wet. It ___ rained last night.|must have|should have§Should have = had moeten. Vrijwel zeker = must have.|must§Het gaat om het verleden: must have.',
   '@You ___ bought milk; we already had some.|needn\'t have|mustn\'t have§Mustn\'t = mag niet. Het was niet nodig: needn\'t have.|didn\'t need§Je kocht het wél: needn\'t have bought.',
   '@You ___ have bought milk; there\'s plenty in the fridge.|needn\'t|mustn\'t§Het was niet nodig, maar je deed het wel: needn\'t have.|shouldn\'t to§Shouldn\'t to is geen goed Engels.',
-  '@The teacher insisted that every student ___ the form.|sign|signs§Na insist that: subjunctief (sign, zonder -s).|will sign§Na insist that geen will.',
+  '@The teacher insisted that every student ___ the form.|sign|signing§Na insist that komt het hele werkwoord zonder -s: sign.|will sign§Na insist that geen will.',
   '@She ___ have left already; her coat is gone.|must|should§Vrijwel zeker over het verleden: must have.|needn\'t§Needn\'t have = het was niet nodig.',
   '@I\'d rather ___ at home tonight.|stay|to stay§Na would rather (zelfde onderwerp): werkwoord zonder to.|staying§Na would rather geen -ing.',
   '@It\'s about time the council ___ something about the potholes.|did|does§Na it\'s (about) time + onderwerp: past simple.|will do§Na it\'s time geen will.',
