@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '87cb065367';
+const BOUW = 'fcfadcc83e';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -14603,7 +14603,7 @@ function aoedeServer(z,taal,vluchtig){   // vluchtig: tekst die een school of ge
   const p=new Promise(ok=>{
     const stop=typeof AbortController==='function'?new AbortController():null;
     const tijd=setTimeout(()=>{ try{ stop&&stop.abort() }catch(e){} AOEDE_SRV.urls.delete(k); ok(null) },12000);
-    fetch(AOEDE_SRV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(vluchtig?{t,taal,vluchtig:true}:{t,taal}),signal:stop?stop.signal:undefined})
+    fetch(AOEDE_SRV.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(vluchtig?{t,taal,vluchtig:true}:{t,taal,gh:1}),   /* gh:1 = speelt de reserve af als stem(2).op-niveau.nl niet laadt */signal:stop?stop.signal:undefined})
       .then(r=>r.json()).then(j=>{ clearTimeout(tijd); if(j&&j.ok&&j.audio) return ok(j.audio); if(j&&j.ok&&j.url){ if(j.reserve) AOEDE_SRV.reserve.set(j.url,j.reserve); return ok(j.url) } if(j&&j.fout==='vol') AOEDE_SRV.vol=true; AOEDE_SRV.urls.delete(k); ok(null) })
       .catch(()=>{ clearTimeout(tijd); AOEDE_SRV.urls.delete(k); ok(null) });
   });
