@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5afc342cf7';
+const BOUW = '5f09fbe2af';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -12891,12 +12891,12 @@ const G_ALT_EXTRA=[
 // Bij keuze staat nu alleen: "Welk woord komt als eerste in de zin?" (of "Welk stukje" bij woordgroepen).
 // De sleepvorm (ld.volg) houdt de opdracht "Zet ... in de goede volgorde".
 // Maandcontrole 2-1: zonder vraagteken in de delen is ook een vraagzin te maken (can I swim, is the cat black).
-// Daarom staat er bij beide vormen "Het is geen vraag." Zinnen die zelf een vraag zijn, blijven zoals ze zijn.
+// Daarom staat er bij beide vormen "Maak een gewone zin, geen vraag." Zinnen die zelf een vraag zijn, blijven zoals ze zijn.
 const VOLG_OPDRACHT=/^(Bouw de zin: )?[Zz]et de (woorden|delen|stukjes) in de goede volgorde\.?$/;
 function volgGeenVraag(v){ return !(v.delen||[]).some(d=>/\?/.test(String(d))) }
 function volgEersteVraag(v){
   const stukjes=(v.delen||[]).some(d=>/\s/.test(String(d).trim()));
-  return (volgGeenVraag(v)?'Het is geen vraag. ':'')+(stukjes?'Welk stukje komt als eerste in de zin?':'Welk woord komt als eerste in de zin?');
+  return (volgGeenVraag(v)?'Maak een gewone zin, geen vraag. ':'')+(stukjes?'Welk stukje komt als eerste in de zin?':'Welk woord komt als eerste in de zin?');
 }
 LDS.forEach(ld=>{
   if(!ld.volg||typeof ld.vraag!=='function'||!ld.pool||!ld.pool.some(v=>v&&Array.isArray(v.delen))) return;
@@ -12910,7 +12910,7 @@ LDS.forEach(ld=>{
   const orgVolg=ld.volg;
   ld.volg=v=>{
     const g=orgVolg(v);
-    if(v&&VOLG_OPDRACHT.test(String(v.vraag||'').trim())&&volgGeenVraag(v)&&!/geen vraag/.test(g.vraag)) return Object.assign({},g,{vraag:String(g.vraag).replace(/\.?\s*$/,'.')+' Het is geen vraag.'});
+    if(v&&VOLG_OPDRACHT.test(String(v.vraag||'').trim())&&volgGeenVraag(v)&&!/geen vraag/.test(g.vraag)) return Object.assign({},g,{vraag:String(g.vraag).replace(/\.?\s*$/,'.')+' Maak een gewone zin, geen vraag.'});
     return g;
   };
 });
