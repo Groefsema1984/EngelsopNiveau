@@ -1,6 +1,6 @@
-// Aanpakvragen ("Wat is slim?", "Wat doe je?") meten geen Engels. Ze mogen alleen bij het oefenen staan,
-// nooit in de instaptoets, de niveautoets, de oefentoets of de meting (melding Sander 25-12).
-// Draai: node tools/aanpaktest.js  (na het bouwen; leest het app-bestand uit index.html)
+// Volgordevragen als keuze: één opdracht ("Welk woord/stukje komt als eerste in de zin?"), geen "Zet ... volgorde" erboven.
+// De sleepvorm houdt de volgorde-opdracht (melding vq:8wsg59, 2-1-2027).
+// Draai: node tools/volgvraagtest.js  (na het bouwen; leest het app-bestand uit index.html)
 const fs=require('fs'),vm=require('vm'),pad=require('path').join(__dirname,'..');
 const html=fs.readFileSync(pad+'/index.html','utf8'); const app=html.match(/app\.[0-9a-f]+\.js/)[0];
 const leeg={classList:{add(){},remove(){},contains(){return false}},style:{},setAttribute(){},appendChild(){}};
