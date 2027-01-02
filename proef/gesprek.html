@@ -67,6 +67,8 @@ input[type=text],select{width:100%;font:inherit;padding:10px;border:2px solid va
     <input type="text" id="eDoel" maxlength="80" placeholder="bijvoorbeeld: order a pizza and a drink">
     <label for="eNiv">Niveau</label>
     <select id="eNiv"><option value="A1">Makkelijk (groep 6-7)</option><option value="A2" selected>Gemiddeld (groep 8, brugklas)</option><option value="B1">Moeilijker (vo)</option></select>
+    <label for="eCode">Proefcode (alleen voor Sander)</label>
+    <input type="password" id="eCode" maxlength="80" autocomplete="off">
     <p class="melding verborgen" id="eFout"></p>
     <div class="rij" style="margin-top:12px"><button class="knop" id="eStart">Start mijn gesprek</button></div>
     <p class="stand" id="eStand"></p>
@@ -185,7 +187,8 @@ function startLuisteren(){
 }
 
 // ----- gesprek -----
-let G=null; // {casus, st, beurten:[{wie,tekst}], vrij, eigen}
+let G=null, PROEFCODE='';   // code alleen in het geheugen van deze pagina, nooit bewaard
+ // {casus, st, beurten:[{wie,tekst}], vrij, eigen}
 function bel(wie,tekst){
   const d=document.createElement('div'); d.className='bel '+(wie==='kind'?'kind':'partner');
   d.innerHTML=`<span class="wie">${wie==='kind'?'Jij':esc(G.rolNaam)}</span><span lang="en">${esc(tekst)}</span>`;
@@ -226,9 +229,9 @@ async function vrijeBeurt(){
   if(G.kindBeurten>=MAX_BEURTEN){ einde(); return }
   $('pMelding').textContent='De computer denkt na…';
   try{
-    const r=await fetch(GESPREK_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({casus:'eigen',eigen:G.eigen,niveau:G.eigen.niveau,beurten:G.beurten})});
+    const r=await fetch(GESPREK_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({casus:'eigen',eigen:{rol:G.eigen.rol,plek:G.eigen.plek,doel:G.eigen.doel},niveau:G.eigen.niveau,beurten:G.beurten,code:PROEFCODE})});
     const j=await r.json(); $('pMelding').textContent='';
-    if(!j||!j.ok){ $('pMelding').textContent=j&&j.fout==='onderwerp'?'Kies een ander onderwerp voor je gesprek.':'Het vrije gesprek staat nog niet aan. Kies een vast gesprek.'; if(!G.beurten.length) $('pInvoer').classList.add('verborgen'); return }
+    if(!j||!j.ok){ $('pMelding').textContent=j&&/code|slot/i.test(j.fout||'')?'De proefcode klopt niet.':j&&j.fout==='onderwerp'?'Kies een ander onderwerp voor je gesprek.':'Het vrije gesprek staat nog niet aan. Kies een vast gesprek.'; if(!G.beurten.length) $('pInvoer').classList.add('verborgen'); return }
     partnerZegt(j.antwoord); toonHulp(j.hulp||[]);
     if(j.klaar){ G.tips=j.tips||[]; einde() }
   }catch(e){ $('pMelding').textContent='Het vrije gesprek staat nog niet aan. Kies een vast gesprek.'; if(!G.beurten.length) $('pInvoer').classList.add('verborgen') }
@@ -258,6 +261,8 @@ function startEigen(){
   const alles=[e.rol,e.plek,e.doel].join(' ');
   if(PERSOON.test(alles)){ fout.textContent='Schrijf niets over jezelf: geen naam, school, adres of telefoonnummer.'; fout.classList.remove('verborgen'); return }
   if(NIET_VOOR_KINDEREN.test(alles)){ fout.textContent='Kies een ander onderwerp voor je gesprek.'; fout.classList.remove('verborgen'); return }
+  PROEFCODE=$('eCode').value.trim(); $('eCode').value='';
+  if(!PROEFCODE){ fout.textContent='Vul de proefcode in.'; fout.classList.remove('verborgen'); return }
   if(!e.plek) e.plek='somewhere in England';
   start(null,e);
 }
