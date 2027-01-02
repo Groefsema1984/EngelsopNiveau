@@ -26,6 +26,26 @@ const {chromium}=require('playwright');
   // een gewone vraag krijgt geen knop
   if(klas==='groep 6'){ await p.evaluate(()=>{ if(!isLuistervraag(Q.it)) stemMislukt() }); if(await p.$('#luisterOver')) fout.push('knop bij een vraag zonder luisteren') }
   await c.close() }
+  // niveautoets: alle luistervragen overgeslagen, de rest goed -> Luisteren telt niet als 0%, geen niveau, niets terug (tweede controle 2-1-2027)
+  { const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+    await c.addInitScript(()=>{ HTMLMediaElement.prototype.play=function(){ return Promise.reject(new Error('geen geluid')) }; window.EON_ENDPOINT='';
+      localStorage.setItem('engniveau-v1',JSON.stringify({id:'T2',code:'X',naam:'Test',klas:'groep 7',niv:5,max:5,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{}})) });
+    await c.route(/\/stem\/|supabase/,r=>r.abort()); const p=await c.newPage(); p.on('pageerror',e=>fout.push('paginafout: '+e.message));
+    await p.goto('http://127.0.0.1:8765/index.html'); await p.waitForTimeout(800);
+    const r=await p.evaluate(async()=>{ const w=ms=>new Promise(k=>setTimeout(k,ms));
+      LDS.filter(l=>l.niv===5).forEach(l=>{ S.ld[l.id]=Object.assign({},ldS(l.id),{b:90}) });
+      startToets(5); await w(200); let over=0;
+      for(let g=0;g<200&&SES&&SES.soort==='toets'&&SES.i<SES.n;g++){ const it=SES.items[SES.i];
+        if(isLuistervraag(it)){ Q={it,keuze:null,klaar:false}; luisterOverslaan(); over++; await w(30); continue }
+        SES.antw.push({it,res:{goed:true}}); SES.res.push({goed:true}); SES.i++ }
+      eindeToets(); await w(300);
+      return {over,toetsen:S.toetsen.length,dipl:!!S.diplomas[5],laag:LDS.filter(l=>l.niv===5&&ldS(l.id).b<=75).length,tekst:document.body.innerText.slice(0,400)} });
+    if(!r.over) fout.push('niveautoets: geen luistervraag om over te slaan');
+    if(!/niet maken, want het geluid werkte niet/.test(r.tekst)) fout.push('niveautoets: geen melding dat Luisteren niet te maken was: '+r.tekst.slice(0,120));
+    if(r.dipl) fout.push('niveautoets: niveau gehaald zonder Luisteren');
+    if(r.laag) fout.push('niveautoets: '+r.laag+' leerdoelen teruggezet na overslaan');
+    if(r.toetsen) fout.push('niveautoets: toets als gemaakt bewaard');
+    await c.close() }
   await b.close();
   if(fout.length){ console.log('FOUT luistervraag overslaan:\n'+fout.join('\n')); process.exit(1) }
   console.log('OK: luistervraag overslaan als het geluid niet werkt; telt niet mee, vervanger zonder luisteren.') })();

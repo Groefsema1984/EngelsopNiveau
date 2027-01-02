@@ -224,7 +224,7 @@ bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: 
 
 // ---------- niveau 10 (eind vmbo kader en mavo, B1) ----------
 tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnlijk of onwerkelijk: [[If I had…, I would…]] (geen [[would]] na [[if]]). Eerder in het verleden: [[had + voltooid deelwoord]]. Na [[I wish]] een stap terug in de tijd: [[I wish I could…]]',[
-  'If I *would* have more time, I would learn Spanish.|Na [[if]] geen [[would]]: [[If I had more time, I would learn Spanish.]]|tijd',
+  'If I *would have* more time, I would learn Spanish.|Na [[if]] geen [[would]]: [[If I had more time, I would learn Spanish.]]|tijd',
   'When I got to the station, the train *has* left.|Eerder in het verleden: [[had left]].|tijd',
   'If it rains tomorrow, we *would* stay at home.|Echte kans (if + present simple), dan [[will]]: [[If it rains tomorrow, we will stay at home.]]|tijd',
   'The letter was *wrote* by my grandmother.|Voltooid deelwoord: [[written]]. [[The letter was written by my grandmother.]]|vorm',

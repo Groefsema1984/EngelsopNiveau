@@ -25,6 +25,8 @@ const URL='http://127.0.0.1:8765/index.html', MAX=Number(process.env.MAX||600), 
           try{ vak.innerHTML=itemHtml(it) }catch(e){ if(s===1) fout.push(ld.id+' '+vorm+' html: '+e.message); break }
           voorleesStukken(vak,it.dom).forEach(x=>(x.taal==="en"?voeg:voegNL)(x.t,ld.niv));
           if(it.dictee) voeg(it.dictee,ld.niv);
+          // kaart "Zeg het hardop": de knop leest de zin voor die het kind moet zeggen (tweede controle 2-1-2027)
+          if(ld.zeg){ try{ const z=ld.zeg(it.v); if(z&&z.doel) voeg(z.doel,ld.niv) }catch(e){} }
           leeg=zinMap.size+nlMap.size>voor?0:leeg+1;
         }
       }

@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8b5b5db901';
+const BOUW = 'd4f07b1385';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -3175,7 +3175,7 @@ TEKSTE(5,{titel:'How to make a fruit smoothie',tekst:['You need: 1 banana, a han
   ['hoofdzaak','Wat voor tekst is dit?','een recept','een verhaal§Een verhaal heeft personen en iets wat er gebeurt. Hier staan ingrediënten en stappen.','een reclame§Reclame wil je iets laten kopen. Deze tekst legt uit hoe je iets maakt.','een brief§Een brief begint met een aanhef zoals Dear of Hi.']]});
 
 // ---------- Niveau 5: grammatica en schrijven ----------
-PGO({id:'G5.simple',niv:5,dom:'G',sub:'werkwoorden',naam:'Present simple: he plays, she watches',opdracht:'Kies of schrijf de goede vorm.',
+PGO({id:'G5.simple',niv:5,dom:'G',sub:'werkwoorden',naam:'Present simple: he plays, she watches',opdracht:'Kies of schrijf de goede vorm van de present simple.',
   uitleg:'Present simple gebruik je voor gewoontes en feiten ([[every day, always, often]]). Bij he, she, it (en één persoon of ding) komt er <b>-s</b> achter het werkwoord: [[she plays]]. Na s, sh, ch, x, o: <b>-es</b> ([[watches, goes]]). Medeklinker + y: <b>-ies</b> ([[studies]]). [[have → has]].'},[
   '@My sister ___ (play) tennis every Saturday.|plays|play§Bij my sister (she) komt er een -s achter.|playes§play krijgt gewoon -s: plays.',
   '@Tom ___ (watch) TV every evening.|watches|watchs§Na ch komt -es.|watch§Bij Tom (he) komt er -es achter.',
@@ -3206,7 +3206,7 @@ PGO({id:'G5.ontkennen',niv:5,dom:'G',sub:'werkwoorden',naam:'don\'t en doesn\'t'
   '@I ___ know the answer.|don\'t|doesn\'t§Bij I hoort don\'t.|am not§Bij know (een gewoon werkwoord) gebruik je don\'t.',
   '@This bus ___ stop here.|doesn\'t|don\'t§This bus (it): doesn\'t.|not§It not stop kan niet: doesn\'t.',
   '@My friends ___ watch the news.|don\'t|doesn\'t§My friends (they): don\'t.|aren\'t§Bij watch (een gewoon werkwoord) gebruik je don\'t.']);
-PGO({id:'G5.continuous',niv:5,dom:'G',sub:'werkwoorden',naam:'Present continuous: wat gebeurt er nu?',opdracht:'Kies of schrijf de goede vorm.',
+PGO({id:'G5.continuous',niv:5,dom:'G',sub:'werkwoorden',naam:'Present continuous: wat gebeurt er nu?',opdracht:'Kies of schrijf de goede vorm van de present continuous.',
   uitleg:'Present continuous gebruik je voor iets wat nu, op dit moment, bezig is ([[now, at the moment, look!, listen!]]). Vorm: [[am / is / are + werkwoord + -ing]]: [[She is reading]]. Let op: [[sit → sitting, swim → swimming, write → writing]].'},[
   '@Look! The baby ___ (sleep).|is sleeping|sleeps§Look! Het gebeurt nu: is sleeping.|are sleeping§Bij the baby hoort is.',
   '@Listen! Someone ___ (sing).|is singing|sings§Listen! Het gebeurt nu: is singing.|singing§Je mist is.',
@@ -3737,7 +3737,7 @@ PG({id:'G7.vraagwoorden',niv:7,dom:'G',sub:'zinsbouw',naam:'Vraagwoorden: who, w
   '@___ brothers have you got? – Two.|How many|How much§Broers kun je tellen: How many.|What§Het antwoord is een aantal: How many.',
   '@___ bag is this? – It\'s Tom\'s.|Whose|Who\'s§Who\'s = who is. Van wie = Whose.|Which§Het antwoord zegt van wie: Whose.',
   '@___ do you get to school? – By bus.|How|What§Het antwoord is een manier: How.|Where§Het antwoord is een manier: How.',
-  '@___ does it cost? – Ten pounds.|How much|How many§Geld (een bedrag): How much.|What§Je vraagt naar de prijs: How much.',
+  '@___ does it cost? – Ten pounds.|How much|How many§Geld (een bedrag): How much.|Who§Who vraagt naar een persoon. Bij een prijs: How much.',
   '@___ did you go on holiday? – To France.|Where|When§Het antwoord is een plaats: Where.|Who§Het antwoord is een plaats: Where.',
   '@___ colour do you like best, red or blue?|Which|Who§Je kiest uit twee kleuren: Which.|Where§Het gaat om een keuze: Which.',
   '@___ water do you drink every day? – About two litres.|How much|How many§Water kun je niet tellen: How much.|What§Je vraagt naar een hoeveelheid: How much.',
@@ -3996,7 +3996,7 @@ PGO({id:'G8.bijwoord',niv:8,dom:'G',sub:'vergelijken',naam:'Bijvoeglijk naamwoor
   '@This soup smells ___ (good).|good|well§Na smell (ruiken) komt een bijvoeglijk naamwoord: good.|goodly§good wordt nooit goodly.',
   '@He answered the question ___ (correct).|correctly|correct§Hoe beantwoordde hij de vraag? Bijwoord: correctly.|correctely§correct + ly: correctly.',
   '@It\'s a ___ (slow) train, so we\'ll be late.|slow|slowly§Het zegt iets over train (een zelfstandig naamwoord).|slower§Er wordt niets vergeleken.',
-  '@Don\'t talk so ___ (loud). The baby is sleeping.|loudly|loud§Hoe praat je? Bijwoord: loudly.|louder§Er staat so, er wordt niets vergeleken.',
+  '@He closed the door ___ (gentle), so the baby didn\'t wake up.|gently|gentle§Hoe deed hij de deur dicht? Bijwoord: gently.|gentlely§Bij gentle valt de e weg: gently.',
   '@She works very ___ (hard).|hard|hardly§hard blijft hard. Hardly betekent bijna niet.|harder§Er wordt niets vergeleken.']);
 SBE({id:'G8.saboteur',niv:8,dom:'G',sub:'schrijven',naam:'Vind de fout in de tekst',tag:'grammatica',
   uitleg:'Lees de tekst zin voor zin. Let op de tijd (verleden of nu), de -s bij he/she/it, much/many en de plaats van always/never.'},[
@@ -5491,7 +5491,7 @@ bouwEN(9,'Bouw de zin','Lijdende vorm: [[onderwerp + be + voltooid deelwoord]]: 
 
 // ---------- niveau 10 (eind vmbo kader en mavo, B1) ----------
 tikEN(10,'Tik de foute vorm aan: if-zinnen, past perfect en wish','Onwaarschijnlijk of onwerkelijk: [[If I had…, I would…]] (geen [[would]] na [[if]]). Eerder in het verleden: [[had + voltooid deelwoord]]. Na [[I wish]] een stap terug in de tijd: [[I wish I could…]]',[
-  'If I *would* have more time, I would learn Spanish.|Na [[if]] geen [[would]]: [[If I had more time, I would learn Spanish.]]|tijd',
+  'If I *would have* more time, I would learn Spanish.|Na [[if]] geen [[would]]: [[If I had more time, I would learn Spanish.]]|tijd',
   'When I got to the station, the train *has* left.|Eerder in het verleden: [[had left]].|tijd',
   'If it rains tomorrow, we *would* stay at home.|Echte kans (if + present simple), dan [[will]]: [[If it rains tomorrow, we will stay at home.]]|tijd',
   'The letter was *wrote* by my grandmother.|Voltooid deelwoord: [[written]]. [[The letter was written by my grandmother.]]|vorm',
@@ -10768,7 +10768,7 @@ TEKSTE(12,{titel:'The quiet pleasure of rereading',bron:'Eigen tekst (column).',
     sandpit:['sandbox'], 'teddy bear':['teddy'], 'go shopping':['shop'], cook:['chef'], 'stomach ache':['stomachache','tummy ache','stomach-ache','bellyache'],
     ill:['sick'], test:['exam'], mark:['grade'], pupil:['student'], canteen:['cafeteria'], 'bus stop':['bus station'],
     // checkronde 17-12: ook deze vertalingen zijn goed
-    worried:['anxious'], noisy:['loud'], fever:['temperature','a fever','a temperature'], persuade:['convince'], suggest:['propose'], coach:['trainer'], harbour:['port'], 'tidy up':['tidy'], present:['gift'] };
+    worried:['anxious'], noisy:['loud'], fever:['temperature','a fever','a temperature'], persuade:['convince'], suggest:['propose'], coach:['trainer'] };
   // per woord, voorzichtig: alleen bekende Britse uitgangen (colour, organise, centre, catalogue, travelled, defence…)
   const GEEN_OUR=/^(four|your|hour|tour|pour|flour|sour|detour|devour|contour|our)$/;
   const GEEN_ISE=/(practise|advise|exercise|surprise|promise|rise|wise|noise|raise|praise|despise|compromise|advertise|televise|supervise|revise|improvise|enterprise|expertise|premise|disguise|devise|cruise|paradise|concise|precise|treatise|chemise|demise|reprise|incise|excise)$/;
@@ -11280,10 +11280,15 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
     ld.luisterTik=true; n++;
   }
   // de twee zinnen worden voorgelezen (dictee), niet de plaatjes
+  const TIK_GEHOORD=new WeakMap();
   const _maakItemLT=maakItem;
   maakItem=function(id,opt={}){ const it=_maakItemLT(id,opt); const ld=LD[id];
-    if(ld&&ld.luisterTik&&it.vorm==='tik'&&it.tik){ it.dictee=it.tik.audio; it.vraag=it.tik.vraag }
+    if(ld&&ld.luisterTik&&it.vorm==='tik'&&it.tik){ it.dictee=it.tik.audio; it.vraag=it.tik.vraag;
+      // tweede controle 2-1-2027: onder "Je hoorde" staan de zinnen die echt klonken, niet de zin van het gewone item
+      if(it.v&&typeof it.v==='object') TIK_GEHOORD.set(it.v,it.tik.audio) }
     return it };
+  LDS.filter(l=>l.luisterTik&&l.goedUitleg).forEach(l=>{ const g=l.goedUitleg;
+    l.goedUitleg=v=>v&&TIK_GEHOORD.has(v)?(l.niv>=3?`Je hoorde: ${E(esc(TIK_GEHOORD.get(v)))}`:''):g(v) });
 })();
 
 // ===== Ronde 11 V2: bij lezen (niveau 3-8) de zin aantikken waar het antwoord staat (11-12-2026) =====
@@ -12637,6 +12642,224 @@ const VERWISSEL_EN={
 // geen foto's van images.unsplash.com meer in de paginakoppen: geen verzoek naar buiten, en de CSP staat Unsplash niet meer toe
 // (kwaliteitscontrole 1-1-2027, keuring 16). De koppen houden hun eigen achtergrondkleur.
 (function(){ try{ if(typeof FOTO==='object'&&FOTO) Object.keys(FOTO).forEach(k=>{ delete FOTO[k] }) }catch(e){} })();
+
+// ===== Tweede kwaliteitscontrole 2-1-2027 (strenger): goede antwoorden die fout telden =====
+// Alles hieronder is nagekeken door Onderwijskwaliteit (tegen-3-goede-antwoorden.tsv) en door Engels zelf.
+// Woordenschat: nog meer goede vertalingen en goede woorden op de open plek.
+if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(
+  ['timetable', 'rooster', ['schedule', 'school timetable']],
+  ['break', 'pauze', ['recess', 'break time']],
+  ['easy', 'makkelijk', ['simple']],
+  ['worried', 'bezorgd', ['concerned']],
+  ['calm', 'kalm', ['quiet']],
+  ['surprised', 'verrast', ['astonished']],
+  ['happy', 'blij', ['pleased']],
+  ['medicine', 'medicijn', ['medication']],
+  ['plaster', 'pleister', ['band-aid', 'sticking plaster']],
+  ['stomach ache', 'buikpijn', ['belly ache']],
+  ['guest', 'gast', ['visitor']],
+  ['party', 'feest', ['celebration']],
+  ['christmas', 'kerstmis', ['Xmas']],
+  ['wrap', 'inpakken', ['wrap up']],
+  ['sale', 'uitverkoop', ['sales']],
+  ['expensive', 'duur', ['costly', 'pricey']],
+  ['try on', 'passen (kleding)', ['fit']],
+  ["bakery", "bakkerij", ["baker's"]],
+  ['clever', 'slim', ['intelligent', 'bright']],
+  ['brave', 'dapper', ['courageous']],
+  ['kind', 'aardig', ['friendly']],
+  ['cheerful', 'vrolijk', ['merry', 'joyful']],
+  ['selfish', 'egoïstisch', ['egoistic', 'self-centred']],
+  ['shy', 'verlegen', ['timid']],
+  ['abroad', 'in het buitenland', ['overseas']],
+  ['holiday', 'vakantie', ['holidays']],
+  ['sightseeing', 'bezienswaardigheden bekijken', ['go sightseeing']],
+  ['far', 'ver', ['far away']],
+  ['forest', 'bos', ['wood']],
+  ['huge', 'enorm', ['gigantic', 'giant', 'immense', 'massive']],
+  ['tiny', 'piepklein', ['very little', 'minuscule']],
+  ['rubbish', 'afval', ['waste']],
+  ['save', 'redden', ['rescue']],
+  ['screen', 'scherm', ['display']],
+  ['headphones', 'koptelefoon', ['headphone', 'headset']],
+  ['do the dishes', 'afwassen', ['wash the dishes', 'do the washing up']],
+  ['neighbourhood', 'buurt', ['district', 'area']],
+  ['lawn', 'gazon', ['grass']],
+  ['tidy up', 'opruimen', ['clean up']],
+  ['shower', 'bui', ['rain shower']],
+  ['freezing', 'ijskoud', ['ice-cold', 'ice cold', 'freezing cold', 'icy']],
+  ['apologise', 'sorry zeggen', ['say sorry']],
+  ['jealous', 'jaloers', ['envious']],
+  ['argue', 'ruziemaken', ['fight', 'have an argument']],
+  ['lonely', 'eenzaam', ['lonesome']],
+  ['countryside', 'platteland', ['country', 'the country']],
+  ['glasses', 'bril', ['spectacles']],
+  ['fashionable', 'modieus', ['stylish', 'in fashion']],
+  ['jumper', 'trui', ['jersey']],
+  ['loose', 'wijd', ['wide']],
+  ['field', 'veld', ['meadow', 'pasture']],
+  ['beak', 'snavel', ['bill']],
+  ['fur', 'vacht', ['coat']],
+  ['delicious', 'heerlijk', ['yummy']],
+  ['starving', 'uitgehongerd', ['starved', 'famished']],
+  ['chop', 'fijnsnijden', ['cut up', 'chop up']],
+  ['heat up', 'opwarmen', ['heat', 'warm', 'reheat']],
+  ['raw', 'rauw', ['uncooked']],
+  ['trophy', 'beker', ['cup']],
+  ['referee', 'scheidsrechter', ['umpire']],
+  ['funny', 'grappig', ['amusing', 'humorous']],
+  ['awful', 'vreselijk', ['horrible', 'dreadful']],
+  ['scary', 'eng', ['creepy', 'spooky']],
+  ['exciting', 'spannend', ['tense', 'gripping']],
+  ['lyrics', 'songtekst', ['song lyrics']],
+  ['release', 'uitbrengen', ['bring out']],
+  ['salary', 'salaris', ['wage', 'wages']],
+  ['hard-working', 'hardwerkend', ['hardworking']],
+  ['part-time', 'parttime', ['part time']],
+  ['reliable', 'betrouwbaar', ['dependable']],
+  ['exercise', 'bewegen', ['work out', 'move']],
+  ['stressed', 'gestrest', ['stressed out']],
+  ['improve', 'verbeteren', ['enhance']],
+  ['refund', 'je geld terug', ['money back']],
+  ['bargain', 'koopje', ['good deal']],
+  ['discount', 'korting', ['reduction']],
+  ['pay back', 'terugbetalen', ['refund']],
+  ['shout', 'schreeuwen', ['scream']],
+  ['reply', 'antwoorden', ['respond']],
+  ['path', 'pad', ['trail', 'track']],
+  ['explore', 'verkennen', ['discover']],
+  ['ancient', 'eeuwenoud', ['centuries old']],
+  ['chase', 'achtervolgen', ['pursue']],
+  ['enter', 'binnengaan', ['go inside']],
+  ['reduce', 'verminderen', ['decrease', 'lower']],
+  ['increase', 'toenemen', ['grow', 'go up']],
+  ['preserve', 'behouden', ['maintain', 'keep']],
+  ['flood', 'overstroming', ['flooding']],
+  ['emission', 'uitstoot', ['emissions']],
+  ['harmful', 'schadelijk', ['detrimental']],
+  ['delete', 'verwijderen', ['erase']],
+  ['repair', 'repareren', ['mend']],
+  ['socket', 'stopcontact', ['outlet', 'power socket', 'plug socket']],
+  ['cable', 'kabel', ['cord']],
+  ['sightseeing', 'bezienswaardigheden bekijken', ['go sightseeing']],
+  ['abroad', 'in of naar het buitenland', ['overseas']],
+  ['crowded', 'druk', ['busy']],
+  ['issue', 'kwestie', ['matter']],
+  ['decrease', 'afnemen', ['reduce', 'diminish']],
+  ['hire', 'aannemen (personeel)', ['recruit', 'take on']],
+  ['salary', 'salaris', ['pay', 'wages']],
+  ['achieve', 'bereiken', ['reach', 'attain']],
+  ['qualification', 'kwalificatie', ['diploma']],
+  ['employee', 'werknemer', ['worker']],
+  ['apprenticeship', 'leerwerktraject', ['traineeship']],
+  ['cure', 'genezen', ['heal', 'medicine']],
+  ['research', 'onderzoek', ['investigation']],
+  ['increase', 'toename', ['growth']],
+  ['accurate', 'nauwkeurig', ['exact']],
+  ['common', 'veelvoorkomend', ['frequent']],
+  ['consequence', 'gevolg', ['effect', 'outcome']],
+  ['obvious', 'duidelijk', ['clear']],
+  ['significant', 'aanzienlijk', ['important', 'substantial']],
+  ['reject', 'verwerpen', ['turn down']],
+  ['assume', 'aannemen', ['presume']],
+  ['argue', 'betogen', ['quarrel']],
+  ['emphasise', 'benadrukken', ['underline', 'highlight']],
+  ['claim', 'beweren', ['allege']],
+  ['controversial', 'omstreden', ['contested']],
+  ['decline', 'afname', ['reduction']],
+  ['prosperous', 'welvarend', ['affluent', 'well-off']],
+  ['surveillance', 'toezicht', ['supervision']],
+  ['welfare', 'welzijn', ['social security', 'well-being', 'wellbeing']],
+  ['oppose', 'zich verzetten tegen', ['object to']],
+  ['abolish', 'afschaffen', ['do away with']],
+  ['laundry', 'was (wasgoed)', ['washing']],
+  ['smart', 'netjes gekleed', ['well dressed']],
+  ['notion', 'begrip', ['concept']],
+  ['diminish', 'verminderen', ['decrease', 'reduce', 'decline']],
+  ['mitigate', 'verzachten', ['soften', 'limit']],
+  ['substantial', 'aanzienlijk', ['significant']],
+  ['detrimental', 'schadelijk', ['damaging']],
+  ['profound', 'diepgaand', ['in-depth', 'thorough']],
+  ['plausible', 'aannemelijk', ['believable']],
+  ['coherent', 'samenhangend', ['cohesive']],
+  ['advocate', 'pleitbezorger', ['proponent']],
+  ['fall through', 'niet doorgaan', ['fail']],
+  ['bring about', 'teweegbrengen', ['give rise to']],
+  ['carry out', 'uitvoeren', ['perform', 'execute', 'implement']],
+  ['stem from', 'voortkomen uit', ['result from', 'originate from', 'come from']],
+  ['come across', 'tegenkomen', ['run into', 'meet']],
+  ['cut back on', 'bezuinigen op', ['cut down on']],
+  ['look into', 'onderzoeken', ['examine', 'research']],
+  ['give in', 'toegeven', ['give way']],
+  ['back up', 'ondersteunen', ['substantiate']],
+  ['set out', 'uiteenzetten', ['set off']],
+  ['countryside', 'platteland', ['country']],
+  ['significant', 'aanzienlijk', ['substantial']],
+  ['substantial', 'aanzienlijk', ['significant', 'sizeable']],
+  ['diminish', 'verminderen', ['decrease']],
+  ['detrimental', 'schadelijk', ['damaging']],
+  ['carry out', 'uitvoeren', ['conduct']],
+  ['put forward', 'voorstellen', ['propose', 'present']],
+  ['fall through', 'niet doorgaan', ['fail']],
+  ['call off', 'afgelasten', ['cancel']],
+  ['give in', 'toegeven', ['give way']],
+  ['cut back on', 'bezuinigen op', ['cut', 'cut down on']],
+  ['back up', 'ondersteunen', ['back']],
+  ['bring about', 'teweegbrengen', ['bring']],
+  ['come across', 'tegenkomen', ['come over']],
+  ['hard-working', 'hardwerkend', ['hardworking']],
+  ['part-time', 'parttime', ['part time']],
+  ['do the dishes', 'afwassen', ['do the washing up']],
+  ['heat up', 'opwarmen', ['heat']],
+  ['freezing', 'ijskoud', ['freezing cold']],
+  ['scary', 'eng', ['spooky']],
+  ['cable', 'kabel', ['cord']],
+  ['surveillance', 'toezicht', ['supervision']]) }
+// Tegenovergestelde typen (h___, 4 letters): een ander goed woord met dezelfde beginletter en lengte telt ook.
+const TEG_TYP_EXTRA={harm:['hurt']};
+(function(){ if(typeof LDS==='undefined') return;
+  LDS.filter(l=>l.typRel).forEach(ld=>{ const oud=ld.alt;
+    ld.alt=v=>{ const r=(oud?oud(v):[])||[]; if(!v||!v.e||v.soort!=='teg') return r; const g=String(v.e.teg||'');
+      const past=x=>x&&x!==g&&x[0]===g[0]&&x.length===g.length;
+      return [...new Set(r.concat((TEG_TYP_EXTRA[g]||[]).filter(past)))] } }) })();
+// Grammatica: per zin extra goede antwoorden. [leerdoel, begin van de zin, extra goede antwoorden].
+// Een extra antwoord telt nooit als het ook een foute keuze van die vraag is.
+const G_ALT_EXTRA=[
+  // een feit dat altijd geldt: will mag ook (zero en first conditional zijn hier allebei goed Engels)
+  ['G10.conditionals','If you heat ice, it ___',['will melt',"'ll melt"]],
+  ['G10.conditionals','If you mix blue and yellow, you ___',['will get',"'ll get"]],
+  ['G10.conditionals','If you press this button, the machine ___',['will stop',"'ll stop"]],
+  // wens over nu: was is in gewoon Engels ook goed (were is formeler)
+  ['G11.third','I wish I ___ (be) taller',['was']],
+  ['G10.conditionals','I wish I ___ (be) taller',['was']],
+  ['G11.third','If only she ___ (be) here now',['was']],
+  ['G10.conditionals','If only she ___ (be) here now',['was']],
+  // lijdende vorm: een andere tijd die bij de zin past
+  ['G10.passief','The match ___ (cancel) because of the snow',['has been cancelled','has been canceled']],
+  ['G10.passief','The windows ___ (clean) every Friday',['were cleaned']],
+  ['G10.passief','Breakfast ___ (serve) from seven to ten',['will be served']],
+  ['G10.passief','The winners ___ (announce) tomorrow',['are announced','are going to be announced']],
+  // sinds 2010 en nog steeds: ook de duurvorm
+  ['G9.perfect','My parents ___ (live) in this house since 2010',['have been living',"'ve been living","'ve lived"]]];
+// G8.bijwoord: "talk so loud" is ook goed Engels. Die zin is vervangen door een zin waar alleen gently past (e04-niv7-8.js).
+(function(){ if(typeof LDS==='undefined') return;
+  const kaal=s=>String(s==null?'':s).replace(/^@/,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const per={}; G_ALT_EXTRA.forEach(([id,zin,ex])=>{ (per[id]=per[id]||[]).push([zin,ex]) });
+  Object.keys(per).forEach(id=>{ const ld=LD[id]; if(!ld) return; const oud=ld.alt;
+    ld.alt=function(v){ const r=((oud?oud.call(this,v):[])||[]).slice(); if(!v) return r; const q=kaal(v.vraag);
+      const fs=(Array.isArray(v.fout)?v.fout:[]).map(f=>kaal(Array.isArray(f)?f[0]:f).toLowerCase());
+      per[id].forEach(([zin,ex])=>{ if(q.indexOf(zin)===0) ex.forEach(x=>{ if(!fs.includes(x.toLowerCase())&&!r.includes(x)) r.push(x) }) });
+      return r } }) })();
+// Zin goed overtypen (G7 en hoger): het gaat om de grammatica, niet om de punt aan het eind. It's telt ook voor It is.
+(function(){ if(typeof LDS==='undefined') return;
+  const PAAR=[["It is","It's"],["it is","it's"],["I am","I'm"],["He is","He's"],["he is","he's"],["She is","She's"],["she is","she's"],["They are","They're"],["they are","they're"],["We are","We're"],["we are","we're"],["You are","You're"],["you are","you're"],["do not","don't"],["does not","doesn't"],["did not","didn't"],["is not","isn't"],["are not","aren't"],["was not","wasn't"],["have not","haven't"],["has not","hasn't"],["I have","I've"],["would not","wouldn't"],["cannot","can't"],["will not","won't"]];
+  const zonderPunt=s=>s.replace(/[.!?]+$/,'');
+  LDS.filter(l=>l.verbeter).forEach(ld=>{ ld.leesteken=false; const oud=ld.alt;
+    ld.alt=v=>{ const r=((oud?oud(v):[])||[]).slice(); const g=String(ld.antw?ld.antw(v):'');
+      const basis=[g].concat(r); const uit=new Set(r);
+      basis.forEach(b=>PAAR.forEach(([vol,kort])=>{ const re=(a)=>new RegExp('\\b'+a.replace(/'/g,"'")+'\\b','g');
+        if(b.includes(vol)) uit.add(b.replace(re(vol),kort)); if(b.includes(kort)) uit.add(b.replace(new RegExp(kort.replace(/'/g,"'"),'g'),vol)) }));
+      [...uit].forEach(x=>uit.add(zonderPunt(x))); uit.delete(g); return [...uit] } }) })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de
@@ -14868,6 +15091,8 @@ function stemMislukt(){
 }
 function luisterOverslaan(){
   const it=Q&&Q.it; if(!it||!SES) return; try{ stopVoorlezen() }catch(e){}
+  // onthoud welk domein niet te maken was (niveautoets: dat domein telt dan niet als 0%, tweede controle 2-1-2027)
+  SES.luisterOver=Array.from(new Set((SES.luisterOver||[]).concat([it.dom||(LD[it.ld]||{}).dom])));
   try{ event({t:'item',sj:it.ld+'|'+it.vorm,ld:it.ld,vorm:it.vorm,niv:it.niv,skip:true,geluid:false}) }catch(e){}
   if(SES.soort==='oefen'){ if(SES.vormen&&SES.vormen.length) SES.vormen.pop(); if(SES.tw&&SES.tw.length) SES.tw.pop(); return setTimeout(volgendeItem,0) }
   // instap of toets: een vraag zonder luisteren van hetzelfde niveau, liefst hetzelfde domein
@@ -14880,6 +15105,32 @@ function luisterOverslaan(){
   if(SES.soort==='instap') SES.blok[SES.bi]=nieuw; else if(SES.items) SES.items[SES.i]=nieuw;
   setTimeout(()=>toonItem(nieuw),0);
 }
+
+// Niveautoets: een domein waarvan alle vragen zijn overgeslagen omdat het geluid niet werkte, telt niet als 0%.
+// Zijn de andere domeinen gehaald, dan krijgt het kind het niveau nog niet: eerst Luisteren met geluid. Er gaat niets terug.
+if(typeof eindeToets==='function'){ const _eindeToetsLO=eindeToets;
+  eindeToets=function(){
+    if(!SES||SES.soort!=='toets'||!SES.luisterOver||!SES.luisterOver.length) return _eindeToetsLO.apply(this,arguments);
+    const doms=SES.herk||domsVan(SES.niv).map(d=>d.id);
+    const leeg=doms.filter(d=>SES.luisterOver.includes(d)&&!SES.antw.some(a=>a.it.dom===d));
+    if(!leeg.length) return _eindeToetsLO.apply(this,arguments);
+    const rest=doms.filter(d=>!leeg.includes(d)); if(!rest.length){ SES.antw.forEach(a=>verwerkStil(a.it,a.res)); bewaar(); return luisterToetsOpen(leeg,[]) }
+    SES.herk=rest;
+    if(toetsVerlengen()) return _volgendeItem();
+    const fout=rest.filter(d=>!toetsDomeinUitslag(d).gehaald);
+    // andere domeinen niet gehaald: de gewone uitslag voor die domeinen (Luisteren blijft zoals het was)
+    if(fout.length){ SES.verlengd=SES.verlengd||[]; const v=toetsVerlengen; toetsVerlengen=()=>false; try{ return _eindeToetsLO.apply(this,arguments) } finally { toetsVerlengen=v } }
+    // alles wat te maken was, is gehaald: nog geen niveau, eerst Luisteren met geluid
+    SES.antw.forEach(a=>verwerkStil(a.it,a.res)); bewaar();
+    return luisterToetsOpen(leeg,rest) } }
+function luisterToetsOpen(leeg,gehaald){ oefenActief=false; const n=SES.niv;
+  try{ event({t:'toets',soort:'Niveautoets',niveau:n,geslaagd:false,open:leeg,geluid:false}) }catch(e){}
+  const namen=leeg.map(d=>DOM[d].naam).join(' en ');
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Niveautoets Niveau ${n}</span>
+   <h2>${gehaald.length?'De rest is gehaald!':'Deze toets telt nog niet.'}</h2>
+   <p>${esc(namen)} kon je niet maken, want het geluid werkte niet. Dat telt niet als fout.</p>
+   <p>Maak de toets nog een keer als het geluid weer werkt. Dan kun je verder.</p>
+   <div class="voet" style="justify-content:center"><button class="knop" onclick="go('home')">Naar dashboard</button></div></div></div>`}) }
 
 // ===== Docentendashboard: klassenoverzicht, leerlingdetail, hardnekkige fouten, klasinstellingen en export =====
 let DOC={code:'',data:null,klas:''};
@@ -17649,7 +17900,15 @@ nakijk=function(){
   const it=Q.it; if(it.vorm!=='zeg') return _nakijkEngels();
   const z=it.zeg, doelen=[z.doel].concat(z.ook||[]);
   const beste=Math.max(...(Q.zegAlts||[Q.zegTekst]).map(a=>Math.max(...doelen.map(d=>zegScore(a,d)))));
-  const goed=beste>=ZEG_GRENS-1e-9;
+  // tweede controle 2-1-2027: lijkt wat je zei meer (of even veel) op een foute keuze dan op het doel, dan is het niet goed
+  let foutBeste=0; try{ const ld=LD[it.ld]; if(ld&&ld.opties){ const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,'').replace(/^@/,'').replace(/\[\[|\]\]/g,'');
+    const fs=ld.opties(it.v).filter(o=>o&&!o[1]).map(o=>kaal(o[0])).filter(f=>!doelen.some(d=>zegNorm(d)===zegNorm(f)));
+    // vergelijk eerlijk in beide richtingen: een korte foute keuze die helemaal in je zin zit, is niet 'helemaal goed'
+    const wl=t=>zegNorm(t).split(' ').filter(Boolean).length||1, sym=(x,y)=>zegScore(x,y)*wl(y)/Math.max(wl(x),wl(y));
+    const alts=Q.zegAlts||[Q.zegTekst];
+    foutBeste=Math.max(0,...alts.map(x=>Math.max(0,...fs.map(f=>sym(x,f)))));
+    foutBeste=foutBeste>=Math.max(0,...alts.map(x=>Math.max(...doelen.map(d=>sym(x,d)))))-1e-9?2:0 } }catch(e){}
+  const goed=beste>=ZEG_GRENS-1e-9&&foutBeste<2;
   if(goed){ S.zegGoed=(S.zegGoed||0)+1 }
   // privacy 22-12: de herkende tekst gaat nooit naar de server (een kind kan ook iets anders zeggen). Alleen het doel als het goed was, anders bijna of fout.
   const gegeven=goed?z.doel:(beste>=ZEG_GRENS*0.6?'bijna':'fout');
@@ -17680,7 +17939,7 @@ function hardopHtml(it){
     ${S&&S.gezin&&!micToegestaan()&&!S.micUit?'<p class="klein zacht">Wil je ook met de microfoon oefenen? Vraag je ouder om hardop spreken aan te zetten.</p>':''}
     <p class="klein hardopmelding" role="status" aria-live="polite"></p></div>`;
 }
-function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.horen||Q.hardop.doel) }catch(e){} }
+function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.doel) }catch(e){} }
 function hardopKlaar(knop){
   const k=knop&&knop.closest('.hardop'); if(!k) return;
   const melding=k.querySelector('.hardopmelding');

@@ -148,7 +148,7 @@ PG({id:'G7.vraagwoorden',niv:7,dom:'G',sub:'zinsbouw',naam:'Vraagwoorden: who, w
   '@___ brothers have you got? – Two.|How many|How much§Broers kun je tellen: How many.|What§Het antwoord is een aantal: How many.',
   '@___ bag is this? – It\'s Tom\'s.|Whose|Who\'s§Who\'s = who is. Van wie = Whose.|Which§Het antwoord zegt van wie: Whose.',
   '@___ do you get to school? – By bus.|How|What§Het antwoord is een manier: How.|Where§Het antwoord is een manier: How.',
-  '@___ does it cost? – Ten pounds.|How much|How many§Geld (een bedrag): How much.|What§Je vraagt naar de prijs: How much.',
+  '@___ does it cost? – Ten pounds.|How much|How many§Geld (een bedrag): How much.|Who§Who vraagt naar een persoon. Bij een prijs: How much.',
   '@___ did you go on holiday? – To France.|Where|When§Het antwoord is een plaats: Where.|Who§Het antwoord is een plaats: Where.',
   '@___ colour do you like best, red or blue?|Which|Who§Je kiest uit twee kleuren: Which.|Where§Het gaat om een keuze: Which.',
   '@___ water do you drink every day? – About two litres.|How much|How many§Water kun je niet tellen: How much.|What§Je vraagt naar een hoeveelheid: How much.',
@@ -407,7 +407,7 @@ PGO({id:'G8.bijwoord',niv:8,dom:'G',sub:'vergelijken',naam:'Bijvoeglijk naamwoor
   '@This soup smells ___ (good).|good|well§Na smell (ruiken) komt een bijvoeglijk naamwoord: good.|goodly§good wordt nooit goodly.',
   '@He answered the question ___ (correct).|correctly|correct§Hoe beantwoordde hij de vraag? Bijwoord: correctly.|correctely§correct + ly: correctly.',
   '@It\'s a ___ (slow) train, so we\'ll be late.|slow|slowly§Het zegt iets over train (een zelfstandig naamwoord).|slower§Er wordt niets vergeleken.',
-  '@Don\'t talk so ___ (loud). The baby is sleeping.|loudly|loud§Hoe praat je? Bijwoord: loudly.|louder§Er staat so, er wordt niets vergeleken.',
+  '@He closed the door ___ (gentle), so the baby didn\'t wake up.|gently|gentle§Hoe deed hij de deur dicht? Bijwoord: gently.|gentlely§Bij gentle valt de e weg: gently.',
   '@She works very ___ (hard).|hard|hardly§hard blijft hard. Hardly betekent bijna niet.|harder§Er wordt niets vergeleken.']);
 SBE({id:'G8.saboteur',niv:8,dom:'G',sub:'schrijven',naam:'Vind de fout in de tekst',tag:'grammatica',
   uitleg:'Lees de tekst zin voor zin. Let op de tijd (verleden of nu), de -s bij he/she/it, much/many en de plaats van always/never.'},[

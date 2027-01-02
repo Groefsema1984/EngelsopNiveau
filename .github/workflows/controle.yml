@@ -114,6 +114,9 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/aanpaktest.js
+          node tools/tikhoordetest.js
+          node tools/herstel2test.js
+          node tools/zeggrenstest.js
           node tools/opdrachtvormtest.js
           node tools/dagantwoordtest.js
           node tools/schematest.js
