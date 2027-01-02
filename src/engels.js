@@ -106,7 +106,15 @@ nakijk=function(){
   const it=Q.it; if(it.vorm!=='zeg') return _nakijkEngels();
   const z=it.zeg, doelen=[z.doel].concat(z.ook||[]);
   const beste=Math.max(...(Q.zegAlts||[Q.zegTekst]).map(a=>Math.max(...doelen.map(d=>zegScore(a,d)))));
-  const goed=beste>=ZEG_GRENS-1e-9;
+  // tweede controle 2-1-2027: lijkt wat je zei meer (of even veel) op een foute keuze dan op het doel, dan is het niet goed
+  let foutBeste=0; try{ const ld=LD[it.ld]; if(ld&&ld.opties){ const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,'').replace(/^@/,'').replace(/\[\[|\]\]/g,'');
+    const fs=ld.opties(it.v).filter(o=>o&&!o[1]).map(o=>kaal(o[0])).filter(f=>!doelen.some(d=>zegNorm(d)===zegNorm(f)));
+    // vergelijk eerlijk in beide richtingen: een korte foute keuze die helemaal in je zin zit, is niet 'helemaal goed'
+    const wl=t=>zegNorm(t).split(' ').filter(Boolean).length||1, sym=(x,y)=>zegScore(x,y)*wl(y)/Math.max(wl(x),wl(y));
+    const alts=Q.zegAlts||[Q.zegTekst];
+    foutBeste=Math.max(0,...alts.map(x=>Math.max(0,...fs.map(f=>sym(x,f)))));
+    foutBeste=foutBeste>=Math.max(0,...alts.map(x=>Math.max(...doelen.map(d=>sym(x,d)))))-1e-9?2:0 } }catch(e){}
+  const goed=beste>=ZEG_GRENS-1e-9&&foutBeste<2;
   if(goed){ S.zegGoed=(S.zegGoed||0)+1 }
   // privacy 22-12: de herkende tekst gaat nooit naar de server (een kind kan ook iets anders zeggen). Alleen het doel als het goed was, anders bijna of fout.
   const gegeven=goed?z.doel:(beste>=ZEG_GRENS*0.6?'bijna':'fout');
@@ -137,7 +145,7 @@ function hardopHtml(it){
     ${S&&S.gezin&&!micToegestaan()&&!S.micUit?'<p class="klein zacht">Wil je ook met de microfoon oefenen? Vraag je ouder om hardop spreken aan te zetten.</p>':''}
     <p class="klein hardopmelding" role="status" aria-live="polite"></p></div>`;
 }
-function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.horen||Q.hardop.doel) }catch(e){} }
+function hardopVoorbeeld(){ try{ if(Q&&Q.hardop) spreek(Q.hardop.doel) }catch(e){} }
 function hardopKlaar(knop){
   const k=knop&&knop.closest('.hardop'); if(!k) return;
   const melding=k.querySelector('.hardopmelding');

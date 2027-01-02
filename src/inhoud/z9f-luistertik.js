@@ -67,8 +67,13 @@
     ld.luisterTik=true; n++;
   }
   // de twee zinnen worden voorgelezen (dictee), niet de plaatjes
+  const TIK_GEHOORD=new WeakMap();
   const _maakItemLT=maakItem;
   maakItem=function(id,opt={}){ const it=_maakItemLT(id,opt); const ld=LD[id];
-    if(ld&&ld.luisterTik&&it.vorm==='tik'&&it.tik){ it.dictee=it.tik.audio; it.vraag=it.tik.vraag }
+    if(ld&&ld.luisterTik&&it.vorm==='tik'&&it.tik){ it.dictee=it.tik.audio; it.vraag=it.tik.vraag;
+      // tweede controle 2-1-2027: onder "Je hoorde" staan de zinnen die echt klonken, niet de zin van het gewone item
+      if(it.v&&typeof it.v==='object') TIK_GEHOORD.set(it.v,it.tik.audio) }
     return it };
+  LDS.filter(l=>l.luisterTik&&l.goedUitleg).forEach(l=>{ const g=l.goedUitleg;
+    l.goedUitleg=v=>v&&TIK_GEHOORD.has(v)?(l.niv>=3?`Je hoorde: ${E(esc(TIK_GEHOORD.get(v)))}`:''):g(v) });
 })();

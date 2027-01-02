@@ -26,7 +26,12 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     klaar().click(); const leeg=(S.hardop||0)-n0; const mLeeg=document.querySelector('#qfb .hardopmelding').textContent;
     document.querySelector('#qfb .hardopvink input').click(); klaar().click();
     const act=document.activeElement;
-    return {id,a,c,d,e,f,g,h,vaak,leeg,mLeeg,teller:(S.hardop||0)-n0,focusStatus:!!(act&&act.getAttribute('role')==='status'&&/Goed bezig/.test(act.textContent)),doel:LD[id].zeg(maak('oefen').v).doel};
+    // de knop "Luister naar het voorbeeld" leest de zin die het kind moet zeggen, niet de vraag van de ander (tweede controle 2-1-2027)
+    const gezegd=[]; const sp0=window.spreek; window.spreek=t=>gezegd.push(t); const hv=[]; 
+    for(const lid of Object.keys(LD).filter(k=>LD[k].zeg&&LD[k].opties)){ const it=maakItem(lid,{seed:3,trede:3,vorm:'mc',bron:'oefen'}); let z; try{ z=LD[lid].zeg(it.v) }catch(e){ continue }
+      if(!z||!z.doel) continue; Q={it,hardop:z}; gezegd.length=0; hardopVoorbeeld(); if(gezegd[0]!==z.doel) hv.push(lid+': '+gezegd[0]+' / '+z.doel) }
+    window.spreek=sp0;
+    return {id,a,c,d,e,f,g,h,vaak,leeg,mLeeg,teller:(S.hardop||0)-n0,focusStatus:!!(act&&act.getAttribute('role')==='status'&&/Goed bezig/.test(act.textContent)),doel:LD[id].zeg(maak('oefen').v).doel,hv};
   });
   ok(!!r.id,'spreekleerdoel gevonden ('+r.id+')');
   ok(r.a.kaart&&r.a.vinkjes===3,'microfoon uit: kaartje "Zeg het hardop" met 3 vinkjes');
@@ -40,6 +45,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(r.leeg===0&&/vink/.test(r.mLeeg),'Klaar zonder vinkje telt niet en zegt wat je moet doen');
   ok(r.teller===1,'Klaar met een vinkje telt alleen een getal');
   ok(r.focusStatus,'na Klaar staat de focus op de bevestiging (schermlezer hoort hem)');
+  ok(!r.hv.length,'Luister naar het voorbeeld leest de zin die je moet zeggen '+r.hv.slice(0,3).join(' | '));
   ok(!errs.length,'geen fouten in de pagina '+errs.join(' | '));
   await b.close();
   if(fouten){ console.log('✗ hardoptest: '+fouten+' fouten'); process.exit(1) }

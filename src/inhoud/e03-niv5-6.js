@@ -91,7 +91,7 @@ TEKSTE(5,{titel:'How to make a fruit smoothie',tekst:['You need: 1 banana, a han
   ['hoofdzaak','Wat voor tekst is dit?','een recept','een verhaal§Een verhaal heeft personen en iets wat er gebeurt. Hier staan ingrediënten en stappen.','een reclame§Reclame wil je iets laten kopen. Deze tekst legt uit hoe je iets maakt.','een brief§Een brief begint met een aanhef zoals Dear of Hi.']]});
 
 // ---------- Niveau 5: grammatica en schrijven ----------
-PGO({id:'G5.simple',niv:5,dom:'G',sub:'werkwoorden',naam:'Present simple: he plays, she watches',opdracht:'Kies of schrijf de goede vorm.',
+PGO({id:'G5.simple',niv:5,dom:'G',sub:'werkwoorden',naam:'Present simple: he plays, she watches',opdracht:'Kies of schrijf de goede vorm van de present simple.',
   uitleg:'Present simple gebruik je voor gewoontes en feiten ([[every day, always, often]]). Bij he, she, it (en één persoon of ding) komt er <b>-s</b> achter het werkwoord: [[she plays]]. Na s, sh, ch, x, o: <b>-es</b> ([[watches, goes]]). Medeklinker + y: <b>-ies</b> ([[studies]]). [[have → has]].'},[
   '@My sister ___ (play) tennis every Saturday.|plays|play§Bij my sister (she) komt er een -s achter.|playes§play krijgt gewoon -s: plays.',
   '@Tom ___ (watch) TV every evening.|watches|watchs§Na ch komt -es.|watch§Bij Tom (he) komt er -es achter.',
@@ -122,7 +122,7 @@ PGO({id:'G5.ontkennen',niv:5,dom:'G',sub:'werkwoorden',naam:'don\'t en doesn\'t'
   '@I ___ know the answer.|don\'t|doesn\'t§Bij I hoort don\'t.|am not§Bij know (een gewoon werkwoord) gebruik je don\'t.',
   '@This bus ___ stop here.|doesn\'t|don\'t§This bus (it): doesn\'t.|not§It not stop kan niet: doesn\'t.',
   '@My friends ___ watch the news.|don\'t|doesn\'t§My friends (they): don\'t.|aren\'t§Bij watch (een gewoon werkwoord) gebruik je don\'t.']);
-PGO({id:'G5.continuous',niv:5,dom:'G',sub:'werkwoorden',naam:'Present continuous: wat gebeurt er nu?',opdracht:'Kies of schrijf de goede vorm.',
+PGO({id:'G5.continuous',niv:5,dom:'G',sub:'werkwoorden',naam:'Present continuous: wat gebeurt er nu?',opdracht:'Kies of schrijf de goede vorm van de present continuous.',
   uitleg:'Present continuous gebruik je voor iets wat nu, op dit moment, bezig is ([[now, at the moment, look!, listen!]]). Vorm: [[am / is / are + werkwoord + -ing]]: [[She is reading]]. Let op: [[sit → sitting, swim → swimming, write → writing]].'},[
   '@Look! The baby ___ (sleep).|is sleeping|sleeps§Look! Het gebeurt nu: is sleeping.|are sleeping§Bij the baby hoort is.',
   '@Listen! Someone ___ (sing).|is singing|sings§Listen! Het gebeurt nu: is singing.|singing§Je mist is.',
