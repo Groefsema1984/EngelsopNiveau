@@ -156,7 +156,7 @@ function speelOpname(z,taal='en',src){
   return new Promise(klaar=>{
     let af=false; const k=x=>{ if(af) return; af=true; OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
     try{ const a=OPNAME.el||(OPNAME.el=new Audio()); STEM.audio=a; if(LBALK.aan&&LBALK.bron) LBALK.bron.audio=a;
-      a.onended=()=>k(true); a.onerror=()=>k(false);
+      a.onended=()=>k(true); a.onerror=()=>k(false); a.onplaying=()=>{ try{ STEM.gespeeld=Date.now() }catch(e){} };
       a.src=src||(OPNAME_MAP+taal+'/'+zinSleutel(z)+'.mp3');
       const r=leesLangzaam()?.85:1; try{ a.preservesPitch=true; a.defaultPlaybackRate=r; a.playbackRate=r }catch(e){}
       const p=a.play(); if(p&&p.catch) p.catch(()=>k(false));
@@ -301,7 +301,7 @@ async function stemRoos(t){
       try{ if(cache) await cache.put(url,new Response(blob.slice(0),{headers:{'Content-Type':blob.type}})) }catch(e){}
     }
     if(!STEM.bezig) return true;   // intussen gestopt
-    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; try{ a.preservesPitch=true; a.playbackRate=roosTempo() }catch(e){} a.onended=()=>{ STEM.bezig=false; STEM.audio=null };
+    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; try{ a.preservesPitch=true; a.playbackRate=roosTempo() }catch(e){} a.onended=()=>{ STEM.bezig=false; STEM.audio=null }; a.onplaying=()=>{ try{ STEM.gespeeld=Date.now() }catch(e){} };
     await a.play(); if(!STEM.actief){ STEM.actief=true; try{ localStorage.setItem('eon-stem-actief','1') }catch(e){} } return true;
   }catch(e){ return false }
 }

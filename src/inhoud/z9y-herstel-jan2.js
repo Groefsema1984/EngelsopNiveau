@@ -210,3 +210,19 @@ const G_ALT_EXTRA=[
         // 's kan ook has zijn (He's been, It's got): dan niet naar is omzetten (keuring 16)
         if(b.includes(kort)&&!(/'s$/.test(kort)&&new RegExp(kort+"\\s+(been|got|gone|\\w+ed|\\w+en)\\b").test(b))) uit.add(b.replace(new RegExp(kort.replace(/'/g,"'"),'g'),vol)) }));
       [...uit].forEach(x=>uit.add(zonderPunt(x))); uit.delete(g); return [...uit] } }) })();
+// Woord op de open plek: is het antwoord meer dan één woord (try on, heat up), dan staat dat bij de vraag (tweede controle 2-1-2027).
+(function(){ if(typeof LDS==='undefined'||typeof maakItem!=='function') return;
+  const ctx=new Set(LDS.filter(l=>l.dom==='W'&&/\.context$/.test(l.id)).map(l=>l.id));
+  const tel=['','','twee','drie','vier'];
+  const _maakItemMW=maakItem;
+  maakItem=function(id,opt={}){ const it=_maakItemMW(id,opt);
+    try{ if(ctx.has(id)&&it&&it.v&&it.v.e&&typeof it.vraag==='string'){ const n=String(it.v.e.w||'').trim().split(/\s+/).length;
+      if(n>=2&&n<=4&&!/woorden\)/.test(it.vraag)) it.vraag=it.vraag.replace(/(Welk Engels woord past op de open plek\?)/,'$1 ('+tel[n]+' woorden)') } }catch(e){}
+    return it } })();
+// "If I was you": telt niet goed (op school en in toetsen leer je were), maar het kind krijgt een vriendelijke uitleg (tweede controle 2-1-2027).
+(function(){ if(typeof LD==='undefined') return;
+  ['G10.conditionals','G11.third'].forEach(id=>{ const ld=LD[id]; if(!ld||typeof ld.fouten!=='function') return; const oud=ld.fouten;
+    ld.fouten=function(v){ const r=(oud.call(this,v)||[]).slice(); const q=String(v&&v.vraag||'');
+      if(/If I ___ \(be\) you/.test(q)&&!r.some(f=>String(f[0]).toLowerCase()==='was'))
+        r.push(['was','Bijna! In gewoon Engels zeggen mensen ook "If I was you". Op school en in toetsen leer je: If I were you.','tijd']);
+      return r } }) })();

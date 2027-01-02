@@ -174,7 +174,7 @@ spellingEN(3,'woorden','Bekende woorden schrijven','Engelse woorden schrijf je v
   'friend|She is my best ~.|frend,freind,frient|Let op de i: f-r-i-e-n-d.',
   'white|The snow is ~.|wite,whait,wihte|Na de w komt een h: w-h-i-t-e.',
   'brother|My ~ is ten.|bruther,brather,brothr|De u-klank schrijf je hier als o: b-r-o-t-h-e-r.',
-  'water|I drink ~.|woter,watter,wather|w-a-t-e-r, met één t.',
+  'water|I drink ~.|woter,watter,wather|Je schrijft w-a-t-e-r.',
   'teacher|Listen to the ~.|tiecher,teacer,teatcher|De ie-klank schrijf je als ea: t-e-a-c-h-e-r.',
   'apple|I eat an ~.|appel,aple,appl|In het Engels eindigt het woord op le: a-p-p-l-e.']);
 

@@ -26,6 +26,38 @@ const {chromium}=require('playwright');
   // een gewone vraag krijgt geen knop
   if(klas==='groep 6'){ await p.evaluate(()=>{ if(!isLuistervraag(Q.it)) stemMislukt() }); if(await p.$('#luisterOver')) fout.push('knop bij een vraag zonder luisteren') }
   await c.close() }
+  // knop na 8 seconden zonder geluid (ook als afspelen blijft wachten), direct onder Luister nog een keer; instaptoets: na 2 keer
+  // overslaan geen luistervragen meer en geen niveau voor Luisteren; vervanger volgens de toetsregels (tweede controle 2-1-2027)
+  { const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+    await c.addInitScript(()=>{ HTMLMediaElement.prototype.play=function(){ return new Promise(()=>{}) }; try{ speechSynthesis.speak=()=>{} }catch(e){} window.EON_ENDPOINT='';
+      localStorage.setItem('engniveau-v1',JSON.stringify({id:'T3',code:'X',naam:'Test',klas:'groep 6',niv:3,max:3,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{}})) });
+    await c.route(/\/stem\/|supabase/,r=>r.abort()); const p=await c.newPage(); p.on('pageerror',e=>fout.push('paginafout: '+e.message));
+    await p.goto('http://127.0.0.1:8765/index.html'); await p.waitForTimeout(800);
+    await p.evaluate(()=>{ startInstap(); const l=LDS.find(l=>l.dom==='K'&&l.niv===SES.k&&toetsLds(SES.k,'K').includes(l)); const it=maakItem(l.id,{trede:3,bron:'instap'}); SES.blok[SES.bi]=it; toonItem(it) });
+    await p.waitForTimeout(9000);
+    const k=await p.evaluate(()=>{ const b=document.querySelector('#luisterOver'); return {er:!!b,onder:!!(b&&b.previousElementSibling&&b.previousElementSibling.classList.contains('dicteeknop')),dk:!!document.querySelector('.dicteeknop')} });
+    if(!k.er) fout.push('na 8 seconden zonder geluid nog geen knop Ik hoor niets');
+    else if(k.dk&&!k.onder) fout.push('knop Ik hoor niets staat niet onder Luister nog een keer');
+    const r=await p.evaluate(async()=>{ const w=ms=>new Promise(k=>setTimeout(k,ms)); const vervangers=[];
+      for(let i=0;i<2;i++){ const l=LDS.find(l=>l.dom==='K'&&l.niv===SES.k); const it=maakItem(l.id,{trede:3,bron:'instap'}); SES.blok[SES.bi]=it; Q={it,keuze:null,klaar:false}; luisterOverslaan(); await w(50); vervangers.push(Q.it.ld) }
+      const doms=[]; for(let i=0;i<12;i++){ instapVraag(); doms.push(SES.blok[SES.bi].dom||LD[SES.blok[SES.bi].ld].dom) }
+      SES.log=SES.log.concat(Array.from({length:6},()=>({niv:SES.k,dom:'W',goed:true}))); instapKlaar(SES.k); await w(100);
+      return {geen:!!(S.plaatsing&&S.plaatsing.zonderGeluid),K:S.plaatsing&&S.plaatsing.profiel&&('K' in S.plaatsing.profiel),doms,vervangers,
+        oefen:vervangers.filter(id=>LD[id]&&LD[id].oefen)} });
+    if(r.doms.includes('K')) fout.push('instaptoets: na 2 keer overslaan toch weer luistervragen ('+r.doms.join(',')+')');
+    if(r.K||!r.geen) fout.push('instaptoets zonder geluid: Luisteren krijgt toch een niveau');
+    if(r.oefen.length) fout.push('vervanger is een oefenleerdoel dat niet in een toets mag: '+r.oefen.join(','));
+    await c.close() }
+  // geluid werkt wel (losse new Audio(), buiten de pagina): dan na 8 seconden GEEN knop (keuring 16 PR 173)
+  { const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+    await c.addInitScript(()=>{ HTMLMediaElement.prototype.play=function(){ const a=this; setTimeout(()=>{ try{ Object.defineProperty(a,'paused',{value:false,configurable:true}) }catch(e){} a.dispatchEvent(new Event('playing')) },200); return Promise.resolve() }; window.EON_ENDPOINT='';
+      localStorage.setItem('engniveau-v1',JSON.stringify({id:'T4',code:'X',naam:'Test',klas:'groep 6',niv:3,max:3,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{}})) });
+    await c.route(/supabase/,r=>r.abort()); const p=await c.newPage(); p.on('pageerror',e=>fout.push('paginafout: '+e.message));
+    await p.goto('http://127.0.0.1:8765/index.html'); await p.waitForTimeout(800);
+    await p.evaluate(()=>{ startInstap(); const l=LDS.find(l=>l.dom==='K'&&l.niv===SES.k); const it=maakItem(l.id,{trede:3,bron:'instap'}); SES.blok[SES.bi]=it; toonItem(it); spreekDictee() });
+    await p.waitForTimeout(9000);
+    if(await p.$('#luisterOver')) fout.push('knop Ik hoor niets terwijl het geluid speelt (losse Audio)');
+    await c.close() }
   // niveautoets: alle luistervragen overgeslagen, de rest goed -> Luisteren telt niet als 0%, geen niveau, niets terug (tweede controle 2-1-2027)
   { const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
     await c.addInitScript(()=>{ HTMLMediaElement.prototype.play=function(){ return Promise.reject(new Error('geen geluid')) }; window.EON_ENDPOINT='';

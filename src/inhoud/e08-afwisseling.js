@@ -25,7 +25,7 @@ function bouwEN(niv,naam,uitleg,regels){
 // ---------- niveau 3 (groep 5) ----------
 tikEN(3,'Tik de foute vorm aan: am, is, are, has, have','Bij [[I]] hoort [[am]]. Bij [[he, she, it]] en één ding hoort [[is]] en [[has]]. Bij [[you, we, they]] en meer dingen hoort [[are]] en [[have]].',[
   'I *is* nine years old.|Bij [[I]] hoort [[am]]: [[I am nine years old.]]|vorm',
-  'My cat *are* black.|Eén kat: [[is]]. [[My cat is black.]]|vorm',
+  'My two cats *is* black.|Twee katten: [[are]]. [[My two cats are black.]]|vorm',
   'We *is* in the garden.|Bij [[we]] hoort [[are]]: [[We are in the garden.]]|vorm',
   'She *have* a red bike.|Bij [[she]] hoort [[has]]: [[She has a red bike.]]|s3',
   'They *has* two dogs.|Bij [[they]] hoort [[have]]: [[They have two dogs.]]|vorm',
