@@ -78,6 +78,7 @@ const UITGEZET = [
 ];
 // door de maandcontrole nagekeken en in orde bevonden: niet meer automatisch uitzetten
 const VRIJGEGEVEN = [
+  'vq:1ip3pk5', // G7.vraagwoorden, Where did you go on holiday (maandcontrole 2-1-2027)
 ];
 // vaste code per vraag: vraagtekst + goed antwoord (de vraagtekst alleen is vaak gelijk, bv. "Welke zin is goed?")
 function vraagCode(it){
