@@ -11,68 +11,61 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px}
 h1,h2{font-family:var(--kop);line-height:1.25}
-h1{font-size:22px;margin:4px 0 4px}
+h1{font-size:22px;margin:4px 0}
 h2{font-size:18px;margin:18px 0 8px}
 .proefband{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:14px}
 .kaart{background:var(--kaart);border:1px solid var(--lijn);border-radius:12px;padding:14px;margin:10px 0}
-.casussen{display:grid;gap:10px}
-.casus{display:block;width:100%;text-align:left;background:var(--kaart);border:2px solid var(--lijn);border-radius:12px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
-.casus:hover,.casus:focus-visible{border-color:var(--acc)}
-.casus b{display:block;font-family:var(--kop)}
-.casus small{color:#5a6277}
-label{display:block;font-weight:600;margin:10px 0 4px}
-input[type=text],select{width:100%;font:inherit;padding:10px;border:2px solid var(--lijn);border-radius:10px;background:#fff;color:var(--ink)}
+.plekken{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.plek{display:block;width:100%;text-align:left;background:var(--kaart);border:2px solid var(--lijn);border-radius:12px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;min-height:76px}
+.plek:hover,.plek:focus-visible{border-color:var(--acc)}
+.plek b{display:block;font-family:var(--kop)}
+.plek small{color:#5a6277}
+.vink{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--lijn)}
+.vink:last-child{border-bottom:0}
+.vink input{width:22px;height:22px;margin-top:2px;flex:none}
 .knop{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 16px;background:var(--acc);color:#fff;cursor:pointer;min-height:48px}
 .knop.licht{background:var(--zacht);color:var(--acc)}
-.knop:disabled{opacity:.5;cursor:default}
 .rij{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .doel{background:var(--zacht);border-radius:10px;padding:10px 12px}
 .doel ul{margin:6px 0 0;padding-left:20px}
 .doel li.af{color:var(--goed)}
 .doel li.af::marker{content:"✓ "}
 .gesprek{display:flex;flex-direction:column;gap:8px;margin:12px 0}
-.bel{max-width:85%;padding:10px 12px;border-radius:14px;white-space:pre-wrap}
+.bel{max-width:85%;padding:10px 12px;border-radius:14px}
 .bel.partner{background:var(--kaart);border:1px solid var(--lijn);align-self:flex-start}
 .bel.kind{background:var(--acc);color:#fff;align-self:flex-end}
 .bel .wie{display:block;font-size:12px;opacity:.75;font-weight:600}
-.bel button{margin-top:6px;font:inherit;font-size:14px;background:none;border:0;color:var(--acc);cursor:pointer;padding:0}
+.bel button{display:block;margin-top:6px;font:inherit;font-size:14px;background:none;border:0;color:var(--acc);cursor:pointer;padding:0}
 .live{min-height:2.2em;border:2px dashed var(--lijn);border-radius:10px;padding:8px 10px;color:#5a6277;font-style:italic}
 .live.bezig{border-color:var(--acc);color:var(--ink);font-style:normal}
-.mic{font-size:18px}
 .mic.aan{background:#c62828}
-.hulp{font-size:15px}
+input[type=text]{font:inherit;padding:10px;border:2px solid var(--lijn);border-radius:10px;background:#fff;color:var(--ink)}
+.hulp{font-size:15px;margin-top:6px}
 .hulp button{font:inherit;font-size:15px;background:var(--zacht);color:var(--ink);border:1px solid var(--lijn);border-radius:8px;padding:6px 10px;margin:4px 4px 0 0;cursor:pointer}
 .melding{font-size:14px;color:#8a4b00}
-.stand{font-size:13px;color:#5a6277}
 .verborgen{display:none}
 </style>
 </head>
 <body>
 <main>
-<div class="proefband"><b>Proefversie voor Sander.</b> Deze pagina staat buiten de app. Op Niveau bewaart niets: geen stem, geen tekst, geen gesprek. Bij het vrije gesprek gaat de tekst naar Claude (Anthropic); die wist hem binnen 30 dagen, of later als hun controle misbruik vermoedt.</div>
+<div class="proefband"><b>Proefversie voor Sander.</b> Deze pagina staat los van de app. Er wordt niets bewaard. Het werkt zonder AI en kost niets.</div>
 
 <section id="kies">
   <h1>Oefengesprek in het Engels</h1>
   <p>Je praat Engels met de computer. Jij zegt iets, je ziet je zin op het scherm, en de computer praat terug.</p>
-  <h2>Kies een gesprek</h2>
-  <div class="casussen" id="casussen"></div>
-  <h2>Of maak je eigen gesprek</h2>
+  <h2>Kies waar je bent</h2>
+  <div class="plekken" id="plekken"></div>
+</section>
+
+<section id="klaarzetten" class="verborgen">
+  <h1 id="kTitel"></h1>
+  <p id="kUitleg"></p>
   <div class="kaart">
-    <p class="hulp" style="margin-top:0">Verzin een situatie. Schrijf niets over jezelf: geen naam, school of adres.</p>
-    <label for="eRol">Wie is de computer?</label>
-    <input type="text" id="eRol" maxlength="60" placeholder="bijvoorbeeld: a waiter in a pizza restaurant">
-    <label for="ePlek">Waar ben je?</label>
-    <input type="text" id="ePlek" maxlength="60" placeholder="bijvoorbeeld: in Rome, on holiday">
-    <label for="eDoel">Wat wil jij bereiken?</label>
-    <input type="text" id="eDoel" maxlength="80" placeholder="bijvoorbeeld: order a pizza and a drink">
-    <label for="eNiv">Niveau</label>
-    <select id="eNiv"><option value="A1">Makkelijk (groep 6-7)</option><option value="A2" selected>Gemiddeld (groep 8, brugklas)</option><option value="B1">Moeilijker (vo)</option></select>
-    <label for="eCode">Proefcode (alleen voor Sander)</label>
-    <input type="password" id="eCode" maxlength="80" autocomplete="off">
-    <p class="melding verborgen" id="eFout"></p>
-    <div class="rij" style="margin-top:12px"><button class="knop" id="eStart">Start mijn gesprek</button></div>
-    <p class="stand" id="eStand"></p>
+    <b>Wat wil jij bereiken?</b> <small>Kies er 2 of meer. Zo maak je je eigen gesprek.</small>
+    <div id="kDoelen"></div>
   </div>
+  <p class="melding verborgen" id="kFout"></p>
+  <div class="rij"><button class="knop" id="kStart">Start het gesprek</button><button class="knop licht" id="kTerug">Andere plek</button></div>
 </section>
 
 <section id="praat" class="verborgen">
@@ -82,95 +75,148 @@ input[type=text],select{width:100%;font:inherit;padding:10px;border:2px solid va
   <div id="pInvoer">
     <div class="live" id="pLive">Tik op de microfoon en praat Engels.</div>
     <div class="rij" style="margin-top:8px">
-      <button class="knop mic" id="pMic" aria-label="Praten">🎤 Praat</button>
-      <input type="text" id="pTyp" maxlength="300" placeholder="Of typ je zin in het Engels" style="flex:1;min-width:160px" lang="en">
+      <button class="knop mic" id="pMic">🎤 Praat</button>
+      <input type="text" id="pTyp" maxlength="200" placeholder="Of typ je zin in het Engels" style="flex:1;min-width:160px" lang="en">
       <button class="knop licht" id="pStuur">Stuur</button>
     </div>
     <div class="hulp" id="pHulp"></div>
   </div>
   <p class="melding" id="pMelding"></p>
   <div id="pEind" class="kaart verborgen"></div>
-  <p class="stand" id="pStand"></p>
 </section>
 </main>
 
 <script>
 'use strict';
-// ===== Proef oefengesprek Engels (2-1-2027, op verzoek van Sander) =====
-// Niets wordt bewaard: geen localStorage, geen cookies. Alleen de zin van de partner gaat naar de stemserver (vluchtig, zonder opslag).
-// Vaste casussen werken zonder AI (script). De eigen casus en de vrije stand gebruiken de serverfunctie 'gesprek' (Claude op onze server);
-// de sleutel staat alleen op de server. Is die functie er nog niet, dan zegt de pagina dat eerlijk.
+// ===== Proef oefengesprek Engels (2-1-2027, op verzoek van Sander: kosteloos, zonder AI) =====
+// Alles gebeurt op het apparaat. Niets wordt bewaard (geen localStorage, geen cookies).
+// Alleen de vaste zinnen van de partner gaan naar onze stemserver; die neemt elke zin één keer op met Aoede.
+// Een gesprek = een plek (rol) + doelen (bouwstenen). Elk doel herkent sleutelwoorden, kan een vervolgvraag stellen
+// met eigen antwoordroutes, en geeft een hulpzin. Het kind kiest zelf welke doelen in zijn gesprek zitten.
 const STEM_URL='https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem';
-const GESPREK_URL='https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/gesprek';
-const MAX_BEURTEN=10;
+const MAX_BEURTEN=14;
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const schoon=t=>' '+String(t).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9£$.' ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
-const GETAL={one:1,a:1,an:1,two:2,three:3,four:4,five:5,six:6};
-function aantal(s,woord){ const m=s.match(new RegExp(' (one|a|an|two|three|four|five|six|[1-6]) (?:\\w+ )?'+woord)); return m?(GETAL[m[1]]||Number(m[1])):0 }
-const WOORD=['','one','two','three','four','five','six'];
-const vraagt=uit=>uit.length&&/\?$/.test(uit[uit.length-1]);
-const beleefd=s=>/ (please|thank you|thanks|cheers) /.test(s);
+const schoon=t=>' '+String(t).toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+const GETAL={one:1,a:1,an:1,two:2,three:3,four:4,five:5,six:6,seven:7};
+const WOORD=['zero','one','two','three','four','five','six','seven'];
+const Hoofd=w=>w.charAt(0).toUpperCase()+w.slice(1);
+function aantal(s,woord){ const m=s.match(new RegExp(' (one|a|an|two|three|four|five|six|seven|[1-7]) (?:[a-z]+ )?'+woord+' ')); return m?(GETAL[m[1]]||Number(m[1])):0 }
+const kaal=s=>{ const m=s.match(/ (one|two|three|four|five|six|seven|[1-7]) /); return m?(GETAL[m[1]]||Number(m[1])):0 };
+const BELEEFD=/ (please|thank you|thanks|cheers|excuse me|could i|could you|would you|may i) /;
+const GROET=/ (hello|hi|hey|good morning|good afternoon|good evening) /;
+const DANK_DAG=/ (thank you|thanks|cheers|bye|goodbye|see you|have a nice day) /;
+const HERHAAL=/ (sorry|pardon|again|slowly|slower|repeat|don't understand|do not understand|what did you say) /;
+const NEE_KLAAR=/ (no|nope|that's all|that is all|that's everything|nothing else|that's it|yes|yeah) /;
 
-// ----- vaste casussen: elk een klein script met doelen (vakjes) -----
-const CASUSSEN={
-  bakker:{titel:'Brood kopen bij een bakker in Londen',rol:'Bakker',niv:'A1',groep:'groep 5-8',
-    doelen:[['bestel','Vraag om twee croissants'],['brood','Vraag om een brood (a loaf of bread)'],['prijs','Vraag wat het kost'],['dank','Zeg dank je wel en gedag']],
-    start:'Good morning! What would you like?',
-    hulp:["I'd like two croissants, please.","Can I have a loaf of bread, please?","How much is that?","Thank you. Bye!"],
-    beurt(s,st){
-      const uit=[];
-      const c=aantal(s,'croissants?'); if(/croissant/.test(s)){ if(c===2){ st.af.bestel=1; uit.push('Two croissants. Here you are.') } else if(c){ uit.push(`${c===1?'One croissant':WOORD[c]+' croissants'}? Sorry, you need two. How many would you like?`) } else uit.push('Croissants, lovely. How many would you like?') }
-      if(/ (loaf|bread|brown|white) /.test(s)){ st.af.brood=1; uit.push(/ brown /.test(s)?'A brown loaf. No problem.':/ white /.test(s)?'A white loaf. No problem.':'A loaf of bread. White or brown?') }
-      if(/ (how much|what does it cost|what is the price|price) /.test(s)){ if(st.af.bestel||st.af.brood){ st.af.prijs=1; uit.push(st.af.bestel&&st.af.brood?"That's four pounds twenty, please.":"That's two pounds fifty, please.") } else uit.push("What would you like first?") }
-      if(/ (bye|goodbye|have a nice day|see you) /.test(s)||(/ (thank you|thanks) /.test(s)&&st.af.prijs)){ if(st.af.prijs){ st.af.dank=1; uit.push('Thank you! Have a lovely day. Bye!'); st.klaar=1; return uit } }
-      if(/ (here you are|here you go) /.test(s)&&st.af.prijs){ uit.push('Thank you very much. Here is your change.') }
-      if(!uit.length){ st.mis++; return null }
-      if(!st.klaar&&!vraagt(uit)){ if(!st.af.bestel&&!st.af.brood) uit.push('What would you like?'); else if(!(st.af.bestel&&st.af.brood)) uit.push('Anything else?'); else if(!st.af.prijs) uit.push('Is that everything?') }
-      return uit;
-    }},
-  weg:{titel:'De weg vragen in Londen',rol:'Voorbijganger',niv:'A1',groep:'groep 6-8',
-    doelen:[['vraag','Vraag beleefd waar het station is'],['ver','Vraag of het ver is'],['herhaal','Herhaal de route (eerst links, dan rechtdoor)'],['dank','Bedank de voorbijganger']],
-    start:'Hello! Are you okay? You look lost.',
-    hulp:["Excuse me, where is the station, please?","Is it far?","So, first left and then straight on?","Thank you very much!"],
-    beurt(s,st){
-      const uit=[];
-      if(/ (station|train) /.test(s)&&/ (where|how do i get|way to|find|looking for|can you tell) /.test(s)){ st.af.vraag=1; uit.push('The station? Go left at the traffic lights. Then go straight on. It is on your right.') }
-      else if(/ (station) /.test(s)){ st.af.vraag=1; uit.push('Oh, the station! Go left at the traffic lights, then straight on. It is on your right.') }
-      if(/ (far|how long|minutes|walk) /.test(s)){ if(st.af.vraag){ st.af.ver=1; uit.push('No, it is not far. About five minutes on foot.') } else uit.push('Where do you want to go?') }
-      if(/ left /.test(s)&&/ (straight|straight on|then) /.test(s)&&st.af.vraag){ st.af.herhaal=1; uit.push("Yes, that's right! Left, then straight on.") }
-      else if(/ right /.test(s)&&/ first /.test(s)&&st.af.vraag){ uit.push('No, first left. Left at the traffic lights.') }
-      if(/ (thank you|thanks|cheers) /.test(s)&&st.af.vraag){ st.af.dank=1; uit.push("You're welcome. Have a nice day!"); st.klaar=1; return uit }
-      if(/ (sorry|pardon|again|slowly|don't understand|what) /.test(s)&&!uit.length&&st.af.vraag){ uit.push('No problem. Go left. Then straight on. The station is on your right.') }
-      if(!uit.length){ st.mis++; return null }
-      if(!st.klaar&&!st.af.vraag&&!vraagt(uit)) uit.push('Where do you want to go?');
-      return uit;
-    }},
-  hotel:{titel:'Inchecken in een hotel',rol:'Receptionist',niv:'A2',groep:'groep 8 en vo',
-    doelen:[['reservering','Zeg dat je een kamer hebt gereserveerd (op de naam Sam Jones)'],['nachten','Vertel dat je twee nachten blijft'],['ontbijt','Vraag hoe laat het ontbijt is'],['wifi','Vraag naar de wifi']],
-    start:'Good evening and welcome to the Seaview Hotel. How can I help you?',
-    hulp:["I have a reservation for Sam Jones.","We are staying for two nights.","What time is breakfast?","Is there wifi in the room?"],
-    beurt(s,st){
-      const uit=[];
-      if(/ (reservation|booked|booking|reserved) /.test(s)||/ sam jones /.test(s)){ st.af.reservering=1; uit.push(/ jones /.test(s)?'Sam Jones, let me see. Yes, I have found your booking. How many nights are you staying?':'Of course. What name is the booking under?') }
-      const n=aantal(s,'nights?'); if(n){ if(n===2){ st.af.nachten=1; uit.push('Two nights, perfect. Your room is number 14, on the first floor.') } else uit.push(`${WOORD[n]} night${n>1?'s':''}? I have two nights on the booking. Is that right?`) }
-      else if(/ two /.test(s)&&st.af.reservering&&!st.af.nachten){ st.af.nachten=1; uit.push('Two nights, perfect. Your room is number 14.') }
-      if(/ breakfast /.test(s)){ st.af.ontbijt=1; uit.push('Breakfast is from seven to ten in the restaurant.') }
-      if(/ (wifi|wi fi|internet|password) /.test(s)){ st.af.wifi=1; uit.push('Yes, the wifi is free. The password is on your key card.') }
-      if(!uit.length){ if(/ (thank you|thanks|bye|good night) /.test(s)){ uit.push('You are welcome. Enjoy your stay!'); if(Object.keys(st.af).length>=3) st.klaar=1; return uit } st.mis++; return null }
-      const open=this.doelen.filter(d=>!st.af[d[0]]); if(vraagt(uit)){} else if(!open.length){ uit.push('Here is your key. Enjoy your stay!'); st.klaar=1 } else if(!st.af.reservering) uit.push('Do you have a reservation?'); else uit.push('Can I help you with anything else?');
-      return uit;
-    }},
+// ----- de plekken en hun bouwstenen -----
+// doel: {id, taak (NL), hulp (EN), test (regex op de schone zin), antw(s,G) -> tekst of {zeg, af:false},
+//        vervolg:{vraag, hulp:[..], opties:[[regex, antwoord]]}, vervolgAls(s): alleen dan de vervolgvraag stellen}
+const PLEKKEN={
+  bakker:{naam:'Bij de bakker',plaats:'een bakkerij in Londen',rol:'Bakker',groep:'groep 5-8',start:'Good morning! What would you like?',verder:'Anything else?',alles:'Is that everything?',dag:'Thank you! Have a lovely day. Bye!',
+    doelen:[
+      {id:'croissant',taak:'Vraag om twee croissants',hulp:"I'd like two croissants, please.",test:/ croissants? /,kort:/ (one|two|three|four|five|six|[1-6]|yes|yeah|okay|ok) /,
+        antw:s=>{ const n=aantal(s,'croissants?')||kaal(s); if(n===2) return 'Two croissants. Here you are.'; if(n) return {zeg:`${n===1?'One croissant':Hoofd(WOORD[n])+' croissants'}? Oh, sorry, I only have two left. Would you like two?`,af:false}; if(/ (yes|yeah|okay|ok) /.test(s)) return 'Two croissants. Here you are.'; return {zeg:'Croissants, lovely. How many would you like?',af:false} }},
+      {id:'brood',taak:'Vraag om een brood',hulp:'Can I have a loaf of bread, please?',test:/ (loaf|bread) /,antw:()=>'A loaf of bread.',
+        vervolg:{vraag:'White or brown?',hulp:['White, please.','Brown, please.'],opties:[[/ white /,'A white loaf. Here you are.'],[/ brown /,'A brown loaf. Here you are.']]}},
+      {id:'taart',taak:'Vraag om een stuk taart',hulp:'Can I have a piece of cake, please?',test:/ (cake|pie|tart) /,antw:()=>'A piece of cake. We have two kinds.',
+        vervolg:{vraag:'Chocolate cake or apple pie?',hulp:['Chocolate cake, please.','Apple pie, please.'],opties:[[/ chocolate /,'One piece of chocolate cake.'],[/ apple /,'One piece of apple pie.']]}},
+      {id:'prijs',taak:'Vraag wat het kost',hulp:'How much is that?',stil:1,test:/ (how much|what does it cost|what do i pay|price|cost) /,
+        antw:(s,G)=>{ const n=['croissant','brood','taart'].filter(k=>G.af[k]).length; if(!n) return {zeg:'What would you like first?',af:false}; return ["","That's two pounds, please.","That's three pounds fifty, please.","That's five pounds twenty, please."][n] }},
+      {id:'betalen',stil:1,taak:'Betaal en zeg wat je geeft',hulp:'Here you are.',test:/ (here you are|here you go|here is|card|cash|pay) /,
+        antw:(s,G)=>G.af.prijs?(/ card /.test(s)?'Card is fine. Thank you.':'Thank you. Here is your change.'):{zeg:'Do you know the price?',af:false}},
+    ]},
+  ijs:{naam:'Bij de ijssalon',plaats:'een ijssalon aan het strand in Brighton',rol:'Verkoper',groep:'groep 5-8',start:'Hi there! What can I get you?',verder:'Anything else?',alles:'Is that all?',dag:'Enjoy your ice cream! Bye!',
+    doelen:[
+      {id:'ijsje',taak:'Bestel een ijsje',hulp:'Can I have an ice cream, please?',test:/ (ice cream|ice|icecream) /,antw:()=>'Sure.',
+        vervolg:{vraag:'What flavour would you like? We have chocolate, vanilla and strawberry.',hulp:['Chocolate, please.','Strawberry, please.'],opties:[[/ chocolate /,'Chocolate. Good choice!'],[/ vanilla /,'Vanilla. Good choice!'],[/ strawberry /,'Strawberry. Good choice!']]}},
+      {id:'bolletjes',taak:'Zeg hoeveel bolletjes je wilt',hulp:'Two scoops, please.',test:/ (scoop|scoops) /,vraag:'How many scoops would you like?',kort:/ (one|two|three|[1-3]) /,
+        antw:s=>{ const n=aantal(s,'scoops?')||kaal(s); return n?`${Hoofd(WOORD[n])} scoop${n>1?'s':''}.`:{zeg:'How many scoops?',af:false} }},
+      {id:'hoorntje',taak:'Kies een hoorntje of een bakje',hulp:'In a cone, please.',test:/ (cone|cup|tub) /,vraag:'In a cone or in a cup?',antw:s=>/ cone /.test(s)?'In a cone.':'In a cup.'},
+      {id:'drinken',taak:'Bestel iets te drinken',hulp:'And a bottle of water, please.',test:/ (water|drink|juice|lemonade) /,antw:()=>'Something to drink.',
+        vervolg:{vraag:'Water, juice or lemonade?',hulp:['Water, please.','Lemonade, please.'],opties:[[/ water /,'A bottle of water.'],[/ juice /,'An orange juice.'],[/ lemonade /,'A lemonade.']]}},
+      {id:'prijs',taak:'Vraag wat het kost',hulp:'How much is it?',stil:1,test:/ (how much|what does it cost|price|cost) /,antw:(s,G)=>G.af.ijsje?(G.af.drinken?"That's four pounds fifty.":"That's three pounds."):{zeg:'What would you like first?',af:false}},
+    ]},
+  cafe:{naam:'In een restaurant',plaats:'een klein restaurant in Londen',rol:'Ober',groep:'groep 7-8 en vo',start:'Good evening! Welcome. How can I help you?',verder:'Can I get you anything else?',alles:'Is everything okay?',dag:'Thank you very much. Have a nice evening!',
+    doelen:[
+      {id:'tafel',taak:'Vraag om een tafel voor twee',hulp:'A table for two, please.',test:/ (table) /,kort:/ (two|2|one|three|four|[1-4]) /,
+        antw:s=>/ (two|2) /.test(s)&&!/ table /.test(s)||/ for (two|2) /.test(s)||aantal(s,'(?:people|persons)')===2?'A table for two. Follow me, please. Here is the menu.':{zeg:'A table, of course. For how many people?',af:false}},
+      {id:'eten',taak:'Bestel iets te eten',hulp:"I'd like a burger, please.",test:/ (burger|pizza|pasta|fish|chicken|soup|sandwich|eat|food) /,antw:()=>'Good choice.',
+        vervolg:{vraag:'Would you like chips or a salad with that?',hulp:['Chips, please.','A salad, please.'],opties:[[/ (chips|fries) /,'With chips. Lovely.'],[/ salad /,'With a salad. Lovely.'],[/ (nothing|no) /,'Just that. No problem.']]}},
+      {id:'drinken',taak:'Bestel iets te drinken',hulp:'Can I have an orange juice, please?',vraag:'And what would you like to drink?',test:/ (drink|water|juice|lemonade|tea|milk) /,antw:()=>'And to drink.',
+        vervolg:{vraag:'Water, juice or lemonade?',hulp:['Water, please.','An orange juice, please.'],opties:[[/ water /,'A glass of water.'],[/ juice /,'An orange juice.'],[/ (lemonade|tea|milk) /,'Coming right up.']]}},
+      {id:'wc',taak:'Vraag waar de wc is',hulp:'Excuse me, where is the toilet?',test:/ (toilet|toilets|bathroom|loo|restroom) /,antw:()=>'The toilets are at the back, next to the kitchen.'},
+      {id:'rekening',stil:1,taak:'Vraag om de rekening',hulp:'Can I have the bill, please?',test:/ (bill|check|pay|how much) /,antw:(s,G)=>G.af.eten||G.af.drinken?"Of course. That's eighteen pounds, please.":{zeg:"You haven't ordered yet!",af:false}},
+    ]},
+  station:{naam:'Op het station',plaats:'het station in Londen, bij het loket',rol:'Medewerker',groep:'groep 7-8 en vo',start:'Hello. Where would you like to go?',verder:'Anything else I can help with?',alles:'Is there anything else?',dag:'Have a good trip! Goodbye.',
+    doelen:[
+      {id:'kaartje',taak:'Koop een kaartje naar Oxford',hulp:'A ticket to Oxford, please.',test:/ (oxford|ticket) /,kort:/ oxford /,antw:s=>/ oxford /.test(s)?'A ticket to Oxford.':{zeg:'A ticket. Where to?',af:false},
+        vervolg:{vraag:'Single or return?',hulp:['Return, please.','Single, please.'],opties:[[/ return /,'A return ticket. You come back the same day.'],[/ (single|one way) /,'A single ticket. Only there.']]}},
+      {id:'tijd',taak:'Vraag hoe laat de trein gaat',hulp:'What time does the train leave?',test:/ (what time|when|leave|leaves|depart|departs|next train) /,antw:()=>'The next train leaves at a quarter past ten.'},
+      {id:'perron',taak:'Vraag van welk perron de trein gaat',hulp:'Which platform is it?',test:/ (platform|track) /,antw:()=>'Platform four. Over there, on the left.'},
+      {id:'prijs',taak:'Vraag wat het kaartje kost',stil:1,hulp:'How much is it?',test:/ (how much|price|cost) /,antw:(s,G)=>G.af.kaartje?"That's twenty-eight pounds.":{zeg:'Where do you want to go first?',af:false}},
+    ]},
+  straat:{naam:'De weg vragen',plaats:'een straat in Londen',rol:'Voorbijganger',groep:'groep 6-8',start:'Hello! Are you okay? You look a bit lost.',verder:'Can I help you with anything else?',alles:'Anything else?',dag:"You're welcome. Have a nice day!",
+    doelen:[
+      {id:'weg',taak:'Vraag beleefd waar het museum is',hulp:'Excuse me, where is the museum, please?',test:/ (museum) /,antw:()=>'The museum? Go straight on. Then turn left at the bank. It is on your right.'},
+      {id:'ver',taak:'Vraag of het ver is',hulp:'Is it far?',test:/ (far|how long|minutes|walk|near|close) /,antw:(s,G)=>G.af.weg?'No, it is not far. About five minutes on foot.':{zeg:'Where do you want to go?',af:false}},
+      {id:'herhaal',taak:'Herhaal de route om te checken',hulp:'So, straight on and then left?',test:/ (straight|left|right) /,
+        antw:(s,G)=>{ if(!G.af.weg) return {zeg:'Where do you want to go?',af:false}; if(/ straight /.test(s)&&/ left /.test(s)) return "Yes, that's right. Straight on, then left at the bank."; if(/ right /.test(s)&&!/ left /.test(s)) return {zeg:'No, not right. First straight on, then left.',af:false}; return {zeg:'First straight on. Then left at the bank.',af:false} }},
+      {id:'bus',taak:'Vraag of er een bus gaat',hulp:'Is there a bus?',test:/ (bus|tube|underground|metro) /,antw:()=>'Yes, bus number nine stops there. But walking is quicker.'},
+    ]},
+  hotel:{naam:'In een hotel',plaats:'de receptie van een hotel aan zee',rol:'Receptionist',groep:'groep 8 en vo',start:'Good evening and welcome to the Seaview Hotel. How can I help you?',verder:'Can I help you with anything else?',alles:'Is there anything else?',dag:'Enjoy your stay. Good night!',
+    doelen:[
+      {id:'reservering',taak:'Zeg dat je een kamer hebt gereserveerd (op de naam Jones)',hulp:'I have a reservation for Jones.',test:/ (reservation|booked|booking|reserved|jones) /,kort:/ jones /,
+        antw:s=>/ jones /.test(s)?'Jones, let me see. Yes, I have found your booking.':{zeg:'Of course. What name is the booking under?',af:false}},
+      {id:'nachten',taak:'Vertel dat je twee nachten blijft',hulp:'We are staying for two nights.',test:/ (night|nights) /,vraag:'How many nights are you staying?',kort:/ (one|two|three|four|five|six|seven|[1-7]) /,
+        antw:s=>{ const n=aantal(s,'nights?')||kaal(s); return n===2?'Two nights. Perfect. Your room is number fourteen.':n?{zeg:`${Hoofd(WOORD[n])} night${n>1?'s':''}? I have two nights on the booking. Is that right?`,af:false}:{zeg:'How many nights are you staying?',af:false} }},
+      {id:'ontbijt',taak:'Vraag hoe laat het ontbijt is',hulp:'What time is breakfast?',test:/ (breakfast) /,antw:()=>'Breakfast is from seven to ten, in the restaurant.'},
+      {id:'wifi',taak:'Vraag naar de wifi',hulp:'Is there wifi in the room?',test:/ (wifi|wi fi|internet|password) /,antw:()=>'Yes, the wifi is free. The password is on your key card.'},
+      {id:'lift',taak:'Vraag waar de lift is',hulp:'Where is the lift, please?',test:/ (lift|elevator|stairs) /,antw:()=>'The lift is just behind you, on the left.'},
+    ]},
+  winkel:{naam:'In een kledingwinkel',plaats:'een kledingwinkel in Londen',rol:'Verkoper',groep:'groep 7-8 en vo',start:'Hi! Can I help you?',verder:'Anything else?',alles:'Is that everything?',dag:'Thanks for shopping with us. Bye!',
+    doelen:[
+      {id:'shirt',taak:'Zeg dat je een T-shirt zoekt',hulp:"I'm looking for a T-shirt.",test:/ (t shirt|tshirt|shirt|top) /,antw:()=>'T-shirts are over here.',
+        vervolg:{vraag:'What size are you? Small, medium or large?',hulp:['Medium, please.','Small, please.'],opties:[[/ small /,'Small. Here you are.'],[/ medium /,'Medium. Here you are.'],[/ (large|big) /,'Large. Here you are.']]}},
+      {id:'kleur',taak:'Vraag naar een andere kleur',hulp:'Do you have it in blue?',test:/ (colour|color|blue|red|green|black|white|yellow|pink) /,antw:s=>{ const k=(s.match(/ (blue|red|green|black|white|yellow|pink) /)||[])[1]; return k?`Yes, we have it in ${k}.`:{zeg:'Which colour would you like?',af:false} }},
+      {id:'passen',taak:'Vraag of je hem mag passen',hulp:'Can I try it on?',test:/ (try|fitting room|changing room) /,antw:()=>'Of course. The changing rooms are over there.'},
+      {id:'prijs',taak:'Vraag wat hij kost',stil:1,hulp:'How much is it?',test:/ (how much|price|cost) /,antw:()=>"It's twelve pounds. It's on sale."},
+      {id:'kopen',taak:'Zeg dat je hem koopt',hulp:"I'll take it, please.",test:/ (take it|buy it|i'll take|i will take|i'll buy) /,antw:()=>'Great. You can pay at the till.'},
+    ]},
+  vriend:{naam:'Bellen met een vriend',plaats:'aan de telefoon met Alex, een vriend uit Engeland',rol:'Alex',groep:'groep 7-8 en vo',start:"Hi! It's Alex. How are you?",verder:'So, why are you calling?',alles:'Sounds good!',dag:'Great! See you then. Bye!',
+    doelen:[
+      {id:'hoe',taak:'Zeg hoe het met je gaat en vraag het terug',hulp:"I'm fine, thanks. And you?",test:/ (fine|good|great|okay|ok|not bad|tired|well|and you|how are you|what about you) /,antw:s=>/ (and you|how are you|what about you) /.test(s)?"I'm good too, thanks!":{zeg:'Good to hear!',af:false}},
+      {id:'afspreken',taak:'Vraag of Alex zaterdag iets wil doen',hulp:'Do you want to meet on Saturday?',test:/ (meet|saturday|sunday|weekend|do something|go out|hang out) /,
+        antw:s=>/ sunday /.test(s)&&!/ saturday /.test(s)?{zeg:"Sunday? Sorry, I can't on Sunday. What about Saturday?",af:false}:'Saturday? Yes, I am free!',
+        vervolg:{vraag:'What shall we do?',hulp:["Let's go to the cinema.","Let's play football in the park."],opties:[[/ (cinema|film|movie) /,'The cinema! Cool idea.'],[/ (football|park|play) /,'Football in the park. Fun!'],[/ (swim|pool|beach) /,'Swimming. Nice!'],[/ (shop|shopping|town) /,'Shopping in town. Okay!']]}},
+      {id:'tijd',taak:'Spreek een tijd af',hulp:"Shall we meet at two o'clock?",vraag:'What time shall we meet?',kort:/ (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|noon|\d+) /,test:/ (o'clock|o clock|at \d|at (one|two|three|four|five|ten|eleven|twelve)|in the morning|in the afternoon|what time) /,antw:()=>'Okay, that time is fine for me.'},
+      {id:'waar',taak:'Spreek een plek af',hulp:"Let's meet at the station.",vraag:'Where shall we meet?',kort:/ (station|park|house|cinema|school|shop|cafe|library|square|bus stop|corner) /,test:/ (meet at|meet in|at the station|at my house|at your house|outside|where shall we meet|where do we meet) /,antw:s=>/ where /.test(s)?{zeg:'Where shall we meet? You choose.',af:false}:'Okay. I will see you there.'},
+    ]},
 };
 
-// ----- stem: Aoede via onze stemserver, vluchtig (niets bewaard). Lukt het niet, dan alleen tekst (geen computerstem). -----
-let spelend=null, tempo=1;
-async function spreek(t){
-  try{ if(spelend){ spelend.pause(); spelend=null }
-    const r=await fetch(STEM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:String(t).slice(0,300),taal:'en',vluchtig:true})});
-    const j=await r.json(); const src=j&&j.ok&&(j.audio||j.url); if(!src) throw 0;
-    const a=new Audio(src); spelend=a; try{ a.preservesPitch=true; a.playbackRate=tempo }catch(e){} await a.play();
-  }catch(e){ $('pMelding').textContent='De stem laadt nu niet. Lees de zin.' }
+// ----- stem: Aoede via onze stemserver. Vaste zinnen worden één keer opgenomen en daarna gratis afgespeeld. -----
+let spelend=null, tempo=1, spreekBeurt=0;
+const stemCache=new Map();
+async function stemVan(z){
+  if(stemCache.has(z)) return stemCache.get(z);
+  const p=fetch(STEM_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:z.slice(0,300),taal:'en',gh:1})})
+    .then(r=>r.json()).then(j=>j&&j.ok&&(j.audio||j.url)||null).catch(()=>null);
+  stemCache.set(z,p); const src=await p; if(!src) stemCache.delete(z); return src;
+}
+// de partner zegt een antwoord als losse zinnen: elke zin is een vaste opname
+async function spreekZinnen(t){
+  const mijn=++spreekBeurt; $('pMelding').textContent='';
+  if(spelend){ spelend.pause(); spelend=null }
+  const zinnen=(String(t).match(/[^.!?]+[.!?]+/g)||[String(t)]).map(z=>z.trim()).filter(Boolean);
+  const bronnen=zinnen.map(stemVan);   // alles tegelijk ophalen, daarna achter elkaar afspelen
+  for(const b of bronnen){
+    const src=await b; if(mijn!==spreekBeurt) return;
+    if(!src){ $('pMelding').textContent='De stem laadt nu niet. Lees de zin.'; return }
+    const a=new Audio(src); spelend=a; try{ a.preservesPitch=true; a.playbackRate=tempo }catch(e){}
+    try{ await a.play() }catch(e){ $('pMelding').textContent='Tik op 🔊 om de stem te horen.'; return }
+    await new Promise(k=>{ a.onended=k; a.onerror=k; a.onpause=k });
+    if(mijn!==spreekBeurt) return;
+  }
 }
 
 // ----- spraakherkenning van het apparaat (Chrome: via Google, Safari: via Apple; de pagina krijgt alleen de tekst) -----
@@ -182,99 +228,125 @@ function startLuisteren(){
   let laatst='';
   herk.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; laatst=t; $('pLive').textContent=t||'…'; $('pLive').classList.add('bezig') };
   herk.onerror=e=>{ $('pLive').textContent=e.error==='not-allowed'?'De microfoon mag niet. Typ je zin.':'Ik hoorde niets. Probeer het nog eens.' };
-  herk.onend=()=>{ luistert=false; $('pMic').classList.remove('aan'); $('pMic').textContent='🎤 Praat'; if(laatst.trim()) kindZegt(laatst.trim()); };
-  try{ if(spelend) spelend.pause(); herk.start(); luistert=true; $('pMic').classList.add('aan'); $('pMic').textContent='⏹ Klaar'; $('pLive').textContent='Ik luister…'; $('pLive').classList.add('bezig') }catch(e){}
+  herk.onend=()=>{ luistert=false; $('pMic').classList.remove('aan'); $('pMic').textContent='🎤 Praat'; if(laatst.trim()) kindZegt(laatst.trim()) };
+  try{ spreekBeurt++; if(spelend) spelend.pause(); herk.start(); luistert=true; $('pMic').classList.add('aan'); $('pMic').textContent='⏹ Klaar'; $('pLive').textContent='Ik luister…'; $('pLive').classList.add('bezig') }catch(e){}
 }
 
-// ----- gesprek -----
-let G=null, PROEFCODE='';   // code alleen in het geheugen van deze pagina, nooit bewaard
- // {casus, st, beurten:[{wie,tekst}], vrij, eigen}
+// ----- het gesprek -----
+let G=null;
 function bel(wie,tekst){
   const d=document.createElement('div'); d.className='bel '+(wie==='kind'?'kind':'partner');
-  d.innerHTML=`<span class="wie">${wie==='kind'?'Jij':esc(G.rolNaam)}</span><span lang="en">${esc(tekst)}</span>`;
-  if(wie!=='kind'){ const b=document.createElement('button'); b.textContent='🔊 Nog eens, langzamer'; b.onclick=()=>{ tempo=.8; spreek(tekst).finally(()=>{ tempo=1 }) }; d.appendChild(b) }
+  d.innerHTML=`<span class="wie">${wie==='kind'?'Jij':esc(G.plek.rol)}</span><span lang="en">${esc(tekst)}</span>`;
+  if(wie!=='kind'){ const b=document.createElement('button'); b.textContent='🔊 Nog eens, langzamer'; b.onclick=()=>{ tempo=.8; spreekZinnen(tekst).finally(()=>{ tempo=1 }) }; d.appendChild(b) }
   $('pGesprek').appendChild(d); d.scrollIntoView({block:'end',behavior:'smooth'});
 }
-function toonDoelen(){
-  const c=G.casus; if(!c){ $('pDoel').innerHTML=`<b>Jouw gesprek:</b> ${esc(G.eigen.doel)}<br><small>De computer is ${esc(G.eigen.rol)}. Plek: ${esc(G.eigen.plek)}.</small>`; return }
-  $('pDoel').innerHTML='<b>Jouw opdracht</b><ul>'+c.doelen.map(d=>`<li class="${G.st.af[d[0]]?'af':''}">${esc(d[1])}</li>`).join('')+'</ul>';
-}
+function toonDoelen(){ $('pDoel').innerHTML='<b>Jouw opdracht</b> <small>in '+esc(G.plek.plaats)+'</small><ul>'+G.doelen.map(d=>`<li class="${G.af[d.id]?'af':''}">${esc(d.taak)}</li>`).join('')+'</ul>' }
 function toonHulp(lijst){
-  $('pHulp').innerHTML=lijst&&lijst.length?'<span>Hulp: tik om te gebruiken</span><br>'+lijst.map(z=>`<button type="button" lang="en">${esc(z)}</button>`).join(''):'';
+  $('pHulp').innerHTML=lijst&&lijst.length?'Hulp, tik om te gebruiken:<br>'+lijst.map(z=>`<button type="button" lang="en">${esc(z)}</button>`).join(''):'';
   $('pHulp').querySelectorAll('button').forEach(b=>b.onclick=()=>{ $('pTyp').value=b.textContent; $('pTyp').focus() });
 }
-function partnerZegt(t){ G.beurten.push({wie:'partner',tekst:t}); bel('partner',t); spreek(t) }
-function start(casusId,eigen){
-  const c=casusId?CASUSSEN[casusId]:null;
-  G={casusId,casus:c,st:{af:{},mis:0,klaar:0},beurten:[],eigen,rolNaam:c?c.rol:'Computer',kindBeurten:0,beleefd:false};
-  $('kies').classList.add('verborgen'); $('praat').classList.remove('verborgen'); $('pEind').classList.add('verborgen'); $('pInvoer').classList.remove('verborgen');
+function partnerZegt(t){ G.laatst=t; bel('partner',t); spreekZinnen(t) }
+const open=()=>G.doelen.filter(d=>!G.af[d.id]);
+
+function start(plekId,doelIds){
+  const p=PLEKKEN[plekId];
+  G={gevraagd:null,vraagNaAntw:null,plekId,doelIds,plek:p,doelen:p.doelen.filter(d=>doelIds.includes(d.id)),af:{},wacht:null,mis:0,beurten:0,beleefd:false,klaar:false,laatst:'',vroegAlles:false};
+  ['kies','klaarzetten'].forEach(id=>$(id).classList.add('verborgen')); $('praat').classList.remove('verborgen'); $('pEind').classList.add('verborgen'); $('pInvoer').classList.remove('verborgen');
   $('pGesprek').innerHTML=''; $('pMelding').textContent=''; $('pLive').textContent='Tik op de microfoon en praat Engels.'; $('pLive').classList.remove('bezig');
-  $('pTitel').textContent=c?c.titel:'Mijn eigen gesprek'; toonDoelen(); toonHulp([]);
-  $('pStand').textContent=c?'Dit gesprek werkt met een vast script, zonder AI.':'Dit gesprek voert Claude (Anthropic). Op Niveau bewaart niets; Anthropic wist de tekst binnen 30 dagen.';
-  if(c) partnerZegt(c.start); else vrijeBeurt();
+  $('pTitel').textContent=p.naam; toonDoelen(); toonHulp([]); partnerZegt(p.start);
 }
-async function kindZegt(t){
-  if(!G||G.st.klaar) return; t=String(t).slice(0,300).trim(); if(!t) return;
-  $('pTyp').value=''; $('pLive').textContent='Tik op de microfoon en praat Engels.'; $('pLive').classList.remove('bezig'); $('pMelding').textContent='';
-  G.beurten.push({wie:'kind',tekst:t}); bel('kind',t); G.kindBeurten++; const s=schoon(t); if(beleefd(s)) G.beleefd=true;
-  if(G.casus){
-    const uit=G.casus.beurt.call(G.casus,s,G.st);
-    if(!uit){ partnerZegt(G.st.mis>1?"Sorry, I don't understand. Can you say it in a different way?":'Sorry? Can you say that again, please?'); toonHulp(G.casus.hulp.filter((z,i)=>!G.st.af[G.casus.doelen[i][0]]).slice(0,2)) }
-    else { toonHulp([]); partnerZegt(uit.join(' ')) }
-    toonDoelen();
-    if(G.st.klaar||G.kindBeurten>=MAX_BEURTEN) einde();
-  } else vrijeBeurt();
+
+// één beurt: geeft de zinnen van de partner terug, of null als de partner het niet begrijpt
+function beurt(s){
+  const uit=[], p=G.plek; let herkend=false, laatsteDoel=null;
+  // 1. wacht de partner op een antwoord op een vervolgvraag?
+  if(G.wacht){
+    const w=G.wacht, opt=w.vervolg.opties.find(o=>o[0].test(s));
+    if(opt){ uit.push(opt[1]); G.af[w.id]=1; G.wacht=null; herkend=true }
+  }
+  // 2. bouwstenen die het kind noemt (meerdere tegelijk mag: "two croissants and a loaf of bread")
+  for(const d of open()){
+    if(G.wacht&&G.wacht.id===d.id) continue;
+    if(!d.test.test(s)&&!(G.gevraagd===d.id&&d.kort&&d.kort.test(s))) continue;
+    laatsteDoel=d;
+    const r=d.antw(s,G); const zeg=typeof r==='string'?r:r.zeg, af=typeof r==='string'||r.af!==false;
+    herkend=true; uit.push(zeg);
+    if(!af&&/\?$/.test(zeg)) G.vraagNaAntw=d.id;   // de partner vraagt door: het korte antwoord hoort bij dit doel
+    if(d.vervolg&&af){
+      const opt=d.vervolg.opties.find(o=>o[0].test(s));
+      if(opt){ uit.push(opt[1]); G.af[d.id]=1 }
+      else if(!G.wacht) G.wacht=d;
+      else uit.pop();   // al een open vervolgvraag: deze komt straks
+    } else if(af) G.af[d.id]=1;
+  }
+  // 2b. iets van deze plek dat niet in de opdracht staat: de partner antwoordt wel, maar het telt niet mee
+  if(!herkend) for(const d of p.doelen){
+    if(G.doelIds.includes(d.id)||!d.test.test(s)) continue;
+    const r=d.antw(s,G); const zeg=typeof r==='string'?r:r.zeg; if(typeof r==='string'){ uit.push(zeg); herkend=true; laatsteDoel=d; break }
+  }
+  // 3. vaste gespreksstukjes
+  if(!herkend&&HERHAAL.test(s)) return [G.laatst];
+  if(DANK_DAG.test(s)&&!G.wacht&&(!open().length||/ (bye|goodbye|see you) /.test(s))){ uit.push(p.dag); G.klaar=true; return uit }
+  if(!herkend&&G.vroegAlles&&!open().length&&NEE_KLAAR.test(s)){ uit.push(p.dag); G.klaar=true; return uit }
+  if(!herkend&&GROET.test(s)&&G.beurten===1) return ['Hello! '+p.start.replace(/^[^!.?]*[!.]\s*/,'')];
+  if(!herkend&&/ (thank you|thanks) /.test(s)) return ["You're welcome! "+(G.wacht?G.wacht.vervolg.vraag:p.verder)];
+  if(!herkend){ G.mis++; return null }
+  G.mis=0; G.gevraagd=G.vraagNaAntw||null; G.vraagNaAntw=null;
+  // 4. de partner houdt het gesprek gaande: eerst een open vervolgvraag, dan een vraag bij een open doel, dan "Anything else?"
+  if(G.wacht){ if(uit[uit.length-1]!==G.wacht.vervolg.vraag) uit.push(G.wacht.vervolg.vraag) }
+  else if(!/\?$/.test(uit[uit.length-1]||'')){
+    const volgend=open()[0]&&open()[0].vraag?open()[0]:null;
+    if(G.gevraagd){}
+    else if(!open().length){ uit.push(p.alles); G.vroegAlles=true }
+    else if(volgend){ uit.push(volgend.vraag); G.gevraagd=volgend.id }
+    else if(!(laatsteDoel&&laatsteDoel.stil)) uit.push(p.verder);
+  }
+  return uit;
 }
-async function vrijeBeurt(){
-  if(G.kindBeurten>=MAX_BEURTEN){ einde(); return }
-  $('pMelding').textContent='De computer denkt na…';
-  try{
-    const r=await fetch(GESPREK_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({casus:'eigen',eigen:{rol:G.eigen.rol,plek:G.eigen.plek,doel:G.eigen.doel},niveau:G.eigen.niveau,beurten:G.beurten,code:PROEFCODE})});
-    const j=await r.json(); $('pMelding').textContent='';
-    if(!j||!j.ok){ $('pMelding').textContent=j&&/code|slot/i.test(j.fout||'')?'De proefcode klopt niet.':j&&j.fout==='onderwerp'?'Kies een ander onderwerp voor je gesprek.':'Het vrije gesprek staat nog niet aan. Kies een vast gesprek.'; if(!G.beurten.length) $('pInvoer').classList.add('verborgen'); return }
-    partnerZegt(j.antwoord); toonHulp(j.hulp||[]);
-    if(j.klaar){ G.tips=j.tips||[]; einde() }
-  }catch(e){ $('pMelding').textContent='Het vrije gesprek staat nog niet aan. Kies een vast gesprek.'; if(!G.beurten.length) $('pInvoer').classList.add('verborgen') }
+function kindZegt(t){
+  if(!G||G.klaar) return; t=String(t).slice(0,200).trim(); if(!t) return;
+  $('pTyp').value=''; $('pLive').textContent='Tik op de microfoon en praat Engels.'; $('pLive').classList.remove('bezig');
+  bel('kind',t); G.beurten++; const s=schoon(t); if(BELEEFD.test(s)) G.beleefd=true;
+  const uit=beurt(s);
+  if(!uit){
+    partnerZegt(G.mis>1?"Sorry, I don't understand. Can you say it in a different way?":'Sorry? Can you say that again, please?');
+    toonHulp(G.wacht?G.wacht.vervolg.hulp:open().slice(0,2).map(d=>d.hulp));
+  } else { partnerZegt(uit.join(' ')); toonHulp([]) }
+  toonDoelen();
+  if(G.klaar||G.beurten>=MAX_BEURTEN) setTimeout(einde,400);
 }
 function einde(){
-  G.st.klaar=1; $('pInvoer').classList.add('verborgen');
-  const tips=[]; let kop;
-  if(G.casus){
-    const af=G.casus.doelen.filter(d=>G.st.af[d[0]]).length, n=G.casus.doelen.length;
-    kop=af===n?'Goed gedaan! Je hebt alle opdrachten gehaald.':`Je hebt ${af} van de ${n} opdrachten gehaald.`;
-    G.casus.doelen.forEach((d,i)=>{ if(!G.st.af[d[0]]) tips.push(`Nog niet gelukt: ${d[1].toLowerCase()}. Je kunt zeggen: “${G.casus.hulp[i]}”`) });
-    if(!G.beleefd) tips.push('Zeg ook eens please of thank you. Dat is beleefd in het Engels.');
-  } else { kop='Het gesprek is klaar.'; (G.tips||[]).forEach(t=>tips.push(t)) }
+  G.klaar=true; $('pInvoer').classList.add('verborgen');
+  const n=G.doelen.length, af=G.doelen.filter(d=>G.af[d.id]).length, tips=[];
+  const kop=af===n?'Goed gedaan! Je hebt alles gehaald.':`Je hebt ${af} van de ${n} opdrachten gehaald.`;
+  G.doelen.filter(d=>!G.af[d.id]).forEach(d=>tips.push(`Nog niet gelukt: ${d.taak.charAt(0).toLowerCase()+d.taak.slice(1)}. Je kunt zeggen: “${d.hulp}”`));
+  if(!G.beleefd) tips.push('Zeg ook eens please of thank you. Dat is beleefd in het Engels.');
+  if(af===n&&G.beurten<=n+2) tips.push('Knap: je had weinig beurten nodig.');
   $('pEind').innerHTML=`<h2 style="margin-top:0">${esc(kop)}</h2>${tips.length?'<ul>'+tips.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':''}<div class="rij"><button class="knop" id="pOpnieuw">Nog een keer</button><button class="knop licht" id="pAnder">Ander gesprek</button></div>`;
   $('pEind').classList.remove('verborgen');
-  $('pOpnieuw').onclick=()=>start(G.casusId,G.eigen); $('pAnder').onclick=terug;
+  $('pOpnieuw').onclick=()=>start(G.plekId,G.doelIds); $('pAnder').onclick=naarKies;
 }
-function terug(){ if(herk&&luistert) herk.abort(); if(spelend) spelend.pause(); G=null; $('praat').classList.add('verborgen'); $('kies').classList.remove('verborgen') }
+function naarKies(){ if(herk&&luistert) herk.abort(); spreekBeurt++; if(spelend) spelend.pause(); G=null; ['praat','klaarzetten'].forEach(id=>$(id).classList.add('verborgen')); $('kies').classList.remove('verborgen') }
 
-// ----- eigen casus: korte controle in de browser (de server controleert opnieuw) -----
-const PERSOON=/@|\b\d{4}\s?[a-z]{2}\b|\b0\d{9}\b|\+\d{6,}|\b(my name is|ik heet|mijn naam|straat|street|my school|mijn school)\b/i;
-const NIET_VOOR_KINDEREN=/\b(kill|dood|wapen|weapon|gun|drugs?|alcohol|beer|bier|wine|wijn|sex|seks|naked|naakt|blood|bloed|hate|haat|casino|gok|smoke|roken|vape)\b/i;
-function startEigen(){
-  const e={rol:$('eRol').value.trim(),plek:$('ePlek').value.trim(),doel:$('eDoel').value.trim(),niveau:$('eNiv').value};
-  const fout=$('eFout'); fout.classList.add('verborgen');
-  if(!e.rol||!e.doel){ fout.textContent='Vul in wie de computer is en wat jij wilt bereiken.'; fout.classList.remove('verborgen'); return }
-  const alles=[e.rol,e.plek,e.doel].join(' ');
-  if(PERSOON.test(alles)){ fout.textContent='Schrijf niets over jezelf: geen naam, school, adres of telefoonnummer.'; fout.classList.remove('verborgen'); return }
-  if(NIET_VOOR_KINDEREN.test(alles)){ fout.textContent='Kies een ander onderwerp voor je gesprek.'; fout.classList.remove('verborgen'); return }
-  PROEFCODE=$('eCode').value.trim(); $('eCode').value='';
-  if(!PROEFCODE){ fout.textContent='Vul de proefcode in.'; fout.classList.remove('verborgen'); return }
-  if(!e.plek) e.plek='somewhere in England';
-  start(null,e);
+// ----- klaarzetten: kies je doelen (zo maak je je eigen gesprek) -----
+let gekozen=null;
+function klaarzetten(plekId){
+  gekozen=plekId; const p=PLEKKEN[plekId];
+  $('kTitel').textContent=p.naam; $('kUitleg').textContent=`Je bent in ${p.plaats}. Je praat met: ${p.rol.toLowerCase()}.`;
+  $('kDoelen').innerHTML=p.doelen.map((d,i)=>`<label class="vink"><input type="checkbox" value="${d.id}" ${i<4?'checked':''}><span>${esc(d.taak)}<br><small lang="en">${esc(d.hulp)}</small></span></label>`).join('');
+  $('kFout').classList.add('verborgen');
+  $('kies').classList.add('verborgen'); $('klaarzetten').classList.remove('verborgen');
 }
+$('kStart').onclick=()=>{ const ids=[...$('kDoelen').querySelectorAll('input:checked')].map(x=>x.value); if(ids.length<2){ $('kFout').textContent='Kies er minstens 2.'; $('kFout').classList.remove('verborgen'); return } start(gekozen,ids) };
+$('kTerug').onclick=naarKies;
 
 // ----- opbouw -----
-$('casussen').innerHTML=Object.entries(CASUSSEN).map(([id,c])=>`<button class="casus" data-id="${id}"><b>${esc(c.titel)}</b><small>${esc(c.groep)} · jij praat met: ${esc(c.rol.toLowerCase())}</small></button>`).join('');
-document.querySelectorAll('.casus').forEach(b=>b.onclick=()=>start(b.dataset.id,null));
-$('eStart').onclick=startEigen; $('pTerug').onclick=terug; $('pMic').onclick=startLuisteren;
+$('plekken').innerHTML=Object.entries(PLEKKEN).map(([id,p])=>`<button class="plek" data-id="${id}"><b>${esc(p.naam)}</b><small>${esc(p.groep)}</small></button>`).join('');
+document.querySelectorAll('.plek').forEach(b=>b.onclick=()=>klaarzetten(b.dataset.id));
+$('pTerug').onclick=naarKies; $('pMic').onclick=startLuisteren;
 $('pStuur').onclick=()=>kindZegt($('pTyp').value);
 $('pTyp').addEventListener('keydown',e=>{ if(e.key==='Enter') kindZegt($('pTyp').value) });
 if(!SR) $('pMic').classList.add('verborgen');
-$('eStand').textContent='Het vrije gesprek gebruikt Claude op onze server. Staat die nog niet aan, dan zie je dat bij de start.';
 </script>
 </body>
 </html>
