@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '36b5f4b3b4';
+const BOUW = '913ab38970';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -12885,6 +12885,26 @@ const G_ALT_EXTRA=[
       if(/If I ___ \(be\) you/.test(q)&&!r.some(f=>String(f[0]).toLowerCase()==='was'))
         r.push(['was','Bijna! In gewoon Engels zeggen mensen ook "If I was you". Op school en in toetsen leer je: If I were you.','tijd']);
       return r } }) })();
+
+// Melding vq:8wsg59 (G3.zinnen|mc, 2-1-2027): de keuzevraag bij volgorde-leerdoelen gaf twee opdrachten
+// ("Zet de woorden in de goede volgorde." en "Wat komt eerst?"), terwijl je maar één woord kiest.
+// Bij keuze staat nu alleen: "Welk woord komt als eerste in de zin?" (of "Welk stukje" bij woordgroepen).
+// De sleepvorm (ld.volg) houdt de opdracht "Zet ... in de goede volgorde".
+const VOLG_OPDRACHT=/^(Bouw de zin: )?[Zz]et de (woorden|delen|stukjes) in de goede volgorde\.?$/;
+function volgEersteVraag(v){
+  const stukjes=(v.delen||[]).some(d=>/\s/.test(String(d).trim()));
+  return stukjes?'Welk stukje komt als eerste in de zin?':'Welk woord komt als eerste in de zin?';
+}
+LDS.forEach(ld=>{
+  if(!ld.volg||typeof ld.vraag!=='function'||!ld.pool||!ld.pool.some(v=>v&&Array.isArray(v.delen))) return;
+  const org=ld.vraag;
+  ld.vraag=v=>{
+    const s=org(v);
+    if(!v||!VOLG_OPDRACHT.test(String(v.vraag||'').trim())) return s;
+    const i=s.indexOf('<br>'); if(i<0) return s;
+    return s.slice(i+4).replace(/<br><b>Wat komt eerst\?<\/b>$/,'')+`<br><b>${volgEersteVraag(v)}</b>`;
+  };
+});
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de
