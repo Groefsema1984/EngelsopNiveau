@@ -269,7 +269,7 @@ $('eStart').onclick=startEigen; $('pTerug').onclick=terug; $('pMic').onclick=sta
 $('pStuur').onclick=()=>kindZegt($('pTyp').value);
 $('pTyp').addEventListener('keydown',e=>{ if(e.key==='Enter') kindZegt($('pTyp').value) });
 if(!SR) $('pMic').classList.add('verborgen');
-fetch(GESPREK_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({test:1})}).then(r=>r.json()).then(j=>{ $('eStand').textContent=j&&j.ok?'Het vrije gesprek staat aan.':'Het vrije gesprek staat nog niet aan: de eigen casus werkt pas als de server klaar is.' }).catch(()=>{ $('eStand').textContent='Het vrije gesprek staat nog niet aan: de eigen casus werkt pas als de server klaar is.' });
+$('eStand').textContent='Het vrije gesprek gebruikt Claude op onze server. Staat die nog niet aan, dan zie je dat bij de start.';
 </script>
 </body>
 </html>
