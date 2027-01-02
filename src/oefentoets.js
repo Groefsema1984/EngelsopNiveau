@@ -36,7 +36,7 @@ const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen offici√
 let toetsKlokTimer=null;
 function toetsKlokStart(){ clearInterval(toetsKlokTimer); toetsKlokTimer=setInterval(toetsKlokTik,1000) }
 function toetsKlokTik(){
-  if(!SES||!SES.eind){ clearInterval(toetsKlokTimer); return }
+  if(!SES||!SES.eind||scherm!=='quiz'){ clearInterval(toetsKlokTimer); return }   // gestopt of ander scherm: de klok stopt, er wordt niets bewaard (kwaliteitscontrole 1-1-2027)
   const rest=Math.max(0,SES.eind-Date.now()); const el=$('#toetsKlok');
   // De klok staat standaard verborgen (tijdsdruk kan toetsangst versterken); de leerling kan hem zelf tonen.
   // In de laatste 5 minuten is hij altijd zichtbaar.
@@ -65,7 +65,7 @@ eindeToets=function(){
   if(SES.meting) return metingKlaar(t);
   go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Oefentoets ${esc(e.naam)}</span>
    <div class="cijfer ${totaal>=DREMPEL?'vold':''}">${totaal}%</div>
-   <h2>${totaal>=80?'Sterk! Op dit niveau ben je klaar voor de echte toets.':totaal>=60?'Bijna. Oefen nog gericht op je zwakste domein.':'Hier valt nog veel te winnen. Begin bij je zwakste domein.'}</h2>
+   <h2>${totaal>=80?'Sterk! Op dit niveau ben je klaar voor de echte toets.':totaal>=60?'Bijna. Oefen nog het onderdeel dat je lastig vindt.':'Nog even oefenen. Begin bij het onderdeel dat nog lastig is.'}</h2>
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(per).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(per[d],DOM[d].k)}<b>${per[d]}%</b></div>`).join('')}</div>
    ${Object.keys(perRef).length?`<div style="text-align:left;margin:16px auto;max-width:420px"><span class="eyebrow">Per ERK-niveau</span>${Object.entries(perRef).map(([r,x])=>`<div class="minirij"><span>${r}</span>${balk(x,'var(--knop)')}<b>${x}%</b></div>`).join('')}<p class="zacht klein">${perRef['2F']>=REF_GRENS?'Je beheerst 1F en zit op 2F-niveau.':perRef['1F']>=REF_GRENS?'Je beheerst 1F. Voor 2F valt nog wat te winnen.':'Oefen eerst verder op 1F-niveau.'} Dit is een indicatie: de echte doorstroomtoets maakt geen grens bekend, wij rekenen met ${REF_GRENS}% goed.</p></div>`:''}
    <p class="zacht">${SES.antw.length} opgaven in ${t.duurMin} minuten.</p>

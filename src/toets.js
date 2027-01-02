@@ -98,7 +98,7 @@ const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
 function instapNiveau(log){
   // Leerroute 28-12 (keuring 16, Levitt 1971): het niveau waar de trap op uitkomt (gemiddelde van de laatste 6 vragen),
   // maar nooit boven een niveau waar de helft of meer fout was (minstens 2 vragen op dat niveau).
-  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=instapPunt(x) });
+  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=x.goed?(x.zeker===false&&(x.vorm||(x.it&&x.it.vorm))==='mc'?.5:1):0 });   // goed met Twijfel telt als goed, behalve bij meerkeuze (daar is Twijfel vaak een gok; keuring 16, kwaliteitscontrole 1-1-2027)
   const laatste=log.slice(-6); let niv=Math.round(laatste.reduce((a,x)=>a+x.niv,0)/Math.max(1,laatste.length));
   const slecht=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]<=.5);
   if(slecht.length) niv=Math.min(niv,Math.min(...slecht));
@@ -180,10 +180,10 @@ function toetsHerkDoms(n){ // domeinen die na een niet-gehaalde toets nog moeten
   return laatste.terug&&laatste.terug.length?laatste.terug:null;
 }
 SCHERMEN.toetsIntro=function(p){
-  const n=p.niv, herk=toetsHerkDoms(n); const doms=herk||domsVan(n).map(d=>d.id); const per=herk?8:6;
-  return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Formatieve niveautoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
+  const n=p.niv, herk=toetsHerkDoms(n); const alle=domsVan(n).map(d=>d.id); const doms=herk||alle; const per=herk?Math.min(8,Math.floor(6*alle.length/herk.length)):6;
+  return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Niveautoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:`Een gemengde toets over alle domeinen van dit niveau (${domsVan(n).map(d=>d.naam.toLowerCase()).join(', ')}), met open en gesloten vragen${n>=3?' en minstens één Saboteur':''}.`}</p>
+   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:`Een gemengde toets over alle domeinen van dit niveau (${domsVan(n).map(d=>d.naam.toLowerCase()).join(', ')}), met open en gesloten vragen.`}</p>
    <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als je per domein minstens 80% goed hebt. Zit je in een domein net onder die grens, dan krijg je daar 4 extra vragen. Met 70% van alle vragen in dat domein goed haal je het dan alsnog.${n<nivMax()?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Lees rustig. Bij leesvragen mag je de tekst zo vaak teruglezen als je wilt.</li></ul>
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
@@ -193,7 +193,7 @@ function jongVorm(it,ld,kans=0.4){ if(!it||it.vorm!=='mc'||typeof invoerStap!=='
   const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v==='tik'||v==='koppel');
   for(const vorm of shuffle(vs)){ try{ const n=maakItem(ld.id,{trede:3,vorm,bron:it.bron}); if(n&&n.vorm===vorm) return n }catch(e){} } return it }
 function startToets(n){
-  const herk=toetsHerkDoms(n); const doms=herk||domsVan(n).map(d=>d.id); const per=herk?8:6; const items=[];
+  const herk=toetsHerkDoms(n); const alle=domsVan(n).map(d=>d.id); const doms=herk||alle; const per=herk?Math.min(8,Math.floor(6*alle.length/herk.length)):6; const items=[];
   doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld); items.push(it) } });
   // minstens 3 toetsopgaven met een tekst of fragment (examenstijl), als het niveau ze heeft
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
@@ -256,7 +256,7 @@ function toonToetsUitslag(){
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(t.perDomein).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(t.perDomein[d],DOM[d].k)}<b>${t.perDomein[d]}%</b></div>`).join('')}</div>
    ${(t.verlengd||[]).length?`<p class="zacht klein">Extra vragen gehad in ${t.verlengd.map(d=>DOM[d].naam).join(', ')}. Daar telde 70% over alle vragen van dat domein.</p>`:''}
    ${t.geslaagd?'':`<p>Je gaat terug naar <b>${t.terug.map(d=>DOM[d].naam).join(', ')}</b>. Staat dat weer op 80%, dan maak je een herkansing met alleen die domeinen.</p>`}
-   ${fout?`<p>Je had ${fout} vragen fout. Bekijk ze nu: per vraag zie je de uitwerking en kies je zelf wat er misging.</p>`:''}
+   ${fout?`<p>Je had ${fout} ${fout===1?'vraag':'vragen'} fout. Bekijk ze nu: per vraag zie je de uitwerking en kies je zelf wat er misging.</p>`:''}
    <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:`<button class="knop" onclick="go('home')">Naar dashboard</button>`}</div></div></div>`});
 }
 // na de toets: per foute vraag de uitwerking, zelf het fouttype kiezen, daarna 2 spiegelopgaven uit het zwakste onderdeel
@@ -281,7 +281,7 @@ function naReview(){
   const ld=ldsVan(t.niveau,d).sort((a,b)=>ldS(a.id).b-ldS(b.id).b)[0];
   const ctx={modus:'ld',ld:ld.id,niv:t.niveau};
   SES={soort:'oefen',ctx,titel:'Gericht oefenen: '+ld.naam,n:2,i:0,res:[],recent:[],start:{b:DOMEINEN.map(x=>domB(t.niveau,x.id))}};
-  melding('Nu 2 gerichte opgaven uit je zwakste onderdeel.');
+  melding('Nu 2 opgaven uit het onderdeel dat nog lastig is.');
   toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'}));
 }
 // toets: na de laatste vraag naar de uitslag
@@ -297,3 +297,29 @@ function instapNivKaart(){
   const d=new Date(p.tijd), dat=d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear();
   return `<div class="kaart instapniv" style="margin-bottom:18px"><span class="eyebrow" style="color:var(--knop)">Instaptoets ✓</span><h3 style="margin:6px 0">Je startte op ${esc(instapNivNaam(p.niv))}</h3><p class="zacht">Gemaakt op ${dat}. Je had ${p.goed} van de ${p.vragen} goed. Omhoog? Haal de toets van je niveau.</p></div>`;
 }
+// ---------- Toets hervatten na herladen (kwaliteitscontrole 1-1-2027, keuze Sander) ----------
+// Een niveautoets, oefentoets of instaptoets wordt na elke vraag op dit toestel bewaard (localStorage, sleutel opn-toets-<vak>),
+// hoogstens één dag, zonder naam of getypte tekst buiten de toets zelf. Na herladen vraagt de app één keer of het kind verder wil.
+// Weg bij de uitslag, bij Stoppen of bij elk ander scherm. De tijd van een oefentoets loopt niet door terwijl de app dicht is.
+const TOETS_HERVAT={gevraagd:false};
+const toetsSleutel=()=>'opn-toets-'+((typeof OPN_VAK!=='undefined'&&OPN_VAK.id)||'vak');
+function toetsWis(){ try{ localStorage.removeItem(toetsSleutel()) }catch(e){} }
+function toetsBewaar(){ if(!SES||!['toets','instap'].includes(SES.soort)||SES.meting||!S) return;
+  try{ localStorage.setItem(toetsSleutel(),JSON.stringify({v:1,t:Date.now(),id:S.id||'',niv:S.niv||0,nT:(S.toetsen||[]).length,rest:SES.eind?Math.max(0,SES.eind-Date.now()):0,ses:SES})) }catch(e){} }
+// Na herladen de vragen opnieuw opbouwen uit leerdoel, seed en vorm: JSON bewaart geen functies (zoals v.toon bij "samen 100") en
+// geen RNG, dan liep de toets vast bij een fout antwoord (2e controle 1-1-2027). Velden die de toets later toevoegde blijven staan.
+function toetsHerbouw(ses){ if(typeof maakItem!=='function') return;
+  const bouw=o=>{ if(!o||typeof o!=='object') return o; if(Array.isArray(o)) return o.map(bouw);
+    if(o.ld&&o.seed!=null&&o.vorm&&typeof LD!=='undefined'&&LD[o.ld]){ try{ const n=maakItem(o.ld,{seed:o.seed,vorm:o.vorm,trede:o.trede,bron:o.bron,beeldStap:o.beeldStap});
+        if(n&&n.ld===o.ld&&n.vorm===o.vorm){ Object.keys(o).forEach(k=>{ if(!(k in n)) n[k]=o[k] }); return n } }catch(e){} return o }
+    Object.keys(o).forEach(k=>{ const w=o[k]; if(w&&typeof w==='object') o[k]=bouw(w) }); return o };
+  Object.keys(ses).forEach(k=>{ if(k!=='gezien'&&ses[k]&&typeof ses[k]==='object') ses[k]=bouw(ses[k]) }) }
+function toetsHervat(){ let x=null; try{ x=JSON.parse(localStorage.getItem(toetsSleutel())||'null') }catch(e){}
+  if(!x) return false;
+  const geldig=x.v===1&&x.ses&&S&&Date.now()-x.t<864e5&&(x.id||'')===(S.id||'')&&(x.niv||0)===(S.niv||0)&&x.nT===(S.toetsen||[]).length&&['toets','instap'].includes(x.ses.soort)&&x.ses.i<x.ses.n;
+  if(!geldig||!confirm('Je was bezig met de '+String(x.ses.titel||'toets').replace(/^./,c=>c.toLowerCase())+'. Wil je verder gaan waar je was?')){ toetsWis(); return false }
+  SES=x.ses; toetsHerbouw(SES);
+  // JSON maakt van een Set een leeg object: zet SES.gezien terug uit de vragen die al geweest zijn (2e controle 1-1-2027: anders liep de toets vast)
+  if(SES.gezien&&!(SES.gezien instanceof Set)) SES.gezien=new Set((SES.items||(SES.log||[]).map(a=>a&&a.it)).concat(SES.blok||[]).filter(Boolean).flatMap(it=>typeof sleutelsVan==='function'?sleutelsVan(it):[]));
+  if(SES.eind) SES.eind=Date.now()+Math.max(60000,x.rest||0);
+  volgendeItem(); if(SES.eind&&typeof toetsKlokStart==='function') toetsKlokStart(); return true }

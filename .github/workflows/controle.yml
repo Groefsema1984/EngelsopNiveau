@@ -86,6 +86,11 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
           node tools/instapplektest.js
+          POORT=8765 node tools/antwoord11test.js
+          POORT=8765 node tools/herstel11test.js
+          POORT=8765 node tools/bezigproeftest.js
+          POORT=8765 node tools/hervattest.js
+          POORT=8765 node tools/herstel2test.js
           POORT=8765 node tools/vrijtekstest.js
           POORT=8765 node tools/stemreservetest.js
           node tools/voorleestest.js http://127.0.0.1:8765/index.html 6
@@ -115,7 +120,7 @@ jobs:
           node tools/apptest.js
           node tools/aanpaktest.js
           node tools/tikhoordetest.js
-          node tools/herstel2test.js
+          node tools/herstel2engtest.js
           node tools/zeggrenstest.js
           node tools/opdrachtvormtest.js
           node tools/dagantwoordtest.js
