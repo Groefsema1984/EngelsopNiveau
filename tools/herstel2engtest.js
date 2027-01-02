@@ -34,6 +34,11 @@ const r=vm.runInContext(`(function(){
   ['G5.simple','G5.continuous'].forEach(id=>{ const it=maakItem(id,{seed:3,trede:3,vorm:'open'}); if(!/present (simple|continuous)/.test(kaal(it.opdracht||LD[id].opdracht))) f.push(id+': de opdracht noemt de tijd niet') });
   // 4) G7.vraagwoorden: What does it cost? is goed Engels en mag geen foute keuze zijn
   for(let s=1;s<200;s++){ const it=maakItem('G7.vraagwoorden',{seed:s,trede:3,vorm:'mc'}); if(/does it cost/.test(kaal(it.vraag))&&(it.opties||[]).some(o=>!o.goed&&/^What$/i.test(kaal(o.t||o.tekst||o[0]||'')))) { f.push('G7.vraagwoorden: What is een foute keuze bij does it cost'); break } }
+  // 5) luisteren naar een zinnetje (W*.zin): geen fout plaatje van een woord dat in het zinnetje zit
+  for(const l of LDS.filter(l=>l.dom==='W'&&/\.zin$/.test(l.id))){ for(let s=1;s<=150;s++){ const it=maakItem(l.id,{seed:s,trede:3,vorm:'mc'}); const zin=String(it.dictee||'').toLowerCase();
+    (it.v&&it.v.f||[]).forEach(x=>{ if((' '+zin.replace(/[^a-z' ]/g,' ')+' ').includes(' '+String(x.w).toLowerCase().replace(/[^a-z' ]/g,'')+' ')) f.push(l.id+': fout plaatje '+x.w+' zit in "'+zin+'"') }) } }
+  // 6) L3.woordlezen: eigen tip, niet die over zinnen ervoor en erna
+  { const l=LD['L3.woordlezen']; if(l&&l.anders){ const it=maakItem('L3.woordlezen',{seed:5,trede:3,vorm:'mc'}); const a=String(l.anders(it.v)||''); if(/ervoor en erna/.test(a)) f.push('L3.woordlezen: tip over zinnen ervoor en erna') } }
   return {f,fout} })()`,ctx);
 if(r.fout<200){ console.error('FOUT: maar '+r.fout+' foute antwoorden getest (minstens 200)'); process.exit(1) }
 if(r.f.length){ console.error('FOUT:\n'+r.f.slice(0,20).join('\n')); process.exit(1) }

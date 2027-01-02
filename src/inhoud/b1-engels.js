@@ -107,7 +107,9 @@ function woordenEN(niv,thema,naam,regels){
     const metZin=lijst.filter(x=>x.zin);
     if(metZin.length>=4) L({id:id+'.zin',niv,dom:'W',sub:'context',naam:`${naam}: in een zinnetje`,
       uitleg:'Je hoort een kort Engels zinnetje. Luister naar het woord dat je kent. Kies dan het plaatje.',
-      gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet&&!overlap(x,e))).slice(0,3)} },
+      // tweede controle 2-1-2027: geen fout plaatje van een woord dat ook in het zinnetje zit (bread with cheese: kaas niet als foute keuze)
+      gen:r=>{ const e=r.pick(metZin); const zin=String(vulZinEN(e.zin,e.w)).toLowerCase(); const inZin=x=>String(x.w||'').toLowerCase().split(/\s+/).some(w=>w&&new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(s|es)?\\b').test(zin));
+        return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet&&!overlap(x,e)&&!inZin(x))).slice(0,3)} },
       dictee:v=>vulZinEN(v.e.zin,v.e.w),
       vraag:()=>'🎧 Luister naar het zinnetje. Welk plaatje hoort erbij?',
       opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het zinnetje ging over: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
@@ -309,7 +311,7 @@ function leesLeerdoelenEN(){
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN_EN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtmlEN(t,niv>=7):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk',fictie:'afleiden'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||(s==='letterlijk'?'Dat is niet het antwoord op deze vraag. Zoek het terug in de tekst.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk',fictie:'afleiden'})[s]])),
       goedUitleg:v=>v.q.uitleg}));
    });
   }

@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ab6fdc73c1';
+const BOUW = 'ae26cc8cfa';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -2080,7 +2080,7 @@ function leesLeerdoelen(){
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtml(t,niv>=5):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||(s==='letterlijk'?'Dat is niet het antwoord op deze vraag. Zoek het terug in de tekst.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk'})[s]])),
       goedUitleg:v=>v.q.uitleg});
    });
   }
@@ -2195,7 +2195,9 @@ function woordenEN(niv,thema,naam,regels){
     const metZin=lijst.filter(x=>x.zin);
     if(metZin.length>=4) L({id:id+'.zin',niv,dom:'W',sub:'context',naam:`${naam}: in een zinnetje`,
       uitleg:'Je hoort een kort Engels zinnetje. Luister naar het woord dat je kent. Kies dan het plaatje.',
-      gen:r=>{ const e=r.pick(metZin); return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet&&!overlap(x,e))).slice(0,3)} },
+      // tweede controle 2-1-2027: geen fout plaatje van een woord dat ook in het zinnetje zit (bread with cheese: kaas niet als foute keuze)
+      gen:r=>{ const e=r.pick(metZin); const zin=String(vulZinEN(e.zin,e.w)).toLowerCase(); const inZin=x=>String(x.w||'').toLowerCase().split(/\s+/).some(w=>w&&new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(s|es)?\\b').test(zin));
+        return {e,f:r.shuffle(lijst.filter(x=>x!==e&&x.bet!==e.bet&&!overlap(x,e)&&!inZin(x))).slice(0,3)} },
       dictee:v=>vulZinEN(v.e.zin,v.e.w),
       vraag:()=>'🎧 Luister naar het zinnetje. Welk plaatje hoort erbij?',
       opties:v=>[[plaatje(v.e),true]].concat(v.f.map(x=>[plaatje(x),false,`Luister nog een keer. Het zinnetje ging over: ${esc(v.e.bet)} ${v.e.pic||''}.`,'woord'])),
@@ -2397,7 +2399,7 @@ function leesLeerdoelenEN(){
       gen:r=>{ const p=r.pick(pool); return {tid:p.t.id,q:p.q} },
       tekst:v=>{ const t=TEKSTEN_EN.find(x=>x.id===v.tid); return t.tekst.length?tekstHtmlEN(t,niv>=7):'' },
       vraag:v=>v.q.vraag,
-      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||(s==='letterlijk'?'Dat staat niet in de tekst. Zoek terug.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk',fictie:'afleiden'})[s]])),
+      opties:v=>[[v.q.goed,true]].concat(v.q.fout.map(f=>[f[0],false,f[1]||(s==='letterlijk'?'Dat is niet het antwoord op deze vraag. Zoek het terug in de tekst.':s==='afleiden'?'Daar is in de tekst geen aanwijzing voor.':''),f[2]||({letterlijk:'letterlijk',afleiden:'afleiden',hoofdzaak:'hoofdzaak',verbanden:'verband',kritisch:'mening',woordlezen:'letterlijk',fictie:'afleiden'})[s]])),
       goedUitleg:v=>v.q.uitleg}));
    });
   }
@@ -2834,7 +2836,7 @@ spellingEN(3,'woorden','Bekende woorden schrijven','Engelse woorden schrijf je v
   'friend|She is my best ~.|frend,freind,frient|Let op de i: f-r-i-e-n-d.',
   'white|The snow is ~.|wite,whait,wihte|Na de w komt een h: w-h-i-t-e.',
   'brother|My ~ is ten.|bruther,brather,brothr|De u-klank schrijf je hier als o: b-r-o-t-h-e-r.',
-  'water|I drink ~.|woter,watter,wather|w-a-t-e-r, met één t.',
+  'water|I drink ~.|woter,watter,wather|Je schrijft w-a-t-e-r.',
   'teacher|Listen to the ~.|tiecher,teacer,teatcher|De ie-klank schrijf je als ea: t-e-a-c-h-e-r.',
   'apple|I eat an ~.|appel,aple,appl|In het Engels eindigt het woord op le: a-p-p-l-e.']);
 
@@ -3869,11 +3871,11 @@ PG({id:'W8.collocaties',niv:8,dom:'W',sub:'collocaties',naam:'make of do? take, 
   '@Don\'t worry if you ___ a mistake.|make|do§Een fout maken: make a mistake.|take§Vaste combinatie: make a mistake.',
   '@I have to ___ my homework first.|do|make§Huiswerk maken: do your homework.|have§Vaste combinatie: do homework.',
   '@Can you ___ a photo of us?|take|make§Een foto maken: take a photo.|do§Vaste combinatie: take a photo.',
-  '@We ___ breakfast at seven.|have|make§Ontbijten: have breakfast. (Make breakfast = het klaarmaken.)|take§Vaste combinatie: have breakfast.',
+  '@We ___ breakfast at seven.|have|drink§Ontbijten is eten, niet drinken: have breakfast.|take§Vaste combinatie: have breakfast.',
   '@Hurry up, or we\'ll miss the bus! We have to ___ the 8.15.|catch|take a§Je haalt de bus: catch the bus.|reach§Vaste combinatie: catch a bus.',
   '@It\'s easy to ___ friends at a new club.|make|do§Vrienden maken: make friends.|get§Vaste combinatie: make friends.',
   '@Please ___ attention to the teacher.|pay|give§Opletten: pay attention.|make§Vaste combinatie: pay attention.',
-  '@Who is going to ___ the dishes tonight?|do|make§Afwassen: do the dishes.|clean§Vaste combinatie: do the dishes.',
+  '@Who is going to ___ the dishes tonight?|do|make§Afwassen: do the dishes.|play§Vaste combinatie: do the dishes.',
   '@Could you please stop ___ so much noise?|making|doing§Lawaai maken: make noise.|having§Vaste combinatie: make noise.',
   '@I always ___ a shower after football.|take|make§Douchen: take a shower (of have a shower).|do§Vaste combinatie: take a shower.',
   '@We\'re going to ___ a party for Mum\'s birthday.|have|make§Een feest geven: have a party.|do§Vaste combinatie: have a party.',
@@ -5303,7 +5305,7 @@ function bouwEN(niv,naam,uitleg,regels){
 // ---------- niveau 3 (groep 5) ----------
 tikEN(3,'Tik de foute vorm aan: am, is, are, has, have','Bij [[I]] hoort [[am]]. Bij [[he, she, it]] en één ding hoort [[is]] en [[has]]. Bij [[you, we, they]] en meer dingen hoort [[are]] en [[have]].',[
   'I *is* nine years old.|Bij [[I]] hoort [[am]]: [[I am nine years old.]]|vorm',
-  'My cat *are* black.|Eén kat: [[is]]. [[My cat is black.]]|vorm',
+  'My two cats *is* black.|Twee katten: [[are]]. [[My two cats are black.]]|vorm',
   'We *is* in the garden.|Bij [[we]] hoort [[are]]: [[We are in the garden.]]|vorm',
   'She *have* a red bike.|Bij [[she]] hoort [[has]]: [[She has a red bike.]]|s3',
   'They *has* two dogs.|Bij [[they]] hoort [[have]]: [[They have two dogs.]]|vorm',
@@ -8176,7 +8178,7 @@ TEKSTE(3,{titel:"More words",tekst:[],vragen:[
 TEKSTE(3,{titel:"A rainy Sunday",tekst:["It is Sunday. It is raining. Max wants to play football in the park, but he can't. He is sad. Then his sister Anna says: \"Let's make a cake!\" They get eggs, milk and sugar. Max is happy again. The cake is very good."],vragen:[
  ["letterlijk","Welke dag is het?","zondag","zaterdag","maandag","vrijdag"],
  ["letterlijk","Wat wil Max eerst doen?","voetballen in het park","een taart bakken","tv kijken","zwemmen"],
- ["afleiden","Waarom is Max eerst verdrietig?","Hij kan niet voetballen.","Hij heeft geen zus.§Hij heeft wel een zus: Anna.","De taart is mislukt.§De taart is juist heel lekker.","Hij is ziek en moet thuisblijven.§Er staat niet dat hij ziek is."],
+ ["afleiden","Waarom is Max eerst verdrietig?","Hij kan niet voetballen.","Hij heeft geen zus.§Hij heeft wel een zus: Anna.","De taart die ze samen bakken, is mislukt.§De taart is juist heel lekker.","Hij is ziek en moet thuisblijven.§Er staat niet dat hij ziek is."],
  ["afleiden","Waar zijn Max en Anna als ze de taart maken?","in de keuken","in het park§Het regent, dus ze gaan niet naar het park.","in de klas§Het is zondag, dan is er geen school.","in de winkel§Ze pakken eieren, melk en suiker. Dat doe je thuis."]]});
 TEKSTE(3,{titel:"At the zoo",tekst:["Today our class is at the zoo. First we see the lions. They are sleeping in the sun. Then we see the monkeys. They jump and play. Sam laughs and laughs. The monkeys are his favourite animals. At twelve o'clock we eat our lunch next to the penguins."],vragen:[
  ["letterlijk","Wat doen de leeuwen?","Ze slapen.","Ze eten.","Ze rennen.","Ze zwemmen."],
@@ -11004,7 +11006,7 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
      ['citeer','Welke zin in alinea 5 zet contant geld tegenover digitaal betalen?',['Cash, by','Cash by'],'Cash, by contrast, is anonymous.']],
     'The hidden cost of free apps':[
      ['citeer','Welke zin in alinea 4 noemt het gevolg van lange, ingewikkelde privacyverklaringen?',['Consequently, consent','Consequently consent'],'Consequently, consent is given without real understanding.'],
-     ['citeer','Welke zin in alinea 5 geeft het voorstel van de schrijver?',['Perhaps the'],'Perhaps the solution lies not in abolishing free apps, but in making the deal more transparent.']]},
+     ['citeer','Welke zin in alinea 5 geeft het voorstel van de schrijver?',['Perhaps the','Users should'],'Perhaps the solution lies not in abolishing free apps, but in making the deal more transparent.']]},
    12:{
     'The tyranny of the algorithm':[
      ['citeer','Welke zin in alinea 2 zegt waarvoor algoritmes zijn ontworpen?',['Algorithms are'],'Algorithms are designed to keep us listening.'],
@@ -11312,7 +11314,7 @@ const BEWIJS_EN={
   'e3.2':{0:1,1:4,2:5,3:2}, 'e3.3':{0:2,1:4,2:3,3:5,4:4}, 'e3.4':{0:0,1:2,2:0,3:4},
   'e4.1':{0:0,1:1,3:3}, 'e4.2':{0:1,1:2,2:4,3:6}, 'e4.3':{0:2,1:4,2:5}, 'e4.4':{0:1,1:2,2:4},
   'e3.5':{0:2,1:5,2:6,3:0,4:4}, 'e3.6':{0:3,1:4,2:8,3:6}, 'e4.6':{0:0,1:3,2:4}, 'e4.7':{0:1,1:2,2:4},
-  'e3.8':{0:0,1:2,2:2}, 'e3.9':{0:2,1:7,2:4,3:2}, 'e4.8':{0:4}, 'e4.9':{0:1,2:0}, 'e4.10':{0:1}, 'e4.11':{0:2,1:3},
+  'e3.8':{0:0,1:2}, 'e3.9':{0:2,1:7,2:4,3:2}, 'e4.8':{0:4}, 'e4.9':{0:1,2:0}, 'e4.10':{0:1}, 'e4.11':{0:2,1:3},
   // niveau 5-6
   'e5.1':{0:2,1:5,2:7,3:4}, 'e5.2':{0:0,1:3,3:1}, 'e5.3':{0:0,1:4,2:4}, 'e5.4':{0:2,1:5},
   'e6.1':{0:0,5:5}, 'e6.3':{0:0,1:1,2:2,4:4}, 'e6.4':{0:2,1:3}, 'e5.7':{0:1,1:6,2:3},
@@ -12424,6 +12426,7 @@ function woordVormen(x){
     return n/Math.min(A.size,B.size)>=0.6 }
   function voorbeeld(ld,v){
     // leesvragen gaan over een tekst die het kind niet ziet: geen los voorbeeld
+    if(ld.dom==='L'&&/woordlezen/.test(ld.id)) return 'Lees het woord of zinnetje nog een keer, woord voor woord. Welke woorden ken je al? Kijk dan welk antwoord daarbij past.';
     if(ld.dom==='L') return /citeren/.test(ld.id)?'Zoek eerst in de tekst de zin met het antwoord. Lees hem nog een keer. Neem dan precies de eerste twee woorden van die zin over.'
       :'Zoek in de tekst de zin waar de vraag over gaat. Lees die zin en de zinnen ervoor en erna nog een keer. Welk antwoord zegt hetzelfde, maar in andere woorden?';
     let seed=0; const s=JSON.stringify(v||{}); for(let i=0;i<s.length;i++) seed=(seed*31+s.charCodeAt(i))>>>0;
@@ -12866,6 +12869,22 @@ const G_ALT_EXTRA=[
         // 's kan ook has zijn (He's been, It's got): dan niet naar is omzetten (keuring 16)
         if(b.includes(kort)&&!(/'s$/.test(kort)&&new RegExp(kort+"\\s+(been|got|gone|\\w+ed|\\w+en)\\b").test(b))) uit.add(b.replace(new RegExp(kort.replace(/'/g,"'"),'g'),vol)) }));
       [...uit].forEach(x=>uit.add(zonderPunt(x))); uit.delete(g); return [...uit] } }) })();
+// Woord op de open plek: is het antwoord meer dan één woord (try on, heat up), dan staat dat bij de vraag (tweede controle 2-1-2027).
+(function(){ if(typeof LDS==='undefined'||typeof maakItem!=='function') return;
+  const ctx=new Set(LDS.filter(l=>l.dom==='W'&&/\.context$/.test(l.id)).map(l=>l.id));
+  const tel=['','','twee','drie','vier'];
+  const _maakItemMW=maakItem;
+  maakItem=function(id,opt={}){ const it=_maakItemMW(id,opt);
+    try{ if(ctx.has(id)&&it&&it.v&&it.v.e&&typeof it.vraag==='string'){ const n=String(it.v.e.w||'').trim().split(/\s+/).length;
+      if(n>=2&&n<=4&&!/woorden\)/.test(it.vraag)) it.vraag=it.vraag.replace(/(Welk Engels woord past op de open plek\?)/,'$1 ('+tel[n]+' woorden)') } }catch(e){}
+    return it } })();
+// "If I was you": telt niet goed (op school en in toetsen leer je were), maar het kind krijgt een vriendelijke uitleg (tweede controle 2-1-2027).
+(function(){ if(typeof LD==='undefined') return;
+  ['G10.conditionals','G11.third'].forEach(id=>{ const ld=LD[id]; if(!ld||typeof ld.fouten!=='function') return; const oud=ld.fouten;
+    ld.fouten=function(v){ const r=(oud.call(this,v)||[]).slice(); const q=String(v&&v.vraag||'');
+      if(/If I ___ \(be\) you/.test(q)&&!r.some(f=>String(f[0]).toLowerCase()==='was'))
+        r.push(['was','Bijna! In gewoon Engels zeggen mensen ook "If I was you". Op school en in toetsen leer je: If I were you.','tijd']);
+      return r } }) })();
 
 // ===== Didactiek Engels: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij Engels is dat de regel of de
@@ -15137,19 +15156,37 @@ function stemMislukt(){
   try{ if(typeof scherm==='undefined'||scherm!=='quiz'||!Q||!Q.it||Q.klaar||!isLuistervraag(Q.it)) return;
     if($('#luisterOver')) return; const k=$('#qknoppen'); if(!k) return;
     const b=document.createElement('button'); b.type='button'; b.id='luisterOver'; b.className='knop zacht'; b.textContent='Ik hoor niets: sla over';
-    b.onclick=luisterOverslaan; k.prepend(b);
-    const uit=document.createElement('p'); uit.className='zacht klein'; uit.id='luisterOverTekst'; uit.textContent='Het geluid werkt nu niet. Sla deze vraag over. Hij telt niet mee.'; k.after(uit) }catch(e){}
+    b.onclick=luisterOverslaan;
+    const uit=document.createElement('p'); uit.className='zacht klein'; uit.id='luisterOverTekst'; uit.textContent='Het geluid werkt nu niet. Sla deze vraag over. Hij telt niet mee.';
+    // tweede controle 2-1-2027: de knop staat direct onder "Luister nog een keer", waar het kind zoekt
+    const dk=document.querySelector('.dicteeknop');
+    if(dk&&dk.parentNode){ dk.after(b); b.after(uit) } else { k.prepend(b); k.after(uit) } }catch(e){}
 }
+// Niet wachten tot alle pogingen om voor te lezen op zijn (dat kan bijna een halve minuut duren): is er na 8 seconden
+// nog niets te horen geweest bij een luistervraag, dan komt de knop er al (tweede controle 2-1-2027).
+const LUISTER_WACHT=8000; let luisterGespeeld=0, luisterTimer=null;
+try{ document.addEventListener('playing',()=>{ luisterGespeeld=Date.now() },true) }catch(e){}
+function luisterWacht(it){ clearTimeout(luisterTimer); const t0=Date.now();
+  luisterTimer=setTimeout(()=>{ try{ if(!Q||Q.it!==it||Q.klaar) return; if(luisterGespeeld>=t0) return;
+    if('speechSynthesis' in window&&speechSynthesis.speaking) return; stemMislukt() }catch(e){} },LUISTER_WACHT) }
+if(typeof toonItem==='function'){ const _toonItemLO=toonItem;
+  toonItem=function(it){ const r=_toonItemLO.apply(this,arguments); try{ if(isLuistervraag(it)) luisterWacht(it) }catch(e){} return r } }
 function luisterOverslaan(){
   const it=Q&&Q.it; if(!it||!SES) return; try{ stopVoorlezen() }catch(e){}
+  // instaptoets: twee keer geen geluid = de rest van de instaptoets zonder Luisteren, en geen niveau voor Luisteren
+  if(SES.soort==='instap'){ SES.luisterSkip=(SES.luisterSkip||0)+1; if(SES.luisterSkip>=2) SES.geenLuister=true }
   // onthoud welk domein niet te maken was (niveautoets: dat domein telt dan niet als 0%, tweede controle 2-1-2027)
   SES.luisterOver=Array.from(new Set((SES.luisterOver||[]).concat([it.dom||(LD[it.ld]||{}).dom])));
   try{ event({t:'item',sj:it.ld+'|'+it.vorm,ld:it.ld,vorm:it.vorm,niv:it.niv,skip:true,geluid:false}) }catch(e){}
   if(SES.soort==='oefen'){ if(SES.vormen&&SES.vormen.length) SES.vormen.pop(); if(SES.tw&&SES.tw.length) SES.tw.pop(); return setTimeout(volgendeItem,0) }
   // instap of toets: een vraag zonder luisteren van hetzelfde niveau, liefst hetzelfde domein
   const niv=it.niv||(LD[it.ld]||{}).niv; const zonder=l=>l.niv===niv&&l.id!==it.ld&&l.dom!=='K'&&!/\.horen$/.test(l.id);
-  const kand=LDS.filter(zonder);
-  let nieuw=null; for(const l of shuffle(kand)){ try{ const x=maakItem(l.id,{trede:3,vorm:l.antw?'open':'mc',bron:it.bron}); if(!isLuistervraag(x)){ nieuw=x; break } }catch(e){} }
+  // vervanger volgens de regels van de toets (tweede controle 2-1-2027): alleen leerdoelen die in een toets mogen (toetsLds),
+  // met de vaste toetsvorm; eerst hetzelfde domein als de overgeslagen vraag
+  let kand=[]; try{ kand=domsVan(niv).map(d=>d.id).filter(d=>d!=='K').flatMap(d=>toetsLds(niv,d)).filter(zonder) }catch(e){}
+  if(!kand.length) kand=LDS.filter(l=>zonder(l)&&!l.oefen);
+  const dom=it.dom||(LD[it.ld]||{}).dom; kand=shuffle(kand).sort((a,b)=>(a.dom===dom?0:1)-(b.dom===dom?0:1));
+  let nieuw=null; for(const l of kand){ try{ let x=maakItem(l.id,{trede:3,bron:it.bron}); if(!['open','mc'].includes(x.vorm)&&typeof VAST==='function') x=maakItem(l.id,{trede:3,vorm:VAST(x),bron:it.bron}); if(!isLuistervraag(x)){ nieuw=x; break } }catch(e){} }
   if(!nieuw){ melding('Deze vraag telt niet mee.',3000); if(SES.soort==='instap'){ SES.geluidOver=(SES.geluidOver||0)+1;
     if(SES.geluidOver>=3){ melding('Het geluid werkt nu niet. Doe de instaptoets later nog een keer.',6000); SES=null; return go('home') }
     try{ instapVraag() }catch(e){} return setTimeout(volgendeItem,0) } if(SES.items){ SES.items.splice(SES.i,1); SES.n=SES.items.length; if(SES.i>=SES.n) return go('home'); return setTimeout(()=>toonItem(SES.items[SES.i]),0) } return go('home') }
@@ -15182,6 +15219,17 @@ function luisterToetsOpen(leeg,gehaald){ oefenActief=false; const n=SES.niv;
    <p>${esc(namen)} kon je niet maken, want het geluid werkte niet. Dat telt niet als fout.</p>
    <p>Maak de toets nog een keer als het geluid weer werkt. Dan kun je verder.</p>
    <div class="voet" style="justify-content:center"><button class="knop" onclick="go('home')">Naar dashboard</button></div></div></div>`}) }
+
+// Instaptoets zonder geluid (na twee keer overslaan): geen luistervragen meer, en Luisteren krijgt geen niveau in het profiel.
+if(typeof instapVraag==='function'){ const _instapVraagLO=instapVraag;
+  instapVraag=function(){ if(!SES||!SES.geenLuister) return _instapVraagLO.apply(this,arguments);
+    // domsVan is een const: zet Luisteren even op een niveau dat niet bestaat, zolang deze vraag gekozen wordt
+    const K=DOMEINEN.find(d=>d.id==='K'); if(!K) return _instapVraagLO.apply(this,arguments); const v=K.vanaf; K.vanaf=99;
+    try{ return _instapVraagLO.apply(this,arguments) } finally { K.vanaf=v } } }
+if(typeof instapKlaar==='function'){ const _instapKlaarLO=instapKlaar;
+  instapKlaar=function(){ const geen=!!(SES&&SES.geenLuister); const r=_instapKlaarLO.apply(this,arguments);
+    if(geen){ try{ if(S.plaatsing&&S.plaatsing.profiel){ delete S.plaatsing.profiel.K; S.plaatsing.zonderGeluid=true; bewaar() } melding('Luisteren kon je zonder geluid niet doen. Dat telt niet mee.',6000) }catch(e){} }
+    return r } }
 
 // ===== Docentendashboard: klassenoverzicht, leerlingdetail, hardnekkige fouten, klasinstellingen en export =====
 let DOC={code:'',data:null,klas:''};

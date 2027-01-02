@@ -11,7 +11,7 @@ TEKSTE(3,{titel:"More words",tekst:[],vragen:[
 TEKSTE(3,{titel:"A rainy Sunday",tekst:["It is Sunday. It is raining. Max wants to play football in the park, but he can't. He is sad. Then his sister Anna says: \"Let's make a cake!\" They get eggs, milk and sugar. Max is happy again. The cake is very good."],vragen:[
  ["letterlijk","Welke dag is het?","zondag","zaterdag","maandag","vrijdag"],
  ["letterlijk","Wat wil Max eerst doen?","voetballen in het park","een taart bakken","tv kijken","zwemmen"],
- ["afleiden","Waarom is Max eerst verdrietig?","Hij kan niet voetballen.","Hij heeft geen zus.§Hij heeft wel een zus: Anna.","De taart is mislukt.§De taart is juist heel lekker.","Hij is ziek en moet thuisblijven.§Er staat niet dat hij ziek is."],
+ ["afleiden","Waarom is Max eerst verdrietig?","Hij kan niet voetballen.","Hij heeft geen zus.§Hij heeft wel een zus: Anna.","De taart die ze samen bakken, is mislukt.§De taart is juist heel lekker.","Hij is ziek en moet thuisblijven.§Er staat niet dat hij ziek is."],
  ["afleiden","Waar zijn Max en Anna als ze de taart maken?","in de keuken","in het park§Het regent, dus ze gaan niet naar het park.","in de klas§Het is zondag, dan is er geen school.","in de winkel§Ze pakken eieren, melk en suiker. Dat doe je thuis."]]});
 TEKSTE(3,{titel:"At the zoo",tekst:["Today our class is at the zoo. First we see the lions. They are sleeping in the sun. Then we see the monkeys. They jump and play. Sam laughs and laughs. The monkeys are his favourite animals. At twelve o'clock we eat our lunch next to the penguins."],vragen:[
  ["letterlijk","Wat doen de leeuwen?","Ze slapen.","Ze eten.","Ze rennen.","Ze zwemmen."],

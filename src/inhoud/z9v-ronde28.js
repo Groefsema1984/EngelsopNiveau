@@ -77,6 +77,7 @@
     return n/Math.min(A.size,B.size)>=0.6 }
   function voorbeeld(ld,v){
     // leesvragen gaan over een tekst die het kind niet ziet: geen los voorbeeld
+    if(ld.dom==='L'&&/woordlezen/.test(ld.id)) return 'Lees het woord of zinnetje nog een keer, woord voor woord. Welke woorden ken je al? Kijk dan welk antwoord daarbij past.';
     if(ld.dom==='L') return /citeren/.test(ld.id)?'Zoek eerst in de tekst de zin met het antwoord. Lees hem nog een keer. Neem dan precies de eerste twee woorden van die zin over.'
       :'Zoek in de tekst de zin waar de vraag over gaat. Lees die zin en de zinnen ervoor en erna nog een keer. Welk antwoord zegt hetzelfde, maar in andere woorden?';
     let seed=0; const s=JSON.stringify(v||{}); for(let i=0;i<s.length;i++) seed=(seed*31+s.charCodeAt(i))>>>0;

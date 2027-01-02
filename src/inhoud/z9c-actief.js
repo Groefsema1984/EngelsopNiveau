@@ -139,7 +139,7 @@ const GETAL_TIENTAL_EN={thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:8
      ['citeer','Welke zin in alinea 5 zet contant geld tegenover digitaal betalen?',['Cash, by','Cash by'],'Cash, by contrast, is anonymous.']],
     'The hidden cost of free apps':[
      ['citeer','Welke zin in alinea 4 noemt het gevolg van lange, ingewikkelde privacyverklaringen?',['Consequently, consent','Consequently consent'],'Consequently, consent is given without real understanding.'],
-     ['citeer','Welke zin in alinea 5 geeft het voorstel van de schrijver?',['Perhaps the'],'Perhaps the solution lies not in abolishing free apps, but in making the deal more transparent.']]},
+     ['citeer','Welke zin in alinea 5 geeft het voorstel van de schrijver?',['Perhaps the','Users should'],'Perhaps the solution lies not in abolishing free apps, but in making the deal more transparent.']]},
    12:{
     'The tyranny of the algorithm':[
      ['citeer','Welke zin in alinea 2 zegt waarvoor algoritmes zijn ontworpen?',['Algorithms are'],'Algorithms are designed to keep us listening.'],
