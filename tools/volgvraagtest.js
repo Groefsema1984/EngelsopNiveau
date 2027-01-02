@@ -19,7 +19,11 @@ for(const l of LDS){ if(!l.volg||!l.pool) continue;
     const s=l.vraag(v);
     if(/in de goede volgorde/i.test(s)&&/Wat komt eerst|Welk (woord|stukje) komt als eerste/.test(s)) fout.push(l.id+': twee opdrachten: '+s.slice(0,80));
     if(/^(Bouw de zin: )?[Zz]et de /.test(v.vraag)&&!/Welk (woord|stukje) komt als eerste in de zin\?<\/b>$/.test(s)) fout.push(l.id+': geen vraag "Welk … komt als eerste in de zin?"');
-    const g=l.volg(v); if(/^(Bouw de zin: )?[Zz]et de /.test(v.vraag)&&!/volgorde/.test(g.vraag)) fout.push(l.id+': sleepvorm mist de opdracht');
+    const gv=!v.delen.some(d=>/\?/.test(d)), z=/^(Bouw de zin: )?[Zz]et de /.test(v.vraag);
+    const g=l.volg(v);
+    if(z&&gv&&!/Het is geen vraag\./.test(s)) fout.push(l.id+': keuze mist "Het is geen vraag."');
+    if(z&&gv&&!/Het is geen vraag\./.test(g.vraag)) fout.push(l.id+': sleepvorm mist "Het is geen vraag."');
+    if(!gv&&(/geen vraag/.test(s)||/geen vraag/.test(g.vraag))) fout.push(l.id+': vraagzin krijgt "Het is geen vraag."'); if(/^(Bouw de zin: )?[Zz]et de /.test(v.vraag)&&!/volgorde/.test(g.vraag)) fout.push(l.id+': sleepvorm mist de opdracht');
   } }
 if(n<100) fout.push('te weinig volgordevragen gevonden: '+n);
 if(fout.length){ console.log('FOUT volgvraag:\n'+fout.slice(0,20).join('\n')); process.exit(1) }
