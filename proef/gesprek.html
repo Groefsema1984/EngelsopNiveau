@@ -49,7 +49,7 @@ input[type=text],select{width:100%;font:inherit;padding:10px;border:2px solid va
 </head>
 <body>
 <main>
-<div class="proefband"><b>Proefversie voor Sander.</b> Deze pagina staat buiten de app. Er wordt niets bewaard: geen stem, geen tekst, geen gesprek.</div>
+<div class="proefband"><b>Proefversie voor Sander.</b> Deze pagina staat buiten de app. Op Niveau bewaart niets: geen stem, geen tekst, geen gesprek. Bij het vrije gesprek gaat de tekst naar Claude (Anthropic); die wist hem binnen 30 dagen, of later als hun controle misbruik vermoedt.</div>
 
 <section id="kies">
   <h1>Oefengesprek in het Engels</h1>
@@ -207,7 +207,7 @@ function start(casusId,eigen){
   $('kies').classList.add('verborgen'); $('praat').classList.remove('verborgen'); $('pEind').classList.add('verborgen'); $('pInvoer').classList.remove('verborgen');
   $('pGesprek').innerHTML=''; $('pMelding').textContent=''; $('pLive').textContent='Tik op de microfoon en praat Engels.'; $('pLive').classList.remove('bezig');
   $('pTitel').textContent=c?c.titel:'Mijn eigen gesprek'; toonDoelen(); toonHulp([]);
-  $('pStand').textContent=c?'Dit gesprek werkt met een vast script, zonder AI.':'Dit gesprek voert Claude op de server van Op Niveau. Er wordt niets bewaard.';
+  $('pStand').textContent=c?'Dit gesprek werkt met een vast script, zonder AI.':'Dit gesprek voert Claude (Anthropic). Op Niveau bewaart niets; Anthropic wist de tekst binnen 30 dagen.';
   if(c) partnerZegt(c.start); else vrijeBeurt();
 }
 async function kindZegt(t){
