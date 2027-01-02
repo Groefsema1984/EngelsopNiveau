@@ -6,7 +6,6 @@ if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(
   ['break', 'pauze', ['recess', 'break time']],
   ['easy', 'makkelijk', ['simple']],
   ['worried', 'bezorgd', ['concerned']],
-  ['calm', 'kalm', ['quiet']],
   ['surprised', 'verrast', ['astonished']],
   ['happy', 'blij', ['pleased']],
   ['medicine', 'medicijn', ['medication']],
@@ -51,7 +50,6 @@ if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(
   ['glasses', 'bril', ['spectacles']],
   ['fashionable', 'modieus', ['stylish', 'in fashion']],
   ['jumper', 'trui', ['jersey']],
-  ['loose', 'wijd', ['wide']],
   ['field', 'veld', ['meadow', 'pasture']],
   ['beak', 'snavel', ['bill']],
   ['fur', 'vacht', ['coat']],
@@ -107,17 +105,16 @@ if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(
   ['qualification', 'kwalificatie', ['diploma']],
   ['employee', 'werknemer', ['worker']],
   ['apprenticeship', 'leerwerktraject', ['traineeship']],
-  ['cure', 'genezen', ['heal', 'medicine']],
+  ['cure', 'genezen', ['heal']],
   ['research', 'onderzoek', ['investigation']],
   ['increase', 'toename', ['growth']],
   ['accurate', 'nauwkeurig', ['exact']],
   ['common', 'veelvoorkomend', ['frequent']],
   ['consequence', 'gevolg', ['effect', 'outcome']],
   ['obvious', 'duidelijk', ['clear']],
-  ['significant', 'aanzienlijk', ['important', 'substantial']],
+  ['significant', 'aanzienlijk', ['substantial']],
   ['reject', 'verwerpen', ['turn down']],
   ['assume', 'aannemen', ['presume']],
-  ['argue', 'betogen', ['quarrel']],
   ['emphasise', 'benadrukken', ['underline', 'highlight']],
   ['claim', 'beweren', ['allege']],
   ['controversial', 'omstreden', ['contested']],
@@ -147,7 +144,6 @@ if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(
   ['look into', 'onderzoeken', ['examine', 'research']],
   ['give in', 'toegeven', ['give way']],
   ['back up', 'ondersteunen', ['substantiate']],
-  ['set out', 'uiteenzetten', ['set off']],
   ['countryside', 'platteland', ['country']],
   ['significant', 'aanzienlijk', ['substantial']],
   ['substantial', 'aanzienlijk', ['significant', 'sizeable']],
@@ -159,9 +155,6 @@ if(typeof WOORD_EXTRA!=='undefined'){ WOORD_EXTRA.push(
   ['call off', 'afgelasten', ['cancel']],
   ['give in', 'toegeven', ['give way']],
   ['cut back on', 'bezuinigen op', ['cut', 'cut down on']],
-  ['back up', 'ondersteunen', ['back']],
-  ['bring about', 'teweegbrengen', ['bring']],
-  ['come across', 'tegenkomen', ['come over']],
   ['hard-working', 'hardwerkend', ['hardworking']],
   ['part-time', 'parttime', ['part time']],
   ['do the dishes', 'afwassen', ['do the washing up']],
@@ -213,5 +206,7 @@ const G_ALT_EXTRA=[
     ld.alt=v=>{ const r=((oud?oud(v):[])||[]).slice(); const g=String(ld.antw?ld.antw(v):'');
       const basis=[g].concat(r); const uit=new Set(r);
       basis.forEach(b=>PAAR.forEach(([vol,kort])=>{ const re=(a)=>new RegExp('\\b'+a.replace(/'/g,"'")+'\\b','g');
-        if(b.includes(vol)) uit.add(b.replace(re(vol),kort)); if(b.includes(kort)) uit.add(b.replace(new RegExp(kort.replace(/'/g,"'"),'g'),vol)) }));
+        if(b.includes(vol)) uit.add(b.replace(re(vol),kort));
+        // 's kan ook has zijn (He's been, It's got): dan niet naar is omzetten (keuring 16)
+        if(b.includes(kort)&&!(/'s$/.test(kort)&&new RegExp(kort+"\\s+(been|got|gone|\\w+ed|\\w+en)\\b").test(b))) uit.add(b.replace(new RegExp(kort.replace(/'/g,"'"),'g'),vol)) }));
       [...uit].forEach(x=>uit.add(zonderPunt(x))); uit.delete(g); return [...uit] } }) })();
