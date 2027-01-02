@@ -19,6 +19,8 @@ const LUISTER_WACHT=8000; let luisterGespeeld=0, luisterTimer=null;
 try{ document.addEventListener('playing',()=>{ luisterGespeeld=Date.now() },true) }catch(e){}
 function luisterWacht(it){ clearTimeout(luisterTimer); const t0=Date.now();
   luisterTimer=setTimeout(()=>{ try{ if(!Q||Q.it!==it||Q.klaar) return; if(luisterGespeeld>=t0) return;
+    // de opnames spelen via new Audio() buiten de pagina: hun playing-event komt niet bij document aan (keuring 16)
+    if(typeof STEM!=='undefined'&&STEM&&((STEM.gespeeld||0)>=t0||(STEM.audio&&!STEM.audio.paused))) return;
     if('speechSynthesis' in window&&speechSynthesis.speaking) return; stemMislukt() }catch(e){} },LUISTER_WACHT) }
 if(typeof toonItem==='function'){ const _toonItemLO=toonItem;
   toonItem=function(it){ const r=_toonItemLO.apply(this,arguments); try{ if(isLuistervraag(it)) luisterWacht(it) }catch(e){} return r } }

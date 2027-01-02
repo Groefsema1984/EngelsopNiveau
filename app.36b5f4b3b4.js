@@ -434,7 +434,7 @@ if(/^#gsm=/.test(location.hash)){
 // conceptexamenprogramma's Engelse taal en cultuur (SLO, sept 2026) met de ERK-eindniveaus per leerweg.
 const EON_SERVER = "";   // oude eigen schoolserver (niet meer in gebruik); leeg = alles via het platform of op het apparaat
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"EON_ENDPOINT" in window)?String(window.EON_ENDPOINT||""):EON_SERVER;   // window.EON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ae26cc8cfa';
+const BOUW = '36b5f4b3b4';
 const APP_NAAM = 'Engels op Niveau';
 // Groepen en klassen. Vanaf klas 1 met leerweg: dat bepaalt de start van de instaptoets en het doelniveau.
 // Doelniveau = het niveau waarop de leerling het ERK-eindniveau van zijn leerweg oefent (zie ERK_DOEL).
@@ -14982,7 +14982,7 @@ function speelOpname(z,taal='en',src){
   return new Promise(klaar=>{
     let af=false; const k=x=>{ if(af) return; af=true; OPNAME.klaar=null; klaar(x) }; OPNAME.klaar=k;
     try{ const a=OPNAME.el||(OPNAME.el=new Audio()); STEM.audio=a; if(LBALK.aan&&LBALK.bron) LBALK.bron.audio=a;
-      a.onended=()=>k(true); a.onerror=()=>k(false);
+      a.onended=()=>k(true); a.onerror=()=>k(false); a.onplaying=()=>{ try{ STEM.gespeeld=Date.now() }catch(e){} };
       a.src=src||(OPNAME_MAP+taal+'/'+zinSleutel(z)+'.mp3');
       const r=leesLangzaam()?.85:1; try{ a.preservesPitch=true; a.defaultPlaybackRate=r; a.playbackRate=r }catch(e){}
       const p=a.play(); if(p&&p.catch) p.catch(()=>k(false));
@@ -15127,7 +15127,7 @@ async function stemRoos(t){
       try{ if(cache) await cache.put(url,new Response(blob.slice(0),{headers:{'Content-Type':blob.type}})) }catch(e){}
     }
     if(!STEM.bezig) return true;   // intussen gestopt
-    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; try{ a.preservesPitch=true; a.playbackRate=roosTempo() }catch(e){} a.onended=()=>{ STEM.bezig=false; STEM.audio=null };
+    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; try{ a.preservesPitch=true; a.playbackRate=roosTempo() }catch(e){} a.onended=()=>{ STEM.bezig=false; STEM.audio=null }; a.onplaying=()=>{ try{ STEM.gespeeld=Date.now() }catch(e){} };
     await a.play(); if(!STEM.actief){ STEM.actief=true; try{ localStorage.setItem('eon-stem-actief','1') }catch(e){} } return true;
   }catch(e){ return false }
 }
@@ -15168,6 +15168,8 @@ const LUISTER_WACHT=8000; let luisterGespeeld=0, luisterTimer=null;
 try{ document.addEventListener('playing',()=>{ luisterGespeeld=Date.now() },true) }catch(e){}
 function luisterWacht(it){ clearTimeout(luisterTimer); const t0=Date.now();
   luisterTimer=setTimeout(()=>{ try{ if(!Q||Q.it!==it||Q.klaar) return; if(luisterGespeeld>=t0) return;
+    // de opnames spelen via new Audio() buiten de pagina: hun playing-event komt niet bij document aan (keuring 16)
+    if(typeof STEM!=='undefined'&&STEM&&((STEM.gespeeld||0)>=t0||(STEM.audio&&!STEM.audio.paused))) return;
     if('speechSynthesis' in window&&speechSynthesis.speaking) return; stemMislukt() }catch(e){} },LUISTER_WACHT) }
 if(typeof toonItem==='function'){ const _toonItemLO=toonItem;
   toonItem=function(it){ const r=_toonItemLO.apply(this,arguments); try{ if(isLuistervraag(it)) luisterWacht(it) }catch(e){} return r } }

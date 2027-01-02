@@ -48,6 +48,16 @@ const {chromium}=require('playwright');
     if(r.K||!r.geen) fout.push('instaptoets zonder geluid: Luisteren krijgt toch een niveau');
     if(r.oefen.length) fout.push('vervanger is een oefenleerdoel dat niet in een toets mag: '+r.oefen.join(','));
     await c.close() }
+  // geluid werkt wel (losse new Audio(), buiten de pagina): dan na 8 seconden GEEN knop (keuring 16 PR 173)
+  { const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
+    await c.addInitScript(()=>{ HTMLMediaElement.prototype.play=function(){ const a=this; setTimeout(()=>{ try{ Object.defineProperty(a,'paused',{value:false,configurable:true}) }catch(e){} a.dispatchEvent(new Event('playing')) },200); return Promise.resolve() }; window.EON_ENDPOINT='';
+      localStorage.setItem('engniveau-v1',JSON.stringify({id:'T4',code:'X',naam:'Test',klas:'groep 6',niv:3,max:3,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{}})) });
+    await c.route(/supabase/,r=>r.abort()); const p=await c.newPage(); p.on('pageerror',e=>fout.push('paginafout: '+e.message));
+    await p.goto('http://127.0.0.1:8765/index.html'); await p.waitForTimeout(800);
+    await p.evaluate(()=>{ startInstap(); const l=LDS.find(l=>l.dom==='K'&&l.niv===SES.k); const it=maakItem(l.id,{trede:3,bron:'instap'}); SES.blok[SES.bi]=it; toonItem(it); spreekDictee() });
+    await p.waitForTimeout(9000);
+    if(await p.$('#luisterOver')) fout.push('knop Ik hoor niets terwijl het geluid speelt (losse Audio)');
+    await c.close() }
   // niveautoets: alle luistervragen overgeslagen, de rest goed -> Luisteren telt niet als 0%, geen niveau, niets terug (tweede controle 2-1-2027)
   { const c=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
     await c.addInitScript(()=>{ HTMLMediaElement.prototype.play=function(){ return Promise.reject(new Error('geen geluid')) }; window.EON_ENDPOINT='';
