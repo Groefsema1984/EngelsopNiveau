@@ -220,16 +220,23 @@ async function spreekZinnen(t){
 }
 
 // ----- spraakherkenning van het apparaat (Chrome: via Google, Safari: via Apple; de pagina krijgt alleen de tekst) -----
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let herk=null, luistert=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let herk=null, luistert=false, naStop=null;
+// Sander 2-1: niet vanzelf versturen. Wat je zegt komt in het tekstvak; je kunt verder praten of het verbeteren, en pas Stuur verstuurt.
 function startLuisteren(){
   if(!SR){ $('pLive').textContent='Praten werkt niet in deze browser. Typ je zin.'; return }
   if(luistert){ herk&&herk.stop(); return }
-  herk=new SR(); herk.lang='en-GB'; herk.interimResults=true; herk.maxAlternatives=1; herk.continuous=false;
-  let laatst='';
-  herk.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; laatst=t; $('pLive').textContent=t||'…'; $('pLive').classList.add('bezig') };
-  herk.onerror=e=>{ $('pLive').textContent=e.error==='not-allowed'?'De microfoon mag niet. Typ je zin.':'Ik hoorde niets. Probeer het nog eens.' };
-  herk.onend=()=>{ luistert=false; $('pMic').classList.remove('aan'); $('pMic').textContent='🎤 Praat'; if(laatst.trim()) kindZegt(laatst.trim()) };
-  try{ spreekBeurt++; if(spelend) spelend.pause(); herk.start(); luistert=true; $('pMic').classList.add('aan'); $('pMic').textContent='⏹ Klaar'; $('pLive').textContent='Ik luister…'; $('pLive').classList.add('bezig') }catch(e){}
+  herk=new SR(); herk.lang='en-GB'; herk.interimResults=true; herk.maxAlternatives=1; herk.continuous=true;
+  const basis=$('pTyp').value.trim();
+  herk.onresult=e=>{ let t=''; for(const r of e.results) t+=r[0].transcript; $('pTyp').value=(basis?basis+' ':'')+t.trim(); $('pLive').textContent='Ik luister… Tik op Stuur als je zin klaar is.'; $('pLive').classList.add('bezig') };
+  herk.onerror=e=>{ if(e.error==='not-allowed') $('pLive').textContent='De microfoon mag niet. Typ je zin.'; else if(e.error==='no-speech') $('pLive').textContent='Ik hoorde niets. Tik op 🎤 en probeer het nog eens.' };
+  herk.onend=()=>{ luistert=false; $('pMic').classList.remove('aan'); $('pMic').textContent='🎤 Praat';
+    if(naStop){ const k=naStop; naStop=null; k(); return }
+    $('pLive').textContent=$('pTyp').value.trim()?'Klaar? Tik op Stuur. Of tik op 🎤 om verder te praten.':'Tik op de microfoon en praat Engels.'; $('pLive').classList.remove('bezig') };
+  try{ spreekBeurt++; if(spelend) spelend.pause(); herk.start(); luistert=true; $('pMic').classList.add('aan'); $('pMic').textContent='⏸ Pauze'; $('pLive').textContent='Ik luister…'; $('pLive').classList.add('bezig') }catch(e){}
+}
+function stuur(){
+  if(luistert&&herk){ naStop=()=>kindZegt($('pTyp').value); herk.stop(); return }
+  kindZegt($('pTyp').value);
 }
 
 // ----- het gesprek -----
@@ -326,7 +333,7 @@ function einde(){
   $('pEind').classList.remove('verborgen');
   $('pOpnieuw').onclick=()=>start(G.plekId,G.doelIds); $('pAnder').onclick=naarKies;
 }
-function naarKies(){ if(herk&&luistert) herk.abort(); spreekBeurt++; if(spelend) spelend.pause(); G=null; ['praat','klaarzetten'].forEach(id=>$(id).classList.add('verborgen')); $('kies').classList.remove('verborgen') }
+function naarKies(){ naStop=null; if(herk&&luistert) herk.abort(); spreekBeurt++; if(spelend) spelend.pause(); G=null; ['praat','klaarzetten'].forEach(id=>$(id).classList.add('verborgen')); $('kies').classList.remove('verborgen') }
 
 // ----- klaarzetten: kies je doelen (zo maak je je eigen gesprek) -----
 let gekozen=null;
@@ -344,8 +351,8 @@ $('kTerug').onclick=naarKies;
 $('plekken').innerHTML=Object.entries(PLEKKEN).map(([id,p])=>`<button class="plek" data-id="${id}"><b>${esc(p.naam)}</b><small>${esc(p.groep)}</small></button>`).join('');
 document.querySelectorAll('.plek').forEach(b=>b.onclick=()=>klaarzetten(b.dataset.id));
 $('pTerug').onclick=naarKies; $('pMic').onclick=startLuisteren;
-$('pStuur').onclick=()=>kindZegt($('pTyp').value);
-$('pTyp').addEventListener('keydown',e=>{ if(e.key==='Enter') kindZegt($('pTyp').value) });
+$('pStuur').onclick=stuur;
+$('pTyp').addEventListener('keydown',e=>{ if(e.key==='Enter') stuur() });
 if(!SR) $('pMic').classList.add('verborgen');
 </script>
 </body>
